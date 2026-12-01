@@ -1,0 +1,17 @@
+/** Evaluate exact generated ECR choices with Terraform mock providers, no AWS. */
+import{mkdirSync,mkdtempSync,writeFileSync}from'node:fs';import{join,resolve}from'node:path';import{spawnSync}from'node:child_process';import{defaultValues}from'../src/kit/blueprint.ts';import{AWS_ECR_SERVICE as blueprint}from'../src/cloud/aws-data-services.ts';import{terraformEnv}from'./terraform-init.mjs';import{WORK_CACHE,WORK_TMP}from'./work.mjs';
+const work=mkdtempSync(join(WORK_TMP,'ecr-mock-plan-')),cache=join(WORK_CACHE,'ecr-mock-provider-cache');mkdirSync(cache,{recursive:true});const terraform=process.env.TERRAFORM_PATH||resolve(WORK_TMP,'terraform-cli/terraform.exe');
+const cases=[['aes-default','us-east-1','AES256',false,false],['kms-managed','eu-west-1','KMS',false,false],['kms-custom-lifecycle','us-east-1','KMS',true,true],['gov-dsse-lifecycle','us-gov-west-1','KMS_DSSE',true,true]];
+for(const[name,region,encryption,custom,lifecycle]of cases){
+ const partition=region.startsWith('us-gov-')?'aws-us-gov':'aws',key='arn:'+partition+':kms:'+region+':123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc',folder=join(work,name);mkdirSync(folder);
+ const result=blueprint.build({...defaultValues(blueprint),aws_region:region,repository_name:'team/application',encryption,...(custom?{kms_key:key}:{}),...(lifecycle?{keep_tagged:10,tag_prefix:'build-',untagged_days:30}:{})});if(result.findings?.some(f=>f.severity==='error'))throw Error(JSON.stringify(result.findings));
+ for(const[file,body]of Object.entries(result.files))if(file.endsWith('.tf'))writeFileSync(join(folder,file),body);
+ const assertions=[['aws_ecr_repository.images.encryption_configuration[0].encryption_type == "'+encryption+'"','Encryption selection changed.'],['aws_ecr_repository.images.force_delete == false && aws_ecr_repository.images.image_tag_mutability == "IMMUTABLE"','Retention/tag defaults changed.'],['aws_ecr_repository.images.image_scanning_configuration[0].scan_on_push == true','Basic scanning default changed.']];
+ if(custom)assertions.push(['aws_ecr_repository.images.encryption_configuration[0].kms_key == "'+key+'"','Selected key changed.']);
+ if(lifecycle)assertions.push(['jsondecode(aws_ecr_lifecycle_policy.images.policy).rules[0].selection.countNumber == 10 && jsondecode(aws_ecr_lifecycle_policy.images.policy).rules[0].selection.tagPrefixList[0] == "build-" && jsondecode(aws_ecr_lifecycle_policy.images.policy).rules[1].selection.countNumber == 30','Lifecycle expiration selection changed.']);
+ writeFileSync(join(folder,'choices.tftest.hcl'),'mock_provider "aws" {}\nrun "selected_choices" {\ncommand = plan\n'+assertions.map(([condition,message])=>'assert {\ncondition = '+condition+'\nerror_message = '+JSON.stringify(message)+'\n}').join('\n')+'\n}\n');
+ const env=terraformEnv({TF_PLUGIN_CACHE_DIR:cache,TF_DATA_DIR:join(folder,'terraform-data')});
+ for(const command of [['init','-backend=false','-input=false','-no-color'],['test','-no-color']]){const check=spawnSync(terraform,['-chdir='+folder,...command],{env,encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024,windowsHide:true});writeFileSync(join(folder,command[0]+'.log'),(check.stdout||'')+(check.stderr||''));if(check.error)throw check.error;if(check.status!==0)throw Error('Inspect '+join(folder,command[0]+'.log'));}
+ console.log(name+' mock-provider plan passes.');
+}
+console.log('Four actual generated ECR mock-provider plan variants pass; no AWS plan/apply. '+work);

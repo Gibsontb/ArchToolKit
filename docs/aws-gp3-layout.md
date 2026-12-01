@@ -1,0 +1,20 @@
+# Reviewed gp3 target-volume layouts
+
+This prices an explicit regional single-AZ gp3 design for a full month. It does not infer a target disk layout, IOPS or throughput from RVTools, create volumes or prove application compatibility.
+
+1. Obtain one complete regional gp3 `QUOTE.json` from the existing AWS Price List storage workflow, within the approved querying account/metadata boundary. Its three rates cover provisioned GiB-month, extra IOPS-month and extra MiB/s-month. The reader preserves raw units and source dates; throughput GiB/s-month is normalized to MiB/s-month by dividing its rate by1024.
+2. Copy `examples/aws-gp3-layout.json` into a working directory and put the rate report at the named relative path. Enter deliberately reviewed target volume counts, GiB per volume, provisioned IOPS per volume and provisioned MiB/s per volume. Group IDs must be unique. Ensure source disks/shared LUNs are not accidentally assigned more than once. The example's false review flag and missing quantities prevent calculation until completed.
+3. Check the actual application, instance attachment/aggregate performance, boot/data disk, encryption/key, AZ/resilience, backup, retention and agency authorization requirements. This is regional gp3, not Outposts. Shared-disk/RDM workloads require separate design: gp3 is not an EBS Multi-Attach volume type. A valid price calculation does not make a shared LUN compatible with a target volume.
+4. The local limits implement the documented regional gp3 bounds:1–65,536GiB per volume,3,000–80,000IOPS,125–2,000MiB/s. Additional IOPS must fit500IOPS/GiB beyond the included baseline, and throughput must fit0.25MiB/s per provisioned IOPS. These constraints do not prove EC2/account capacity, attachment limits or workload suitability. Review current actual offering limits before deployment.
+5. After review, set `layoutReviewed` to `true`. From the toolkit directory, with Node24 or later, run:
+
+   ```powershell
+   node tools/build-aws-gp3-layout.mjs "C:\path\reviewed layout.json" "C:\path\fresh layout output"
+   ```
+
+   The command reads local bounded JSON and contained quote files without credentials, SDKs, network requests or provisioning. Duplicate keys/IDs, malformed or incomplete rates, unsupported settings, unknown/prorated fields and invalid designs are rejected. Existing output directories are never overwritten.
+6. Review `CALCULATION.json` and `CALCULATION.md`. Each volume receives its own included3,000IOPS and125MiB/s. Billable extras are the sum of each group's count multiplied by its per-volume amount above that baseline. Capacity and extras use monthly rates once, with exact decimal arithmetic and source provenance. No730-hour multiplier, free-performance double charge or whole-estate single-baseline subtraction is used. Proration, snapshots, backups, replicas and other volume types are outside this full-month calculation.
+7. In the separate TCO calculator choose **AWS**, **Capacity × monthly rate** and the matching region, then import `STORAGE-LAYOUT.json` in the gp3 rate/layout field. This intentionally applies target storage capacity, billable extras and rates. It preserves source RVTools inventory/baseline, compute and other vendor profiles. A rate-only report continues to update rates without changing quantities. Monthly inclusive storage quotes are a separate basis and cannot receive this layout import.
+8. Review the complete scenario and forecast horizon. You can edit target fields or use imported sizing again; UI/CSV audit fields retain the original layout and mark changed quantities/mode/rates/region. Review the design again after any change. No cost savings, data migration, volume deployment, multi-attach compatibility or authorization is implied by a completed price calculation.
+
+Primary references checked November30,2026: [gp3 performance and size](https://docs.aws.amazon.com/ebs/latest/userguide/general-purpose.html), [EBS pricing](https://aws.amazon.com/ebs/pricing/), [Multi-Attach scope](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html).

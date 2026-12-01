@@ -44,7 +44,7 @@ export function estateCostInventory(
   const refresh = () => {
     const source = inventory();
     element.hidden = !source;
-    if (!source) return;
+    if (!source) { fill(body); return; }
     const physicalCores = source.hosts.reduce((sum, host) => sum + host.totalCores, 0);
     const physicalRam = source.hosts.reduce((sum, host) => sum + host.memoryGib, 0);
     const sockets = source.hosts.reduce((sum, host) => sum + host.cpuSockets, 0);

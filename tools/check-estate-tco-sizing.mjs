@@ -1,0 +1,100 @@
+/** Local browser regression: imports replace quantities; explicit overrides remain editable. No vendor calls. */
+import { createRequire } from 'node:module';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { ROOT } from './work.mjs';
+import { estateWorkbook } from '../src/testing/estate-fixture.ts';
+import { importRvToolsWorkbook } from '../src/vmware/rvtools.ts';
+import { inventoryDestinationQuantities } from '../src/vmware/estate-cost.ts';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_CORE || 'playwright');
+const browser = await chromium.launch({ headless: true, ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), args: ['--disable-crashpad-for-testing'] });
+try {
+  const page = await browser.newPage();
+  const web = path.resolve(ROOT, 'web');
+  await page.route('**/*', async route => {
+    const url = new URL(route.request().url());
+    if (url.hostname !== 'archtoolkit.test') return route.abort();
+    if (url.pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><body></body>' });
+    const file = path.resolve(web, '.' + decodeURIComponent(url.pathname));
+    if (!file.startsWith(web + path.sep)) return route.abort();
+    try { return route.fulfill({ contentType: 'text/javascript', body: await readFile(file) }); }
+    catch { return route.abort(); }
+  });
+  await page.goto('https://archtoolkit.test/');
+  const result = await page.evaluate(async () => {
+    const key = 'archtoolkit.estate-cost.tco.v1';
+    localStorage.setItem(key, JSON.stringify({ 'aws-vcpu': '999', 'aws-ram': '9999', 'aws-disk': '99999', 'aws-vcpu-rate': '0.02', 'aws-ram-rate': '0.003', 'azure-vcpu': '777', 'azure-vcpu-rate': '0.04' }));
+    const { estateTcoPanel } = await import('/lib/ui/estate-tco-panel.js');
+    const panel = estateTcoPanel(() => ({ subtotal: 100, operating: 80, capital: 1200, complete: true }), () => 5,
+      { code: () => 'USD', ready: () => true, format: n => String(n), csv: n => String(n) });
+    document.body.append(panel.inputs, panel.forecast);
+    const imported = { hosts: 2, cores: 32, tib: 4, vcpu: 16, ram: 64, disk: 4096 };
+    const values = () => ['vcpu', 'ram', 'disk'].map(id => document.getElementById('tco-' + id).value);
+    panel.applyInventory(imported);
+    const overridden = values();
+    const warning = document.body.textContent.includes('Saved sizing overrides are active for this vendor.');
+    [...document.querySelectorAll('button')].find(b => b.textContent === 'Use imported sizing').click();
+    const reset = values();
+    const saved = JSON.parse(localStorage.getItem(key));
+    panel.applyInventory(imported);
+    const repeated = values();
+    panel.applyInventory({ ...imported, vcpu: 8, ram: 32, disk: 2048 });
+    const changed = values();
+    const provider = document.getElementById('tco-provider');
+    provider.value = 'azure'; provider.dispatchEvent(new Event('change'));
+    const other = values();
+    return { overridden, warning, reset, saved, repeated, changed, other };
+  });
+  assert.deepEqual(result.overridden, ['999', '9999', '99999']);
+  assert.equal(result.warning, true);
+  assert.deepEqual(result.reset, ['16', '64', '4096']);
+  assert.deepEqual(result.repeated, result.reset);
+  assert.deepEqual(result.changed, ['8', '32', '2048']);
+  assert.deepEqual(result.other, ['777', '32', '2048']);
+  assert.equal(result.saved['aws-vcpu-rate'], '0.02');
+  assert.equal(result.saved['aws-ram-rate'], '0.003');
+  assert.equal(result.saved['azure-vcpu'], '777');
+  assert.equal(result.saved['azure-vcpu-rate'], '0.04');
+  for (const id of ['vcpu', 'ram', 'disk']) assert.equal(Object.hasOwn(result.saved, 'aws-' + id), false);
+  console.log('PASS: imported sizing replaces quantities; repeated imports do not add; vendor reset preserves rates and other vendors.');
+  const workbook = await estateWorkbook();
+  const { inventory } = await importRvToolsWorkbook(workbook);
+  const all = inventoryDestinationQuantities(inventory.vms, 'all');
+  const running = inventoryDestinationQuantities(inventory.vms, 'running');
+  await page.evaluate(async inventory => {
+    localStorage.clear();
+    const { storeInventory } = await import('/lib/kit/estate-store.js');
+    await storeInventory(inventory, [], 'Synthetic RVTools fixture');
+    document.body.replaceChildren(Object.assign(document.createElement('div'), { id: 'estate-cost-root' }));
+    await import('/lib/ui/estate-cost-page.js');
+  }, inventory);
+  await page.waitForFunction(() => document.getElementById('tco-vcpu')?.value !== '');
+  const quantityValues = () => page.evaluate(() => ['vcpu', 'ram', 'disk'].map(id => Number(document.getElementById('tco-' + id).value)));
+  assert.deepEqual(await quantityValues(), [all.vcpu, all.ram, all.disk]);
+  await page.locator('#tco-hosts').fill('99');
+  await page.locator('#estate-cost-destination-scope').selectOption('running');
+  assert.deepEqual(await quantityValues(), [running.vcpu, running.ram, running.disk]);
+  assert.equal(await page.locator('#tco-hosts').inputValue(), '99');
+  assert.ok(await page.getByText('Imported sizing (powered on or unknown):', { exact: false }).count());
+  const upload = page.locator('.estate-bar input[type=file]');
+  const payload = { name: 'synthetic.xlsx', mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', buffer: Buffer.from(workbook) };
+  await upload.setInputFiles([payload, { ...payload, name: 'second.xlsx' }]);
+  await page.getByText('Could not read that: Choose one RVTools workbook or one set of CSV tabs from the same export.', { exact: true }).waitFor();
+  assert.deepEqual(await quantityValues(), [running.vcpu, running.ram, running.disk]);
+  await upload.setInputFiles(payload);
+  await page.waitForFunction(expected => document.getElementById('tco-hosts').value === String(expected), inventory.hosts.length);
+  assert.deepEqual(await quantityValues(), [running.vcpu, running.ram, running.disk]);
+  await upload.setInputFiles(payload);
+  await page.waitForFunction(() => document.querySelector('.estate-status')?.textContent !== 'Saving…' && !document.querySelector('.estate-bar button')?.disabled);
+  assert.deepEqual(await quantityValues(), [running.vcpu, running.ram, running.disk]);
+  console.log('PASS: complete cost page scopes imported workloads, preserves manual baseline on scope change, rejects two snapshots, and reimports one snapshot without addition.');
+  await page.getByRole('button', { name: 'Forget', exact: true }).click();
+  await page.waitForFunction(() => document.querySelector('[data-control=rvtools-cost-inventory]')?.hidden);
+  assert.equal(await page.locator('[data-control=rvtools-cost-inventory] table').count(), 0);
+  assert.equal(await page.getByText('Imported sizing', { exact: false }).count(), 0);
+  assert.equal(await page.locator('#tco-vcpu').inputValue(), '');
+  assert.equal(await page.locator('#tco-ram').inputValue(), '');
+  console.log('PASS: forgetting inventory clears imported destination defaults and removes prior inventory rows from the DOM.');
+} finally { await browser.close(); }

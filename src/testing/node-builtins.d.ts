@@ -47,6 +47,7 @@ declare module 'node:assert/strict' {
     ok(value: unknown, message?: string): asserts value;
     fail(message?: string): never;
     throws(fn: () => unknown, expected?: ThrowsExpectation, message?: string): void;
+    rejects(block: Promise<unknown> | (() => Promise<unknown>), expected?: ThrowsExpectation, message?: string): Promise<void>;
     doesNotThrow(fn: () => unknown, message?: string): void;
     match(value: string, pattern: RegExp, message?: string): void;
     doesNotMatch(value: string, pattern: RegExp, message?: string): void;

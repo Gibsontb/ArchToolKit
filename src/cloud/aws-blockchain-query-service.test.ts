@@ -1,0 +1,12 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{defaultValues}from'../kit/blueprint.ts';import{AWS_BLOCKCHAIN_QUERY_SERVICE as b}from'./aws-blockchain-query-service.ts';import{withAwsServiceEligibility}from'./aws-service-eligibility.ts';import{addServicesFor}from'./add-service-catalog.ts';
+const values={...defaultValues(b),aws_region:'us-east-1',account:'123456789012',address:'0x1234567890aBCdEf1234567890abcdef12345678',service_existing_customer:true,approved:'true'};
+test('existing Query balance workflow separates native ETH metadata from AMB Access and preserves selected time semantics',()=>{
+ const rows=addServicesFor('aws'),query=rows.find(row=>row.id==='amazon-managed-blockchain-query')!;assert.ok(query.terraform.includes(b));assert.ok(!rows.find(row=>row.id==='amazon-managed-blockchain')!.terraform.includes(b));assert.equal(query.native.length,0);
+ const guarded=withAwsServiceEligibility(b,query.availability);assert.equal(guarded.inputs.filter(input=>input.id==='service_existing_customer').length,1);
+ for(const time_mode of ['current','historical']){
+  const result=guarded.build({...values,time_mode,at:'2026-11-01T12:00:00Z'},'query');assert.deepEqual(result.findings,[]);const config=JSON.parse(result.files['QUERY-CONFIG.json']!);assert.equal(config.at,time_mode==='historical'?'2026-11-01T12:00:00Z':null);assert.equal(config.network,'ETHEREUM_MAINNET');assert.equal(config.tokenId,'eth');assert.equal(config.existingCustomer,true);assert.doesNotMatch(result.files['main.tf']!,/resource\s+"|local-exec/);assert.match(result.files['BALANCE.py']!,/\.get_token_balance\(\*\*request\)/);assert.doesNotMatch(result.files['BALANCE.py']!,/\.create_|\.send_|\.submit_|\.delete_|float\(/);
+ }
+});
+test('Query reader export requires existing account access, exact address and real UTC historical instant',()=>{
+ for(const bad of [{aws_region:'us-west-2'},{aws_region:'us-gov-east-1'},{account:'123'},{address:'0x'+ '1'.repeat(64)},{address:'seed phrase'},{service_existing_customer:false},{service_existing_customer:'false'},{approved:'false'},{time_mode:'guess'},{time_mode:'historical',at:''},{time_mode:'historical',at:'2026-02-30T00:00:00Z'},{time_mode:'historical',at:'2026-11-01T12:00:00'},{time_mode:'historical',at:'1969-01-01T00:00:00Z'}]){const result=b.build({...values,...bad});assert.ok(result.findings.length,JSON.stringify(bad));assert.deepEqual(result.files,{});}
+});

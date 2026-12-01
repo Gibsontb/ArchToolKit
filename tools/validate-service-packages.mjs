@@ -2,12 +2,13 @@
  * node tools/validate-service-packages.mjs --terraform /path/to/terraform package.zip ...
  * Scratch modules and a JSON report stay in .work/tmp. Provider downloads are cached.
  */
-import { closeSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { openZip } from '../src/core/zip.ts';
 import { WORK_CACHE, WORK_TMP } from './work.mjs';
 import { terraformEnv } from './terraform-init.mjs';
+import { identityValidationKey,selfContainedProviderLockKey } from './service-validation-key.mjs';
 
 const args = process.argv.slice(2);
 let terraform = 'terraform';
@@ -52,12 +53,15 @@ process.on('exit', () => { try { if (readFileSync(lock, 'utf8') === String(proce
 // data directory within this sequential run rather than copying a provider per ZIP.
 const env = terraformEnv({ TF_PLUGIN_CACHE_DIR: cache, TF_DATA_DIR: join(work, 'terraform-data') });
 const results = [];
+const identityValidations = new Map();
+const providerLocks = new Map();
 for (const [index, archive] of packages.entries()) {
   const directory = join(work, String(index + 1));
   mkdirSync(directory);
   try {
     const zip = openZip(new Uint8Array(readFileSync(archive)));
     const manifest = JSON.parse(await zip.text('service-deployment.json'));
+    const extracted = {};
     if (manifest.kind !== 'archtoolkit.service-deployment' || manifest.engine !== 'terraform') throw new Error('Expected an exported Terraform service deployment.');
     for (const name of zip.names) {
       if (name.includes('\\') || name.includes(':') || isAbsolute(name) || name.split('/').some(part => part === '..')) throw new Error('Unsafe archive path.');
@@ -69,17 +73,27 @@ for (const [index, archive] of packages.entries()) {
       if (name.split('/').some(part => part === '.terraform' || part === '.git')) continue;
       if (!/\.(?:tf|tf\.json|py|js|json|sql|ya?ml|tftpl|tpl)$/.test(name)) continue;
       mkdirSync(dirname(destination), { recursive: true });
-      writeFileSync(destination, await zip.text(name));
+      const body = await zip.text(name);writeFileSync(destination, body);extracted[name]=body;
     }
     if (!zip.names.some(name => /^[^/]+\.tf(?:\.json)?$/.test(name))) throw new Error('No root Terraform configuration.');
     console.log('Validating ' + manifest.resource + ' from ' + archive);
+    const reuseKey = identityValidationKey(extracted), prior = reuseKey && identityValidations.get(reuseKey);
+    if(prior){
+      results.push({archive,resource:manifest.resource,valid:true,diagnostics:[],validationKind:'identical-identity-module',reusedFrom:prior,terraformSha256:reuseKey});
+      console.log('  Valid — reused identical identity-only Terraform module');
+      writeFileSync(join(work,'report.json'),JSON.stringify(results,null,2));continue;
+    }
     const run = command => spawnSync(terraform, ['-chdir=' + directory, ...command], { env, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024, timeout: 120000 });
-    const init = run(['init', '-backend=false', '-input=false', '-no-color']);
+    const lockKey=selfContainedProviderLockKey(extracted),providerLock=lockKey&&providerLocks.get(lockKey),lockPath=join(directory,'.terraform.lock.hcl');
+    if(providerLock)writeFileSync(lockPath,providerLock.body);
+    const init = run(['init', '-backend=false', '-input=false', '-no-color',...(providerLock?['-lockfile=readonly']:[])]);
     if (init.error || init.status !== 0) throw new Error(init.error?.message ?? init.stderr + init.stdout);
+    if(lockKey&&!providerLock&&existsSync(lockPath))providerLocks.set(lockKey,{archive,body:readFileSync(lockPath,'utf8')});
     const validation = run(['validate', '-json']);
     if (validation.error) throw validation.error;
     const report = JSON.parse(validation.stdout);
-    results.push({ archive, resource: manifest.resource, valid: report.valid === true, diagnostics: report.diagnostics });
+    results.push({ archive, resource: manifest.resource, valid: report.valid === true, diagnostics: report.diagnostics,...(providerLock?{providerLockReusedFrom:providerLock.archive}:{}) });
+    if(reuseKey&&report.valid===true&&Array.isArray(report.diagnostics)&&report.diagnostics.length===0)identityValidations.set(reuseKey,archive);
     console.log(report.valid ? '  Valid' : '  Invalid — see report');
   } catch (error) {
     results.push({ archive, valid: false, error: String(error) });

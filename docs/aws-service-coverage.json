@@ -2,15 +2,16 @@
   "platform": "aws",
   "meaning": "Wiring coverage only. Catalog aliases may share the same workflow; uniqueDedicatedPaths counts each build ID once. Dedicated paths can cover a subset of product features. Existing builds and native types require individual review. No live deployment or authorization is implied.",
   "catalogEntries": 702,
-  "uniqueDedicatedPaths": 128,
-  "setupAliases": 14,
+  "uniqueDedicatedPaths": 164,
+  "setupAliases": 28,
   "counts": {
-    "dedicated-setup-path": 119,
-    "existing-builds": 169,
-    "native-resource-types": 78,
-    "runtime-api": 15,
-    "retired": 44,
-    "unmapped": 277
+    "dedicated-setup-path": 164,
+    "existing-builds": 150,
+    "native-resource-types": 83,
+    "runtime-api": 30,
+    "retired": 52,
+    "non-deployment-entry": 51,
+    "unmapped": 172
   },
   "services": [
     {
@@ -104,18 +105,30 @@
     {
       "id": "agent-registry-control",
       "name": "Agent Registry Control",
-      "category": "other",
-      "coverage": "unmapped",
+      "category": "ai-ml",
+      "setupAliasOf": "aws-agent-registry",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_agentregistry_registry"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::AgentRegistry::Registry",
+        "AWS::AgentRegistry::RegistryRecord",
+        "AWS::AgentRegistry::Publisher"
+      ]
     },
     {
       "id": "agent-toolkit-for-aws",
       "name": "Agent Toolkit for AWS",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Agent Toolkit for AWS adds approved skills, plugins and an AWS MCP connection to an existing coding agent. It is not an independent agent or workload deployment. Review the exact plugin/skills, scoped IAM access, MCP endpoint/region, code and account-data handling, logging and permitted actions before installation or connection. Select the actual AWS service here for its infrastructure workflow. This entry installs nothing, connects no account, executes no agent actions and grants no deployment or workload authorization; underlying resources and operations have separate charges.",
+        "reference": "https://docs.aws.amazon.com/agent-toolkit/latest/userguide/what-is-agent-toolkit.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -141,7 +154,12 @@
       "id": "agents-for-amazon-bedrock-runtime",
       "name": "Agents for Amazon Bedrock Runtime",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "bedrock-agents",
+        "message": "Bedrock Agents Runtime invokes existing agents/flows and retrieves knowledge-base data; it also manages sessions and can execute agent actions. Choose the actual agent, flow or knowledge-base setup separately. Creating Agents Classic or invoking inline agents requires eligible prior account usage; knowledge-base retrieval is a separate capability. Runtime calls, model costs, tool effects, prompt/document handling and access enforcement need explicit application qualification, not another infrastructure form.",
+        "reference": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_Operations_Agents_for_Amazon_Bedrock_Runtime.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -187,9 +205,28 @@
       "id": "amazon-a2i",
       "name": "Amazon A2I",
       "category": "ai-ml",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "This SageMaker AI feature is closed to new customers as of July30,2026. Verify prior account access to the specific feature, not merely an existing SageMaker account. The notice covers Ground Truth, Augmented AI, Studio Lab, Model Monitor, Clarify, Debugger, Role Manager, Geospatial and Profiler. Other SageMaker features remain available. Human-review data additionally requires approved workforce access and data handling; eligibility is not authorization to disclose records.",
+        "reference": "https://aws.amazon.com/sagemaker/ai/features/"
+      },
+      "setupAliasOf": "amazon-augmented-ai",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_a2i_private_loop",
+          "description": "Existing A2I customer only. Captured flow/team baseline, Cognito private workers, explicit KMS output key and one confirmed runtime start. No payload collected here, public/vendor workers, workforce invitation or automatic task execution. Terraform checks identity only."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_a2i_private_loop",
+        "res_aws_sagemaker_flow_definition",
+        "res_aws_sagemaker_human_task_ui",
+        "res_aws_sagemaker_workforce",
+        "res_aws_sagemaker_workteam"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -325,11 +362,51 @@
       "id": "amazon-application-recovery-controller-arc",
       "name": "Amazon Application Recovery Controller (ARC)",
       "category": "networking",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_arc_region_asg_plan",
+          "description": "Two existing same-account launch-template ASGs with modern target groups. Each activation workflow requires manual approval then increases capacity and waits for target health. No automatic execution, traffic/database step, new IAM role or workload migration. Plan control metadata is handled in us-east-1."
+        },
+        {
+          "id": "aws_service_arc_zonal_shift",
+          "description": "Capture existing eligibility/topology, then explicitly confirm one temporary zonal shift. No load-balancer attribute changes, autoshift enablement, cancel/extend or automatic execution. Expiry permits traffic to return."
+        },
+        {
+          "id": "aws_service_arc_routing_foundation",
+          "description": "New dedicated control panel, two routing controls, an at-most-one safety rule and matching Route53 health checks. No automatic DNS or state updates. Export includes a separately confirmed maintenance pair-switch client after bootstrap and both safeguards."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_arc_region_asg_plan",
+        "res_aws_arcregionswitch_plan",
+        "aws_service_arc_zonal_shift",
+        "res_aws_arczonalshift_autoshift_observer_notification_status",
+        "res_aws_arczonalshift_zonal_autoshift_configuration",
+        "aws_service_arc_routing_foundation",
+        "res_aws_route53recoverycontrolconfig_cluster",
+        "res_aws_route53recoverycontrolconfig_control_panel",
+        "res_aws_route53recoverycontrolconfig_routing_control",
+        "res_aws_route53recoverycontrolconfig_safety_rule",
+        "res_aws_route53recoveryreadiness_cell",
+        "res_aws_route53recoveryreadiness_readiness_check",
+        "res_aws_route53recoveryreadiness_recovery_group",
+        "res_aws_route53recoveryreadiness_resource_set"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::ARCRegionSwitch::Plan",
+        "AWS::ARCZonalShift::AutoshiftObserverNotificationStatus",
+        "AWS::ARCZonalShift::ZonalAutoshiftConfiguration",
+        "AWS::Route53RecoveryControl::Cluster",
+        "AWS::Route53RecoveryControl::ControlPanel",
+        "AWS::Route53RecoveryControl::RoutingControl",
+        "AWS::Route53RecoveryControl::SafetyRule",
+        "AWS::Route53RecoveryReadiness::Cell",
+        "AWS::Route53RecoveryReadiness::ReadinessCheck",
+        "AWS::Route53RecoveryReadiness::RecoveryGroup",
+        "AWS::Route53RecoveryReadiness::ResourceSet"
+      ]
     },
     {
       "id": "amazon-athena",
@@ -364,9 +441,27 @@
       "id": "amazon-augmented-ai",
       "name": "Amazon Augmented AI",
       "category": "Machine Learning and AI",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "This SageMaker AI feature is closed to new customers as of July30,2026. Verify prior account access to the specific feature, not merely an existing SageMaker account. The notice covers Ground Truth, Augmented AI, Studio Lab, Model Monitor, Clarify, Debugger, Role Manager, Geospatial and Profiler. Other SageMaker features remain available. Human-review data additionally requires approved workforce access and data handling; eligibility is not authorization to disclose records.",
+        "reference": "https://aws.amazon.com/sagemaker/ai/features/"
+      },
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_a2i_private_loop",
+          "description": "Existing A2I customer only. Captured flow/team baseline, Cognito private workers, explicit KMS output key and one confirmed runtime start. No payload collected here, public/vendor workers, workforce invitation or automatic task execution. Terraform checks identity only."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_a2i_private_loop",
+        "res_aws_sagemaker_flow_definition",
+        "res_aws_sagemaker_human_task_ui",
+        "res_aws_sagemaker_workforce",
+        "res_aws_sagemaker_workteam"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -374,7 +469,21 @@
       "id": "amazon-augmented-ai-runtime",
       "name": "Amazon Augmented AI Runtime",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "This SageMaker AI feature is closed to new customers as of July30,2026. Verify prior account access to the specific feature, not merely an existing SageMaker account. The notice covers Ground Truth, Augmented AI, Studio Lab, Model Monitor, Clarify, Debugger, Role Manager, Geospatial and Profiler. Other SageMaker features remain available. Human-review data additionally requires approved workforce access and data handling; eligibility is not authorization to disclose records.",
+        "reference": "https://aws.amazon.com/sagemaker/ai/features/"
+      },
+      "runtimeApi": {
+        "setupService": "amazon-augmented-ai",
+        "setupEngine": "terraform",
+        "setupBlueprint": "aws_service_a2i_private_loop",
+        "message": "A2I Runtime manages human review loops for an existing workflow. Open the private custom-task client for reviewed baseline capture, one explicitly confirmed start and status; the same A2I dropdown retains flow definition, task template and workforce/workteam setup. Existing access to the specific A2I feature is required. Payloads can be disclosed to human workers and outputs stored in S3: verify actual recipients, data boundary, encryption, retention and cost. The client excludes public/vendor workers, built-in task activation and stop/delete actions. No task or record is sent by this navigation.",
+        "reference": "https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-api-references.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -544,11 +653,61 @@
       "id": "amazon-bedrock-agentcore-control",
       "name": "Amazon Bedrock AgentCore Control",
       "category": "other",
-      "coverage": "unmapped",
+      "setupAliasOf": "amazon-bedrock-agentcore",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_bedrockagentcore_agent_runtime",
+        "res_aws_bedrockagentcore_agent_runtime_endpoint",
+        "res_aws_bedrockagentcore_api_key_credential_provider",
+        "res_aws_bedrockagentcore_browser",
+        "res_aws_bedrockagentcore_browser_profile",
+        "res_aws_bedrockagentcore_code_interpreter",
+        "res_aws_bedrockagentcore_evaluator",
+        "res_aws_bedrockagentcore_gateway",
+        "res_aws_bedrockagentcore_gateway_rule",
+        "res_aws_bedrockagentcore_gateway_target",
+        "res_aws_bedrockagentcore_harness",
+        "res_aws_bedrockagentcore_memory",
+        "res_aws_bedrockagentcore_memory_strategy",
+        "res_aws_bedrockagentcore_oauth2_credential_provider",
+        "res_aws_bedrockagentcore_online_evaluation_config",
+        "res_aws_bedrockagentcore_policy",
+        "res_aws_bedrockagentcore_policy_engine",
+        "res_aws_bedrockagentcore_registry",
+        "res_aws_bedrockagentcore_resource_policy",
+        "res_aws_bedrockagentcore_token_vault_cmk",
+        "res_aws_bedrockagentcore_workload_identity"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::BedrockAgentCore::ApiKeyCredentialProvider",
+        "AWS::BedrockAgentCore::BrowserCustom",
+        "AWS::BedrockAgentCore::BrowserProfile",
+        "AWS::BedrockAgentCore::CapacityProvider",
+        "AWS::BedrockAgentCore::CodeInterpreterCustom",
+        "AWS::BedrockAgentCore::ConfigurationBundle",
+        "AWS::BedrockAgentCore::Dataset",
+        "AWS::BedrockAgentCore::Evaluator",
+        "AWS::BedrockAgentCore::Gateway",
+        "AWS::BedrockAgentCore::GatewayRateLimit",
+        "AWS::BedrockAgentCore::GatewayRule",
+        "AWS::BedrockAgentCore::GatewayTarget",
+        "AWS::BedrockAgentCore::Harness",
+        "AWS::BedrockAgentCore::HarnessEndpoint",
+        "AWS::BedrockAgentCore::Memory",
+        "AWS::BedrockAgentCore::OAuth2CredentialProvider",
+        "AWS::BedrockAgentCore::OnlineEvaluationConfig",
+        "AWS::BedrockAgentCore::PaymentConnector",
+        "AWS::BedrockAgentCore::PaymentCredentialProvider",
+        "AWS::BedrockAgentCore::PaymentManager",
+        "AWS::BedrockAgentCore::Policy",
+        "AWS::BedrockAgentCore::PolicyEngine",
+        "AWS::BedrockAgentCore::ResourcePolicy",
+        "AWS::BedrockAgentCore::Runtime",
+        "AWS::BedrockAgentCore::RuntimeEndpoint",
+        "AWS::BedrockAgentCore::WorkloadIdentity"
+      ]
     },
     {
       "id": "amazon-bedrock-managed-knowledge-base",
@@ -581,12 +740,53 @@
     {
       "id": "amazon-bedrock-service",
       "name": "Amazon Bedrock Service",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "category": "ai-ml",
+      "setupAliasOf": "amazon-bedrock",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_bedrock_inference",
+          "description": "Check an on-demand foundation model, add exact-model invocation permissions to an existing role and export a credential-free Converse client with optional existing guardrail."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_bedrock_inference",
+        "res_aws_bedrock_custom_model",
+        "res_aws_bedrock_evaluation_job",
+        "res_aws_bedrock_foundation_model_agreement",
+        "res_aws_bedrock_guardrail",
+        "res_aws_bedrock_guardrail_version",
+        "res_aws_bedrock_inference_profile",
+        "res_aws_bedrock_model_invocation_job",
+        "res_aws_bedrock_model_invocation_logging_configuration",
+        "res_aws_bedrock_provisioned_model_throughput",
+        "res_aws_bedrock_use_case_for_model_access"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Bedrock::Agent",
+        "AWS::Bedrock::AgentAlias",
+        "AWS::Bedrock::ApplicationInferenceProfile",
+        "AWS::Bedrock::AutomatedReasoningPolicy",
+        "AWS::Bedrock::AutomatedReasoningPolicyVersion",
+        "AWS::Bedrock::Blueprint",
+        "AWS::Bedrock::DataAutomationLibrary",
+        "AWS::Bedrock::DataAutomationProject",
+        "AWS::Bedrock::DataSource",
+        "AWS::Bedrock::EnforcedGuardrailConfiguration",
+        "AWS::Bedrock::Flow",
+        "AWS::Bedrock::FlowAlias",
+        "AWS::Bedrock::FlowVersion",
+        "AWS::Bedrock::Guardrail",
+        "AWS::Bedrock::GuardrailVersion",
+        "AWS::Bedrock::IntelligentPromptRouter",
+        "AWS::Bedrock::KnowledgeBase",
+        "AWS::Bedrock::KnowledgeBasePolicy",
+        "AWS::Bedrock::Prompt",
+        "AWS::Bedrock::PromptVersion",
+        "AWS::Bedrock::ResourcePolicy",
+        "AWS::Bedrock::Session"
+      ]
     },
     {
       "id": "amazon-bio-discovery",
@@ -614,9 +814,129 @@
       "id": "amazon-chime",
       "name": "Amazon Chime",
       "category": "Business Applications",
-      "coverage": "existing-builds",
+      "availability": {
+        "status": "retired",
+        "effective": "2026-02-20",
+        "checked": "2026-11-29",
+        "message": "Amazon Chime application support ended February20,2026, including hosting meetings, user administration and Business Calling. Exceptional extended access also ended September29,2026. Use a separately reviewed collaboration migration. The active Amazon Chime SDK is a separate service; its Identity, Messaging, Meetings, Media Pipelines and Voice capabilities are not retired by this application notice.",
+        "reference": "https://docs.aws.amazon.com/chime/latest/ag/amazon-chime-transition-features.html"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-business-calling-a-service-sold-by-amcs-llc",
+      "name": "Amazon Chime Business Calling a service sold by AMCS LLC",
+      "category": "other",
+      "availability": {
+        "status": "retired",
+        "effective": "2026-02-20",
+        "checked": "2026-11-30",
+        "message": "The Amazon Chime Business Calling application feature ended support February20,2026. This historical AMCS LLC product label is not a new calling-service deployment. Review phone-number porting, carrier ownership, retained records and application/collaboration replacement with the authorized owner. The active Chime SDK Voice Connector and other SDK capabilities are separate; this application retirement does not disable them or migrate numbers automatically.",
+        "reference": "https://docs.aws.amazon.com/chime/latest/ag/amazon-chime-transition-features.html"
+      },
+      "coverage": "retired",
+      "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-call-me",
+      "name": "Amazon Chime Call Me",
+      "category": "other",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Call Me and Dial In are meeting-telephony usage labels, not standalone infrastructure stacks. Separate legacy application charges and limited joining from active SDK voice workflows. Legacy joining does not enable new hosted meetings. Verify the actual feature, account access, carrier and regional usage before quoting or migrating; SDK PSTN Audio has its own eligibility restriction. This entry creates no calls, numbers or sessions.",
+        "reference": "https://aws.amazon.com/chime/getting-started/"
+      },
+      "coverage": "non-deployment-entry",
+      "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-call-me-a-service-sold-by-amcs-llc",
+      "name": "Amazon Chime Call Me a service sold by AMCS LLC",
+      "category": "other",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Call Me and Dial In are meeting-telephony usage labels, not standalone infrastructure stacks. Separate legacy application charges and limited joining from active SDK voice workflows. Legacy joining does not enable new hosted meetings. Verify the actual feature, account access, carrier and regional usage before quoting or migrating; SDK PSTN Audio has its own eligibility restriction. This entry creates no calls, numbers or sessions.",
+        "reference": "https://aws.amazon.com/chime/getting-started/"
+      },
+      "coverage": "non-deployment-entry",
+      "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-dial-in-a-service-sold-by-amcs-llc",
+      "name": "Amazon Chime Dial In a service sold by AMCS LLC",
+      "category": "other",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Call Me and Dial In are meeting-telephony usage labels, not standalone infrastructure stacks. Separate legacy application charges and limited joining from active SDK voice workflows. Legacy joining does not enable new hosted meetings. Verify the actual feature, account access, carrier and regional usage before quoting or migrating; SDK PSTN Audio has its own eligibility restriction. This entry creates no calls, numbers or sessions.",
+        "reference": "https://aws.amazon.com/chime/dial-in-rates/"
+      },
+      "coverage": "non-deployment-entry",
+      "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-dialin",
+      "name": "Amazon Chime Dialin",
+      "category": "other",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Call Me and Dial In are meeting-telephony usage labels, not standalone infrastructure stacks. Separate legacy application charges and limited joining from active SDK voice workflows. Legacy joining does not enable new hosted meetings. Verify the actual feature, account access, carrier and regional usage before quoting or migrating; SDK PSTN Audio has its own eligibility restriction. This entry creates no calls, numbers or sessions.",
+        "reference": "https://aws.amazon.com/chime/dial-in-rates/"
+      },
+      "coverage": "non-deployment-entry",
+      "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-features",
+      "name": "Amazon Chime Features",
+      "category": "other",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Chime Features is a cost-reporting service label that can contain active Chime SDK usage. Select the actual SDK capability for setup, and reconcile regional usage types and billing periods for TCO. Do not retire this billing label merely because the separate Chime application ended, or create a second infrastructure stack for the label.",
+        "reference": "https://aws.amazon.com/blogs/contact-center/understanding-amazon-chime-sdk-costs-in-aws-cost-explorer/"
+      },
+      "coverage": "non-deployment-entry",
+      "dedicatedPaths": [],
+      "terraformBuilds": [],
+      "ansibleBuilds": [],
+      "nativeTypes": []
+    },
+    {
+      "id": "amazon-chime-sdk",
+      "name": "Amazon Chime SDK",
+      "category": "Business Applications",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_chime_meeting_inspect",
+          "description": "Read-only dedicated-namespace GetMeeting metadata with exact owner/control/media region checks. Omits external IDs, media URLs and attendee/token data from saved reports. No meeting creation, joining, calls or migration execution."
+        }
+      ],
       "terraformBuilds": [
+        "res_aws_chimesdkmediapipelines_media_insights_pipeline_configuration",
+        "aws_service_chime_meeting_inspect",
+        "res_aws_chimesdkvoice_global_settings",
+        "res_aws_chimesdkvoice_sip_media_application",
+        "res_aws_chimesdkvoice_sip_rule",
+        "res_aws_chimesdkvoice_voice_profile_domain",
         "res_aws_chime_voice_connector",
         "res_aws_chime_voice_connector_group",
         "res_aws_chime_voice_connector_logging",
@@ -630,93 +950,27 @@
         "AWS::Chime::AppInstance",
         "AWS::Chime::AppInstanceBot",
         "AWS::Chime::AppInstanceUser",
-        "AWS::Chime::Channel",
-        "AWS::Chime::ChannelFlow",
         "AWS::Chime::MediaInsightsPipelineConfiguration",
         "AWS::Chime::MediaPipelineKinesisVideoStreamPool",
+        "AWS::Chime::Channel",
+        "AWS::Chime::ChannelFlow",
         "AWS::Chime::SipMediaApplication",
         "AWS::Chime::VoiceConnector"
       ]
     },
     {
-      "id": "amazon-chime-business-calling-a-service-sold-by-amcs-llc",
-      "name": "Amazon Chime Business Calling a service sold by AMCS LLC",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
-      "id": "amazon-chime-call-me",
-      "name": "Amazon Chime Call Me",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
-      "id": "amazon-chime-call-me-a-service-sold-by-amcs-llc",
-      "name": "Amazon Chime Call Me a service sold by AMCS LLC",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
-      "id": "amazon-chime-dial-in-a-service-sold-by-amcs-llc",
-      "name": "Amazon Chime Dial In a service sold by AMCS LLC",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
-      "id": "amazon-chime-dialin",
-      "name": "Amazon Chime Dialin",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
-      "id": "amazon-chime-features",
-      "name": "Amazon Chime Features",
-      "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
-      "id": "amazon-chime-sdk",
-      "name": "Amazon Chime SDK",
-      "category": "Business Applications",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
-      "ansibleBuilds": [],
-      "nativeTypes": []
-    },
-    {
       "id": "amazon-chime-sdk-identity",
       "name": "Amazon Chime SDK Identity",
       "category": "other",
-      "coverage": "unmapped",
+      "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Chime::AppInstance",
+        "AWS::Chime::AppInstanceBot",
+        "AWS::Chime::AppInstanceUser"
+      ]
     },
     {
       "id": "amazon-chime-sdk-media-pipelines",
@@ -728,15 +982,25 @@
         "res_aws_chimesdkmediapipelines_media_insights_pipeline_configuration"
       ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Chime::MediaInsightsPipelineConfiguration",
+        "AWS::Chime::MediaPipelineKinesisVideoStreamPool"
+      ]
     },
     {
       "id": "amazon-chime-sdk-meetings",
       "name": "Amazon Chime SDK Meetings",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_chime_meeting_inspect",
+          "description": "Read-only dedicated-namespace GetMeeting metadata with exact owner/control/media region checks. Omits external IDs, media URLs and attendee/token data from saved reports. No meeting creation, joining, calls or migration execution."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_chime_meeting_inspect"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -744,11 +1008,14 @@
       "id": "amazon-chime-sdk-messaging",
       "name": "Amazon Chime SDK Messaging",
       "category": "other",
-      "coverage": "unmapped",
+      "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Chime::Channel",
+        "AWS::Chime::ChannelFlow"
+      ]
     },
     {
       "id": "amazon-chime-sdk-voice",
@@ -760,16 +1027,31 @@
         "res_aws_chimesdkvoice_global_settings",
         "res_aws_chimesdkvoice_sip_media_application",
         "res_aws_chimesdkvoice_sip_rule",
-        "res_aws_chimesdkvoice_voice_profile_domain"
+        "res_aws_chimesdkvoice_voice_profile_domain",
+        "res_aws_chime_voice_connector",
+        "res_aws_chime_voice_connector_group",
+        "res_aws_chime_voice_connector_logging",
+        "res_aws_chime_voice_connector_origination",
+        "res_aws_chime_voice_connector_streaming",
+        "res_aws_chime_voice_connector_termination",
+        "res_aws_chime_voice_connector_termination_credentials"
       ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Chime::SipMediaApplication",
+        "AWS::Chime::VoiceConnector"
+      ]
     },
     {
       "id": "amazon-chime-services",
       "name": "Amazon Chime Services",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "AmazonChimeServices is a published revenue-measurement service code, not an independently defined infrastructure stack. Resolve the actual usage item and capability before selecting setup or migration. Active Chime SDK resources and the retired Chime application have different lifecycles; this billing name alone establishes neither availability nor a replacement design.",
+        "reference": "https://docs.aws.amazon.com/PRM/latest/aws-prm-onboarding-guide/user-agent-included-services.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -779,7 +1061,12 @@
       "id": "amazon-chime-voice-connector-a-service-sold-by-amcs-llc",
       "name": "Amazon Chime Voice Connector a service sold by AMCS LLC",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "The AMCS LLC wording identifies the seller and invoicing arrangement for Voice Connector. Use the Chime SDK Voice capability and actual VoiceConnector resource for setup; no separate AMCS infrastructure stack is required. Review carrier, number, contract, taxes and regional usage charges separately. The retired Chime Business Calling application and restricted PSTN Audio application are distinct capabilities.",
+        "reference": "https://aws.amazon.com/service-terms/"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -789,9 +1076,28 @@
       "id": "amazon-cloud-directory",
       "name": "Amazon Cloud Directory",
       "category": "security-identity",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-28",
+        "message": "Cloud Directory is closed to new customers and reaches end of support on July 24, 2027. Existing customers with stored data can continue using directories before that deadline. Plan migration to an approved alternative such as Neptune or DynamoDB; data transfer and application API/query changes are required.",
+        "reference": "https://docs.aws.amazon.com/clouddirectory/latest/developerguide/"
+      },
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_clouddirectory_inventory",
+          "description": "Regional directory identity/state/creation metadata, optional approved names. No objects, schemas, LDAP/AD migration, directory creation/deletion or completed backup claim. Existing customer only; Terraform verifies identity."
+        },
+        {
+          "id": "aws_service_clouddirectory_schema",
+          "description": "Resolve the current applied revision, read schema JSON twice, reject observed changes and export original document plus hash/context. Application schema content requires explicit approval. No object data, schema history, target transformation or writes."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_clouddirectory_inventory",
+        "aws_service_clouddirectory_schema"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -1136,19 +1442,37 @@
       "id": "amazon-codeguru",
       "name": "Amazon CodeGuru",
       "category": "Developer Tools",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_profiler_staged",
+          "description": "New protected profiling group with agent orchestration disabled. Choose JVM/Python host or Lambda compute platform. No agent installation, resource policy, workload modification or telemetry calls. Three US commercial regions, standard TLS."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_profiler_staged",
+        "res_aws_codeguruprofiler_profiling_group",
+        "res_aws_codegurureviewer_repository_association"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::CodeGuruProfiler::ProfilingGroup",
+        "AWS::CodeGuruReviewer::RepositoryAssociation"
+      ]
     },
     {
       "id": "amazon-codeguru-profiler",
       "name": "Amazon CodeGuru Profiler",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_profiler_staged",
+          "description": "New protected profiling group with agent orchestration disabled. Choose JVM/Python host or Lambda compute platform. No agent installation, resource policy, workload modification or telemetry calls. Three US commercial regions, standard TLS."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_profiler_staged",
         "res_aws_codeguruprofiler_profiling_group"
       ],
       "ansibleBuilds": [],
@@ -1160,6 +1484,14 @@
       "id": "amazon-codeguru-reviewer",
       "name": "Amazon CodeGuru Reviewer",
       "category": "other",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-25",
+        "newDeploymentsBlocked": true,
+        "message": "CodeGuru Reviewer no longer permits NEW repository associations, even for existing customers. Existing associations may continue. This generator cannot create a new association; evaluate Q Developer or Inspector Code Security for new code analysis.",
+        "reference": "https://docs.aws.amazon.com/codeguru/latest/reviewer-ug/codeguru-reviewer-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -1174,7 +1506,14 @@
       "id": "amazon-codeguru-security",
       "name": "Amazon CodeGuru Security",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "retired",
+        "effective": "2025-11-20",
+        "checked": "2026-11-25",
+        "message": "CodeGuru Security ended November20,2025; its resources/console are no longer accessible. It cannot be a new scanning destination. CodeGuru Reviewer and Profiler are separate products with their own availability.",
+        "reference": "https://docs.aws.amazon.com/cli/latest/reference/codeguru-security/"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -1184,7 +1523,12 @@
       "id": "amazon-codewhisperer",
       "name": "Amazon CodeWhisperer",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "CodeWhisperer features moved into Amazon Q Developer. Use the approved Q Developer migration path and review subscriptions, organization settings, encryption, code references and source-code handling. In-place migration enables Q Developer features and can re-enable features previously disabled in CodeWhisperer; review those changes before migration. This coding-assistant entry is separate from Q Developer in chat applications and does not create Slack/Teams resources, buy a subscription or migrate code automatically.",
+        "reference": "https://docs.aws.amazon.com/codewhisperer/latest/userguide/whisper-legacy.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -1310,7 +1654,20 @@
       "id": "amazon-cognito-sync",
       "name": "Amazon Cognito Sync",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-25",
+        "message": "Cognito Sync is closed to new customers; the exact closure date has not been established here. Existing eligible accounts may continue. Evaluate AppSync or DynamoDB for new synchronization; Cognito User Pools and Federated Identities are separate products.",
+        "reference": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync-availability-change.html"
+      },
+      "runtimeApi": {
+        "setupService": "amazon-cognito-identity",
+        "setupEngine": "terraform",
+        "setupBlueprint": "res_aws_cognito_identity_pool",
+        "message": "Cognito Sync synchronizes per-identity application datasets for eligible existing customers. Verify prior Sync access and the existing identity-pool ID, identity IDs, regional endpoints and scoped dataset permissions before using its data APIs. The separate identity-pool setup link is only a related prerequisite form; reuse the existing pool unless a separately approved change requires a new one. Creating a user pool or identity pool does not establish Sync eligibility, migrate datasets or implement synchronization. Qualify client sync-session tokens, record sync counts, conflict resolution, pagination, deletion/tombstones, offline caches, privacy and per-user authorization. For a new application, design AppSync or DynamoDB with explicit schema/data transfer and client API changes. No identities, datasets, user records, sync sessions, notifications or migrations are created/read/written here.",
+        "reference": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sync.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -1338,9 +1695,16 @@
       "id": "amazon-comprehend-medical",
       "name": "Amazon Comprehend Medical",
       "category": "Machine Learning and AI",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_comprehendmedical_sync",
+          "description": "Five operation choices, approved local input file, explicit billable execution and retained model/results. No clinical text collected here. Synthetic test versus approved health-data handling; no diagnostic, de-identification, code accuracy or authorization guarantee. No resources or asynchronous jobs created."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_comprehendmedical_sync"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -1539,7 +1903,12 @@
       "id": "amazon-corretto",
       "name": "Amazon Corretto",
       "category": "Developer Tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Corretto is an OpenJDK distribution installed in an application host or container. Select the actual EC2, container or Lambda workflow for hosting, then qualify the JDK release, operating system, CPU architecture, application compatibility and update/support lifecycle. Corretto is provided at no cost; hosting, operations and other licenses still need their own TCO inputs. This entry does not install Java, upload code or create a cloud resource.",
+        "reference": "https://docs.aws.amazon.com/corretto/"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -1663,6 +2032,13 @@
       "id": "amazon-devops-guru",
       "name": "Amazon DevOps Guru",
       "category": "Machine Learning and AI",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-10-29",
+        "checked": "2026-11-25",
+        "message": "DevOps Guru closed to new customers on October29,2026 and ends support September30,2027. Verify preexisting account access. Plan export of required insights and transition to CloudWatch/DevOps Agent before shutdown; do not select it as a new migration destination.",
+        "reference": "https://docs.aws.amazon.com/devops-guru/latest/userguide/devops-guru-end-of-support.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -2066,7 +2442,12 @@
       "id": "amazon-ec2-optimize-cpu-license-included-third-party-fees",
       "name": "Amazon EC2 Optimize CPU License Included Third Party Fees",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "This is a licensing billing line for supported EC2 license-included CPU configurations. Configure the actual EC2 workload separately and use the current edition, active-vCPU hours, purchasing option and account eligibility when costing it. Keep the instance baseline and license component separate; do not add a separate license charge to a rate that already includes it. Changing active vCPUs does not resize the instance memory, storage or network specifications. This entry creates no instance or license entitlement and changes no TCO rate automatically.",
+        "reference": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/optimize-cpu.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -2115,7 +2496,7 @@
       "dedicatedPaths": [
         {
           "id": "aws_service_ebs",
-          "description": "Create a gp3 data volume in an existing subnet’s Availability Zone, optionally attaching it to an existing EC2 instance."
+          "description": "Create an empty gp3 data volume or restore one owned regional snapshot, optionally attaching the new volume to an existing EC2 instance."
         }
       ],
       "terraformBuilds": [
@@ -2202,11 +2583,16 @@
         {
           "id": "aws_service_ecs_application",
           "description": "Create a cluster, Linux Fargate task definition, application logs and replicated service from a digest-pinned container image."
+        },
+        {
+          "id": "aws_service_ecs_cpu_scaling",
+          "description": "New owned scalable target and CPU policy, staged suspended or explicitly active. Registration can adjust task count to bounds even while suspended; current desired count must already fit. No existing target takeover or service/task-definition rewrite."
         }
       ],
       "terraformBuilds": [
         "aws_service_ecs",
         "aws_service_ecs_application",
+        "aws_service_ecs_cpu_scaling",
         "res_aws_ecs_account_setting_default",
         "res_aws_ecs_capacity_provider",
         "res_aws_ecs_cluster",
@@ -2612,18 +2998,28 @@
     {
       "id": "amazon-eventbridgev2",
       "name": "Amazon EventBridgeV2",
-      "category": "other",
-      "coverage": "unmapped",
+      "category": "integration-messaging",
+      "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::EventsV2::EventBus",
+        "AWS::EventsV2::Subscriber",
+        "AWS::EventsV2::EventSource",
+        "AWS::EventsV2::ResourcePolicy"
+      ]
     },
     {
       "id": "amazon-evs-license-included-fees",
       "name": "Amazon EVS License Included Fees",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "This catalog fee label does not grant a VCF license or create an EVS environment. The documented Amazon EVS model uses a portable VMware Cloud Foundation subscription brought to AWS (BYOS); verify the actual offering, entitlement and contract with the licensing owner. Price EVS infrastructure and VCF subscription obligations separately from the actual quote, avoiding duplicate license charges. Select the actual EVS workflow for infrastructure setup; this entry purchases nothing and changes no TCO rate.",
+        "reference": "https://docs.aws.amazon.com/evs/latest/userguide/vcf-license-mgmt.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -2702,6 +3098,13 @@
       "id": "amazon-fraud-detector",
       "name": "Amazon Fraud Detector",
       "category": "Machine Learning and AI",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-25",
+        "message": "Fraud Detector is closed to new customers. Verify existing account access before planning additional resources; evaluate the documented SageMaker/AutoGluon or WAF use-case alternatives and migration of retained event data.",
+        "reference": "https://docs.aws.amazon.com/frauddetector/latest/ug/frauddetector-availability-change.html"
+      },
       "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -2835,9 +3238,15 @@
       "id": "amazon-gamelift",
       "name": "Amazon GameLift",
       "category": "Game Tech",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_gamelift_queue",
+          "description": "New queue for 1–5 existing owned ACTIVE managed EC2 fleets, with explicit allowed home regions, latency cap and an existing encrypted SNS topic. No fleets, builds, player records, placements, subscriptions or Streams resources are created. Terraform checks identity; run the reviewed SDK program separately."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_gamelift_queue",
         "res_aws_gamelift_alias",
         "res_aws_gamelift_build",
         "res_aws_gamelift_fleet",
@@ -2864,21 +3273,50 @@
       "id": "amazon-gamelift-servers",
       "name": "Amazon GameLift Servers",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "setupAliasOf": "amazon-gamelift",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_gamelift_queue",
+          "description": "New queue for 1–5 existing owned ACTIVE managed EC2 fleets, with explicit allowed home regions, latency cap and an existing encrypted SNS topic. No fleets, builds, player records, placements, subscriptions or Streams resources are created. Terraform checks identity; run the reviewed SDK program separately."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_gamelift_queue",
+        "res_aws_gamelift_alias",
+        "res_aws_gamelift_build",
+        "res_aws_gamelift_fleet",
+        "res_aws_gamelift_game_server_group",
+        "res_aws_gamelift_game_session_queue",
+        "res_aws_gamelift_script"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::GameLift::Alias",
+        "AWS::GameLift::Build",
+        "AWS::GameLift::ContainerFleet",
+        "AWS::GameLift::ContainerGroupDefinition",
+        "AWS::GameLift::Fleet",
+        "AWS::GameLift::GameServerGroup",
+        "AWS::GameLift::GameSessionQueue",
+        "AWS::GameLift::Location",
+        "AWS::GameLift::MatchmakingConfiguration",
+        "AWS::GameLift::MatchmakingRuleSet",
+        "AWS::GameLift::Script"
+      ]
     },
     {
       "id": "amazon-gamelift-streams",
       "name": "Amazon GameLift Streams",
       "category": "other",
-      "coverage": "unmapped",
+      "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::GameLiftStreams::Application",
+        "AWS::GameLiftStreams::StreamGroup"
+      ]
     },
     {
       "id": "taxonomy:gamesparks",
@@ -2894,9 +3332,19 @@
       "id": "amazon-glacier",
       "name": "Amazon Glacier",
       "category": "storage",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-29",
+        "message": "The original Amazon Glacier vault service and 2012 REST API are closed to new customers; the exact closure date has not been established here. Verify existing vault-service account eligibility, not ordinary S3 access. Existing vault data remains accessible and AWS does not require migration. S3 Glacier Instant Retrieval, Flexible Retrieval and Deep Archive storage classes are separate active S3 capabilities. A vault/archive migration requires explicit inventory, retrieval, transfer, integrity, retention and cost planning; selecting a storage class does not move existing vault archives.",
+        "reference": "https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html"
+      },
+      "setupAliasOf": "s3-glacier",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_glacier_vault",
+        "res_aws_glacier_vault_lock"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -3025,11 +3473,16 @@
       "id": "amazon-interactive-video-service-realtime",
       "name": "Amazon Interactive Video Service RealTime",
       "category": "other",
-      "coverage": "unmapped",
+      "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::IVS::IngestConfiguration",
+        "AWS::IVS::PublicKey",
+        "AWS::IVS::Stage",
+        "AWS::IVS::StorageConfiguration"
+      ]
     },
     {
       "id": "amazon-ivs-chat",
@@ -3057,6 +3510,13 @@
       "id": "amazon-kendra",
       "name": "Amazon Kendra",
       "category": "Machine Learning and AI",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "Kendra closed to new customers July30,2026 after entering maintenance June30. Verify existing service access. Evaluate Bedrock Managed Knowledge Base for new search; permissions, connectors and feature gaps need explicit migration design.",
+        "reference": "https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -3098,10 +3558,15 @@
         {
           "id": "aws_service_keyspaces",
           "description": "Single-region Keyspaces table, new/existing keyspace, compound keys/static columns, capacity, recovery, optional expiry and exact application-role permissions with metadata-check code."
+        },
+        {
+          "id": "aws_service_keyspaces_cdc",
+          "description": "Capture and review existing table settings, then explicitly enable one CDC stream. Preserves table configuration; no row reads, consumer deployment, automatic retry or Terraform table adoption."
         }
       ],
       "terraformBuilds": [
         "aws_service_keyspaces",
+        "aws_service_keyspaces_cdc",
         "aws_app_nosql",
         "res_aws_keyspaces_keyspace",
         "res_aws_keyspaces_table"
@@ -3113,7 +3578,14 @@
       "id": "amazon-keyspaces-streams",
       "name": "Amazon Keyspaces Streams",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-keyspaces-for-apache-cassandra",
+        "setupEngine": "terraform",
+        "setupBlueprint": "aws_service_keyspaces_cdc",
+        "message": "Keyspaces Streams consumes CDC changes from an existing table. Open the first-stream preparation workflow to capture an approved table baseline and explicitly enable only CDC. Consumer deployment, shard processing, checkpointing, replay and initial-table extraction remain separate; this setup neither reads rows nor proves completed replication. Review immutable view type, sensitive keys/images, 24-hour retention, regional endpoints, permissions and actual capture/read/consumer charges.",
+        "reference": "https://docs.aws.amazon.com/keyspaces/latest/devguide/cdc_how-to-use.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3339,7 +3811,14 @@
       "id": "amazon-lex-model-building-service",
       "name": "Amazon Lex Model Building Service",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "retired",
+        "effective": "2025-09-15",
+        "checked": "2026-11-25",
+        "message": "Amazon Lex V1 ended support September15,2025 and its resources/console are no longer accessible. New Lex V1 bots/intents/aliases cannot be deployed. Design a reviewed migration to Lex V2; existing V1 schemas and SDK listings do not establish availability.",
+        "reference": "https://docs.aws.amazon.com/lex/latest/dg/lex-dg.pdf"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3366,7 +3845,14 @@
       "id": "amazon-lex-runtime-service",
       "name": "Amazon Lex Runtime Service",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "retired",
+        "effective": "2025-09-15",
+        "checked": "2026-11-25",
+        "message": "Amazon Lex V1 ended support September15,2025 and its resources/console are no longer accessible. New Lex V1 bots/intents/aliases cannot be deployed. Design a reviewed migration to Lex V2; existing V1 schemas and SDK listings do not establish availability.",
+        "reference": "https://docs.aws.amazon.com/lex/latest/dg/lex-dg.pdf"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3376,7 +3862,14 @@
       "id": "amazon-lex-runtime-v2",
       "name": "Amazon Lex Runtime V2",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-lex",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::Lex::BotAlias",
+        "message": "Lex V2 Runtime recognizes text/audio against an existing bot alias, locale and session. Open V2 bot-alias setup, then qualify the bot version, locale, session identity, conversation/audio logging, retention and scoped invoke permissions. Fulfillment hooks can run application actions. No conversations, audio or fulfillment calls run here; retired Lex V1 is not a compatible runtime alias.",
+        "reference": "https://docs.aws.amazon.com/lexv2/latest/APIReference/API_runtime_RecognizeText.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3442,7 +3935,12 @@
       "id": "amazon-linux",
       "name": "Amazon Linux",
       "category": "compute",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Amazon Linux is an operating system choice for a host or container. Select the actual compute workflow and an approved regional image/version/architecture, then test application dependencies, patching and the applicable security baseline. Amazon Linux 2023 is provided at no additional charge; compute, storage, network and operations remain separate costs. This entry does not launch an instance, change an existing OS or establish workload authorization.",
+        "reference": "https://docs.aws.amazon.com/linux/al2023/ug/what-is-amazon-linux.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3477,7 +3975,14 @@
       "id": "amazon-location-service-maps-v2",
       "name": "Amazon Location Service Maps V2",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-location-service",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::Location::APIKey",
+        "message": "Maps V2 calls GetTile, GetStyleDescriptor, GetStaticMap, GetSprites and GetGlyphs directly; it does not require a V1 Map resource. Authorize with scoped SigV4 credentials or an API key. Optional API-key setup opens separately: restrict actual V2 actions/resources, expiry and application origins; protect bearer keys and qualify quotas, attribution, licensing, regional availability and request charges. This entry does not create a V1 map, make map requests or implement a rendering client.",
+        "reference": "https://docs.aws.amazon.com/location/latest/APIReference/API_geomaps_GetTile.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3487,7 +3992,14 @@
       "id": "amazon-location-service-places-v2",
       "name": "Amazon Location Service Places V2",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-location-service",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::Location::APIKey",
+        "message": "Places V2 geocodes, searches and resolves places through geo-places; a V1 PlaceIndex is not the V2 prerequisite. Use scoped SigV4 credentials or an API key; the setup link is optional key management. Qualify exact V2 actions, key restrictions/expiry, region coverage and address/location-data authorization. Geocode responses persisted in customer infrastructure require IntendedUse Storage with the applicable terms and higher request rate; SingleUse is not a storage entitlement. No addresses or queries are sent here.",
+        "reference": "https://docs.aws.amazon.com/location/latest/APIReference/API_geoplaces_Geocode.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3497,7 +4009,14 @@
       "id": "amazon-location-service-routes-v2",
       "name": "Amazon Location Service Routes V2",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-location-service",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::Location::APIKey",
+        "message": "Routes V2 calculates routes, matrices and isolines, optimizes waypoints and snaps traces through geo-routes. A V1 RouteCalculator is not the V2 prerequisite. Use scoped SigV4 credentials or an API key; the setup link is optional key management. Review exact actions, expiry/origin restrictions, region/mode coverage, routing-data handling, quotas and billable request dimensions. Application routing, safety validation and permitted result storage require separate qualification; no coordinates or requests are submitted here.",
+        "reference": "https://docs.aws.amazon.com/location/latest/APIReference/API_Operations.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3579,9 +4098,22 @@
       "id": "amazon-machine-learning",
       "name": "Amazon Machine Learning",
       "category": "ai-ml",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-30",
+        "message": "The legacy Amazon Machine Learning service no longer accepts new users and is no longer updated. Verify existing legacy account access; the exact closure date has not been established here. Amazon SageMaker AI is separate, and migration requires approved data/schema, retraining or model-conversion feasibility and application validation. SageMaker account access does not establish legacy Amazon ML eligibility.",
+        "reference": "https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html"
+      },
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_legacy_ml_inventory",
+          "description": "Existing users only. Paginated DescribeMLModels metadata, each model ID once; omits names, training locations, parameters and endpoint URLs from saved reports. No training, prediction, artifact read or deployment; SageMaker migration is separate."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_legacy_ml_inventory"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -3654,6 +4186,13 @@
       "id": "amazon-managed-blockchain",
       "name": "Amazon Managed Blockchain",
       "category": "Blockchain",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-10-29",
+        "checked": "2026-11-30",
+        "message": "Amazon Managed Blockchain closed to new customers October29,2026. Existing eligible customers can continue until the detailed end-of-support notice September29,2027; verify actual account access and the transition deadline with AWS before planning changes. This covers AMB Access (Ethereum, Bitcoin, Polygon and Hyperledger Fabric) and AMB Query. Query is a separate public-chain data API, not network/node provisioning or a Fabric ledger migration. Plan application/API/data migration and validation before service shutdown; ordinary AWS account access does not establish AMB eligibility.",
+        "reference": "https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-end-of-support.html"
+      },
       "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -3668,9 +4207,23 @@
       "id": "amazon-managed-blockchain-query",
       "name": "Amazon Managed Blockchain Query",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-10-29",
+        "checked": "2026-11-30",
+        "message": "Amazon Managed Blockchain closed to new customers October29,2026. Existing eligible customers can continue until the detailed end-of-support notice September29,2027; verify actual account access and the transition deadline with AWS before planning changes. This covers AMB Access (Ethereum, Bitcoin, Polygon and Hyperledger Fabric) and AMB Query. Query is a separate public-chain data API, not network/node provisioning or a Fabric ledger migration. Plan application/API/data migration and validation before service shutdown; ordinary AWS account access does not establish AMB eligibility.",
+        "reference": "https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-end-of-support.html"
+      },
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_blockchain_query_balance",
+          "description": "Existing AMB Query customers only. Read one Ethereum Mainnet native balance at current or explicit historical time; preserve raw integer/timestamp provenance. No blockchain transactions, fund transfers, node deployment or complete migration."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_blockchain_query_balance"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -3831,7 +4384,14 @@
       "id": "amazon-mobile-analytics",
       "name": "Amazon Mobile Analytics",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "retired",
+        "effective": "2018-04-30",
+        "checked": "2026-11-29",
+        "message": "Amazon Mobile Analytics was discontinued April30,2018 and cannot be selected for a new deployment. Its historical documentation points to Pinpoint, but Pinpoint engagement and analytics also ended October30,2026. Design a separately reviewed current analytics ingestion/storage/reporting solution with explicit consent, identity, retention and application migration; do not provision either retired analytics service. AWS End User Messaging delivery APIs are separate from retired Pinpoint engagement analytics.",
+        "reference": "https://docs.aws.amazon.com/mobileanalytics/"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -3841,6 +4401,13 @@
       "id": "amazon-monitron",
       "name": "Amazon Monitron",
       "category": "Machine Learning and AI",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2024-10-31",
+        "checked": "2026-11-25",
+        "message": "Monitron is closed to new customers. Existing-customer qualification depended on a commissioned sensor in the preceding30days; verify the actual eligible account and device/service support. Do not infer current hardware sales from the historical catalog.",
+        "reference": "https://aws.amazon.com/blogs/machine-learning/maintain-access-and-consider-alternatives-for-amazon-monitron/"
+      },
       "coverage": "unmapped",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -4099,7 +4666,14 @@
       "id": "amazon-personalize-events",
       "name": "Amazon Personalize Events",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-personalize",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::Personalize::EventTracker",
+        "message": "Personalize Events ingests interaction, user, item and action data into existing Personalize resources. Open event-tracker setup separately from runtime ingestion. Qualify consent/privacy, dataset/schema ownership, tracking identifiers, timestamps, duplicate handling and scoped write permissions before sending events; no events or user records are sent by this entry.",
+        "reference": "https://docs.aws.amazon.com/personalize/latest/dg/API_Operations_Amazon_Personalize_Events.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -4109,7 +4683,12 @@
       "id": "amazon-personalize-runtime",
       "name": "Amazon Personalize Runtime",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-personalize",
+        "message": "Personalize Runtime requests recommendations or personalized rankings from existing prepared resources. Dataset/solution preparation belongs to Personalize setup; campaign/recommender creation and a production inference client still require their own qualified workflows. User identifiers, context, recommendation output and inference charges need explicit data-handling and access approval. Runtime access does not create another dataset group.",
+        "reference": "https://docs.aws.amazon.com/personalize/latest/dg/API_Operations_Amazon_Personalize_Runtime.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -4208,9 +4787,16 @@
       "id": "amazon-polly",
       "name": "Amazon Polly",
       "category": "Machine Learning and AI",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_polly_speech",
+          "description": "Standard/neural US English built-in voices; plain text or a bounded SSML subset; MP3, Ogg Vorbis or PCM output. Voice compatibility preflight, explicit billable command and audio/hash receipt. No payload is collected here or sent by Terraform. No custom voice, lexicon, streaming or S3 task setup."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_polly_speech"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -4528,7 +5114,12 @@
       "id": "amazon-rds-optimize-cpu-license-included-third-party-fees",
       "name": "Amazon RDS Optimize CPU License Included Third Party Fees",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "This is a licensing cost entry for supported RDS CPU configurations, not a separate database service. Select the actual RDS SQL Server workflow and verify the current edition, licensing model, supported instance class, core/thread options and edition minimums. Reconcile the compute and license components against the quote or invoice so an included license is not counted twice. This entry creates no DB instance, changes no processor features and inserts no assumed license rate into TCO.",
+        "reference": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.OptimizeCPU.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -4559,9 +5150,15 @@
       "id": "amazon-recycle-bin",
       "name": "Amazon Recycle Bin",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_rbin_retention",
+          "description": "Tag-scoped recovery retention or explicitly approved locked regional protection. Applies to future deletions, retains billable data, and does not create a backup or run deletion/restore tests."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_rbin_retention",
         "res_aws_rbin_rule"
       ],
       "ansibleBuilds": [],
@@ -5136,7 +5733,14 @@
       "id": "amazon-sagemaker-edge-manager",
       "name": "Amazon Sagemaker Edge Manager",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "retired",
+        "effective": "2024-04-26",
+        "checked": "2026-11-25",
+        "message": "SageMaker Edge Manager ended April26,2024; edge packaging, devices and device fleets cannot be managed through the retired APIs. Related S3/IoT/IAM resources may still exist and incur charges; no automatic deletion is authorized. Other SageMaker features are separate.",
+        "reference": "https://docs.aws.amazon.com/sagemaker/latest/dg/edge-eol.html"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -5146,7 +5750,14 @@
       "id": "amazon-sagemaker-feature-store-runtime",
       "name": "Amazon SageMaker Feature Store Runtime",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazon-sagemaker-ai",
+        "setupEngine": "terraform",
+        "setupBlueprint": "res_aws_sagemaker_feature_group",
+        "message": "Feature Store Runtime reads, writes and deletes records in an existing feature group. Open feature-group setup for online/offline storage, identifiers and access configuration. Record mutations, event-time ordering, consistency, TTL/deletion behavior and sensitive feature handling need a separately authorized data client. This navigation does not provision another model endpoint or claim complete data ingestion.",
+        "reference": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Operations_Amazon_SageMaker_Feature_Store_Runtime.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -5156,6 +5767,13 @@
       "id": "amazon-sagemaker-geospatial-capabilities",
       "name": "Amazon SageMaker geospatial capabilities",
       "category": "other",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "This SageMaker AI feature is closed to new customers as of July30,2026. Verify prior account access to the specific feature, not merely an existing SageMaker account. The notice covers Ground Truth, Augmented AI, Studio Lab, Model Monitor, Clarify, Debugger, Role Manager, Geospatial and Profiler. Other SageMaker features remain available. Human-review data additionally requires approved workforce access and data handling; eligibility is not authorization to disclose records.",
+        "reference": "https://aws.amazon.com/sagemaker/ai/features/"
+      },
       "coverage": "unmapped",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -5166,6 +5784,13 @@
       "id": "taxonomy:sagemakergroundtruth",
       "name": "Amazon SageMaker Ground Truth",
       "category": "Machine Learning and AI",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "This SageMaker AI feature is closed to new customers as of July30,2026. Verify prior account access to the specific feature, not merely an existing SageMaker account. The notice covers Ground Truth, Augmented AI, Studio Lab, Model Monitor, Clarify, Debugger, Role Manager, Geospatial and Profiler. Other SageMaker features remain available. Human-review data additionally requires approved workforce access and data handling; eligibility is not authorization to disclose records.",
+        "reference": "https://aws.amazon.com/sagemaker/ai/features/"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -5457,9 +6082,15 @@
       "id": "amazon-simple-workflow-service",
       "name": "Amazon Simple Workflow Service",
       "category": "Application Integration",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_swf_domain",
+          "description": "New named workflow boundary with explicit completed-history retention. No workflow/activity registration, workers, task polling, executions or data transfer. Commercial/GovCloud FIPS control endpoints."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_swf_domain",
         "res_aws_swf_domain"
       ],
       "ansibleBuilds": [],
@@ -5995,6 +6626,13 @@
       "id": "amazon-workspaces-secure-browser",
       "name": "Amazon WorkSpaces Secure Browser",
       "category": "End User Computing",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-10-29",
+        "checked": "2026-11-25",
+        "message": "WorkSpaces Secure Browser closed to new customers October29,2026. Existing customers can continue. Evaluate WorkSpaces Applications with an approved managed Chrome image and separately designed SSO, policies and audit logging for new deployments.",
+        "reference": "https://docs.aws.amazon.com/workspaces-web/latest/adminguide/workspaces-secure-browser-maintenance-mode.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -6047,7 +6685,14 @@
       "id": "amazonapigatewaymanagementapi",
       "name": "AmazonApiGatewayManagementApi",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "amazonapigatewayv2",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::ApiGatewayV2::Api",
+        "message": "API Gateway Management API operates on existing WebSocket connections: GetConnection reads metadata, PostToConnection sends data, and DeleteConnection disconnects a client. Open API Gateway V2 setup only as a related prerequisite; explicitly choose WEBSOCKET, not HTTP or a REST API. Reuse the existing API and deployed stage unless a separate approved change requires new infrastructure. The callback endpoint is HTTPS for the actual API/stage, with custom-domain mappings handled explicitly; it is not the client wss URL or a generic regional management endpoint. Sign requests with SigV4 and scope execute-api:ManageConnections to the approved API, stage and connection operations. Qualify authenticated connection ownership, connection registry expiry, payload limits, GoneException cleanup, throttling/backpressure, delivery/idempotency behavior and sensitive payload handling. Connection existence does not prove end-user authorization. This setup link sends no data, disconnects nobody, creates no connections and does not implement a callback client or migration.",
+        "reference": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-how-to-call-websocket-api-connections.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -6149,9 +6794,15 @@
       "id": "application-auto-scaling",
       "name": "Application Auto Scaling",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_ecs_cpu_scaling",
+          "description": "New owned scalable target and CPU policy, staged suspended or explicitly active. Registration can adjust task count to bounds even while suspended; current desired count must already fit. No existing target takeover or service/task-definition rewrite."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_ecs_cpu_scaling",
         "res_aws_appautoscaling_policy",
         "res_aws_appautoscaling_scheduled_action",
         "res_aws_appautoscaling_target"
@@ -6186,9 +6837,15 @@
       "id": "arc-region-switch",
       "name": "ARC - Region switch",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_arc_region_asg_plan",
+          "description": "Two existing same-account launch-template ASGs with modern target groups. Each activation workflow requires manual approval then increases capacity and waits for target health. No automatic execution, traffic/database step, new IAM role or workload migration. Plan control metadata is handled in us-east-1."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_arc_region_asg_plan",
         "res_aws_arcregionswitch_plan"
       ],
       "ansibleBuilds": [],
@@ -6223,7 +6880,7 @@
     {
       "id": "aws-agent-registry",
       "name": "AWS Agent Registry",
-      "category": "other",
+      "category": "ai-ml",
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -6232,7 +6889,8 @@
       "ansibleBuilds": [],
       "nativeTypes": [
         "AWS::AgentRegistry::Registry",
-        "AWS::AgentRegistry::RegistryRecord"
+        "AWS::AgentRegistry::RegistryRecord",
+        "AWS::AgentRegistry::Publisher"
       ]
     },
     {
@@ -6485,6 +7143,13 @@
       "id": "aws-application-discovery-service",
       "name": "AWS Application Discovery Service",
       "category": "Migration and Transfer",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-25",
+        "message": "Application Discovery Service is closed to new customers. Existing accounts may complete discovery projects; evaluate AWS Transform for new discovery/migration planning. Eligibility does not authorize collecting or transferring inventory.",
+        "reference": "https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html"
+      },
       "coverage": "unmapped",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -6558,9 +7223,15 @@
       "id": "aws-arc-zonal-shift",
       "name": "AWS ARC - Zonal Shift",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_arc_zonal_shift",
+          "description": "Capture existing eligibility/topology, then explicitly confirm one temporary zonal shift. No load-balancer attribute changes, autoshift enablement, cancel/extend or automatic execution. Expiry permits traffic to return."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_arc_zonal_shift",
         "res_aws_arczonalshift_autoshift_observer_notification_status",
         "res_aws_arczonalshift_zonal_autoshift_configuration"
       ],
@@ -6584,6 +7255,13 @@
       "id": "aws-audit-manager",
       "name": "AWS Audit Manager",
       "category": "Security, Identity, and Compliance",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-04-30",
+        "checked": "2026-11-25",
+        "message": "Audit Manager cannot be set up in new accounts or additional regions. Verify this exact account/region was already enabled. Existing organization deployments have distinct member-account rules; an existing single-account setup cannot expand into an organization. Config conformance packs are an alternative, not a complete audit-evidence replacement.",
+        "reference": "https://docs.aws.amazon.com/audit-manager/latest/userguide/audit-manager-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -6606,9 +7284,20 @@
       "id": "taxonomy:autoscaling",
       "name": "AWS Auto Scaling",
       "category": "Management and Governance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_autoscaling",
+          "description": "Scale a pinned existing launch-template version across VPC subnets, optionally with load-balancer health checks and CPU target tracking."
+        },
+        {
+          "id": "aws_service_ecs_cpu_scaling",
+          "description": "New owned scalable target and CPU policy, staged suspended or explicitly active. Registration can adjust task count to bounds even while suspended; current desired count must already fit. No existing target takeover or service/task-definition rewrite."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_autoscaling",
+        "aws_service_ecs_cpu_scaling",
         "res_aws_appautoscaling_policy",
         "res_aws_appautoscaling_scheduled_action",
         "res_aws_appautoscaling_target",
@@ -6867,7 +7556,12 @@
       "id": "aws-business-support",
       "name": "AWS Business Support+",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "Business Support+ is a support-plan subscription, not an infrastructure deployment. Have the authorized account or procurement owner confirm the actual offering, contract, account coverage and API entitlements, and enter the quoted support charges in TCO. This entry does not buy or change a plan, open cases or grant workload authorization.",
+        "reference": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -6905,9 +7599,16 @@
       "id": "aws-certificate-manager-private-certificate-authority",
       "name": "AWS Certificate Manager Private Certificate Authority",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "setupAliasOf": "aws-private-certificate-authority",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_privateca_subordinate",
+          "description": "New hardware-protected subordinate key/CSR with OCSP configuration, awaiting enterprise parent signature. Monthly CA charges start at creation. No new root trust, automatic activation or issuance grants."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_privateca_subordinate",
         "res_aws_acmpca_certificate",
         "res_aws_acmpca_certificate_authority",
         "res_aws_acmpca_certificate_authority_certificate",
@@ -6926,11 +7627,19 @@
       "id": "taxonomy:chatbot",
       "name": "AWS Chatbot",
       "category": "Management and Governance",
-      "coverage": "unmapped",
+      "setupAliasOf": "amazon-q-developer-in-chat-applications",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_chatbot_slack_channel_configuration",
+        "res_aws_chatbot_teams_channel_configuration"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Chatbot::CustomAction",
+        "AWS::Chatbot::MicrosoftTeamsChannelConfiguration",
+        "AWS::Chatbot::SlackChannelConfiguration"
+      ]
     },
     {
       "id": "aws-clean-rooms",
@@ -6974,7 +7683,12 @@
       "id": "taxonomy:cli",
       "name": "AWS CLI",
       "category": "Developer Tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use an approved AWS CLI installation to run the commands exported by the selected service. Choose the service you are building or migrating to configure its resources; this entry does not create infrastructure.",
+        "reference": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7011,7 +7725,12 @@
       "id": "aws-cloud-development-kit-aws-cdk",
       "name": "AWS Cloud Development Kit (AWS CDK)",
       "category": "Developer Tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "AWS CDK is an infrastructure development framework that synthesizes CloudFormation templates. Select the actual service workflow for its resources, and use the approved CDK language/version and deployment environment. Review synthesized templates, bootstrap roles/assets and deployment permissions with the IaC owner. This entry installs nothing, bootstraps no account and deploys no stack.",
+        "reference": "https://docs.aws.amazon.com/cdk/v2/guide/home.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7163,11 +7882,17 @@
       "id": "aws-cloudhsm-v2",
       "name": "AWS CloudHSM V2",
       "category": "other",
-      "coverage": "unmapped",
+      "setupAliasOf": "aws-cloudhsm",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_cloudhsm_v2_cluster",
+        "res_aws_cloudhsm_v2_hsm"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::CloudHSM::Cluster"
+      ]
     },
     {
       "id": "aws-cloudshell",
@@ -7214,7 +7939,21 @@
       "id": "aws-cloudtrail-data-service",
       "name": "AWS CloudTrail Data Service",
       "category": "other",
-      "coverage": "unmapped",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-05-31",
+        "checked": "2026-11-29",
+        "message": "CloudTrail Lake is closed to new customers. Verify actual account/organization Lake eligibility before configuring an event data store, integration channel, Lake dashboard or resource policy. Existing organization event data stores can cover new member accounts and additional regions; account-only event data stores do not extend ingestion to new member accounts. Owner confirmation must establish the applicable supported scope. CloudTrail trails, Insights and Aggregated Events remain available; eligibility is not workload authorization.",
+        "reference": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake-service-availability-change.html"
+      },
+      "runtimeApi": {
+        "setupService": "aws-cloudtrail",
+        "setupEngine": "cloudformation",
+        "setupBlueprint": "cfn:AWS::CloudTrail::Channel",
+        "message": "CloudTrail Data PutAuditEvents ingests application audit records into CloudTrail Lake through a channel. Open eligible existing-customer Lake channel setup, not an ordinary trail. Review exact channel/event-data-store owners and regions, Custom or partner source, scoped cloudtrail-data:PutAuditEvents permissions, resource policy and any required external ID, event schema/checksum/unique IDs, sensitive audit-data handling, retention and ingestion/query charges. Channel setup does not submit records or implement an ingestion client; that client must handle successful and failed entries independently. Account/organization Lake eligibility and actual workload authorization require separate verification. No audit events or external IDs are submitted here.",
+        "reference": "https://docs.aws.amazon.com/awscloudtraildata/latest/APIReference/API_PutAuditEvents.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7224,9 +7963,15 @@
       "id": "aws-codeartifact",
       "name": "AWS CodeArtifact",
       "category": "Developer Tools",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_codeartifact_repository",
+          "description": "New domain and empty repository using an existing approved customer key. No public upstreams, cross-account policy, tokens or package transfers. Standard TLS control endpoints; no FIPS or network-private hosting claim."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_codeartifact_repository",
         "res_aws_codeartifact_domain",
         "res_aws_codeartifact_domain_permissions_policy",
         "res_aws_codeartifact_repository",
@@ -7292,9 +8037,15 @@
       "id": "aws-codeconnections",
       "name": "AWS CodeConnections",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_codeconnections_pending",
+          "description": "New owned PENDING connection with modern CodeConnections ARN. Repository owner completes authorization in the AWS/provider consoles. No app install, OAuth token, repository access, pipeline trigger or IAM grants run automatically."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_codeconnections_pending",
         "res_aws_codeconnections_connection",
         "res_aws_codeconnections_host"
       ],
@@ -7369,9 +8120,18 @@
       "id": "aws-codestar-connections",
       "name": "AWS CodeStar connections",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "setupAliasOf": "aws-codeconnections",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_codeconnections_pending",
+          "description": "New owned PENDING connection with modern CodeConnections ARN. Repository owner completes authorization in the AWS/provider consoles. No app install, OAuth token, repository access, pipeline trigger or IAM grants run automatically."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_codeconnections_pending",
+        "res_aws_codeconnections_connection",
+        "res_aws_codeconnections_host",
         "res_aws_codestarconnections_connection",
         "res_aws_codestarconnections_host"
       ],
@@ -7379,7 +8139,9 @@
       "nativeTypes": [
         "AWS::CodeStarConnections::Connection",
         "AWS::CodeStarConnections::RepositoryLink",
-        "AWS::CodeStarConnections::SyncConfiguration"
+        "AWS::CodeStarConnections::SyncConfiguration",
+        "AWS::CodeConnections::Connection",
+        "AWS::CodeConnections::Host"
       ]
     },
     {
@@ -7400,7 +8162,12 @@
       "id": "aws-command-line-interface",
       "name": "AWS Command Line Interface",
       "category": "Management and Governance",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use an approved AWS CLI installation to run the commands exported by the selected service. Choose the service you are building or migrating to configure its resources; this entry does not create infrastructure.",
+        "reference": "https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7410,9 +8177,15 @@
       "id": "aws-compute-optimizer",
       "name": "AWS Compute Optimizer",
       "category": "Compute",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_computeoptimizer_ec2",
+          "description": "Resource-level recommendation preferences in an already-enrolled account. Baseline14days or paid enhanced93days. No account/organization enrollment, workload resize, instance stop or purchase. Standard TLS endpoints; no FIPS access claim."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_computeoptimizer_ec2",
         "res_aws_computeoptimizer_enrollment_status",
         "res_aws_computeoptimizer_recommendation_preferences"
       ],
@@ -7474,7 +8247,12 @@
       "id": "aws-console-mobile-application",
       "name": "AWS Console Mobile Application",
       "category": "Management and Governance",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS Console Mobile Application on a managed mobile device to access supported AWS resources. Select the actual AWS service here for its build or migration workflow; the mobile app itself is not an infrastructure resource.",
+        "reference": "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7534,9 +8312,15 @@
       "id": "taxonomy:costanomalydetection",
       "name": "AWS Cost Anomaly Detection",
       "category": "Cloud Financial Management",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_cost_anomaly_alert",
+          "description": "Existing commercial billing monitor; new protected alert subscription. Daily/weekly email or individual SNS alerts, with absolute/percentage AND/OR thresholds. No Cost Explorer enrollment, new monitor, topic-policy rewrite or spend remediation. Global us-east-1 standard HTTPS."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_cost_anomaly_alert",
         "res_aws_ce_anomaly_monitor",
         "res_aws_ce_anomaly_subscription"
       ],
@@ -7547,9 +8331,15 @@
       "id": "aws-cost-explorer",
       "name": "AWS Cost Explorer",
       "category": "Cloud Financial Management",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_cost_anomaly_alert",
+          "description": "Existing commercial billing monitor; new protected alert subscription. Daily/weekly email or individual SNS alerts, with absolute/percentage AND/OR thresholds. No Cost Explorer enrollment, new monitor, topic-policy rewrite or spend remediation. Global us-east-1 standard HTTPS."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_cost_anomaly_alert",
         "res_aws_ce_anomaly_monitor",
         "res_aws_ce_anomaly_subscription",
         "res_aws_ce_cost_allocation_tag",
@@ -7576,7 +8366,12 @@
       "id": "aws-crypto-tools",
       "name": "AWS Crypto Tools",
       "category": "security-identity",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Crypto Tools provides client libraries and command-line tooling. Select the actual key-management service when cloud keys are needed, then qualify the approved library/version and ciphertext-format compatibility in the application plan. This entry does not create an encryption service or certify a cryptographic module.",
+        "reference": "https://docs.aws.amazon.com/encryption-sdk/latest/developer-guide/introduction.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7774,7 +8569,12 @@
       "id": "aws-deep-learning-amis",
       "name": "AWS Deep Learning AMIs",
       "category": "Machine Learning and AI",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Deep Learning AMIs are machine images for EC2 hosts. Select the EC2 workflow with an approved regional AMI and compatible instance architecture, GPU/driver/framework stack and patch lifecycle. Price the actual compute, storage, networking and applicable software terms separately. This entry launches no server, changes no image and establishes no workload or cryptographic authorization.",
+        "reference": "https://docs.aws.amazon.com/dlami/latest/devguide/what-is-dlami.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -7784,7 +8584,12 @@
       "id": "aws-deep-learning-containers",
       "name": "AWS Deep Learning Containers",
       "category": "Machine Learning and AI",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Deep Learning Containers are prebuilt images used by a compatible hosting service. Select the supported EC2, ECS, EKS or SageMaker workflow, then verify the exact image digest, registry access, CPU/GPU architecture, runtime/driver compatibility and current patch/support policy. Hosting and other resource charges remain separate. This entry pulls no image, starts no training or inference and grants no model-data authorization.",
+        "reference": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deep-learning-containers.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -8537,7 +9342,12 @@
       "id": "aws-govcloud-us",
       "name": "AWS GovCloud (US)",
       "category": "security-identity",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "region",
+        "message": "GovCloud is a regional AWS offering. Select AWS, an approved GovCloud account and the appropriate region for the actual service workflow. Account access, offering availability and workload authorization still require verification.",
+        "reference": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/whatis.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -8562,9 +9372,16 @@
       "id": "aws-health",
       "name": "AWS Health",
       "category": "management-governance",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_health_report",
+          "description": "Read-only paginated event summaries to JSON/CSV/Markdown. Multiple statuses/categories; no detailed event messages, affected entities, organization aggregation or changes. Existing eligible Health API support-plan access required; Terraform only checks identity."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_health_report"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -8572,7 +9389,12 @@
       "id": "taxonomy:healthdashboard",
       "name": "AWS Health Dashboard",
       "category": "Management and Governance",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "Review events through your approved AWS Health Dashboard access. For a scripted event-summary report, select AWS Health; API access has separate support-plan requirements. This dashboard entry does not create infrastructure.",
+        "reference": "https://docs.aws.amazon.com/health/latest/ug/health-api.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -9079,6 +9901,12 @@
       "id": "aws-iot-fleetwise",
       "name": "AWS IoT FleetWise",
       "category": "Internet of Things (IoT)",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-25",
+        "message": "IoT FleetWise is closed to new customers; the exact closure date has not been established here. Verify an active eligible account. Evaluate AWS connected-mobility guidance for new solutions.",
+        "reference": "https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/iotfleetwise-availability-change.html"
+      },
       "coverage": "native-resource-types",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -9408,9 +10236,15 @@
       "id": "aws-license-manager",
       "name": "AWS License Manager",
       "category": "Management and Governance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_licensemanager_manual",
+          "description": "Owner-entered entitlements, counting units, tenancy and rules. Existing License Manager core role required. No discovery, workload association, grants, organization changes, conversion, procurement or price inference."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_licensemanager_manual",
         "res_aws_licensemanager_association",
         "res_aws_licensemanager_grant",
         "res_aws_licensemanager_grant_accepter",
@@ -9459,6 +10293,12 @@
       "id": "aws-mainframe-modernization",
       "name": "AWS Mainframe Modernization",
       "category": "Migration and Transfer",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-25",
+        "message": "Both Mainframe Modernization managed and self-managed experiences are closed to new customers; the exact closure date has not been established here. Verify eligibility for the specific existing experience. Evaluate vendor-direct offerings/AWS Transform; the old managed-to-self-managed recommendation does not establish new self-managed eligibility.",
+        "reference": "https://docs.aws.amazon.com/m2/latest/userguide/mainframe-modernization-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -9487,7 +10327,12 @@
       "id": "aws-management-console",
       "name": "AWS Management Console",
       "category": "Management and Governance",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "The console is an access path to AWS services. Use your approved account sign-in, then select the actual service in this toolkit for its build or migration workflow.",
+        "reference": "https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/what-is.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -9597,6 +10442,13 @@
       "id": "aws-migration-hub",
       "name": "AWS Migration Hub",
       "category": "Migration and Transfer",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-25",
+        "message": "Migration Hub is closed to new customers. Existing customers can finish ongoing projects; evaluate AWS Transform for new migration planning. Do not assume catalog/API presence grants new service access.",
+        "reference": "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      },
       "coverage": "unmapped",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -9617,6 +10469,13 @@
       "id": "aws-migration-hub-orchestrator",
       "name": "AWS Migration Hub Orchestrator",
       "category": "other",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-25",
+        "message": "Migration Hub, including Orchestrator, is closed to new customers. Verify the existing account project and service access; evaluate AWS Transform for new migration orchestration.",
+        "reference": "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      },
       "coverage": "unmapped",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -9920,7 +10779,12 @@
       "id": "taxonomy:personalhealthdashboard",
       "name": "AWS Personal Health Dashboard",
       "category": "Management and Governance",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "Review account-specific notices through your approved AWS Health Dashboard access. Select AWS Health for the scripted event-summary report after verifying API entitlement. No dashboard resource or support subscription is created here.",
+        "reference": "https://docs.aws.amazon.com/health/latest/ug/health-api.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -9930,9 +10794,21 @@
       "id": "aws-price-list-service",
       "name": "AWS Price List Service",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_pricelist_ec2",
+          "description": "Published USD On-Demand list pricing for one shared Linux instance with no preinstalled paid software. CPU and RAM are included together. US-East1 pricing API, four US commercial workload regions; no purchase, deployment, reservation or TCO overwrite."
+        },
+        {
+          "id": "aws_service_pricelist_ebs_gp3",
+          "description": "Separate published monthly USD rates for single-AZ regional gp3 capacity and extra performance. Preserves vendor units and normalizes GiB/s to MiB/s. Pricing endpoint US-East1; no inventory upload or TCO overwrite."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_pricelist_ec2",
+        "aws_service_pricelist_ebs_gp3"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -9970,9 +10846,15 @@
       "id": "aws-private-certificate-authority",
       "name": "AWS Private Certificate Authority",
       "category": "Security, Identity, and Compliance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_privateca_subordinate",
+          "description": "New hardware-protected subordinate key/CSR with OCSP configuration, awaiting enterprise parent signature. Monthly CA charges start at creation. No new root trust, automatic activation or issuance grants."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_privateca_subordinate",
         "res_aws_acmpca_certificate",
         "res_aws_acmpca_certificate_authority",
         "res_aws_acmpca_certificate_authority_certificate",
@@ -10106,9 +10988,15 @@
       "id": "aws-resource-access-manager",
       "name": "AWS Resource Access Manager",
       "category": "Security, Identity, and Compliance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_ram_private_subnet",
+          "description": "New protected RAM share of one existing nondefault private subnet. Stage without a recipient or grant one approved account in the same organization. No organization onboarding, subnet creation or workload launches. Four US commercial regions, standard TLS."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_ram_private_subnet",
         "res_aws_ram_permission",
         "res_aws_ram_principal_association",
         "res_aws_ram_resource_association",
@@ -10127,9 +11015,15 @@
       "id": "aws-resource-explorer",
       "name": "AWS Resource Explorer",
       "category": "Management and Governance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_resource_explorer_local",
+          "description": "New regional LOCAL index and nondefault filtered view. Indexing collects broader regional metadata than the view exposes and may create an account service-linked role. Existing indexes/aggregators require a separate workflow."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_resource_explorer_local",
         "res_aws_resourceexplorer2_index",
         "res_aws_resourceexplorer2_view"
       ],
@@ -10160,9 +11054,15 @@
       "id": "taxonomy:resourcegroupstageditor",
       "name": "AWS Resource Groups & Tag Editor",
       "category": "Management and Governance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_tagging_report",
+          "description": "Deduplicated GetResources metadata to JSON/CSV/Markdown. Save keys only or explicitly approved tag values. Tagged/previously tagged resources only; no complete-estate, sizing or pricing inference. No tagging, compliance-report jobs or resource changes."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_tagging_report",
         "res_aws_resourcegroups_group",
         "res_aws_resourcegroups_resource"
       ],
@@ -10173,9 +11073,16 @@
       "id": "aws-resource-groups-tagging-api",
       "name": "AWS Resource Groups Tagging API",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_tagging_report",
+          "description": "Deduplicated GetResources metadata to JSON/CSV/Markdown. Save keys only or explicitly approved tag values. Tagged/previously tagged resources only; no complete-estate, sizing or pricing inference. No tagging, compliance-report jobs or resource changes."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_tagging_report"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -10207,31 +11114,89 @@
       "id": "aws-route-53-application-recovery-controller",
       "name": "AWS Route 53 Application Recovery Controller",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "setupAliasOf": "amazon-application-recovery-controller-arc",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_arc_region_asg_plan",
+          "description": "Two existing same-account launch-template ASGs with modern target groups. Each activation workflow requires manual approval then increases capacity and waits for target health. No automatic execution, traffic/database step, new IAM role or workload migration. Plan control metadata is handled in us-east-1."
+        },
+        {
+          "id": "aws_service_arc_zonal_shift",
+          "description": "Capture existing eligibility/topology, then explicitly confirm one temporary zonal shift. No load-balancer attribute changes, autoshift enablement, cancel/extend or automatic execution. Expiry permits traffic to return."
+        },
+        {
+          "id": "aws_service_arc_routing_foundation",
+          "description": "New dedicated control panel, two routing controls, an at-most-one safety rule and matching Route53 health checks. No automatic DNS or state updates. Export includes a separately confirmed maintenance pair-switch client after bootstrap and both safeguards."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_arc_region_asg_plan",
+        "res_aws_arcregionswitch_plan",
+        "aws_service_arc_zonal_shift",
+        "res_aws_arczonalshift_autoshift_observer_notification_status",
+        "res_aws_arczonalshift_zonal_autoshift_configuration",
+        "aws_service_arc_routing_foundation",
+        "res_aws_route53recoverycontrolconfig_cluster",
+        "res_aws_route53recoverycontrolconfig_control_panel",
+        "res_aws_route53recoverycontrolconfig_routing_control",
+        "res_aws_route53recoverycontrolconfig_safety_rule",
+        "res_aws_route53recoveryreadiness_cell",
+        "res_aws_route53recoveryreadiness_readiness_check",
+        "res_aws_route53recoveryreadiness_recovery_group",
+        "res_aws_route53recoveryreadiness_resource_set"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::ARCRegionSwitch::Plan",
+        "AWS::ARCZonalShift::AutoshiftObserverNotificationStatus",
+        "AWS::ARCZonalShift::ZonalAutoshiftConfiguration",
+        "AWS::Route53RecoveryControl::Cluster",
+        "AWS::Route53RecoveryControl::ControlPanel",
+        "AWS::Route53RecoveryControl::RoutingControl",
+        "AWS::Route53RecoveryControl::SafetyRule",
+        "AWS::Route53RecoveryReadiness::Cell",
+        "AWS::Route53RecoveryReadiness::ReadinessCheck",
+        "AWS::Route53RecoveryReadiness::RecoveryGroup",
+        "AWS::Route53RecoveryReadiness::ResourceSet"
+      ]
     },
     {
       "id": "aws-route53-recovery-control-config",
       "name": "AWS Route53 Recovery Control Config",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_arc_routing_foundation",
+          "description": "New dedicated control panel, two routing controls, an at-most-one safety rule and matching Route53 health checks. No automatic DNS or state updates. Export includes a separately confirmed maintenance pair-switch client after bootstrap and both safeguards."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_arc_routing_foundation",
         "res_aws_route53recoverycontrolconfig_cluster",
         "res_aws_route53recoverycontrolconfig_control_panel",
         "res_aws_route53recoverycontrolconfig_routing_control",
         "res_aws_route53recoverycontrolconfig_safety_rule"
       ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::Route53RecoveryControl::Cluster",
+        "AWS::Route53RecoveryControl::ControlPanel",
+        "AWS::Route53RecoveryControl::RoutingControl",
+        "AWS::Route53RecoveryControl::SafetyRule"
+      ]
     },
     {
       "id": "aws-route53-recovery-readiness",
       "name": "AWS Route53 Recovery Readiness",
       "category": "other",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-25",
+        "message": "ARC readiness checks are closed to new customers; the exact closure date has not been established here. Verify existing readiness access. ARC Region switch, routing controls and zonal shift/autoshift remain separate active capabilities.",
+        "reference": "https://docs.aws.amazon.com/r53recovery/latest/dg/arc-readiness-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -10307,7 +11272,12 @@
       "id": "aws-sdk-for-net",
       "name": "AWS SDK for .NET",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for .NET version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10317,7 +11287,12 @@
       "id": "aws-sdk-for-c",
       "name": "AWS SDK for C++",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "This entry is the AWS SDK for C++ client library. Choose the actual AWS service for cloud resources and integrate the approved SDK release with a compatible compiler, operating system, architecture and TLS/cryptographic dependencies. Review credential handling and supported APIs in the application. This entry installs no library, collects no access key and creates no independent SDK service.",
+        "reference": "https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10327,7 +11302,12 @@
       "id": "aws-sdk-for-go",
       "name": "AWS SDK for Go",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Go version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10337,7 +11317,12 @@
       "id": "aws-sdk-for-java",
       "name": "AWS SDK for Java",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Java version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10347,7 +11332,12 @@
       "id": "aws-sdk-for-javascript",
       "name": "AWS SDK for JavaScript",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for JavaScript version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10357,7 +11347,12 @@
       "id": "aws-sdk-for-kotlin",
       "name": "AWS SDK for Kotlin",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Kotlin version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10367,7 +11362,12 @@
       "id": "aws-sdk-for-php",
       "name": "AWS SDK for PHP",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for PHP version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10377,7 +11377,12 @@
       "id": "aws-sdk-for-python-boto3",
       "name": "AWS SDK for Python (Boto3)",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Python (Boto3) version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10387,7 +11392,12 @@
       "id": "aws-sdk-for-ruby",
       "name": "AWS SDK for Ruby",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Ruby version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10397,7 +11407,12 @@
       "id": "taxonomy:sdks",
       "name": "AWS SDKs",
       "category": "Developer Tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Select the approved AWS SDK for the application language and supported runtime, then choose the actual service for its infrastructure setup. Qualify SDK version, authentication, endpoint/region and permissions. This SDK umbrella is not a separate cloud deployment or a cryptographic validation.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10508,9 +11523,16 @@
       "id": "aws-security-incident-response",
       "name": "AWS Security Incident Response",
       "category": "security-identity",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_securityir_memberships",
+          "description": "Paginated membership IDs, owner accounts, home regions and status only. No membership purchase/cancellation, case investigation, contacts, attachments, role changes or incident-response readiness certification. Terraform checks caller identity only."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_securityir_memberships"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -10545,7 +11567,12 @@
       "id": "aws-serverless-application-model",
       "name": "AWS Serverless Application Model",
       "category": "compute",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "AWS SAM supplies a serverless template model and CLI. Select the actual Lambda, API or event-service workflow, then review the SAM template, transformed CloudFormation, artifacts, runtime, permissions and data handling in the approved development environment. This entry does not install the CLI, bootstrap an application, deploy a stack or invoke a function.",
+        "reference": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -10569,9 +11596,15 @@
       "id": "aws-service-catalog",
       "name": "AWS Service Catalog",
       "category": "Management and Governance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_catalog_portfolio",
+          "description": "New owned portfolio, one existing owned CloudFormation product and an existing launch role. Stage without consumer association, or explicitly grant one existing consumer role after the launch constraint. No product provision, IAM creation or account/organization sharing."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_catalog_portfolio",
         "res_aws_servicecatalog_budget_resource_association",
         "res_aws_servicecatalog_constraint",
         "res_aws_servicecatalog_organizations_access",
@@ -10610,6 +11643,13 @@
       "id": "aws-service-catalog-app-registry",
       "name": "AWS Service Catalog App Registry",
       "category": "other",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2026-07-30",
+        "checked": "2026-11-25",
+        "message": "AppRegistry is closed to new customers. Verify established-account access; evaluate tags, Resource Groups, Resource Explorer or Application Signals for the actual use case. Existing awsApplication tags persist and do not need automatic removal.",
+        "reference": "https://docs.aws.amazon.com/servicecatalog/latest/arguide/app-registry-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -10663,7 +11703,12 @@
       "id": "aws-sign-in",
       "name": "AWS Sign-In",
       "category": "management-governance",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "Use the account owner’s approved identity or access portal. Configure identities through the IAM or IAM Identity Center workflow; no password, access key or sign-in session is collected here.",
+        "reference": "https://docs.aws.amazon.com/signin/latest/userguide/what-is-sign-in.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11003,7 +12048,12 @@
       "id": "aws-support-business",
       "name": "AWS Support (Business)",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "This is the legacy Business Support plan, separate from Business Support+. Its commercial end date is January 1, 2027; the AWS notice preserves legacy availability in GovCloud. Verify the exact offering and transition with the support/account owner and use actual contract charges in TCO. No subscription or case is created or changed here.",
+        "reference": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11013,7 +12063,12 @@
       "id": "aws-support-developer",
       "name": "AWS Support (Developer)",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "Developer Support is a support subscription. Its commercial end date is January 1, 2027; the AWS notice preserves legacy availability in GovCloud. Have the authorized owner verify the exact offering and transition. Selecting this entry does not provide Support API entitlement, purchase a plan or authorize sharing case data.",
+        "reference": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11023,7 +12078,12 @@
       "id": "aws-support-enterprise",
       "name": "AWS Support (Enterprise)",
       "category": "other",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "access",
+        "message": "Enterprise Support is a contract and account-coverage decision, separate from Enterprise On-Ramp. Verify offering, entitlements and actual quoted charges with the authorized owner; record those charges in TCO. This entry does not purchase support, enable incident-response coverage or open cases, and a support contract is not a workload ATO.",
+        "reference": "https://docs.aws.amazon.com/awssupport/latest/user/aws-support-plans.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11057,9 +12117,16 @@
       "id": "aws-sustainability",
       "name": "AWS Sustainability",
       "category": "management-governance",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_sustainability_carbon",
+          "description": "Account-filtered monthly LBM/MBM estimates with model versions and units. JSON/CSV/Markdown export; no inferred migration savings, water data, organization-wide query or data-export resources. Terraform checks caller identity only."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_sustainability_carbon"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -11220,7 +12287,12 @@
       "id": "aws-toolkit-for-jetbrains",
       "name": "AWS Toolkit for JetBrains",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Install the approved AWS Toolkit in the supported JetBrains IDE. Configure the approved account, region and deployment permissions, then select the actual AWS service here for its infrastructure workflow. Review code and metadata handling before IDE or cloud operations; installing the plugin does not provision an application.",
+        "reference": "https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11230,7 +12302,12 @@
       "id": "aws-toolkit-for-microsoft-azure-devops",
       "name": "AWS Toolkit for Microsoft Azure DevOps",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Install the approved AWS Toolkit tasks in the intended Azure DevOps organization or server. Qualify the build agent and AWS service connection, scoped credentials and deployment approvals. Choose the actual AWS destination service here; an Azure DevOps extension does not mean the workload destination is Azure. No pipeline or AWS resource is created by this entry.",
+        "reference": "https://docs.aws.amazon.com/vsts/latest/userguide/welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11240,7 +12317,12 @@
       "id": "aws-toolkit-for-visual-studio-code",
       "name": "AWS Toolkit for Visual Studio Code",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS Toolkit extension for Visual Studio Code. Qualify extension/runtime versions, authentication, account/region and code or telemetry handling. Select the actual AWS service for deployment setup; this editor extension is separate from Visual Studio and is not a cloud resource.",
+        "reference": "https://docs.aws.amazon.com/toolkit-for-vscode/latest/userguide/welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11250,7 +12332,12 @@
       "id": "aws-tools-for-powershell",
       "name": "AWS Tools for PowerShell",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS Tools for PowerShell version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -11861,9 +12948,25 @@
       "id": "cost-optimization-hub",
       "name": "Cost Optimization Hub",
       "category": "other",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_costhub_enrollment",
+          "description": "Explicit account-only or management-account organization opt-in. AWS may create service-linked roles and enable trusted access. SDK performs owner-confirmed enrollment; Terraform verifies identity only. No Compute Optimizer opt-in, preferences, purchases or workload changes."
+        },
+        {
+          "id": "aws_service_costhub_delegate",
+          "description": "Register one existing Active organization member from the actual management account. Requires existing enrollment and trusted access. Never replaces a different administrator, enables enrollment or changes preferences. SDK writes; Terraform checks identity only."
+        },
+        {
+          "id": "aws_service_costhub_preferences",
+          "description": "Explicit estimation, discount visibility and commitment preferences for an already enrolled account. SDK applies the preferences; Terraform only verifies caller identity. No enrollment, organization changes, resource resizing or purchases."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_costhub_enrollment",
+        "aws_service_costhub_delegate",
+        "aws_service_costhub_preferences",
         "res_aws_costoptimizationhub_enrollment_status",
         "res_aws_costoptimizationhub_preferences"
       ],
@@ -12177,11 +13280,30 @@
       "id": "inspector2",
       "name": "Inspector2",
       "category": "other",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "setupAliasOf": "amazon-inspector",
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_inspector",
+          "description": "Enable selected scan types for the authenticated account, with account safeguards, existing-status checks and findings/coverage retrieval."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_inspector",
+        "res_aws_inspector2_delegated_admin_account",
+        "res_aws_inspector2_enabler",
+        "res_aws_inspector2_filter",
+        "res_aws_inspector2_member_association",
+        "res_aws_inspector2_organization_configuration"
+      ],
       "ansibleBuilds": [],
-      "nativeTypes": []
+      "nativeTypes": [
+        "AWS::InspectorV2::CisScanConfiguration",
+        "AWS::InspectorV2::CodeSecurityIntegration",
+        "AWS::InspectorV2::CodeSecurityScanConfiguration",
+        "AWS::InspectorV2::Connector",
+        "AWS::InspectorV2::Filter"
+      ]
     },
     {
       "id": "kiro",
@@ -12210,7 +13332,14 @@
       "id": "lex-model-building",
       "name": "Lex Model Building",
       "category": "other",
-      "coverage": "existing-builds",
+      "availability": {
+        "status": "retired",
+        "effective": "2025-09-15",
+        "checked": "2026-11-25",
+        "message": "Amazon Lex V1 ended support September15,2025 and its resources/console are no longer accessible. New Lex V1 bots/intents/aliases cannot be deployed. Design a reviewed migration to Lex V2; existing V1 schemas and SDK listings do not establish availability.",
+        "reference": "https://docs.aws.amazon.com/lex/latest/dg/lex-dg.pdf"
+      },
+      "coverage": "retired",
       "dedicatedPaths": [],
       "terraformBuilds": [
         "res_aws_lex_bot",
@@ -12288,6 +13417,13 @@
       "id": "migration-hub-strategy-recommendations",
       "name": "Migration Hub Strategy Recommendations",
       "category": "other",
+      "availability": {
+        "status": "existing-customers-only",
+        "effective": "2025-11-07",
+        "checked": "2026-11-25",
+        "message": "Migration Hub, including Strategy Recommendations, is closed to new customers. Existing eligible customers may finish projects; evaluate AWS Transform for new assessment work.",
+        "reference": "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html"
+      },
       "coverage": "unmapped",
       "dedicatedPaths": [],
       "terraformBuilds": [],
@@ -12443,7 +13579,14 @@
       "id": "payment-cryptography-data-plane",
       "name": "Payment Cryptography Data Plane",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "aws-payment-cryptography",
+        "setupEngine": "terraform",
+        "setupBlueprint": "res_aws_paymentcryptography_key",
+        "message": "Payment Cryptography Data Plane uses existing payment keys for encryption, decryption, PIN/MAC/card-data generation, verification and translation. Open Payment Cryptography key setup separately; these are payment-service keys, not ordinary KMS keys. Validate actual key usage/modes/algorithm, issuer/acquirer permissions, PAN/PIN and cryptogram handling, request costs and the exact cryptographic module/endpoint and PCI/federal boundary evidence before any data operation. Key creation alone does not implement a payment transaction client or prove compliance. No key material or payment data is submitted here.",
+        "reference": "https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/Welcome.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12535,6 +13678,12 @@
       "id": "qbusiness",
       "name": "QBusiness",
       "category": "Machine Learning and AI",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-25",
+        "message": "Q Business is closed to new customers; the exact closure date has not been established here. Verify existing access. Evaluate Amazon Quick with explicit connector, index ACL, identity and feature-gap migration review. Q Developer is a separate product.",
+        "reference": "https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/qbusiness-availability-change.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -12662,7 +13811,14 @@
       "id": "route53-recovery-cluster",
       "name": "Route53 Recovery Cluster",
       "category": "other",
-      "coverage": "unmapped",
+      "runtimeApi": {
+        "setupService": "aws-route53-recovery-control-config",
+        "setupEngine": "terraform",
+        "setupBlueprint": "aws_service_arc_routing_foundation",
+        "message": "ARC Recovery Cluster is the routing-control data plane. Open the two-cell foundation and exported resource-verification/maintenance pair-switch clients. Switching requires an existing bootstrapped pair, both exactly-one safeguards, approved unchanged baseline/source states and explicit account/target/readiness confirmation. It uses an actual returned Oregon endpoint with matching signing region, one batch and no safety overrides/retries. This lane needs live control-plane metadata; it is not cached/offline incident recovery. Configuration uses us-west-2. Independently verify target capacity, replication, DNS, application acceptance, authorization and actual cluster/control costs. This navigation executes no state change and does not enable ARC Readiness or Region switch.",
+        "reference": "https://docs.aws.amazon.com/routing-control/latest/APIReference/Welcome.html"
+      },
+      "coverage": "runtime-api",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12682,6 +13838,12 @@
       "id": "s3-glacier",
       "name": "S3 Glacier",
       "category": "Storage",
+      "availability": {
+        "status": "existing-customers-only",
+        "checked": "2026-11-29",
+        "message": "The original Amazon Glacier vault service and 2012 REST API are closed to new customers; the exact closure date has not been established here. Verify existing vault-service account eligibility, not ordinary S3 access. Existing vault data remains accessible and AWS does not require migration. S3 Glacier Instant Retrieval, Flexible Retrieval and Deep Archive storage classes are separate active S3 capabilities. A vault/archive migration requires explicit inventory, retrieval, transfer, integrity, retention and cost planning; selecting a storage class does not move existing vault archives.",
+        "reference": "https://docs.aws.amazon.com/amazonglacier/latest/dev/introduction.html"
+      },
       "coverage": "existing-builds",
       "dedicatedPaths": [],
       "terraformBuilds": [
@@ -12717,9 +13879,15 @@
       "id": "schemas",
       "name": "Schemas",
       "category": "other",
-      "coverage": "unmapped",
+      "setupAliasOf": "eventbridge-schemas",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_schemas_discoverer",
+        "res_aws_schemas_registry",
+        "res_aws_schemas_registry_policy",
+        "res_aws_schemas_schema"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -12727,7 +13895,12 @@
       "id": "sdk-for-rust",
       "name": "SDK for Rust",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Rust in the application build. Select the AWS service being called for its infrastructure setup, and qualify the SDK version, authentication, region and application permissions. Installing a client library does not provision that service.",
+        "reference": "https://docs.aws.amazon.com/sdk-for-rust/latest/dg/welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12737,7 +13910,12 @@
       "id": "sdk-for-sap-abap",
       "name": "SDK for SAP ABAP",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Integrate the approved AWS SDK for SAP ABAP with the supported SAP runtime. Select the actual AWS service for infrastructure setup and qualify SAP/BTP edition compatibility, authentication and application permissions. The SDK itself does not deploy SAP or its AWS dependencies.",
+        "reference": "https://docs.aws.amazon.com/sdk-for-sapabap/latest/developer-guide/home.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12747,7 +13925,12 @@
       "id": "sdk-for-swift",
       "name": "SDK for Swift",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS SDK for Swift version in the application or automation environment. Select the actual AWS service for its infrastructure workflow. Qualify runtime/version support, credentials, region, endpoint and least-privilege permissions before executing calls; this client tooling entry does not itself create cloud resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12757,7 +13940,12 @@
       "id": "sdks-and-tools-reference-guide",
       "name": "SDKs and Tools Reference Guide",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Use this reference for shared SDK configuration, authentication and version lifecycle. Choose the actual SDK and AWS service for application integration and infrastructure setup; this guide does not create resources.",
+        "reference": "https://docs.aws.amazon.com/sdkref/latest/guide/overview.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12767,7 +13955,12 @@
       "id": "security-documentation",
       "name": "Security Documentation",
       "category": "security-identity",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "reference",
+        "message": "Use the AWS security guidance for the selected service and approved workload boundary. Select the actual security service to configure its resources; documentation itself has no infrastructure deployment.",
+        "reference": "https://docs.aws.amazon.com/security/"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],
@@ -12777,9 +13970,15 @@
       "id": "service-quotas",
       "name": "Service Quotas",
       "category": "management-governance",
-      "coverage": "existing-builds",
-      "dedicatedPaths": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_ec2_quota",
+          "description": "Select an On-Demand or Spot family quota; may submit an increase request. Current/default quota and request history inspected separately. No instance launch or capacity reservation. Four US commercial control regions, standard HTTPS; family availability requires verification."
+        }
+      ],
       "terraformBuilds": [
+        "aws_service_ec2_quota",
         "res_aws_servicequotas_auto_management",
         "res_aws_servicequotas_service_quota",
         "res_aws_servicequotas_template",
@@ -12853,9 +14052,16 @@
       "id": "tag-editor",
       "name": "Tag Editor",
       "category": "management-governance",
-      "coverage": "unmapped",
-      "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "coverage": "dedicated-setup-path",
+      "dedicatedPaths": [
+        {
+          "id": "aws_service_tagging_report",
+          "description": "Deduplicated GetResources metadata to JSON/CSV/Markdown. Save keys only or explicitly approved tag values. Tagged/previously tagged resources only; no complete-estate, sizing or pricing inference. No tagging, compliance-report jobs or resource changes."
+        }
+      ],
+      "terraformBuilds": [
+        "aws_service_tagging_report"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -12896,9 +14102,13 @@
       "id": "timestream-influxdb",
       "name": "Timestream InfluxDB",
       "category": "other",
-      "coverage": "unmapped",
+      "setupAliasOf": "timestream-for-influxdb",
+      "coverage": "existing-builds",
       "dedicatedPaths": [],
-      "terraformBuilds": [],
+      "terraformBuilds": [
+        "res_aws_timestreaminfluxdb_db_cluster",
+        "res_aws_timestreaminfluxdb_db_instance"
+      ],
       "ansibleBuilds": [],
       "nativeTypes": []
     },
@@ -12916,7 +14126,12 @@
       "id": "toolkit-for-visual-studio",
       "name": "Toolkit for Visual Studio",
       "category": "developer-tools",
-      "coverage": "unmapped",
+      "entryGuidance": {
+        "kind": "tool",
+        "message": "Use the approved AWS Toolkit with Amazon Q for a supported Visual Studio version. Review IDE compatibility, credentials, region, deployment permissions and code or telemetry handling; Q access and pricing are separate decisions. Select the actual AWS service for infrastructure setup. This entry does not install the IDE or deploy resources.",
+        "reference": "https://docs.aws.amazon.com/toolkit-for-visual-studio/latest/user-guide/welcome.html"
+      },
+      "coverage": "non-deployment-entry",
       "dedicatedPaths": [],
       "terraformBuilds": [],
       "ansibleBuilds": [],

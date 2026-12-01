@@ -47,7 +47,7 @@ import { HOSTS_FOLLOW, hostsFollow } from './rules/databases.js';
                                                             
 
 /** Bumped whenever a rule, weight or the algorithm changes. */
-export const ENGINE_VERSION = '1';
+export const ENGINE_VERSION = '2';
 
 /** The margin recorded when an item has no alternative on another platform. */
 export const NO_ALTERNATIVE_MARGIN = 99;
@@ -133,6 +133,8 @@ export function rule                    (r             )          {
 }
 
                                 
+                                                                                                        
+                                                                                                    
                                                                                   
                                       
                                                                                         
@@ -179,7 +181,7 @@ export function createContext(plan      , options                = {})          
   const placementOf = (w          )            => {
     let p = placements.get(w.id);
     if (!p) {
-      p = workloadPlacement(w, appOf(w), plan.requirements, today, appIsNew(w));
+      p = workloadPlacement(w, appOf(w), plan.requirements, today, appIsNew(w), options.defaultWorkloadDisposition?.(w, plan));
       placements.set(w.id, p);
     }
     return p;

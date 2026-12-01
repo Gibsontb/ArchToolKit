@@ -14,10 +14,12 @@ test('MGN pilot preserves native builders and does not provision or change AWS m
   const config=JSON.parse(result.files['PILOT-CONFIG.json']!);
   assert.equal(config.sourceID,'s-0123456789abcdef0');
   assert.equal(config.fips,true);
+  assert.match(result.files['providers.tf']!,/use_fips_endpoint\s*=\s*true/);assert.match(result.files['main.tf']!,/provider\s*=\s*aws\.mgn/);assert.match(result.files['OPERATE.py']!,/ignore_configured_endpoint_urls=True/);
   assert.doesNotMatch(result.files['OPERATE.py']!,/update_launch|start_cutover|finalize_cutover|terminate_target|initialize_service/);
   assert.match(result.files['SERVICE-SETUP.md']!,/creates no AWS infrastructure/);
 });
 test('MGN endpoint and identity validation constrains partition, network and reviewed launch version',()=>{
+  for(const bad of [{source:'bad'},{version:true},{lag:true},{kms:values.kms.replace(/key\/.+/,'key/-')}]){const result=blueprint.build({...values,...bad});assert.ok(result.findings.length);assert.deepEqual(result.files,{});}
   for(const [key,value]of Object.entries({source:values.source.replace('us-east-1','us-west-2'),template:'bad',version:0,subnet:'bad',staging_groups:'sg-bad',kms:values.kms.replace('123456789012','000000000000'),instance:'t2.micro',profile:'arn:aws:iam::000000000000:instance-profile/other',endpoint:'OTHER',lag:0}))assert.ok(blueprint.build({...values,[key]:value}).findings.some(f=>f.path===key),key);
   const gov={...values,aws_region:'us-gov-west-1',source:values.source.replace('arn:aws:','arn:aws-us-gov:').replace('us-east-1','us-gov-west-1'),kms:values.kms.replace('arn:aws:','arn:aws-us-gov:').replace('us-east-1','us-gov-west-1')};
   assert.deepEqual(blueprint.build(gov).findings,[]);

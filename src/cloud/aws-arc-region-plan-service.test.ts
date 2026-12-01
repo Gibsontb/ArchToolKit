@@ -1,0 +1,17 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {defaultValues,type BlueprintValues} from '../kit/blueprint.ts';import {AWS_ARC_REGION_PLAN_SERVICE as b,ARC_PLAN_REGIONS} from './aws-arc-region-plan-service.ts';import {addServicesFor} from './add-service-catalog.ts';
+const account='123456789012',asg=(region:string,name:string)=>'arn:aws:autoscaling:'+region+':'+account+':autoScalingGroup:12345678-abcd-4bcd-8bcd-123456789abc:autoScalingGroupName/'+name;
+const values={...defaultValues(b),aws_region:'us-east-1',secondary:'us-west-2',account,name:'approved-capacity',primaryAsg:asg('us-east-1','approved-primary'),secondaryAsg:asg('us-west-2','approved-secondary'),executionRole:'arn:aws:iam::'+account+':role/ApprovedExecution',approvalRole:'arn:aws:iam::'+account+':role/ApprovedHuman',approved:'true'};
+test('Region Switch setup exports manual approval then actual capacity/target-health steps without executing them',()=>{
+ for(const id of ['arc-region-switch','amazon-application-recovery-controller-arc','aws-route-53-application-recovery-controller'])assert.ok(addServicesFor('aws').find(row=>row.id===id)?.terraform.includes(b),id);
+ assert.ok(addServicesFor('aws').find(row=>row.id==='arc-region-switch')!.native.includes('AWS::ARCRegionSwitch::Plan'));
+ for(const primary of ARC_PLAN_REGIONS)for(const secondary of ARC_PLAN_REGIONS.filter(region=>region!==primary))for(const percent of ['50','75','100','125','150','200'])for(const monitor of ['sampledMaxInLast24Hours','autoscalingMaxInLast24Hours']){
+  const r=b.build({...values,aws_region:primary,secondary,primaryAsg:asg(primary,'approved-primary'),secondaryAsg:asg(secondary,'approved-secondary'),percent,monitor});assert.deepEqual(r.findings,[]);const request=JSON.parse(r.files['PLAN-REQUEST.json']!);assert.equal(request.workflows.length,2);
+  for(const workflow of request.workflows){assert.deepEqual(workflow.steps.map((step:{executionBlockType:string})=>step.executionBlockType),['ManualApproval','EC2AutoScaling']);assert.equal(workflow.steps[0].executionBlockConfiguration.executionApprovalConfig.approvalRole,values.approvalRole);assert.equal(workflow.steps[1].executionBlockConfiguration.ec2AsgCapacityIncreaseConfig.waitELBTargetGroupHealthy,'enabled');}
+  assert.doesNotMatch(r.files['main.tf']!,/resource\s+"|local-exec/);assert.doesNotMatch(r.files['REGION-PLAN.py']!,/\.start_plan_execution\(|\.approve_plan_execution_step\(|\.delete_plan\(/);assert.equal(request.triggers,undefined);
+ }
+});
+test('Region Switch plan setup rejects malformed ownership, approval and capacity inputs without code files',()=>{
+ for(const bad of [{approved:'false'},{aws_region:'us-gov-west-1'},{secondary:'us-east-1'},{name:'bad_name'},{name:'a'.repeat(33)},{account:'123'},{primaryAsg:values.primaryAsg.replace(account,'000000000000')},{secondaryAsg:values.secondaryAsg.replace('us-west-2','us-east-2')},{executionRole:values.executionRole.replace(account,'000000000000')},{approvalRole:values.executionRole},{percent:'1000'},{monitor:'unknown'},{approvalTimeout:true},{rto:10081}]){const r=b.build({...values,...bad});assert.ok(r.findings.length,JSON.stringify(bad));assert.deepEqual(r.files,{});}
+ // Simulate malformed imported JSON that bypasses the scalar TypeScript input contract.
+ const malformed=b.build({...values,scaleTimeout:['30']}as unknown as BlueprintValues);assert.ok(malformed.findings.length);assert.deepEqual(malformed.files,{});
+});

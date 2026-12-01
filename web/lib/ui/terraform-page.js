@@ -15,6 +15,7 @@
  */
 
 import { mountGeneratorPage } from './generator-page.js';
+import { withAwsGroupEligibility } from '../cloud/aws-service-eligibility.js';
 import { mountTabs } from './tab-shell.js';
 import { mountEstateBar } from './estate-bar.js';
 import { currentEstate } from '../kit/estate-store.js';
@@ -39,7 +40,7 @@ function mountBuild(container             )       {
       }
       mounted = true;
       mountGeneratorPage(container, {
-        groups: TERRAFORM_BLUEPRINTS,
+        groups: withAwsGroupEligibility(TERRAFORM_BLUEPRINTS),
         kindLabel: 'Terraform (HCL)',
         noun: 'blueprint',
         idleHint:

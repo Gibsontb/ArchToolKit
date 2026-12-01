@@ -1,0 +1,9 @@
+{
+  "scope": "REVIEWED_REGIONAL_EBS_GP3_FULL_MONTH_VOLUME_LAYOUT",
+  "currency": "USD",
+  "layoutReviewed": false,
+  "rateReportFile": "quotes/gp3/QUOTE.json",
+  "groups": [
+    { "id": "application-data", "volumes": null, "sizeGiB": null, "iops": 3000, "throughputMiBps": 125 }
+  ]
+}

@@ -23,5 +23,26 @@ test('EBS catches invalid performance ratios, empty capacity and mismatched encr
   const invalid = AWS_EBS_SERVICE.build({ ...values, size: 1, iops: 16000, throughput: 5000,
     kms: 'arn:aws:kms:eu-west-1:123456789012:key/key1' });
   for (const path of ['iops', 'throughput', 'kms']) assert.ok(invalid.findings.some(finding => finding.path === path));
+  assert.deepEqual(invalid.files,{});
   assert.ok(AWS_EBS_SERVICE.build({ ...values, size: '' }).findings.some(finding => finding.path === 'size'));
+});
+
+test('Regional gp3 uses current limits consistently with the target-layout calculator',()=>{
+  for(const [size,iops,throughput]of [[1,3000,125],[160,80000,2000],[65536,80000,2000]]){
+    const result=AWS_EBS_SERVICE.build({...values,size,iops,throughput});assert.deepEqual(result.findings,[]);
+    assert.match(result.files['versions.tf']!,/>= 6\.20\.0, < 7\.0\.0/);
+    assert.match(result.files['main.tf']!,/outpost_arn/);assert.match(result.files['SERVICE-SETUP.md']!,/Multi-Attach/);
+  }
+  for(const changed of [{size:65537},{iops:80001},{throughput:2001},{size:159,iops:80000},{iops:3000,throughput:751},{size:true},{size:null},{size:' '},{aws_region:'unknown'}]){
+    const result=AWS_EBS_SERVICE.build({...values,...changed} as any);assert.ok(result.findings.length,JSON.stringify(changed));assert.deepEqual(result.files,{});
+  }
+});
+
+test('EBS snapshot restore selects one owned source without changing or formatting original data',()=>{
+  const result=AWS_EBS_SERVICE.build({...values,source:'SNAPSHOT',snapshot:'snap-0123456789abcdef0'});assert.deepEqual(result.findings,[]);
+  const code=result.files['main.tf']!;assert.match(code,/data "aws_ebs_snapshot" "source"/);assert.match(code,/owners\s+= \["self"\]/);assert.match(code,/snapshot_ids\s+= \["snap-0123456789abcdef0"\]/);assert.match(code,/snapshot_id\s+= data.aws_ebs_snapshot.source.id/);
+  for(const property of ['owner_id','storage_tier','volume_size','state','outpost_arn'])assert.ok(code.includes('data.aws_ebs_snapshot.source.'+property));
+  assert.doesNotMatch(code,/resource "aws_ebs_snapshot"|force_detach\s+= true/);assert.match(result.files['SERVICE-SETUP.md']!,/Never format a restored snapshot volume/);
+  for(const changed of [{source:'UNKNOWN'},{source:'SNAPSHOT',snapshot:''},{source:'SNAPSHOT',snapshot:'snap-invalid'}]){const invalid=AWS_EBS_SERVICE.build({...values,...changed});assert.ok(invalid.findings.length);assert.deepEqual(invalid.files,{});}
+  const empty=AWS_EBS_SERVICE.build({...values,source:'EMPTY',snapshot:'ignored-hidden-value'});assert.deepEqual(empty.findings,[]);assert.doesNotMatch(empty.files['main.tf']!,/aws_ebs_snapshot|snapshot_id/);
 });

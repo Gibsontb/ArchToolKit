@@ -37,7 +37,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const addDays = (iso        , days        )         => new Date(Date.parse(`${iso}T00:00:00Z`) + days * DAY).toISOString().slice(0, 10);
 const CRIT_RANK                                        = { tier3: 0, tier2: 1, tier1: 2, tier0: 3 };
 const MOVES_FAST                      = new Set(['replicate', 'relocate-hcx']);
-const MODERNISE                           = new Set(['refactor', 'replatform']);
+const MODERNISE                           = new Set(['refactor', 'replatform', 'repurchase']);
 
                  
                       
@@ -84,7 +84,9 @@ function syncClusters(plan      , appNames                   )                  
 export function localWavePlan(plan      , decision              )           {
   const settings = waveSettingsOf(plan);
   const findings            = [];
-  const moving = (id        )          => (decision.items[id]?.method ?? 'rebuild') !== 'none';
+  // Replacing a server with SaaS still needs a data/client cutover and dependency wave,
+  // even though it does not provision or replicate a target VM.
+  const moving = (id        )          => decision.items[id]?.disposition === 'repurchase' || (decision.items[id]?.method ?? 'rebuild') !== 'none';
   const appByName = new Map             (plan.apps.map((a) => [a.name, a]));
 
   // ---- the move groups ------------------------------------------------------

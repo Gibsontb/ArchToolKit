@@ -1,0 +1,10 @@
+/** Validate a synthetic generator stack ZIP directly; no service-manifest fabrication. */
+import{readFileSync,mkdirSync,mkdtempSync,writeFileSync}from'node:fs';import{join,resolve}from'node:path';import{spawnSync}from'node:child_process';import{openZip}from'../src/core/zip.ts';import{terraformEnv}from'./terraform-init.mjs';import{WORK_CACHE,WORK_TMP}from'./work.mjs';
+if(process.argv.length!==3)throw Error('Supply one locally exported stack ZIP.');
+const bytes=readFileSync(process.argv[2]);if(bytes.length>8*1024*1024)throw Error('Synthetic stack ZIP too large.');
+const zip=await openZip(new Uint8Array(bytes)),work=mkdtempSync(join(WORK_TMP,'provider-stack-validation-'));let files=0;
+for(const name of zip.names.filter(name=>name.endsWith('.tf'))){if(!/^[A-Za-z0-9_.-]+\.tf$/.test(name))throw Error('Only flat stack Terraform files are expected.');const body=await zip.text(name);if(body.length>1048576)throw Error('Synthetic file too large.');writeFileSync(join(work,name),body);files++;}
+if(!files)throw Error('No Terraform files in stack ZIP.');
+const cache=join(WORK_CACHE,'provider-stack-provider-cache');mkdirSync(cache,{recursive:true});const env=terraformEnv({TF_PLUGIN_CACHE_DIR:cache,TF_DATA_DIR:join(work,'terraform-data')}),terraform=process.env.TERRAFORM_PATH||resolve(WORK_TMP,'terraform-cli/terraform.exe');
+for(const command of [['init','-backend=false','-input=false','-no-color'],['validate','-json']]){const check=spawnSync(terraform,['-chdir='+work,...command],{env,encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024,windowsHide:true});writeFileSync(join(work,command[0]+'.log'),(check.stdout||'')+(check.stderr||''));if(check.error)throw check.error;if(check.status!==0)throw Error('Inspect '+join(work,command[0]+'.log'));if(command[0]==='validate'){const report=JSON.parse(check.stdout);if(!report.valid)throw Error('Stack did not validate.');writeFileSync(join(work,'report.json'),JSON.stringify({...report,terraformFiles:files,awsCalls:false,planOrApply:false},null,2)+'\n');}}
+console.log('Actual downloaded compatible stack validates with Terraform; no plan/apply or AWS calls. '+work);

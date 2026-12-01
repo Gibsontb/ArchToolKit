@@ -1,8 +1,14 @@
                                                                   
+import {withChimeMessagingSetup,CHIME_MESSAGING_TYPES} from './aws-chime-messaging-native.js';
+import {withAgentRegistrySetup} from './aws-agentregistry-native.js';
+import {withAgentRegistryRecordSetup} from './aws-agentregistry-record-native.js';
+import {withAgentRegistryPublisherSetup} from './aws-agentregistry-publisher-native.js';
 import {error} from '../core/findings.js';
 import {cfnTypeSchema,isKnownCfnType,loadCfnType,            } from '../editor/cloudformation-schema.js';
 import {awsCloudFormation} from '../editor/profiles/aws.js';
                                            
+import {withGameLiftStreamsSetup} from './aws-gameliftstreams-native.js';
+import {withEventsV2Setup} from './aws-eventsv2-native.js';
 function field(name       ,spec        ,required        )               {
  const code=typeof spec==='string'?spec:spec[0];const choices=typeof spec==='string'?undefined:spec[1];
  return {id:name,label:name+(required?' *':''),control:choices?'select':code==='b'?'select':code==='n'||code==='i'?'number':code.startsWith('a:')||code.startsWith('o:')||code==='j'?'textarea':'text',
@@ -12,7 +18,7 @@ function field(name       ,spec        ,required        )               {
 }
 export function awsCloudFormationBuild(type       )                    {
  if(!isKnownCfnType(type))return undefined;
- return {id:'cfn:'+type,label:type,description:'Configure this AWS CloudFormation resource using its registry schema. Existing dependencies must be supplied as resource identifiers or intrinsic references.',emits:[type],load:()=>loadCfnType(type),
+ const blueprint          ={id:'cfn:'+type,label:type,description:'Configure this AWS CloudFormation resource using its registry schema. Existing dependencies must be supplied as resource identifiers or intrinsic references.',emits:[type],load:()=>loadCfnType(type),
  get inputs(){const schema=cfnTypeSchema(type);if(!schema)return [];return Object.entries(schema.p).filter(([name])=>!schema.ro?.includes(name)).sort(([a],[b])=>Number(schema.r?.includes(b)??false)-Number(schema.r?.includes(a)??false)).map(([name,spec])=>field(name,spec,schema.r?.includes(name)??false));},
  build(values){const schema=cfnTypeSchema(type);if(!schema)throw Error('Load the resource schema first');const properties                    ={};const findings=[];
  for(const [name,spec] of Object.entries(schema.p)){
@@ -26,4 +32,5 @@ export function awsCloudFormationBuild(type       )                    {
  findings.push(...(awsCloudFormation.validate?.(template)??[]));
  return {files:{'template.json':JSON.stringify(template,null,2)+'\n'},findings};}
  };
+ return type.startsWith('AWS::GameLiftStreams::')?withGameLiftStreamsSetup(blueprint,type):type.startsWith('AWS::EventsV2::')?withEventsV2Setup(blueprint,type):CHIME_MESSAGING_TYPES.includes(type)?withChimeMessagingSetup(blueprint,type):type==='AWS::AgentRegistry::Registry'?withAgentRegistrySetup(blueprint):type==='AWS::AgentRegistry::RegistryRecord'?withAgentRegistryRecordSetup(blueprint):type==='AWS::AgentRegistry::Publisher'?withAgentRegistryPublisherSetup(blueprint):blueprint;
 }

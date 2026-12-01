@@ -17,6 +17,10 @@ test('SQL Server RDS derives engine family/class support and creates forced TLS 
   assert.match(result.files['main.tf']!, /manage_master_user_password\s+= true/);
   assert.doesNotMatch(result.files['main.tf']!, /\bdb_name\s*=|\bpassword\s*=/);
   assert.match(result.files['SETUP.sql']!, /CREATE DATABASE \[application\] COLLATE SQL_Latin1_General_CP1_CI_AS/);
+  assert.deepEqual(JSON.parse(result.files['SQLSERVER-CPU-CONFIG.json']!),{region:'us-east-1',name:'application-sql',engine:'sqlserver-se',version:'',instance:'auto'});
+  assert.match(result.files['PROCESSORS.py']!,/describe_orderable_db_instance_options/);
+  assert.doesNotMatch(result.files['PROCESSORS.py']!,/\.modify_db_instance\(|\.get_secret_value\(/);
+  assert.doesNotMatch(result.files['main.tf']!,/processor_features/);
 });
 test('SQL Server editions preserve express single-AZ and request multi-AZ offering support for other editions', () => {
   const express = AWS_RDS_SQLSERVER_SERVICE.build({ ...values, engine: 'sqlserver-ex', availability: 'true' });

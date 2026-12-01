@@ -97,13 +97,14 @@ export const NEW_WHY = 'A new service: built on the target from the design; noth
  * `appIsNew`: the app is a new service (its route is `new`, or its app plan's
  * origin is `new`); the workload's own disposition still wins over it.
  */
-export function workloadPlacement(w: Workload, app: App | undefined, requirements: Requirements, today: string, appIsNew = false): Placement {
+export function workloadPlacement(w: Workload, app: App | undefined, requirements: Requirements, today: string, appIsNew = false, componentDisposition?: Disposition): Placement {
   let p: Placement;
   if (w.disposition === 'new') p = place('new', true, NEW_WHY);
   else if (w.disposition) p = place(w.disposition, true, `Set on the workload: ${w.disposition}.`);
   else if (appIsNew || app?.route === 'new') p = place('new', true, `${NEW_WHY} (the app ${app?.name ?? w.app} is new)`);
   else if (isRetireCandidate(w)) p = place('retire', false, 'Powered off for more than 90 days: retire rather than migrate.');
   else if (app?.route) p = place(app.route, true, `The app ${app.name} is routed ${app.route}.`);
+  else if (componentDisposition) p = place(componentDisposition, false, `The selected application component target requires ${componentDisposition}.`);
   else if (w.role === 'ad-dc') p = place('replatform', false, 'A domain controller is rebuilt and promoted, never replicated (USN rollback).');
   else if (hasRelocateBlocker(w)) p = place('relocate', false, 'Has a physical RDM, shared disk or passthrough device that replication cannot carry: it moves as a VM (HCX / vMotion).');
   else if (isUnimageableEol(w, requirements, today)) {

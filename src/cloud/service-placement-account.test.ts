@@ -1,0 +1,32 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {servicePlacementAccount as resolve} from './service-placement-account.ts';
+test('service exports retain the code owner even when the optional placement header is empty or a site reference',()=>{
+ assert.deepEqual(resolve('aws',{account:'123456789012'},''),{account:'123456789012',reference:'',conflict:false});
+ assert.equal(resolve('aws',{account:123456789012},'').account,'123456789012','Imported numeric literals must match the owner used by blueprint String conversion');
+ assert.deepEqual(resolve('aws',{account:'123456789012'},'migration-pilot'),{account:'123456789012',reference:'migration-pilot',conflict:false});
+ assert.equal(resolve('aws',{account:'123456789012'},'210987654321').conflict,true);
+ assert.equal(resolve('aws',{account:'123456789012'},'123456789012').conflict,false);
+});
+test('Azure subscription and Google provider project use their actual provider inputs without copying AWS identities',()=>{
+ const subscription='12345678-abcd-1234-abcd-123456789abc';
+ assert.equal(resolve('azure',{'p.subscription_id':subscription},'').account,subscription);
+ assert.equal(resolve('azure',{'p.subscription_id':subscription},subscription.toUpperCase()).conflict,false);
+ assert.equal(resolve('azure',{'p.subscription_id':subscription},'99999999-abcd-1234-abcd-123456789abc').conflict,true);
+ assert.equal(resolve('google',{'p.project':'migration-project'},'').account,'migration-project');
+ assert.equal(resolve('google',{'p.project':'migration-project'},'other-project').conflict,true);
+});
+test('unresolved expressions and unrelated platform values are never treated as verified literal identities',()=>{
+ assert.equal(resolve('aws',{account:'123456789012'},'','stack').account,'','A stack must not inherit one child form’s account as the entire stack owner');
+ assert.equal(resolve('aws',{account:'var.owner'},'declared-account').account,'declared-account');
+ assert.equal(resolve('google',{'p.project':'var.project'},'declared-project').account,'declared-project');
+ assert.equal(resolve('azure',{account:'123456789012'},'site').account,'site');
+ assert.equal(resolve('proxmox',{account:'123456789012'},'cluster-1').account,'cluster-1');
+});
+test('EKS export owner follows the caller-bound cluster role, not a cross-account administrator',()=>{
+ const values={cluster_role:'arn:aws:iam::123456789012:role/platform/EksCluster',node_role:'arn:aws:iam::123456789012:role/EksNode',admin:'arn:aws:iam::234567890123:role/EksAdmin',account:'999999999999'};
+ assert.deepEqual(resolve('aws',values,'','aws_service_eks'),{account:'123456789012',reference:'',conflict:false});
+ assert.equal(resolve('aws',values,'migration-reference','aws_service_eks').account,'123456789012');
+ assert.equal(resolve('aws',values,'234567890123','aws_service_eks').conflict,true);
+ assert.equal(resolve('aws',{...values,cluster_role:'var.cluster_role'},'declared-owner','aws_service_eks').account,'declared-owner');
+});

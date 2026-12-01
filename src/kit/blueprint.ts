@@ -74,6 +74,8 @@ export interface BlueprintInput {
    */
   readonly showWhen?: {
     readonly input: string;
+    /** Read one own property of a JSON-object input, such as CloudFormation Command.Name. */
+    readonly jsonProperty?: string;
     readonly equals?: readonly string[];
     readonly notEquals?: readonly string[];
   };
@@ -282,7 +284,13 @@ export function defaultValues(blueprint: Blueprint): BlueprintValues {
  */
 export function isVisible(input: BlueprintInput, values: BlueprintValues): boolean {
   if (!input.showWhen) return true;
-  const current = String(values[input.showWhen.input] ?? '');
+  let current = String(values[input.showWhen.input] ?? '');
+  if (input.showWhen.jsonProperty) {
+    try {
+      const object:unknown=JSON.parse(current);
+      current=object&&typeof object==='object'&&!Array.isArray(object)&&Object.hasOwn(object,input.showWhen.jsonProperty)?String((object as Record<string,unknown>)[input.showWhen.jsonProperty]??''):'';
+    } catch { current=''; }
+  }
   const { equals, notEquals } = input.showWhen;
   if (notEquals && notEquals.includes(current)) return false;
   if (!equals || equals.length === 0) return notEquals !== undefined;

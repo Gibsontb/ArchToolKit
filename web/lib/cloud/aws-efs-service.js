@@ -47,6 +47,8 @@ export const AWS_EFS_SERVICE = {
     const provisioned = throughput === 'provisioned';
     const mibps = Number(values.mibps);
     const accesspoint = String(values.accesspoint ?? 'NONE'), apPath = String(values.ap_path ?? '').trim(), uid = Number(values.ap_uid), gid = Number(values.ap_gid), permissions = String(values.ap_permissions ?? '');
+    if(!awsServiceRegion.options .some(option=>option.value===location))reject('aws_region','Select a supported region.');
+    if(typeof values.backups!=='boolean'&&!['true','false','yes','no','1','0'].includes(String(values.backups)))reject('backups','Select whether automatic backups are enabled.');
     if (!['NONE', 'PRESERVE', 'ENFORCE'].includes(accesspoint)) reject('accesspoint', 'Select access-point behavior.');
     if (accesspoint !== 'NONE') {
       if (!/^\/(?:[A-Za-z0-9_.-]+\/){0,3}[A-Za-z0-9_.-]+$/.test(apPath) || apPath.length > 100 || apPath.split('/').some(part => part === '.' || part === '..')) reject('ap_path', 'Use a non-root directory up to four components/100 characters without traversal.');
@@ -57,11 +59,12 @@ export const AWS_EFS_SERVICE = {
     if (!subnets.length || subnets.some(value => !subnetPattern.test(value))) reject('subnets', 'Enter valid existing subnet IDs.');
     if (!groups.length || groups.length > 5 || groups.some(value => !groupPattern.test(value))) reject('groups', 'Enter 1–5 valid existing security group IDs.');
     if (!['bursting', 'provisioned', 'elastic'].includes(throughput)) reject('throughput', 'Select a throughput mode.');
-    if (provisioned && (!Number.isFinite(mibps) || mibps < 1)) reject('mibps', 'Enter at least 1 MiB/s and confirm the regional throughput quota.');
+    if (provisioned && (typeof values.mibps!=='number'&&typeof values.mibps!=='string'||typeof values.mibps==='string'&&!values.mibps.trim()||!Number.isFinite(mibps) || mibps < 1)) reject('mibps', 'Enter at least 1 MiB/s and confirm the regional throughput quota.');
     if (kms) {
       const parsed = /^arn:([^:]+):kms:([^:]+):\d{12}:key\/[A-Za-z0-9-]+$/.exec(kms);
       if (parsed?.[1] !== awsServicePartition(location) || parsed?.[2] !== location) reject('kms', 'Enter a KMS key ARN in the selected partition and region.');
     }
+    if(findings.length)return{files:{},findings};
     return awsServiceModule(location, [
       dat('aws_subnet', 'selected', { for_each: x('toset(' + JSON.stringify(subnets) + ')'), id: x('each.value') }),
       dat('aws_security_group', 'selected', { for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') }),

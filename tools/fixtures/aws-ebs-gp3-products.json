@@ -1,0 +1,256 @@
+{
+  "meaning": "Captured public AWS product metadata only. Tests replace SKUs and use synthetic rates; this is not a price quote or workload inventory.",
+  "captured": "2026-11-30",
+  "sources": [
+    {
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261124231417/us-east-1/index.json",
+      "version": "20261124231417",
+      "publicationDate": "2026-11-24T23:14:17Z"
+    },
+    {
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261124231417/us-east-2/index.json",
+      "version": "20261124231417",
+      "publicationDate": "2026-11-24T23:14:17Z"
+    },
+    {
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261124231417/us-west-1/index.json",
+      "version": "20261124231417",
+      "publicationDate": "2026-11-24T23:14:17Z"
+    },
+    {
+      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/20261124231417/us-west-2/index.json",
+      "version": "20261124231417",
+      "publicationDate": "2026-11-24T23:14:17Z"
+    }
+  ],
+  "products": [
+    {
+      "sku": "7Q58NR58VQEASA4W",
+      "productFamily": "System Operation",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS IOPS",
+        "groupDescription": "IOPS",
+        "usagetype": "EBS:VolumeP-IOPS.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "SQUFRQX4K92S4SBB",
+      "productFamily": "Provisioned Throughput",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS Throughput",
+        "groupDescription": "Charge per Provisioned mbps",
+        "usagetype": "EBS:VolumeP-Throughput.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "JG3KUJMBRGHV3N8G",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US East (N. Virginia)",
+        "locationType": "AWS Region",
+        "storageMedia": "SSD-backed",
+        "volumeType": "General Purpose",
+        "maxVolumeSize": "64 TiB",
+        "maxIopsvolume": "80000",
+        "maxThroughputvolume": "2000 MiB/s",
+        "group": "EBS Storage",
+        "usagetype": "EBS:VolumeUsage.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-east-1",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "M7SNV383JPWT8MVX",
+      "productFamily": "System Operation",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US East (Ohio)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS IOPS",
+        "groupDescription": "IOPS",
+        "usagetype": "USE2-EBS:VolumeP-IOPS.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-east-2",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "KZJJ34U6VU5DJ9CM",
+      "productFamily": "Provisioned Throughput",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US East (Ohio)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS Throughput",
+        "groupDescription": "Charge per Provisioned mbps",
+        "usagetype": "USE2-EBS:VolumeP-Throughput.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-east-2",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "M6UGCCQ3CDJQAA37",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US East (Ohio)",
+        "locationType": "AWS Region",
+        "storageMedia": "SSD-backed",
+        "volumeType": "General Purpose",
+        "maxVolumeSize": "64 TiB",
+        "maxIopsvolume": "80000",
+        "maxThroughputvolume": "2000 MiB/s",
+        "group": "EBS Storage",
+        "usagetype": "USE2-EBS:VolumeUsage.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-east-2",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "EVEXZNAGZAHWUGG3",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "storageMedia": "SSD-backed",
+        "volumeType": "General Purpose",
+        "maxVolumeSize": "64 TiB",
+        "maxIopsvolume": "80000",
+        "maxThroughputvolume": "2000 MiB/s",
+        "group": "EBS Storage",
+        "usagetype": "USW1-EBS:VolumeUsage.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-west-1",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "ZDC2V7MBY9Z73F7V",
+      "productFamily": "Provisioned Throughput",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS Throughput",
+        "groupDescription": "Charge per Provisioned mbps",
+        "usagetype": "USW1-EBS:VolumeP-Throughput.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-west-1",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "PW3FB23N3JWG2ZA2",
+      "productFamily": "System Operation",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US West (N. California)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS IOPS",
+        "groupDescription": "IOPS",
+        "usagetype": "USW1-EBS:VolumeP-IOPS.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-west-1",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "BB8UJWJ4XPFJB95G",
+      "productFamily": "Storage",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US West (Oregon)",
+        "locationType": "AWS Region",
+        "storageMedia": "SSD-backed",
+        "volumeType": "General Purpose",
+        "maxVolumeSize": "64 TiB",
+        "maxIopsvolume": "80000",
+        "maxThroughputvolume": "2000 MiB/s",
+        "group": "EBS Storage",
+        "usagetype": "USW2-EBS:VolumeUsage.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-west-2",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "XBTB827YUJSN6SSV",
+      "productFamily": "System Operation",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US West (Oregon)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS IOPS",
+        "groupDescription": "IOPS",
+        "usagetype": "USW2-EBS:VolumeP-IOPS.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-west-2",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    },
+    {
+      "sku": "3MQHJKUUZSKTF82F",
+      "productFamily": "Provisioned Throughput",
+      "attributes": {
+        "servicecode": "AmazonEC2",
+        "location": "US West (Oregon)",
+        "locationType": "AWS Region",
+        "provisioned": "Yes",
+        "group": "EBS Throughput",
+        "groupDescription": "Charge per Provisioned mbps",
+        "usagetype": "USW2-EBS:VolumeP-Throughput.gp3",
+        "operation": "",
+        "ebsAzConfiguration": "single-az",
+        "regionCode": "us-west-2",
+        "servicename": "Amazon Elastic Compute Cloud",
+        "volumeApiName": "gp3"
+      }
+    }
+  ]
+}

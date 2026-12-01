@@ -3,6 +3,7 @@ import { error,              } from '../core/findings.js';
 import { output, res, x } from '../terraform/blueprints/migration/common.js';
 import { quote } from '../terraform/hcl.js';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.js';
+import {placementRegionOptions} from '../kit/placement-regions.js';
 
 const choices = (values                   ) => values.map(value => ({ value, label: value }));
 const statistics = ['Average', 'Sum', 'Minimum', 'Maximum', 'SampleCount'];
@@ -20,6 +21,7 @@ const missingModes = [
 ];
 const retentionDays = [0, 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, 3653];
 const applyGuide = 'Run terraform init, terraform validate, and terraform plan -out=service.tfplan. Verify the AWS account and review all changes before applying the saved plan.';
+const numeric=(value        )=>typeof value==='number'||typeof value==='string'&&value.trim()!=='';
 
 export const AWS_CLOUDWATCH_SERVICE            = {
   id: 'aws_service_cloudwatch',
@@ -35,7 +37,7 @@ export const AWS_CLOUDWATCH_SERVICE            = {
     { id: 'statistic', label: 'Statistic', control: 'select', default: 'Average', options: choices(statistics) },
     { id: 'comparison', label: 'Comparison', control: 'select', default: 'GreaterThanThreshold', options: comparisons },
     { id: 'threshold', label: 'Threshold in metric units', control: 'number', default: 80 },
-    { id: 'period', label: 'Period in seconds', control: 'number', default: 60, min: 60, hint: 'Use a multiple of 60. Match the source sampling interval.' },
+    { id: 'period', label: 'Period in seconds', control: 'number', default: 60, min: 10, hint: 'Use 10, 20 or 30 for a verified high-resolution metric, or a multiple of60. Match the source sampling interval; high-resolution alarms cost more.' },
     { id: 'evaluation', label: 'Evaluation periods', control: 'number', default: 3, min: 1 },
     { id: 'datapoints', label: 'Breaching periods required', control: 'number', default: 3, min: 1 },
     { id: 'missing', label: 'Missing data', control: 'select', default: 'missing', options: missingModes },
@@ -48,6 +50,7 @@ export const AWS_CLOUDWATCH_SERVICE            = {
     const name = String(values.name ?? '').trim();
     const namespace = String(values.namespace ?? '').trim();
     const metric = String(values.metric ?? '').trim();
+    if(!placementRegionOptions('aws').some(region=>region.value===location))reject('aws_region','Select a supported AWS region.');
     for (const [key, value] of [['name', name], ['namespace', namespace], ['metric', metric]]         ) {
       if (value.length < 1 || value.length > 255 || /[\x00-\x1f\x7f]/.test(value)) reject(key, 'Enter 1–255 characters without control characters.');
     }
@@ -65,20 +68,21 @@ export const AWS_CLOUDWATCH_SERVICE            = {
     if (dimensions.size > 30) reject('dimensions', 'CloudWatch accepts up to 30 metric dimensions.');
     const period = Number(values.period), evaluation = Number(values.evaluation), datapoints = Number(values.datapoints);
     const threshold = Number(values.threshold);
-    if (!Number.isInteger(period) || period < 60 || period % 60) reject('period', 'Use a positive multiple of 60 seconds.');
-    if (!Number.isInteger(evaluation) || evaluation < 1 || period * evaluation > (period < 3600 ? 86400 : 604800)) {
+    if (!numeric(values.period)||!Number.isSafeInteger(period) || ![10,20,30].includes(period)&&(period<60||period%60!==0)) reject('period', 'Use10,20,30 or a positive multiple of60 seconds.');
+    if (!numeric(values.evaluation)||!Number.isSafeInteger(evaluation) || evaluation < 1 || period * evaluation > (period < 3600 ? 86400 : 604800)) {
       reject('evaluation', 'The evaluation window can span up to one day with periods under one hour, or seven days otherwise.');
     }
-    if (!Number.isInteger(datapoints) || datapoints < 1 || datapoints > evaluation) reject('datapoints', 'Use 1 through the number of evaluation periods.');
-    if (String(values.threshold ?? '').trim() === '' || !Number.isFinite(threshold)) reject('threshold', 'Enter a finite threshold.');
+    if (!numeric(values.datapoints)||!Number.isSafeInteger(datapoints) || datapoints < 1 || datapoints > evaluation) reject('datapoints', 'Use 1 through the number of evaluation periods.');
+    if (!numeric(values.threshold)||!Number.isFinite(threshold)) reject('threshold', 'Enter a finite threshold.');
     const statistic = String(values.statistic), comparison = String(values.comparison), missing = String(values.missing);
     if (!statistics.includes(statistic)) reject('statistic', 'Select a supported statistic.');
     if (!comparisons.some(option => option.value === comparison)) reject('comparison', 'Select a comparison.');
     if (!missingModes.some(option => option.value === missing)) reject('missing', 'Select a missing data behavior.');
     const topic = String(values.topic ?? '').trim();
     const partition = awsServicePartition(location);
-    const topicArn = /^arn:([^:]+):sns:([^:]+):\d{12}:[A-Za-z0-9_-]{1,256}$/.exec(topic);
-    if (topic && (topicArn?.[1] !== partition || topicArn?.[2] !== location)) reject('topic', 'Enter a standard SNS topic ARN in the selected region and partition.');
+    const topicArn = /^arn:([^:]+):sns:([^:]+):\d{12}:([A-Za-z0-9_-]+(?:\.fifo)?)$/.exec(topic);
+    if (topic && (topicArn?.[1] !== partition || topicArn?.[2] !== location||topicArn[3] .length>256)) reject('topic', 'Enter a standard or FIFO SNS topic ARN in the selected region and partition.');
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
 
     return awsServiceModule(location, [
       res('aws_cloudwatch_metric_alarm', 'configured', {
@@ -97,6 +101,15 @@ ${applyGuide}
 Check the metric graph and the alarm history over a full evaluation window. Use a controlled test metric or approved test traffic to verify transitions and notification delivery. If the alarm stays in INSUFFICIENT_DATA, compare the dimension set and sampling interval with the source. Restore the previous threshold, period and actions through a reviewed plan if changes produce incorrect alerts.
 
 https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html
+
+This recipe uses one existing metric and a static threshold. The10/20/30-second periods require a metric published with one-second StorageResolution and incur high-resolution alarm pricing. They do not make a standard metric high resolution. The sliding evaluation window is limited to one day below one-hour periods, otherwise seven days; Metrics Insights, wall-clock windows and metric math need their own designs. Verify actual metric samples and M-out-of-N behavior before relying on alerts.
+
+Both standard and FIFO SNS topics can receive CloudWatch alarm notifications. FIFO does not guarantee CloudWatch publishes notifications in order; validate consumer behavior. This export does not create topics, subscriptions or grants. Review scoped SourceArn/SourceAccount topic permissions, any KMS permissions and the approved subscriber/recipient boundary before an authorized end-to-end test. Only ALARM transition notifications are configured here; OK and INSUFFICIENT_DATA actions are separate.
+
+Metric dimensions, names, alarm reasons and notifications can disclose workload details. For applicable civilian/DoD/State systems, record classification/privacy, approved account/region/topic/key/recipient and operational ownership/retention/authorization evidence. A valid alarm is not proof of telemetry, delivery, service health, an ATO or incident-response coverage. Review actual metric/alarm/high-resolution/SNS/logging rates and usage separately; no savings is inferred.
+
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_PutMetricAlarm.html
+https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Notify_Users_Alarm_Changes.html
 `, findings);
   },
 };
@@ -121,7 +134,7 @@ export const AWS_CLOUDWATCH_LOGS_SERVICE            = {
     if (!/^[A-Za-z0-9_./#-]{1,512}$/.test(name) || name.startsWith('aws/')) {
       findings.push(error('aws.logs.name', 'Enter a supported log group name that does not start with aws/.', { path: 'name' }));
     }
-    if (String(values.retention ?? '').trim() === '' || !retentionDays.includes(retention)) {
+    if (!numeric(values.retention) || !retentionDays.includes(retention)) {
       findings.push(error('aws.logs.retention', 'Select a supported retention period.', { path: 'retention' }));
     }
     const partition = awsServicePartition(location);
@@ -129,9 +142,11 @@ export const AWS_CLOUDWATCH_LOGS_SERVICE            = {
     if (key && (arn?.[1] !== partition || arn?.[2] !== location)) {
       findings.push(error('aws.logs.kms', 'Enter a KMS key ARN in the selected region and partition.', { path: 'kms_key' }));
     }
+    if(!placementRegionOptions('aws').some(region=>region.value===location))findings.push(error('aws.logs.region','Select a supported AWS region.',{path:'aws_region'}));
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
     return awsServiceModule(location, [
       res('aws_cloudwatch_log_group', 'configured', {
-        name, retention_in_days: retention, ...(key ? { kms_key_id: key } : {}),
+        name, log_group_class:'STANDARD', retention_in_days: retention, ...(key ? { kms_key_id: key } : {}),
         skip_destroy: true,
       }),
       output('log_group_name', 'aws_cloudwatch_log_group.configured.name'),
@@ -147,6 +162,12 @@ Confirm retention and encryption in the group details. Emit a test event through
 The deployment preserves the group on Terraform destroy. If the group leaves state, import it before managing it again. Export needed logs before reducing retention. Keep old KMS keys available for events previously encrypted with them.
 
 https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html
+
+This recipe explicitly creates the Standard class; the other log classes and delivery/subscription destinations are separate designs. Log-group class cannot be changed after creation. Retention0 means no expiry. Shortening retention can permanently remove existing events after service processing; skip_destroy keeps a group at Terraform removal but does not stop retention or authorized API deletion. Verify a tested export/restore and records disposition before reducing retention.
+
+KMS ARN validation checks location and syntax only. Verify the enabled symmetric key, actual key policy and scoped regional Logs principal/encryption context before ingestion; preserve prior keys while their encrypted data must remain readable. Changing the key does not re-encrypt older events. The export does not inspect or change keys, producer permissions, streams or log data.
+
+For applicable civilian/DoD/State workloads, review actual log content for classification/privacy/secrets, approved account/region/key/reader/export boundaries, monitoring ownership, retention/legal holds and authorization evidence. A log group or encryption selection does not grant an ATO or cryptographic validation. Review actual ingestion, storage, query, export, delivery and KMS usage/rates separately; inventory counts do not establish log volume or cost.
 `, findings);
   },
 };

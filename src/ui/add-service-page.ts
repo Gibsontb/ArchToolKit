@@ -1,6 +1,8 @@
 import {awsCloudFormationBuild} from '../cloud/aws-cloudformation-builds.ts';
 import {withAwsServiceEligibility} from '../cloud/aws-service-eligibility.ts';
 import {awsServiceDelivery} from '../cloud/aws-service-delivery.ts';
+import {servicePlacementAccount} from '../cloud/service-placement-account.ts';
+import {error} from '../core/findings.ts';
 import { addServicesFor, type AddService } from '../cloud/add-service-catalog.ts';
 import { LANDING_ZONE_TARGETS } from './multicloud/landing-zone-flow.ts';
 import { mountGeneratorPage } from './generator-page.ts';
@@ -35,14 +37,16 @@ export function mountAddServicePage(root:HTMLElement):void {
   type Build=Parameters<NonNullable<GeneratorOptions['onGenerated']>>[0];
   let lastBuild:Build|undefined;
   let generation=0;
+  let requestedSetup:{service:string;engine:string;blueprint:string}|undefined;
   const exportService=el('button',{class:'btn btn-primary',text:'Export deployment package',attrs:{type:'button',disabled:true},on:{click:()=>{
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
-    const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:region.value.trim(),account:account.value.trim(),files:Object.keys(lastBuild.files)};
+    const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
+    const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:region.value.trim(),account:placement.account,placementReference:placement.reference,files:Object.keys(lastBuild.files)};
     const files={...lastBuild.files,'service-deployment.json':JSON.stringify(manifest,null,2)};
     const filename=(platform.value+'-'+chosen.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'-deployment.zip';
     void zip(files,new Date()).then(bytes=>downloadFile(filename,bytes,'application/zip'));
   }}});
-  const project:{id:string;platform:string;environment:string;region:string;account:string;service:string;engine:string;files:Readonly<Record<string,string>>}[]=[];
+  const project:{id:string;platform:string;environment:string;region:string;account:string;placementReference:string;service:string;engine:string;files:Readonly<Record<string,string>>}[]=[];
   let sequence=0;
   const projectData=()=>({kind:'archtoolkit.service-project',version:1,services:project.map(({files,...item})=>({...item,files:Object.keys(files)}))});
   const archive=el('button',{class:'btn btn-primary',text:'Download service project',attrs:{type:'button',disabled:true},on:{click:()=>{
@@ -52,7 +56,8 @@ export function mountAddServicePage(root:HTMLElement):void {
   }}});
   const add=el('button',{class:'btn',text:'Add configured service to project',attrs:{type:'button',disabled:true},on:{click:()=>{
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
-    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:environment(),region:region.value.trim(),account:account.value.trim(),service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
+    const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
+    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:environment(),region:region.value.trim(),account:placement.account,placementReference:placement.reference,service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
     drawProject();
   }}});
   const invalidate=()=>{lastBuild=undefined;add.disabled=true;exportService.disabled=true;replace(implementation);};
@@ -75,7 +80,9 @@ export function mountAddServicePage(root:HTMLElement):void {
   }
   function showGenerator():void{
     const currentGeneration=++generation;
-    invalidate();replace(generator);if(!chosen||chosen.availability?.status==='retired')return;
+    invalidate();replace(generator);if(!chosen||chosen.entryGuidance||chosen.availability?.status==='retired'||chosen.availability?.newDeploymentsBlocked)return;
+    if(requestedSetup&&requestedSetup.service!==chosen.id)requestedSetup=undefined;
+    const requested=requestedSetup;
     if(!region.checkValidity()){generator.append(card('Placement',el('p',{text:'Select a region for this service placement.'})));return;}
     if(requiresRestrictedSite(platform.value,region.value)){
       const source=RESTRICTED_SITES[platform.value]?.find(site=>site.value===region.value)?.reference;
@@ -85,14 +92,26 @@ export function mountAddServicePage(root:HTMLElement):void {
     const sourceBlueprints=engine.value==='cloudformation'?chosen.native.flatMap(type=>{const build=awsCloudFormationBuild(type);return build?[build]:[]}):engine.value==='ansible'?chosen.ansible:chosen.terraform;
     const blueprints=platform.value==='aws'?sourceBlueprints.map(build=>withAwsServiceEligibility(build,chosen?.availability)):sourceBlueprints;
     if(!blueprints.length)return;
+    if(requested&&(engine.value!==requested.engine||!blueprints.some(build=>build.id===requested.blueprint))){requestedSetup=undefined;generator.append(card('Setup unavailable',el('p',{text:'The related runtime setup resource is not loaded. Select a supported service resource explicitly; no unrelated form was substituted.'})));return;}
+    const initialBlueprint=requested?blueprints.find(build=>build.id===requested.blueprint)!:blueprints[0]!;
+    requestedSetup=undefined;
     mountGeneratorPage(generator,{
       groups:[{target:platform.value,label:platform.selectedOptions[0]!.textContent??platform.value,blueprints}],
       kindLabel:engine.value==='cloudformation'?'CloudFormation':engine.value==='terraform'?'Terraform':'Ansible',noun:'service resource',downloadExtension:engine.value==='cloudformation'?'.json':engine.value==='terraform'?'.tf':'.yml',
       settingsKind:'archtoolkit.add-service.'+engine.value,sharedPlatform:false,
       idleHint:'Configure the service resource and generate its build files.',
-      valuesFor:()=>({'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}),
-      openWith:()=>({blueprint:blueprints[0]!.id,values:{'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}}),
-      onGenerated:result=>{if(currentGeneration!==generation)return;const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen!.name,region:region.value,account:account.value,engine:engine.value,files:result.files})}:result.files;lastBuild={...result,files};if(platform.value==='aws'&&!result.findings.some(f=>f.severity==='error'))replace(implementation,card('Implementation',el('p',{text:'Export this deployment package with its build files and IMPLEMENTATION.md, or add it to a multi-service project.'}),el('details',{},el('summary',{text:'View deployment instructions'}),el('pre',{text:files['IMPLEMENTATION.md']}))));add.disabled=result.findings.some(f=>f.severity==='error');exportService.disabled=add.disabled;},
+      valuesFor:next=>({'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='aws'&&/^\d{12}$/.test(account.value.trim())&&next.inputs.some(input=>input.id==='account')?{account:account.value.trim()}:{}),...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}),
+      openWith:()=>({blueprint:initialBlueprint.id,values:{'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}}),
+      onGenerated:result=>{
+        if(currentGeneration!==generation)return;
+        const placement=servicePlacementAccount(platform.value,result.values,account.value,result.blueprint);
+        const findings=placement.conflict?[...result.findings,error('service.placement.account','The placement account and generated resource owner differ. Match the account selections before exporting this service project.',{path:'account'})]:result.findings;
+        const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen!.name,region:region.value,account:placement.account,engine:engine.value,files:result.files})}:result.files;
+        lastBuild={...result,files,findings};
+        if(placement.conflict)replace(implementation,card('Account mismatch',el('p',{text:findings[findings.length-1]!.message})));
+        else if(platform.value==='aws'&&!findings.some(f=>f.severity==='error'))replace(implementation,card('Implementation',el('p',{text:'Export this deployment package with its build files and IMPLEMENTATION.md, or add it to a multi-service project.'}),el('details',{},el('summary',{text:'View deployment instructions'}),el('pre',{text:files['IMPLEMENTATION.md']}))));
+        add.disabled=findings.some(f=>f.severity==='error');exportService.disabled=add.disabled;
+      },
       ...(engine.value==='terraform'?{stack:{noun:'service stack',build:(items,lookup,options)=>buildStack(items,lookup,{target:platform.value as never,stackName:options.stackName})}}:{}),
     });
   }
@@ -100,14 +119,17 @@ export function mountAddServicePage(root:HTMLElement):void {
     generation++;invalidate();
     chosen=rows.find(row=>row.id===service.value);replace(details);replace(generator);if(!chosen)return;
     const runtime=chosen.runtimeApi,related=runtime?rows.find(row=>row.id===runtime.setupService):undefined;
-    const options=chosen.availability?.status==='retired'?[]:[...(chosen.terraform.length?[{value:'terraform',label:'Terraform'}]:[]),...(chosen.ansible.length?[{value:'ansible',label:'Ansible'}]:[]),...(platform.value==='aws'&&chosen.native.some(type=>awsCloudFormationBuild(type))?[{value:'cloudformation',label:'CloudFormation'}]:[])];
+    const options=chosen.availability?.status==='retired'||chosen.availability?.newDeploymentsBlocked?[]:[...(chosen.terraform.length?[{value:'terraform',label:'Terraform'}]:[]),...(chosen.ansible.length?[{value:'ansible',label:'Ansible'}]:[]),...(platform.value==='aws'&&chosen.native.some(type=>awsCloudFormationBuild(type))?[{value:'cloudformation',label:'CloudFormation'}]:[])];
     replace(engine,...options.map(option=>el('option',{text:option.label,attrs:{value:option.value}})));
+    if(requestedSetup?.service===chosen.id&&options.some(option=>option.value===requestedSetup?.engine))engine.value=requestedSetup.engine;
     details.append(card(chosen.name,el('p',{text:chosen.description}),chosen.snapshot?el('p',{class:'small muted',text:'Catalog snapshot: '+chosen.snapshot}):null,
       chosen.availability?el('p',{class:'small'},el('span',{text:chosen.availability.message+' '}),el('a',{text:'AWS availability details',attrs:{href:chosen.availability.reference,target:'_blank',rel:'noopener'}})):null,
       runtime?el('p',{class:'small',text:runtime.message}):null,
       runtime?el('a',{text:'API reference',attrs:{href:runtime.reference,target:'_blank',rel:'noopener'}}):null,
-      related?el('button',{class:'btn',text:'Open '+related.name+' setup',attrs:{type:'button'},on:{click:()=>{search.value='';category.value='';filter();service.value=related.id;showService();}}}):null,
-      options.length?field('Build with',engine):runtime||chosen.availability?.status==='retired'?null:el('p',{text:chosen.native.length?'Available through provider-native templates. No Terraform or Ansible build definition is loaded for this service.':'No build definition is loaded for this service.'}),
+      chosen.entryGuidance?el('p',{class:'small',text:chosen.entryGuidance.message}):null,
+      chosen.entryGuidance?el('a',{text:'Provider guidance',attrs:{href:chosen.entryGuidance.reference,target:'_blank',rel:'noopener'}}):null,
+      related?el('button',{class:'btn',text:'Open '+related.name+' setup',attrs:{type:'button'},on:{click:()=>{search.value='';category.value='';filter();requestedSetup=runtime?.setupBlueprint?{service:related.id,engine:runtime.setupEngine??'terraform',blueprint:runtime.setupBlueprint}:undefined;service.value=related.id;showService();}}}):null,
+      options.length?field('Build with',engine):runtime||chosen.entryGuidance||chosen.availability?.status==='retired'||chosen.availability?.newDeploymentsBlocked?null:el('p',{text:chosen.native.length?'Available through provider-native templates. No Terraform or Ansible build definition is loaded for this service.':'No build definition is loaded for this service.'}),
       chosen.native.length?el('details',{},el('summary',{text:'Provider-native resource types'}),el('pre',{text:chosen.native.join('\n')})):null));
     if(platform.value!=='aws'&&chosen.native.length&&!requiresRestrictedSite(platform.value,region.value)){
       const resource=select(chosen.native.map(type=>({value:type,label:type})),chosen.native[0]!);

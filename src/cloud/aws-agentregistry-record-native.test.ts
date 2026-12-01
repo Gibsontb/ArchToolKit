@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {awsCloudFormationBuild} from './aws-cloudformation-builds.ts';import {defaultValues} from '../kit/blueprint.ts';import {AGENTREGISTRY_US_REGIONS} from './aws-agentregistry-native.ts';
+test('registry records require explicit destinations, typed descriptors and valid custom metadata',async()=>{
+ const b=awsCloudFormationBuild('AWS::AgentRegistry::RegistryRecord')!;await b.load!();
+ for(const id of ['Name','RegistryId','RecordType','Descriptors','CustomMetadata'])assert.ok(b.inputs.some(input=>input.id===id),'Loaded record form must expose '+id);
+ assert.ok(!b.inputs.some(input=>['Artifact','SynchronizedSource','Status','CreatedBy'].includes(input.id)));
+ for(const aws_region of AGENTREGISTRY_US_REGIONS)for(const RegistryId of ['Abcdef123456',`arn:aws:agent-registry:${aws_region}:123456789012:registry/Abcdef123456`]){
+  const base={...defaultValues(b),aws_region,Name:'synthetic-record',RegistryId,RecordType:'CUSTOM',Descriptors:'{"Custom":{"Data":"Approved synthetic description"}}',CustomMetadata:'{"owner":"synthetic-team","reviewed":true}',RecordVersion:'1.0'};
+  const result=b.build(base,'test');assert.deepEqual(result.findings,[]);const resource=JSON.parse(result.files['template.json']!).Resources.Service;assert.equal(resource.Type,'AWS::AgentRegistry::RegistryRecord');assert.equal(resource.Properties.RegistryId,RegistryId);assert.deepEqual(resource.Properties.CustomMetadata,{owner:'synthetic-team',reviewed:true});assert.equal(resource.DeletionPolicy,'Retain');assert.equal(JSON.parse(result.files['PLACEMENT.json']!).approvalPerformed,false);
+  for(const overrides of [{RegistryId:''},{RegistryId:'wrong'},{RegistryId:'arn:aws:agent-registry:eu-west-1:123456789012:registry/Abcdef123456'},{Descriptors:'{}'},{Descriptors:'{"Custom":{"Data":"yes"},"McpServer":{}}'},{RecordType:'MCP'},{Descriptors:'{"Custom":{}}'},{CustomMetadata:'{"value":12}'},{CustomMetadata:'[]'},{CustomMetadata:JSON.stringify({value:'x'.repeat(129)})},{RecordVersion:'bad version'},{Name:'bad name'},{aws_region:'us-gov-east-1'}]){const invalid=b.build({...base,...overrides},'test');assert.deepEqual(invalid.files,{});assert.ok(invalid.findings?.some(f=>f.severity==='error'));}
+ }
+});

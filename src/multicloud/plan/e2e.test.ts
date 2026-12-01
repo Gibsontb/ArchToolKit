@@ -137,11 +137,49 @@ describe('e2e: Exchange 2019', () => {
     expect(paths.workloads.filter((r) => r.item.startsWith('w:exch-')).map((r) => r.path)).toEqual(['saas-exchange', 'saas-exchange']);
   });
 
-  it('defaults the decision and the move path to saas with no route set', {
-    todo: 'DEFECT: the saas default reaches the design (patternTargets) but not the decision: an unset tier pattern is not read as the template default by the disposition or the path resolver, so the Exchange servers are rehost / azure-migrate',
-  }, () => {
+  it('defaults the decision and the move path to saas with no route set', () => {
     expect(E.decision.items['w:exch-mbx01']!.disposition).toBe('repurchase');
     expect(E.kit.resolutions.get('w:exch-mbx01')!.path).toBe('saas-exchange');
+  });
+
+  it('generates the mailbox move kit without duplicate Exchange VM targets',()=>{
+    const mail=E.kit.manifest.items.filter(item=>item.id.startsWith('w:exch-'));
+    expect(mail).toHaveLength(2);
+    expect(mail.every(item=>item.path==='saas-exchange'&&item.script==='paths/m365/exchange.ps1')).toBe(true);
+    expect(mail.every(item=>item.wave!==null&&item.wave>0)).toBe(true);
+    expect(new Set(mail.map(item=>item.wave)).size).toBe(1);
+    expect(E.kit.files['paths/m365/exchange.ps1']).toBeDefined();
+    expect(Object.keys(E.kit.files).filter(file=>file.startsWith('paths/m365/batches/')&&file.includes('exch-'))).toHaveLength(2);
+    expect(E.design.platforms.flatMap(platform=>platform.compute.filter(compute=>compute.workload.startsWith('w:exch-')))).toHaveLength(0);
+  });
+
+  it('preserves explicit workload and app routes over the component default',()=>{
+    for(const level of ['workload','app']){
+      const plan:Plan={...E.plan,
+        workloads:E.plan.workloads.map(workload=>level==='workload'&&workload.name==='exch-mbx01'?{...workload,disposition:'rehost' as const}:workload),
+        apps:E.plan.apps.map(app=>level==='app'&&app.name==='Mail'?{...app,route:'rehost' as const}:app)};
+      const decision=decideApps(plan,ENGINE);
+      expect(decision.items['w:exch-mbx01']!.disposition).toBe('rehost');
+      expect(resolvePlanPaths(plan,decision).workloads.find(item=>item.item==='w:exch-mbx01')!.path).toBe('azure-migrate');
+    }
+  });
+
+  it('an explicit VM component does not inherit the catalogue SaaS default',()=>{
+    const mail=E.plan.apps.find(app=>app.name==='Mail')!;
+    const plan:Plan={...E.plan,appPlans:E.plan.appPlans!.map(appPlan=>appPlan.app===mail.id&&appPlan.platform?{...appPlan,variants:{...appPlan.variants,[appPlan.platform]:appPlan.variants[appPlan.platform]!.map(component=>component.kind==='pattern'?{...component,tierPattern:'vm' as const}:component)}}:appPlan)};
+    expect(decideApps(plan,ENGINE).items['w:exch-mbx01']!.disposition).toBe('rehost');
+  });
+
+  it('a server shared by SaaS and VM components is not implicitly repurchased',()=>{
+    const mail=E.plan.apps.find(app=>app.name==='Mail')!;
+    const plan:Plan={...E.plan,appPlans:E.plan.appPlans!.map(appPlan=>{
+      if(appPlan.app!==mail.id||!appPlan.platform)return appPlan;
+      const components=appPlan.variants[appPlan.platform]??[];
+      const source=components.find(component=>component.kind==='pattern'&&component.servers.includes('exch-mbx01'))!;
+      if(source.kind!=='pattern')return appPlan;
+      return {...appPlan,variants:{...appPlan.variants,[appPlan.platform]:[...components,{...source,id:source.id+'-shared-vm',tierPattern:'vm' as const,servers:['exch-mbx01']}]}};
+    })};
+    expect(decideApps(plan,ENGINE).items['w:exch-mbx01']!.disposition).toBe('rehost');
   });
 });
 

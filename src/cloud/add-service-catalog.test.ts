@@ -33,6 +33,15 @@ test('vendor products contain their Terraform and Ansible implementations',()=>{
     assert.ok(row.ansible.length>0,platform+': '+id+' Ansible');
   }
 });
+
+test('historical Chatbot opens existing chat-application definitions without treating the broader Q Developer product as the same setup',()=>{
+  const rows=addServicesFor('aws'),chat=rows.find(row=>row.id==='taxonomy:chatbot')!,canonical=rows.find(row=>row.id==='amazon-q-developer-in-chat-applications')!;
+  assert.equal(chat.setupAliasOf,canonical.id);
+  for(const build of canonical.terraform)assert.ok(chat.terraform.includes(build));
+  assert.ok(chat.terraform.some(build=>build.id==='res_aws_chatbot_slack_channel_configuration'));
+  assert.ok(chat.terraform.some(build=>build.id==='res_aws_chatbot_teams_channel_configuration'));
+  assert.equal(rows.find(row=>row.id==='taxonomy:qdeveloper')?.setupAliasOf,undefined);
+});
 test('private-platform modules are scoped to the selected platform',()=>{
   for(const platform of ['proxmox','openstack','olvm','openshift','harvester','vmware','azure-local','hyperv']){
     assert.ok(addServicesFor(platform).length>0,platform);
@@ -73,6 +82,18 @@ test('an existing service resource produces its real build files',async()=>{
  }
  assert.ok(addServicesFor('azure').some(row=>(row.categories?.length??0)>1));
  });
+
+test('SDK control-plane names reuse their actual Inspector, EventBridge Schema Registry and InfluxDB setups',()=>{
+ const rows=addServicesFor('aws');
+ for(const [id,canonical] of [['inspector2','amazon-inspector'],['schemas','eventbridge-schemas'],['timestream-influxdb','timestream-for-influxdb']]){
+  const source=rows.find(row=>row.id===id)!,target=rows.find(row=>row.id===canonical)!;assert.equal(source.setupAliasOf,canonical);assert.ok(target.terraform.length>0);
+  assert.deepEqual(source.terraform.map(b=>b.id),target.terraform.map(b=>b.id));for(const blueprint of target.terraform)assert.ok(source.terraform.includes(blueprint));
+ }
+ assert.notEqual(rows.find(row=>row.id==='inspector-scan')?.setupAliasOf,'amazon-inspector','one-shot SBOM scanning is not the same setup as continuous Inspector enablement');
+ assert.ok(rows.find(row=>row.id==='inspector2')!.native.length>0);
+ assert.ok(rows.find(row=>row.id==='inspector2')!.native.every(type=>type.startsWith('AWS::InspectorV2::')),'SDK Inspector2 must not expose Classic assessment templates');
+ assert.equal(rows.find(row=>row.id==='timestream-influxdb')?.availability,undefined,'InfluxDB must not inherit LiveAnalytics closure');
+});
 
 test('platform services exclude automatically copied guest catalogs',()=>{
  const guestDefinitions=new Set(ANSIBLE_BLUEPRINTS.filter(group=>['linux','windows','databases','containers'].includes(group.target)).flatMap(group=>group.blueprints));

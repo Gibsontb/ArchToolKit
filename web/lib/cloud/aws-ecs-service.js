@@ -40,6 +40,8 @@ export const AWS_ECS_SERVICE = {
     const subnets = [...new Set(String(values.subnets ?? '').split(',').map(item => item.trim()).filter(Boolean))];
     const groups = [...new Set(String(values.groups ?? '').split(',').map(item => item.trim()).filter(Boolean))];
     const replicas = Number(values.replicas);
+    if(!awsServiceRegion.options .some(option=>option.value===location))reject('aws_region','Select a supported region.');
+    if(typeof values.public_ip!=='boolean'&&!['true','false','yes','no','1','0'].includes(String(values.public_ip)))reject('public_ip','Select whether tasks receive a public IP.');
 
     if (!ecsName.test(name)) reject('name', 'Use 1–255 letters, numbers, underscores or hyphens.');
     if (parsedCluster?.[1] !== partition || parsedCluster?.[2] !== location) reject('cluster', 'Enter an ECS cluster ARN in the selected region and partition.');
@@ -47,10 +49,13 @@ export const AWS_ECS_SERVICE = {
     if (parsedTask && parsedCluster && parsedTask[3] !== parsedCluster[3]) reject('task', 'The task definition and cluster must be in the same account.');
     if (subnets.length < 1 || subnets.length > 16 || subnets.some(id => !subnetId.test(id))) reject('subnets', 'Enter 1–16 valid subnet IDs.');
     if (groups.length < 1 || groups.length > 5 || groups.some(id => !groupId.test(id))) reject('groups', 'Enter 1–5 valid security group IDs.');
-    if (!Number.isSafeInteger(replicas) || replicas < 1 || replicas > 2147483647) reject('replicas', 'Enter a positive whole task count within the API range.');
+    if (typeof values.replicas!=='number'&&typeof values.replicas!=='string'||typeof values.replicas==='string'&&!values.replicas.trim()||!Number.isSafeInteger(replicas) || replicas < 1 || replicas > 2147483647) reject('replicas', 'Enter a positive whole task count within the API range.');
+    if(findings.length)return{files:{},findings};
 
     return awsServiceModule(location, [
       dat('aws_caller_identity', 'current', {}),
+      dat('aws_ecs_cluster','selected',{cluster_name:parsedCluster [4]}),
+      dat('aws_ecs_task_definition','selected',{task_definition:task}),
       dat('aws_subnet', 'selected', { for_each: x('toset(' + JSON.stringify(subnets) + ')'), id: x('each.value') }),
       dat('aws_security_group', 'selected', { for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') }),
       res('aws_ecs_service', 'configured', {
@@ -61,6 +66,7 @@ export const AWS_ECS_SERVICE = {
         blk('network_configuration', { subnets, security_groups: groups, assign_public_ip: bool(values, 'public_ip') }),
         blk('deployment_circuit_breaker', { enable: true, rollback: true }),
         blk('lifecycle', {}, [
+          blk('precondition',{condition:x('data.aws_ecs_cluster.selected.arn == '+quote(cluster)+' && data.aws_ecs_cluster.selected.status == "ACTIVE" && data.aws_ecs_task_definition.selected.arn == '+quote(task)+' && data.aws_ecs_task_definition.selected.status == "ACTIVE" && data.aws_ecs_task_definition.selected.network_mode == "awsvpc" && contains(data.aws_ecs_task_definition.selected.requires_compatibilities, "FARGATE")'),error_message:'Require the exact ACTIVE cluster and pinned ACTIVE Fargate/awsvpc task definition.'}),
           blk('precondition', {
             condition: x('data.aws_caller_identity.current.account_id == ' + quote(parsedCluster?.[3] ?? '')),
             error_message: 'The deployment identity must be in the ECS cluster account.',
@@ -69,12 +75,15 @@ export const AWS_ECS_SERVICE = {
             condition: x('length(toset(concat([for subnet in data.aws_subnet.selected : subnet.vpc_id], [for group in data.aws_security_group.selected : group.vpc_id]))) == 1'),
             error_message: 'All selected subnets and security groups must belong to the same VPC.',
           }),
+          blk('precondition',{condition:x('alltrue([for subnet in data.aws_subnet.selected : !subnet.ipv6_native && subnet.available_ip_address_count > 0])'),error_message:'This workflow requires IPv4-capable subnets with available task addresses.'}),
         ]),
       ]),
       output('ecs_service_arn', 'aws_ecs_service.configured.id'),
     ], `# ECS Fargate service
 
 Confirm the cluster is ACTIVE and the exact task definition revision supports Fargate and uses awsvpc. Prepare the task execution role, application role, images, secrets and logging destinations referenced by that definition. Verify selected subnets have available IPs and routes to those dependencies, and that security groups and endpoints allow the required traffic. Configure application-level health checks in the task definition. This service runs the requested replicas without a load balancer.
+
+Terraform reads the exact cluster and task definition metadata before deployment and checks ACTIVE state, Fargate/awsvpc compatibility and matching ARN. Task definition metadata, including plaintext container environment values, can enter Terraform state. Protect state and plan files under the approved data boundary and use secret references for sensitive runtime values. These metadata checks do not prove image/platform compatibility, role permissions, secrets access, routes, health checks or application acceptance. Record applicable civilian/DoD/State classification, privacy, residency, records, destination/key/log/backup and authorization evidence; selecting a region does not grant approval.
 
 Run terraform init, terraform validate, and terraform plan -out=service.tfplan. Check the account, cluster, task revision, VPC and expected desired count before applying the saved plan. Leave space and quota for replacement tasks during rolling deployments.
 

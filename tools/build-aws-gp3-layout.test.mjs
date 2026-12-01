@@ -1,0 +1,13 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{mkdtemp,mkdir,readFile,writeFile,access}from'node:fs/promises';import{join}from'node:path';import{spawnSync}from'node:child_process';import{buildGp3Layout}from'./build-aws-gp3-layout.mjs';import{awsGp3LayoutFixture}from'../src/testing/aws-price-fixture.ts';import{ROOT,WORK_TMP}from'./work.mjs';
+test('gp3 layout command preserves inputs and emits exact per-volume baseline calculation and portable import',async()=>{
+ const work=await mkdtemp(join(WORK_TMP,'gp3 layout ')),fixture=awsGp3LayoutFixture();await writeFile(join(work,'rates.json'),JSON.stringify(fixture.rateReport));const{rateReport,...input}=fixture;await writeFile(join(work,'reviewed layout.json'),JSON.stringify({...input,rateReportFile:'rates.json'}));
+ const output=join(work,'fresh output'),command=spawnSync(process.execPath,[join(ROOT,'tools/build-aws-gp3-layout.mjs'),join(work,'reviewed layout.json'),output],{encoding:'utf8'});assert.equal(command.status,0,command.stderr);assert.equal(JSON.parse(command.stdout).monthlyStorageUsd,'174.0600000');
+ const report=JSON.parse(await readFile(join(output,'CALCULATION.json'),'utf8'));assert.equal(report.volumeCount,5);assert.equal(report.capacityGiB,800);assert.equal(report.billableExtraIops,9000);assert.equal(report.billableExtraMiBps,375);assert.equal(report.fullMonthOnly,true);assert.equal(report.volumeProvisioningRequested,false);assert.equal(report.sourceInventoryModified,false);
+ const portable=JSON.parse(await readFile(join(output,'STORAGE-LAYOUT.json'),'utf8'));assert.ok(portable.rateReport);assert.ok(!('rateReportFile'in portable));await assert.rejects(()=>buildGp3Layout(join(work,'reviewed layout.json'),output));assert.equal(await readFile(join(work,'rates.json'),'utf8'),JSON.stringify(rateReport));
+});
+test('gp3 layout command rejects unreviewed, prorated, duplicate or escaped quote paths without output',async()=>{
+ const work=await mkdtemp(join(WORK_TMP,'gp3-layout-reject-')),root=join(work,'input');await mkdir(root);await writeFile(join(work,'outside.json'),'{}');
+ const fixture=awsGp3LayoutFixture(),{rateReport,...base}=fixture;
+ const cases=[JSON.stringify({...fixture,layoutReviewed:false}),JSON.stringify({...fixture,monthFraction:0.5}),'{}','{"layoutReviewed":false,"layoutReviewed":true}',JSON.stringify({...base,rateReportFile:'../outside.json'})];
+ for(let i=0;i<cases.length;i++){const file=join(root,'input.json'),out=join(work,'rejected-'+i);await writeFile(file,cases[i]);await assert.rejects(()=>buildGp3Layout(file,out));await assert.rejects(()=>access(out));}
+});

@@ -25,3 +25,7 @@ test('ElastiCache rejects incompatible versions and invalid networks, replica co
   for (const path of ['version', 'user_group', 'replicas', 'subnets', 'kms']) assert.ok(invalid.findings.some(finding => finding.path === path), path);
   assert.deepEqual(AWS_ELASTICACHE_SERVICE.build({ ...values, engine: 'redis', version: '7.1' }).findings, []);
 });
+test('ElastiCache blocks malformed saved numeric/version/key inputs without code',()=>{
+ for(const extra of [{replicas:true},{port:true},{snapshots:true},{replicas:null},{port:' '},{version:'07.1'},{version:'7.02'},{aws_region:'invalid'},{kms:'arn:aws:kms:us-east-1:123456789012:key/abc'},{kms:'alias/cache'}]){const result=AWS_ELASTICACHE_SERVICE.build({...values,...extra} as typeof values);assert.ok(result.findings?.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});}
+ const result=AWS_ELASTICACHE_SERVICE.build({...values,engine:'redis',version:'7.1',replicas:'5',port:'6380',snapshots:'35',kms:'arn:aws:kms:us-east-1:123456789012:key/mrk-'+'a'.repeat(32)});assert.equal(result.findings?.length,0);assert.match(result.files['main.tf']!,/num_cache_clusters\s+= 6/);assert.match(result.files['main.tf']!,/subnet.available_ip_address_count > 0/);
+});

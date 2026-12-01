@@ -161,6 +161,7 @@ export function control(input                , value         , onChange         
     const options = [...(input.options ?? []), ...[...picked].filter((p) => !(input.options ?? []).some((o) => o.value === p)).map((p) => ({ value: p, label: p }))];
     for (const option of options) {
       const box = el('input', { attrs: { type: 'checkbox' } })                    ;
+      box.value = option.value;
       box.checked = picked.has(option.value);
       box.addEventListener('change', () => {
         if (box.checked) picked.add(option.value);

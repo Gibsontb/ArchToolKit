@@ -74,6 +74,8 @@
      
                        
                            
+                                                                                             
+                                   
                                         
                                            
     
@@ -282,7 +284,13 @@ export function defaultValues(blueprint           )                  {
  */
 export function isVisible(input                , values                 )          {
   if (!input.showWhen) return true;
-  const current = String(values[input.showWhen.input] ?? '');
+  let current = String(values[input.showWhen.input] ?? '');
+  if (input.showWhen.jsonProperty) {
+    try {
+      const object        =JSON.parse(current);
+      current=object&&typeof object==='object'&&!Array.isArray(object)&&Object.hasOwn(object,input.showWhen.jsonProperty)?String((object                          )[input.showWhen.jsonProperty]??''):'';
+    } catch { current=''; }
+  }
   const { equals, notEquals } = input.showWhen;
   if (notEquals && notEquals.includes(current)) return false;
   if (!equals || equals.length === 0) return notEquals !== undefined;

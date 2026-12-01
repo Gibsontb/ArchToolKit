@@ -1,0 +1,23 @@
+                                                         
+/** Resolve literals already used by the generated code, not a guessed cloud identity.
+ * Keep a free-form placement reference separately when the form contains an actual owner.
+ */
+export function servicePlacementAccount(platform       ,values                ,reference       ,blueprint        )                                                   {
+ const text=(key       )=>typeof values[key]==='string'||typeof values[key]==='number'?String(values[key]).trim():'',header=reference.trim();
+ if(blueprint==='stack')return {account:header,reference:header,conflict:false};
+ let actual='',validReference=false;
+ if(platform==='aws'){
+  if(/^\d{12}$/.test(text('account')))actual=text('account');
+  validReference=/^\d{12}$/.test(header);
+ }else if(platform==='azure'){
+  const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+  if(uuid.test(text('p.subscription_id')))actual=text('p.subscription_id');
+  validReference=uuid.test(header);
+ }else if(platform==='google'){
+  const project=/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/;
+  if(project.test(text('p.project')))actual=text('p.project');
+  validReference=project.test(header);
+ }
+ const equal=platform==='azure'?actual.toLowerCase()===header.toLowerCase():actual===header;
+ return {account:actual||header,reference:header,conflict:!!actual&&validReference&&!equal};
+}

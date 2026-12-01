@@ -22,6 +22,32 @@ import { AWS_CLOUDFRONT_KVS_SERVICE } from './aws-cloudfront-kvs-service.ts';
 import { AWS_APPINSIGHTS_SERVICE } from './aws-appinsights-service.ts';
 import { AWS_COGNITO_IDENTITY_SERVICE } from './aws-cognito-identity-service.ts';
 import { AWS_PRIVATECA_SERVICE } from './aws-privateca-service.ts';
+import { AWS_RBIN_SERVICE } from './aws-rbin-service.ts';
+import { AWS_PROFILER_SERVICE } from './aws-profiler-service.ts';
+import { AWS_SWF_SERVICE } from './aws-swf-service.ts';
+import { AWS_LICENSEMANAGER_SERVICE } from './aws-licensemanager-service.ts';
+import { AWS_COST_ANOMALY_SERVICE } from './aws-cost-anomaly-service.ts';
+import { AWS_QUOTA_SERVICE } from './aws-quota-service.ts';
+import { AWS_SERVICECATALOG_SERVICE } from './aws-servicecatalog-service.ts';
+import { AWS_COSTHUB_SERVICE } from './aws-costhub-service.ts';
+import { AWS_COSTHUB_ENROLLMENT_SERVICE } from './aws-costhub-enrollment-service.ts';
+import { AWS_COSTHUB_DELEGATE_SERVICE } from './aws-costhub-delegate-service.ts';
+import { AWS_HEALTH_SERVICE } from './aws-health-service.ts';
+import { AWS_TAGGING_SERVICE } from './aws-tagging-service.ts';
+import { AWS_SUSTAINABILITY_SERVICE } from './aws-sustainability-service.ts';
+import { AWS_SECURITYIR_SERVICE } from './aws-securityir-service.ts';
+import { AWS_CLOUDDIRECTORY_SERVICE } from './aws-clouddirectory-service.ts';
+import { AWS_CLOUDDIRECTORY_SCHEMA_SERVICE } from './aws-clouddirectory-schema-service.ts';
+import { AWS_POLLY_SERVICE } from './aws-polly-service.ts';
+import { AWS_COMPREHENDMEDICAL_SERVICE } from './aws-comprehendmedical-service.ts';
+import { AWS_A2I_SERVICE } from './aws-a2i-service.ts';
+import { AWS_RAM_SERVICE } from './aws-ram-service.ts';
+import {SERVICE_ENTRY_GUIDANCE,type ServiceEntryGuidance} from './service-entry-guidance.ts';
+import { AWS_CODEARTIFACT_SERVICE } from './aws-codeartifact-service.ts';
+import { AWS_RESOURCE_EXPLORER_SERVICE } from './aws-resource-explorer-service.ts';
+import { AWS_COMPUTEOPTIMIZER_SERVICE } from './aws-computeoptimizer-service.ts';
+import { AWS_CODECONNECTIONS_SERVICE } from './aws-codeconnections-service.ts';
+import { AWS_ECS_SCALING_SERVICE } from './aws-ecs-scaling-service.ts';
 import { AWS_INTERNETMONITOR_SERVICE } from './aws-internetmonitor-service.ts';
 import { AWS_DSQL_MULTIREGION_SERVICE } from './aws-dsql-multiregion-service.ts';
 import { AWS_STEPFUNCTIONS_SERVICE } from './aws-stepfunctions-service.ts';
@@ -104,6 +130,16 @@ import { AWS_NEPTUNE_SERVICE } from './aws-neptune-service.ts';
 import { AWS_GLUE_ETL_SERVICE } from './aws-glue-etl-service.ts';
 import { AWS_GLUE_CRAWLER_SERVICE } from './aws-glue-crawler-service.ts';
 import { AWS_KEYSPACES_SERVICE } from './aws-keyspaces-service.ts';
+import { AWS_KEYSPACES_CDC_SERVICE } from './aws-keyspaces-cdc-service.ts';
+import { AWS_ARC_SERVICE } from './aws-arc-service.ts';
+import { AWS_ARC_ZONAL_SERVICE } from './aws-arc-zonal-service.ts';
+import { AWS_GAMELIFT_QUEUE_SERVICE } from './aws-gamelift-queue-service.ts';
+import { AWS_PRICELIST_SERVICE } from './aws-pricelist-service.ts';
+import { AWS_EBS_PRICELIST_SERVICE } from './aws-pricelist-ebs-service.ts';
+import { AWS_CHIME_MEETINGS_SERVICE } from './aws-chime-meetings-service.ts';
+import { AWS_BLOCKCHAIN_QUERY_SERVICE } from './aws-blockchain-query-service.ts';
+import { AWS_LEGACY_ML_SERVICE } from './aws-legacy-ml-service.ts';
+import { AWS_ARC_REGION_PLAN_SERVICE } from './aws-arc-region-plan-service.ts';
 import { AWS_SSM_PATCHING_SERVICE } from './aws-ssm-patching-service.ts';
 import { AWS_SSM_SESSION_SERVICE } from './aws-ssm-session-service.ts';
 import { AWS_ROLESANYWHERE_SERVICE } from './aws-rolesanywhere-service.ts';
@@ -146,9 +182,10 @@ export interface AddService {
   readonly ansible:readonly Blueprint[];
   readonly native:readonly string[];
   readonly snapshot?:string;
+  readonly entryGuidance?:ServiceEntryGuidance;
   readonly availability?:ServiceAvailability;
   readonly setupAliasOf?:string;
-  readonly runtimeApi?:{readonly setupService:string;readonly message:string;readonly reference:string};
+  readonly runtimeApi?:{readonly setupService:string;readonly message:string;readonly reference:string;readonly setupEngine?:'terraform'|'ansible'|'cloudformation';readonly setupBlueprint?:string};
 }
 const allAnsible=ANSIBLE_BLUEPRINTS.flatMap(group=>group.blueprints);
 const cache=new Map<string,readonly AddService[]>();
@@ -312,6 +349,12 @@ export function addServicesFor(platform:string):readonly AddService[]{
     if(video)merged[merged.indexOf(video)]={...video,terraform:[AWS_KINESIS_VIDEO_SERVICE,AWS_WEBRTC_SERVICE,AWS_WEBRTC_STORAGE_SERVICE,...video.terraform]};
     if(ivsChat)merged[merged.indexOf(ivsChat)]={...ivsChat,terraform:[AWS_IVS_CHAT_SERVICE,...ivsChat.terraform]};
     if(ivs)merged[merged.indexOf(ivs)]={...ivs,terraform:[AWS_IVS_SERVICE,...ivs.terraform]};
+    const ivsRealtime=merged.find(row=>row.id==='amazon-interactive-video-service-realtime');
+    if(ivsRealtime&&ivs){
+      // Real-time stages are not low-latency channels. Reuse only their actual registry resources.
+      const realtimeTypes=new Set(['AWS::IVS::Stage','AWS::IVS::StorageConfiguration','AWS::IVS::IngestConfiguration','AWS::IVS::PublicKey']);
+      merged[merged.indexOf(ivsRealtime)]={...ivsRealtime,native:[...new Set([...ivsRealtime.native,...ivs.native.filter(type=>realtimeTypes.has(type))])]};
+    }
     if(instanceConnect)merged[merged.indexOf(instanceConnect)]={...instanceConnect,terraform:[AWS_INSTANCE_CONNECT_SERVICE,...instanceConnect.terraform]};
     if(eksIdentity)merged[merged.indexOf(eksIdentity)]={...eksIdentity,terraform:[...eksIdentity.terraform.filter(form=>form.id.startsWith('aws_service_')),AWS_EKS_POD_IDENTITY_SERVICE,...eksIdentity.terraform.filter(form=>!form.id.startsWith('aws_service_'))]};
     const athena = merged.find(row => row.id === 'amazon-athena');
@@ -358,8 +401,12 @@ export function addServicesFor(platform:string):readonly AddService[]{
     if (cacheService) merged[merged.indexOf(cacheService)] = { ...cacheService, terraform: [AWS_ELASTICACHE_SERVICE, AWS_ELASTICACHE_SERVERLESS_SERVICE, AWS_ELASTICACHE_SHARDED_SERVICE, ...cacheService.terraform] };
     const scaling = merged.find(row => row.id === 'amazon-ec2-auto-scaling');
     if (scaling) merged[merged.indexOf(scaling)] = { ...scaling, terraform: [AWS_AUTOSCALING_SERVICE, ...scaling.terraform] };
+    const applicationScaling=merged.find(row=>row.id==='application-auto-scaling');
+    if(applicationScaling)merged[merged.indexOf(applicationScaling)]={...applicationScaling,terraform:[AWS_ECS_SCALING_SERVICE,...applicationScaling.terraform]};
+    const combinedScaling=merged.find(row=>row.id==='taxonomy:autoscaling');
+    if(combinedScaling)merged[merged.indexOf(combinedScaling)]={...combinedScaling,terraform:[AWS_AUTOSCALING_SERVICE,AWS_ECS_SCALING_SERVICE,...combinedScaling.terraform]};
     const ecsApp = merged.find(row => row.id === 'amazon-elastic-container-service');
-    if (ecsApp) merged[merged.indexOf(ecsApp)] = { ...ecsApp, terraform: [AWS_ECS_APP_SERVICE, ...ecsApp.terraform] };
+    if (ecsApp) merged[merged.indexOf(ecsApp)] = { ...ecsApp, terraform: [AWS_ECS_APP_SERVICE,AWS_ECS_SCALING_SERVICE, ...ecsApp.terraform] };
     const backup = merged.find(row => row.id === 'aws-backup');
     if (backup) merged[merged.indexOf(backup)] = { ...backup, terraform: [AWS_BACKUP_SERVICE, ...backup.terraform] };
     const acm = merged.find(row => row.id === 'aws-certificate-manager');
@@ -402,6 +449,50 @@ export function addServicesFor(platform:string):readonly AddService[]{
     if(federatedIdentity)merged[merged.indexOf(federatedIdentity)]={...federatedIdentity,terraform:[AWS_COGNITO_IDENTITY_SERVICE,...federatedIdentity.terraform]};
     const privateCa=merged.find(service=>service.id==='aws-private-certificate-authority');
     if(privateCa)merged[merged.indexOf(privateCa)]={...privateCa,terraform:[AWS_PRIVATECA_SERVICE,...privateCa.terraform]};
+    const recycleBin=merged.find(service=>service.id==='amazon-recycle-bin');
+    const profiler=merged.find(service=>service.id==='amazon-codeguru-profiler');
+    if(profiler)merged[merged.indexOf(profiler)]={...profiler,terraform:[AWS_PROFILER_SERVICE,...profiler.terraform]};
+    const swf=merged.find(service=>service.id==='amazon-simple-workflow-service');
+    if(swf)merged[merged.indexOf(swf)]={...swf,terraform:[AWS_SWF_SERVICE,...swf.terraform]};
+    const licenseManager=merged.find(service=>service.id==='aws-license-manager');
+    if(licenseManager)merged[merged.indexOf(licenseManager)]={...licenseManager,terraform:[AWS_LICENSEMANAGER_SERVICE,...licenseManager.terraform]};
+    for(const id of ['taxonomy:costanomalydetection','aws-cost-explorer']){
+      const anomaly=merged.find(service=>service.id===id);
+      if(anomaly)merged[merged.indexOf(anomaly)]={...anomaly,terraform:[AWS_COST_ANOMALY_SERVICE,...anomaly.terraform]};
+    }
+    const quotas=merged.find(service=>service.id==='service-quotas');
+    if(quotas)merged[merged.indexOf(quotas)]={...quotas,terraform:[AWS_QUOTA_SERVICE,...quotas.terraform]};
+    const serviceCatalog=merged.find(service=>service.id==='aws-service-catalog');
+    if(serviceCatalog)merged[merged.indexOf(serviceCatalog)]={...serviceCatalog,terraform:[AWS_SERVICECATALOG_SERVICE,...serviceCatalog.terraform]};
+    const costHub=merged.find(service=>service.id==='cost-optimization-hub');
+    if(costHub)merged[merged.indexOf(costHub)]={...costHub,terraform:[AWS_COSTHUB_ENROLLMENT_SERVICE,AWS_COSTHUB_DELEGATE_SERVICE,AWS_COSTHUB_SERVICE,...costHub.terraform]};
+    const health=merged.find(service=>service.id==='aws-health');
+    const sustainability=merged.find(service=>service.id==='aws-sustainability');
+    const securityir=merged.find(service=>service.id==='aws-security-incident-response');
+    const cloudDirectory=merged.find(service=>service.id==='amazon-cloud-directory');
+    const polly=merged.find(service=>service.id==='amazon-polly');
+    const medical=merged.find(service=>service.id==='amazon-comprehend-medical');
+    if(medical)merged[merged.indexOf(medical)]={...medical,terraform:[AWS_COMPREHENDMEDICAL_SERVICE,...medical.terraform]};
+    if(polly)merged[merged.indexOf(polly)]={...polly,terraform:[AWS_POLLY_SERVICE,...polly.terraform]};
+    if(cloudDirectory)merged[merged.indexOf(cloudDirectory)]={...cloudDirectory,terraform:[AWS_CLOUDDIRECTORY_SERVICE,AWS_CLOUDDIRECTORY_SCHEMA_SERVICE,...cloudDirectory.terraform]};
+    if(securityir)merged[merged.indexOf(securityir)]={...securityir,terraform:[AWS_SECURITYIR_SERVICE,...securityir.terraform]};
+    if(sustainability)merged[merged.indexOf(sustainability)]={...sustainability,terraform:[AWS_SUSTAINABILITY_SERVICE,...sustainability.terraform]};
+    if(health)merged[merged.indexOf(health)]={...health,terraform:[AWS_HEALTH_SERVICE,...health.terraform]};
+    for(const id of ['aws-resource-groups-tagging-api','tag-editor','taxonomy:resourcegroupstageditor']){
+      const tags=merged.find(service=>service.id===id);
+      if(tags)merged[merged.indexOf(tags)]={...tags,terraform:[...tags.terraform,AWS_TAGGING_SERVICE]};
+    }
+    const ram=merged.find(service=>service.id==='aws-resource-access-manager');
+    if(ram)merged[merged.indexOf(ram)]={...ram,terraform:[AWS_RAM_SERVICE,...ram.terraform]};
+    if(recycleBin)merged[merged.indexOf(recycleBin)]={...recycleBin,terraform:[AWS_RBIN_SERVICE,...recycleBin.terraform]};
+    const codeArtifact=merged.find(service=>service.id==='aws-codeartifact');
+    if(codeArtifact)merged[merged.indexOf(codeArtifact)]={...codeArtifact,terraform:[AWS_CODEARTIFACT_SERVICE,...codeArtifact.terraform]};
+    const resourceExplorer=merged.find(service=>service.id==='aws-resource-explorer');
+    if(resourceExplorer)merged[merged.indexOf(resourceExplorer)]={...resourceExplorer,terraform:[AWS_RESOURCE_EXPLORER_SERVICE,...resourceExplorer.terraform]};
+    const computeOptimizer=merged.find(service=>service.id==='aws-compute-optimizer');
+    if(computeOptimizer)merged[merged.indexOf(computeOptimizer)]={...computeOptimizer,terraform:[AWS_COMPUTEOPTIMIZER_SERVICE,...computeOptimizer.terraform]};
+    const codeConnections=merged.find(service=>service.id==='aws-codeconnections');
+    if(codeConnections)merged[merged.indexOf(codeConnections)]={...codeConnections,terraform:[AWS_CODECONNECTIONS_SERVICE,...codeConnections.terraform]};
     const internetMonitor=merged.find(service=>service.id==='amazon-cloudwatch-internet-monitor');
     if(internetMonitor)merged[merged.indexOf(internetMonitor)]={...internetMonitor,terraform:[AWS_INTERNETMONITOR_SERVICE,...internetMonitor.terraform]};
     const eks = merged.find(row => row.id === 'amazon-elastic-kubernetes-service');
@@ -435,7 +526,13 @@ export function addServicesFor(platform:string):readonly AddService[]{
     const directory=merged.find(row=>row.id==='aws-directory-service');
     if(directory)merged[merged.indexOf(directory)]={...directory,terraform:[AWS_DIRECTORY_SERVICE,...directory.terraform]};
     const bedrock=merged.find(row=>row.id==='amazon-bedrock');
+    for(const id of ['aws-agent-registry','agent-registry-control']){
+      const index=merged.findIndex(row=>row.id===id);if(index<0)continue;const row=merged[index]!;
+      merged[index]={...row,category:'ai-ml',categories:[...new Set([...(row.categories??[]),'ai-ml'])],description:'Governed catalog for agents, MCP servers, skills and custom resources. Registry/RegistryRecord setup is separate from a Publisher public-discovery identity; approval and discovery do not invoke or deploy an agent. Initial native setup includes explicit authorization, approval, record destination and public identity intent controls. Other protocol/organization/sharing/migration variants require separate qualification.',...(id==='aws-agent-registry'?{native:[...new Set([...row.native,'AWS::AgentRegistry::Publisher'])]}:{})};
+    }
     if(bedrock)merged[merged.indexOf(bedrock)]={...bedrock,terraform:[AWS_BEDROCK_SERVICE,...bedrock.terraform]};
+    const bedrockService=merged.find(row=>row.id==='amazon-bedrock-service');
+    if(bedrockService)merged[merged.indexOf(bedrockService)]={...bedrockService,category:'ai-ml',categories:[...new Set([...(bedrockService.categories??[]),'ai-ml'])],description:'Published AmazonBedrockService product/service-code label. Configure the actual Bedrock resources here; this is not a separate model host. Model availability, agreements, inference/data access and regional authorization require their own qualification. Pricing service codes, models, token types and service tiers must be reconciled independently; setup reuse does not merge or duplicate charges.'};
     const workspaces=merged.find(row=>row.id==='amazon-workspaces');
     if(workspaces)merged[merged.indexOf(workspaces)]={...workspaces,terraform:[AWS_WORKSPACES_SERVICE,...workspaces.terraform]};
     const transfer=merged.find(row=>row.id==='aws-transfer-family');
@@ -455,7 +552,7 @@ export function addServicesFor(platform:string):readonly AddService[]{
     const glueEtl=merged.find(row=>row.id==='aws-glue');
     if(glueEtl)merged[merged.indexOf(glueEtl)]={...glueEtl,terraform:[AWS_GLUE_ETL_SERVICE,AWS_GLUE_CRAWLER_SERVICE,...glueEtl.terraform]};
     const keyspaces = merged.find(row => row.id === 'amazon-keyspaces-for-apache-cassandra');
-    if(keyspaces)merged[merged.indexOf(keyspaces)]={...keyspaces,terraform:[AWS_KEYSPACES_SERVICE,...keyspaces.terraform]};
+    if(keyspaces)merged[merged.indexOf(keyspaces)]={...keyspaces,terraform:[AWS_KEYSPACES_SERVICE,AWS_KEYSPACES_CDC_SERVICE,...keyspaces.terraform]};
     const systemsManager = merged.find(row => row.id === 'aws-systems-manager');
     if(systemsManager)merged[merged.indexOf(systemsManager)]={...systemsManager,terraform:[AWS_SSM_PATCHING_SERVICE,AWS_SSM_SESSION_SERVICE,...systemsManager.terraform]};
     const sessions = merged.find(row => row.id === 'taxonomy:systemsmanagersessionmanager');
@@ -470,6 +567,18 @@ export function addServicesFor(platform:string):readonly AddService[]{
     if(ontap)merged[merged.indexOf(ontap)]={...ontap,terraform:[AWS_FSX_ONTAP_SERVICE,...ontap.terraform]};
     const ontapSpecific=merged.find(row=>row.id==='taxonomy:fsxfornetappontap');
     if(ontapSpecific)merged[merged.indexOf(ontapSpecific)]={...ontapSpecific,terraform:[AWS_FSX_ONTAP_SERVICE,...ontapSpecific.terraform]};
+    const gameLift=merged.find(row=>row.id==='amazon-gamelift');
+    const streams=merged.find(row=>row.id==='amazon-gamelift-streams');
+    if(streams)merged[merged.indexOf(streams)]={...streams,native:['AWS::GameLiftStreams::Application','AWS::GameLiftStreams::StreamGroup']};
+    const eventsV2=merged.find(row=>row.id==='amazon-eventbridgev2');
+    if(eventsV2)merged[merged.indexOf(eventsV2)]={...eventsV2,category:'integration-messaging',categories:[...new Set([...(eventsV2.categories??[]),'integration-messaging'])],description:'Enhanced Custom Event Bus with retained events, subscribers, sources and resource policies. Separate EventsV2 resources and API; Classic EventBridge rules and buses remain separate.',native:['EventBus','Subscriber','EventSource','ResourcePolicy'].map(name=>'AWS::EventsV2::'+name)};
+    const priceList=merged.find(row=>row.id==='aws-price-list-service');
+    if(priceList)merged[merged.indexOf(priceList)]={...priceList,terraform:[AWS_PRICELIST_SERVICE,AWS_EBS_PRICELIST_SERVICE,...priceList.terraform]};
+    const blockchainQuery=merged.find(row=>row.id==='amazon-managed-blockchain-query');
+    if(blockchainQuery)merged[merged.indexOf(blockchainQuery)]={...blockchainQuery,terraform:[AWS_BLOCKCHAIN_QUERY_SERVICE,...blockchainQuery.terraform],description:'Existing-customer AMB Query source observations for migration qualification before service shutdown. Native ETH balance reader is separate from AMB Access node/member/accessor deployment; no transactions, transfers or full application migration.'};
+    const legacyMl=merged.find(row=>row.id==='amazon-machine-learning');
+    if(legacyMl)merged[merged.indexOf(legacyMl)]={...legacyMl,terraform:[AWS_LEGACY_ML_SERVICE,...legacyMl.terraform],description:'Legacy Amazon Machine Learning, closed to new users. Inventory existing model metadata without training/prediction/data reads; separate from SageMaker AI and the broader AWS ML portfolio. Target model/data/application migration requires its own qualification.'};
+    if(gameLift)merged[merged.indexOf(gameLift)]={...gameLift,terraform:[AWS_GAMELIFT_QUEUE_SERVICE,...gameLift.terraform]};
     const memorydb=merged.find(row=>row.id==='amazon-memorydb');
     if(memorydb)merged[merged.indexOf(memorydb)]={...memorydb,terraform:[AWS_MEMORYDB_SERVICE,...memorydb.terraform]};
     const activemq=merged.find(row=>row.id==='amazon-mq');
@@ -486,21 +595,74 @@ export function addServicesFor(platform:string):readonly AddService[]{
       const builds=awsServiceBuilds(row.name,terraform);
       if(builds.length)merged[index]={...row,terraform:[...new Set([...row.terraform,...builds])]};
     }
+    // ARC is a family of recovery capabilities; preserve each actual setup form
+    // and resource-level readiness eligibility rather than substituting DNS.
+    const regionSwitch=merged.find(row=>row.id==='arc-region-switch');
+    if(regionSwitch)merged[merged.indexOf(regionSwitch)]={...regionSwitch,terraform:[AWS_ARC_REGION_PLAN_SERVICE,...regionSwitch.terraform]};
+    const zonalShift=merged.find(row=>row.id==='aws-arc-zonal-shift');
+    if(zonalShift)merged[merged.indexOf(zonalShift)]={...zonalShift,terraform:[AWS_ARC_ZONAL_SERVICE,...zonalShift.terraform]};
+    const recoveryConfig=merged.find(row=>row.id==='aws-route53-recovery-control-config');
+    if(recoveryConfig)merged[merged.indexOf(recoveryConfig)]={...recoveryConfig,terraform:[AWS_ARC_SERVICE,...recoveryConfig.terraform],native:[...new Set([...recoveryConfig.native,...['Cluster','ControlPanel','RoutingControl','SafetyRule'].map(type=>'AWS::Route53RecoveryControl::'+type)])]};
+    const arc=merged.find(row=>row.id==='amazon-application-recovery-controller-arc');
+    if(arc){
+      const families=new Set(['aws-route53-recovery-control-config','aws-route53-recovery-readiness','aws-arc-zonal-shift','arc-region-switch']);
+      const sources=merged.filter(row=>families.has(row.id));
+      merged[merged.indexOf(arc)]={...arc,description:arc.description+' Select routing control, Region switch, zonal autoshift or existing-customer readiness resources. Routing-control configuration/readiness use us-west-2; zonal and Region switch have their own regional requirements. Raw resource setup does not execute failover or prove application recovery.',terraform:[...new Set([...arc.terraform,...sources.flatMap(row=>row.terraform)])],native:[...new Set([...arc.native,...sources.flatMap(row=>row.native)])]};
+    }
+    const codeGuru=merged.find(row=>row.id==='amazon-codeguru');
+    if(codeGuru){
+      const sources=merged.filter(row=>['amazon-codeguru-profiler','amazon-codeguru-reviewer'].includes(row.id));
+      merged[merged.indexOf(codeGuru)]={...codeGuru,description:codeGuru.description+' Profiler runtime profiling and Reviewer source analysis are distinct. New Reviewer repository associations are blocked; existing associations use their own management path. Retired CodeGuru Security is not a new scanning destination.',terraform:[...new Set([...codeGuru.terraform,...sources.flatMap(row=>row.terraform)])],native:[...new Set([...codeGuru.native,...sources.flatMap(row=>row.native)])]};
+    }
+    // A2I control resources use SageMaker APIs; do not copy unrelated models,
+    // training, endpoints or runtime calls into the human review dropdown.
+    const a2i=merged.find(row=>row.id==='amazon-augmented-ai'),a2iSource=merged.find(row=>row.id==='amazon-sagemaker-ai');
+    if(a2i&&a2iSource){
+      const definitions=new Set(['res_aws_sagemaker_flow_definition','res_aws_sagemaker_human_task_ui','res_aws_sagemaker_workforce','res_aws_sagemaker_workteam']);
+      const nativeTypes=new Set(['AWS::SageMaker::FlowDefinition','AWS::SageMaker::HumanTaskUi','AWS::SageMaker::Workforce','AWS::SageMaker::Workteam']);
+      merged[merged.indexOf(a2i)]={...a2i,terraform:[AWS_A2I_SERVICE,...new Set([...a2iSource.terraform.filter(build=>definitions.has(build.id)),...a2i.terraform])],native:[...new Set([...a2i.native,...a2iSource.native.filter(type=>nativeTypes.has(type))])]};
+    }
     for(const [id, runtimeApi] of Object.entries(AWS_RUNTIME_APIS)) {
       const index=merged.findIndex(row=>row.id===id);
       if(index>=0)merged[index]={...merged[index]!,runtimeApi};
+    }
+    // The retired Chime application shared a catalog namespace with active SDK resources.
+    // Move those resources to their actual SDK capabilities before lifecycle gates apply.
+    const chime=merged.find(row=>row.id==='amazon-chime');
+    if(chime){
+      const capabilities:Record<string,string[]>={
+        'amazon-chime-sdk-identity':['AppInstance','AppInstanceBot','AppInstanceUser'],
+        'amazon-chime-sdk-messaging':['Channel','ChannelFlow'],
+        'amazon-chime-sdk-media-pipelines':['MediaInsightsPipelineConfiguration','MediaPipelineKinesisVideoStreamPool'],
+        'amazon-chime-sdk-voice':['SipMediaApplication','VoiceConnector'],
+      };
+      for(const [id,names] of Object.entries(capabilities)){
+        const index=merged.findIndex(row=>row.id===id);if(index<0)continue;
+        const row=merged[index]!;
+        merged[index]={...row,native:[...new Set([...row.native,...chime.native.filter(type=>names.some(name=>type==='AWS::Chime::'+name))])],terraform:[...new Set([...row.terraform,...(id==='amazon-chime-sdk-voice'?chime.terraform:[])])],description:'Active Amazon Chime SDK capability, separate from the retired Chime application. '+(id==='amazon-chime-sdk-identity'?'Configure AppInstance identity resources; user registration and scoped client credentials require separate application integration.':id==='amazon-chime-sdk-messaging'?'Configure channels and channel flows for an existing AppInstance. Membership, scoped end-user identity, WebSocket/message clients, retention and message migration require separate qualification.':id==='amazon-chime-sdk-media-pipelines'?'Configure media insights and stream-pool resources. Recording/transcription consent, data destinations, permissions, retention and actual processing require separate qualification.':'Configure voice resources; PSTN Audio eligibility applies only to its restricted resources. Number ownership, carrier routing, emergency calling, recording consent and actual calls require separate qualification.')};
+      }
+      const meetingsIndex=merged.findIndex(row=>row.id==='amazon-chime-sdk-meetings');
+      if(meetingsIndex>=0){const row=merged[meetingsIndex]!;merged[meetingsIndex]={...row,terraform:[AWS_CHIME_MEETINGS_SERVICE,...row.terraform],description:'Active Chime SDK Meetings dedicated namespace. Inspect one approved existing meeting with exact account/control/media checks; no attendee/token reads, media operations, session creation or migration execution.'};}
+      const sdkIndex=merged.findIndex(row=>row.id==='amazon-chime-sdk');
+      if(sdkIndex>=0){const row=merged[sdkIndex]!,sources=merged.filter(entry=>Object.hasOwn(capabilities,entry.id)||entry.id==='amazon-chime-sdk-meetings');merged[sdkIndex]={...row,description:'Active Chime SDK resources for identity, messaging, media pipelines and voice, plus metadata-only inspection of one existing dedicated-namespace meeting. Select the actual capability; this does not restore the retired Chime application or implement a full Meetings client or migration. Regional availability, authorization, privacy and application integration require separate qualification.',terraform:[...new Set(sources.flatMap(entry=>entry.terraform))],native:[...new Set(sources.flatMap(entry=>entry.native))]};}
+      merged[merged.indexOf(chime)]={...chime,terraform:[],ansible:[],native:[]};
     }
     for(const [id, alias] of Object.entries(AWS_SERVICE_SETUP_ALIASES)) {
       const index=merged.findIndex(row=>row.id===id), canonical=merged.find(row=>row.id===alias.canonical);
       if(index>=0&&canonical) {
         const row=merged[index]!;
-        merged[index]={...row,setupAliasOf:canonical.id,terraform:[...new Set([...canonical.terraform,...row.terraform])],ansible:[...new Set([...canonical.ansible,...row.ansible])],native:[...new Set([...row.native,...canonical.native])],...(canonical.availability?{availability:canonical.availability}:{})};
+        const native=canonical.native.filter(type=>!('nativePrefixes' in alias)||alias.nativePrefixes.some(prefix=>type.startsWith(prefix)));
+        merged[index]={...row,setupAliasOf:canonical.id,terraform:[...new Set([...canonical.terraform,...row.terraform])],ansible:[...new Set([...canonical.ansible,...row.ansible])],native:[...new Set([...row.native,...native])],...(canonical.availability?{availability:canonical.availability}:{})};
       }
     }
   }
   if(key==='azure'){
     const local=merged.find(row=>row.id==='azure-local');
     if(local){const index=merged.indexOf(local);merged[index]={...local,category:'Hybrid + Multicloud',categories:['Hybrid + Multicloud'],description:'Hybrid infrastructure running on customer-managed hardware, connected to Azure. Configure the site, hosts and networking in the selected build definition.',terraform:[...new Set([...local.terraform,...terraform.filter(blueprint=>blueprint.emits.some(type=>type.startsWith('azurerm_stack_hci_')))])]};}
+  }
+  for(let index=0;index<merged.length;index++){
+    const row=merged[index]!,guidance=SERVICE_ENTRY_GUIDANCE[key]?.[row.id];
+    if(guidance&&!row.terraform.length&&!row.ansible.length&&!row.native.length)merged[index]={...row,entryGuidance:guidance};
   }
   merged.sort((a,b)=>a.name.localeCompare(b.name));cache.set(key,merged);return merged;
 }

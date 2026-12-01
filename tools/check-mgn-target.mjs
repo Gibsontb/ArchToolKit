@@ -5,16 +5,19 @@ import {spawnSync} from 'node:child_process';
 import {defaultValues} from '../src/kit/blueprint.ts';
 import {AWS_MGN_CUTOVER_SERVICE as blueprint} from '../src/cloud/aws-mgn-cutover-service.ts';
 import {WORK_TMP} from './work.mjs';
+import{enableMgnSdkModelHarness}from'./mgn-sdk-model-harness.mjs';
 const work=mkdtempSync(join(WORK_TMP,'mgn-target-test-'));
-const result=blueprint.build({...defaultValues(blueprint),aws_region:'us-east-1',name:'production',source:'arn:aws:mgn:us-east-1:123456789012:source-server/s-0123456789abcdef0',template:'lt-0123456789abcdef0',subnet:'subnet-0123456789abcdef0',staging:'subnet-0123456789abcdef1',groups:'sg-0123456789abcdef0',staging_groups:'sg-0123456789abcdef1',kms:'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'});
+const regionAt=process.argv.indexOf('--region'),region=regionAt<0?'us-east-1':process.argv[regionAt+1],partition=region?.startsWith('us-gov-')?'aws-us-gov':'aws';
+const result=blueprint.build({...defaultValues(blueprint),aws_region:region,name:'production',source:'arn:'+partition+':mgn:'+region+':123456789012:source-server/s-0123456789abcdef0',template:'lt-0123456789abcdef0',subnet:'subnet-0123456789abcdef0',staging:'subnet-0123456789abcdef1',groups:'sg-0123456789abcdef0',staging_groups:'sg-0123456789abcdef1',kms:'arn:'+partition+':kms:'+region+':123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'});
 if(result.findings.length)throw new Error(JSON.stringify(result.findings));
 for(const name of ['CHECK-TARGET.py','DECIDE.py','CUTOVER-CONFIG.json'])writeFileSync(join(work,name),result.files[name]);
 writeFileSync(join(work,'harness.py'),String.raw`import contextlib, io, json, pathlib, runpy, sys, types
 root=pathlib.Path(__file__).resolve().parent
 config=json.loads((root/'CUTOVER-CONFIG.json').read_text())
+original_config=(root/'CUTOVER-CONFIG.json').read_bytes()
 job_id='mgnjob-0123456789abcdef0'; instance_id='i-0123456789abcdef0'; volume_id='vol-0123456789abcdef0'
 class Config:
-    def __init__(self,retries,use_fips_endpoint): assert retries==dict(total_max_attempts=1,mode='standard') and use_fips_endpoint==config['fips']
+    def __init__(self,retries,use_fips_endpoint,region_name,signature_version,use_dualstack_endpoint,ignore_configured_endpoint_urls): assert retries==dict(total_max_attempts=1,mode='standard') and use_fips_endpoint==config['fips'] and region_name==config['region'] and signature_version=='v4' and use_dualstack_endpoint is False and ignore_configured_endpoint_urls is True
 class Session:
     def __init__(self,region_name): assert region_name==config['region']
     def client(self,name,config):
@@ -23,9 +26,9 @@ class Session:
     def describe_jobs(self,**kwargs):
         assert kwargs==dict(filters={'jobIDs':[job_id]},maxResults=2)
         job=dict(jobID=job_id,initiatedBy='START_CUTOVER',type='LAUNCH',status='COMPLETED',participatingServers=[dict(sourceServerID=config['sourceID'],launchStatus='LAUNCHED',launchedEc2InstanceID=instance_id)])
-        for case,key,value in [('job-id','jobID','other'),('test-job','initiatedBy','START_TEST'),('terminate-job','type','TERMINATE'),('pending','status','PENDING')]:
+        for case,key,value in [('job-id','jobID','mgnjob-11111111111111111'),('test-job','initiatedBy','START_TEST'),('terminate-job','type','TERMINATE'),('pending','status','PENDING')]:
             if scenario==case: job[key]=value
-        for case,key,value in [('wrong-source','sourceServerID','other'),('failed','launchStatus','FAILED'),('invalid-instance','launchedEc2InstanceID','bad')]:
+        for case,key,value in [('wrong-source','sourceServerID','s-11111111111111111'),('failed','launchStatus','FAILED'),('invalid-instance','launchedEc2InstanceID','x'*19)]:
             if scenario==case: job['participatingServers'][0][key]=value
         if scenario=='multi-source': job['participatingServers']*=2
         return {'items':[job],'nextToken':'page' if scenario=='job-page' else ''}
@@ -33,7 +36,7 @@ class Session:
         assert kwargs==dict(filters={'sourceServerIDs':[config['sourceID']]},maxResults=2)
         value=dict(arn=config['source'],sourceServerID=config['sourceID'],isArchived=False,lifeCycle={'state':'CUTTING_OVER'},launchedInstance={'ec2InstanceID':instance_id})
         if scenario=='finalized': value['lifeCycle']['state']='CUTOVER'
-        if scenario=='replaced-target': value['launchedInstance']['ec2InstanceID']='other'
+        if scenario=='replaced-target': value['launchedInstance']['ec2InstanceID']='i-11111111111111111'
         if scenario=='archived': value['isArchived']=True
         return {'items':[value],'nextToken':'page' if scenario=='source-page' else ''}
     def describe_instances(self,**kwargs):
@@ -58,6 +61,7 @@ class Session:
         return {'DisableApiTermination':{'Value':scenario!='protection'}}
     def describe_volumes(self,**kwargs):
         assert kwargs==dict(VolumeIds=[volume_id])
+        if scenario=='config-drift': (root/'CUTOVER-CONFIG.json').write_bytes(original_config+b'\n')
         value=dict(VolumeId=volume_id,State='in-use',Encrypted=True,KmsKeyId=config['kms'],Attachments=[dict(InstanceId=instance_id,State='attached')])
         for case,key,changed in [('volume-id','VolumeId','other'),('volume-state','State','available'),('unencrypted','Encrypted',False),('wrong-key','KmsKeyId','other')]:
             if scenario==case: value[key]=changed
@@ -67,11 +71,11 @@ class Session:
     def finalize_cutover(self,**kwargs):
         assert kwargs==dict(sourceServerID=config['sourceID']); writes.append('finalize')
         if scenario=='ambiguous-finalize': raise RuntimeError('Ambiguous local double')
-        return dict(arn=config['source'],sourceServerID='other' if scenario=='receipt-source' else config['sourceID'],lifeCycle={'state':'CUTOVER'})
+        return dict(arn=config['source'],sourceServerID='s-11111111111111111' if scenario=='receipt-source' else config['sourceID'],lifeCycle={'state':'CUTOVER'})
     def change_server_life_cycle_state(self,**kwargs):
         assert kwargs==dict(sourceServerID=config['sourceID'],lifeCycle={'state':'READY_FOR_CUTOVER'}); writes.append('revert')
         if scenario=='ambiguous-revert': raise RuntimeError('Ambiguous local double')
-        return dict(arn='other' if scenario=='receipt-arn' else config['source'],sourceServerID=config['sourceID'],lifeCycle={'state':'READY_FOR_CUTOVER'})
+        return dict(arn=config['source'].replace(config['account'],'999999999999') if scenario=='receipt-arn' else config['source'],sourceServerID=config['sourceID'],lifeCycle={'state':'READY_FOR_CUTOVER'})
 sdk=types.ModuleType('boto3'); sdk.Session=Session; sys.modules['boto3']=sdk
 botocore=types.ModuleType('botocore'); botocore.__path__=[]; sys.modules['botocore']=botocore
 module=types.ModuleType('botocore.config'); module.Config=Config; sys.modules['botocore.config']=module
@@ -91,8 +95,9 @@ revert=['--revert-lifecycle','--confirm-writers-frozen','--confirm-data-reconcil
 decisions=[('inspect-decision',[],True,[]),('finalize-valid',finalize,True,['finalize']),('revert-valid',revert,True,['revert']),('ambiguous-finalize',finalize,False,['finalize']),('ambiguous-revert',revert,False,['revert']),('receipt-source',finalize,False,['finalize']),('receipt-arn',revert,False,['revert'])]
 for flags in [finalize,revert]:
     for flag in flags[1:]: decisions.append(('missing-'+flag,[value for value in flags if value!=flag],False,[]))
-    for blocked in ['finalized','replaced-target','wrong-key','failed','multi-source','account']: decisions.append((blocked,flags,False,[]))
+    for blocked in ['finalized','replaced-target','wrong-key','failed','multi-source','account','config-drift']: decisions.append((blocked,flags,False,[]))
 for scenario,flags,success,expected_writes in decisions:
+    (root/'CUTOVER-CONFIG.json').write_bytes(original_config)
     writes=[]; failure=None; sys.argv=['DECIDE.py','--job',job_id]+flags
     with contextlib.redirect_stdout(io.StringIO()) as output:
         try: runpy.run_path(str(root/'DECIDE.py'),run_name='__main__')
@@ -106,6 +111,7 @@ for scenario,flags,success,expected_writes in decisions:
         report=json.loads(output.getvalue()); assert report['request_accepted'] and not report['traffic_changed'] and not report['reverse_data_copy_performed'] and not report['source_decommissioned']
 print('Passed',len(decisions),'generated explicit decision cases; SDK doubles only, no actual finalization/revert or data operations.')
 `);
+if(process.argv.includes('--real-sdk'))enableMgnSdkModelHarness(join(work,'harness.py'));
 const check=spawnSync(process.env.PYTHON_PATH||'python',[join(work,'harness.py')],{cwd:work,encoding:'utf8',timeout:60000,windowsHide:true});
 process.stdout.write(check.stdout||'');process.stderr.write(check.stderr||'');if(check.error)throw check.error;
 console.log(work);process.exitCode=check.status??1;

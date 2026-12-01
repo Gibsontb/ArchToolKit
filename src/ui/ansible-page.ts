@@ -18,6 +18,7 @@ import { buildSite } from '../ansible/site.ts';
 import { mountEstateBar } from './estate-bar.ts';
 import { currentEstate } from '../kit/estate-store.ts';
 import { ANSIBLE_BLUEPRINTS } from '../ansible/blueprints/index.ts';
+import { withAwsGroupEligibility } from '../cloud/aws-service-eligibility.ts';
 import { catalogFindings } from '../ansible/catalog.ts';
 
 const root = document.getElementById('ansible-root');
@@ -35,7 +36,7 @@ if (root) {
       }
       mounted = true;
       mountGeneratorPage(root, {
-        groups: ANSIBLE_BLUEPRINTS,
+        groups: withAwsGroupEligibility(ANSIBLE_BLUEPRINTS),
         kindLabel: 'Ansible (YAML)',
         noun: 'playbook',
         idleHint:

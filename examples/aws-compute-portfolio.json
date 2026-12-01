@@ -1,0 +1,13 @@
+{
+  "scope": "REVIEWED_REGIONAL_EC2_LINUX_ONDEMAND_INSTANCE_GROUP_MAPPING",
+  "currency": "USD",
+  "mappingReviewed": false,
+  "observations": [
+    { "id": "general", "quoteFile": "quotes/general/QUOTE.json" },
+    { "id": "memory", "quoteFile": "quotes/memory/QUOTE.json" }
+  ],
+  "groups": [
+    { "id": "application", "observationId": "general", "instances": null, "hours": "730" },
+    { "id": "database", "observationId": "memory", "instances": null, "hours": "100.5" }
+  ]
+}

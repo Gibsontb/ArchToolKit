@@ -47,7 +47,7 @@ import { HOSTS_FOLLOW, hostsFollow } from './rules/databases.ts';
 export type { PlanItem, Placement } from './disposition.ts';
 
 /** Bumped whenever a rule, weight or the algorithm changes. */
-export const ENGINE_VERSION = '1';
+export const ENGINE_VERSION = '2';
 
 /** The margin recorded when an item has no alternative on another platform. */
 export const NO_ALTERNATIVE_MARGIN = 99;
@@ -133,6 +133,8 @@ export function rule<T extends PlanItem>(r: ItemRule<T>): AnyRule {
 }
 
 export interface EngineOptions {
+  /** Component-derived fallback; explicit workload/app routes and new/retire checks retain priority. */
+  readonly defaultWorkloadDisposition?: (workload: Workload, plan: Plan) => Disposition | undefined;
   /** Replace the registry (tests, the what-if, plug-ins). Defaults to `RULES`. */
   readonly rules?: readonly AnyRule[];
   /** Rules appended to the registry (or to `rules`): pattern rules, per-app choices. */
@@ -179,7 +181,7 @@ export function createContext(plan: Plan, options: EngineOptions = {}): RuleCont
   const placementOf = (w: Workload): Placement => {
     let p = placements.get(w.id);
     if (!p) {
-      p = workloadPlacement(w, appOf(w), plan.requirements, today, appIsNew(w));
+      p = workloadPlacement(w, appOf(w), plan.requirements, today, appIsNew(w), options.defaultWorkloadDisposition?.(w, plan));
       placements.set(w.id, p);
     }
     return p;

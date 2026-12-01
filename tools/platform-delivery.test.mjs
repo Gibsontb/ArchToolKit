@@ -1,0 +1,37 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {snapshot,deliveryStatus,wiringDigest,LOCAL_GATES,INTEGRATIONS} from './platform-delivery.mjs';
+const row=id=>({id,name:id,category:'test',terraform:[],ansible:[],native:[]});
+const scope=snapshot('azure',[row('compute')]);
+const variant={id:'linux',evidence:Object.fromEntries(LOCAL_GATES.map(g=>[g,'test fixture evidence']))};
+const review={services:{compute:{disposition:'workflow',rationale:'VM build',variantCoverage:'Linux baseline; Windows separately tracked',variants:[variant]}},integrations:Object.fromEntries(INTEGRATIONS.map(g=>[g,'integration fixture evidence']))};
+test('wiring and empty variants never imply completion on any platform',()=>{
+ assert.equal(deliveryStatus(scope,scope).softwareComplete,false);
+ assert.equal(deliveryStatus(scope,scope,{...review,services:{compute:{...review.services.compute,variants:[]}}}).softwareComplete,false);
+ assert.equal(deliveryStatus(scope,scope,review).softwareComplete,true);
+ const second={...variant,id:'windows',evidence:{}};
+ assert.equal(deliveryStatus(scope,scope,{...review,services:{compute:{...review.services.compute,variants:[variant,second]}}}).softwareComplete,false);
+});
+test('catalog growth, wiring changes and unknown review IDs cannot silently change the finish line',()=>{
+ assert.equal(deliveryStatus(scope,{...scope,platform:'aws'},review).softwareComplete,false);
+ assert.equal(deliveryStatus(scope,{...scope,services:[...scope.services,...scope.services]},review).softwareComplete,false);
+ assert.ok(deliveryStatus(scope,snapshot('azure',[row('compute'),row('new')]),review).scopeErrors.length);
+ const changed=snapshot('azure',[{...row('compute'),terraform:[{id:'new-form'}]}]);
+ assert.equal(deliveryStatus(scope,changed,review).softwareComplete,false);
+ assert.equal(deliveryStatus(scope,changed,{...review,services:{compute:{...review.services.compute,reviewedWiring:wiringDigest(changed.services[0])}}}).softwareComplete,true);
+ assert.ok(deliveryStatus(scope,scope,{...review,services:{...review.services,typo:{}}}).scopeErrors.length);
+});
+test('aliases inherit canonical gaps and cycles never count as completed services',()=>{
+ const scoped=snapshot('aws',[row('a'),row('b')]);
+ const alias=aliasOf=>({disposition:'alias',aliasOf,rationale:'same product'});
+ const cycle=deliveryStatus(scoped,scoped,{services:{a:alias('b'),b:alias('a')}});
+ assert.equal(cycle.counts.locallyVerified,0);
+ const pending=deliveryStatus(scoped,scoped,{services:{a:alias('b')}});
+ assert.equal(pending.services.find(s=>s.id==='a').state,'open');
+});
+test('retirement and nondeployable dispositions require source and applicable export evidence',()=>{
+ for(const disposition of ['retired','not-deployable']){
+  assert.equal(deliveryStatus(scope,scope,{services:{compute:{disposition,rationale:'review'}}}).counts.locallyVerified,0);
+ }
+ assert.equal(deliveryStatus(scope,scope,{services:{compute:{disposition:'retired',rationale:'closed product',source:'primary reference',blockedExportEvidence:'negative export regression'}}}).counts.locallyVerified,1);
+});

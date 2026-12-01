@@ -1,0 +1,16 @@
+/** Local-only full-month target-volume design; no AWS requests or provisioning. */
+import{mkdir,writeFile}from'node:fs/promises';import{resolve,dirname}from'node:path';import{fileURLToPath}from'node:url';import{createHash}from'node:crypto';import{readLocalQuoteJson,readContainedQuoteJson,QUOTE_INPUT_LIMIT}from'./local-quote-input.mjs';import{calculateAwsGp3Layout,GP3_LAYOUT_SCOPE}from'../src/vmware/aws-gp3-layout.ts';
+export async function buildGp3Layout(inputPath,outputPath){
+ const input=resolve(inputPath),output=resolve(outputPath),{raw,data}=await readLocalQuoteJson(input);
+ if(!data||typeof data!=='object'||Array.isArray(data)||data.scope!==GP3_LAYOUT_SCOPE||data.currency!=='USD'||data.layoutReviewed!==true||!Array.isArray(data.groups)||!data.groups.length||data.groups.length>1000)throw Error('Review the bounded regional full-month target layout before reading rates.');
+ if(Object.hasOwn(data,'rateReport')===Object.hasOwn(data,'rateReportFile'))throw Error('Use exactly one embedded rateReport or relative rateReportFile.');
+ const normalized={...data};if(Object.hasOwn(data,'rateReportFile')){const{raw:rateBytes,data:report}=await readContainedQuoteJson(dirname(input),data.rateReportFile);if(raw.length+rateBytes.length>QUOTE_INPUT_LIMIT)throw Error('Combined layout input exceeds16MiB.');normalized.rateReport=report;delete normalized.rateReportFile;}
+ const result=calculateAwsGp3Layout(normalized),portable=JSON.stringify(normalized,null,2)+'\n';if(Buffer.byteLength(portable)>QUOTE_INPUT_LIMIT)throw Error('Portable layout exceeds16MiB.');
+ await mkdir(output);await writeFile(resolve(output,'STORAGE-LAYOUT.json'),portable,{flag:'wx'});
+ const summary={...result,inputSha256:createHash('sha256').update(raw).digest('hex'),currency:'USD',fullMonthOnly:true,includedBaselinesAppliedPerVolume:true,sourceInventoryModified:false,volumeProvisioningRequested:false,fullTcoCalculated:false};
+ await writeFile(resolve(output,'CALCULATION.json'),JSON.stringify(summary,null,2)+'\n',{flag:'wx'});
+ const literal=JSON.stringify(summary,null,2).replaceAll('`','\\u0060');await writeFile(resolve(output,'CALCULATION.md'),'# Reviewed regional gp3 target-volume design\n\nFull-month storage USD '+result.monthlyStorageUsd+' for '+result.volumeCount+' explicitly designed volumes.\n\n```json\n'+literal+'\n```\n\nImport STORAGE-LAYOUT.json into the separate TCO calculator under AWS / Capacity × monthly rate with matching region. This intentionally applies target capacity/performance quantities and rates; it preserves source RVTools inventory, compute and other vendor profiles. Backup/snapshots/replication/proration/attachment limits and workload suitability remain separate. No volumes are created.\n',{flag:'wx'});return summary;
+}
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ const[input,output,...extra]=process.argv.slice(2);if(!input||!output||extra.length)throw Error('Usage: node tools/build-aws-gp3-layout.mjs reviewed-layout.json fresh-output-directory');const result=await buildGp3Layout(input,output);console.log(JSON.stringify({volumeCount:result.volumeCount,capacityGiB:result.capacityGiB,monthlyStorageUsd:result.monthlyStorageUsd,volumeProvisioningRequested:false}));
+}

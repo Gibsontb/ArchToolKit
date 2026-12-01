@@ -1,0 +1,10 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{defaultValues}from'../kit/blueprint.ts';import{AWS_LEGACY_ML_SERVICE as b}from'./aws-legacy-ml-service.ts';import{addServicesFor}from'./add-service-catalog.ts';import{withAwsServiceEligibility}from'./aws-service-eligibility.ts';
+const values={...defaultValues(b),aws_region:'us-east-1',account:'123456789012',service_existing_customer:true,approved:'true'};
+test('legacy ML source inventory stays separate from SageMaker and retains one eligibility selection',()=>{
+ const rows=addServicesFor('aws'),legacy=rows.find(row=>row.id==='amazon-machine-learning')!;assert.ok(legacy.terraform.includes(b));assert.equal(legacy.availability?.status,'existing-customers-only');assert.equal(legacy.availability?.effective,undefined);assert.ok(!rows.find(row=>row.id==='amazon-sagemaker-ai')!.terraform.includes(b));assert.equal(rows.find(row=>row.id==='amazon-sagemaker-ai')!.availability,undefined);
+ const guarded=withAwsServiceEligibility(b,legacy.availability);assert.equal(guarded.inputs.filter(input=>input.id==='service_existing_customer').length,1);
+ for(const region of ['us-east-1','eu-west-1']){const result=guarded.build({...values,aws_region:region},'legacy');assert.deepEqual(result.findings,[]);assert.deepEqual(JSON.parse(result.files['ML-CONFIG.json']!),{region,account:values.account,existingCustomer:true,approved:true});assert.doesNotMatch(result.files['main.tf']!,/resource\s+"|local-exec/);assert.match(result.files['INVENTORY.py']!,/\.describe_ml_models\(/);assert.doesNotMatch(result.files['INVENTORY.py']!,/\.get_ml_model|\.create_|\.predict\(|\.delete_|\.get_object/);}
+});
+test('legacy ML inventory requires existing account access and approved documented source placement',()=>{
+ for(const bad of [{aws_region:'us-west-2'},{aws_region:'us-gov-west-1'},{account:'123'},{service_existing_customer:false},{service_existing_customer:'false'},{approved:'false'}]){const result=b.build({...values,...bad});assert.ok(result.findings.length,JSON.stringify(bad));assert.deepEqual(result.files,{});}
+});

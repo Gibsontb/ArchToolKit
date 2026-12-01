@@ -1,0 +1,9 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {defaultValues} from '../kit/blueprint.ts';import {AWS_ARC_SERVICE as b} from './aws-arc-service.ts';import {addServicesFor} from './add-service-catalog.ts';
+const values={...defaultValues(b),aws_region:'us-west-2',account:'123456789012',name:'payments',cluster:'arn:aws:route53-recovery-control::123456789012:cluster/12345678-abcd-4bcd-8bcd-123456789abc',approved:'true'};
+test('ARC foundation creates scoped controls and checks without DNS or state changes',()=>{
+ for(const service of ['amazon-application-recovery-controller-arc','aws-route-53-application-recovery-controller','aws-route53-recovery-control-config'])assert.ok(addServicesFor('aws').find(row=>row.id===service)?.terraform.includes(b));
+ for(const cluster_mode of ['NEW','EXISTING']){const r=b.build({...values,cluster_mode});assert.deepEqual(r.findings,[]);const main=r.files['main.tf']!;assert.match(main,/threshold\s*= 2/);assert.match(main,/inverted\s*= true/);assert.match(main,/RECOVERY_CONTROL/);assert.match(main,/prevent_destroy\s*= true/);assert.doesNotMatch(main,/aws_route53_record|local-exec|routing_control_state/);assert.equal(/resource "aws_route53recoverycontrolconfig_cluster"/.test(main),cluster_mode==='NEW');assert.doesNotMatch(r.files['PREFLIGHT.py']!,/\.update_|\.create_|\.delete_/);assert.match(r.files['SERVICE-SETUP.md']!,/BOTH OFF/);}
+});
+test('ARC foundation rejects foreign clusters, unapproved costs and wrong control-plane regions',()=>{
+ for(const bad of [{approved:'false'},{aws_region:'us-east-1'},{account:'123'},{cluster:values.cluster.replace('123456789012','000000000000')},{primary:'same',secondary:'same'},{name:'wrong name'},{name:'a'.repeat(40),primary:'b'.repeat(40)},{cluster_mode:'IMPORT'}]){const r=b.build({...values,...bad});assert.ok(r.findings.length);assert.deepEqual(r.files,{});}
+});

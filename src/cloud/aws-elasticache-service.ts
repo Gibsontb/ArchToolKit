@@ -2,6 +2,8 @@ import { error, type Finding } from '../core/findings.ts';
 import type { Blueprint } from '../kit/blueprint.ts';
 import { blk, dat, output, res, x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.ts';
+import {placementRegionOptions} from '../kit/placement-regions.ts';
+import {validRegionalKmsReference} from './aws-kms-reference.ts';
 
 export const AWS_ELASTICACHE_SERVICE = {
   id: 'aws_service_elasticache', label: 'Set up a non-sharded Valkey or Redis cache',
@@ -30,15 +32,17 @@ export const AWS_ELASTICACHE_SERVICE = {
     const subnets = list('subnets'), groups = list('groups');
     if (!/^[a-z](?:[a-z0-9-]{0,38}[a-z0-9])?$/.test(name) || name.includes('--')) reject('name', 'Use 1–40 lowercase letters, numbers or single hyphens, beginning with a letter and ending with a letter or number.');
     if (!['valkey', 'redis'].includes(engine)) reject('engine', 'Select a cache engine.');
-    const parsedVersion = /^(\d+)\.(\d+)(?:\.\d+)?$/.exec(version);
+    if(!placementRegionOptions('aws').some(region=>region.value===location))reject('aws_region','Select a supported AWS region.');
+    const parsedVersion = /^([1-9]\d*)\.(0|[1-9]\d*)(?:\.(0|[1-9]\d*))?$/.exec(version);
     if (!parsedVersion || Number(parsedVersion[1]) < 7 || (engine === 'valkey' && parsedVersion[1] === '7' && Number(parsedVersion[2]) < 2)) reject('version', 'Enter a supported engine version compatible with required TLS mode and RBAC.');
     if (!/^cache\.[a-z][a-z0-9]*\.[a-z0-9]+$/.test(type)) reject('node_type', 'Enter an available cache node type.');
     if (subnets.length < 2 || subnets.length > 32 || subnets.some(value => !/^subnet-(?:[a-f0-9]{8}|[a-f0-9]{17})$/.test(value))) reject('subnets', 'Enter 2–32 valid subnet IDs.');
     if (!groups.length || groups.length > 5 || groups.some(value => !/^sg-(?:[a-f0-9]{8}|[a-f0-9]{17})$/.test(value))) reject('groups', 'Enter 1–5 security group IDs.');
     if (!/^[A-Za-z][A-Za-z0-9-]{0,127}$/.test(userGroup)) reject('user_group', 'Enter an existing RBAC user group ID.');
-    if (kms && !new RegExp('^arn:' + partition + ':kms:' + location + ':\\d{12}:key/[A-Za-z0-9-]+$').test(kms)) reject('kms', 'Use a KMS key ARN in the selected partition and region.');
-    const integer = (key: string, min: number, max: number) => { const value = Number(values[key]); if (values[key] === '' || !Number.isInteger(value) || value < min || value > max) reject(key, 'Enter a whole number from ' + min + ' to ' + max + '.'); return value; };
+    if (kms && (!kms.startsWith('arn:'+partition+':kms:')||!kms.includes(':key/')||!validRegionalKmsReference(kms,location))) reject('kms', 'Use a full KMS key ARN in the selected partition and region.');
+    const integer = (key: string, min: number, max: number) => { const raw=values[key],value = Number(raw); if (typeof raw!=='number'&&typeof raw!=='string'||typeof raw==='string'&&!raw.trim()||!Number.isSafeInteger(value) || value < min || value > max) reject(key, 'Enter a whole number from ' + min + ' to ' + max + '.'); return value; };
     const replicas = integer('replicas', 1, 5), port = integer('port', 1, 65535), snapshots = integer('snapshots', 1, 35);
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
     return awsServiceModule(location, [
       dat('aws_subnet', 'selected', { for_each: x('toset(' + JSON.stringify(subnets) + ')'), id: x('each.value') }),
       dat('aws_security_group', 'selected', { for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') }),
@@ -51,7 +55,7 @@ export const AWS_ELASTICACHE_SERVICE = {
         ...(kms ? { kms_key_id: kms } : {}), snapshot_retention_limit: snapshots, auto_minor_version_upgrade: true, apply_immediately: false,
       }, [blk('lifecycle', { prevent_destroy: true }, [
         blk('precondition', { condition: x('length(toset(concat([for subnet in data.aws_subnet.selected : subnet.vpc_id], [for group in data.aws_security_group.selected : group.vpc_id]))) == 1 && length(toset([for subnet in data.aws_subnet.selected : subnet.availability_zone_id])) >= 2'), error_message: 'Use subnets across at least two AZs and security groups in the same VPC.' }),
-        blk('precondition', { condition: x('alltrue([for subnet in data.aws_subnet.selected : !subnet.ipv6_native])'), error_message: 'This cache setup requires IPv4-capable subnets.' }),
+        blk('precondition', { condition: x('alltrue([for subnet in data.aws_subnet.selected : !subnet.ipv6_native && subnet.available_ip_address_count > 0])'), error_message: 'This cache setup requires IPv4-capable subnets with available addresses.' }),
       ])]),
       output('primary_endpoint', 'aws_elasticache_replication_group.configured.primary_endpoint_address'),
       output('reader_endpoint', 'aws_elasticache_replication_group.configured.reader_endpoint_address'),
@@ -72,6 +76,12 @@ Keep the previous cache and source data until validation passes. Restore a teste
 https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.html
 https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html
 https://github.com/hashicorp/terraform-provider-aws/blob/v5.100.0/internal/service/elasticache/replication_group.go
+
+This is a new empty nonsharded cache. It does not migrate source keys, authenticate a client or create users. Engine/version syntax checks do not prove regional availability, node orderability or application/RBAC compatibility. Existing user-group status, engine/default-user/authentication/ACLs and effective access must be verified before apply. KMS ARN validation checks syntax/location only; confirm an enabled symmetric key, service grants and actual ownership/support. Subnet metadata checks do not establish private routing, capacity headroom, firewall approval or successful failover.
+
+Snapshots have retention and restore prerequisites; replica failover is not backup and a cache may not be the system of record. Verify source-of-truth, serialization/command/TTL/eviction/consistency behavior, approved warm-up or replication/import method, isolated acceptance, client endpoint cutover and rollback before moving production traffic. Review actual node/replica/backup/KMS/network/transfer usage and rates; memory or VM inventory does not establish cache working set or savings.
+
+For applicable civilian/DoD/State data, record classification/privacy, allowed cache/client/RBAC/key/snapshot/log/network boundaries, least privilege, retention/disposal and authorization/change evidence. Region/TLS/encryption selections do not establish an ATO or cryptographic validation. No credentials or cache values are read by generating this package; protect exported metadata, plans and state.
 `, findings);
   },
 } satisfies Blueprint;

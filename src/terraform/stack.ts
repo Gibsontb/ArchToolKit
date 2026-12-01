@@ -33,6 +33,7 @@ import { defaultValues, type Blueprint } from '../kit/blueprint.ts';
 import { numbered, slug, type BlueprintLookup, type StackBuild, type StackItem, type StackReference } from '../kit/stack.ts';
 import { moduleBySource } from './modules.ts';
 import type { CloudTarget } from './providers.ts';
+import { mergeProviderConstraints } from './provider-constraints.ts';
 import { tfvarsExampleFor } from './layout.ts';
 import { renderBlock } from './hcl.ts';
 import { backendBlock, type BackendKind } from './scaffold.ts';
@@ -175,6 +176,7 @@ interface RequiredProvider {
   readonly version: string;
   readonly from: string;
 }
+const providerSourceAddress=(source:string):string=>{const parts=source.toLowerCase().split('/');return parts.length===1?'registry.terraform.io/hashicorp/'+source.toLowerCase():parts.length===2?'registry.terraform.io/'+source.toLowerCase():source.toLowerCase();};
 
 /**
  * Read `required_providers` out of a terraform block.
@@ -207,13 +209,15 @@ function readRequiredProviders(terraformBlock: string, item: string, into: Map<s
       into.set(name, { source, version, from: item });
       continue;
     }
+    if(providerSourceAddress(source)!==providerSourceAddress(seen.source)){
+      findings.push(error('tf.stack.provider-source',`${item} and ${seen.from} use different provider sources for ${name}.`,{path:'versions.tf',remediation:'Keep these roots separate or explicitly reconcile provider names and sources.'}));
+      continue;
+    }
     if (version !== '' && seen.version !== version) {
-      findings.push(
-        warning('tf.stack.provider-version', `${item} asks for ${name} ${version}, and ${seen.from} for ${seen.version || 'any version'}. The stack uses ${seen.version || version}.`, {
-          path: 'versions.tf',
-          remediation: 'Edit versions.tf if the newer constraint is the one you want.',
-        }),
-      );
+      const merged=mergeProviderConstraints(seen.version,version);
+      into.set(name,{...seen,version:merged.constraint});
+      if(merged.compatible===false)findings.push(error('tf.stack.provider-version',`${item} requires ${name} ${version}, which conflicts with ${seen.from} (${seen.version}).`,{path:'versions.tf',remediation:'Keep these roots separate or qualify all resources against a compatible provider version before combining them.'}));
+      else if(merged.compatible===null)findings.push(warning('tf.stack.provider-version',`All ${name} version requirements are retained; Terraform must resolve the non-numeric constraint.`,{path:'versions.tf',remediation:'Run terraform init and review provider resolution before planning.'}));
     }
   }
 }
@@ -530,6 +534,7 @@ export function buildStack(
 
   files['README.md'] = readme(items, stackName, options.target, files);
 
+  if(findings.some(f=>f.severity==='error'&&(f.code==='tf.stack.provider-version'||f.code==='tf.stack.provider-source')))return{files:{},findings,references:[]};
   return { files, findings, references };
 }
 

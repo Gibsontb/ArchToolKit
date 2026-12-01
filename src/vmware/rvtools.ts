@@ -1424,13 +1424,17 @@ export async function importRvToolsWorkbook(
 export function importRvToolsFiles(
   files: readonly { name: string; content: string }[],
   label?: string,
+  options: { readonly singleSnapshot?: boolean } = {},
 ): ImportResult {
   const sheets: Partial<Record<RvToolsSheet, string>> = {};
   const unrecognised: string[] = [];
 
   for (const file of files) {
     const sheet = detectSheet(file.content) ?? guessFromFilename(file.name);
-    if (sheet) sheets[sheet] = file.content;
+    if (sheet) {
+      if (options.singleSnapshot && sheets[sheet] !== undefined) throw new Error('More than one '+sheet+' CSV tab was selected. Choose one set of tabs from the same snapshot; duplicate tabs cannot silently replace one another.');
+      sheets[sheet] = file.content;
+    }
     else unrecognised.push(file.name);
   }
 

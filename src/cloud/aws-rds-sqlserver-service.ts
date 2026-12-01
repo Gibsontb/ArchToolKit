@@ -2,6 +2,7 @@ import { error, type Finding } from '../core/findings.ts';
 import type { Blueprint } from '../kit/blueprint.ts';
 import { blk, dat, e, hcl, jsonencode, output, res, x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.ts';
+import {sqlServerCpuReportProgram} from './aws-rds-sqlserver-cpu-files.ts';
 const engines = ['sqlserver-ex', 'sqlserver-web', 'sqlserver-se', 'sqlserver-ee'];
 export const AWS_RDS_SQLSERVER_SERVICE = {
   id: 'aws_service_rds_sqlserver', label: 'Set up a private SQL Server RDS instance',
@@ -80,10 +81,24 @@ Use approved database backups, rollback scripts and application cutback before s
 
 https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.SSL.Using.html
 https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html
+
+## Inspect actual processor metadata
+
+After the DB exists, optionally run python PROCESSORS.py --account YOUR_EXPECTED_OWNER_ACCOUNT --approve-metadata-retention --output fresh-processor-report-directory. This reader is qualified for us-east-1, us-east-2, us-west-1 and us-west-2 commercial endpoints; other regions require separate approved review. It uses regional STS/DescribeDBInstances/DescribeOrderableDBInstanceOptions only. It does not connect to SQL Server, retrieve a secret, apply processor settings, reboot or change a DB instance. Approve retained identifiers/configuration metadata and the applicable civilian/DoD/State data boundary and retention; an owner match is not an ATO, license entitlement or effective-permissions check.
+
+PROCESSORS.json and PROCESSORS.md show the exact existing DB identity, class/version, selected processor settings and regional offering defaults/allowed-values metadata. Active vCPUs are calculated only from explicit configured values or consistent numeric RDS defaults. Missing, unsupported or conflicting defaults remain unknown. Do not substitute EC2 class vCPU counts for RDS processor defaults. Edition/class/license support, edition minimums and actual quote terms require separate review. Literal JSON rendering protects service text; DB endpoints, usernames, pending password values and secret contents are not retained. The initial/final selected DB metadata recheck detects observed changes but is not atomic. Protect the fresh output directory; it is never overwritten.
+
+The pinned Terraform provider has no RDS processor-feature setting. This report deliberately adds no ineffective CPU controls or unsupported HCL and creates no modify request. Use the separate approved AWS change procedure and reconcile IaC ownership before configuring processor features. Snapshot/PITR/instance-class changes have their own processor-default inheritance requirements; no automatic correction, license saving or performance acceptance is claimed here.
+
+https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.OptimizeCPU.html
+https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_AvailableProcessorFeature.html
 `, findings);
     return { ...result, files: { ...result.files,
       'SETUP.sql': 'CREATE DATABASE [' + database + '] COLLATE ' + collation + ';\nGO\nUSE [' + database + '];\nGO\nSELECT DB_NAME() AS database_name, SUSER_SNAME() AS login_name;\nGO\n',
       'CHECK.sql': "SELECT DB_NAME() AS database_name, SUSER_SNAME() AS login_name;\nSELECT encrypt_option FROM sys.dm_exec_connections WHERE session_id = @@SPID;\nSELECT @@VERSION AS server_version;\n",
+      'PROCESSORS.py':sqlServerCpuReportProgram,
+      'SQLSERVER-CPU-CONFIG.json':JSON.stringify({region,name,engine,version,instance},null,2)+'\n',
+      'requirements.txt':'boto3>=1.44.12,<2\n',
     } };
   },
 } satisfies Blueprint;

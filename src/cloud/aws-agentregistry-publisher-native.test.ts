@@ -1,0 +1,11 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {awsCloudFormationBuild} from './aws-cloudformation-builds.ts';import {defaultValues} from '../kit/blueprint.ts';import {addServicesFor} from './add-service-catalog.ts';
+test('public Publisher setup is explicit, separate from private records and performs no verification',async()=>{
+ for(const id of ['aws-agent-registry','agent-registry-control'])assert.ok(addServicesFor('aws').find(row=>row.id===id)!.native.includes('AWS::AgentRegistry::Publisher'));
+ const b=awsCloudFormationBuild('AWS::AgentRegistry::Publisher')!;await b.load!();assert.ok(b.inputs.some(input=>input.id==='publisher_domain'));assert.ok(!b.inputs.some(input=>['Value','Status','PublisherArn'].includes(input.id)));const base={...defaultValues(b),aws_region:'us-east-1',publisher_domain:'example.com',publisher_public_identity_approved:'true'};assert.equal(defaultValues(b).publisher_public_identity_approved,'false');
+ for(const publisher_domain of ['example.com','agents.example.gov','a-b.example.org',[63,63,63,61].map(n=>'a'.repeat(n)).join('.')]){
+  const result=b.build({...base,publisher_domain},'test');assert.deepEqual(result.findings,[]);const resource=JSON.parse(result.files['template.json']!).Resources.Service;assert.equal(resource.Type,'AWS::AgentRegistry::Publisher');assert.deepEqual(resource.Properties.Value,{Domain:publisher_domain});assert.equal(resource.DeletionPolicy,'Retain');const placement=JSON.parse(result.files['PLACEMENT.json']!);assert.equal(placement.dnsChangesPerformed,false);assert.equal(placement.recordAssociationPerformed,false);assert.match(result.files['SERVICE-SETUP.md']!,/CREATE_IN_PROGRESS/);assert.match(result.files['SERVICE-SETUP.md']!,/after36 hours/);
+ }
+ for(const overrides of [{publisher_public_identity_approved:'false'},{aws_region:'us-west-2'},{aws_region:'us-gov-west-1'},...['EXAMPLE.COM','https://example.com','*.example.com','example','127.0.0.1','example.com.','-bad.example.com',"example.com'",'a'.repeat(64)+'.com',[63,63,63,62].map(n=>'a'.repeat(n)).join('.')].map(publisher_domain=>({publisher_domain}))]){
+  const invalid=b.build({...base,...overrides},'test');assert.deepEqual(invalid.files,{});assert.ok(invalid.findings?.some(f=>f.severity==='error'));
+ }
+});

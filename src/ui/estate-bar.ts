@@ -68,7 +68,7 @@ export async function importEstateFiles(
   }
   if (csv.length > 0) {
     onProgress?.(`Reading ${csv.length} CSV file(s)…`);
-    const result = importRvToolsFiles(csv);
+    const result = importRvToolsFiles(csv, undefined, { singleSnapshot });
     inventories.push(result.inventory);
     findings.push(...result.findings);
   }

@@ -19,6 +19,7 @@ test('Production MGN export is separate from pilot and contains explicit cutover
   assert.match(result.files['SERVICE-SETUP.md']!,/does not copy target data back/);
 });
 test('Production MGN inherits pilot identity/region/network validation without changing pilot operation',()=>{
+  for(const bad of [{source:'bad'},{version:true},{lag:true},{kms:values.kms.replace(/key\/.+/,'key/-')}]){const result=blueprint.build({...values,...bad});assert.ok(result.findings.length);assert.deepEqual(result.files,{});}
   for(const [key,value]of Object.entries({source:'bad',template:'bad',subnet:'bad',kms:'bad',version:0}))assert.ok(blueprint.build({...values,[key]:value}).findings.some(f=>f.path===key),key);
   const pilot=AWS_MGN_SERVICE.build({...defaultValues(AWS_MGN_SERVICE),...values});
   assert.doesNotMatch(pilot.files['OPERATE.py']!,/start_cutover|confirm_write_freeze/);

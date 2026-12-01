@@ -6,9 +6,11 @@ import {defaultValues} from '../src/kit/blueprint.ts';
 import {AWS_MGN_SERVICE} from '../src/cloud/aws-mgn-service.ts';
 import {AWS_MGN_CUTOVER_SERVICE} from '../src/cloud/aws-mgn-cutover-service.ts';
 import {WORK_TMP} from './work.mjs';
+import{enableMgnSdkModelHarness}from'./mgn-sdk-model-harness.mjs';
 const work=mkdtempSync(join(WORK_TMP,'mgn-operator-test-'));
 const production=process.argv.includes('--cutover'),blueprint=production?AWS_MGN_CUTOVER_SERVICE:AWS_MGN_SERVICE;
-const result=blueprint.build({...defaultValues(blueprint),aws_region:'us-east-1',name:'pilot',source:'arn:aws:mgn:us-east-1:123456789012:source-server/s-0123456789abcdef0',template:'lt-0123456789abcdef0',subnet:'subnet-0123456789abcdef0',staging:'subnet-0123456789abcdef1',groups:'sg-0123456789abcdef0',staging_groups:'sg-0123456789abcdef1',kms:'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'});
+const regionAt=process.argv.indexOf('--region'),region=regionAt<0?'us-east-1':process.argv[regionAt+1],partition=region?.startsWith('us-gov-')?'aws-us-gov':'aws';
+const result=blueprint.build({...defaultValues(blueprint),aws_region:region,name:'pilot',source:'arn:'+partition+':mgn:'+region+':123456789012:source-server/s-0123456789abcdef0',template:'lt-0123456789abcdef0',subnet:'subnet-0123456789abcdef0',staging:'subnet-0123456789abcdef1',groups:'sg-0123456789abcdef0',staging_groups:'sg-0123456789abcdef1',kms:'arn:'+partition+':kms:'+region+':123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'});
 if(result.findings.length)throw new Error(JSON.stringify(result.findings));
 for(const name of ['OPERATE.py',production?'CUTOVER-CONFIG.json':'PILOT-CONFIG.json'])writeFileSync(join(work,name),result.files[name]);
 writeFileSync(join(work,'harness.py'),String.raw`import contextlib, copy, io, json, pathlib, runpy, sys, types
@@ -17,8 +19,8 @@ production=(root/'CUTOVER-CONFIG.json').exists()
 config=json.loads((root/('CUTOVER-CONFIG.json' if production else 'PILOT-CONFIG.json')).read_text())
 job_id='mgnjob-0123456789abcdef0'
 class Config:
-    def __init__(self,retries,use_fips_endpoint):
-        assert retries==dict(total_max_attempts=1,mode='standard') and use_fips_endpoint==config['fips']
+    def __init__(self,retries,use_fips_endpoint,region_name,signature_version,use_dualstack_endpoint,ignore_configured_endpoint_urls):
+        assert retries==dict(total_max_attempts=1,mode='standard') and use_fips_endpoint==config['fips'] and region_name==config['region'] and signature_version=='v4' and use_dualstack_endpoint is False and ignore_configured_endpoint_urls is True
 class Session:
     def __init__(self,region_name): assert region_name==config['region']
     def client(self,name,config):
@@ -28,7 +30,7 @@ class Session:
         assert kwargs==dict(filters={'sourceServerIDs':[config['sourceID']]},maxResults=2)
         if scenario=='sdk': raise RuntimeError('synthetic SDK metadata failure')
         source=dict(arn=config['source'],sourceServerID=config['sourceID'],isArchived=False,replicationType='AGENT_BASED',lifeCycle={'state':'READY_FOR_TEST'},dataReplicationInfo={'dataReplicationState':'CONTINUOUS','lagDuration':'PT20S'})
-        if scenario=='source': source['arn']='other'
+        if scenario=='source': source['arn']=config['source'].replace(config['account'],'999999999999')
         if scenario=='archived': source['isArchived']=True
         if scenario=='agentless': source['replicationType']='SNAPSHOT_SHIPPING'
         source['lifeCycle']['state']='READY_FOR_CUTOVER' if production else 'READY_FOR_TEST'
@@ -47,7 +49,7 @@ class Session:
     def get_replication_configuration(self,**kwargs):
         assert kwargs=={'sourceServerID':config['sourceID']}
         value=dict(sourceServerID=config['sourceID'],stagingAreaSubnetId=config['staging'],replicationServersSecurityGroupsIDs=config['stagingGroups'],createPublicIP=False,dataPlaneRouting='PRIVATE_IP',ebsEncryption='CUSTOM',ebsEncryptionKeyArn=config['kms'],useFipsEndpoint=config['fips'],storageConfiguration={'storageType':'EBS'},internetProtocol='IPV4')
-        for test,key,changed in [('staging','stagingAreaSubnetId','other'),('staging-group','replicationServersSecurityGroupsIDs',['other']),('staging-public','createPublicIP',True),('staging-route','dataPlaneRouting','PUBLIC_IP'),('staging-key','ebsEncryptionKeyArn','other'),('staging-encryption','ebsEncryption','DEFAULT'),('fips','useFipsEndpoint',False),('replication-ipv6','internetProtocol','IPV6')]:
+        for test,key,changed in [('staging','stagingAreaSubnetId','other'),('staging-group','replicationServersSecurityGroupsIDs',['other']),('staging-public','createPublicIP',True),('staging-route','dataPlaneRouting','PUBLIC_IP'),('staging-key','ebsEncryptionKeyArn',config['kms'].replace(config['account'],'999999999999')),('staging-encryption','ebsEncryption','DEFAULT'),('fips','useFipsEndpoint',not config['fips']),('replication-ipv6','internetProtocol','IPV6')]:
             if scenario==test: value[key]=changed
         if scenario=='fsx-staging': value['storageConfiguration']['storageType']='FSX'
         return value
@@ -55,10 +57,10 @@ class Session:
         assert kwargs=={'sourceServerID':config['sourceID']}
         value=dict(sourceServerID=config['sourceID'],ec2LaunchTemplateID=config['template'],launchDisposition='STOPPED',copyPrivateIp=False,targetInstanceTypeRightSizingMethod='NONE')
         if production: value['launchDisposition']='STARTED'
-        for test,key,changed in [('launch-source','sourceServerID','other'),('launch-template','ec2LaunchTemplateID','other'),('started','launchDisposition','STARTED'),('copy-ip','copyPrivateIp',True),('rightsize','targetInstanceTypeRightSizingMethod','BASIC')]:
+        for test,key,changed in [('launch-source','sourceServerID','s-11111111111111111'),('launch-template','ec2LaunchTemplateID','other'),('started','launchDisposition','STARTED'),('copy-ip','copyPrivateIp',True),('rightsize','targetInstanceTypeRightSizingMethod','BASIC')]:
             if scenario==test: value[key]=changed
         if production and scenario=='started': value['launchDisposition']='STOPPED'
-        if scenario=='launch-action': value['postLaunchActions']={'ssmDocuments':[{'ssmDocumentName':'other'}]}
+        if scenario=='launch-action': value['postLaunchActions']={'ssmDocuments':[{'actionName':'synthetic-action','ssmDocumentName':'other'}]}
         return value
     def list_source_server_actions(self,**kwargs):
         assert kwargs==dict(sourceServerID=config['sourceID'],maxResults=1000)
@@ -101,16 +103,16 @@ class Session:
         return {'SecurityGroups':values}
     def describe_key(self,**kwargs):
         assert kwargs=={'KeyId':config['kms']}
-        return {'KeyMetadata':dict(Arn=config['kms'],KeyState='Disabled' if scenario=='key-state' else 'Enabled',KeySpec='RSA_2048' if scenario=='key-type' else 'SYMMETRIC_DEFAULT',KeyUsage='ENCRYPT_DECRYPT',KeyManager='CUSTOMER')}
+        return {'KeyMetadata':dict(KeyId=config['kms'].rsplit('/',1)[1],Arn=config['kms'],KeyState='Disabled' if scenario=='key-state' else 'Enabled',KeySpec='RSA_2048' if scenario=='key-type' else 'SYMMETRIC_DEFAULT',KeyUsage='ENCRYPT_DECRYPT',KeyManager='CUSTOMER')}
     def get_ebs_encryption_by_default(self): return {'EbsEncryptionByDefault':scenario!='default-encryption'}
     def get_ebs_default_kms_key_id(self): return {'KmsKeyId':'other' if scenario=='default-key' else config['kms']}
     def job(self):
         value=dict(jobID=job_id,initiatedBy='START_TEST',type='LAUNCH',status='PENDING',participatingServers=[{'sourceServerID':config['sourceID'],'launchStatus':'PENDING'}])
         if production: value['initiatedBy']='START_CUTOVER'
-        if scenario in ['job-source','receipt-source']: value['participatingServers'][0]['sourceServerID']='other'
+        if scenario in ['job-source','receipt-source']: value['participatingServers'][0]['sourceServerID']='s-11111111111111111'
         if scenario=='job-cutover': value['initiatedBy']='START_TEST' if production else 'START_CUTOVER'
         if scenario=='pending-membership': value.pop('participatingServers')
-        if scenario=='receipt-id': value['jobID']='other'
+        if scenario=='receipt-id': value['jobID']='x'*24
         return value
     def start_test(self,**kwargs):
         assert not production
@@ -155,6 +157,7 @@ for scenario in scenarios:
     if scenario=='pending-membership': assert json.loads(output.getvalue())['membership_pending'] is True
 print('Passed',len(scenarios),'generated MGN operator cases; no AWS, agent access, launch or data movement.')
 `);
+if(process.argv.includes('--real-sdk'))enableMgnSdkModelHarness(join(work,'harness.py'));
 const check=spawnSync(process.env.PYTHON_PATH||'python',[join(work,'harness.py')],{cwd:work,encoding:'utf8',timeout:60000,windowsHide:true});
 process.stdout.write(check.stdout||'');process.stderr.write(check.stderr||'');if(check.error)throw check.error;
 console.log(work);process.exitCode=check.status??1;

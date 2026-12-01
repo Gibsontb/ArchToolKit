@@ -4,6 +4,9 @@
  * templates against.
  *
  *   npm run editor:cloudformation
+ *   node tools/fetch-editor-cloudformation.mjs --service GameLiftStreams --schema-region us-east-2
+ * A scoped regional refresh preserves unrelated schemas and the base snapshot date.
+ * --check downloads/compiles without changing files. Full refreshes retain regional overlays.
  *
  * Source: the CloudFormation registry's published resource provider schemas,
  * one JSON Schema per resource type, in
@@ -35,7 +38,7 @@
  */
 
 import { gunzipSync, inflateRawSync } from 'node:zlib';
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -247,10 +250,20 @@ function fileOf(type) {
 }
 
 async function main() {
+  const checkOnly = process.argv.includes('--check');
+  const args = process.argv.slice(2).filter(arg=>arg!=='--check');
+  const selected = args.length === 4 && args[0] === '--service' && args[2] === '--schema-region' ? args[1] : undefined;
+  const schemaRegion = selected ? args[3] : 'us-east-1';
+  if (args.length && (!selected || !/^[A-Za-z][A-Za-z0-9]*$/.test(selected) || !/^[a-z]{2}-[a-z]+-[1-9]$/.test(schemaRegion))) throw new Error('Use --service AWSNamespace --schema-region REGION, or no arguments for a full refresh.');
+  const existing = (await import('../src/editor/cloudformation-schema-index.ts')).CFN_SCHEMA_INDEX;
+  const prior = selected ? existing : undefined;
+  const registryUrl = selected ? `https://schema.cloudformation.${schemaRegion}.amazonaws.com/CloudformationSchema.zip` : ZIP_URL;
   let types = {};
   let source;
+  const registryBundles = new Map();
   try {
-    const files = unzip(await download(ZIP_URL));
+    const files = unzip(await download(registryUrl));
+    registryBundles.set(registryUrl, files);
     for (const [name, data] of files) {
       if (!name.endsWith('.json')) continue;
       const schema = JSON.parse(data.toString('utf8'));
@@ -258,13 +271,42 @@ async function main() {
       types[schema.typeName] = compileRegistry(schema);
     }
     if (Object.keys(types).length < 100) throw new Error(`only ${Object.keys(types).length} schemas in the zip`);
-    source = `CloudFormation registry resource schemas (${ZIP_URL})`;
+    source = `CloudFormation registry resource schemas (${registryUrl})`;
   } catch (err) {
+    if (selected) throw new Error('Scoped regional registry refresh failed; no files changed: ' + err.message);
     console.warn(`Registry schemas not usable (${err.message}); falling back to the resource specification.`);
     let buf = await download(SPEC_URL);
     if (buf[0] === 0x1f && buf[1] === 0x8b) buf = gunzipSync(buf);
     types = compileSpec(JSON.parse(buf.toString('utf8')));
     source = `CloudFormation resource specification (${SPEC_URL})`;
+  }
+
+  if (selected) {
+    types = Object.fromEntries(Object.entries(types).filter(([type]) => type.startsWith('AWS::' + selected + '::')));
+    if (!Object.keys(types).length) throw new Error('No published schemas for selected namespace; no files changed.');
+  }
+
+  const fetched = new Date().toISOString().slice(0, 10);
+  const serviceSnapshots = selected ? { ...(existing.serviceSnapshots ?? {}), [selected]: { source, fetched } } : {};
+  if (!selected) {
+    const regionalBundles = registryBundles;
+    for (const [namespace, snapshot] of Object.entries(existing.serviceSnapshots ?? {})) {
+      const url = /\((https:\/\/schema\.cloudformation\.[a-z]{2}-[a-z]+-[1-9]\.amazonaws\.com\/CloudformationSchema\.zip)\)/.exec(snapshot.source)?.[1];
+      if (!/^[A-Za-z][A-Za-z0-9]*$/.test(namespace) || !url) throw new Error('Invalid regional overlay provenance; no files changed.');
+      if (!regionalBundles.has(url)) regionalBundles.set(url, unzip(await download(url)));
+      let count = 0;
+      for (const [name, data] of regionalBundles.get(url)) {
+        if (!name.endsWith('.json')) continue;
+        const schema = JSON.parse(data.toString('utf8'));
+        if (schema.typeName?.startsWith('AWS::' + namespace + '::')) { types[schema.typeName] = compileRegistry(schema); count++; }
+      }
+      if (!count) throw new Error('Regional overlay missing from current source; no files changed: ' + namespace);
+      serviceSnapshots[namespace] = { source: snapshot.source, fetched };
+    }
+  }
+  if (checkOnly) {
+    console.log(JSON.stringify({checkOnly:true,source,compiledTypes:Object.keys(types).length,selectedNamespace:selected??null,selectedTypes:selected?Object.keys(types):undefined,regionalOverlays:serviceSnapshots,gameLiftStreams:Object.keys(types).filter(type=>type.startsWith('AWS::GameLiftStreams::')),filesChanged:false},null,2));
+    return;
   }
 
   const byFile = new Map();
@@ -273,17 +315,20 @@ async function main() {
     if (!byFile.has(f)) byFile.set(f, {});
     byFile.get(f)[type] = types[type];
   }
-  rmSync(OUT_DIR, { recursive: true, force: true });
+  if (!selected) rmSync(OUT_DIR, { recursive: true, force: true });
   mkdirSync(OUT_DIR, { recursive: true });
   let bytes = 0;
   for (const [f, content] of byFile) {
-    const text = JSON.stringify(content);
+    const destination = join(OUT_DIR, `${f}.json`);
+    const previous = selected && existsSync(destination) ? JSON.parse(readFileSync(destination, 'utf8')) : {};
+    // A scoped refresh never removes old types. Retirements require a separate review.
+    const text = JSON.stringify({ ...previous, ...content });
     bytes += text.length;
     writeFileSync(join(OUT_DIR, `${f}.json`), text);
   }
 
-  const fetched = new Date().toISOString().slice(0, 10);
-  const index = Object.fromEntries(Object.keys(types).sort().map((t) => [t, fileOf(t)]));
+  const selectedIndex = Object.fromEntries(Object.keys(types).sort().map((t) => [t, fileOf(t)]));
+  const index = Object.fromEntries(Object.entries({ ...(prior?.types ?? {}), ...selectedIndex }).sort(([a],[b]) => a < b ? -1 : a > b ? 1 : 0));
   const lines = [
     '/**',
     ' * Generated by tools/fetch-editor-cloudformation.mjs — do not edit by hand.',
@@ -294,13 +339,16 @@ async function main() {
     'export interface CfnSchemaIndex {',
     '  readonly source: string;',
     '  readonly fetched: string;',
+    '  /** Individually refreshed namespaces; fetched above is the original base snapshot. */',
+    '  readonly serviceSnapshots?: Readonly<Record<string, { readonly source: string; readonly fetched: string }>>;',
     '  /** Resource type → schema file (without .json). */',
     '  readonly types: Readonly<Record<string, string>>;',
     '}',
     '',
     'export const CFN_SCHEMA_INDEX: CfnSchemaIndex = {',
-    `  source: ${JSON.stringify(source)},`,
-    `  fetched: ${JSON.stringify(fetched)},`,
+    `  source: ${JSON.stringify(prior?.source ?? source)},`,
+    `  fetched: ${JSON.stringify(prior?.fetched ?? fetched)},`,
+    ...(Object.keys(serviceSnapshots).length ? [`  serviceSnapshots: ${JSON.stringify(serviceSnapshots)},`] : []),
     '  types: {',
     ...Object.entries(index).map(([t, f]) => `    ${JSON.stringify(t)}: ${JSON.stringify(f)},`),
     '  },',

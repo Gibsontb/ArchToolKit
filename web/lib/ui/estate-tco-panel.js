@@ -8,6 +8,11 @@ import { fill, note, rowsTable } from './multicloud/pane-kit.js';
                                                                         
 import { HOSTED_VMWARE_COST_SOURCES, PROXMOX_EUR_PER_SOCKET_YEAR, VENDOR_COST_DRIVERS } from '../vmware/vendor-cost-drivers.js';
 import { cloudReferenceCost } from '../vmware/cloud-reference-cost.js';
+import { formatCapacityGib, formatDecimalCapacity } from '../core/units.js';
+import { parseAwsEbsRateObservation, parseAwsEc2RateObservation, provisionedPerformanceMonthly,                                                  } from '../vmware/aws-price-observation.js';
+import{calculateAwsComputePortfolio,EC2_PORTFOLIO_SCOPE,                        }from'../vmware/aws-compute-portfolio.js';
+import{parseUniqueJson}from'../core/strict-json.js';
+import{calculateAwsGp3Layout,GP3_LAYOUT_SCOPE,              }from'../vmware/aws-gp3-layout.js';
 
 const key = 'archtoolkit.estate-cost.tco.v1';
                                                                                                                                        
@@ -34,6 +39,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
   currency                      ) {
   let saved                         = {};
   let inventoryDefaults                        = {};
+  let inventoryScope = '';
   try {
     const parsed = JSON.parse(localStorage.getItem(key) ?? '{}');
     if (parsed && typeof parsed === 'object') saved = parsed;
@@ -121,6 +127,13 @@ export function estateTcoPanel(estimate                       , lifeYears       
   storageBasis.id = 'tco-storage-basis';
   const disk = quoteNumber('disk', 'Destination storage (GiB)');
   const diskRate = quoteNumber('disk-rate', 'USD per GiB of storage / month');
+  const performanceMode=select([{value:'included',label:'No extra provisioned performance'},{value:'rates',label:'Price billable extra IOPS / throughput'}],'included');
+  performanceMode.id='tco-storage-performance-mode';
+  const performanceSelection=field('Provisioned storage performance',performanceMode);
+  const storageIops=quoteNumber('storage-iops','Billable extra provisioned IOPS','0');
+  const storageIopsRate=quoteNumber('storage-iops-rate','USD per extra IOPS / month');
+  const storageMiBps=quoteNumber('storage-mibps','Billable extra throughput (MiB/s)','0');
+  const storageMiBpsRate=quoteNumber('storage-mibps-rate','USD per extra MiB/s / month');
   const backup = quoteNumber('backup', 'Backup and snapshots / month');
   const cloudServices = quoteNumber('cloud-services', 'Managed services and licences / month');
   const licenceMode = select([
@@ -144,16 +157,75 @@ export function estateTcoPanel(estimate                       , lifeYears       
   const overlap = quoteNumber('overlap', 'Dual-run months', '0', true);
   const region = el('input', { attrs: { type: 'text', id: 'tco-region' } })                    ;
   const pricingSource = el('div');
+  const quoteFile=el('input',{attrs:{type:'file',accept:'.json,application/json',id:'tco-aws-quote-file'}})                    ;
+  const quoteImportStatus=el('div',{attrs:{role:'status',id:'tco-aws-quote-status'}});
+  const quoteProvenance=el('div');
+  const layoutProvenance=el('div');
+  const quoteImport=el('div',{class:'stack'},field('Import AWS gp3 rates or reviewed full-month target volume layout',quoteFile),quoteImportStatus,quoteProvenance,layoutProvenance);
+  let quoteImportRevision=0;
+  const computeQuoteFile=el('input',{attrs:{type:'file',accept:'.json,application/json',id:'tco-aws-compute-quote-file'}})                    ;
+  const computeQuoteStatus=el('div',{attrs:{role:'status',id:'tco-aws-compute-quote-status'}});
+  const computeQuoteProvenance=el('div');
+  const computeQuoteImport=el('div',{class:'stack'},field('Import AWS bundled Linux compute report or reviewed group portfolio',computeQuoteFile),computeQuoteStatus,computeQuoteProvenance);
+  let computeQuoteRevision=0;
+  computeQuoteFile.addEventListener('change',async()=>{
+    const file=computeQuoteFile.files?.[0];if(!file)return;
+    const revision=++computeQuoteRevision;
+    try{
+      if(file.size>16*1024*1024)throw Error('The quote file exceeds the 16 MiB limit.');
+      let data        ;try{data=parseUniqueJson(await file.text());}catch{throw Error('Choose a valid JSON compute report with unique object keys.');}
+      if(revision!==computeQuoteRevision)return;
+      if(data&&typeof data==='object'&&!Array.isArray(data)&&(data                          ).scope===EC2_PORTFOLIO_SCOPE){
+        const portfolio=calculateAwsComputePortfolio(data);
+        if(selected.input.value!=='aws'||basis.value!=='monthly'||termInput.value!=='on-demand')throw Error('Select AWS, Monthly compute quote and On-demand before importing a reviewed instance-group portfolio.');
+        if(region.value.trim()&&region.value.trim()!==portfolio.region)throw Error('The portfolio is for '+portfolio.region+'. Match the selected region before importing.');
+        if(!Number.isFinite(Number(portfolio.monthlyComputeUsd)))throw Error('The portfolio total exceeds the calculator numeric range.');
+        for(const[id,value]of[['compute',portfolio.monthlyComputeUsd],['region',portfolio.region],['ec2-portfolio-observation',JSON.stringify(portfolio)]]         )save(providerKey('aws',id),value);
+        loadQuote();render();computeQuoteStatus.textContent='Imported monthly compute for '+portfolio.instanceCount+' explicitly mapped instances across '+portfolio.groups.length+' groups. Inventory, storage and single-type count/hour fields were preserved.';return;
+      }
+      const quote=parseAwsEc2RateObservation(data);
+      if(selected.input.value!=='aws'||basis.value!=='hourly'||termInput.value!=='on-demand')throw Error('Select AWS, Hourly instance rate and On-demand before importing this bundled rate.');
+      if(region.value.trim()&&region.value.trim()!==quote.region)throw Error('The report is for '+quote.region+'. Set Region or quote reference to that region before importing.');
+      for(const [id,value] of [['hourly',quote.usdPerInstanceHour],['region',quote.region],['ec2-rate-observation',JSON.stringify(quote)]]         )save(providerKey('aws',id),value);
+      loadQuote();render();
+      computeQuoteStatus.textContent='Imported bundled '+quote.instanceType+' hourly rate for '+quote.region+'. Instance count, hours, inventory and storage were preserved; confirm the actual destination instance count.';
+    }catch(error){if(revision===computeQuoteRevision)computeQuoteStatus.textContent='Not imported: '+(error instanceof Error?error.message:'The compute report could not be read.');}
+    finally{if(revision===computeQuoteRevision)computeQuoteFile.value='';}
+  });
+  quoteFile.addEventListener('change',async()=>{
+    const file=quoteFile.files?.[0];if(!file)return;
+    const revision=++quoteImportRevision;
+    try{
+      if(file.size>16*1024*1024)throw Error('The quote file exceeds the 16 MiB limit.');
+      let data        ;try{data=parseUniqueJson(await file.text());}catch{throw Error('Choose a valid JSON monthly-rate report with unique object keys.');}
+      if(revision!==quoteImportRevision)return;
+      if(data&&typeof data==='object'&&!Array.isArray(data)&&(data                          ).scope===GP3_LAYOUT_SCOPE){
+        const layout=calculateAwsGp3Layout(data),rates=layout.observation.rates;
+        if(selected.input.value!=='aws'||storageBasis.value!=='units')throw Error('Select AWS and Capacity × monthly rate before applying a target volume layout.');
+        if(region.value.trim()&&region.value.trim()!==layout.region)throw Error('The target volume layout is for '+layout.region+'. Match the selected region first.');
+        for(const[id,value]of[['disk',String(layout.capacityGiB)],['disk-rate',rates.capacityGiBMonth],['storage-performance-mode','rates'],['storage-iops',String(layout.billableExtraIops)],['storage-iops-rate',rates.extraIopsMonth],['storage-mibps',String(layout.billableExtraMiBps)],['storage-mibps-rate',rates.extraMiBpsMonth],['region',layout.region],['ebs-rate-observation',JSON.stringify(layout.observation)],['ebs-layout-observation',JSON.stringify(layout)]]         )save(providerKey('aws',id),value);
+        loadQuote();render();quoteImportStatus.textContent='Applied reviewed target layout: '+layout.volumeCount+' volumes and '+layout.capacityGiB+' GiB, with extra performance calculated per volume. Only target storage quantities/rates changed; source inventory, compute and other vendors were preserved.';return;
+      }
+      const quote=parseAwsEbsRateObservation(data);
+      if(selected.input.value!=='aws'||storageBasis.value!=='units')throw Error('Select AWS and Capacity × monthly rate before importing these unit rates.');
+      if(region.value.trim()&&region.value.trim()!==quote.region)throw Error('The report is for '+quote.region+'. Set Region or quote reference to that region before importing.');
+      for(const [id,value] of [['disk-rate',quote.rates.capacityGiBMonth],['storage-iops-rate',quote.rates.extraIopsMonth],['storage-mibps-rate',quote.rates.extraMiBpsMonth],['region',quote.region],['ebs-rate-observation',JSON.stringify(quote)]]         )save(providerKey('aws',id),value);
+      loadQuote();render();
+      quoteImportStatus.textContent='Imported monthly capacity and performance rates for '+quote.region+'. Inventory quantities and other vendor profiles were preserved.';
+    }catch(error){if(revision===quoteImportRevision)quoteImportStatus.textContent='Not imported: '+(error instanceof Error?error.message:'The rate report could not be read.');}
+    finally{if(revision===quoteImportRevision)quoteFile.value='';}
+  });
   const cloudFields = el('div', { class: 'field-grid' }, field('Region or quote reference', region),
     field('Compute input', basis), cloudTerm.control, compute.control, quantity.control, hourly.control, hours.control,
     vcpu.control, vcpuRate.control, cpuPeriodControl, ram.control, ramRate.control, ramPeriodControl, computeDiscount.control,
     commitment.control, field('Storage input', storageBasis), disk.control, diskRate.control, backup.control,
+    performanceSelection,storageIops.control,storageIopsRate.control,storageMiBps.control,storageMiBpsRate.control,
     cloudStorage.control, cloudServices.control, licenceSelection, licenceQuantity.control, licenceUnitPrice.control, proxmoxSelection, proxmoxFx.control,
     cloudOps.control, egress.control, egressRate.control,
     cloudGrowth.control, migration.control, overlap.control);
   const quoteInputs = [compute, quantity, hours, hourly, computeDiscount, commitment, cloudStorage, cloudServices,
     vcpu, vcpuRate, ram, ramRate, disk, diskRate, backup, licenceQuantity, licenceUnitPrice, proxmoxFx,
-    cloudOps, egress, egressRate, cloudGrowth, migration, overlap];
+    cloudOps, egress, egressRate, cloudGrowth, migration, overlap,storageIops,storageIopsRate,storageMiBps,storageMiBpsRate];
   const get = (provider        , id        , fallback = '') => settings(providerKey(provider, id), inventoryDefaults[id] ?? fallback);
   const computeBasisFor = (provider        ) => get(provider, 'compute-basis', get(provider, 'compute') ? 'monthly' : 'resources');
   const storageBasisFor = (provider        ) => get(provider, 'storage-basis', get(provider, 'cloud-storage') ? 'quote' : 'units');
@@ -167,15 +239,32 @@ export function estateTcoPanel(estimate                       , lifeYears       
     cloudTerm.input.value = get(provider, 'term', 'on-demand') === 'discount' ? 'discount' : 'on-demand';
     vcpuPeriod.value = get(provider, 'vcpu-rate-period') === 'month' ? 'month' : 'hour';
     ramPeriod.value = get(provider, 'ram-rate-period') === 'month' ? 'month' : 'hour';
+    performanceMode.value=get(provider,'storage-performance-mode','included')==='rates'?'rates':'included';
     region.value = get(provider, 'region');
   };
   selected.input.addEventListener('change', () => { loadQuote(); render(); });
   for (const [input, id] of [[basis, 'compute-basis'], [storageBasis, 'storage-basis'], [cloudTerm.input, 'term'],
     [licenceMode, 'licence-mode'], [proxmoxPlan, 'proxmox-plan'], [vcpuPeriod, 'vcpu-rate-period'],
-    [ramPeriod, 'ram-rate-period'], [region, 'region']]         ) {
+    [ramPeriod, 'ram-rate-period'], [performanceMode,'storage-performance-mode'],[region, 'region']]         ) {
     input.addEventListener(input === region ? 'input' : 'change', () => { providerSave(id, input.value); render(); });
   }
   loadQuote();
+  const importedObservation=()                        =>{
+    try{const value=JSON.parse(get('aws','ebs-rate-observation'));return value&&typeof value.region==='string'&&typeof value.observedAt==='string'&&value.rates&&Array.isArray(value.sources)?value                      :null;}catch{return null;}
+  };
+  const importedComputeObservation=()                        =>{
+    try{const value=JSON.parse(get('aws','ec2-rate-observation'));return value&&typeof value.region==='string'&&typeof value.observedAt==='string'&&typeof value.instanceType==='string'&&typeof value.usdPerInstanceHour==='string'?value                      :null;}catch{return null;}
+  };
+  const importedComputePortfolio=()                         =>{
+    try{const value=JSON.parse(get('aws','ec2-portfolio-observation'));return value&&typeof value.region==='string'&&typeof value.monthlyComputeUsd==='string'&&Array.isArray(value.groups)?value                       :null;}catch{return null;}
+  };
+  const importedVolumeLayout=()               =>{
+    try{const value=JSON.parse(get('aws','ebs-layout-observation'));return value&&typeof value.region==='string'&&typeof value.capacityGiB==='number'&&Array.isArray(value.groups)?value             :null;}catch{return null;}
+  };
+  const layoutQuantitiesEdited=(layout          )=>{
+    const same=(id       ,expected       )=>get('aws',id).trim()!==''&&Number(get('aws',id))===expected;
+    return !same('disk',layout.capacityGiB)||!same('storage-iops',layout.billableExtraIops)||!same('storage-mibps',layout.billableExtraMiBps)||get('aws','storage-performance-mode','included')!=='rates';
+  };
   const quoteFor = (provider        ) => {
     const cost = (id        , fallback = '') => {
       const text = get(provider, id, fallback);
@@ -200,7 +289,10 @@ export function estateTcoPanel(estimate                       , lifeYears       
     const ramBase = computeBasis === 'resources' ? product(cost('ram'), ramMonths) : null;
     const base = computeBasis === 'resources' ? cpuBase === null || ramBase === null ? null : cpuBase + ramBase
       : computeBasis === 'hourly' ? product(units, usedHours, unitRate) : cost('compute');
-    const storageCost = quotedStorage ? cost('cloud-storage') : product(cost('disk'), cost('disk-rate'));
+    const storageCapacityCost = quotedStorage ? cost('cloud-storage') : product(cost('disk'), cost('disk-rate'));
+    const performanceCost=provider==='aws'&&!quotedStorage&&get(provider,'storage-performance-mode','included')==='rates'
+      ?provisionedPerformanceMonthly({billableIops:cost('storage-iops','0'),usdPerIopsMonth:cost('storage-iops-rate'),billableMiBps:cost('storage-mibps','0'),usdPerMiBpsMonth:cost('storage-mibps-rate')}):0;
+    const storageCost=storageCapacityCost===null||performanceCost===null?null:storageCapacityCost+performanceCost;
     const backupCost = quotedStorage ? 0 : cost('backup');
     const serviceCost = cost('cloud-services');
     const operatingCost = cost('cloud-ops');
@@ -223,7 +315,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
       licencePrice, licence.period === 'year' ? 1 / 12 : 1) : 0;
     return {
       computeMonthly, vcpuMonthly: product(cpuBase, factor), ramMonthly: product(ramBase, factor),
-      storageCost, backupCost, serviceCost, operatingCost, transferMonthly, licenceCost,
+      storageCost,storageCapacityCost,performanceCost, backupCost, serviceCost, operatingCost, transferMonthly, licenceCost,
       annualGrowth, dualRunMonths, upfront: setup !== null && commitmentCost !== null ? setup + commitmentCost : null,
       scenario: computeMonthly === null || storageCost === null || backupCost === null || serviceCost === null || licenceCost === null ||
         operatingCost === null || transferMonthly === null || annualGrowth === null || setup === null ||
@@ -245,6 +337,23 @@ export function estateTcoPanel(estimate                       , lifeYears       
     const provider = selected.input.value;
     const reservation = cloudTerm.input.value === 'discount';
     const hourlyBasis = basis.value === 'hourly';
+    const computeObservation=importedComputeObservation();
+    const computePortfolio=importedComputePortfolio();
+    computeQuoteImport.hidden=provider!=='aws'||!['hourly','monthly'].includes(basis.value)||reservation;
+    if(provider==='aws'&&hourlyBasis&&computeObservation){
+      fill(computeQuoteProvenance,
+        note('Imported '+computeObservation.instanceType+' · Linux / shared / On-Demand · '+computeObservation.instanceVcpus+' vCPUs / '+computeObservation.instanceMemoryGiB+' GiB per instance.'),
+        note('Observation: '+computeObservation.region+' · '+computeObservation.observedAt+(get('aws','hourly')!==computeObservation.usdPerInstanceHour?' · Hourly rate has been edited.':'')),
+        region.value.trim()!==computeObservation.region?note('The current region differs from this observation; retained compute rates are manual assumptions.'):null,
+        note('Compute = instance count × current billable hours × bundled hourly rate. CPU and RAM are included. Report hours ('+computeObservation.reportHours+') were not applied. This one instance type does not establish a full estate sizing plan.'),
+        el('details',{},el('summary',{text:'Imported compute provenance'}),rowsTable(['SKU','Version','Effective time','Dimension'],[[computeObservation.sku,computeObservation.version,computeObservation.effectiveAt,computeObservation.dimension]])));
+    }else if(provider==='aws'&&basis.value==='monthly'&&computePortfolio){
+      fill(computeQuoteProvenance,note('Imported regional compute portfolio: '+computePortfolio.region+' · '+computePortfolio.instanceCount+' explicitly mapped instances.'),
+        get('aws','compute')!==computePortfolio.monthlyComputeUsd?note('Monthly compute has been edited; the portfolio remains source evidence.'):null,
+        region.value.trim()!==computePortfolio.region?note('The current region differs from this portfolio; retained compute is a manual assumption.'):null,
+        note('Each group includes CPU and RAM. Counts and billable hours come from the reviewed target mapping, not RVTools vCPU totals. Stored single-type count/hour fields do not multiply this monthly total. These observations are not an atomic price snapshot or complete estate sizing proof.'),
+        el('details',{},el('summary',{text:'Imported instance groups and source rates'}),rowsTable(['Group','Type','Instances','Hours','USD / instance-hour','Monthly compute'],computePortfolio.groups.map(row=>[row.id,row.observation.instanceType,String(row.instances),row.hours,row.observation.usdPerInstanceHour,currency.format(Number(row.monthlyComputeUsd))]))));
+    }else fill(computeQuoteProvenance);
     const purchaseNow = initial.input.value === 'purchase';
     cores.control.hidden = sizing.input.value !== 'custom';
     computeDiscount.control.hidden = !reservation;
@@ -257,6 +366,25 @@ export function estateTcoPanel(estimate                       , lifeYears       
     ramPeriodControl.hidden = basis.value !== 'resources';
     cloudStorage.control.hidden = storageBasis.value !== 'quote';
     for (const { control } of [disk, diskRate, backup]) control.hidden = storageBasis.value !== 'units';
+    const showPerformance=provider==='aws'&&storageBasis.value==='units';
+    performanceSelection.hidden=!showPerformance;quoteImport.hidden=!showPerformance;
+    for(const item of [storageIops,storageIopsRate,storageMiBps,storageMiBpsRate])item.control.hidden=!showPerformance||performanceMode.value!=='rates';
+    const observation=importedObservation();
+    const volumeLayout=importedVolumeLayout();
+    if(showPerformance&&volumeLayout){
+      fill(layoutProvenance,note('Reviewed target gp3 layout: '+volumeLayout.volumeCount+' volumes · '+volumeLayout.capacityGiB+' GiB · full-month design.'),
+        layoutQuantitiesEdited(volumeLayout)?note('Target storage quantities or performance mode have been edited since this layout was applied.'):null,
+        region.value.trim()!==volumeLayout.region?note('The current region differs from the target layout; retained quantities/rates are manual assumptions.'):null,
+        note('Each volume receives its own included 3,000 IOPS and 125 MiB/s. Backup, snapshots, EC2 attachment limits, encryption, replication, proration and actual provisioning require separate design; no volumes were created.'),
+        el('details',{},el('summary',{text:'Reviewed target volume groups'}),rowsTable(['Group','Volumes','GiB / volume','IOPS / volume','MiB/s / volume'],volumeLayout.groups.map(row=>[row.id,String(row.volumes),String(row.sizeGiB),String(row.iops),String(row.throughputMiBps)]))));
+    }else fill(layoutProvenance);
+    if(showPerformance&&observation){
+      const edited=get('aws','disk-rate')!==observation.rates.capacityGiBMonth||get('aws','storage-iops-rate')!==observation.rates.extraIopsMonth||get('aws','storage-mibps-rate')!==observation.rates.extraMiBpsMonth;
+      fill(quoteProvenance,note('Imported price observation: '+observation.region+' · '+observation.observedAt+(edited?' · Rate fields have been edited.':'')),
+        region.value.trim()!==observation.region?note('The current region differs from this observation; retained rates are manual assumptions.'):null,
+        note('For gp3, bill only performance above each actual volume’s 3,000 IOPS and 125 MiB/s baseline. RVTools capacities do not supply those performance quantities.'),
+        el('details',{},el('summary',{text:'Imported rate provenance'}),rowsTable(['Component','SKU','Version','Vendor unit and USD rate'],observation.sources.map(source=>[source.component,source.sku,source.version,source.vendorUnit+' · '+source.vendorRate]))));
+    }else fill(quoteProvenance);
     const computeLabel = compute.control.querySelector('label');
     if (computeLabel) computeLabel.textContent = (computeNames[provider] ?? 'Compute or hosting') + ' / month';
     const vendor = VENDOR_COST_DRIVERS[provider];
@@ -296,7 +424,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
     const hasComputeRate = resourcePricing ? [get(provider, 'vcpu-rate'), get(provider, 'ram-rate')].some((rate) => rate.trim() !== '')
       : get(provider, hourlyBasis ? 'hourly' : 'compute').trim() !== '';
     const useReferenceCompute = !hasComputeRate && pricing.computeMonthly === null && reference?.compute != null;
-    const useReferenceStorage = pricing.storageCost === null && reference?.storage != null;
+    const useReferenceStorage = pricing.storageCapacityCost === null && reference?.storage != null;
     const useReference = useReferenceCompute || useReferenceStorage;
     const lines                            = [];
     if (useReferenceCompute) lines.push(['Compute (reference)', reference .compute]);
@@ -304,7 +432,8 @@ export function estateTcoPanel(estimate                       , lifeYears       
     else lines.push(['Bundled compute', pricing.computeMonthly]);
     lines.push([useReferenceStorage ? 'Provisioned storage (reference)' :
       storageBasis.value === 'quote' ? 'Storage and backup quote' : 'Storage',
-    useReferenceStorage ? reference .storage : pricing.storageCost]);
+    useReferenceStorage ? reference .storage : pricing.storageCapacityCost]);
+    if(showPerformance&&performanceMode.value==='rates')lines.push(['Extra provisioned storage performance',pricing.performanceCost]);
     if (storageBasis.value !== 'quote' || useReferenceStorage) {
       lines.push(['Backup and snapshots', useReferenceStorage && storageBasis.value === 'quote' ? null : pricing.backupCost]);
     }
@@ -324,11 +453,23 @@ export function estateTcoPanel(estimate                       , lifeYears       
       RAM: ramPeriod.value === 'month' ? 'Destination RAM GiB × monthly USD per GiB' : 'Destination RAM GiB × billable hours × USD per GiB-hour',
       'Bundled compute': hourlyBasis ? 'Billable units × hours × USD per unit-hour, after any compute discount' : 'Entered monthly quote, after any compute discount',
       Storage: 'Destination storage GiB × USD per GiB-month',
+      'Extra provisioned storage performance':'Billable extra IOPS × USD/IOPS-month + extra MiB/s × USD/MiB/s-month',
       'Platform subscription': licence ? 'Destination ' + licence.unitLabel + ' × rate per unit / ' + licence.period + (licence.period === 'year' ? ' ÷ 12' : '') : undefined,
       'Billable egress': 'Billable GiB × USD per GiB',
     };
     const costBreakdown = el('div', { class: 'stack' },
       useReference || resourcePricing ? note(`Destination sizing used: ${quantityText(destinationCpu)} vCPUs · ${quantityText(destinationRam)} GiB RAM · ${quantityText(destinationDisk)} GiB provisioned storage · ${quantityText(billableHours)} hours/month.`) : null,
+      Object.keys(inventoryDefaults).length ? el('div', {},
+        note(`Imported sizing${inventoryScope ? ' (' + inventoryScope + ')' : ''}: ${quantityText(Number(inventoryDefaults.vcpu) || null)} vCPUs · ${quantityText(Number(inventoryDefaults.ram) || null)} GiB RAM · ${quantityText(Number(inventoryDefaults.disk) || null)} GiB storage.`),
+        inventoryDefaults.disk ? note(`Imported storage capacity: ${formatDecimalCapacity(Number(inventoryDefaults.disk))} (${formatCapacityGib(Number(inventoryDefaults.disk))}).`) : null,
+        ['vcpu', 'ram', 'disk'].some(id => typeof saved[providerKey(provider, id)] === 'string')
+          ? el('div', {}, note('Saved sizing overrides are active for this vendor.'),
+            button('Use imported sizing', () => {
+              for (const id of ['vcpu', 'ram', 'disk']) delete saved[providerKey(provider, id)];
+              try { localStorage.setItem(key, JSON.stringify(saved)); } catch { /* Keep the values for this session. */ }
+              loadQuote(); render();
+            }))
+          : note('Destination sizing follows the imported inventory.')) : null,
       priced.length ? rowsTable([vendorName + ' monthly costs included', 'Calculation basis', currency.code()],
         priced.map(([name, value]) => [name, basisByLine[name] ?? 'Entered monthly amount', format(value )])) : null,
       excluded.length ? note('Still to price: ' + excluded.join(', ') + '.') : null,
@@ -356,7 +497,8 @@ export function estateTcoPanel(estimate                       , lifeYears       
     const scenario = quote;
     const totals = estateTco(scenario ? { ...model, cloud: scenario } : model);
     const baselineName = purchaseNow ? 'On premises · buy now' : 'On premises · keep existing';
-    const storageMonthly = useReferenceStorage ? reference .storage : pricing.storageCost;
+    const capacityMonthly=useReferenceStorage?reference .storage:pricing.storageCapacityCost;
+    const storageMonthly=capacityMonthly===null||pricing.performanceCost===null?null:capacityMonthly+pricing.performanceCost;
     const storageGap = storageMonthly === null ? null : storageMonthly - model.sourceMonthly;
     const benchmarkHeading = !quote && monthly !== null ? ' · Monthly benchmark' : '';
     fill(output,
@@ -388,6 +530,12 @@ export function estateTcoPanel(estimate                       , lifeYears       
         ...(scenario ? { provider: vendorName, destinationBasis: 'Entered rates',
           destinationSpend: currency.csv(row.cloudSpend), destinationTotal: currency.csv(row.cloudTotal),
           destinationPresentValue: currency.csv(row.cloudPresentValue) } : {}),
+        ...(scenario&&showPerformance?{storagePriceRegion:'Region: '+region.value,storageBillableCapacityGiB:get('aws','disk'),storageUSDPerGiBMonth:get('aws','disk-rate'),storagePerformanceMode:performanceMode.value,billableExtraIops:performanceMode.value==='rates'?get('aws','storage-iops','0'):'0',usdPerExtraIopsMonth:get('aws','storage-iops-rate'),billableExtraMiBps:performanceMode.value==='rates'?get('aws','storage-mibps','0'):'0',usdPerExtraMiBpsMonth:get('aws','storage-mibps-rate'),priceObservation:observation?'Observation: '+observation.region+' '+observation.observedAt:'Manual rates'}:{}),
+        ...(scenario&&provider==='aws'&&hourlyBasis?{computeInstanceType:computeObservation?'Instance: '+computeObservation.instanceType:'Manual instance rate',computeUnits:get('aws','units','1'),computeHours:get('aws','hours','730'),computeUSDPerInstanceHour:get('aws','hourly'),computePriceObservation:computeObservation?'Observation: '+computeObservation.region+' '+computeObservation.observedAt:'Manual rates'}:{}),
+        ...(scenario&&showPerformance&&observation?{storageImportedUSDPerGiBMonth:observation.rates.capacityGiBMonth,storageRateFieldsEdited:get('aws','disk-rate')!==observation.rates.capacityGiBMonth||get('aws','storage-iops-rate')!==observation.rates.extraIopsMonth||get('aws','storage-mibps-rate')!==observation.rates.extraMiBpsMonth,storageRegionMatchesObservation:region.value.trim()===observation.region,storageImportedRateProvenance:'Provenance: '+JSON.stringify(observation.sources)}:{}),
+        ...(scenario&&provider==='aws'&&hourlyBasis&&computeObservation?{computeImportedUSDPerInstanceHour:computeObservation.usdPerInstanceHour,computeRateEdited:get('aws','hourly')!==computeObservation.usdPerInstanceHour,computeRegionMatchesObservation:region.value.trim()===computeObservation.region,computePriceEffectiveAt:'Effective: '+computeObservation.effectiveAt,computePriceListVersion:'Version: '+computeObservation.version,computePricingTerm:termInput.value}:{}),
+        ...(scenario&&provider==='aws'&&basis.value==='monthly'&&computePortfolio?{computePortfolioImportedMonthlyUsd:computePortfolio.monthlyComputeUsd,computePortfolioEnteredMonthlyUsd:get('aws','compute'),computePortfolioMonthlyEdited:get('aws','compute')!==computePortfolio.monthlyComputeUsd,computePortfolioRegionMatches:region.value.trim()===computePortfolio.region,computePortfolioInstances:computePortfolio.instanceCount,computePortfolioGroups:'Portfolio: '+JSON.stringify(computePortfolio.groups)}:{}),
+        ...(scenario&&showPerformance&&volumeLayout?{targetGp3LayoutVolumeCount:volumeLayout.volumeCount,targetGp3LayoutCapacityGiB:volumeLayout.capacityGiB,targetGp3LayoutExtraIops:volumeLayout.billableExtraIops,targetGp3LayoutExtraMiBps:volumeLayout.billableExtraMiBps,targetGp3LayoutImportedMonthlyUsd:volumeLayout.monthlyStorageUsd,targetGp3LayoutQuantitiesEdited:layoutQuantitiesEdited(volumeLayout),targetGp3LayoutRegionMatches:region.value.trim()===volumeLayout.region,targetGp3LayoutGroups:'Target layout: '+JSON.stringify(volumeLayout.groups)}:{}),
       }))), 'text/csv'), { disabled: !currency.ready() }));
   }
 
@@ -396,16 +544,24 @@ export function estateTcoPanel(estimate                       , lifeYears       
     el('div', { class: 'field-grid' }, years.control, initial.control, refresh.control,
       sourceGrowth.control, hardwareGrowth.control, discountRate.control),
     selected.control,
-    output, pricingSource, cloudFields,
+    output, pricingSource, computeQuoteImport,quoteImport,cloudFields,
     note('Cash-flow TCO counts hardware purchases and refreshes as CapEx. Existing hardware is assumed already paid for. The monthly baseline separately shows hardware amortization. During dual-run the cloud scenario also carries source OpEx.'),
     );
-  return { inputs, forecast, render, manualQuantities,
-    applyInventory: (quantities                                                                                                         ) => {
+  const applyDestinationSizing = (quantities                                                                     ) => {
+    inventoryDefaults=Object.fromEntries(['vcpu','ram','disk'].map(id=>[id,String(quantities[id                       ]??'')]));
+    inventoryScope = quantities.scopeLabel ?? '';
+    loadQuote();render();
+  };
+  return { inputs, forecast, render, manualQuantities, applyDestinationSizing,
+    clearInventorySizing: () => {
+      inventoryDefaults = {}; inventoryScope = '';
+      loadQuote(); render();
+    },
+    applyInventory: (quantities                                                                                                                              ) => {
       // Replace quantities from this snapshot; never add them to a previous import.
       hosts.input.value=String(quantities.hosts); cores.input.value=quantities.cores===null?'':String(quantities.cores);
       sizing.input.value='custom';storageUnit.input.value='tib';storage.input.value=quantities.tib===null?'':String(quantities.tib);
-      inventoryDefaults=Object.fromEntries(['vcpu','ram','disk'].map(id=>[id,String(quantities[id                       ]??'')]));
-      loadQuote();render();
+      applyDestinationSizing(quantities);
     },
     unitCosts: () => {
       const quote=quoteFor(selected.input.value);

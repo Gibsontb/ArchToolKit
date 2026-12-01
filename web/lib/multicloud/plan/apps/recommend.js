@@ -25,8 +25,8 @@
 import { info,              } from '../../../core/findings.js';
 import { CLOSE_MARGIN, decidePlan, ENGINE_VERSION,                                  } from '../decide/index.js';
 import { PLATFORM_LABELS, PLATFORM_VALUES } from '../options.js';
-import { PATTERN_CATALOG, PATTERN_RULES, rankTierPatterns,                        } from '../patterns/index.js';
-                                                                                                                                        
+import { PATTERN_CATALOG, PATTERN_RULES, defaultTierPattern, rankTierPatterns,                        } from '../patterns/index.js';
+                                                                                                                                                                                 
 import { appDatabases, appPlanOf, appWorkloads, defaultAppPlan, ensureVariant, findApp, regionsOf, templateFor, withAppPlan } from './components.js';
 import { switchPlatform } from './translate.js';
 
@@ -36,7 +36,26 @@ export const TOP_REASONS = 5;
 /** The engine options every app view uses: the registry plus the pattern rules. */
 export function appEngineOptions(extra                = {})                {
   const extraRules                     = [...PATTERN_RULES, ...(extra.extraRules ?? [])];
-  return { ...extra, extraRules };
+  return { ...extra, extraRules, defaultWorkloadDisposition: extra.defaultWorkloadDisposition ?? componentDisposition };
+}
+
+/** Match the design's effective component defaults without changing the saved plan or explicit routes. */
+function componentDisposition(workload          , plan      )                          {
+  const app=plan.apps.find(app=>app.name===workload.app);
+  const appPlan=app?appPlanOf(plan,app.id):undefined;
+  const platform=appPlan?.platform;
+  if(!app||!appPlan||!platform)return undefined;
+  const entry=PATTERN_CATALOG[app.pattern??'generic'];
+  const components=(appPlan.variants[platform]??[]).filter((component)                              =>component.kind==='pattern'&&component.servers.includes(workload.name));
+  const patterns=components.map(component=>{
+    const template=entry.components.find(template=>template.name===component.name||template.tier===component.tier)??entry.components[0];
+    return component.tierPattern??(template?defaultTierPattern(template,platform):'vm');
+  });
+  if(!patterns.length)return undefined;
+  if(patterns.every(pattern=>pattern==='saas'))return 'repurchase';
+  if(patterns.every(pattern=>pattern==='retain'))return 'retain';
+  if(patterns.every(pattern=>pattern==='retire'))return 'retire';
+  return undefined;
 }
 
 /** `decidePlan` with the pattern rules: the decision every app view reads. */

@@ -210,6 +210,21 @@ describe('waves: the local grouping (swap point for planWaves)', () => {
     expect(wavePlanFor(p, d)).toEqual(w);
   });
 
+  it('schedules SaaS replacement with its dependency group and pin while retained and retired items stay out',()=>{
+    const replaced=itemId('workload','a1'),retained=itemId('workload','a2');
+    const selected:PlanDecision={...d,items:{...d.items,
+      [replaced]:{...d.items[replaced]!,disposition:'repurchase',method:'none'},
+      [retained]:{...d.items[retained]!,disposition:'retain',method:'none'}}};
+    const pinned=withPinnedWave(p,['alpha'],3);
+    const grouped:Plan={...pinned,edges:[{from:'a1',to:'b1',kind:'sync'}]};
+    const waves=localWavePlan(grouped,selected),group=waves.groups.find(group=>group.items.includes(replaced))!;
+    expect(group.wave).toBe(3);
+    expect(group.apps).toEqual(['alpha','beta']);
+    expect(group.formedBy).toContain('dependency.sync');
+    expect(waves.groups.flatMap(group=>group.items)).not.toContain(retained);
+    expect(waves.groups.flatMap(group=>group.items)).not.toContain(itemId('workload','old1'));
+  });
+
   it('fills waves under the limit per wave, lowest criticality first', () => {
     const w = localWavePlan({ ...p, waveSettings: { ...p.waveSettings, maxPerWave: 3 } }, d);
     const loads = waveLoads(p, w).filter((l) => l.kind === 'app');

@@ -1,5 +1,5 @@
 import type { Blueprint } from '../kit/blueprint.ts';
-import { AWS_MGN_SERVICE, mgnOperator } from './aws-mgn-service.ts';
+import { AWS_MGN_SERVICE, mgnOperator, mgnRuntimeConfig } from './aws-mgn-service.ts';
 
 export const AWS_MGN_CUTOVER_SERVICE={
   ...AWS_MGN_SERVICE,
@@ -8,6 +8,7 @@ export const AWS_MGN_CUTOVER_SERVICE={
   inputs:AWS_MGN_SERVICE.inputs.map(input=>input.id==='name'?{...input,label:'Cutover name'}:input.id==='subnet'?{...input,label:'Existing private production target subnet ID'}:input.id==='groups'?{...input,label:'Existing production target security group IDs',hint:'Comma-separated approved target groups; exact reviewed launch template must match.'}:input.id==='staging'?{...input,hint:'Private staging and production target subnets must be in the same approved VPC for this workflow.'}:input.id==='lag'?{...input,default:1,hint:'Maximum observed lag after independently verified source-writer freeze and final sync. Metadata cannot prove application consistency.'}:input),
   build(values):ReturnType<typeof AWS_MGN_SERVICE.build>{
     const base=AWS_MGN_SERVICE.build(values);
+    if(base.findings.some(finding=>finding.severity==='error'))return base;
     const config=JSON.parse(base.files['PILOT-CONFIG.json']!);
     const files={...base.files};delete files['PILOT-CONFIG.json'];
     return {...base,files:{...files,'CUTOVER-CONFIG.json':JSON.stringify({...config,production:true},null,2)+'\n','OPERATE.py':mgnOperator(true),'CHECK-TARGET.py':TARGET_CHECK,'DECIDE.py':DECIDE,'SERVICE-SETUP.md':GUIDE}};
@@ -15,14 +16,15 @@ export const AWS_MGN_CUTOVER_SERVICE={
 } satisfies Blueprint;
 
 const TARGET_CHECK=[
-  'import argparse, json, pathlib, re',
+  'import argparse, hashlib, json, pathlib, re',
   'import boto3',
   'from botocore.config import Config',
   'parser=argparse.ArgumentParser(description="Read metadata for the exact completed one-source MGN cutover target")',
   'parser.add_argument("--job",required=True); args=parser.parse_args()',
   'if not re.fullmatch(r"mgnjob-[0-9A-Za-z]{17}",args.job): raise RuntimeError("Require the returned cutover job ID")',
-  'config=json.loads((pathlib.Path(__file__).resolve().parent/"CUTOVER-CONFIG.json").read_text())',
-  'session=boto3.Session(region_name=config["region"]); options=Config(retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=config["fips"])',
+  ...mgnRuntimeConfig(true),
+  'config_bytes=(pathlib.Path(__file__).resolve().parent/"CUTOVER-CONFIG.json").read_bytes(); config=load_mgn_config(config_bytes)',
+  'session=boto3.Session(region_name=config["region"]); options=Config(region_name=config["region"],signature_version="v4",retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=config["fips"],use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True)',
   'if session.client("sts",config=options).get_caller_identity()["Account"]!=config["account"]: raise RuntimeError("Unexpected operator account")',
   'mgn=session.client("mgn",config=options); ec2=session.client("ec2",config=options)',
   'response=mgn.describe_jobs(filters={"jobIDs":[args.job]},maxResults=2)',
@@ -53,11 +55,11 @@ const TARGET_CHECK=[
   'for volume in volumes:',
   '    attached=volume.get("Attachments",[])',
   '    if volume.get("State")!="in-use" or volume.get("Encrypted") is not True or volume.get("KmsKeyId")!=config["kms"] or len(attached)!=1 or attached[0].get("InstanceId")!=instance_id or attached[0].get("State")!="attached": raise RuntimeError("Target EBS encryption/key/attachment differs")',
-  'print(json.dumps({"sourceServerID":config["sourceID"],"jobID":args.job,"instanceID":instance_id,"volume_count":len(volumes),"target_metadata_checked":True,"application_acceptance_verified":False,"traffic_changed":False,"cutover_finalized":False}))',
+  'print(json.dumps({"sourceServerID":config["sourceID"],"jobID":args.job,"instanceID":instance_id,"volume_count":len(volumes),"checked_config_sha256":hashlib.sha256(config_bytes).hexdigest(),"target_metadata_checked":True,"application_acceptance_verified":False,"traffic_changed":False,"cutover_finalized":False}))',
 ].join('\n')+'\n';
 
 const DECIDE=[
-  'import argparse, contextlib, io, json, pathlib, runpy, sys',
+  'import argparse, contextlib, hashlib, io, json, pathlib, re, runpy, sys',
   'import boto3',
   'from botocore.config import Config',
   'parser=argparse.ArgumentParser(description="Inspect exact target by default; explicitly finalize replication OR revert lifecycle, never change traffic or recover application data")',
@@ -65,6 +67,7 @@ const DECIDE=[
   'mode=parser.add_mutually_exclusive_group(); mode.add_argument("--finalize",action="store_true"); mode.add_argument("--revert-lifecycle",action="store_true")',
   'for flag in ["--confirm-application-acceptance","--confirm-recovery-backup","--confirm-rollback-window-closed","--confirm-discard-replication","--confirm-writers-frozen","--confirm-data-reconciled","--confirm-traffic-controlled"]: parser.add_argument(flag,action="store_true")',
   'args=parser.parse_args(); root=pathlib.Path(__file__).resolve().parent',
+  ...mgnRuntimeConfig(true),
   'if args.finalize and not (args.confirm_application_acceptance and args.confirm_recovery_backup and args.confirm_rollback_window_closed and args.confirm_discard_replication): raise RuntimeError("Finalize needs explicit application acceptance, tested recovery backup, closed rollback window and irreversible replication discard confirmations")',
   'if args.revert_lifecycle and not (args.confirm_writers_frozen and args.confirm_data_reconciled and args.confirm_traffic_controlled): raise RuntimeError("Lifecycle revert needs independently verified writer freeze, data reconciliation and controlled traffic confirmations")',
   'original_argv=sys.argv[:]',
@@ -75,9 +78,10 @@ const DECIDE=[
   'report=json.loads(output.getvalue())',
   'if report.get("target_metadata_checked") is not True or report.get("jobID")!=args.job: raise RuntimeError("Target check receipt differs")',
   'if not (args.finalize or args.revert_lifecycle): print(json.dumps(report)); raise SystemExit(0)',
-  'config=json.loads((root/"CUTOVER-CONFIG.json").read_text())',
+  'config_bytes=(root/"CUTOVER-CONFIG.json").read_bytes(); config=load_mgn_config(config_bytes)',
+  'if report.get("checked_config_sha256")!=hashlib.sha256(config_bytes).hexdigest(): raise RuntimeError("Configuration changed after target checks; inspect and repeat the read-only review before any decision")',
   'if report.get("sourceServerID")!=config["sourceID"]: raise RuntimeError("Source check receipt differs")',
-  'session=boto3.Session(region_name=config["region"]); options=Config(retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=config["fips"])',
+  'session=boto3.Session(region_name=config["region"]); options=Config(region_name=config["region"],signature_version="v4",retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=config["fips"],use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True)',
   'if session.client("sts",config=options).get_caller_identity()["Account"]!=config["account"]: raise RuntimeError("Unexpected decision operator account")',
   'mgn=session.client("mgn",config=options)',
   'if args.finalize: response=mgn.finalize_cutover(sourceServerID=config["sourceID"])',
@@ -90,6 +94,8 @@ const DECIDE=[
 const GUIDE=`# One-source production MGN cutover
 
 This is a separate production workflow after the stopped pilot, not agent enrollment or a complete automated migration. Terraform reads existing metadata and records a local review guard only. OPERATE.py inspects by default; only explicit --cutover sends StartCutover. It does not update shared defaults/source configuration, start/terminate existing instances, change DNS/routes, finalize replication or decommission the source. Requires Terraform1.4+, Python3/current boto3 and existing owner-approved exact-source MGN/EC2/KMS metadata and StartCutover permissions. No broad role is attached.
+
+Review/install requirements.txt before use. Pilot/cutover/target/decision clients explicitly select the config region and SigV4, one-attempt requests and selected FIPS mode; dual-stack and environment/shared-config endpoint URL overrides are disabled. Terraform metadata uses the account-limited aws.mgn provider alias with the same FIPS selection. Region/FIPS settings do not prove crypto-module/agency authorization or connectivity. This initial key path requires the actual regional UUID CMK and rejects alias/MRK identifiers. Invalid blueprint inputs emit no configuration or scripts.
 
 1. Complete the pilot's OS/boot/application/dependency/license/restore tests and record acceptance. Review source inventory/disks, exact target sizing/capacity/quotas/cost, staging and target routes/NACLs/SG access, rollback point and owner/change-window decisions. Authorize the destination, replication/data/log/backup/key boundary and applicable civilian/DoD/State classification, residency, privacy, records, SSP/ATO/APL/CDM/DoDIN/STIG/CMVP evidence. Region selection/FIPS/this package does not grant any certification or authorization. Existing network/key/IAM and effective runtime controls require independent validation.
 2. Record accepted test and backups. Through reviewed MGN owner procedures mark the exact source READY_FOR_CUTOVER and remove its old pilot target after preserving required evidence. Existing launched instance metadata blocks this helper's new launch. Do not change or delete another source's target.

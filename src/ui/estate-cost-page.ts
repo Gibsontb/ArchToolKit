@@ -1,7 +1,7 @@
 import { toCsv } from '../core/csv.ts';
 import { COST_DRIVERS, EXAMPLE_ESTATE_RATES, estimateEstateQuantities, estimateEstateCost, inventoryDestinationQuantities, readEstateRates } from '../vmware/estate-cost.ts';
 import { button, buttonRow } from './application-migration/kit.ts';
-import { card, field, numberInput } from './components.ts';
+import { card, field, numberInput, select } from './components.ts';
 import { downloadFile, el } from './dom.ts';
 import { fill, note, rowsTable } from './multicloud/pane-kit.ts';
 import { estateTcoPanel } from './estate-tco-panel.ts';
@@ -32,7 +32,23 @@ function mount(root: HTMLElement): void {
   const estimateCurrent = (): ReturnType<typeof estimateEstateQuantities> => estimateEstateQuantities(tco.manualQuantities(), rates);
   const currency = estateReportCurrency(() => tco.render());
   const tco = estateTcoPanel(estimateCurrent, () => rates.lifeYears, currency);
-  const importedRows = estateCostInventory(()=>inventory,()=>rates,()=>tco.unitCosts(),currency,()=> 'all',()=> 'provisioned');
+  const destinationScope = select([
+    { value: 'all', label: 'All workloads, including powered off' },
+    { value: 'running', label: 'Powered-on workloads (includes unknown power state)' },
+  ], 'all');
+  destinationScope.id = 'estate-cost-destination-scope';
+  const selectedScope = () => destinationScope.value === 'running' ? 'running' as const : 'all' as const;
+  const applyInventorySizing = (replaceBaseline = true) => {
+    if (!inventory) return;
+    const baseline = estimateEstateCost(inventory, rates);
+    const destination = inventoryDestinationQuantities(inventory.vms, selectedScope(), 'provisioned');
+    const sizing = { ...destination, scopeLabel: selectedScope() === 'all' ? 'all workloads' : 'powered on or unknown' };
+    if (replaceBaseline) tco.applyInventory({ hosts: baseline.hosts, cores: baseline.unknownCores ? null : baseline.cores,
+      tib: baseline.complete ? baseline.tib : null, ...sizing });
+    else tco.applyDestinationSizing(sizing);
+  };
+  destinationScope.addEventListener('change', () => applyInventorySizing(false));
+  const importedRows = estateCostInventory(()=>inventory,()=>rates,()=>tco.unitCosts(),currency,selectedScope,()=> 'provisioned');
   const render = () => tco.render();
   tco.onChange(() => {
     sourceLabel.textContent = 'Rate source: ' + rateSource;
@@ -126,17 +142,18 @@ function mount(root: HTMLElement): void {
       status, sourceLabel, el('div', { class: 'field-grid' }, ...rateInputs.map(({ control }) => control)),
       note('The estimate annualizes hardware over its useful life and models a 730-hour month. Storage uses provisioned VM space. Licensing uses known physical cores before any contract-specific minimums. Avoid counting the same hardware and storage costs twice for HCI.'),
       el('a', { attrs: { href: 'https://knowledge.broadcom.com/external/article/403784' }, text: 'Broadcom cost driver methodology' })),
+    card('Destination workload scope', field('Include in destination sizing', destinationScope),
+      note('Templates and SRM placeholders are excluded. The on-premises baseline continues to cover the whole estate.')),
     tco.forecast, importedRows.element);
   render();
   void mountEstateBar(root, {
     purpose: 'prefill the Cost Calculator from this inventory',
+    singleSnapshot: true,
     onEstate: entry => {
       inventory=entry?.inventory;inventoryOrigin=entry?.origin??'';
       if(entry){
-        const baseline=estimateEstateCost(entry.inventory,rates);
-        const destination=inventoryDestinationQuantities(entry.inventory.vms,'all','provisioned');
-        tco.applyInventory({hosts:baseline.hosts,cores:baseline.unknownCores?null:baseline.cores,tib:baseline.complete?baseline.tib:null,...destination});
-      } else render();
+        applyInventorySizing();
+      } else tco.clearInventorySizing();
     },
   });
 }

@@ -30,9 +30,18 @@ test('EFS catches invalid network and encryption settings and exports provisione
   const invalid = AWS_EFS_SERVICE.build({ ...values, groups: '', subnets: 'invalid',
     throughput: 'provisioned', mibps: 0, kms: 'arn:aws:kms:eu-west-1:123456789012:key/1234abcd' });
   for (const path of ['groups', 'subnets', 'mibps', 'kms']) assert.ok(invalid.findings.some(finding => finding.path === path));
+  assert.deepEqual(invalid.files,{});
   const valid = AWS_EFS_SERVICE.build({ ...values, throughput: 'provisioned', mibps: 128 });
   assert.deepEqual(valid.findings, []);
   assert.match(valid.files['main.tf']!, /provisioned_throughput_in_mibps\s+= 128/);
+});
+
+test('EFS rejects malformed saved provisioned throughput and backup choices before emitting files',()=>{
+  for(const mibps of [true,false,null,undefined,' ',NaN,Infinity,0]){
+    const result=AWS_EFS_SERVICE.build({...values,throughput:'provisioned',mibps} as any);assert.ok(result.findings.some(finding=>finding.path==='mibps'));assert.deepEqual(result.files,{});
+  }
+  for(const changed of [{backups:'unknown'},{aws_region:'unknown'}]){const result=AWS_EFS_SERVICE.build({...values,...changed});assert.ok(result.findings.length);assert.deepEqual(result.files,{});}
+  const valid=AWS_EFS_SERVICE.build({...values,throughput:'provisioned',mibps:'1.5',backups:false});assert.deepEqual(valid.findings,[]);assert.match(valid.files['main.tf']!,/provisioned_throughput_in_mibps\s+= 1.5/);assert.match(valid.files['main.tf']!,/status\s+= "DISABLED"/);
 });
 
 test('EFS Elastic throughput and migration access point preserve client ownership', () => {

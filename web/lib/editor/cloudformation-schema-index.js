@@ -7,6 +7,8 @@
                                  
                           
                            
+                                                                                        
+                                                                                                              
                                                      
                                                    
  
@@ -14,6 +16,7 @@
 export const CFN_SCHEMA_INDEX                 = {
   source: "CloudFormation registry resource schemas (https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip)",
   fetched: "2026-09-27",
+  serviceSnapshots: {"GameLiftStreams":{"source":"CloudFormation registry resource schemas (https://schema.cloudformation.us-east-2.amazonaws.com/CloudformationSchema.zip)","fetched":"2026-11-29"},"EventsV2":{"source":"CloudFormation registry resource schemas (https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip)","fetched":"2026-11-29"},"AgentRegistry":{"source":"CloudFormation registry resource schemas (https://schema.cloudformation.us-east-1.amazonaws.com/CloudformationSchema.zip)","fetched":"2026-11-30"}},
   types: {
     "AWS::ACMPCA::Certificate": "acmpca",
     "AWS::ACMPCA::CertificateAuthority": "acmpca",
@@ -33,6 +36,7 @@ export const CFN_SCHEMA_INDEX                 = {
     "AWS::AccessAnalyzer::ArchiveRule": "accessanalyzer",
     "AWS::AccountAccess::Application": "accountaccess",
     "AWS::AccountAccess::Entitlement": "accountaccess",
+    "AWS::AgentRegistry::Publisher": "agentregistry",
     "AWS::AgentRegistry::Registry": "agentregistry",
     "AWS::AgentRegistry::RegistryRecord": "agentregistry",
     "AWS::AmazonMQ::Broker": "amazonmq",
@@ -807,6 +811,8 @@ export const CFN_SCHEMA_INDEX                 = {
     "AWS::GameLift::MatchmakingConfiguration": "gamelift",
     "AWS::GameLift::MatchmakingRuleSet": "gamelift",
     "AWS::GameLift::Script": "gamelift",
+    "AWS::GameLiftStreams::Application": "gameliftstreams",
+    "AWS::GameLiftStreams::StreamGroup": "gameliftstreams",
     "AWS::GlobalAccelerator::Accelerator": "globalaccelerator",
     "AWS::GlobalAccelerator::CrossAccountAttachment": "globalaccelerator",
     "AWS::GlobalAccelerator::EndpointGroup": "globalaccelerator",

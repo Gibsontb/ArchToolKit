@@ -18,7 +18,7 @@ export const AWS_MGN_SERVICE={
     {id:'groups',label:'Existing test security group IDs',control:'text',hint:'Comma-separated approved isolated test groups in that subnet VPC. The actual launch template must use exactly these groups.'},
     {id:'staging',label:'Existing private staging subnet ID',control:'text',hint:'This bounded path uses private staging and test subnets in the same VPC.'},
     {id:'staging_groups',label:'Existing replication security group IDs',control:'text'},
-    {id:'kms',label:'Existing staging/target customer KMS key ARN',control:'text',hint:'Require this enabled symmetric regional key on source replication settings and the account EBS default. This workflow does not change shared encryption settings.'},
+    {id:'kms',label:'Existing staging/target customer KMS key ARN',control:'text',hint:'Require this enabled symmetric regional UUID key on source replication settings and the account EBS default. This bounded path does not accept aliases/MRK IDs or change shared encryption settings.'},
     {id:'instance',label:'Reviewed target instance type',control:'select',default:'m6i.large',options:['m6i','c6i','r6i'].flatMap(family=>['large','xlarge','2xlarge','4xlarge'].map(size=>({value:family+'.'+size,label:family+'.'+size})))},
     {id:'profile',label:'Expected target instance-profile ARN',control:'text',hint:'Optional. Blank requires no instance profile in the reviewed template. Role permissions/trust are separate owner prerequisites.'},
     {id:'endpoint',label:'MGN API endpoint',control:'select',default:'AUTO',options:[{value:'AUTO',label:'FIPS where published; standard elsewhere'},{value:'FIPS',label:'FIPS — supported US regions only'},{value:'STANDARD',label:'Standard — commercial regions only'}]},
@@ -32,27 +32,58 @@ export const AWS_MGN_SERVICE={
     if(!regions.includes(region))reject('aws_region','Select a published MGN region supported by this recipe.');
     if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{1,119}$/.test(name))reject('name','Use 2–120 letters, digits, dots, underscores or hyphens.');
     if(!/^lt-[0-9a-f]{17}$/.test(template))reject('template','Enter the selected source EC2 launch-template ID.');
-    if(!Number.isSafeInteger(version)||version<1)reject('version','Enter the positive reviewed default version number.');
+    if(typeof values.version==='boolean'||!Number.isSafeInteger(version)||version<1)reject('version','Enter the positive reviewed default version number.');
     for(const [key,value] of [['subnet',subnet],['staging',staging]]         )if(!/^subnet-(?:[0-9a-f]{8}|[0-9a-f]{17})$/.test(value))reject(key,'Enter an existing private subnet ID.');
     const list=(key       )=>[...new Set(String(values[key]??'').split(',').map(value=>value.trim()).filter(Boolean))],groups=list('groups'),stagingGroups=list('staging_groups');
     for(const [key,items]of [['groups',groups],['staging_groups',stagingGroups]]        )if(!items.length||items.length>5||items.some(item=>!/^sg-(?:[0-9a-f]{8}|[0-9a-f]{17})$/.test(item)))reject(key,'Enter 1–5 existing approved security group IDs.');
-    if(!kms.startsWith('arn:'+partition+':kms:'+region+':'+account+':key/')||!/^arn:[^:]+:kms:[^:]+:\d{12}:key\/[0-9a-f-]+$/.test(kms))reject('kms','Use the existing regional customer-key ARN in the source account.');
+    if(!kms.startsWith('arn:'+partition+':kms:'+region+':'+account+':key/')||!/^arn:[^:]+:kms:[^:]+:\d{12}:key\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(kms))reject('kms','Use the existing regional UUID customer-key ARN in the source account.');
     if(!/^(?:m6i|c6i|r6i)\.(?:large|xlarge|2xlarge|4xlarge)$/.test(instance))reject('instance','Select a supported x86 test instance type.');
     if(profile&&(!profile.startsWith('arn:'+partition+':iam::'+account+':instance-profile/')||!/^arn:[^:]+:iam::\d{12}:instance-profile\/[A-Za-z0-9+=,.@_/-]+$/.test(profile)))reject('profile','Use the approved instance-profile ARN in this account or leave blank.');
     const fips=endpoint==='FIPS'||endpoint==='AUTO'&&fipsRegions.includes(region);
     if(!['AUTO','FIPS','STANDARD'].includes(endpoint)||fips&&!fipsRegions.includes(region)||partition==='aws-us-gov'&&!fips)reject('endpoint','Use a published endpoint; this GovCloud recipe requires FIPS.');
-    if(!Number.isInteger(lag)||lag<1||lag>3600)reject('lag','Use an accepted metadata lag bound from 1 to 3600 seconds.');
+    if(typeof values.lag==='boolean'||!Number.isInteger(lag)||lag<1||lag>3600)reject('lag','Use an accepted metadata lag bound from 1 to 3600 seconds.');
+    if(findings.length)return{files:{},findings};
     const config={region,partition,name,source,sourceID,account,template,version,subnet,groups,staging,stagingGroups,kms,instance,profile,fips,lag};
     const result=awsServiceModule(region,[
-      dat('aws_caller_identity','current',{}),dat('aws_subnet','target',{id:subnet}),dat('aws_subnet','staging',{id:staging}),
-      dat('aws_security_group','selected',{for_each:x('toset('+JSON.stringify([...new Set([...groups,...stagingGroups])])+')'),id:x('each.value')}),dat('aws_kms_key','selected',{key_id:kms}),
+      blk('provider',{alias:'mgn',region,use_fips_endpoint:fips,use_dualstack_endpoint:false,allowed_account_ids:[account]},[],['aws']),
+      dat('aws_caller_identity','current',{provider:x('aws.mgn')}),dat('aws_subnet','target',{provider:x('aws.mgn'),id:subnet}),dat('aws_subnet','staging',{provider:x('aws.mgn'),id:staging}),
+      dat('aws_security_group','selected',{provider:x('aws.mgn'),for_each:x('toset('+JSON.stringify([...new Set([...groups,...stagingGroups])])+')'),id:x('each.value')}),dat('aws_kms_key','selected',{provider:x('aws.mgn'),key_id:kms}),
       res('terraform_data','reviewed',{input:x(hcl({name,source,template,version}))},[blk('lifecycle',{},[blk('precondition',{condition:x('data.aws_caller_identity.current.account_id == '+JSON.stringify(account)+' && data.aws_subnet.target.owner_id == data.aws_caller_identity.current.account_id && data.aws_subnet.staging.owner_id == data.aws_caller_identity.current.account_id && data.aws_subnet.target.vpc_id == data.aws_subnet.staging.vpc_id && !data.aws_subnet.target.map_public_ip_on_launch && !data.aws_subnet.staging.map_public_ip_on_launch && data.aws_subnet.target.available_ip_address_count >= 4 && alltrue([for group in data.aws_security_group.selected : split(":", group.arn)[4] == data.aws_caller_identity.current.account_id && group.vpc_id == data.aws_subnet.target.vpc_id]) && data.aws_kms_key.selected.arn == '+JSON.stringify(kms)+' && data.aws_kms_key.selected.enabled && data.aws_kms_key.selected.key_usage == "ENCRYPT_DECRYPT" && data.aws_kms_key.selected.key_spec == "SYMMETRIC_DEFAULT" && data.aws_kms_key.selected.key_manager == "CUSTOMER"'),error_message:'Require this account private same-VPC staging/test network, approved groups, free target IPs and enabled symmetric customer key.'})])]),
     ],GUIDE,findings);
-    return{...result,files:{...result.files,'versions.tf':result.files['versions.tf'] .replace('terraform {','terraform {\n  required_version = ">= 1.4.0"'),'PILOT-CONFIG.json':JSON.stringify(config,null,2)+'\n','OPERATE.py':SCRIPT}};
+    return{...result,files:{...result.files,'versions.tf':result.files['versions.tf'] .replace('terraform {','terraform {\n  required_version = ">= 1.4.0"'),'PILOT-CONFIG.json':JSON.stringify(config,null,2)+'\n','OPERATE.py':SCRIPT,'requirements.txt':'boto3>=1.44.12,<2\n'}};
   },
 }                   ;
 
 const SCRIPT=mgnOperator();
+/** Validate the exported configuration again before creating any SDK session. */
+export function mgnRuntimeConfig(production=false)         {return [
+  'def load_mgn_config(raw):',
+  '    if len(raw)>1048576: raise RuntimeError("MGN config exceeds the supported size")',
+  '    def pairs(items):',
+  '        result={}',
+  '        for key,value in items:',
+  '            if key in result: raise RuntimeError("Duplicate MGN config key")',
+  '            result[key]=value',
+  '        return result',
+  '    def invalid_number(value): raise RuntimeError("Nonfinite MGN config number")',
+  '    c=json.loads(raw,object_pairs_hook=pairs,parse_constant=invalid_number)',
+  '    if not isinstance(c,dict) or c.get("region") not in '+JSON.stringify(regions)+': raise RuntimeError("Unsupported MGN config region")',
+  '    region=c["region"]; partition="aws-us-gov" if region.startswith("us-gov-") else "aws"',
+  '    if c.get("partition")!=partition or type(c.get("fips")) is not bool or (c["fips"] and region not in '+JSON.stringify(fipsRegions)+') or (partition=="aws-us-gov" and not c["fips"]): raise RuntimeError("Invalid MGN partition/FIPS boundary")',
+  '    if not all(isinstance(c.get(key),str) for key in ("account","source","sourceID","name","template","subnet","staging","kms","instance","profile")): raise RuntimeError("Missing MGN config identity fields")',
+  '    if not re.fullmatch(r"[0-9]{12}",c["account"]) or not re.fullmatch(r"s-[0-9A-Za-z]{17}",c["sourceID"]) or c["source"]!="arn:"+partition+":mgn:"+region+":"+c["account"]+":source-server/"+c["sourceID"]: raise RuntimeError("MGN source/account/region identity differs")',
+  '    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{1,119}",c["name"]) or not re.fullmatch(r"lt-[0-9a-f]{17}",c["template"]) or type(c.get("version")) is not int or not 1<=c["version"]<=9007199254740991 or type(c.get("lag")) is not int or not 1<=c["lag"]<=3600: raise RuntimeError("Invalid MGN name/template/version/lag")',
+  '    if any(not re.fullmatch(r"subnet-(?:[0-9a-f]{8}|[0-9a-f]{17})",c[key]) for key in ("subnet","staging")): raise RuntimeError("Invalid MGN subnet identity")',
+  '    for key in ("groups","stagingGroups"):',
+  '        values=c.get(key)',
+  '        if not isinstance(values,list) or not 1<=len(values)<=5 or any(not isinstance(value,str) or not re.fullmatch(r"sg-(?:[0-9a-f]{8}|[0-9a-f]{17})",value) for value in values) or len(set(values))!=len(values): raise RuntimeError("Invalid MGN security group selection")',
+  '    prefix="arn:"+partition+":kms:"+region+":"+c["account"]+":key/"',
+  '    if not c["kms"].startswith(prefix) or not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}",c["kms"][len(prefix):]): raise RuntimeError("Invalid MGN regional UUID key")',
+  '    if not re.fullmatch(r"(?:m6i|c6i|r6i)\\.(?:large|xlarge|2xlarge|4xlarge)",c["instance"]): raise RuntimeError("Unsupported MGN bounded target instance type")',
+  '    if c["profile"] and not re.fullmatch(re.escape("arn:"+partition+":iam::"+c["account"]+":instance-profile/")+r"[A-Za-z0-9+=,.@_/-]+",c["profile"]): raise RuntimeError("Invalid target instance profile identity")',
+  production?'    if c.get("production") is not True: raise RuntimeError("Production MGN configuration required")':'    if c.get("production",False) is not False: raise RuntimeError("Pilot cannot use a production MGN configuration")',
+  '    return c',
+];}
 /** Shared read-only preflight; mutations remain explicit and mode-specific. */
 export function mgnOperator(cutover=false)        { return [
   'import argparse, json, pathlib, re',
@@ -62,9 +93,10 @@ export function mgnOperator(cutover=false)        { return [
   'mode=parser.add_mutually_exclusive_group(); mode.add_argument("--'+(cutover?'cutover':'test')+'",action="store_true"); mode.add_argument("--job")',
   ...(cutover?['parser.add_argument("--confirm-write-freeze",action="store_true"); parser.add_argument("--confirm-backup",action="store_true"); parser.add_argument("--confirm-acceptance",action="store_true")']:[]),
   'parser.add_argument("--confirm-launch",action="store_true"); args=parser.parse_args()',
-  'config=json.loads((pathlib.Path(__file__).resolve().parent/"'+(cutover?'CUTOVER':'PILOT')+'-CONFIG.json").read_text())',
+  ...mgnRuntimeConfig(cutover),
+  'config=load_mgn_config((pathlib.Path(__file__).resolve().parent/"'+(cutover?'CUTOVER':'PILOT')+'-CONFIG.json").read_bytes())',
   'session=boto3.Session(region_name=config["region"])',
-  'client_config=Config(retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=config["fips"])',
+  'client_config=Config(region_name=config["region"],signature_version="v4",retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=config["fips"],use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True)',
   'if session.client("sts",config=client_config).get_caller_identity()["Account"]!=config["account"]: raise RuntimeError("Unexpected operator account")',
   'mgn=session.client("mgn",config=client_config); ec2=session.client("ec2",config=client_config)',
   'def checked_job(job):',
@@ -122,6 +154,8 @@ export function mgnOperator(cutover=false)        { return [
 const GUIDE=`# One-source MGN stopped test pilot
 
 This bounded package inspects and explicitly tests an existing agent-based MGN source. It does not enroll/install an agent, initialize an account, configure shared launch defaults, change source launch/replication settings, cut over/finalize a migration, start/terminate EC2 instances or alter production DNS/routes. Terraform only reads account/network/key metadata and records a local terraform_data review guard; it creates no AWS infrastructure and is not an MGN resource manager. Requires Terraform1.4+, Python3 and current boto3.
+
+Review/install requirements.txt in the approved environment. SDK clients explicitly select the config region, SigV4, single-attempt reads/requests and chosen FIPS mode; dual-stack and environment/shared-config endpoint URL overrides are disabled. Terraform metadata uses an explicit account-limited aws.mgn provider alias with the same FIPS selection. These settings do not establish module certification, workload authorization or network reachability. This bounded key path uses an actual regional UUID CMK, not an alias/MRK identifier. Invalid blueprint inputs produce no files; review exported configuration before use.
 
 ## Enroll and prepare through owner procedures
 Initialize the regional MGN service with approved service roles, staging network, agent installation identity and source-owner authorization. Verify the exact current supported OS/kernel/boot/disk/app requirements, appliance/agent resources, endpoint routing, bandwidth, TCP1500 replication and HTTPS443 control paths, storage/instance quotas and service costs. Use AWS's official Windows/Linux replication-agent installation procedure and an approved short-lived installation identity; never embed static keys in this export or source control. Record the resulting exact source-server ARN once initial replication completes. This recipe requires AGENT_BASED continuous replication, not agentless snapshot shipping, Outposts/Local Zones or FSx staging.
