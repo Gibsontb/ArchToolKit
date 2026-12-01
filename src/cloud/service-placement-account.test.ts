@@ -30,3 +30,11 @@ test('EKS export owner follows the caller-bound cluster role, not a cross-accoun
  assert.equal(resolve('aws',values,'234567890123','aws_service_eks').conflict,true);
  assert.equal(resolve('aws',{...values,cluster_role:'var.cluster_role'},'declared-owner','aws_service_eks').account,'declared-owner');
 });
+test('App Runner owner uses only references bound to its deployment caller',()=>{
+ const image='123456789012.dkr.ecr.us-east-1.amazonaws.com/application:release';
+ assert.equal(resolve('aws',{repository:'ECR',image,account:'999999999999'},'','aws_service_apprunner').account,'123456789012');
+ assert.equal(resolve('aws',{repository:'ECR',image},'234567890123','aws_service_apprunner').conflict,true);
+ assert.equal(resolve('aws',{repository:'ECR_PUBLIC',role:'arn:aws:iam::123456789012:role/AppRuntime'},'','aws_service_apprunner').account,'123456789012');
+ assert.equal(resolve('aws',{repository:'ECR_PUBLIC',connector:'arn:aws:apprunner:us-east-1:123456789012:vpcconnector/application/1/id'},'','aws_service_apprunner').account,'123456789012');
+ assert.equal(resolve('aws',{repository:'ECR_PUBLIC',image:'public.ecr.aws/example/application:release',account:'999999999999'},'declared-owner','aws_service_apprunner').account,'declared-owner','Public images without owned references do not establish a caller account');
+});

@@ -1,8 +1,7 @@
-import { bool } from '../kit/blueprint.ts';
 import { error, type Finding } from '../core/findings.ts';
 import { formatCidrAny, parseCidrAny } from '../core/ip.ts';
 import type { Blueprint } from '../kit/blueprint.ts';
-import { blk, output, res, x } from '../terraform/blueprints/migration/common.ts';
+import { blk, dat, output, res, x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.ts';
 
 const managed = [
@@ -33,6 +32,10 @@ export const AWS_WAF_SERVICE = {
     const reject = (path: string, message: string) => findings.push(error('aws.wafv2.' + path, message, { path }));
     const location = String(values.aws_region ?? ''), partition = awsServicePartition(location), name = String(values.name ?? ''), scope = String(values.scope ?? ''), action = String(values.default_action ?? ''), alb = String(values.alb ?? '').trim();
     const rules = [...new Set(String(values.rules ?? '').split(',').map(value => value.trim()).filter(Boolean))];
+    for(const key of ['aws_region','name','scope','default_action','rules',...(scope==='REGIONAL'?['alb']:[]),...(action==='block'?['allowed','ip_version']:[])])if(values[key]!==undefined&&typeof values[key]!=='string')reject(key,'Enter text or select listed values.');
+    if(!awsServiceRegion.options!.some(option=>option.value===location))reject('aws_region','Select a listed region.');
+    const flag=(key:string)=>{const value=values[key];if(![true,false,'true','false'].includes(value as boolean|string))reject(key,'Select enabled or disabled.');return value===true||value==='true';};
+    const count=flag('count'),samples=flag('samples');
     if (!/^[A-Za-z0-9_-]{1,100}$/.test(name)) reject('name', 'Use 1–100 letters, numbers, hyphens or underscores.');
     if (!['REGIONAL', 'CLOUDFRONT'].includes(scope)) reject('scope', 'Select a protected resource scope.');
     if (scope === 'CLOUDFRONT' && location !== 'us-east-1') reject('aws_region', 'CloudFront web ACLs must be created in us-east-1.');
@@ -45,23 +48,26 @@ export const AWS_WAF_SERVICE = {
       for (const cidr of allowed) {
         const parsed = parseCidrAny(cidr);
         if (!parsed || parsed.prefix === 0 || parsed.family !== (ipVersion === 'IPV6' ? 6 : 4)) reject('allowed', 'Use valid CIDRs in the selected family with a nonzero prefix.');
-        else addresses.push(formatCidrAny(parsed));
+        else if(!addresses.includes(formatCidrAny(parsed)))addresses.push(formatCidrAny(parsed));
       }
     }
     if (!rules.length || rules.some(rule => !managed.some(option => option.value === rule))) reject('rules', 'Select at least one supported AWS managed rule group.');
-    if (scope === 'REGIONAL' && alb && !new RegExp('^arn:' + partition + ':elasticloadbalancing:' + location + ':\\d{12}:loadbalancer/app/[A-Za-z0-9-]+/[a-f0-9]+$').test(alb)) reject('alb', 'Use an Application Load Balancer ARN in the selected region and partition.');
-    const visibility = (metric: string) => blk('visibility_config', { cloudwatch_metrics_enabled: true, metric_name: metric, sampled_requests_enabled: bool(values, 'samples') });
+    const parsedAlb=/^arn:([^:]+):elasticloadbalancing:([^:]+):(\d{12}):loadbalancer\/app\/([A-Za-z0-9][A-Za-z0-9-]{0,31})\/[a-f0-9]{16}$/.exec(alb);
+    if (scope === 'REGIONAL' && alb && (!parsedAlb||parsedAlb[1]!==partition||parsedAlb[2]!==location)) reject('alb', 'Use an Application Load Balancer ARN in the selected region and partition.');
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
+    const visibility = (metric: string) => blk('visibility_config', { cloudwatch_metrics_enabled: true, metric_name: metric, sampled_requests_enabled: samples });
     return awsServiceModule(location, [
+      ...(scope==='REGIONAL'&&alb?[dat('aws_caller_identity','current',{})]:[]),
       ...(action === 'block' ? [res('aws_wafv2_ip_set', 'allowed', { name: name + '-allowed', scope, ip_address_version: ipVersion, addresses })] : []),
       res('aws_wafv2_web_acl', 'configured', { name, scope }, [
         blk('default_action', {}, [blk(action === 'block' ? 'block' : 'allow', {})]), visibility(name),
         ...rules.map((rule, priority) => blk('rule', { name: rule, priority }, [
-          blk('override_action', {}, [blk(bool(values, 'count') ? 'count' : 'none', {})]),
+          blk('override_action', {}, [blk(count ? 'count' : 'none', {})]),
           blk('statement', {}, [blk('managed_rule_group_statement', { name: rule, vendor_name: 'AWS' })]), visibility(name + '-' + priority),
         ])),
         ...(action === 'block' ? [blk('rule', { name: 'AllowedClients', priority: rules.length }, [blk('action', {}, [blk('allow', {})]), blk('statement', {}, [blk('ip_set_reference_statement', { arn: x('aws_wafv2_ip_set.allowed.arn') })]), visibility(name + '-allowed')])] : []),
       ]),
-      ...(scope === 'REGIONAL' && alb ? [res('aws_wafv2_web_acl_association', 'configured', { resource_arn: alb, web_acl_arn: x('aws_wafv2_web_acl.configured.arn') })] : []),
+      ...(scope === 'REGIONAL' && alb ? [res('aws_wafv2_web_acl_association', 'configured', { resource_arn: alb, web_acl_arn: x('aws_wafv2_web_acl.configured.arn') },[blk('lifecycle',{},[blk('precondition',{condition:x('data.aws_caller_identity.current.account_id == '+JSON.stringify(parsedAlb?.[3])),error_message:'Associate an ALB from the deployment account.'})])])] : []),
       output('web_acl_arn', 'aws_wafv2_web_acl.configured.arn'),
     ], `# WAFv2 AWS managed-rule baseline
 
@@ -77,7 +83,13 @@ Send representative permitted and malicious test requests in an approved environ
 ## Recovery
 Return managed groups to Count mode while investigating false positives, or restore the preceding ACL association through the owning resource configuration. Keep required evidence according to policy. This form is an AWS managed-rule baseline; custom allowlists, rate-based rules, bot/fraud controls, logging and other resource associations use their corresponding existing builders.
 
+## Cost and authorization
+Use actual web ACL/rule counts, requests, capacity, body inspection and selected paid feature/logging rates in the separate TCO module. Count mode still processes traffic and incurs applicable charges; it is not an enforcement or cost waiver. Confirm selected managed-group availability and current versions/capacity with the actual regional service before deployment. ALB ARN/caller checks do not read existing associations, protected-resource routing or rule effectiveness. Outposts and Local Zone ALBs need their specifically supported association design.
+
+For civilian, DoD and State traffic, record the approved resource/data classification, inspection boundary, source-address/proxy handling, operator access and sampling/log redaction and retention rules. Request samples can contain sensitive content. Verify the exact service offering, agency product approval or exception, CDM integration, STIG/SRG, validated cryptographic modules/modes and DoDIN requirements where applicable. A WAF configuration or local plan does not establish an ATO or classified-hosting approval. The generator sends no requests, samples, logs or credentials to AWS.
+
 https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups.html
+https://docs.aws.amazon.com/waf/latest/developerguide/web-acl-associating-aws-resource.html
 `, findings);
   },
 } satisfies Blueprint;

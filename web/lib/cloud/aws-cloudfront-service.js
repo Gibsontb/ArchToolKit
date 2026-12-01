@@ -23,22 +23,28 @@ export const AWS_CLOUDFRONT_SERVICE = {
     const reject = (path        , message        ) => findings.push(error('aws.cloudfront.' + path, message, { path }));
     const location = String(values.aws_region ?? ''), name = String(values.name ?? '').trim(), bucket = String(values.bucket ?? ''), root = String(values.root ?? ''), price = String(values.price ?? ''), certificate = String(values.certificate ?? '').trim(), waf = String(values.waf ?? '').trim();
     const aliases = [...new Set(String(values.aliases ?? '').split(',').map(value => value.trim().toLowerCase()).filter(Boolean))], accounts           = [];
+    for (const key of ['aws_region','name','bucket','root','price','aliases','waf',...(aliases.length?['certificate']:[])]) {
+      if(values[key]!==undefined&&typeof values[key]!=='string')reject(key,'Enter text or select a listed value.');
+    }
+    if(!awsServiceRegion.options .some(option=>option.value===location))reject('aws_region','Select a listed origin region.');
     if (awsServicePartition(location) !== 'aws') reject('aws_region', 'This private-origin workflow supports the standard AWS partition. Other partitions require their qualified CloudFront deployment path.');
-    if (!name || name.length > 128 || /[\r\n]/.test(name)) reject('name', 'Enter a description of 1–128 characters.');
+    if (!name || name.length > 128 || /[\x00-\x1f\x7f]/.test(name)) reject('name', 'Enter a description of 1–128 characters without control characters.');
     if (!validS3BucketName(bucket)) reject('bucket', 'Enter a valid unique new S3 bucket name.');
-    if (!root || root.length > 255 || root.startsWith('/') || /[?#\r\n]/.test(root)) reject('root', 'Enter an object key up to 255 characters without a leading slash, query or fragment.');
+    if (!root || root.length > 255 || root.startsWith('/') || /[?#\x00-\x1f\x7f]/.test(root)) reject('root', 'Enter an object key up to 255 characters without a leading slash, query, fragment or control characters.');
     if (!['PriceClass_100', 'PriceClass_200', 'PriceClass_All'].includes(price)) reject('price', 'Select an edge price class.');
     if (aliases.length > 100 || aliases.some(host => host.length > 253 || !host.includes('.') || host.split('.').some(label => !/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)))) reject('aliases', 'Enter up to 100 valid ASCII or Punycode hostnames without wildcards.');
     if (aliases.length) {
-      const parsed = /^arn:aws:acm:us-east-1:(\d{12}):certificate\/[a-f0-9-]+$/.exec(certificate);
+      const parsed = /^arn:aws:acm:us-east-1:(\d{12}):certificate\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.exec(certificate);
       if (!parsed) reject('certificate', 'Use an issued ACM certificate ARN from us-east-1.');
       accounts.push(parsed?.[1] ?? '');
     }
     if (waf) {
-      const parsed = /^arn:aws:wafv2:us-east-1:(\d{12}):global\/webacl\/[A-Za-z0-9_-]+\/[a-f0-9-]+$/.exec(waf);
+      const parsed = /^arn:aws:wafv2:us-east-1:(\d{12}):global\/webacl\/[A-Za-z0-9_-]{1,128}\/[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.exec(waf);
       if (!parsed) reject('waf', 'Use a CLOUDFRONT-scope WAFv2 web ACL ARN from us-east-1.');
       accounts.push(parsed?.[1] ?? '');
     }
+    if(new Set(accounts.filter(Boolean)).size>1)reject('waf','Use the certificate and web ACL from the same distribution account.');
+    if(findings.some(finding=>finding.severity==='error'))return{files:{},findings};
     return awsServiceModule(location, [
       dat('aws_caller_identity', 'current', {}), dat('aws_cloudfront_cache_policy', 'optimized', { name: 'Managed-CachingOptimized' }),
       res('aws_s3_bucket', 'content', { bucket, force_destroy: false }, [blk('lifecycle', { prevent_destroy: true })]),
@@ -64,6 +70,8 @@ export const AWS_CLOUDFRONT_SERVICE = {
 Confirm the data owner permits the intended global edge delivery, origin location and caching behavior. This form supports the standard AWS partition, a new S3 REST origin and public viewer access to its static objects through CloudFront. The bucket remains private; origin access control is not viewer authentication. For custom hostnames, prepare an issued matching ACM certificate in us-east-1. Review price-class geography, WAF rules and any DNS/certificate ownership constraints.
 
 ## Implement
+The bucket uses the new-bucket default Bucket owner enforced object ownership; do not add ACL-dependent uploads or switch to an S3 website endpoint. OAC always signs origin requests, providing HTTPS to the REST origin. The deployment identity needs the corresponding CloudFront, S3, certificate and optional WAF permissions; syntax and caller-account guards do not verify certificate issuance, hostname coverage, renewal, DNS ownership, web ACL rules or association eligibility. Review these in the actual account before applying. Never place secret or restricted viewer content in this publicly delivered static site.
+
 Run terraform init, terraform validate and terraform plan -out=service.tfplan. Review the content bucket, distribution-scoped origin policy, managed cache policy, HTTPS behavior and optional hostnames/WAF. Apply the saved plan. Upload the approved site files to content_bucket using a scoped deployment identity. No website content is bundled. Use versioned asset filenames and appropriate Cache-Control metadata; the managed caching-optimized policy is for cacheable static content.
 
 ## Verify
@@ -72,7 +80,14 @@ Wait for the distribution to deploy. Test the distribution hostname, HTTPS redir
 ## Recovery
 Keep the preceding site and DNS destination through cutover. Restore the previous S3 object versions or versioned release assets and invalidate affected cache paths when needed. Restore prior DNS routing if validation fails. Distribution changes and invalidations take time to propagate. The bucket has Terraform prevent_destroy and force deletion disabled; review retained object versions and data disposition before retirement.
 
+## Cost and authorization
+Price class selects edge geography; it is not a monthly quote or a residency guarantee. Model requests, transfer, origin storage/versions/requests, invalidations, optional WAF and operational monitoring using actual regional and usage rates in the separate TCO module. This form does not price flat-rate plans or prove savings.
+
+For civilian, DoD or State workloads, confirm the data classification, approved public release, exact service offering and authorization boundary, global edge caching, origin/backup/log handling and operator access with the data owner and authorizing officials. Record applicable agency product approvals or exceptions, CDM integration, STIG/SRG, validated cryptographic modules/modes and DoDIN interoperability requirements where applicable. Commercial CloudFront syntax, TLS, private S3 and a WAF do not establish an ATO, classified hosting approval or placement within a government boundary. No private inventory, objects or credentials are uploaded by this generator.
+
 https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html
+https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DefaultRootObject.html
 `, findings);
   },
 }                    ;

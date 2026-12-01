@@ -2,6 +2,7 @@ import { error,              } from '../core/findings.js';
                                                      
 import { blk, dat, output, res, x } from '../terraform/blueprints/migration/common.js';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.js';
+import { validS3BucketName } from './aws-s3-service.js';
 
 export const AWS_BACKUP_SERVICE = {
   id: 'aws_service_backup', label: 'Set up scheduled AWS Backup protection',
@@ -25,7 +26,11 @@ export const AWS_BACKUP_SERVICE = {
     const reject = (path        , message        ) => findings.push(error('aws.backup.' + path, message, { path }));
     const name = String(values.name ?? ''), type = String(values.resource_type ?? ''), location = String(values.aws_region ?? ''), partition = awsServicePartition(location);
     const role = String(values.role ?? ''), kms = String(values.kms ?? '').trim(), frequency = String(values.frequency ?? '');
-    const parsedRole = /^arn:([^:]+):iam::(\d{12}):role\/[A-Za-z0-9+=,.@_/-]+$/.exec(role);
+    for(const key of ['name','resource_type','aws_region','role','kms','frequency','resources'])if(values[key]!==undefined&&typeof values[key]!=='string')reject(key,'Enter text or select a listed value.');
+    if(!awsServiceRegion.options .some(option=>option.value===location))reject('aws_region','Select a listed region.');
+    const parsedRole = /^arn:([^:]+):iam::(\d{12}):role\/(?:[A-Za-z0-9+=,.@_-]+\/)*[A-Za-z0-9+=,.@_-]{1,64}$/.exec(role);
+    const roleResource=role.split(':role/')[1]??'';
+    if(roleResource.lastIndexOf('/')+2>512)reject('role','Use an IAM role with a path of at most512characters and a name of at most64characters.');
     if (!/^[A-Za-z0-9_-]{2,50}$/.test(name)) reject('name', 'Use 2–50 letters, numbers, hyphens or underscores.');
     if (!['EC2', 'EBS', 'EFS', 'RDS', 'DynamoDB', 'S3'].includes(type)) reject('resource_type', 'Select a supported resource type.');
     if (!parsedRole || parsedRole[1] !== partition) reject('role', 'Enter an existing backup role ARN in the selected partition.');
@@ -44,11 +49,15 @@ export const AWS_BACKUP_SERVICE = {
       const parts = arn.split(':');
       if (parts[0] !== 'arn' || parts[1] !== partition || !patterns[type]?.test(parts.slice(2).join(':')) || (type !== 'S3' && parts[3] !== location)) reject('resources', 'Every ARN must match the selected resource type, partition and region.');
       if (type !== 'S3' && parts[4]) accounts.push(parts[4]);
+      if(type==='S3'&&!validS3BucketName(parts[5]??''))reject('resources','Use valid S3 bucket names without reserved names, suffixes or IP addresses.');
     }
     if (!['daily', 'weekly', 'monthly'].includes(frequency)) reject('frequency', 'Select a schedule.');
-    const integer = (key        , min        , max        ) => { const value = Number(values[key]); if (values[key] === '' || !Number.isInteger(value) || value < min || value > max) reject(key, 'Enter a whole number from ' + min + ' to ' + max + '.'); return value; };
+    const integer = (key        , min        , max        ) => { const raw=values[key],value = Number(raw); if (!['string','number'].includes(typeof raw)||String(raw).trim()==='' || !Number.isSafeInteger(value) || value < min || value > max) reject(key, 'Enter a whole number from ' + min + ' to ' + max + '.'); return value; };
     const hour = integer('hour', 0, 23), start = integer('start_window', 60, 525600), completion = integer('completion_window', 60, 525600), retention = integer('retention', 1, 36500);
-    if (kms && !new RegExp('^arn:' + partition + ':kms:' + location + ':\\d{12}:key/[A-Za-z0-9-]+$').test(kms)) reject('kms', 'Use a KMS key ARN in the selected partition and region.');
+    const parsedKey=/^arn:([^:]+):kms:([^:]+):\d{12}:key\/(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|mrk-[a-f0-9]{32})$/.exec(kms);
+    if (kms && (!parsedKey||parsedKey[1]!==partition||parsedKey[2]!==location)) reject('kms', 'Use a KMS key ARN in the selected partition and region.');
+    if(new Set([parsedRole?.[2],...accounts].filter(Boolean)).size>1)reject('resources','Use selected regional resources and a backup role from the same deployment account.');
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
     const schedule = frequency === 'weekly' ? `cron(0 ${hour} ? * SUN *)` : frequency === 'monthly' ? `cron(0 ${hour} 1 * ? *)` : `cron(0 ${hour} * * ? *)`;
     return awsServiceModule(location, [
       dat('aws_caller_identity', 'current', {}),
@@ -67,13 +76,21 @@ Confirm each selected resource supports AWS Backup in this region, is in this ac
 Run terraform init, terraform validate and terraform plan -out=service.tfplan. Review exact resource selection, UTC schedule, completion window, vault encryption and recovery point retention. Apply the saved plan. This creates scheduled backups, not an immediate backup job. Existing recovery points retain their own lifecycle settings when the plan changes. This form does not enable continuous backup, cold storage, copy actions, Vault Lock or cross-account transfer; use their corresponding existing builders after validating requirements.
 
 ## Verify
+Vault encryption does not independently re-encrypt every resource type. EBS, EC2 AMI volumes, RDS/Aurora and basic DynamoDB backups follow their source-service encryption rules; EFS, S3 and Advanced DynamoDB use AWS Backup independent encryption. Verify the exact resource feature and encryption support, source and vault key states/policies/grants, service opt-in and restore identity. The optional vault key ARN is syntax checked; its metadata and permissions are not queried by this form.
+
 Wait for a scheduled job or start an explicit test backup with the approved role. Check job completion, selected resource coverage, recovery point encryption and expiry in the vault. Restore into an isolated authorized destination using an appropriately scoped restore role. Validate application integrity and record the measured recovery time and recovery point. A successful backup job alone does not prove recovery.
 
 ## Recovery
 Preserve source resources until a restore has passed validation. Investigate failed jobs, service opt-in, IAM/KMS access and competing maintenance windows. Removing selection stops future scheduled protection; it does not delete existing recovery points. The vault has force_destroy disabled and Terraform prevent_destroy enabled. Retire it only after retention and data-owner requirements are satisfied and an explicit protection change is reviewed.
 
+## Cost and data authorization
+Use actual protected capacity, change rate, retention, incremental/full backup behavior, restore/test activity, KMS requests and operational effort in the separate TCO module. Source provisioned capacity alone is not backup billed usage. Exact ARN deduplication here does not detect overlapping selections in other plans. Confirm regional feature support and account quotas; the form's window bounds are conservative recipe limits, not the full API range.
+
+For civilian, DoD and State use, record data classification/owner, approved source and recovery boundaries, retention/legal holds, key custody and operator permissions. Obtain applicable agency product approval/exception and authorization evidence for the exact service offering and region, with CDM, STIG/SRG, validated cryptographic modules and DoDIN interoperability requirements where applicable. A key ARN, successful plan or backup does not prove compliance, an ATO or authority for cross-boundary transfer. This workflow performs no live resource, key, job or restore verification.
+
 https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html
 https://docs.aws.amazon.com/aws-backup/latest/devguide/assigning-resources.html
+https://docs.aws.amazon.com/aws-backup/latest/devguide/encryption.html
 `, findings);
   },
 }                    ;

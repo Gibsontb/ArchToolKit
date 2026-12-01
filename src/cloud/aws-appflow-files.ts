@@ -9,6 +9,35 @@ def require(condition, message):
     if not condition:
         raise RuntimeError(message)
 
+def load_config(path):
+    def unique(pairs):
+        result = {}
+        for key,value in pairs:
+            require(key not in result, 'Duplicate configuration key')
+            result[key] = value
+        return result
+    def invalid_constant(value):
+        raise RuntimeError('Nonfinite configuration number')
+    raw = path.read_bytes()
+    require(len(raw) <= 65536, 'Configuration exceeds supported size')
+    c = json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=invalid_constant)
+    keys = {'region','name','account','profile','instance','object','fields','bucket','prefix','kms','format','flowArn'}
+    require(type(c) is dict and set(c) == keys, 'Unexpected configuration fields')
+    require(all(type(c[key]) is str for key in keys - {'fields'}), 'Configuration text fields must be strings')
+    require(c['region'] in ['us-east-1','us-west-2'], 'Require supported private Salesforce/FIPS region')
+    require(re.fullmatch(r'[a-z][a-z0-9-]{1,38}[a-z0-9]',c['name']), 'Invalid flow name')
+    require(re.fullmatch(r'\d{12}',c['account']), 'Invalid owner account')
+    require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_!@#+=.-]{0,127}',c['profile']), 'Invalid connector profile')
+    require(re.fullmatch(r'https://[A-Za-z0-9-]+(?:\.sandbox)?\.my\.salesforce\.com',c['instance']), 'Invalid Salesforce organization')
+    require(c['object'] in ['Account','Contact','Opportunity'], 'Unsupported source object')
+    require(type(c['fields']) is list and 1 <= len(c['fields']) <= 2 and all(type(field) is str and field in ['Id','Name'] for field in c['fields']) and len(set(c['fields'])) == len(c['fields']), 'Invalid explicit projection')
+    require(re.fullmatch(r'[a-z0-9][a-z0-9-]{1,61}[a-z0-9]',c['bucket']) and not c['bucket'].startswith(('xn--','sthree-','amzn-s3-demo-')) and not re.search(r'(?:-s3alias|--ol-s3|--x-s3|--table-s3|-an)$',c['bucket']), 'Invalid destination bucket')
+    require(re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_/-]{0,198}/',c['prefix']) and '//' not in c['prefix'], 'Invalid dedicated prefix')
+    require(re.fullmatch(r'arn:aws:kms:'+re.escape(c['region'])+':'+c['account']+r':key/[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}',c['kms']), 'Invalid regional owner key')
+    require(c['format'] in ['JSON','CSV'], 'Invalid output format')
+    require(c['flowArn'] == 'arn:aws:appflow:'+c['region']+':'+c['account']+':flow/'+c['name'], 'Wrong flow identity')
+    return c
+
 def pages(client, method, field, **kwargs):
     result, seen, token = [], set(), None
     for _ in range(100):
@@ -29,9 +58,9 @@ def main():
     require(not args.execution or args.check, 'Execution receipt inspection requires --check')
     require(not args.execution or re.fullmatch(r'[A-Za-z0-9_-]{1,256}',args.execution), 'Invalid execution receipt')
     root = Path(__file__).resolve().parent
-    c = json.loads((root/'FLOW-CONFIG.json').read_text())
+    c = load_config(root/'FLOW-CONFIG.json')
     session = boto3.Session(region_name=c['region'])
-    cfg = Config(use_fips_endpoint=True,retries={'mode':'standard','total_max_attempts':3})
+    cfg = Config(region_name=c['region'],signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
     def client(name):
         return session.client(name,region_name=c['region'],config=cfg)
     require(client('sts').get_caller_identity()['Account'] == c['account'], 'Wrong AWS account')
@@ -69,7 +98,13 @@ def main():
     require(len(rules) == 1 and rules[0].get('ApplyServerSideEncryptionByDefault',{}).get('SSEAlgorithm') == 'aws:kms', 'Require destination SSE-KMS')
     key_arn(rules[0]['ApplyServerSideEncryptionByDefault'].get('KMSMasterKeyID',''))
     policy = json.loads(s3.get_bucket_policy(**bucket_args)['Policy'])
-    desired = json.loads((root/'BUCKET-POLICY-MERGE.json').read_text())
+    condition = {'StringEquals':{'aws:SourceAccount':c['account']},'ArnEquals':{'aws:SourceArn':c['flowArn']}}
+    bucket_arn = 'arn:aws:s3:::'+c['bucket']
+    desired = {'Version':'2012-10-17','Statement':[
+        {'Sid':'ApprovedAppFlowBucketMetadata','Effect':'Allow','Principal':{'Service':'appflow.amazonaws.com'},'Action':['s3:GetBucketAcl','s3:ListBucketMultipartUploads'],'Resource':bucket_arn,'Condition':condition},
+        {'Sid':'ApprovedAppFlowPrefixWrites','Effect':'Allow','Principal':{'Service':'appflow.amazonaws.com'},'Action':['s3:PutObject','s3:PutObjectAcl','s3:AbortMultipartUpload','s3:ListMultipartUploadParts'],'Resource':bucket_arn+'/'+c['prefix']+'*','Condition':condition}
+    ]}
+    require(json.loads((root/'BUCKET-POLICY-MERGE.json').read_text()) == desired, 'Policy merge file differs from exact flow/configuration scope')
     require(all(statement in policy.get('Statement',[]) for statement in desired['Statement']), 'Exact reviewed bucket-policy merge statements absent; do not overwrite existing policy automatically')
     # Presence of allow statements does NOT prove effective SCP/boundary/key/endpoint/resource permissions.
     if not args.execution:
@@ -93,7 +128,7 @@ def main():
     dest = destinations[0].get('destinationConnectorProperties',{}).get('S3',{})
     require(dest.get('bucketName') == c['bucket'] and dest.get('bucketPrefix') == c['prefix'], 'Wrong destination bucket/prefix')
     output = dest.get('s3OutputFormatConfig',{})
-    require(output.get('fileType') == c['format'] and output.get('aggregationConfig',{}).get('aggregationType') == 'None' and output.get('prefixConfig') == {'prefixType':'PATH','prefixFormat':'DAY','prefixHierarchy':['EXECUTION_ID']}, 'Destination output format/prefix mismatch')
+    require(output.get('fileType') == c['format'] and output.get('aggregationConfig',{}).get('aggregationType') == 'None' and output.get('prefixConfig') == {'prefixType':'PATH','prefixFormat':'DAY','pathPrefixHierarchy':['EXECUTION_ID']}, 'Destination output format/prefix mismatch')
     expected = [{'taskType':'Filter','sourceFields':c['fields'],'connectorOperator':{'Salesforce':'PROJECTION'}}]+[{'taskType':'Map','sourceFields':[f],'destinationField':f,'connectorOperator':{'Salesforce':'NO_OP'},'taskProperties':{'SOURCE_DATA_TYPE':'id' if f=='Id' else 'string','DESTINATION_DATA_TYPE':'id' if f=='Id' else 'string'}} for f in c['fields']]
     tasks = flow.get('tasks',[])
     normalized = [{k:v for k,v in task.items() if not (k=='taskProperties' and v=={})} for task in tasks]

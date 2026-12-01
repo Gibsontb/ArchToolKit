@@ -4,7 +4,7 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 197,
+    "reviewed": 209,
     "locallyVerified": 103,
     "open": 599,
     "integrationOpen": 7
@@ -594,16 +594,78 @@
         "vmware-cloud-on-aws"
       ]
     },
-    "qualify-existing-workflow": {
-      "count": 95,
+    "finish-reviewed-workflow-variants": {
+      "count": 60,
       "ids": [
         "amazon-api-gateway",
         "amazon-appflow",
+        "amazon-application-recovery-controller-arc",
+        "amazon-augmented-ai",
+        "amazon-chime-sdk",
+        "amazon-chime-sdk-meetings",
+        "amazon-cloud-directory",
+        "amazon-cloudfront",
+        "amazon-cloudwatch",
+        "amazon-cloudwatch-logs",
+        "amazon-codeguru",
+        "amazon-comprehend-medical",
+        "amazon-dynamodb",
+        "amazon-ec2-auto-scaling",
+        "amazon-elastic-block-store",
+        "amazon-elastic-compute-cloud",
+        "amazon-elastic-container-registry",
+        "amazon-elastic-container-service",
+        "amazon-elastic-file-system",
+        "amazon-elastic-kubernetes-service",
+        "amazon-elasticache",
+        "amazon-eventbridge",
+        "amazon-gamelift",
+        "amazon-keyspaces-for-apache-cassandra",
+        "amazon-machine-learning",
+        "amazon-managed-blockchain-query",
+        "amazon-polly",
+        "amazon-relational-database-service",
+        "amazon-route-53",
+        "amazon-simple-notification-service",
+        "amazon-simple-queue-service",
+        "amazon-simple-storage-service",
+        "amazon-virtual-private-cloud",
+        "arc-region-switch",
+        "aws-app-runner",
+        "aws-application-migration-service",
+        "aws-arc-zonal-shift",
+        "aws-backup",
+        "aws-certificate-manager",
+        "aws-cloudtrail",
+        "aws-health",
+        "aws-identity-and-access-management",
+        "aws-key-management-service",
+        "aws-lambda",
+        "aws-price-list-service",
+        "aws-resource-access-manager",
+        "aws-resource-groups-tagging-api",
+        "aws-route53-recovery-control-config",
+        "aws-secrets-manager",
+        "aws-security-incident-response",
+        "aws-service-catalog",
+        "aws-step-functions",
+        "aws-sustainability",
+        "aws-systems-manager",
+        "aws-wafv2",
+        "cost-optimization-hub",
+        "elastic-load-balancing",
+        "service-quotas",
+        "tag-editor",
+        "taxonomy:resourcegroupstageditor"
+      ]
+    },
+    "qualify-existing-workflow": {
+      "count": 83,
+      "ids": [
         "amazon-athena",
         "amazon-aurora",
         "amazon-aurora-dsql",
         "amazon-bedrock",
-        "amazon-cloudfront",
         "amazon-cloudfront-keyvaluestore",
         "amazon-cloudwatch-application-insights",
         "amazon-cloudwatch-internet-monitor",
@@ -615,9 +677,7 @@
         "amazon-data-lifecycle-manager",
         "amazon-detective",
         "amazon-documentdb-with-mongodb-compatibility",
-        "amazon-elastic-kubernetes-service",
         "amazon-emr",
-        "amazon-eventbridge",
         "amazon-eventbridge-pipes",
         "amazon-eventbridge-scheduler",
         "amazon-fsx",
@@ -643,12 +703,9 @@
         "amazon-simple-workflow-service",
         "amazon-workspaces",
         "application-auto-scaling",
-        "aws-app-runner",
         "aws-appconfig",
-        "aws-backup",
         "aws-batch",
         "aws-budgets",
-        "aws-certificate-manager",
         "aws-cloud-map",
         "aws-cloud-wan",
         "aws-codeartifact",
@@ -670,12 +727,8 @@
         "aws-private-certificate-authority",
         "aws-resource-explorer",
         "aws-security-hub",
-        "aws-step-functions",
         "aws-storage-gateway",
-        "aws-systems-manager",
         "aws-transfer-family",
-        "aws-wafv2",
-        "elastic-load-balancing",
         "iam-roles-anywhere",
         "redshift-serverless",
         "taxonomy:autoscaling",
@@ -692,59 +745,6 @@
         "taxonomy:rdsproxy",
         "taxonomy:systemsmanagerparameterstore",
         "taxonomy:systemsmanagersessionmanager"
-      ]
-    },
-    "finish-reviewed-workflow-variants": {
-      "count": 48,
-      "ids": [
-        "amazon-application-recovery-controller-arc",
-        "amazon-augmented-ai",
-        "amazon-chime-sdk",
-        "amazon-chime-sdk-meetings",
-        "amazon-cloud-directory",
-        "amazon-cloudwatch",
-        "amazon-cloudwatch-logs",
-        "amazon-codeguru",
-        "amazon-comprehend-medical",
-        "amazon-dynamodb",
-        "amazon-ec2-auto-scaling",
-        "amazon-elastic-block-store",
-        "amazon-elastic-compute-cloud",
-        "amazon-elastic-container-registry",
-        "amazon-elastic-container-service",
-        "amazon-elastic-file-system",
-        "amazon-elasticache",
-        "amazon-gamelift",
-        "amazon-keyspaces-for-apache-cassandra",
-        "amazon-machine-learning",
-        "amazon-managed-blockchain-query",
-        "amazon-polly",
-        "amazon-relational-database-service",
-        "amazon-route-53",
-        "amazon-simple-notification-service",
-        "amazon-simple-queue-service",
-        "amazon-simple-storage-service",
-        "amazon-virtual-private-cloud",
-        "arc-region-switch",
-        "aws-application-migration-service",
-        "aws-arc-zonal-shift",
-        "aws-cloudtrail",
-        "aws-health",
-        "aws-identity-and-access-management",
-        "aws-key-management-service",
-        "aws-lambda",
-        "aws-price-list-service",
-        "aws-resource-access-manager",
-        "aws-resource-groups-tagging-api",
-        "aws-route53-recovery-control-config",
-        "aws-secrets-manager",
-        "aws-security-incident-response",
-        "aws-service-catalog",
-        "aws-sustainability",
-        "cost-optimization-hub",
-        "service-quotas",
-        "tag-editor",
-        "taxonomy:resourcegroupstageditor"
       ]
     }
   },
@@ -1037,9 +1037,9 @@
       "id": "amazon-api-gateway",
       "name": "Amazon API Gateway",
       "domain": "network",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1050,11 +1050,20 @@
       "otherTerraformForms": 39,
       "ansibleForms": 3,
       "nativeForms": 22,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "http-lambda-iam-jwt-public-payloads-default-named-stage",
+          "missingEvidence": []
+        },
+        {
+          "id": "private-rest-iam-explicit-role-endpoint-boundaries-four-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "HTTP and private REST Lambda-backed baseline subsets locally qualified. BroaderAPItypes/customdomains/CORS/VPCintegration/auth/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1062,9 +1071,9 @@
       "id": "amazon-appflow",
       "name": "Amazon AppFlow",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1074,11 +1083,16 @@
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 3,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "private-salesforce-s3-two-regions-projection-real-sdk-models",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Private Salesforce/S3 new OnDemand export subset locally qualified with real SDK models. Otherconnectors/regions/fields/triggers/CDC/transformations/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1966,9 +1980,9 @@
       "id": "amazon-cloudfront",
       "name": "Amazon CloudFront",
       "domain": "network",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1979,11 +1993,16 @@
       "otherTerraformForms": 23,
       "ansibleForms": 5,
       "nativeForms": 21,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "private-s3-static-origin-three-price-classes-four-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Private-S3 static content subset locally qualified; signed viewers, dynamic origins, logging, DNS automation, broader security/network/operations/migration/live and flat-rate variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3240,9 +3259,9 @@
       "id": "amazon-elastic-kubernetes-service",
       "name": "Amazon Elastic Kubernetes Service",
       "domain": "compute",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3253,11 +3272,16 @@
       "otherTerraformForms": 10,
       "ansibleForms": 3,
       "nativeForms": 9,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "ipv4-al2023-managed-nodes-support-policy-and-standard-admin-four-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Managed AL2023 x86/IPv4 cluster/access/support/scaling subset locally qualified. Full AutoMode/Fargate/hybrid/other nodes/addons/workload identity/security/encryption/storage/network/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3408,9 +3432,9 @@
       "id": "amazon-eventbridge",
       "name": "Amazon EventBridge",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3420,11 +3444,16 @@
       "otherTerraformForms": 9,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "classic-lambda-rule-bus-state-delivery-dlq-one-mib",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Classic Lambda routing/delivery-DLQ subset locally qualified. New subscriber API/other targets/Pipes/Scheduler/archive/replay/crossaccount/advancedoperations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7191,9 +7220,9 @@
       "id": "aws-app-runner",
       "name": "AWS App Runner",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": "existing-customers-only",
@@ -7203,11 +7232,16 @@
       "otherTerraformForms": 9,
       "ansibleForms": 0,
       "nativeForms": 5,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "existing-customer-image-eleven-regions-and-all-size-pairs",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Existing-customer image baseline locally qualified; private ingress, source-code deployments, secrets, broader network/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7540,9 +7574,9 @@
       "id": "aws-backup",
       "name": "AWS Backup",
       "domain": "storage",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -7552,11 +7586,16 @@
       "otherTerraformForms": 14,
       "ansibleForms": 9,
       "nativeForms": 10,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "scheduled-exact-six-resource-types-commercial-and-govcloud",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Scheduled exact-selection snapshot subset locally qualified. Continuous/cold/copy/VaultLock/crossaccount/otherresource/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7830,9 +7869,9 @@
       "id": "aws-certificate-manager",
       "name": "AWS Certificate Manager",
       "domain": "identity-security",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -7842,11 +7881,16 @@
       "otherTerraformForms": 2,
       "ansibleForms": 2,
       "nativeForms": 5,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "public-route53-dns-stable-record-keys-three-algorithms-four-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Public Route53 DNS-validation subset locally qualified. Imported/private/exportable/ACME/externalDNS/tenantHTTP/otherlifecycles/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -12523,9 +12567,9 @@
       "id": "aws-step-functions",
       "name": "AWS Step Functions",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -12535,11 +12579,16 @@
       "otherTerraformForms": 3,
       "ansibleForms": 0,
       "nativeForms": 4,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "single-lambda-standard-express-four-log-levels-tracing",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Single Lambda Standard/Express/logging subset locally qualified. Branching/parallel/map/activities/callbacks/otherintegrations/encryption/versionaliases/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -12770,9 +12819,9 @@
       "id": "aws-systems-manager",
       "name": "AWS Systems Manager",
       "domain": "migration-operations",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -12783,11 +12832,20 @@
       "otherTerraformForms": 12,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "standard-shell-linux-windows-ec2-macos-audited-run-as",
+          "missingEvidence": []
+        },
+        {
+          "id": "four-os-maintenance-security-baseline-scan-install-zero-errors",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Audited sessions and four-OS security baseline/maintenance subsets locally qualified. FullotherOS/enrollment/QuickSetup/patchpolicy/repository/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13277,9 +13335,9 @@
       "id": "aws-wafv2",
       "name": "AWS WAFV2",
       "domain": "identity-security",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -13289,11 +13347,16 @@
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 6,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "managed-baseline-count-enforce-ipv4-ipv6-regional-global",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Managed baseline/IP allowlist/ALB association subset locally qualified. Custom/rate/bot-fraud/logging/otherresource/versioning/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13947,9 +14010,9 @@
       "id": "elastic-load-balancing",
       "name": "Elastic Load Balancing",
       "domain": "network",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -13960,11 +14023,16 @@
       "otherTerraformForms": 9,
       "ansibleForms": 10,
       "nativeForms": 8,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "ipv4-standard-az-instance-target-https-four-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "IPv4 standard-zone instance-target baseline locally qualified; NLB/GWLB/IP-Lambda targets,dualstack/LocalZone/Outposts/advancedrouting/logging/auth/security/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

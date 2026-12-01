@@ -7,7 +7,7 @@ import {AWS_APPFLOW_SERVICE as blueprint} from '../src/cloud/aws-appflow-service
 import {WORK_TMP} from './work.mjs';
 const work=mkdtempSync(join(WORK_TMP,'appflow-start-'));
 const result=blueprint.build({...defaultValues(blueprint),aws_region:'us-east-1',name:'reviewed-export',account:'123456789012',profile:'approved-private-salesforce',instance:'https://approved.my.salesforce.com',bucket:'approved-flow-output',kms:'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'});
-for(const mode of ['no-approval','preflight-fail','ambiguous','wrong-arn','success']){
+for(const mode of ['no-approval','preflight-fail','config-drift','ambiguous','wrong-arn','success']){
  const dir=join(work,mode);mkdirSync(dir);for(const name of ['START-APPROVED.ps1','FLOW-CONFIG.json'])writeFileSync(join(dir,name),result.files[name]);
 }
 writeFileSync(join(work,'test.ps1'),String.raw`param([string]$Root)
@@ -16,6 +16,7 @@ $env:AWS_MAX_ATTEMPTS = '7'
 function global:python {
     if ($args[-1] -ne '--check') { throw 'Unexpected fake metadata check request.' }
     $global:LASTEXITCODE = $(if ($global:Mode -eq 'preflight-fail') { 1 } else { 0 })
+    if ($global:Mode -eq 'config-drift') { [System.IO.File]::AppendAllText((Join-Path $global:CaseDir 'FLOW-CONFIG.json'),' ') }
 }
 function global:aws {
     $global:Calls++
@@ -31,16 +32,17 @@ function global:aws {
     $global:LASTEXITCODE = $(if ($global:Mode -eq 'ambiguous') { 1 } else { 0 })
     @{ flowArn = $(if ($global:Mode -eq 'wrong-arn') { 'other' } else { 'arn:aws:appflow:us-east-1:123456789012:flow/reviewed-export' }); executionId = 'exec-1234' } | ConvertTo-Json -Compress
 }
-foreach ($case in @('no-approval','preflight-fail','ambiguous','wrong-arn','success')) {
+foreach ($case in @('no-approval','preflight-fail','config-drift','ambiguous','wrong-arn','success')) {
     $global:Mode = $case; $global:Calls = 0; $global:CaseDir = Join-Path $Root $case
     $failed = $false
     try {
         if ($case -eq 'no-approval') { & (Join-Path $global:CaseDir 'START-APPROVED.ps1') }
         else { & (Join-Path $global:CaseDir 'START-APPROVED.ps1') -ApproveTransfer }
-    } catch { $failed = $true }
+    } catch { $failed = $true; $failureMessage = $_.Exception.Message }
+    if ($case -eq 'config-drift' -and $failureMessage -notlike '*configuration changed during inspection*') { throw 'Configuration-drift guard did not trigger.' }
     if ($failed -ne ($case -ne 'success')) { throw ('Unexpected result for ' + $case) }
-    $expectedCalls = $(if ($case -in @('no-approval','preflight-fail')) { 0 } else { 1 })
-    if ($global:Calls -ne $expectedCalls) { throw ('Unexpected network call count for ' + $case) }
+    $expectedCalls = $(if ($case -in @('no-approval','preflight-fail','config-drift')) { 0 } else { 1 })
+    if ($global:Calls -ne $expectedCalls) { throw ('Unexpected network call count for ' + $case + ': ' + $failureMessage) }
     if ((Test-Path -LiteralPath (Join-Path $global:CaseDir 'TRANSFER-REQUEST.json')) -ne ($expectedCalls -eq 1)) { throw 'Incorrect persisted request state.' }
     if ((Test-Path -LiteralPath (Join-Path $global:CaseDir 'TRANSFER-RECEIPT.json')) -ne ($case -eq 'success')) { throw 'Incorrect persisted receipt state.' }
     if ($env:AWS_MAX_ATTEMPTS -ne '7') { throw 'Retry environment was not restored.' }
@@ -50,6 +52,6 @@ foreach ($case in @('no-approval','preflight-fail','ambiguous','wrong-arn','succ
         if ((-not $failed) -or ($global:Calls -ne 1)) { throw 'Repeated/ambiguous start was not blocked.' }
     }
 }
-Write-Host 'Five actual PS5 operator cases plus repeated-start rejection passed; only fake python/aws functions executed.'
+Write-Host 'Six actual PS5 operator cases plus repeated-start rejection passed; only fake python/aws functions executed.'
 `);
 const check=spawnSync(process.env.POWERSHELL_PATH||'C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe',['-NoProfile','-ExecutionPolicy','Bypass','-File',join(work,'test.ps1'),'-Root',work],{encoding:'utf8',windowsHide:true,timeout:30000});process.stdout.write((check.stdout||'')+(check.stderr||''));if(check.error)throw check.error;if(check.status!==0)throw new Error('Inspect '+work);console.log(work);

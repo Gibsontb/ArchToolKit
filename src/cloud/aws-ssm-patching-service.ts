@@ -22,7 +22,7 @@ export const AWS_SSM_PATCHING_SERVICE = {
     { id: 'duration', label: 'Maintenance duration (hours)', control: 'number', default: 3 },
     { id: 'cutoff', label: 'Stop starting tasks before end (hours)', control: 'number', default: 1 },
     { id: 'concurrency', label: 'Maximum concurrent nodes', control: 'number', default: 1 },
-    { id: 'errors', label: 'Error threshold', control: 'number', default: 1 },
+    { id: 'errors', label: 'Error threshold', control: 'number', default: 1,min:0,max:50,hint:'Zero stops new invocations after the first counted error; it does not cancel every running command.' },
     { id: 'role', label: 'Existing maintenance-window service role ARN', control: 'text', hint: 'Dedicated same-account role with approved SSM trust/SendCommand scope to this document and tagged nodes, result access and necessary log delivery. Trust/permissions are not overwritten.' },
     { id: 'kms', label: 'Existing CloudWatch log encryption key ARN', control: 'text', hint: 'Same-account regional symmetric key with approved regional Logs-service encryption-context policy.' },
     { id: 'log_retention', label: 'Command log retention (days)', control: 'select', default: '90', options: ['7', '14', '30', '60', '90', '180', '365'].map(value => ({ value, label: value })) },
@@ -30,8 +30,12 @@ export const AWS_SSM_PATCHING_SERVICE = {
   build(values): ReturnType<typeof awsServiceModule> {
     const findings: Finding[] = [], reject = (path: string, message: string) => findings.push(error('aws.ssm.patching.' + path, message, { path }));
     const region = String(values.aws_region ?? ''), partition = awsServicePartition(region), name = String(values.name ?? '').trim(), os = String(values.os ?? ''), group = String(values.group ?? '').trim(), operation = String(values.operation ?? ''), reboot = String(values.reboot ?? ''), schedule = String(values.schedule ?? ''), timezone = String(values.timezone ?? ''), enabled = String(values.enabled ?? ''), role = String(values.role ?? '').trim(), kms = String(values.kms ?? '').trim();
-    const match = new RegExp('^arn:' + partition + ':iam::(\\d{12}):role/([A-Za-z0-9+=,.@_/-]*[A-Za-z0-9+=,.@_-])$').exec(role), account = match?.[1] ?? '';
+    for(const key of ['aws_region','name','os','group','operation','reboot','schedule','timezone','enabled','role','kms'])if(values[key]!==undefined&&typeof values[key]!=='string')reject(key,'Enter text or select listed values.');
+    if(!awsServiceRegion.options!.some(option=>option.value===region)){reject('aws_region','Select a listed region.');return{files:{},findings};}
+    const match = new RegExp('^arn:' + partition + ':iam::(\\d{12}):role/((?:[A-Za-z0-9+=,.@_-]+/)*[A-Za-z0-9+=,.@_-]{1,64})$').exec(role), account = match?.[1] ?? '';
+    if(match&&match[2]!.lastIndexOf('/')+2>512)reject('role','Use an IAM role path of at most512characters.');
     const days = Number(values.approval_days), duration = Number(values.duration), cutoff = Number(values.cutoff), concurrency = Number(values.concurrency), errors = Number(values.errors), retention = Number(values.log_retention);
+    for(const key of ['approval_days','duration','cutoff','concurrency','errors','log_retention'])if(!['string','number'].includes(typeof values[key])||String(values[key]).trim()===''||!Number.isSafeInteger(Number(values[key])))reject(key,'Enter a whole number or select a listed value.');
     if (!/^[A-Za-z][A-Za-z0-9_-]{2,63}$/.test(name)) reject('name', 'Use a letter followed by 2–63 letters, digits, underscores or hyphens.');
     if (!systems.includes(os)) reject('os', 'Choose a supported OS recipe.');
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(group)) reject('group', 'Use a dedicated literal PatchGroup value without spaces/wildcards.');
@@ -40,14 +44,17 @@ export const AWS_SSM_PATCHING_SERVICE = {
     if (!['NoReboot', 'RebootIfNeeded'].includes(reboot)) reject('reboot', 'Choose the reboot behavior.');
     if (!schedules.includes(schedule)) reject('schedule', 'Choose a listed maintenance schedule.');
     if (!/^(?:UTC|[A-Za-z_+-]+(?:\/[A-Za-z0-9_+-]+){1,2})$/.test(timezone)) reject('timezone', 'Use an approved IANA time-zone identifier.');
+    else try{new Intl.DateTimeFormat('en-US',{timeZone:timezone}).format(0);}catch{reject('timezone','Use a recognized IANA time zone and verify AWS schedule support.');}
     if (!['YES', 'NO'].includes(enabled)) reject('enabled', 'Choose disabled or enabled recurring operation.');
     if (!Number.isInteger(duration) || duration < 1 || duration > 24) reject('duration', 'Use 1–24 maintenance hours.');
     if (!Number.isInteger(cutoff) || cutoff < 0 || cutoff >= duration) reject('cutoff', 'Use a cutoff from 0 to less than the duration.');
     if (!Number.isInteger(concurrency) || concurrency < 1 || concurrency > 50) reject('concurrency', 'Use 1–50 concurrent nodes.');
-    if (!Number.isInteger(errors) || errors < 1 || errors > 50) reject('errors', 'Use an error threshold of 1–50.');
+    if (!Number.isInteger(errors) || errors < 0 || errors > 50) reject('errors', 'Use an error threshold of 0–50; zero stops starting additional invocations after the first counted error.');
     if (![7, 14, 30, 60, 90, 180, 365].includes(retention)) reject('log_retention', 'Choose a listed log retention.');
     if (!match) reject('role', 'Use an existing same-account maintenance-window role ARN.');
-    if (!new RegExp('^arn:' + partition + ':kms:' + region + ':' + account + ':key/(?:[a-f0-9-]{36}|mrk-[a-f0-9]{32})$').test(kms)) reject('kms', 'Use an existing same-account regional symmetric log key ARN.');
+    const parsedKey=/^arn:([^:]+):kms:([^:]+):(\d{12}):key\/(?:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|mrk-[a-f0-9]{32})$/.exec(kms);
+    if (!parsedKey||parsedKey[1]!==partition||parsedKey[2]!==region||parsedKey[3]!==account) reject('kms', 'Use an existing same-account regional symmetric log key ARN.');
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
     const logGroup = '/aws/ssm/' + name;
     const guide = [
       '# Managed-node security patch workflow',
@@ -58,11 +65,13 @@ export const AWS_SSM_PATCHING_SERVICE = {
       '## Scheduled execution and verification\nAfter successful pilot, enable the recurring window in a separately reviewed plan. The scheduled target is dynamic: every future node tagged PatchGroup=' + group + ' is eligible. Govern tags, do not mix OSes and recheck membership/quotas. Correct baseline selection also depends on avoiding conflicting Patch Group (with a space) tags and Quick Setup/other scan methods. The package uses the exact no-space PatchGroup key consistently. Cutoff stops new task starts; CONTINUE_TASK lets existing work finish and may extend beyond the nominal window. Error/concurrency thresholds do not cancel every already-running command or roll back installed patches.',
       'NoReboot prevents OS-level reboot by Patch Manager, not service restarts or application disruption. RebootIfNeeded can reboot after installed patches or pending-reboot state. Schedule approved restart/failover and rescan when patches are pending reboot. Inspect command invocation statuses/exit codes, logs, patch compliance and application health; success/zero missing patches is not proof of all security controls or application acceptance. Use one coordinated baseline/scan method to avoid compliance overwrites.',
       '## Recovery\nDisable future window execution and verify that running commands have completed before maintenance changes. Disabling a window does not undo patches or stop an already-running command. Recover through tested application/volume/image backups or owner-approved package rollback, preserving forensic/compliance evidence. Do not delete the patch-group association while nodes rely on it, or they may fall back to another/default baseline. Baseline/window have prevent_destroy; logs and cloud state have their own lifecycle. No command, patch, reboot, tag or cloud deployment runs during generation/local tests.',
+      'The error threshold accepts0: after the first counted failure, no additional invocations should be started under the service threshold rules; already-running tasks may continue and some statuses are not counted. This is not instant cancellation or rollback. Time zones are checked against recognized IANA names locally; verify AWS timezone support and actual daylight-saving schedule behavior. Command logs use skip_destroy and remain after Terraform removal; preserve/import or dispose under owner-approved retention controls.',
+      '## Cost and data authorization\nUse actual managed-node/patch operation, hybrid usage, command logs/retention, KMS, private endpoints, repository/transfer and operations rates in the separate TCO module. A disabled window still has supporting-resource costs. For civilian, DoD and State nodes, record classification, repository/source/node/command/transcript boundaries, authorized operators and exact regional offering authorization. Verify applicable agency product approvals/exceptions, CDM, STIG/SRG, cryptographic module validation and DoDIN requirements. A patch compliance result does not prove an ATO or complete control compliance. No actual nodes, commands, packages or role/key policies are accessed by this generator.',
       'https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-aws-runpatchbaseline.html\nhttps://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager-patch-groups.html\nhttps://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-patch-scheduletasks.html',
     ].join('\n\n') + '\n';
     const result = awsServiceModule(region, [
       dat('aws_caller_identity', 'current', {}), dat('aws_iam_role', 'window', { name: match?.[2]?.split('/').at(-1) ?? '' }), dat('aws_kms_key', 'logs', { key_id: kms }),
-      res('aws_cloudwatch_log_group', 'commands', { name: logGroup, retention_in_days: retention, kms_key_id: kms }),
+      res('aws_cloudwatch_log_group', 'commands', { name: logGroup, retention_in_days: retention, kms_key_id: kms,skip_destroy:true }),
       res('aws_ssm_patch_baseline', 'configured', { name, operating_system: os, description: 'Reviewed security-only baseline for dedicated patch group', rejected_patches_action: 'BLOCK', tags: x(hcl({ Name: name })) }, [
         blk('approval_rule', { approve_after_days: days, compliance_level: 'HIGH', enable_non_security: false }, [
           blk('patch_filter', { key: 'CLASSIFICATION', values: os === 'WINDOWS' ? ['SecurityUpdates', 'CriticalUpdates'] : ['Security'] }),

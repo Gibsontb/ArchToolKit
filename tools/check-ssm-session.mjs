@@ -7,8 +7,8 @@ import { AWS_SSM_SESSION_SERVICE as blueprint } from '../src/cloud/aws-ssm-sessi
 import { WORK_TMP } from './work.mjs';
 const work = mkdtempSync(join(WORK_TMP, 'ssm-session-test-'));
 const fixtures = [];
-for (const os of ['Linux', 'Windows']) {
-  const result = blueprint.build({ ...defaultValues(blueprint), aws_region: 'us-east-1', name: 'project-session', os, nodes: 'i-0123456789abcdef0,mi-0123456789abcdef1', operator: 'arn:aws:iam::123456789012:role/SessionOperator', node_roles: 'arn:aws:iam::123456789012:role/ManagedNodes', session_kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc', log_kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abd' });
+for (const os of ['Linux', 'Windows', 'MacOS']) {
+  const result = blueprint.build({ ...defaultValues(blueprint), aws_region: 'us-east-1', name: 'project-session', os, nodes: os==='MacOS'?'i-0123456789abcdef0':'i-0123456789abcdef0,mi-0123456789abcdef1', operator: 'arn:aws:iam::123456789012:role/SessionOperator', node_roles: 'arn:aws:iam::123456789012:role/ManagedNodes', session_kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc', log_kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abd' });
   if (result.findings.length) throw new Error('Invalid session fixture');
   const file = join(work, os + '.ps1'), document = join(work, os + '.json');
   writeFileSync(file, result.files['CONNECT.ps1']); writeFileSync(document, result.files['SESSION-DOCUMENT.json']);
@@ -65,9 +65,9 @@ writeFileSync(join(work, 'harness.ps1'), [
   '    $global:case = $item; $global:starts = 0; $failure = $null',
   '    $target = if ($item -eq "outside") { "i-00000000000000000" } elseif ($item -eq "hybrid") { "mi-0123456789abcdef1" } else { "i-0123456789abcdef0" }',
   '    try { & $fixture.file -Target $target -Reason "CHG-12345" -Connect:($item -ne "preview") 6>$null | Out-Null } catch { $failure = $_.Exception.Message }',
-  '    $good = $item -in @("preview", "connect", "hybrid")',
+  '    $good = $item -in @("preview", "connect") -or ($item -eq "hybrid" -and $fixture.os -ne "MacOS")',
   '    if ([bool]$failure -eq $good) { throw ("Unexpected session guard: " + $fixture.os + "/" + $item + ": " + $failure) }',
-  '    $expected = if ($item -in @("connect", "hybrid", "start-error")) { 1 } else { 0 }',
+  '    $expected = if ($item -in @("connect", "start-error") -or ($item -eq "hybrid" -and $fixture.os -ne "MacOS")) { 1 } else { 0 }',
   '    if ($global:starts -ne $expected) { throw ("Unexpected session/retry count: " + $item) }',
   '    if ($env:AWS_MAX_ATTEMPTS -ne "7") { throw "Caller retry setting was not restored" }',
   '    $count++',

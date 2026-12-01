@@ -26,3 +26,14 @@ test('AWS Backup respects storage types, schedules and regional encryption', () 
   for (const path of ['resources', 'kms', 'hour', 'retention']) assert.ok(invalid.findings.some(finding => finding.path === path), path);
   assert.ok(AWS_BACKUP_SERVICE.build({ ...values, resources: 'arn:aws:ec2:us-east-1:123456789012:instance/*' }).findings.some(finding => finding.path === 'resources'));
 });
+
+test('AWS Backup rejects malformed imports and conflicting resource accounts without files',()=>{
+ for(const extra of [{aws_region:'['},{hour:false},{start_window:true},{completion_window:null},{retention:' '},{resources:42},{role:'arn:aws:iam::123456789012:role/path/'},{role:'arn:aws:iam::123456789012:role/'+ 'a'.repeat(65)},{kms:'arn:aws:kms:us-east-1:123456789012:key/a'},{resources:values.resources.replace('123456789012','234567890123')},{resource_type:'S3',resources:'arn:aws:s3:::192.168.1.1'}]){
+  const result=AWS_BACKUP_SERVICE.build({...values,...extra} as typeof values);assert.ok(result.findings.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});
+ }
+});
+
+test('AWS Backup deduplicates exact selections and preserves snapshot schedule bounds',()=>{
+ const result=AWS_BACKUP_SERVICE.build({...values,resources:values.resources+','+values.resources,frequency:'monthly',hour:'23',retention:36500,kms:'arn:aws:kms:us-east-1:123456789012:key/mrk-'+ 'a'.repeat(32)});
+ assert.deepEqual(result.findings,[]);assert.match(result.files['main.tf']!,/cron\(0 23 1 \* \? \*\)/);assert.equal(result.files['main.tf']!.split(values.resources).length-1,1);assert.match(result.files['SERVICE-SETUP.md']!,/does not independently re-encrypt every resource type/);
+});

@@ -2632,6 +2632,320 @@
             }
           }
         ]
+      },
+      "amazon-elastic-kubernetes-service": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "bbc45df8775e29acb0477408e874ba5e50ea023a06353b2bb9027f036151a540",
+        "rationale": "Managed AL2023 x86/IPv4 cluster/access/support/scaling subset locally qualified. Full AutoMode/Fargate/hybrid/other nodes/addons/workload identity/security/encryption/storage/network/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "ipv4-al2023-managed-nodes-support-policy-and-standard-admin-four-regions",
+            "evidence": {
+              "requirements": "Current primary EKS scaling/access/support-policy/rollback docs and actual AWS5.100 provider schema verified December1,2026. min/desired0,max>=1; STANDARD access entries allow cross-account roles in partition; cluster/node roles remain deployment-account scoped. APIdefaultEXTENDED/higher support charges versusSTANDARD auto-upgrade. Current conditional prior-minor rollback within7days replaces old blanket unsupported claim; node/addon/readiness/feature/support restrictions remain.",
+              "implementation": "Existing IPv4/AL2023-x86/private/restricted-public/role/purchase dropdown flow retained; explicit support-policy dropdown preserving APIdefaultEXTENDED. Typed number/retention/role/region/CIDR/no-invalid-export guards,0node support, static cluster/node account consistency and caller precondition excluding approved cross-account admin. Actual VPC DNS precondition and log-group skip_destroy. EKS service/project manifest ownership derives from caller-bound cluster role, not admin/header or unused account input.",
+              "input-validation": "Eight focused EKS/placement tests pass for malformed saved values/role paths/CIDRs/region/support/scaling,0nodes, cross-account admin, DNS/log guards and correct owner/header conflict handling; no touched EKS/placement/RDS/cache typecheck diagnostics, older unrelated errors remain.",
+              "code-export": "Actual ChromepzIo4w34 source-exact GUI exports pass:32four-region endpoint x purchase x support-policy combinations plus2existing fixtures. Main/output/provider/version/guide match builders;4zero-node cross-account-admin project archives retain cluster owner123456789012 and deployment manifests/implementation guides consistently use that owner. Build1038modules16assets passes.",
+              "browser-flow": "All34 actual setup/download/invalidation flows pass. Four configured-service-to-project downloads preserve target owner despite admin234567890123. Existing dropdowns and independent inventory/TCO/migration/VCF modules remain.",
+              "provider-validation": "RYEBqx34 distinct actual Terraform1.17.2/AWS5.100 GUI modules init/validate pass with no diagnostics or validation-result reuse. EyCajO8actual modules/16mocked plans pass: support/endpoint/purchase/0node/admin/security defaults plus wrong caller/mixedVPC/sameAZ/IPv6/lowIP/DNS flags/ARM failures. Combined577tests9suites pass.",
+              "procedures": "Guide covers current regional version/date/addon/node/instance/quota prerequisites still requiring owner verification, API IAM/PassRole/role assumption versus Kubernetes access, private reachability/IPv4 capacity, explicit support-policy cost/auto-upgrade tradeoffs,0node limits and Autoscaler ownership, conditional rollback without force/downgrade promise, PV/workload backups/cutover/recovery and civilian/DoD/State operator/classification/authorization boundaries.",
+              "cost-inputs": "Support policy is explicit;0workers does not eliminate control-plane cost. No node/VM count to cluster/application/support/PV/log/IPv4/network invoice or guaranteed savings; actual usage/rates required and separate TCO unchanged.",
+              "data-boundary": "Synthetic local exports and Terraform mock plans only; no AWS/EKS/Kubernetes metadata or credentials queried, no cluster/node/IAM/API access/upgrade/rollback/application/PV/traffic changes or live deployment. Full variants remain open."
+            }
+          }
+        ]
+      },
+      "aws-app-runner": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "264794a6067a69cf041eea96ebf4c3b9cab8c00f3bc6fa25b5f0f3947addb8b5",
+        "rationale": "Existing-customer image baseline locally qualified; private ingress, source-code deployments, secrets, broader network/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "existing-customer-image-eleven-regions-and-all-size-pairs",
+            "evidence": {
+              "requirements": "December1 primary AWS endpoint, environment, image API, VPC connector, CreateService and availability-change documents:11published standard regions, PORTreserved, imageURI1024, per environment key/value51200. Existing-customer eligibility retained. Recipe name4–24 intentionally narrower than API4–40 for derived names.",
+              "implementation": "Typed flags/numbers, unique finite JSON, canonical private/public image and regional versioned connector, role/path/account consistency, reserved environment and health-path guards; invalid inputs emit no files. All11CPU/memory pairs retained; public images ignore hidden automatic flag, TCP ignores HTTP path. Private image/role/connector owner propagation follows references checked against Terraform caller, public image alone never guesses owner.",
+              "input-validation": "10focused App Runner/placement tests pass;580tests9suites regression passes. No touched App Runner/placement typecheck diagnostics; older unrelated errors remain.",
+              "code-export": "oS7ebt35actual Chrome source-exact exports pass across11regions, digest/privateautomatic/publicTCP/runtime-role/connector and11sizepairs. Build1038modules16assets passes.",
+              "browser-flow": "35actual setup/download/invalidation flows pass; existing dropdown flow and separate inventory/TCO/migration/VCF retained.",
+              "provider-validation": "LfDvyk35distinctactualTerraform1.17.2/AWS5.100 initvalidate pass, no validation-result reuse. lpXhiQ11actualmodules/12mockplans pass includingwrongcaller rejection.",
+              "procedures": "Export guide covers eligibility, artifact/network/runtime/health/connector prerequisites, plaintext state/log protection, IAM, migration/cutover/recovery and civilian/DoD/State classification and authorization boundaries. Actual artifact/connector ACTIVE status, permissions and live health remain owner verification.",
+              "cost-inputs": "Actual size/hours/scaling/network/image/log usage and vendor rates required; public image does not determine deployment owner, and no guaranteed savings or invoice is inferred. Separate TCO unchanged.",
+              "data-boundary": "Synthetic local GUI exports/provider mock plans only. No AWS identities, images, connectors, secrets, health endpoints or live resources queried or mutated. Full service variants and live deployment remain open."
+            }
+          }
+        ]
+      },
+      "amazon-cloudfront": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "83c076d27c6b6eb59ff7be6db442c4f336197d2f0905cd896dc87cea6bd59747",
+        "rationale": "Private-S3 static content subset locally qualified; signed viewers, dynamic origins, logging, DNS automation, broader security/network/operations/migration/live and flat-rate variants remain open.",
+        "variants": [
+          {
+            "id": "private-s3-static-origin-three-price-classes-four-regions",
+            "evidence": {
+              "requirements": "December1 primary CloudFront default-root-object, certificate and OAC documentation verified. Private REST origin, always-signed HTTPS, Bucket owner enforced new-bucket default, us-east-1 ACM/custom hostname and global WAF prerequisites retained.",
+              "implementation": "Typed text/region/control-character/strictUUID ARN/account consistency guards; invalid inputs emit no files. Preserved three price classes, optional custom hostnames/certificate/WAF, S3 public-access blocks/encryption/versioning/prevent_destroy and exact distribution-scoped origin policy.",
+              "input-validation": "Four focused tests pass including malformed saved values, invalid regions/ARNs, conflicting owners, literal interpolation and unused certificate handling. No touched CloudFront typecheck diagnostics; older unrelated errors remain.",
+              "code-export": "lMHbmp26actualChrome source-exact GUI exports acrossfourregions/threepriceclasses/default-customcertificate plus2existingfixtures pass. Build1038modules16assets passes.",
+              "browser-flow": "26actualsetup/download/invalidation flows pass; no changes to separate inventory/TCO/migration/VCF modules.",
+              "provider-validation": "sYwXvD26distinctactualTerraform1.17.2/AWS5.100 initvalidate pass;dzsu3W6actualmodules/9mockplans pass includingwrongcaller rejection. Cache-policy selection/reference asserted on actual HCL, not falsely claimed as live lookup: provider data id is optional/noncomputed and mock remains null. Initial mock assertions corrected for collection typing/noncomputed field. Combined582tests9suites pass.",
+              "procedures": "Guide covers OAC/privateorigin/publicviewer distinction, artifact upload/cache/invalidation, certificate/WAF/permissions owner checks, DNS stagedcutover/recovery/retainedversions and civilian/DoD/State data classification/public release/globalboundary approvals.",
+              "cost-inputs": "Priceclass is geography rather than quote/residency; requests/transfer/originstorage/versioning/invalidation/WAF/operations require actual rates and usage. Flat-rate plans and guaranteed savings not inferred.",
+              "data-boundary": "Synthetic local GUI/provider mock checks only; no AWS CloudFront/S3/ACM/WAF/DNS calls, objects or credentials, resource/traffic mutations or deployment. Full variants remain open."
+            }
+          }
+        ]
+      },
+      "aws-backup": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "46a86d0db699de6131869479cf0873b32d9dca28b515732c233759f73cb79c52",
+        "rationale": "Scheduled exact-selection snapshot subset locally qualified. Continuous/cold/copy/VaultLock/crossaccount/otherresource/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "scheduled-exact-six-resource-types-commercial-and-govcloud",
+            "evidence": {
+              "requirements": "December1 primary BackupRuleInput/BackupSelection/encryption documents verified; exact500ARNselection, startwindow>=60, UTCschedules and resource-specific independent/source encryption distinguished. Existing conservative recipe window bounds retained, not claimed fullAPIrange.",
+              "implementation": "Typed numbers/text/region/IAMrole path/name/KMSUUID-MRK guards, same-account regional resource/role consistency, validS3bucketnames, invalid inputs emit no files. ExactARNdedup, protectedvault, scheduledsnapshot daily/weekly/monthly,35daydefault and existingdropdowns retained.",
+              "input-validation": "Four focused tests pass for malformedcontrols/ARNs/region/role/ownership, dedup/monthly23UTC/36500dayretention/MRK. No touchedBackup/CloudFront typecheck diagnostics; older unrelated errors remain.",
+              "code-export": "NKoEX125actualChrome source-exact GUI exports pass acrosssixresource types/fourcommercial-GovCloud regions,3schedules,with/withoutregionalMRK,maxretention plusoriginalfixture. Build1038modules16assets passes.",
+              "browser-flow": "25actualsetup/download/invalidation flows pass; separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "Wx7qH925distinctactualTerraform1.17.2/AWS5.100 initvalidate pass, noresultreuse. QxPTPL6actualmodules/12mockplans pass acrosssixresourcetypes withwrongcaller rejection. Combined584tests9suites pass. Initial scheduleassertion collectiontyping corrected before fullrerun.",
+              "procedures": "Guide covers optin/type/region/source-vault encryption/key-grants/permissions, noimmediatejob, UTCschedules, existingrecoverypointlifecycle, isolatedrestore/applicationvalidation/recovery/retirement and civilian/DoD/State classification/authorization boundaries. Actualsource/keymetadata/job/restoreverification remainsownerstep.",
+              "cost-inputs": "Actualprotectedcapacity/changerate/full-incremental/retention/restore/KMS/operations required; provisionedcapacityisnotinvoice and otherplanoverlapnotdetected. SeparateTCOunchanged.",
+              "data-boundary": "Synthetic localGUI/provider mockchecks only; noAWSsource/vault/key/job/restore queries ormutations, credentials or live deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "elastic-load-balancing": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "c0c874702cec145690e37019cdd13ba04082d80cd7796730916da5567d20d3b5",
+        "rationale": "IPv4 standard-zone instance-target baseline locally qualified; NLB/GWLB/IP-Lambda targets,dualstack/LocalZone/Outposts/advancedrouting/logging/auth/security/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "ipv4-standard-az-instance-target-https-four-regions",
+            "evidence": {
+              "requirements": "December1 primary ALB subnet/health/target-group docs verified:standardzones2+, distinctAZ,/27and8freeIPs, enabledtargetzones/runninginstances, healthfailopen and HTTPSbackendcertificate nonvalidation.",
+              "implementation": "Fixed actual pre-existing unsupported aws_instance.vpc_id reference by reading target subnets and comparing their VPCs. Typed text/port/redirect/region/strictcertificateURI/healthURI guards; invalid inputs emit nofiles. Added standard-zone/running-target preconditions, preserved sharedsubnets rather than blanketownerrestriction, existing internal/internet/HTTP-HTTPSbackend/optionalredirect flow and deletionprotection.",
+              "input-validation": "Four focusedALBtests pass, including malformedcontrol/ARN/region/healthURI/savedfalse; source regression forbids instance.vpc_id. ACM+ALB8focusedtests subsequentlypass. No touchedALBtypecheckdiagnostics, olderunrelated remain.",
+              "code-export": "ek2kII17actualChrome source-exact GUI exports pass across4commercial/GovCloudregions/2schemes/2backendprotocols/redirectchoices plusoriginalfixture. Build1038modules16assets passes.",
+              "browser-flow": "17actualsetup/download/invalidation flows pass; separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "sx6Ljs17distinctactualTerraform1.17.2/AWS5.100 initvalidate pass withnoresultreuse. yoRsZK4actualmodules/11mockplans pass:schemes/protocol/targets plusrejectcaller/groupVPC/stoppedtarget/disabledAZ/nonstandardAZ/lowIPs/IPv6only. Initialmockfound real unsupportedinstanceVPCfield; correctedsourceandcomplete rerun. Combined586tests9suites pass.",
+              "procedures": "Guide covers actualrouting/SG/certificate/application prerequisites, targethealth/failopen/backendcertificateverificationlimits, HTTPS/DNSstagedcutover/recovery and civilian/DoD/State classification/authorization. Readsmetadataonlywhenownerplans; no liveverificationclaimed.",
+              "cost-inputs": "Actualhours/LCUs/connections/bytes/rules/publicIPv4/transfer/logs/optionalWAFrequired; noinvoicefromtargetcounts/ports. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/mockplans/providerinitvalidateonly; noAWSidentities/network/instances/certificates/targets/trafficqueriedormutated, no live deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "aws-certificate-manager": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "909fd4efd48a5434a31875a713e72597b95b50f06afb8d5f415b7ec9d71a804d",
+        "rationale": "Public Route53 DNS-validation subset locally qualified. Imported/private/exportable/ACME/externalDNS/tenantHTTP/otherlifecycles/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "public-route53-dns-stable-record-keys-three-algorithms-four-regions",
+            "evidence": {
+              "requirements": "December1 primary DNSvalidation/certificatecharacteristics/GovCloudACM docsverified. Threealgorithmsfornewissuance, wildcardapexsharedCNAME, renewalrequiresDNSanduse,publicdomaintransparency andGovCloudnoexportcontrolleddomain/SANdata. CurrentGovClouddocstatesnodifferences; noinventedavailabilityban.",
+              "implementation": "Typedtext/region/noinvalidfilesguards; publiczoneselector/postcondition. Validationrecordfor_each usesknownrequestednamekeys ratherthanissuancevalues; canonicalwildcard/apexdedup preservesrecordgrouping. Existingnooverwrite/createbeforedestroy/45minwaitanddomainzoneownershipguardretained.",
+              "input-validation": "FourACMfocusedtests pass;ACM+ALB8focusedpass. NoduplicateSAN/domainkeys, malformedcontrols/regionsblocked. No touchedACM/ALBtypecheckdiagnostics, olderunrelatedremain.",
+              "code-export": "wbTk8K25actualChrome source-exactGUIexportsacross4commercial/GovCloudregions/3algorithms/apexwildcardnames plusoriginalfixturepass. Build1038modules16assets passes.",
+              "browser-flow": "25actualsetup/download/invalidationflows pass;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "ctRid725distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse.2ALJS46actualmodules/7mockplans pass foralgorithms/apexwildcard2recorddedupandunrelatedzonerejection. DNSvalues syntheticallyoverriddenatplan; noactualissuance. Configuredprivate_zone=false cannotbeoverriddenbymock: negativecase omittedratherthanfalselyclaimliveprivatezonedetection. Combined588tests9suitespass.",
+              "procedures": "Guide coversDNSdelegation/CAA/permissions/currentalgorithmclientcompatibility/region, recordstateownership/renewal/applicationtests/stagedreplacement/publicnameexposure andcivilian/DoD/Stateclassification/authorization. Noexportable/privatekey/ACME/HTTPtenantfeatureclaimed.",
+              "cost-inputs": "Exactoffering/quota/issuance-renewal/zonequeryandconsumingserviceratesrequireownerreview; nofreeallcertificatesorinferredmonthlyinvoiceclaim. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecks only;noACM/DNS/CAA/issuance/renewal/records/privatekeys queriedormutated, no live deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "aws-wafv2": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "4b86214381ab5513693c3bcf94e48391b7d3d50e4f0f9fc578a069f7110ed14b",
+        "rationale": "Managed baseline/IP allowlist/ALB association subset locally qualified. Custom/rate/bot-fraud/logging/otherresource/versioning/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "managed-baseline-count-enforce-ipv4-ipv6-regional-global",
+            "evidence": {
+              "requirements": "December1 primary WAFassociation/IPSetdocsverified:regionalresourceassociation/same-region,CloudFrontus-east-1via distribution,sourceIPfamiliesandno/0, productioncount/tuningprerequisites.",
+              "implementation": "Typed flags/text/region/ALBARN/noinvalidfilesguards,canonicalCIDRdedup andcalleraccountassociationprecondition. PreservedfiveAWSmanagedgroups,count-firstdefaultallow,defaultblockallowlistaftermanagedrules,samplingoffdefault,optionalregionalALBandglobaldistributionseparation.",
+              "input-validation": "Fivefocusedtests pass for malformedflags/regions/ARNs, savedfalse, canonicalCIDRdedup/hiddenfields. No touchedWAFtypecheckdiagnostics,olderunrelated remain.",
+              "code-export": "5L8DZy27actualChrome source-exactGUIexportspass:fourcommercialGovCloudregionalplacements,twoactions/twocountchoices/fivegroups,globalchoices,individualgroupsand2originalfixtures. Build1038modules16assets passes.",
+              "browser-flow": "27actualsetup/download/invalidationflows pass;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "UtUox427distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse. oW0RXC8actualmodules/9mockplans pass includingwrongcallerrejection. Syntheticplan-timeIPsetARNneededtomakerulesetcardinalityknown; noapplyorinspection. Initialmockunknownset/conditionalfixturescorrected,fullrerunpassed. Combined590tests9suitespass.",
+              "procedures": "Guidecoverscapacity/availability/paidfeatures/actualassociation/state/permissions,sourceIP/proxy/oversizehandling,counttoenforcementtesting/rollback,sensitivesampling/logs andcivilian/DoD/Stateclassification/authorization. Actualmanagedgroupversion/rules/traffic/effectiveness notverifiedbygenerator.",
+              "cost-inputs": "ACL/rules/requests/capacity/bodyinspection/paidfeatures/logging requireactualrates;countmodenocostwaiver. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecks only;noAWSidentities/ACL/ALB/requests/samples/logs queriedormutated,noliveassociations/deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "amazon-api-gateway": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "3bc942fd6abf287198cbdb05bc55d5ec76bd2890f761d720b8a0082644a71543",
+        "rationale": "HTTP and private REST Lambda-backed baseline subsets locally qualified. BroaderAPItypes/customdomains/CORS/VPCintegration/auth/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "http-lambda-iam-jwt-public-payloads-default-named-stage",
+            "evidence": {
+              "requirements": "December1 primaryHTTPAPIstages/JWT/loggingdocsverified. $defaultbaseURL,autodeploy,JWTscopeOR/RSA/JWKSrotation/access-tokenlimits;loggingpermissionsandmetadatareview.",
+              "implementation": "Typedinput/region/numeric/issuer/audience/noinvalidfilesguards;rejectrepeatedparameters/doubleslashes. Supports$defaultstage,preservesproddefault/auth3choices/payload2choices/8methods;retainsloggroupwithskip_destroyandscopesLambda permissiontosourceaccountplusAPIstagewildcardmethod/path. ExistingseparateprivateRESTpreserved.",
+              "input-validation": "Fivefocusedtests pass includingmalformedimports/issuer/routes/hiddenJWTfields,$default/accountpermission/logretention. No touchedHTTPAPI/WAFtypecheckdiagnostics,olderunrelatedremain.",
+              "code-export": "ayC2Mw34actualChrome source-exactGUIexportspass across4commercialGovCloudregions/3auth/2payloads/defaultnamedstages/8methodsplus2existingfixtures. Build1038modules16assets passes.",
+              "browser-flow": "34actualsetup/download/invalidationflows pass;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "kXuBWG34distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse.0bSqGd6actualmodules/6mockplans pass for3auth/2payload/stage/invocationaccount/logs/throttles;syntheticAPIexecutionARNonly. Combined592tests9suitespass.",
+              "procedures": "GuidecoversLambdaevent/proxycontract, IAM/SigV4andJWTpositive-negativetests/publicauthorization/issuerreadiness/keyrotation,scopeOR,stageautodeployment/logerrorvisibility/preservation,cutover/recovery andcivilian/DoD/Stateclassification/authorization. NoactualJWKS/token/applicationverificationclaimed.",
+              "cost-inputs": "Actualrequests/transfer/Lambdaduration/concurrency/logs/identityratesrequired;throttleisbest-effortnotspendceiling. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecksonly;noAWS/Lambdainvocation/API/JWT/JWKS/logs/identitiesqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          },
+          {
+            "id": "private-rest-iam-explicit-role-endpoint-boundaries-four-regions",
+            "evidence": {
+              "requirements": "December1 primaryprivateREST/AddPermissiondocsverified:RESTonly/TLS1.2/dualstackprivateAPI,endpoint/DNS/rolepoliciesandsourceaccount-qualifiedLambdapermissions. Sharedendpoints/crossaccountcallerrolesnotblanketblocked.",
+              "implementation": "Typedtext/rate/burst/region/rolepath/logARN/noinvalidfilesguards andnonregexinterpolatedfunction/logparsers;positivecanonicalpublishedversions. Preservedfractionalrateandcrossaccountcallerroles,explicitendpoint/principaldenies/privateDNSchecks;Lambdapermissionnowboundsaccount/stage/method/path. ExistingHTTPAPIvariantpreserved.",
+              "input-validation": "Fivefocusedtests pass includingmalformedregionnoRegexthrow, booleannumericimports,rolepath/basename,0/leadingzeroversions,crossaccountcallerand1.5rate. No touchedprivateAPItypecheckdiagnostics,olderunrelatedremain.",
+              "code-export": "mysGEv21actualChrome source-exactGUIexportspass across4commercialGovCloudregions/3qualifierchoices/optionalexistinglogs/7methods plus2existingfixtures. Build1038modules16assets passes.",
+              "browser-flow": "21actualsetup/download/invalidationflows pass;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "2T5UNb21distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse. IUGfvA6actualmodules/11mockplanspass:unqualified/alias/version/logsink/crosscaller/ratesandwrongcaller/endpointtype/state/DNS/servicerejection. SyntheticexecutionARNonly. Combined594tests9suitespass.",
+              "procedures": "GuidecoversRESTproxycontract,privateDNSimpact/sharedendpoints/dualstack,roletrust/identity/endpoint/resourcepolicies,positive-negativesignedrequests/stageddeploymentrollback/logownership andcivilian/DoD/Stateclassification/authorization. Actualnetwork/permissions/logdelivery/applicationnotverifiedbygenerator.",
+              "cost-inputs": "PrivateRESTrequests/interfaceendpointhoursAZsdata/transfer/Lambda/logs/identityrequireactualusage/rates;sharedendpointnotfree,dedicatedcapacitynotinferred,throttlenotspendguarantee. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecks only;noAWSendpoint/role/identity/Lambda/HTTP/DNS/logqueriesormutations, no live deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "amazon-eventbridge": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "d6d507693641cbbb49ba86bf3c923aa9d81cfb430c7aac333f7fb7ebfe4e4925",
+        "rationale": "Classic Lambda routing/delivery-DLQ subset locally qualified. New subscriber API/other targets/Pipes/Scheduler/archive/replay/crossaccount/advancedoperations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "classic-lambda-rule-bus-state-delivery-dlq-one-mib",
+            "evidence": {
+              "requirements": "December1 primaryclassicEventBridgetarget/resourcepolicy/DLQ/PutEventsdocsverified. CurrentPutEventsrequest1MiB,eventenvelopemetadataoverhead;standard-onlyDLQ,noFIFO,nonretryableerrorsandLambdaasyncfailureseparate. NewCustomEventBussubscribermodelnotclaimedimplemented.",
+              "implementation": "Typedflags/numbers/text/region/strictuniqueJSON/noinvalidfilesguards. Fixed actualdottedrule-to-invalidSQSnamebugwithoptionalDLQname,keptvaliddefaultrule-dlqnames. Newencryptedstandard14dayDLQmax1MiB,Lambdasourceaccountscope;existing/newclassicbus,enabled/disabledandretrychoicesretained. OnlythisrootrequiresAWS>=6.20,<7includinglaterDLQoffedits.",
+              "input-validation": "Fivefocusedtests pass;StepFunctions+EventBridge9focusedpass. CorrectedTypeScriptreturnannotationwithoutchangingexportbytes;lateststepfunctions-typecheckloghasnoEventBridge/StepFunctionsdiagnostics,olderunrelatedremain.",
+              "code-export": "duM9qW33actualChrome source-exactGUIexportspass across4commercialGovCloudregions/2bus/2DLQ/2statechoices/retrybounds/literalJSONanddotnamesplusoriginalfixture. Build1038modules16assetspasses.",
+              "browser-flow": "33actualsetup/download/invalidationflows pass;optionalDLQnamevisibilityconfirmed;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "i9g5Gf33distinctactualTerraform1.17.2/AWS6.74 initvalidate pass,noresultreuse. hhx1ZL8actualmodules/8mockplanspass:bus/state/retry/dlq/literalpattern/permission/policycapacity. Syntheticrule/queueARNsplan-timeonly. Combined596tests9suitespass.",
+              "procedures": "Guidecoversproducerpermissions/eventmatching/idempotence/deliveryversusLambdaexecutionfailure,largetargetpayloadandDLQmetadataheadroom/failed-to-DLQmetrics/nonretryablefailures/preserve-redrive-retire,correctenabledchoice/classicmodel/providerconstraints andcivilian/DoD/Stateclassification/authorization. ActualTestEventPattern/producer/target/DLQcapacitytestsremainownersteps.",
+              "cost-inputs": "Actualeventchunks/requests/retries/Lambda/SQS/logsrequired,nobillfrompattern;separateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecksonly;noevents/producer/Lambda/queue/messages/redrive/identitiesqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "aws-step-functions": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "4c7a8dd632487a1b2d603ed4289427bbaa9744edde0db2b6aaf511bb6d89d3aa",
+        "rationale": "Single Lambda Standard/Express/logging subset locally qualified. Branching/parallel/map/activities/callbacks/otherintegrations/encryption/versionaliases/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "single-lambda-standard-express-four-log-levels-tracing",
+            "evidence": {
+              "requirements": "December1 primaryworkflowtypes/CloudWatchlogsdocsverified. Standard1year/Express5minutes,immutabletype,asyncExpressatleastonce/syncatmostonce,Standardhistory90daysversusbest-effortExpresslogs;configuredretriesstillrequireapplicationidempotence.",
+              "implementation": "Typedtext/numeric/region/role/tracing/noinvalidfilesguards. AddedALL/ERROR/FATAL/OFFlogdropdownwithconditionalretention;loggroupsskip_destroy;OFFomitsgroup/destination,loggingconfigurationexplicitOFF. ExistingALL/prodASLdefaults,StandardExpress/boundedLambda/retries/tracing/accountpreventdestroyretained.",
+              "input-validation": "FourfocusedSFtests pass;9withEventBridgepass. Malformedrole/flags/numbers/region/loglevelblocked;hiddenretentionignoredOFF. No touchedSF/EventBridgetypecheckdiagnostics,olderunrelatedremain.",
+              "code-export": "ND509a33actualChrome source-exactGUIexports pass across4commercialGovCloudregions/2workflowtypes/4loglevels/tracingchoices/all7retentions/retry-timeoutboundsplusoriginalfixture. Build1038modules16assets passes.",
+              "browser-flow": "33actualsetup/download/invalidationflows passincludingconditionalretention;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "mUJf8z33distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse. oA75w816actualmodules/17mockplanspass includingwrongcallerrejection,alltype/log/tracingchoices,boundedASLLambdaintegration/retries/outputcontract. Combined598tests9suitespass.",
+              "procedures": "Guidecoversroletrust/IAM/logdelivery/tracing/ASL/taskerrors/runtimeverification,expresshistorybestedffortandOFFlimits,Standardhistorynoterased,executionAPIsemantics/retryduplicates,stagedcutover/recovery/retirementandcivilian/DoD/Stateclassification/authorization. ActualASLservicevalidation/rolepermission/taskexecutionnotclaimedbylocalchecks.",
+              "cost-inputs": "StandardtransitionsversusExpressrequests/duration/memory,Lambda/log/traceratesrequireactualusage;timeout/retriesnotmonthlyquote. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecksonly;noAWS/StepFunctionsexecution/history/Lambda/logs/tracesqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "aws-systems-manager": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "f51e56a7e3e95b7375fadeecd1eda3b6606d8e329e626dfc93884ec706cd2e8d",
+        "rationale": "Audited sessions and four-OS security baseline/maintenance subsets locally qualified. FullotherOS/enrollment/QuickSetup/patchpolicy/repository/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "standard-shell-linux-windows-ec2-macos-audited-run-as",
+            "evidence": {
+              "requirements": "December1 primarysession-schema/RunAs/OS/hybriddocsverified. macOSRunAsissupportedbutEC2only;hybridMacblocked,actualMacregion/OS/agentavailabilityownerprereq. WindowsRunAsunsupportedandprivilegedssm-userreviewexplicit.",
+              "implementation": "Typedtext/numeric/region/canonicalrolepaths/keyUUID-MRK/noinvalidfilesguards;transcriptsskip_destroy. AddedMacOSdropdownwithRunAsuser/showWhen/role-tag/document/helperOSguards. ExistingLinuxWindows/customstandardstream/dedicatedrole/owned-session/encryptionflowsretained;noportforwardorSSHfeature.",
+              "input-validation": "Fivefocusedtests pass, malformedregionnoRegexthrow/booleaninputs/roles/keysblocked,Windowsignoresstaleuser,MacEC2only. No touchedSSM/SF/EventBridgetypecheckdiagnostics,olderunrelatedremain.",
+              "code-export": "dP4iG212actualChrome source-exactGUIexports pass:LinuxWindows4commercialGovCloudregions,EC2Mac2commercialregions,boundedtimeouts/all7retentions/MRK/pathrolesand2existingfixtures. HCL,guide,document,CONNECT.ps1exact. Build1038modules16assets passes.",
+              "browser-flow": "12actualsetup/download/invalidationflows passincludingMacuser;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "LobHSi12distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse. U4QyMQ6modules/12mockplans pass:3OS/timeoutbounds,own-sessionIAMliteral andcaller/operator/key/tagrejections. SyntheticdocumentARNplanoverride. Combined600tests9suitespass. flVquZ66localPowerShellhelpercasespassacross3OSincludingMac hybridrejection;actualaws/terraformmockedwithfunctions,noplugin/session/network. EarlierFBpeYyMac-hybridpositivefixture superseded.",
+              "procedures": "GuidecoversMacEC2support/role-sessiontagprecedence/Windowsprivileges/agentplugin/connectivity/role-nodeassociation/auditloss/termination/liveverificationlimits,retainedgroups/disposalandcivilianDoDStateclassification/authorization. NoactualIAMsessionguaranteeclaimed.",
+              "cost-inputs": "Actualsession/hybrid/log/KMS/network/auditusageandMacdedicated-hosttermsrequirecurrentrates/ownerreview;separateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mock/PowerShellfunctionchecks only;noSSM/pluginconnections/commands/roles/keys/logs/identitiesqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          },
+          {
+            "id": "four-os-maintenance-security-baseline-scan-install-zero-errors",
+            "evidence": {
+              "requirements": "December1 primaryRegisterTaskWithMaintenanceWindow/schedulingdocsverified:zeroMaxErrorssupported,thresholddoesnotcanceleveryrunningcommand,CONTINUE_TASKsemanticsandIANA/timezoneDSTreview.",
+              "implementation": "Typedtext/numeric/region/rolepath/keyUUID-MRK/noinvalidfilesguardsandrecognizedIANAtimezones. Zeroerrorthresholdaddedwithmin0/max50/clearhint;commandlogsskip_destroy. Preserved4OSsecuritybaseline/patchgroup/defaultdisabledScanNoReboot,boundedoperatoranddedicatedgroupownershipchecks. SessionManagervariantpreserved.",
+              "input-validation": "Fivefocusedtests pass:booleannumericimports/fictitioustimezones/role/key/regionblocked;0errors/approvaldays/windowboundsretained. No touchedSSMpatching/sessiontypecheckdiagnostics,olderunrelatedremain. InitialunitexpectedJSONinPowerShellcorrectedandrerun.",
+              "code-export": "gHxnV936actualChrome source-exactGUIexports pass across4commercialGovCloudregions/4OS/2operations/rebootenablechoices/3schedules/9listedtimezones/all7retentions/thresholdboundsplus4existingfixtures. ExactHCL/guide/PREFLIGHT/OPERATE. Build1038modules16assets passes.",
+              "browser-flow": "36actualsetup/download/invalidationflows pass;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "LbBmdC36distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse.0LLlqt32actualmodules/36mockplanspass:all4OSx2operationsx2rebootsx2enablestatespluscaller/role/keyrejections. Combined602tests9suitespass. yIPKau89localPowerShelloperator/preflightcasespassincludingWindows0MaxErrors;fakeAWS/terraformfunctions,nocommands/install/reboots.",
+              "procedures": "GuidecoversdynamicPatchGrouptargets/sharedassociationstate/trust/keys/repos/OS/version/backups/rebootservicerestart/thresholdcutoff/DST/operatorpreview/acceptanceversusfinalsuccess/recovery/retainedlogs andcivilian/DoD/Stateclassification/authorization. Actualmembership/compliance/permissions/patchavailability/runtimeacceptanceremainownersteps.",
+              "cost-inputs": "Actualnodes/operations/hybrid/logs/KMS/endpoints/repo/operationsratesrequired;disabledwindownotzerocost. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mock/PowerShellfunctionchecksonly;noAWSnodes/tags/baselines/commands/patches/reboots/roles/keysqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "amazon-appflow": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "cdefe184fbb4f97a92698e22ded6ffd52547b2318f04179e0d39453befbef38c",
+        "rationale": "Private Salesforce/S3 new OnDemand export subset locally qualified with real SDK models. Otherconnectors/regions/fields/triggers/CDC/transformations/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "private-salesforce-s3-two-regions-projection-real-sdk-models",
+            "evidence": {
+              "requirements": "December1 primaryAppFlowSalesforce/S3/endpointsdocsverified. Fixedactualregionmismatch:privateSalesforce+FIPSintersectiononlyus-east-1/us-west-2forthisrecipe,notallfourFIPSregions. JSONAPIfiletypeisJSONL. Otherconnectors/regionsremainopen,ratherthanremovedfromcatalog.",
+              "implementation": "Typedinputs/noinvalidfiles/reservedbucketguards;strictboundeduniqueconfigandderivedflowidentitybeforeSDKsession,pinnedregion/SigV4/FIPS/noDual/noendpointURLoverrides,minSDKrequirements. Policymergescopeisderivedfromconfigandcomparedtothefile. SHA256ofexactconfiginreservedSTARTrequest;driftbefore/afterreservationblocksStartandpreservesambiguityhandling. RealSDKcaughtactualprefixHierarchyresponsebug;fixedinspectorpathPrefixHierarchy,Terraformprefix_hierarchyunchanged.",
+              "input-validation": "Fivefocusedtests pass;36validconfigvariants/31invalidbeforeSDKsession(FIiBe0).38metadataSDKdoublecases(VRHyDI)includingmutualpolicyfile/metadatawideningrejection. SixactualPS5operatorcases+repeated-startrejection(aJmsPx)includingconfigdrift/ambiguity. InitialGet-FileHashunavailableunderPS5fixedwith.NETSHA256,rerunpassed. No touchedAppFlow/Athenatypecheckdiagnostics,olderunrelatedremain.",
+              "code-export": "Refreshed7IX8ht36actualChrome source-exactGUIexports pass:2regionsx3objectsx3explicitfieldsetsx2formats. ExactHCL/guide/config/policy/INSPECT/START/requirements. EarliermbNQKEPythonassetssupersededafteractualSDKfieldfix. Build1038modules16assets passes.",
+              "browser-flow": "All36actualsetup/download/invalidationflows pass;Id/Nameonly,existingprivateprofile,newOnDemandflowandseparateinventory/TCO/migration/VCFretained.",
+              "provider-validation": "rcBxE136actualmodules/43mockplanspassincludingexisting7account/region/keyrejections. rzpb1336distinctactualTerraform1.17.2/AWS5.100 initvalidate passedbeforePythonfieldfix;all36refreshedHCLmodulesexact-byte/SHA256reconciledinappflow-provider-reconciliation.json,nofile/templateassetreferencesandnonewvalidation-resultreuseclaim. TnFq4410actualbotocore1.44.12Stubbercontracts/104modeledreadonlycalls across2regionsandpreflight/check/execution/failurespass,dummycredentials/blockedDNSsockets/hostileURLoverrides. RequiredfixturefilterOperatorscorrected;realmodelcaughtproductpathPrefixHierarchybug. Combined607tests9suitespass.",
+              "procedures": "Existingownerapproval/profile/schema/bucket/key/merge/temporary-staging/first-transfer/executionreceipt/reconciliation/recovery/classificationguidepreservedandupdatedforconfig/regions/SDK. FIPSflagnotATOorall-hopmoduleclaim. Actualeffectivedataplanepermissions/privateflow/recordintegrity/liveexecutionremainownerchecks.",
+              "cost-inputs": "RealSalesforceAPI/flow/records/bytes/KMS/S3/intermediate/retentionratesrequired;Successfulmetadataisnotmigrationintegrityorsavings. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticlocalGUI/Terraformmocks/SDKdoubles/actualbotocoreStubber/PowerShellfunctions only. NoAWS/Salesforcecredentials/records/objectbodies/transfers/start/publication/policy/key/resourcechanges,nolive deployment. Fullvariantsopen."
+            }
+          }
+        ]
+      },
+      "amazon-athena": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "4e3f7e7c196d7aeec41540ec5eebbafa8ea75a5c8a6cff21e93691e46eb69046",
+        "rationale": "S3-backed enforced SQL workgroup subset locally qualified. Managedresults/CSE/Spark/provisionedcapacity/catalogs/otherfeatures/operations/migration/live variants remain open.",
+        "variants": [
+          {
+            "id": "enforced-s3-sql-results-keys-engine-byte-limits-four-regions",
+            "evidence": {
+              "requirements": "December1 primaryResultConfiguration/WorkGroupConfiguration/encryptiondocsverified. Expectedownerprotectsqueryresultlocationwrites,notallsource/CTAS/UNLOAD/Icebergpaths;source/catalogencryptionseparate. CurrentAPI10MBminimumversusretainedAWS5.100provider10MiBminimumexplicit.",
+              "implementation": "Typedtext/limit/region/canonicalKMSUUID-MRK/reservedbucket/noinvalidfilesguards. Optionalexactenabledcustomer-symmetricKMSdatapostcondition;crossaccountresultowner/keynotblanketblocked. ExistingSSES3/KMS,engine3/AUTO,enforcedconfiguration/metrics/once-onlydecimalGBconversion/protectedworkgroup/SELECT1examplepreserved.",
+              "input-validation": "Fourfocusedtests pass formalformedimports/region/buckets/keys/booleannumericandcrossaccountresults,11MBexactbytes,hiddenKMSignored. No touchedAthena/AppFlowtypecheckdiagnostics,olderunrelatedremain.",
+              "code-export": "Mv4ikj18actualChrome source-exactGUIexports pass across4commercialGovCloudregions/2encryptions/2engines/11MB10GB/crossaccountownersMRKplus2existingfixtures. ExactHCL/guide/QUERY-EXAMPLE.json;build1038modules16assets passes.",
+              "browser-flow": "18actualsetup/download/invalidationflows pass;separateinventory/TCO/migration/VCFunchanged.",
+              "provider-validation": "W9wm5518distinctactualTerraform1.17.2/AWS5.100 initvalidate pass,noresultreuse. InitialUzbaCG17/18failedoldnon-RFCsyntheticUUID;fixtureandinputguardcorrectedbeforethisfull18rerun. TqvtEF8actualmodules/15mockplanspass:engine/encryption/byte/outputownerchoices,rejectwrongregion/disabledAWSmanagedasymmetricsigning/wrongkey. Combined607tests9suitespassaftercorrectedAthenaUUIDfixture/guard.",
+              "procedures": "Guidecoversexplicithead-bucketexpectedownercheck,source/catalog/LakeFormation/KMS/callerpolicies,crossaccountlimits,workgroupclientoverride,querytest/cancel/retainedresults/recoveryandcivilianDoDStateclassification/authorization. DatasourceS3regiondoesnotproveactualownership/privacy;actualquery/engineavailability/integrityremainownerchecks.",
+              "cost-inputs": "DecimalGBconvertedoncetowholebytes,providerboundsdocumented;actualscannedbytes/queryvolume/results/S3/KMS/catalog/transferrequired,noguaranteedmonthlybudgetfromquerycutoff. SeparateTCOunchanged.",
+              "data-boundary": "SyntheticGUI/provider/mockchecksonly;noAWS/Athenaquery/results/source/catalog/key/identitiesqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          }
+        ]
       }
     },
     "integrations": {
@@ -2645,8 +2959,8 @@
       },
       "plan-procedures-code-report": {
         "state": "partial-open",
-        "updated": "2026-11-30",
-        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion."
+        "updated": "2026-12-01",
+        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion. EKS owner propagation now follows the cluster-role account, which its Terraform caller precondition enforces; STANDARD admin may be cross-account. Eight focused EKS/placement tests and pzIo4w34GUI/4project checks pass, RYEBqx34provider modules and EyCajO16mock plans pass. This remains partial; complete cross-service estate/report integration is not closed."
       }
     }
   },

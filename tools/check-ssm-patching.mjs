@@ -9,11 +9,11 @@ const work = mkdtempSync(join(WORK_TMP, 'ssm-patching-test-'));
 const fixtures = [];
 for (const os of ['WINDOWS', 'AMAZON_LINUX_2', 'AMAZON_LINUX_2023', 'REDHAT_ENTERPRISE_LINUX']) {
   const operation = os === 'WINDOWS' ? 'Install' : 'Scan';
-  const result = blueprint.build({ ...defaultValues(blueprint), aws_region: 'us-east-1', name: 'application-patching', group: 'application-pilot', role: 'arn:aws:iam::123456789012:role/PatchWindow', kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc', os, operation });
+  const result = blueprint.build({ ...defaultValues(blueprint), aws_region: 'us-east-1', name: 'application-patching', group: 'application-pilot', role: 'arn:aws:iam::123456789012:role/PatchWindow', kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc', os, operation, errors:os==='WINDOWS'?0:1 });
   if (result.findings.length) throw new Error('Invalid patch fixture');
   const file = join(work, os + '.ps1'), preflight = join(work, os + '-preflight.ps1');
   writeFileSync(file, result.files['OPERATE.ps1']); writeFileSync(preflight, result.files['PREFLIGHT.ps1']);
-  fixtures.push({ os, operation, file, preflight, type: os === 'WINDOWS' ? 'Windows' : 'Linux', platform: os === 'WINDOWS' ? 'Microsoft Windows Server 2022' : os === 'REDHAT_ENTERPRISE_LINUX' ? 'Red Hat Enterprise Linux' : 'Amazon Linux', version: os === 'AMAZON_LINUX_2' ? '2' : os === 'AMAZON_LINUX_2023' ? '2023.6' : '9' });
+  fixtures.push({ os, operation, errors:os==='WINDOWS'?0:1, file, preflight, type: os === 'WINDOWS' ? 'Windows' : 'Linux', platform: os === 'WINDOWS' ? 'Microsoft Windows Server 2022' : os === 'REDHAT_ENTERPRISE_LINUX' ? 'Red Hat Enterprise Linux' : 'Amazon Linux', version: os === 'AMAZON_LINUX_2' ? '2' : os === 'AMAZON_LINUX_2023' ? '2023.6' : '9' });
 }
 writeFileSync(join(work, 'fixtures.json'), JSON.stringify(fixtures));
 writeFileSync(join(work, 'harness.ps1'), [
@@ -51,7 +51,7 @@ writeFileSync(join(work, 'harness.ps1'), [
   '      if ($env:AWS_MAX_ATTEMPTS -ne "1") { throw "Mutation retries were not disabled" }',
   '      $global:sent++; $index = [Array]::IndexOf($request, "--cli-input-json")',
   '      $body = Get-Content -LiteralPath $request[$index + 1].Substring(7) -Raw | ConvertFrom-Json',
-  '      if (@($body.InstanceIds).Count -ne 1 -or $body.InstanceIds[0] -ne $(if ($global:case -eq "hybrid") { "mi-0123456789abcdef0" } else { "i-0123456789abcdef0" }) -or $body.Targets -or $body.DocumentName -ne "AWS-RunPatchBaseline" -or $body.Parameters.Operation[0] -ne $global:spec.operation -or $body.Parameters.RebootOption[0] -ne "NoReboot" -or $body.MaxConcurrency -ne "1" -or $body.MaxErrors -ne "1" -or $body.CloudWatchOutputConfig.CloudWatchLogGroupName -ne "/aws/ssm/application-patching") { throw "Unsafe/unexpected command scope" }',
+  '      if (@($body.InstanceIds).Count -ne 1 -or $body.InstanceIds[0] -ne $(if ($global:case -eq "hybrid") { "mi-0123456789abcdef0" } else { "i-0123456789abcdef0" }) -or $body.Targets -or $body.DocumentName -ne "AWS-RunPatchBaseline" -or $body.Parameters.Operation[0] -ne $global:spec.operation -or $body.Parameters.RebootOption[0] -ne "NoReboot" -or $body.MaxConcurrency -ne "1" -or $body.MaxErrors -ne [string]$global:spec.errors -or $body.CloudWatchOutputConfig.CloudWatchLogGroupName -ne "/aws/ssm/application-patching") { throw "Unsafe/unexpected command scope" }',
   '      $null = [guid]::Parse($body.Parameters."Snapshot-ID"[0])',
   '      if ($global:case -eq "send-error") { $global:LASTEXITCODE = 1; return "{}" }',
   '      if ($global:case -eq "missing-command") { return "{}" }',

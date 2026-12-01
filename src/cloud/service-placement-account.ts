@@ -10,6 +10,10 @@ export function servicePlacementAccount(platform:string,values:BlueprintValues,r
   // This workflow explicitly binds the Terraform caller to the cluster-role owner;
   // the STANDARD administrator role may legitimately belong to another account.
   if(blueprint==='aws_service_eks')actual=/^arn:[^:]+:iam::(\d{12}):role\/.+$/.exec(text('cluster_role'))?.[1]??'';
+  else if(blueprint==='aws_service_apprunner'){
+   // This bounded recipe checks all these references against the Terraform caller.
+   actual=(text('repository')==='ECR'?/^(\d{12})\.dkr\.ecr\./.exec(text('image'))?.[1]:'')||/^arn:aws:iam::(\d{12}):role\/.+$/.exec(text('role'))?.[1]||/^arn:aws:apprunner:[^:]+:(\d{12}):vpcconnector\/.+$/.exec(text('connector'))?.[1]||'';
+  }
   else if(/^\d{12}$/.test(text('account')))actual=text('account');
   validReference=/^\d{12}$/.test(header);
  }else if(platform==='azure'){

@@ -20,6 +20,9 @@ export const AWS_ACM_SERVICE = {
     const domain = String(values.domain ?? '').trim().toLowerCase();
     const alternatives = [...new Set(String(values.alternatives ?? '').split(',').map(value => value.trim().toLowerCase()).filter(value => value && value !== domain))];
     const domains = [domain, ...alternatives], zone = String(values.zone ?? '').trim(), algorithm = String(values.algorithm ?? '');
+    const location=String(values.aws_region??'');
+    for(const key of ['aws_region','domain','alternatives','zone','algorithm'])if(values[key]!==undefined&&typeof values[key]!=='string')reject(key,'Enter text or select a listed value.');
+    if(!awsServiceRegion.options!.some(option=>option.value===location))reject('aws_region','Select a listed region.');
     const validDomain = (value: string) => {
       const plain = value.replace(/^\*\./, '');
       return plain.length <= 253 && plain.includes('.') && plain.split('.').every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) && !/^\d+(?:\.\d+){3}$/.test(plain);
@@ -28,8 +31,9 @@ export const AWS_ACM_SERVICE = {
     if (domains.length > 10 || alternatives.some(value => !validDomain(value))) reject('alternatives', 'Enter valid alternative domains, up to ten total distinct names.');
     if (!/^Z[A-Z0-9]{2,31}$/.test(zone)) reject('zone', 'Enter an existing public Route 53 hosted zone ID.');
     if (!['RSA_2048', 'EC_prime256v1', 'EC_secp384r1'].includes(algorithm)) reject('algorithm', 'Select a supported certificate key algorithm.');
-    return awsServiceModule(String(values.aws_region ?? ''), [
-      dat('aws_route53_zone', 'validation', { zone_id: zone, private_zone: false }),
+    if(findings.some(f=>f.severity==='error'))return{files:{},findings};
+    return awsServiceModule(location, [
+      dat('aws_route53_zone', 'validation', { zone_id: zone, private_zone: false },[blk('lifecycle',{},[blk('postcondition',{condition:x('!self.private_zone'),error_message:'Use a public authoritative hosted zone for public ACM validation.'})])]),
       res('aws_acm_certificate', 'configured', { domain_name: domain, subject_alternative_names: alternatives, validation_method: 'DNS', key_algorithm: algorithm }, [
         blk('lifecycle', { create_before_destroy: true }, [blk('precondition', {
           condition: x('alltrue([for domain in ' + JSON.stringify(domains) + ' : trimprefix(domain, "*.") == trimsuffix(data.aws_route53_zone.validation.name, ".") || endswith(trimprefix(domain, "*."), ".${trimsuffix(data.aws_route53_zone.validation.name, ".")}")])'),
@@ -37,8 +41,8 @@ export const AWS_ACM_SERVICE = {
         })]),
       ]),
       res('aws_route53_record', 'validation', {
-        for_each: x('{ for domain, records in { for option in aws_acm_certificate.configured.domain_validation_options : trimprefix(option.domain_name, "*.") => { name = option.resource_record_name, type = option.resource_record_type, value = option.resource_record_value }... } : domain => records[0] }'),
-        zone_id: x('data.aws_route53_zone.validation.zone_id'), name: x('each.value.name'), type: x('each.value.type'), ttl: 60, records: x('[each.value.value]'), allow_overwrite: false,
+        for_each: x('toset('+JSON.stringify([...new Set(domains.map(domain=>domain.replace(/^\*\./,'')))])+')'),
+        zone_id: x('data.aws_route53_zone.validation.zone_id'), name: x('[for option in aws_acm_certificate.configured.domain_validation_options : option.resource_record_name if trimprefix(option.domain_name, "*.") == each.key][0]'), type: 'CNAME', ttl: 60, records: x('[[for option in aws_acm_certificate.configured.domain_validation_options : option.resource_record_value if trimprefix(option.domain_name, "*.") == each.key][0]]'), allow_overwrite: false,
       }),
       res('aws_acm_certificate_validation', 'configured', {
         certificate_arn: x('aws_acm_certificate.configured.arn'), validation_record_fqdns: x('[for record in aws_route53_record.validation : record.fqdn]'),
@@ -55,10 +59,19 @@ Run terraform init, terraform validate and terraform plan -out=service.tfplan. R
 ## Verify
 Confirm the certificate status is ISSUED and its SANs, algorithm and region match the application. Read validated_certificate_arn and use it in the consuming listener or service. Test the deployed endpoint with its actual hostname. Keep DNS validation records to support managed renewal, and monitor renewal and expiry. DNS validation does not create an application DNS record or HTTPS listener.
 
+The validation-record resource keys are derived from requested names, so unknown issuance values do not determine Terraform instance addresses. Wildcard/apex names share one validation record. Review existing DNS state before importing or replacing records; never overwrite records managed by another owner automatically.
+
 ## Recovery
 Keep the previous issued certificate attached until the replacement is validated and the endpoint passes testing. Correct DNS delegation or CAA records when issuance fails. Reattach the previous certificate if application validation fails. Review certificate associations before deletion and preserve validation records used by other certificates. Private CA, imported certificates and external DNS use their corresponding existing builders.
 
+## Cost and data authorization
+Review exact certificate offering, algorithm/client compatibility, issuance/renewal eligibility, service quotas, public-zone/query charges and consuming-service rates. This recipe requests standard DNS-validated public certificates; it does not enable exportable keys, ACME, private CA or CloudFront-managed HTTP-validation certificates. No private key is exported. Public certificates disclose domain names through public certificate transparency; DNS validation records are public too.
+
+For civilian, DoD and State use, confirm names contain no classified, controlled or export-controlled information, the exact regional offering and consuming boundary are authorized, and required agency product approval/exception, CDM, STIG/SRG and cryptographic validation evidence is recorded. AWS GovCloud guidance specifically excludes export-controlled data from ACM domain/SAN fields. DNS ownership and a certificate do not establish an ATO or approval to publish sensitive names. Actual delegation, CAA, issuance, renewal and application verification remain owner steps; this generator makes no DNS or ACM calls.
+
 https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html
+https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html
+https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-acm.html
 `, findings);
   },
 } satisfies Blueprint;

@@ -33,3 +33,13 @@ test('HTTP API rejects malformed paths, missing JWT configuration and invalid th
   const result = AWS_API_SERVICE.build({ ...values, authorization: 'JWT', issuer: 'http://identity.example.test', audiences: '', path: '/{proxy+}/more', rate: '', burst: -1 });
   for (const path of ['issuer', 'audiences', 'path', 'rate', 'burst']) assert.ok(result.findings.some(finding => finding.path === path), path);
 });
+
+test('HTTP API rejects malformed saved values and ambiguous routes without files',()=>{
+ for(const extra of [{aws_region:'unknown'},{rate:true},{burst:null},{retention:true},{name:true},{path:'//orders'},{path:'/{id}/{id}'},{authorization:'JWT',issuer:'https://identity.example.test/\nissuer',audiences:'orders'},{authorization:'JWT',issuer:'https://identity.example.test',audiences:42}]){
+ const result=AWS_API_SERVICE.build({...values,...extra} as typeof values);assert.ok(result.findings.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});
+ }
+});
+
+test('HTTP API supports default stages and retains logs and account-scoped permission',()=>{
+ const result=AWS_API_SERVICE.build({...values,stage:'$default',authorization:'NONE',issuer:false,audiences:42,scopes:true} as typeof values);assert.deepEqual(result.findings,[]);const code=result.files['main.tf']!;assert.match(code,/name\s+= "\$default"/);assert.match(code,/execution_arn}\/\$default\/\*\/\*/);assert.match(code,/source_account\s+= data.aws_caller_identity.current.account_id/);assert.match(code,/skip_destroy\s+= true/);assert.doesNotMatch(code,/aws_apigatewayv2_authorizer/);
+});

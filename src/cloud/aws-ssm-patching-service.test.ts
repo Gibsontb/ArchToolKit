@@ -28,5 +28,15 @@ test('Windows install and Linux scan variants choose actual OS filters without h
   }
 });
 test('patch setup rejects unbounded schedules, invalid roles, unknown OS and bad timing/error inputs', () => {
-  for (const [key, value] of Object.entries({ os: 'UBUNTU', group: '*', approval_days: 101, operation: 'DELETE', reboot: 'true', schedule: 'rate(1 minute)', timezone: 'invalid zone', duration: 0, cutoff: 3, concurrency: 51, errors: 0, enabled: 'true', role: 'bad', kms: '' })) assert.ok(blueprint.build({ ...values, [key]: value }).findings.some(f => f.path === key), key);
+  for (const [key, value] of Object.entries({ os: 'UBUNTU', group: '*', approval_days: 101, operation: 'DELETE', reboot: 'true', schedule: 'rate(1 minute)', timezone: 'invalid zone', duration: 0, cutoff: 3, concurrency: 51, errors: -1, enabled: 'true', role: 'bad', kms: '' })) assert.ok(blueprint.build({ ...values, [key]: value }).findings.some(f => f.path === key), key);
+});
+
+test('patch setup rejects malformed imports and fictitious time zones before helper generation',()=>{
+ for(const extra of [{aws_region:'['},{approval_days:true},{duration:true},{cutoff:false},{concurrency:true},{errors:true},{log_retention:true},{timezone:'America/NotReal'},{group:true},{role:'arn:aws:iam::123456789012:role/path/'},{kms:'arn:aws:kms:us-east-1:123456789012:key/'+ '-'.repeat(36)}]){
+ const result=blueprint.build({...values,...extra} as typeof values);assert.ok(result.findings.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});
+ }
+});
+
+test('patch setup supports zero error threshold and retains encrypted command logs',()=>{
+ const result=blueprint.build({...values,errors:0,approval_days:0,duration:24,cutoff:23,timezone:'America/New_York'});assert.deepEqual(result.findings,[]);assert.match(result.files['main.tf']!,/max_errors\s+= "0"/);assert.match(result.files['main.tf']!,/skip_destroy\s+= true/);assert.match(result.files['OPERATE.ps1']!,/MaxErrors = '0'/);
 });

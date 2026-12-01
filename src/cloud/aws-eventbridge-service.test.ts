@@ -30,3 +30,14 @@ test('EventBridge rejects malformed patterns, reserved new bus names and retry r
   const invalid = AWS_EVENTBRIDGE_SERVICE.build({ ...values, pattern: '[]', bus_mode: 'new', attempts: '', age: 0 });
   for (const path of ['pattern', 'bus_name', 'attempts', 'age']) assert.ok(invalid.findings.some(finding => finding.path === path), path);
 });
+
+test('EventBridge blocks malformed controls and ambiguous JSON without files',()=>{
+ for(const extra of [{aws_region:'unknown'},{attempts:false},{attempts:null},{age:true},{enabled:'yes'},{dlq:1},{pattern:'{"source":["a"],"source":["b"]}'},{pattern:'{"detail":{"value":[1e999]}}'},{pattern:true},{name:'order.events'},{dlq_name:true}]){
+ const result=AWS_EVENTBRIDGE_SERVICE.build({...values,...extra} as typeof values);assert.ok(result.findings.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});
+ }
+});
+
+test('EventBridge supports dotted rules with explicit standard queue and literal patterns',()=>{
+ const result=AWS_EVENTBRIDGE_SERVICE.build({...values,name:'order.events',dlq_name:'order-events-delivery',attempts:0,age:60,enabled:'false',dlq:'true',pattern:'{"detail":{"path":["${literal}"]}}'} as typeof values);assert.deepEqual(result.findings,[]);const code=result.files['main.tf']!;assert.match(code,/name\s+= "order-events-delivery"/);assert.match(code,/max_message_size\s+= 1048576/);assert.match(code,/state\s+= "DISABLED"/);assert.match(code,/\$\$\{literal\}/);assert.match(code,/source_account\s+= data.aws_caller_identity.current.account_id/);assert.match(result.files['versions.tf']!,/>= 6.20.0, < 7.0.0/);
+ const hidden=AWS_EVENTBRIDGE_SERVICE.build({...values,name:'order.events',dlq:false,dlq_name:true} as typeof values);assert.deepEqual(hidden.findings,[]);assert.doesNotMatch(hidden.files['main.tf']!,/aws_sqs_queue/);
+});

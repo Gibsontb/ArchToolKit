@@ -28,3 +28,16 @@ test('Step Functions enforces Express timeout and partition-specific execution r
   const invalid = AWS_STEPFUNCTIONS_SERVICE.build({ ...values, role: '', attempts: '', interval: 0 });
   for (const path of ['role', 'attempts', 'interval']) assert.ok(invalid.findings.some(finding => finding.path === path), path);
 });
+
+test('Step Functions blocks malformed saved controls without exported files',()=>{
+ for(const extra of [{aws_region:'unknown'},{attempts:false},{timeout:true},{interval:null},{tracing:'yes'},{retention:true},{log_level:'DEBUG'},{role:'arn:aws:iam::123456789012:role/path/'},{role:'arn:aws:iam::123456789012:role/'+ 'a'.repeat(65)},{name:true}]){
+ const result=AWS_STEPFUNCTIONS_SERVICE.build({...values,...extra} as typeof values);assert.ok(result.findings.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});
+ }
+});
+
+test('Step Functions supports explicit log levels, retained groups and independent tracing',()=>{
+ for(const log_level of ['ALL','ERROR','FATAL','OFF']){
+ const result=AWS_STEPFUNCTIONS_SERVICE.build({...values,type:'EXPRESS',log_level,tracing:'false',...(log_level==='OFF'?{retention:false}:{})} as typeof values);assert.deepEqual(result.findings,[]);const code=result.files['main.tf']!;assert.match(code,new RegExp('level\\s+= "'+log_level+'"'));assert.match(code,/enabled\s+= false/);
+ if(log_level==='OFF'){assert.doesNotMatch(code,/aws_cloudwatch_log_group/);assert.doesNotMatch(code,/log_destination/);}else{assert.match(code,/skip_destroy\s+= true/);assert.match(code,/log_destination/);}
+ }
+});

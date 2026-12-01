@@ -8,7 +8,7 @@
       "liveDeployment": "not-run-or-not-recorded",
       "counts": {
         "catalogEntries": 702,
-        "reviewed": 197,
+        "reviewed": 209,
         "locallyVerified": 103,
         "open": 599,
         "integrationOpen": 7
@@ -148,11 +148,11 @@
           "id": "amazon-api-gateway",
           "name": "Amazon API Gateway",
           "category": "Networking and Content Delivery",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "3bc942fd6abf287198cbdb05bc55d5ec76bd2890f761d720b8a0082644a71543",
-          "variants": 0,
+          "variants": 2,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -161,11 +161,11 @@
           "id": "amazon-appflow",
           "name": "Amazon AppFlow",
           "category": "Application Integration",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "cdefe184fbb4f97a92698e22ded6ffd52547b2318f04179e0d39453befbef38c",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -602,11 +602,11 @@
           "id": "amazon-cloudfront",
           "name": "Amazon CloudFront",
           "category": "Networking and Content Delivery",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "83c076d27c6b6eb59ff7be6db442c4f336197d2f0905cd896dc87cea6bd59747",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1276,11 +1276,11 @@
           "id": "amazon-elastic-kubernetes-service",
           "name": "Amazon Elastic Kubernetes Service",
           "category": "Containers",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "bbc45df8775e29acb0477408e874ba5e50ea023a06353b2bb9027f036151a540",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1366,11 +1366,11 @@
           "id": "amazon-eventbridge",
           "name": "Amazon EventBridge",
           "category": "Application Integration",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "d6d507693641cbbb49ba86bf3c923aa9d81cfb430c7aac333f7fb7ebfe4e4925",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3435,11 +3435,11 @@
           "id": "aws-app-runner",
           "name": "AWS App Runner",
           "category": "Compute",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "264794a6067a69cf041eea96ebf4c3b9cab8c00f3bc6fa25b5f0f3947addb8b5",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3630,11 +3630,11 @@
           "id": "aws-backup",
           "name": "AWS Backup",
           "category": "Storage",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "46a86d0db699de6131869479cf0873b32d9dca28b515732c233759f73cb79c52",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3797,11 +3797,11 @@
           "id": "aws-certificate-manager",
           "name": "AWS Certificate Manager",
           "category": "Security, Identity, and Compliance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "909fd4efd48a5434a31875a713e72597b95b50f06afb8d5f415b7ec9d71a804d",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -6430,11 +6430,11 @@
           "id": "aws-step-functions",
           "name": "AWS Step Functions",
           "category": "Application Integration",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "4c7a8dd632487a1b2d603ed4289427bbaa9744edde0db2b6aaf511bb6d89d3aa",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -6567,11 +6567,11 @@
           "id": "aws-systems-manager",
           "name": "AWS Systems Manager",
           "category": "Management and Governance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "f51e56a7e3e95b7375fadeecd1eda3b6606d8e329e626dfc93884ec706cd2e8d",
-          "variants": 0,
+          "variants": 2,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -6859,11 +6859,11 @@
           "id": "aws-wafv2",
           "name": "AWS WAFV2",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "4b86214381ab5513693c3bcf94e48391b7d3d50e4f0f9fc578a069f7110ed14b",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -7240,11 +7240,11 @@
           "id": "elastic-load-balancing",
           "name": "Elastic Load Balancing",
           "category": "Networking and Content Delivery",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "c0c874702cec145690e37019cdd13ba04082d80cd7796730916da5567d20d3b5",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"

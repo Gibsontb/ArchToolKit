@@ -19,3 +19,17 @@ test('AppFlow validates owner/org URL/key/projection/destination before exportin
   assert.ok(blueprint.build({...values,fields:'Id,Id'}).findings.some(f=>f.path==='fields'));
   assert.ok(blueprint.build({...values,instance:'https://approved.my.salesforce.com/path'}).findings.some(f=>f.path==='instance'));
 });
+
+test('AppFlow rejects unsupported private-connection regions and malformed saved values without files',()=>{
+ for(const extra of [{aws_region:'us-east-2'},{aws_region:'us-west-1'},{account:123456789012},{fields:true},{prefix:true},{object:true},{bucket:'sthree-reserved-output'},{bucket:'amzn-s3-demo-output'},{kms:values.kms.toUpperCase()}]){
+ const result=blueprint.build({...values,...extra} as typeof values);assert.ok(result.findings.some(f=>f.severity==='error'),JSON.stringify(extra));assert.deepEqual(result.files,{});
+ }
+});
+
+test('AppFlow exports strict pre-session configuration checks and configuration-bound transfer requests',()=>{
+ const result=blueprint.build({...values,aws_region:'us-west-2',kms:values.kms.replace('us-east-1','us-west-2'),fields:'Name'});assert.deepEqual(result.findings,[]);assert.match(result.files['INSPECT.py']!,/c = load_config/);assert.match(result.files['INSPECT.py']!,/ignore_configured_endpoint_urls=True/);assert.match(result.files['INSPECT.py']!,/Policy merge file differs/);assert.match(result.files['START-APPROVED.ps1']!,/configurationSha256 = \$configurationHash/);assert.match(result.files['START-APPROVED.ps1']!,/Flow configuration changed during inspection/);assert.match(result.files['requirements.txt']!,/1.44.12/);assert.equal(blueprint.inputs.find(i=>i.id==='format')?.options?.[0]?.label,'JSONL — newline-delimited JSON');
+});
+
+test('AppFlow inspector uses the actual SDK pathPrefixHierarchy response field',()=>{
+ const result=blueprint.build(values);assert.deepEqual(result.findings,[]);assert.match(result.files['INSPECT.py']!,/'pathPrefixHierarchy':\['EXECUTION_ID'\]/);assert.doesNotMatch(result.files['INSPECT.py']!,/'prefixHierarchy'/);assert.match(result.files['main.tf']!,/prefix_hierarchy\s+= \["EXECUTION_ID"\]/);
+});
