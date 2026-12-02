@@ -15,13 +15,17 @@ base={'account':c['account'],'group':{'Name':c['group'],'GroupArn':c['groupArn']
 'ssm':[{'InstanceId':id,'PingStatus':'Online','ResourceType':'EC2Instance','PlatformType':'Linux' if i==0 else 'Windows','AgentVersion':'3.3.1957.0'} for i,id in enumerate(c['instances'])],'asg':[],'absent':False,'error':'ResourceNotFoundException',
 'app':{'AccountId':c['account'],'ResourceGroupName':c['group'],'DiscoveryType':'RESOURCE_GROUP_BASED','AutoConfigEnabled':False,'CWEMonitorEnabled':True,'OpsCenterEnabled':False,'AttachMissingPermission':False},
 'components':[{'ComponentName':'component-'+str(i),'Monitor':True,'Tier':'DEFAULT'} for i in range(2)],'members':[[arn] for arn in c['resources']]}
+(root/'SDK-FIXTURE.json').write_text(json.dumps({'config':c,'data':base}))
 class ClientError(Exception):
  def __init__(self,code): self.response={'Error':{'Code':code}}
 class Config:
- def __init__(self,**kw): assert kw['use_fips_endpoint'] is True
+ def __init__(self,**kw): assert kw=={'region_name':c['region'],'signature_version':'v4','use_fips_endpoint':True,'use_dualstack_endpoint':False,'ignore_configured_endpoint_urls':True,'retries':{'mode':'standard','total_max_attempts':3}}
+sessions=0
 class Session:
- def __init__(self,**kw): assert kw=={'region_name':c['region']}
- def client(self,name,**kw): assert name in ['sts','resource-groups','ec2','ssm','autoscaling','application-insights'];return self
+ def __init__(self,**kw):
+  global sessions
+  sessions+=1;assert kw=={'region_name':c['region']}
+ def client(self,name,**kw): assert name in ['sts','resource-groups','ec2','ssm','autoscaling','application-insights'] and kw['region_name']==c['region'];return self
  def get_caller_identity(self): return {'Account':data['account']}
  def get_group(self,**kw): assert kw=={'Group':c['group']};return {'Group':data['group']}
  def get_group_query(self,**kw): assert kw=={'Group':c['group']};return {'GroupQuery':{'GroupName':c['group'],'ResourceQuery':data['query']}}
@@ -53,6 +57,7 @@ class Session:
   assert kw['ResourceGroupName']==c['group'] and kw['AccountId']==c['account'];i=int(kw['ComponentName'].split('-')[-1]);return {'ApplicationComponent':data['components'][i],'ResourceList':data['members'][i]}
 sys.modules['boto3']=types.SimpleNamespace(Session=Session);sys.modules['botocore']=types.ModuleType('botocore');sys.modules['botocore.config']=types.SimpleNamespace(Config=Config);sys.modules['botocore.exceptions']=types.SimpleNamespace(ClientError=ClientError)
 cases=['preflight','check','legacy-only','group-pages','instance-pages','ssm-pages','component-pages','existing','denied','missing-post','account','group-owner','query-all','query-extra-tag','group-extra','group-duplicate','group-pending','group-token','group-errors','instance-extra','instance-duplicate','instance-stopped','instance-profile','instance-asg','ssm-missing','ssm-duplicate','ssm-offline','ssm-platform','matching-asg','app-owner','account-wide','future-auto','missing-permissions','ops-center','sns','remarks','component-off','component-tier','component-extra','component-duplicate','resource-overlap','resource-outside','resource-missing']
+cases+=['query-duplicate','query-nonfinite','query-oversize']
 for scenario in cases:
  data=copy.deepcopy(base);flags=[] if scenario in ['preflight','existing','denied'] else ['--check']
  if scenario in ['preflight','denied','missing-post']: data['absent']=True
@@ -61,6 +66,9 @@ for scenario in cases:
  if scenario=='group-owner': data['group']['GroupArn']=c['groupArn'].replace(c['account'],'000000000000')
  if scenario=='query-all': data['query']['Query']=json.dumps({'ResourceTypeFilters':['AWS::AllSupported'],'TagFilters':[{'Key':c['tagKey'],'Values':[c['tagValue']]}]})
  if scenario=='query-extra-tag': q=json.loads(data['query']['Query']);q['TagFilters'].append({'Key':'other','Values':['expansion']});data['query']['Query']=json.dumps(q)
+ if scenario=='query-duplicate': data['query']['Query']=data['query']['Query'][:-1]+',"ResourceTypeFilters":["AWS::EC2::Instance"]}'
+ if scenario=='query-nonfinite': data['query']['Query']=data['query']['Query'][:-1]+',"extra":NaN}'
+ if scenario=='query-oversize': data['query']['Query']=' '*65537
  if scenario=='group-extra': data['resources'].append({'Identifier':{'ResourceArn':'other','ResourceType':'AWS::EC2::Instance'}})
  if scenario=='group-duplicate': data['resources'].append(copy.deepcopy(data['resources'][0]))
  if scenario=='group-pending': data['resources'][0]['Status']={'Name':'PENDING'}
@@ -96,6 +104,45 @@ for scenario in cases:
  assert 'SYNTHETIC-UNEXPECTED-DETAIL-NOT-TO-PRINT' not in out.getvalue()+errors.getvalue()
  if success and scenario!='preflight':
   report=json.loads(out.getvalue());assert report['applicationComponentMetadataVerified'] is True and report['expectedEc2Instances']==2 and report['actualTelemetryProven'] is False and report['guestAgentConfigurationProven'] is False
-print(str(len(cases))+' Application Insights group/SSM/ASG/component metadata cases passed; SDK doubles only, no agent/IAM/log actions')
+module=runpy.run_path(str(root/'INSPECT.py'),run_name='guard_test')
+invalid=[]
+for key in c:
+ bad=copy.deepcopy(c);del bad[key];invalid.append(json.dumps(bad))
+ for value in [None,True,{},[],123]:
+  bad=copy.deepcopy(c);bad[key]=value;invalid.append(json.dumps(bad))
+for patch in [{'region':'eu-west-1'},{'partition':'aws-us-gov'},{'groupArn':'other'},{'instances':c['instances']*2},{'resources':list(reversed(c['resources']))},{'tagKey':'aws:reserved'},{'tagValue':''}]:
+ bad=copy.deepcopy(c);bad.update(patch);invalid.append(json.dumps(bad))
+invalid+=['[]','null','{"account":"first","account":"second"}',json.dumps(c)[:-1]+',"extra":NaN}',json.dumps(c)[:-1]+',"extra":Infinity}',' '*65537,'{']
+for raw in invalid:
+ (root/'APPINSIGHTS-CONFIG.json').write_text(raw);before=sessions;sys.argv=['INSPECT.py']
+ try: module['main']()
+ except (ValueError,RuntimeError): pass
+ else: raise AssertionError('Invalid config accepted')
+ assert sessions==before
+valid_count=0
+for region in ['us-east-1','us-east-2','us-west-1','us-west-2','us-gov-east-1','us-gov-west-1']:
+ for size in [1,20]:
+  good=copy.deepcopy(c);good['region']=region;good['partition']='aws-us-gov' if region.startswith('us-gov') else 'aws'
+  good['groupArn']='arn:'+good['partition']+':resource-groups:'+region+':'+good['account']+':group/'+good['group']
+  good['instances']=['i-'+format(i+1,'017x') for i in range(size)]
+  good['resources']=['arn:'+good['partition']+':ec2:'+region+':'+good['account']+':instance/'+item for item in good['instances']]
+  (root/'APPINSIGHTS-CONFIG.json').write_text(json.dumps(good));assert module['configuration']()==good;valid_count+=1
+pagination_count=0
+for token in [True,123,{},['bad'],'x'*8193]:
+ def bad_token(**kwargs): return {'NextToken':token}
+ try: list(module['pages'](bad_token))
+ except ValueError: pass
+ else: raise AssertionError('Bad pagination token accepted')
+ pagination_count+=1
+count=0
+def endless(**kwargs):
+ global count
+ count+=1;return {'NextToken':str(count)}
+try: list(module['pages'](endless))
+except ValueError: pass
+else: raise AssertionError('Pagination limit not enforced')
+assert count==100
+(root/'APPINSIGHTS-CONFIG.json').write_text(json.dumps(c))
+print(str(len(cases))+' Application Insights metadata cases, '+str(valid_count)+' valid/'+str(len(invalid))+' invalid pre-session configs and '+str(pagination_count+1)+' pagination guards passed; SDK doubles only, no agent/IAM/log actions')
 `);
 const check=spawnSync(process.env.PYTHON_PATH||'python',[join(work,'test.py')],{encoding:'utf8',windowsHide:true});process.stdout.write((check.stdout||'')+(check.stderr||''));if(check.error)throw check.error;if(check.status!==0)throw new Error('Inspect '+work);console.log(work);

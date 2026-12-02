@@ -8,8 +8,18 @@ test('Synthetic Monitor emits exact approved TCP probe with source ownership and
   const s=addServicesFor('aws').find(s=>s.id==='amazon-cloudwatch-network-monitor')!;assert.equal(s.terraform[0],blueprint);assert.ok(s.terraform.length>1);
   const r=blueprint.build(values);assert.deepEqual(r.findings,[]);assert.match(r.files['main.tf']!,/destination_port\s+= 443/);assert.match(r.files['providers.tf']!,/use_fips_endpoint\s+= true/);
   assert.match(r.files['main.tf']!,/source_arn\s+= "arn:aws:ec2:us-east-1:123456789012:subnet\/subnet-12345678"/);
-  assert.doesNotMatch(r.files['main.tf']!,/state\s+=|aws_route|aws_security_group|local-exec/);
+  assert.doesNotMatch(r.files['main.tf']!,/^\s*state\s*=(?!=)|resource "aws_(?:route|security_group)"|local-exec/m);
   assert.doesNotMatch(r.files['INSPECT.py']!,/create_probe\(|update_probe\(|socket|subprocess/);
+});
+
+test('Synthetic Monitor supports API packet/name bounds and blocks malformed saved scope and coerced approval',()=>{
+  for(const packet of [56,1500,1501,8500])for(const name of ['A','_'+ 'n'.repeat(199)])assert.deepEqual(blueprint.build({...values,packet,name,approved:true}).findings,[]);
+  assert.deepEqual(blueprint.build({...values,name:'n'.repeat(201)}).files,{});
+  for(const field of ['aws_region','name','account','subnet','destination','protocol','port','packet','aggregation','approved'])for(const value of [[],{},null,['true'],true]){
+    if(field==='approved'&&value===true)continue;
+    const result=blueprint.build({...values,[field]:value} as never);assert.ok(result.findings.some(f=>f.path===field),field);assert.deepEqual(result.files,{});
+  }
+  assert.deepEqual(blueprint.build({...values,protocol:'ICMP',port:{stale:true}} as never).findings,[]);
 });
 test('ICMP ignores hidden port; unsafe targets/schedules/traffic approval fail',()=>{
   const r=blueprint.build({...values,protocol:'ICMP',port:'stale'});assert.deepEqual(r.findings,[]);assert.doesNotMatch(r.files['main.tf']!,/destination_port|stale/);

@@ -6,7 +6,8 @@ import {defaultValues} from '../src/kit/blueprint.ts';
 import {AWS_CLOUDFRONT_KVS_SERVICE as blueprint} from '../src/cloud/aws-cloudfront-kvs-service.ts';
 import {terraformEnv} from './terraform-init.mjs';
 import {WORK_CACHE,WORK_TMP} from './work.mjs';
-const work=mkdtempSync(join(WORK_TMP,'cloudfront-kvs-plan-')),account='123456789012',arn='arn:aws:cloudfront::'+account+':key-value-store/12345678-abcd-4bcd-8bcd-123456789abc';const result=blueprint.build({...defaultValues(blueprint),name:'reviewed-edge',account,approved:'true'});if(result.findings.length)throw new Error(JSON.stringify(result.findings));
+const flag=process.env.KVS_FLAG_VALUE||'false';
+const work=mkdtempSync(join(WORK_TMP,'cloudfront-kvs-plan-')),account='123456789012',arn='arn:aws:cloudfront::'+account+':key-value-store/12345678-abcd-4bcd-8bcd-123456789abc';const result=blueprint.build({...defaultValues(blueprint),name:'reviewed-edge',account,enabled:flag,approved:'true'});if(result.findings.length)throw new Error(JSON.stringify(result.findings));
 for(const[name,body]of Object.entries(result.files))if(name.endsWith('.tf')||name==='FEATURE-FLAG.js')writeFileSync(join(work,name),body);
 writeFileSync(join(work,'global.tftest.hcl'),`mock_provider "aws" {
  override_during = plan
@@ -26,7 +27,7 @@ mock_provider "aws" {
 run "nonsecret_key_and_unpublished_association" {
  command = plan
  assert {
-  condition = aws_cloudfrontkeyvaluestore_key.flag.key == "migration_enabled" && aws_cloudfrontkeyvaluestore_key.flag.value == "false" && aws_cloudfrontkeyvaluestore_key.flag.key_value_store_arn == "${arn}" && !aws_cloudfront_function.configured.publish && aws_cloudfront_function.configured.runtime == "cloudfront-js-2.0" && contains(aws_cloudfront_function.configured.key_value_store_associations,"${arn}")
+  condition = aws_cloudfrontkeyvaluestore_key.flag.key == "migration_enabled" && aws_cloudfrontkeyvaluestore_key.flag.value == "${flag}" && aws_cloudfrontkeyvaluestore_key.flag.key_value_store_arn == "${arn}" && !aws_cloudfront_function.configured.publish && aws_cloudfront_function.configured.runtime == "cloudfront-js-2.0" && contains(aws_cloudfront_function.configured.key_value_store_associations,"${arn}")
   error_message = "Keep the exact owned nonsecret flag and unpublished runtime2 association."
  }
 }

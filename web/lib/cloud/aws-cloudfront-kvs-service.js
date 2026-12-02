@@ -15,12 +15,15 @@ export const AWS_CLOUDFRONT_KVS_SERVICE={
   ],
   build(values)                                    {
     const findings          =[],reject=(path       ,message       )=>findings.push(error('aws.cloudfront.kvs.'+path,message,{path}));
-    const region=String(values.aws_region??''),name=String(values.name??'').trim(),account=String(values.account??'').trim(),enabled=String(values.enabled??'');
+    const text=(path       )=>{const value=values[path];if(value!==undefined&&typeof value!=='string')reject(path,'Use a text value, not a saved array, object, number or flag.');return typeof value==='string'?value.trim():'';};
+    const choice=(path       )=>{const value=values[path];if(value===true||value==='true')return 'true';if(value===false||value==='false')return 'false';reject(path,'Choose a literal true or false value.');return '';};
+    const region=text('aws_region'),name=text('name'),account=text('account'),enabled=choice('enabled'),approved=choice('approved');
     if(region!=='us-east-1')reject('aws_region','This commercial global workflow uses US East1 control APIs; data is not confined to that region.');
     if(!/^[a-z][a-z0-9_-]{2,49}$/.test(name))reject('name','Use3–50 lowercase letters/digits/underscores/hyphens, no sensitive metadata.');
     if(!/^\d{12}$/.test(account))reject('account','Use the12-digit commercial store/function owner account.');
     if(!['true','false'].includes(enabled))reject('enabled','Select the nonsecret boolean flag value.');
-    if(String(values.approved)!=='true')reject('approved','Record owner approval for global nonsecret data and separate KVS API cryptographic boundary.');
+    if(approved!=='true')reject('approved','Record owner approval for global nonsecret data and separate KVS API cryptographic boundary.');
+    if(findings.length)return {...awsServiceModule(region,[],GUIDE,findings),files:{}};
     const functionName=name+'-flag';
     const result=awsServiceModule(region,[
       blk('provider',{alias:'control',region,use_fips_endpoint:true,allowed_account_ids:[account]},[],['aws']),
@@ -29,7 +32,7 @@ export const AWS_CLOUDFRONT_KVS_SERVICE={
       res('aws_cloudfrontkeyvaluestore_key','flag',{provider:x('aws.data'),key_value_store_arn:x('aws_cloudfront_key_value_store.configured.arn'),key:'migration_enabled',value:enabled},[blk('lifecycle',{prevent_destroy:true})]),
       res('aws_cloudfront_function','configured',{provider:x('aws.control'),name:functionName,runtime:'cloudfront-js-2.0',publish:false,comment:'Unpublished nonsecret flag request header example',code:x('file("FEATURE-FLAG.js")'),key_value_store_associations:x('[aws_cloudfront_key_value_store.configured.arn]'),depends_on:x('[aws_cloudfrontkeyvaluestore_key.flag]')},[blk('lifecycle',{prevent_destroy:true})]),
       output('store_arn','aws_cloudfront_key_value_store.configured.arn'),output('store_id','aws_cloudfront_key_value_store.configured.id'),output('function_arn','aws_cloudfront_function.configured.arn')],GUIDE,findings);
-    return {...result,files:{...result.files,'INSPECT.py':cloudFrontKvsInspection,'FEATURE-FLAG.js':cloudFrontFlagFunction,'KVS-CONFIG.json':JSON.stringify({region,name,account,functionName,key:'migration_enabled',value:enabled},null,2)+'\n'}};
+    return {...result,files:{...result.files,'INSPECT.py':cloudFrontKvsInspection,'FEATURE-FLAG.js':cloudFrontFlagFunction,'requirements.txt':'boto3[crt]>=1.44.12,<2\nbotocore>=1.44.12,<2\n','KVS-CONFIG.json':JSON.stringify({region,name,account,functionName,key:'migration_enabled',value:enabled},null,2)+'\n'}};
   },
 }                    ;
 const GUIDE=`# Global nonsecret CloudFront feature flag staging
@@ -41,6 +44,8 @@ US East1 is the CONTROL API location, NOT a regional data residency boundary. Cl
 Prepare approved AWS provider5.100+within the pinned major, protected state and least exact store/function/key deployment/IAM permissions. Data API temporary credentials require STS version2 session tokens and SigV4A support; use owner-approved regional STS/SDK crypto tooling rather than changing account token preferences automatically. The store control ETag and key-content data ETag are different and NOT interchangeable. Native key resource handles data API concurrency; coordinate one authoritative writer and do not use console/SDK writes concurrently with Terraform ownership. No plaintext credentials or automatic global STS setting change is emitted.
 
 Run python INSPECT.py first with approved boto3/botocore and, for data checks, the SDK SigV4A runtime dependencies. It requires exact owner, absent store name and absent DEVELOPMENT/LIVE function names; denied/unsupported API calls do not establish absence. Review global service quotas and existing resource/state ownership. Run terraform init/validate/plan, review boolean value/global resources/charges and owner-apply the approved protected plan. Store/flag creation occurs before function association; publish=false keeps it unpublished. Actual apply still creates global data, not a regional sandbox. No live invocation or user traffic changes occur from this unassociated function.
+
+Use an owner-approved pinned environment satisfying requirements.txt, including the boto3 CRT extra required for SigV4A; installation is not automatic. INSPECT.py validates the exact bounded 64 KiB configuration, unique finite JSON, derived function name/fixed key/literal boolean and owner before creating a credential session. Control clients pin regional STS/SigV4/FIPS; the distinct data client explicitly uses SigV4A without FIPS. Both ignore configured endpoint URLs, disable dual-stack and bound read-only attempts to 3 total. A missing CRT dependency or unsupported crypto path is a failure, never a downgrade to another signing method.
 
 After apply run python INSPECT.py --check --store-id <exact-store_id>. It checks exact READY store owner/UUID/globalARN, DEVELOPMENT runtime2.0/function identity/storeassociation and absent LIVE version. It separately reads KVS data metadata (oneitem) and only the known nonsecret boolean key; never enumerates arbitrary keys/values. It checks actual value, but does not print it or ETags. Store/function metadata does not prove edge propagation, effective IAM, deployed viewer behavior or no outside distribution associations. Use actual owner API/distribution inventory and appropriate access tests before any publication. The checker does not run TestFunction, publish or invoke the function.
 

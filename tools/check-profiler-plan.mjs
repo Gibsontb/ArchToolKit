@@ -20,11 +20,13 @@ for(const region of ['us-east-1','us-east-2','us-west-2'])for(const platform of 
 mock_provider "aws" {
  alias = "profiler"
  override_during = plan
+ mock_data "aws_caller_identity" { defaults = { account_id = "${account}" } }
  mock_resource "aws_codeguruprofiler_profiling_group" { defaults = { arn = "${arn}" } }
 }
 mock_provider "aws" {
  alias = "foreign"
  override_during = plan
+ mock_data "aws_caller_identity" { defaults = { account_id = "${account}" } }
  mock_resource "aws_codeguruprofiler_profiling_group" { defaults = { arn = "${arn.replace(account,'000000000000')}" } }
 }
 run "disabled_group" {

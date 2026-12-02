@@ -67,15 +67,19 @@ import { AWS_MWAA_SERVICE } from '../src/cloud/aws-mwaa-service.ts';
 import { AWS_ACCESS_ANALYZER_SERVICE } from '../src/cloud/aws-access-analyzer-service.ts';
 import { AWS_APPFLOW_SERVICE } from '../src/cloud/aws-appflow-service.ts';
 import { AWS_DSQL_SERVICE } from '../src/cloud/aws-dsql-service.ts';
+import {AWS_BEDROCK_SERVICE} from '../src/cloud/aws-bedrock-service.ts';
+import {bedrockInferenceRegions,bedrockFipsRegions} from '../src/cloud/aws-bedrock-files.ts';
 import { AWS_DLM_SERVICE } from '../src/cloud/aws-dlm-service.ts';
 import { AWS_NETWORKMONITOR_SERVICE } from '../src/cloud/aws-networkmonitor-service.ts';
 import { AWS_INTERNETMONITOR_SERVICE } from '../src/cloud/aws-internetmonitor-service.ts';
 import { AWS_CLOUDFRONT_KVS_SERVICE } from '../src/cloud/aws-cloudfront-kvs-service.ts';
 import { AWS_APPINSIGHTS_SERVICE } from '../src/cloud/aws-appinsights-service.ts';
 import { AWS_COGNITO_IDENTITY_SERVICE } from '../src/cloud/aws-cognito-identity-service.ts';
+import { AWS_COGNITO_SERVICE } from '../src/cloud/aws-cognito-service.ts';
+import { AWS_COGNITO_M2M_SERVICE } from '../src/cloud/aws-cognito-m2m-service.ts';
 import { AWS_PRIVATECA_SERVICE } from '../src/cloud/aws-privateca-service.ts';
 import { AWS_RBIN_SERVICE } from '../src/cloud/aws-rbin-service.ts';
-import { AWS_PROFILER_SERVICE } from '../src/cloud/aws-profiler-service.ts';
+import { AWS_PROFILER_SERVICE,profilerRegions } from '../src/cloud/aws-profiler-service.ts';
 import { AWS_SWF_SERVICE } from '../src/cloud/aws-swf-service.ts';
 import { AWS_LICENSEMANAGER_SERVICE } from '../src/cloud/aws-licensemanager-service.ts';
 import { AWS_COST_ANOMALY_SERVICE } from '../src/cloud/aws-cost-anomaly-service.ts';
@@ -196,6 +200,7 @@ const fixtures = [
   ...['npm','pypi','maven','nuget'].map((format,i)=>['aws-codeartifact','aws_service_codeartifact_repository',{domain:'migration-packages',repository:'approved-pilot',account:'123456789012',key:'arn:aws:kms:'+['us-east-1','us-east-2','us-west-2','us-east-1'][i]+':123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc',format,approved:'true'},'aws_codeartifact_repository',undefined,['us-east-1','us-east-2','us-west-2','us-east-1'][i]]),
   ...['us-east-1','us-east-2','us-west-1','us-west-2','us-gov-east-1','us-gov-west-1'].map((region,i)=>['amazon-recycle-bin','aws_service_rbin_retention',{name:'migration-recovery',account:'123456789012',resource_type:i%2?'EC2_IMAGE':'EBS_SNAPSHOT',scope:i%2?'region_locked':'tag',...(i%2?{}:{tag_key:'MigrationWave',tag_value:'pilot-1'}),approved:'true'},'aws_rbin_rule',undefined,region]),
   ...['us-east-1','us-east-2','us-west-2'].flatMap(region=>['Default','AWSLambda'].map(platform=>['amazon-codeguru-profiler','aws_service_profiler_staged',{name:'migration-profiler',account:'123456789012',platform,approved:'true'},'aws_codeguruprofiler_profiling_group',undefined,region])),
+  ...profilerRegions.flatMap(region=>['Default','AWSLambda'].map(platform=>['amazon-codeguru-profiler','aws_service_profiler_staged',{name:platform==='Default'?'A':'_'+'n'.repeat(254),account:'234567890123',platform,approved:'true'},'aws_codeguruprofiler_profiling_group',undefined,region])),
   ...['us-east-1','us-east-2','us-west-1','us-west-2','us-gov-east-1','us-gov-west-1'].map((region,i)=>['amazon-simple-workflow-service','aws_service_swf_domain',{name:'migration-workflow',account:'123456789012',days:['7','30','60','90','30','90'][i],approved:'true'},'aws_swf_domain',undefined,region]),
   ...['vCPU','Instance','Core','Socket'].flatMap((type,i)=>['soft','hard'].map((limit,j)=>['aws-license-manager','aws_service_licensemanager_manual',{name:'approved-entitlement',account:'123456789012',type,count:'256',limit,tenancy:type==='vCPU'?'EC2-Default':type==='Instance'?'EC2-DedicatedInstance':'EC2-DedicatedHost',...(type==='Core'?{min_cores:'8',max_cores:'32',affinity:'90'}:type==='Socket'?{min_sockets:'1',max_sockets:'4',affinity:'30'}:{min_vcpus:'4',max_vcpus:'64'}),...(type==='vCPU'?{optimized:'true'}:{}),stopped:'true',approved:'true'},'aws_licensemanager_license_configuration',undefined,['us-east-1','us-east-2','us-west-1','us-west-2','us-gov-east-1','us-gov-west-1','us-east-1','us-gov-west-1'][i*2+j]])),
   ...['DAILY','WEEKLY','IMMEDIATE'].flatMap(frequency=>['absolute','percentage','and','or'].map(mode=>['taxonomy:costanomalydetection','aws_service_cost_anomaly_alert',{name:'migration-cost-alerts',account:'123456789012',monitor:'arn:aws:ce::123456789012:anomalymonitor/abcdef12-1234-4ea0-84cc-918a97d736ef',frequency,...(frequency==='IMMEDIATE'?{topic:'arn:aws:sns:us-east-1:123456789012:approved-cost-alerts'}:{emails:'billing-owner@example.com,platform-owner@example.com'}),mode,approved:'true'},'aws_ce_anomaly_subscription'])),
@@ -209,10 +214,14 @@ const fixtures = [
   ['amazon-cognito-identity-provider','aws_service_cognito',{name:'alias-web-auth',domain:'alias-web-signin-123456789012',callbacks:['https://app.example.com/callback']},'aws_cognito_user_pool'],
   ['amazon-cognito-identity-provider','aws_service_cognito_m2m',{name:'alias-machine-auth',domain:'alias-machine-123456789012',scopes:'read,write'},'aws_cognito_resource_server'],
   ...['us-east-1','us-east-2','us-west-1','us-west-2','us-gov-east-1','us-gov-west-1'].map(location=>['amazon-cloudwatch-application-insights','aws_service_appinsights_ec2',{account:'123456789012',group:'reviewed-compute',instances:'i-12345678,i-abcdef12',tag_key:'MonitoringScope',tag_value:'reviewed-compute',approved:'true'},'aws_applicationinsights_application',undefined,location]),
+  ...['us-east-1','us-east-2','us-west-1','us-west-2','us-gov-east-1','us-gov-west-1'].flatMap(location=>[1,20].map(count=>['amazon-cloudwatch-application-insights','aws_service_appinsights_ec2',{account:'234567890123',group:count===1?'abc':'g'+'a'.repeat(63),instances:Array.from({length:count},(_,i)=>'i-'+String(i+1).padStart(17,'0')).join(','),tag_key:count===1?'Scope/Production:Team+Ops@':'T'+'k'.repeat(126),tag_value:count===1?'approved:production/v1':'v'.repeat(128),approved:'true'},'aws_applicationinsights_application',undefined,location])),
   ...['false','true'].map(enabled=>['amazon-cloudfront-keyvaluestore','aws_service_cloudfront_kvs_flag',{name:'reviewed-edge',account:'123456789012',enabled,approved:'true'},'aws_cloudfrontkeyvaluestore_key']),
+  ...['abc','a'.repeat(50)].flatMap(name=>['false','true'].map(enabled=>['amazon-cloudfront-keyvaluestore','aws_service_cloudfront_kvs_flag',{name,account:'234567890123',enabled,approved:'true'},'aws_cloudfrontkeyvaluestore_key'])),
   ['amazon-cloudfront','aws_service_cloudfront_kvs_flag',{name:'reviewed-edge',account:'123456789012',approved:'true'},'aws_cloudfront_function'],
   ...['us-east-1','us-east-2','us-west-1','us-west-2'].map((location,i)=>['amazon-cloudwatch-internet-monitor','aws_service_internetmonitor_vpc',{name:'reviewed-internet',account:'123456789012',vpcs:i%2?'vpc-12345678,vpc-abcdef12':'vpc-12345678',cities:i===3?500000:500,percentage:i===3?1:100,approved:'true'},'aws_internetmonitor_monitor',undefined,location]),
+  ...['us-east-1','us-east-2','us-west-1','us-west-2'].flatMap(location=>[{percentage:1,cities:1,availability:0.125,performance:0.125},{percentage:37,cities:500000,availability:99.5,performance:0.25},{percentage:100,cities:500,availability:95,performance:95},{percentage:100,cities:500000,availability:100,performance:100}].map((profile,index)=>['amazon-cloudwatch-internet-monitor','aws_service_internetmonitor_vpc',{name:index%2?'a'.repeat(64):'abc',account:'234567890123',vpcs:Array.from({length:index%2?10:1},(_,i)=>'vpc-'+String(i+1).padStart(17,'0')).join(','),approved:'true',...profile},'aws_internetmonitor_monitor',undefined,location])),
   ...['us-east-1','us-east-2','us-west-1','us-west-2'].flatMap(location=>['TCP','ICMP'].map(protocol=>['amazon-cloudwatch-network-monitor','aws_service_networkmonitor_probe',{name:'reviewed-hybrid',account:'123456789012',subnet:'subnet-12345678',destination:'10.200.0.10',protocol,packet:protocol==='TCP'?1500:56,aggregation:protocol==='TCP'?'30':'60',approved:'true'},'aws_networkmonitor_probe',undefined,location])),
+  ...['us-east-1','us-east-2','us-west-1','us-west-2'].flatMap(location=>['TCP','ICMP'].flatMap(protocol=>[56,1500,8500].map((packet,index)=>['amazon-cloudwatch-network-monitor','aws_service_networkmonitor_probe',{name:index===2?'_'+'n'.repeat(199):'A',account:'234567890123',subnet:'subnet-0123456789abcdef0',destination:['10.200.0.10','172.20.0.10','192.168.20.10'][index],protocol,...(protocol==='TCP'?{port:index===0?443:index===1?65535:1}:{}),packet,aggregation:index===1?'60':'30',approved:'true'},'aws_networkmonitor_probe',undefined,location]))),
   ['amazon-kinesis','aws_service_kinesis',{name:'alias-events',account:'123456789012',mode:'PROVISIONED',shards:2,consumer:'reviewed-consumer',kms:'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'},'aws_kinesis_stream'],
   ...['us-east-1','us-east-2','us-west-1','us-west-2'].map(location=>['amazon-detective','aws_service_detective_graph',{name:'reviewed-investigation',account:'123456789012',approved:'true'},'aws_detective_graph',undefined,location]),
   ['taxonomy:fsxfornetappontap','aws_service_fsx_ontap',{account:'123456789012',name:'dedicated-ontap',deployment:'SINGLE_AZ_1',subnets:'subnet-0123456789abcdef0',clients:'sg-0123456789abcdef0',admins:'sg-0123456789abcdef1',client_cidrs:'10.20.0.0/24'},'aws_fsx_ontap_file_system'],
@@ -261,6 +270,7 @@ const fixtures = [
   ...['3.9.x', '3.9.x.kraft', '4.2.x.kraft'].map(version => ['amazon-managed-streaming-for-apache-kafka', 'aws_service_msk_provisioned', { name: 'application-standard-kafka', role: role('KafkaApplication'), version, subnets: version === '3.9.x' ? [subnet, secondSubnet] : [subnet, secondSubnet, 'subnet-0123456789abcdef2'], clients: [group], topics: 'orders,events', groups: 'application-workers', kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc', log_kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abd', ...(version === '4.2.x.kraft' ? { per_az: 2, size: 'kafka.m7g.large', access: 'WRITE', create_topics: 'YES' } : {}) }, 'aws_msk_cluster']),
   ...['CRAWL_EVERYTHING', 'CRAWL_NEW_FOLDERS_ONLY'].map(recrawl => ['aws-glue', 'aws_service_glue_crawler', { name: 'application-crawler', database: 'application', role: role('GlueExecution'), bucket: 'application-source', recrawl, ...(recrawl === 'CRAWL_NEW_FOLDERS_ONLY' ? { sample: 25, kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc' } : {}) }, 'aws_glue_crawler']),
   ['amazon-cognito', 'aws_service_cognito_m2m', { name: 'application-machine', domain: 'application-machine-123456789012', scopes: 'read,write' }, 'aws_cognito_resource_server'],
+  ...['us-east-1','us-west-2','us-gov-west-1'].flatMap(region=>[false,true].map(keyed=>['amazon-cognito','aws_service_cognito_m2m',{name:'application-machine',domain:'application-machine-123456789012',scopes:'read,write,read',minutes:keyed?1440:5,kms:keyed?'arn:'+(region.startsWith('us-gov-')?'aws-us-gov':'aws')+':kms:'+region+':123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc':''},'aws_secretsmanager_secret_version',undefined,region])),
   ...['HA', 'EFS', 'EBS'].map(layout => ['amazon-mq', 'aws_service_mq_activemq', { name: 'application-activemq-' + layout.toLowerCase(), version: '5.18', mode: layout === 'HA' ? 'ACTIVE_STANDBY_MULTI_AZ' : 'SINGLE_INSTANCE', subnets: layout === 'HA' ? [subnet, secondSubnet] : [subnet], ...(layout === 'HA' ? {} : { storage: layout }), clients: [group], admins: ['sg-0123456789abcdef1'], protocols: layout === 'HA' ? ['OpenWire TLS (61617)', 'STOMP TLS (61614)'] : ['AMQP TLS (5671)'], ...(layout === 'HA' ? { access: 'READWRITE', topics: 'events', kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc' } : {}) }, 'aws_mq_broker']),
   ...['valkey-read', 'valkey-write', 'redis-7.0', 'redis-7.1'].map(mode => ['amazon-memorydb', 'aws_service_memorydb', { name: 'application-memorydb-' + mode.replaceAll('.', '-'), engine: mode.startsWith('redis') ? 'redis' : 'valkey', ...(mode.startsWith('redis') ? { redis_version: mode.slice(6) } : {}), role: role('MemoryApplication'), clients: [group], subnets: mode === 'valkey-write' ? [subnet, secondSubnet, 'subnet-0123456789abcdef2'] : [subnet, secondSubnet], ...(mode === 'valkey-write' ? { access: 'READWRITE', replicas: '2', shards: 2, kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc' } : {}) }, 'aws_memorydb_cluster']),
   ...['SINGLE_AZ_1', 'MULTI_AZ_1', 'SINGLE_AZ_2', 'MULTI_AZ_2'].map(deployment => ['amazon-fsx', 'aws_service_fsx_ontap', { account: '123456789012', name: 'application-ontap-' + deployment.toLowerCase().replaceAll('_', '-'), deployment, subnets: deployment.startsWith('MULTI') ? [subnet, secondSubnet] : [subnet], clients: [group], admins: ['sg-0123456789abcdef1'], client_cidrs: '10.20.0.0/24,10.30.0.0/24', ...(deployment.startsWith('MULTI') ? { routes: 'rtb-0123456789abcdef0' } : {}), ...(deployment === 'MULTI_AZ_2' ? { kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc' } : {}) }, 'aws_fsx_ontap_file_system']),
@@ -283,6 +293,8 @@ const fixtures = [
   ...['EXISTING', 'NEW'].flatMap(registration => ['AUTO_STOP', 'ALWAYS_ON'].map(running => ['amazon-workspaces', 'aws_service_workspaces', { name: 'application-desktops-' + registration.toLowerCase() + '-' + running.toLowerCase(), registration, running, directory: 'd-0123456789', bundle: 'wsb-123456789', users: 'alice,bob', ...(registration === 'NEW' ? { subnets: [subnet, secondSubnet], group } : {}), ...(running === 'ALWAYS_ON' ? { kms: 'arn:aws:kms:us-east-1:123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc' } : {}) }, 'aws_workspaces_workspace'])),
   ['amazon-bedrock', 'aws_service_bedrock_inference', { name: 'application-inference', role: role('Application'), model: 'amazon.nova-micro-v1:0' }, 'aws_iam_role_policy'],
   ['amazon-bedrock', 'aws_service_bedrock_inference', { name: 'application-inference-stream', role: role('Application'), model: 'amazon.nova-micro-v1:0', mode: 'STREAM', guardrail: 'arn:aws:bedrock:us-east-1:123456789012:guardrail/abc123', guardrail_version: '2' }, 'aws_iam_role_policy'],
+  ...bedrockInferenceRegions.map((location,index)=>{const partition=location.startsWith('us-gov-')?'aws-us-gov':'aws';return ['amazon-bedrock','aws_service_bedrock_inference',{name:'regional-inference',role:'arn:'+partition+':iam::123456789012:role/team/Application',model:'amazon.nova-micro-v1:0',mode:index%2?'STREAM':'SYNC',tokens:index%2?4096:1,...(index%3?{guardrail:'arn:'+partition+':bedrock:'+location+':123456789012:guardrail/abc123',guardrail_version:index%3===1?'DRAFT':'7'}:{}),...(partition==='aws'&&index%2?{project:'arn:aws:bedrock:'+location+':123456789012:project/proj_approved'}:{})},'aws_iam_role_policy',undefined,location];}),
+  ...bedrockFipsRegions.flatMap(location=>['SYNC','STREAM'].map(mode=>{const partition=location.startsWith('us-gov-')?'aws-us-gov':'aws';return ['amazon-bedrock','aws_service_bedrock_inference',{name:'fips-inference',role:'arn:'+partition+':iam::123456789012:role/Application',model:'amazon.nova-micro-v1:0',mode,endpoint_mode:'FIPS'},'aws_iam_role_policy',undefined,location];})),
   ['amazon-macie-2', 'aws_service_macie_job', { name: 'application-alias-data-review', account: '123456789012', buckets: ['application-records'] }, 'aws_macie2_classification_job'],
   ...['us-east-1','eu-west-1','us-gov-west-1','us-gov-east-1'].flatMap((region,index)=>['','release','12'].map((alias,aliasIndex)=>{const partition=region.startsWith('us-gov-')?'aws-us-gov':'aws';return ['amazon-api-gateway','aws_service_private_api',{name:'private-orders-'+index+'-'+aliasIndex,function:'arn:'+partition+':lambda:'+region+':123456789012:function:application',alias,endpoints:['vpce-0123456789abcdef0','vpce-0123456789abcdef1'],roles:['arn:'+partition+':iam::234567890123:role/path/Application'],rate:1.5,method:'POST',path:'orders',stage:'pilot',...(alias?{access_log:'arn:'+partition+':logs:'+region+':123456789012:log-group:/application/access'}:{})},'aws_api_gateway_rest_api',undefined,region]})),
   ...AWS_PRIVATE_API_SERVICE.inputs.find(i=>i.id==='method').options.map((option,index)=>['amazon-api-gateway','aws_service_private_api',{name:'private-method-'+index,function:'arn:aws:lambda:us-east-1:123456789012:function:application',endpoints:['vpce-0123456789abcdef0'],roles:[role('Application')],method:option.value},'aws_api_gateway_rest_api']),
@@ -335,6 +347,7 @@ const fixtures = [
   ['amazon-inspector', 'aws_service_inspector', { account: '123456789012', lambda_code: 'on', ec2: 'off' }, 'aws_inspector2_enabler'],
   ['amazon-cognito', 'aws_service_cognito', { name: 'application-auth', domain: 'application-signin-123456789012', callbacks: ['https://app.example.com/callback'] }, 'aws_cognito_user_pool'],
   ['amazon-cognito', 'aws_service_cognito', { name: 'application-dev-auth', domain: 'application-dev-signin-123456789012', callbacks: ['http://localhost:3000/callback'], logout: ['https://app.example.com/logout'], registration: 'self', mfa: 'OFF' }, 'aws_cognito_user_pool_client'],
+  ...['us-east-1','us-west-2','us-gov-west-1'].flatMap(region=>['admin','self'].flatMap(registration=>['ON','OFF'].map(mfa=>['amazon-cognito','aws_service_cognito',{name:'application-auth',domain:'application-signin-123456789012',registration,mfa,password:registration==='self'?99:12,access:registration==='self'?1440:5,refresh:registration==='self'?3650:1,callbacks:registration==='self'?['http://[::1]:3000/callback','http://127.0.0.1:3000/callback']:['https://app.example.com/callback?route=%2Fapproved'],logout:['https://app.example.com/logout']},'aws_cognito_user_pool_client',undefined,region]))),
   ['aws-datasync', 'aws_service_datasync_s3', { name: 'application-transfer', source_bucket: 'application-source', destination_bucket: 'application-destination', source_role: role('DataSyncSource'), destination_role: role('DataSyncDestination') }, 'aws_datasync_task'],
   ['aws-datasync', 'aws_service_datasync_s3', { name: 'application-scoped-transfer', source_bucket: 'application-source', destination_bucket: 'application-destination', source_role: role('DataSyncSource'), destination_role: role('DataSyncDestination'), source_prefix: '/exports/', destination_prefix: '/landing/', bandwidth: 12.5, overwrite: 'ALWAYS', tags: 'NONE', logging: 'TRANSFER' }, 'aws_datasync_task'],
   ...['us-east-1','eu-west-1','us-gov-west-1','us-gov-east-1'].flatMap((region,index)=>['SSE_S3','SSE_KMS'].flatMap(encryption=>['Athena engine version 3','AUTO'].map(engine=>['amazon-athena','aws_service_athena',{name:'query-'+index+'-'+encryption.toLowerCase()+'-'+(engine==='AUTO'?'auto':'v3'),bucket:'application-query-results',owner:'234567890123',encryption,...(encryption==='SSE_KMS'?{kms:'arn:'+(region.startsWith('us-gov-')?'aws-us-gov':'aws')+':kms:'+region+':345678901234:key/mrk-'+ 'a'.repeat(32)}:{}),engine,limit:engine==='AUTO'?10:0.011},'aws_athena_workgroup',undefined,region]))),
@@ -498,6 +511,14 @@ try {
       }
       else await field.fill(String(value));
     }
+    if(resource==='aws_service_internetmonitor_vpc'){
+      const score=page.locator('[data-input=availability]'),original=await score.inputValue();
+      assert.equal(await score.getAttribute('step'),'any','Fractional health scores need native browser support');
+      assert.equal(await score.evaluate(node=>node.validity.valid),true,'Valid fractional score should pass browser validity');
+      await score.fill('0');await page.locator('[data-control=generate]').click();
+      assert.equal(await page.getByRole('button',{name:'Export deployment package',exact:true}).isDisabled(),true,'Provider-omitted zero must block export');
+      await score.fill(original);
+    }
     await page.locator('[data-control=generate]').click();
     const button = page.getByRole('button', { name: 'Export deployment package', exact: true });
     assert.equal(await button.isDisabled(), false, resource + ' did not pass generation\n' + await page.locator('body').textContent());
@@ -604,9 +625,20 @@ try {
       assert.deepEqual(expected.findings,[]);
       for(const name of ['INSPECT.py','RETENTION-CONFIG.json','main.tf','outputs.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
+    if(resource==='aws_service_cognito_m2m'){
+      const expected=AWS_COGNITO_M2M_SERVICE.build({...defaultValues(AWS_COGNITO_M2M_SERVICE),aws_region:fixtureRegion,...values});
+      assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
+    }
+    if(resource==='aws_service_cognito'){
+      const expected=AWS_COGNITO_SERVICE.build({...defaultValues(AWS_COGNITO_SERVICE),aws_region:fixtureRegion,...Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?value.join(','):value]))});
+      assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
+    }
     if(resource==='aws_service_profiler_staged'){
       const expected=AWS_PROFILER_SERVICE.build({...defaultValues(AWS_PROFILER_SERVICE),aws_region:fixtureRegion,...values});
       assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
       for(const name of ['INSPECT.py','PROFILER-CONFIG.json','main.tf','outputs.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if(resource==='aws_service_swf_domain'){
@@ -772,21 +804,25 @@ try {
     if(resource==='aws_service_appinsights_ec2') {
       const expected=AWS_APPINSIGHTS_SERVICE.build({...defaultValues(AWS_APPINSIGHTS_SERVICE),aws_region:fixtureRegion,...values});
       assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
       for(const name of ['INSPECT.py','APPINSIGHTS-CONFIG.json','main.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if(resource==='aws_service_cloudfront_kvs_flag') {
       const expected=AWS_CLOUDFRONT_KVS_SERVICE.build({...defaultValues(AWS_CLOUDFRONT_KVS_SERVICE),aws_region:fixtureRegion,...values});
       assert.deepEqual(expected.findings,[]);
+      for(const name of ['versions.tf','SERVICE-SETUP.md','outputs.tf','requirements.txt'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
       for(const name of ['INSPECT.py','KVS-CONFIG.json','FEATURE-FLAG.js','main.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if(resource==='aws_service_internetmonitor_vpc') {
       const expected=AWS_INTERNETMONITOR_SERVICE.build({...defaultValues(AWS_INTERNETMONITOR_SERVICE),aws_region:fixtureRegion,...values});
       assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
       for(const name of ['INSPECT.py','INTERNET-CONFIG.json','main.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if(resource==='aws_service_networkmonitor_probe') {
       const expected=AWS_NETWORKMONITOR_SERVICE.build({...defaultValues(AWS_NETWORKMONITOR_SERVICE),aws_region:fixtureRegion,...values});
       assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
       for(const name of ['INSPECT.py','NETWORK-CONFIG.json','main.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if(resource==='aws_service_kinesis') {
@@ -810,13 +846,20 @@ try {
       for(const name of ['INSPECT.py','CHECK-SNAPSHOTS.py','DLM-CONFIG.json','main.tf','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if (resource === 'aws_service_dsql_private_pair') {
-      const expected=AWS_DSQL_MULTIREGION_SERVICE.build({...defaultValues(AWS_DSQL_MULTIREGION_SERVICE),aws_region:fixtureRegion,...values});
+      const expected=AWS_DSQL_MULTIREGION_SERVICE.build({...defaultValues(AWS_DSQL_MULTIREGION_SERVICE),aws_region:fixtureRegion,...Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?value.join(','):value]))});
       assert.deepEqual(expected.findings,[]);
+      for(const name of ['versions.tf','SERVICE-SETUP.md','MIGRATION-OPERATIONS.md'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
       for(const name of ['CHECK-PAIR.py','MULTIREGION-CONFIG.json','providers.tf','primary/main.tf','secondary/main.tf','primary/versions.tf','secondary/versions.tf','primary/INSPECT.py','secondary/INSPECT.py','primary/DSQL-CONFIG.json','secondary/DSQL-CONFIG.json','primary/CHECK-CONNECTION.py','secondary/CHECK-CONNECTION.py'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
-    if (resource === 'aws_service_dsql_private_single') {
-      const expected=AWS_DSQL_SERVICE.build({...defaultValues(AWS_DSQL_SERVICE),aws_region:fixtureRegion,...values});
+    if(resource==='aws_service_bedrock_inference'){
+      const expected=AWS_BEDROCK_SERVICE.build({...defaultValues(AWS_BEDROCK_SERVICE),aws_region:fixtureRegion,...values});
       assert.deepEqual(expected.findings,[]);
+      for(const[name,body]of Object.entries(expected.files))assert.equal(await zip.text(name),body,resource+' exported stale '+name);
+    }
+    if (resource === 'aws_service_dsql_private_single') {
+      const expected=AWS_DSQL_SERVICE.build({...defaultValues(AWS_DSQL_SERVICE),aws_region:fixtureRegion,...Object.fromEntries(Object.entries(values).map(([key,value])=>[key,Array.isArray(value)?value.join(','):value]))});
+      assert.deepEqual(expected.findings,[]);
+      for(const name of ['main.tf','outputs.tf','versions.tf','SERVICE-SETUP.md'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
       for(const name of ['INSPECT.py','DSQL-CONFIG.json','CHECK-CONNECTION.py','AUTHORIZE-REVIEW.sql','CHECK.sql','providers.tf'])assert.equal(await zip.text(name),expected.files[name],resource+' exported stale '+name);
     }
     if (resource === 'aws_service_appflow_salesforce_s3') {

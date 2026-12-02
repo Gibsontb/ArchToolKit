@@ -11,12 +11,16 @@ writeFileSync(join(work,'test.py'),String.raw`import contextlib,copy,io,json,run
 from pathlib import Path
 root=Path(__file__).resolve().parent;c=json.loads((root/'KVS-CONFIG.json').read_text());identifier='12345678-abcd-4bcd-8bcd-123456789abc';arn='arn:aws:cloudfront::'+c['account']+':key-value-store/'+identifier
 base={'account':c['account'],'existing':False,'devExists':True,'liveExists':False,'storeError':'EntityNotFound','functionError':'NoSuchFunctionExists','store':{'Name':c['name'],'Id':identifier,'ARN':arn,'Status':'READY'},'function':{'Name':c['functionName'],'FunctionMetadata':{'FunctionARN':'arn:aws:cloudfront::'+c['account']+':function/'+c['functionName'],'Stage':'DEVELOPMENT'},'FunctionConfig':{'Runtime':'cloudfront-js-2.0','KeyValueStoreAssociations':{'Quantity':1,'Items':[{'KeyValueStoreARN':arn}]}}},'metadata':{'KvsARN':arn,'ItemCount':1,'Status':'READY','ETag':'DATA-ETAG-NOT-CONTROL'},'flag':{'Key':c['key'],'Value':c['value'],'ItemCount':1}}
+(root/'SDK-FIXTURE.json').write_text(json.dumps({'config':c,'data':base}))
 class ClientError(Exception):
  def __init__(self,code): self.response={'Error':{'Code':code}}
 class Config:
  def __init__(self,**kw): self.kw=kw
+sessions=0
 class Session:
- def __init__(self,**kw): assert kw=={'region_name':'us-east-1'}
+ def __init__(self,**kw):
+  global sessions
+  sessions+=1;assert kw=={'region_name':'us-east-1'}
  def client(self,name,**kw):
   clients.append(name);assert name in ['sts','cloudfront','cloudfront-keyvaluestore'];cfg=kw['config'].kw
   if name=='cloudfront-keyvaluestore': assert cfg['use_fips_endpoint'] is False and cfg['signature_version']=='v4a';return Runtime()
@@ -74,6 +78,26 @@ for scenario in cases:
  if scenario=='preflight': assert 'cloudfront-keyvaluestore' not in clients
  if scenario=='check':
   report=json.loads(out.getvalue());assert report['storeAndDevelopmentFlagVerified'] is True and report['edgePropagationProven'] is False and report['distributionAssociationInventoryProven'] is False
-print(str(len(cases))+' CloudFront/KVS separate-client/identity/stage/nonsecret-flag cases passed; SDK doubles only')
+module=runpy.run_path(str(root/'INSPECT.py'),run_name='config_test')
+invalid=[]
+for key in c:
+ bad=copy.deepcopy(c);del bad[key];invalid.append(json.dumps(bad))
+ for value in [None,True,123,[],{}]:
+  bad=copy.deepcopy(c);bad[key]=value;invalid.append(json.dumps(bad))
+for patch in [{'region':'us-gov-west-1'},{'name':'bad name'},{'account':'bad'},{'functionName':'other-flag'},{'key':'other'},{'value':'PRIVATE_UNEXPECTED_VALUE'},{'extra':'unexpected'}]:
+ bad=copy.deepcopy(c);bad.update(patch);invalid.append(json.dumps(bad))
+invalid+=['[]','null','{"name":"first","name":"second"}',json.dumps(c)[:-1]+',"extra":NaN}',json.dumps(c)[:-1]+',"extra":Infinity}',' '*65537,'{']
+for raw in invalid:
+ (root/'KVS-CONFIG.json').write_text(raw)
+ clients=[];before_sessions=sessions;sys.argv=['INSPECT.py']
+ with contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
+  try: module['main']()
+  except (ValueError,RuntimeError): pass
+  else: raise AssertionError('Invalid config accepted')
+ assert not clients and sessions==before_sessions,'Invalid configuration reached SDK credential session/client'
+for value in ['false','true']:
+ valid=copy.deepcopy(c);valid['value']=value;(root/'KVS-CONFIG.json').write_text(json.dumps(valid));assert module['configuration']()==valid
+(root/'KVS-CONFIG.json').write_text(json.dumps(c))
+print(str(len(cases))+' CloudFront/KVS separate-client/identity/stage/nonsecret-flag cases plus2 valid/'+str(len(invalid))+' invalid exported configs passed; SDK doubles only')
 `);
 const check=spawnSync(process.env.PYTHON_PATH||'python',[join(work,'test.py')],{encoding:'utf8',windowsHide:true});process.stdout.write((check.stdout||'')+(check.stderr||''));if(check.error)throw check.error;if(check.status!==0)throw new Error('Inspect '+work);console.log(work);

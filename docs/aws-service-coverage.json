@@ -1446,7 +1446,7 @@
       "dedicatedPaths": [
         {
           "id": "aws_service_profiler_staged",
-          "description": "New protected profiling group with agent orchestration disabled. Choose JVM/Python host or Lambda compute platform. No agent installation, resource policy, workload modification or telemetry calls. Three US commercial regions, standard TLS."
+          "description": "New protected profiling group with agent orchestration disabled. Choose JVM/Python host or Lambda compute platform. No agent installation, resource policy, workload modification or telemetry calls. Documented commercial regions, standard TLS."
         }
       ],
       "terraformBuilds": [
@@ -1468,7 +1468,7 @@
       "dedicatedPaths": [
         {
           "id": "aws_service_profiler_staged",
-          "description": "New protected profiling group with agent orchestration disabled. Choose JVM/Python host or Lambda compute platform. No agent installation, resource policy, workload modification or telemetry calls. Three US commercial regions, standard TLS."
+          "description": "New protected profiling group with agent orchestration disabled. Choose JVM/Python host or Lambda compute platform. No agent installation, resource policy, workload modification or telemetry calls. Documented commercial regions, standard TLS."
         }
       ],
       "terraformBuilds": [

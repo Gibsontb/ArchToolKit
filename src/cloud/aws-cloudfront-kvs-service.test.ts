@@ -16,6 +16,20 @@ test('KVS global residency/crypto approval, owner, names and boolean values are 
   for(const [key,value]of Object.entries({aws_region:'us-gov-west-1',account:'bad',name:'bad name',enabled:'secret',approved:'false'}))assert.ok(blueprint.build({...values,[key]:value}).findings.some(f=>f.path===key),key);
   assert.deepEqual(blueprint.build({...values,enabled:'true'}).findings,[]);
 });
+
+test('KVS blocks malformed saved types and approval coercion before exporting any artifact',()=>{
+  for(const field of ['aws_region','name','account','enabled','approved'])for(const value of [[],{},null,1,['true']]){
+    const result=blueprint.build({...values,[field]:value} as never);
+    assert.ok(result.findings.some(f=>f.path===field),field);
+    assert.deepEqual(result.files,{});
+  }
+  for(const enabled of [true,false,'true','false']){
+    const result=blueprint.build({...values,enabled,approved:true});
+    assert.deepEqual(result.findings,[]);
+    assert.equal(JSON.parse(result.files['KVS-CONFIG.json']!).value,String(enabled));
+  }
+  assert.deepEqual(blueprint.build({...values,approved:false}).files,{});
+});
 test('Exact exported feature function fails off, overwrites viewer header and preserves request data under local KVS doubles',async()=>{
   const code=blueprint.build(values).files['FEATURE-FLAG.js']!;assert.match(code,/^import cf from 'cloudfront';/);
   for(const [scenario,value,expected]of [['true','true','true'],['false','false','false'],['wrong-case','TRUE','false'],['boolean',true,'false'],['object',{},'false'],['missing',null,'false'],['read-error',null,'false'],['no-association',null,'false']]as const){

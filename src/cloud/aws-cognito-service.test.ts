@@ -15,6 +15,38 @@ test('Cognito creates a protected TOTP pool and secretless code-grant client wit
   assert.match(result.files['outputs.tf']!, /aws_cognito_user_pool.configured.endpoint/);
   assert.doesNotMatch(result.files['main.tf']!, /"implicit"|"client_credentials"/);
 });
+test('Cognito rejects coerced saved inputs and repaired redirect URLs without emitting artifacts', () => {
+  for (const key of ['aws_region', 'name', 'domain', 'callbacks', 'logout', 'registration', 'mfa']) {
+    for (const value of [[values[key as keyof typeof values] ?? 'value'], {}, true, 1]) {
+      const result = AWS_COGNITO_SERVICE.build({ ...values, [key]: value });
+      assert.ok(result.findings.some(finding => finding.path === key), key);
+      assert.deepEqual(result.files, {}, key);
+    }
+  }
+  for (const key of ['password', 'access', 'refresh']) for (const value of [[], [30], {}, true, false, null, '', ' ', Infinity, NaN]) {
+    const result = AWS_COGNITO_SERVICE.build({ ...values, [key]: value });
+    assert.ok(result.findings.some(finding => finding.path === key), key);
+    assert.deepEqual(result.files, {});
+  }
+  for (const callback of ['https:app.example.com/callback', 'https:/app.example.com/callback', 'https://app.example.com\\evil', 'https://app.example.com/callback#', 'http://127.1/callback', 'http://2130706433/callback', 'http://0x7f000001/callback', 'http://%6cocalhost/callback', 'https://@app.example.com/callback']) {
+    for (const key of ['callbacks', 'logout']) {
+      const result = AWS_COGNITO_SERVICE.build({ ...values, [key]: callback });
+      assert.ok(result.findings.some(finding => finding.path === key), callback);
+      assert.deepEqual(result.files, {});
+    }
+  }
+});
+test('Cognito preserves selected registration, MFA, token boundaries and exact deduplicated callbacks', () => {
+  for (const registration of ['admin', 'self']) for (const mfa of ['ON', 'OFF']) for (const bounds of [false, true]) {
+    const callback = 'https://app.example.com/callback?route=%2Fapproved';
+    const result = AWS_COGNITO_SERVICE.build({ ...values, registration, mfa, password: bounds ? '99' : 12, access: bounds ? 1440 : '5', refresh: bounds ? '3650' : 1, callbacks: callback + '\n' + callback + ',http://127.0.0.1:3000/callback' });
+    assert.deepEqual(result.findings, []);
+    assert.match(result.files['main.tf']!, new RegExp('mfa_configuration\\s+= "' + mfa + '"'));
+    assert.match(result.files['main.tf']!, /user_pool_tier\s+= "LITE"/);
+    assert.match(result.files['main.tf']!, /managed_login_version\s+= 1/);
+    assert.equal(result.files['main.tf']!.split(callback).length - 1, 2); // list + default redirect
+  }
+});
 test('Cognito supports local development and explicit self-registration without weakening redirects', () => {
   const result = AWS_COGNITO_SERVICE.build({ ...values, mfa: 'OFF', registration: 'self', callbacks: 'http://localhost:3000/callback,http://[::1]:3000/callback', logout: 'https://app.example.com/logout' });
   assert.deepEqual(result.findings, []);

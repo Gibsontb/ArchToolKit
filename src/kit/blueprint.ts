@@ -63,6 +63,8 @@ export interface BlueprintInput {
   readonly options?: readonly SelectOption[];
   readonly min?: number;
   readonly max?: number;
+  /** Numeric browser increment; 'any' permits API-supported fractional values. */
+  readonly step?: number | 'any';
   readonly placeholder?: string;
   /**
    * Show this input only when another input has one of these values, so a

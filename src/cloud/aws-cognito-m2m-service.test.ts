@@ -23,3 +23,18 @@ test('Cognito M2M protects generated secret and keeps public web setup unchanged
 test('Cognito M2M rejects wildcard scopes, reserved domains and invalid lifetimes', () => {
   for (const [key, value] of Object.entries({ scopes: '*', domain: 'amazon-login', identifier: 'api/*', minutes: 0 })) assert.ok(AWS_COGNITO_M2M_SERVICE.build({ ...values, [key]: value }).findings.some(finding => finding.path === key), key);
 });
+test('Cognito M2M rejects coerced saved fields and malformed keys without exporting artifacts', () => {
+  for (const key of ['aws_region','name','domain','identifier','kms','scopes']) for (const value of [[], ['read'], {}, true, 123]) {
+    const result=AWS_COGNITO_M2M_SERVICE.build({...values,[key]:value});
+    assert.ok(result.findings.some(finding=>finding.path===key),key);
+    assert.deepEqual(result.files,{});
+  }
+  for (const value of [[],[15],{},true,false,null,'',' ',Infinity,NaN]) {
+    const result=AWS_COGNITO_M2M_SERVICE.build({...values,minutes:value});
+    assert.ok(result.findings.some(finding=>finding.path==='minutes'));
+    assert.deepEqual(result.files,{});
+  }
+  const result=AWS_COGNITO_M2M_SERVICE.build({...values,kms:'arn:aws:kms:us-east-1:123456789012:key/'+'-'.repeat(36)});
+  assert.ok(result.findings.some(finding=>finding.path==='kms'));assert.deepEqual(result.files,{});
+  for(const minutes of [5,'1440']) assert.deepEqual(AWS_COGNITO_M2M_SERVICE.build({...values,minutes}).findings,[]);
+});

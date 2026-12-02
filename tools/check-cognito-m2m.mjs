@@ -15,29 +15,44 @@ compile((root / "TOKEN-PROBE.py").read_text(encoding="utf-8"), "TOKEN-PROBE.py",
 endpoint = "https://mock-machine-123456789012.auth.us-east-1.amazoncognito.com/oauth2/token"
 def state(arguments, **kwargs):
     assert arguments == ["terraform","output","-json","machine_configuration"]
-    return json.dumps({"account":"123456789012","region":"us-east-1","client_id":"mock-client","secret_arn":"mock-secret","token_endpoint":"https://other.example/token" if scenario == "endpoint" else endpoint,"scopes":["application-api/read","application-api/write"]})
+    config={"account":"123456789012","region":"us-east-1","client_id":"mockclient123","secret_arn":"arn:aws:secretsmanager:us-east-1:123456789012:secret:mock-machine/oauth/client-Ab1234","token_endpoint":"https://other.example/token" if scenario == "endpoint" else endpoint,"issuer":"https://cognito-idp.us-east-1.amazonaws.com/us-east-1_Approved123","scopes":["application-api/read","application-api/write"]}
+    for key,value in {"region-config":("region","us-west-2"),"client-config":("client_id",[]),"secret-config":("secret_arn","arn:aws:secretsmanager:us-east-1:123456789012:secret:other/oauth/client-Ab1234"),"scope-config":("scopes",["application-api/admin"]),"issuer-config":("issuer","https://other.example/pool"),"account-config":("account",123456789012),"extra-config":("extra",True)}.items():
+        if scenario==key: config[value[0]]=value[1]
+    raw=json.dumps(config)
+    if scenario=="duplicate-config": raw=raw[:-1]+',"account":"123456789012"}'
+    if scenario=="oversize-config": raw+=' '*65537
+    return raw
 subprocess.check_output = state
 class Session:
     def __init__(self, **kwargs): assert kwargs == {"region_name":"us-east-1"}
-    def client(self, service):
+    def client(self, service, **kwargs):
         assert service in ["sts","secretsmanager"]
+        assert kwargs["region_name"]=="us-east-1" and kwargs["config"].signature_version=="v4" and kwargs["config"].ignore_configured_endpoint_urls
         calls.append(service)
         return self
-    def get_caller_identity(self): return {"Account":"wrong" if scenario == "account" else "123456789012"}
+    def get_caller_identity(self): return {"Account":"wrong" if scenario == "account" else "123456789012","Arn":"arn:aws:sts::123456789012:assumed-role/reader/session"}
     def get_secret_value(self, **kwargs):
-        assert kwargs == {"SecretId":"mock-secret"}
-        return {"SecretString":json.dumps({"client_id":"wrong-client" if scenario == "secret" else "mock-client","client_secret":"do-not-print-secret"})}
+        assert kwargs == {"SecretId":"arn:aws:secretsmanager:us-east-1:123456789012:secret:mock-machine/oauth/client-Ab1234"}
+        return {"SecretString":json.dumps({"client_id":"wrongclient" if scenario == "secret" else "mockclient123","client_secret":"do-not-print-secret"})}
 boto = types.ModuleType("boto3"); boto.Session = Session; sys.modules["boto3"] = boto
+class Config:
+    def __init__(self,**kwargs): self.__dict__.update(kwargs)
+botocore=types.ModuleType("botocore"); cfg=types.ModuleType("botocore.config"); cfg.Config=Config
+sys.modules["botocore"]=botocore;sys.modules["botocore.config"]=cfg
 class Opener:
     def open(self, request, timeout):
         calls.append("http")
         assert timeout == 30 and request.full_url == endpoint and request.get_method() == "POST"
-        assert request.get_header("Authorization") == "Basic " + base64.b64encode(b"mock-client:do-not-print-secret").decode()
+        assert request.get_header("Authorization") == "Basic " + base64.b64encode(b"mockclient123:do-not-print-secret").decode()
         assert urllib.parse.parse_qs(request.data.decode()) == {"grant_type":["client_credentials"],"scope":["application-api/read application-api/write"]}
         if scenario == "http-error": raise urllib.error.HTTPError(endpoint,401,"Unauthorized",{},io.BytesIO(b"do-not-print-secret"))
         response = {"access_token":"do-not-print-token","token_type":"Bearer","expires_in":900}
         if scenario == "incomplete": response.pop("access_token")
         if scenario == "scope": response["scope"] = "application-api/other"
+        if scenario == "boolean-expiry": response["expires_in"] = True
+        if scenario == "id-token": response["id_token"] = "unexpected"
+        if scenario == "refresh-token": response["refresh_token"] = "unexpected"
+        if scenario == "oversize-token": response["access_token"] = "x"*65537
         return io.BytesIO(json.dumps(response).encode())
 def opener(*handlers):
     assert len(handlers) == 1
@@ -47,7 +62,8 @@ def opener(*handlers):
     else: raise AssertionError("Authenticated redirect allowed")
     return Opener()
 urllib.request.build_opener = opener
-for scenario in ["preview","valid","endpoint","account","secret","redirect","http-error","incomplete","scope"]:
+scenarios=["preview","valid","endpoint","account","secret","redirect","http-error","incomplete","scope","region-config","client-config","secret-config","scope-config","issuer-config","account-config","extra-config","duplicate-config","oversize-config","boolean-expiry","id-token","refresh-token","oversize-token"]
+for scenario in scenarios:
     calls, failure, output = [], None, io.StringIO()
     sys.argv = ["TOKEN-PROBE.py"] + ([] if scenario == "preview" else ["--request-token"])
     with contextlib.redirect_stdout(output):
@@ -57,10 +73,10 @@ for scenario in ["preview","valid","endpoint","account","secret","redirect","htt
         except Exception as error: failure = error
     assert bool(failure) == (scenario not in ["preview","valid"]), (scenario,failure)
     assert "do-not-print-secret" not in output.getvalue() and "do-not-print-token" not in output.getvalue()
-    if scenario in ["preview","endpoint"]: assert calls == []
+    if scenario in ["preview","endpoint"] or scenario.endswith("-config"): assert calls == []
     if scenario == "account": assert calls == ["sts"]
     if scenario in ["secret","redirect"]: assert "http" not in calls
-print("Passed nine local Cognito M2M probe cases; no AWS calls, real secrets, token minting or credential output.")
+print("Passed "+str(len(scenarios))+" local Cognito M2M probe cases; no AWS calls, real secrets, token minting or credential output.")
 `);
 const check = spawnSync(process.env.PYTHON_PATH || 'python',[join(work,'harness.py')],{ cwd:work,encoding:'utf8',timeout:60000,windowsHide:true });
 if (check.stdout) process.stdout.write(check.stdout);

@@ -18,3 +18,13 @@ test('Application Insights validates initial instrumentation approval and exact 
     const r=blueprint.build({...values,aws_region});assert.deepEqual(r.findings,[]);const c=JSON.parse(r.files['APPINSIGHTS-CONFIG.json']!);assert.equal(c.partition,aws_region.startsWith('us-gov-')?'aws-us-gov':'aws');
   }
 });
+
+test('Application Insights blocks malformed saved scope and coerced approvals without exporting instrumentation',()=>{
+  for(const field of ['aws_region','account','group','instances','tag_key','tag_value','approved'])for(const value of [[],{},null,123,['true']]){
+    const result=blueprint.build({...values,[field]:value} as never);
+    assert.ok(result.findings.some(f=>f.path===field),field);
+    assert.deepEqual(result.files,{});
+  }
+  assert.deepEqual(blueprint.build({...values,approved:true}).findings,[]);
+  assert.deepEqual(blueprint.build({...values,approved:false}).files,{});
+});

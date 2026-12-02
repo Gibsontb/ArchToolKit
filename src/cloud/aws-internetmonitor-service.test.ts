@@ -12,6 +12,15 @@ test('Internet Monitor reuses existing VPC connectivity with bounded active tele
   assert.doesNotMatch(r.files['INSPECT.py']!,/create_monitor\(|update_monitor\(|get_log_events\(|list_health_events\(/);
 });
 test('Internet Monitor rejects duplicate/foreign source inputs, invalid caps and missing telemetry approval',()=>{
-  for(const [key,value]of Object.entries({aws_region:'us-gov-west-1',name:'bad name',account:'bad',vpcs:'vpc-12345678,vpc-12345678',percentage:0,cities:500001,availability:101,performance:0,approved:'false'}))assert.ok(blueprint.build({...values,[key]:value}).findings.some(f=>f.path===key),key);
+  for(const [key,value]of Object.entries({aws_region:'us-gov-west-1',name:'bad name',account:'bad',vpcs:'vpc-12345678,vpc-12345678',percentage:0,cities:500001,availability:101,performance:-1,approved:'false'}))assert.ok(blueprint.build({...values,[key]:value}).findings.some(f=>f.path===key),key);
   assert.deepEqual(blueprint.build({...values,cities:500000,percentage:1,availability:1,performance:100}).findings,[]);
+});
+
+test('Internet Monitor supports positive fractions but blocks API zero omitted by the pinned provider and malformed saved values',()=>{
+  for(const availability of [0.25,99.9,100])for(const performance of [0.125,95.5,100])assert.deepEqual(blueprint.build({...values,availability,performance,approved:true}).findings,[]);
+  for(const field of ['aws_region','name','account','vpcs','percentage','cities','availability','performance','approved'])for(const value of [[],{},true,null,['true']]){
+    if(field==='approved'&&value===true)continue;
+    const result=blueprint.build({...values,[field]:value} as never);assert.ok(result.findings.some(f=>f.path===field),field);assert.deepEqual(result.files,{});
+  }
+  for(const field of ['availability','performance'])for(const value of [0,NaN,Infinity,-Infinity,''])assert.deepEqual(blueprint.build({...values,[field]:value}).files,{});
 });

@@ -264,6 +264,7 @@ export function control(input: BlueprintInput, value: unknown, onChange: () => v
       ...(input.placeholder ? { placeholder: input.placeholder } : {}),
       ...(input.min !== undefined ? { min: String(input.min) } : {}),
       ...(input.max !== undefined ? { max: String(input.max) } : {}),
+      ...(input.step !== undefined ? { step: String(input.step) } : {}),
     },
   }) as HTMLInputElement;
   node.value = String(value ?? '');

@@ -8,7 +8,7 @@
       "liveDeployment": "not-run-or-not-recorded",
       "counts": {
         "catalogEntries": 702,
-        "reviewed": 209,
+        "reviewed": 219,
         "locallyVerified": 103,
         "open": 599,
         "integrationOpen": 7
@@ -205,11 +205,11 @@
           "id": "amazon-athena",
           "name": "Amazon Athena",
           "category": "Analytics",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "4e3f7e7c196d7aeec41540ec5eebbafa8ea75a5c8a6cff21e93691e46eb69046",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -254,11 +254,11 @@
           "id": "amazon-aurora",
           "name": "Amazon Aurora",
           "category": "Databases",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "3877d6df12dac87fadbec28d2c4eef8e40f6ac46f360e9d224e37657142f5141",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -267,11 +267,11 @@
           "id": "amazon-aurora-dsql",
           "name": "Amazon Aurora DSQL",
           "category": "Databases",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "afb7e14614c0a824759adade2b5db22074912e07c8783832cb6a6df6362bfae1",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -280,11 +280,11 @@
           "id": "amazon-bedrock",
           "name": "Amazon Bedrock",
           "category": "Machine Learning and AI",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "714eacf079520d76d2327dce8e8585a8acd1c458e0171043de09914e011e9ed6",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -615,11 +615,11 @@
           "id": "amazon-cloudfront-keyvaluestore",
           "name": "Amazon CloudFront KeyValueStore",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "9899363397526cedded5d3d076840e46e5443203d772749807cb9b9e8f790fd9",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -667,11 +667,11 @@
           "id": "amazon-cloudwatch-application-insights",
           "name": "Amazon CloudWatch Application Insights",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "646854fd7a19e411be1c828d46449420c6b971ef2e59bb044f1be2c931bd35ad",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -693,11 +693,11 @@
           "id": "amazon-cloudwatch-internet-monitor",
           "name": "Amazon CloudWatch Internet Monitor",
           "category": "Management and Governance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "117e7b72665c69c5e3054b5ad8b2dd6b8d795ddd30a9e2af0122de253ecc7682",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -719,11 +719,11 @@
           "id": "amazon-cloudwatch-network-monitor",
           "name": "Amazon CloudWatch Network Monitor",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "037b8cc7fdda212f3e87e0aebf97e463e7c98f686f7789807560cfe7dff301b0",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -763,11 +763,11 @@
           "id": "amazon-codeguru-profiler",
           "name": "Amazon CodeGuru Profiler",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "2f25cd2e240dad7c8257ed57fb30ecc3b22dceaf65358fc243a84deb674b9dba",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -811,11 +811,11 @@
           "id": "amazon-cognito",
           "name": "Amazon Cognito",
           "category": "Security, Identity, and Compliance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "7f7c0b73b26c238d2bae1a62acf488f0cfa12f56540ac07982e338d67c3fb4b9",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"

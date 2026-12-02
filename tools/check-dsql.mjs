@@ -25,6 +25,7 @@ base={'account':c['account'],'caller':'arn:aws:sts::'+c['account']+':assumed-rol
  'group':{'GroupId':group_id,'OwnerId':c['account'],'VpcId':vpc,'GroupName':c['name']+'-connection','IpPermissionsEgress':[],'IpPermissions':[{'IpProtocol':'tcp','FromPort':5432,'ToPort':5432,'UserIdGroupPairs':[{'GroupId':id,'UserId':c['account']} for id in c['clients']]}]},
  'nics':[{'NetworkInterfaceId':id,'OwnerId':c['account'],'VpcId':vpc,'SubnetId':c['subnets'][i],'Status':'in-use','PrivateIpAddress':'10.20.'+str(i)+'.5','Groups':[{'GroupId':group_id}]} for i,id in enumerate(['eni-12345678','eni-abcdef12'])],
  'policy':{'Version':'2012-10-17','Statement':[deny]}}
+(root/'SDK-FIXTURE.json').write_text(json.dumps({'config':c,'data':base}))
 token_calls=0; sql_calls=0
 class Config:
  def __init__(self,**kwargs): assert kwargs['use_fips_endpoint'] is True

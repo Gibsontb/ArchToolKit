@@ -22,14 +22,32 @@ def absent(method,expected_code,**request):
     except ClientError as error:
         require(error.response.get('Error',{}).get('Code')==expected_code,'Read failed; absence not established');return
     raise ValueError('Resource already exists; reconcile owner/state instead of adopting implicitly')
+
+def configuration():
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            require(key not in result,'Duplicate configuration key')
+            result[key]=value
+        return result
+    def invalid(value): raise ValueError('Nonfinite configuration')
+    with Path(__file__).with_name('KVS-CONFIG.json').open('rb') as source:
+        raw=source.read(65537)
+    require(len(raw)<=65536,'Configuration too large')
+    c=json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=invalid)
+    require(isinstance(c,dict) and set(c)=={'region','name','account','functionName','key','value'},'Invalid configuration fields')
+    require(all(isinstance(value,str) for value in c.values()),'Configuration values must be text')
+    require(c['region']=='us-east-1' and re.fullmatch(r'[a-z][a-z0-9_-]{2,49}',c['name']) and re.fullmatch(r'[0-9]{12}',c['account']),'Invalid region/name/owner')
+    require(c['functionName']==c['name']+'-flag' and c['key']=='migration_enabled' and c['value'] in ['true','false'],'Invalid derived function/key/boolean value')
+    return c
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');parser.add_argument('--store-id');args=parser.parse_args()
     require(bool(args.store_id)==args.check,'Exact store ID is required only for postchecks')
-    if args.store_id: require(re.fullmatch(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}',args.store_id),'Invalid store UUID')
-    c=json.loads(Path(__file__).with_name('KVS-CONFIG.json').read_text())
-    session=boto3.Session(region_name='us-east-1');control=Config(use_fips_endpoint=True,retries={'mode':'standard','max_attempts':3})
-    require(session.client('sts',config=control).get_caller_identity()['Account']==c['account'],'Wrong global resource owner account')
-    client=session.client('cloudfront',config=control)
+    if args.store_id: require(re.fullmatch(r'[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}',args.store_id),'Invalid store UUID')
+    c=configuration()
+    session=boto3.Session(region_name='us-east-1');control=Config(region_name='us-east-1',signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
+    require(session.client('sts',region_name='us-east-1',config=control).get_caller_identity()['Account']==c['account'],'Wrong global resource owner account')
+    client=session.client('cloudfront',region_name='us-east-1',config=control)
     if not args.check:
         absent(client.describe_key_value_store,'EntityNotFound',Name=c['name'])
         for stage in ['DEVELOPMENT','LIVE']: absent(client.describe_function,'NoSuchFunctionExists',Name=c['functionName'],Stage=stage)
@@ -43,7 +61,7 @@ def main():
     require(config.get('Runtime')=='cloudfront-js-2.0' and association.get('Quantity')==1 and association.get('Items')==[{'KeyValueStoreARN':arn}],'Function runtime/store association mismatch')
     absent(client.describe_function,'NoSuchFunctionExists',Name=c['functionName'],Stage='LIVE')
     # Separate global SigV4A data API; no FIPS endpoint advertised in service table.
-    data=session.client('cloudfront-keyvaluestore',config=Config(use_fips_endpoint=False,signature_version='v4a',retries={'mode':'standard','max_attempts':3}))
+    data=session.client('cloudfront-keyvaluestore',region_name='us-east-1',config=Config(region_name='us-east-1',use_fips_endpoint=False,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,signature_version='v4a',retries={'mode':'standard','total_max_attempts':3}))
     metadata=data.describe_key_value_store(KvsARN=arn)
     require(metadata.get('KvsARN')==arn and metadata.get('ItemCount')==1 and metadata.get('Status')=='READY','Data store identity/item count/status mismatch')
     flag=data.get_key(KvsARN=arn,Key=c['key'])

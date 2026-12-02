@@ -27,3 +27,11 @@ test('DSQL pair rejects duplicate regions and peer key/network errors at the act
   assert.ok(blueprint.build({...values,peer_kms:key('us-east-1')}).findings.some(f=>f.path==='peer_kms'));
   assert.deepEqual(blueprint.build({...values,kms:'arn:aws:kms:us-east-1:123456789012:key/mrk-'+'a'.repeat(32),peer_kms:'arn:aws:kms:us-west-2:123456789012:key/mrk-'+'a'.repeat(32)}).findings,[]);
 });
+
+test('DSQL pair emits neither root nor child artifacts when either regional component is invalid',()=>{
+  for(const override of [{peer_region:['us-west-2']},{witness_region:['us-east-2']},{peer_clients:['sg-12345679']},{peer_kms:null},{name:{value:'reviewed-pair'}},{subnets:'bad'},{role:'arn:aws:iam::123456789012:role/'+'x'.repeat(65)}]){
+    const result=blueprint.build({...values,...override} as never);
+    assert.ok(result.findings.length);
+    assert.deepEqual(result.files,{});
+  }
+});

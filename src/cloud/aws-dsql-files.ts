@@ -1,9 +1,62 @@
+const dsqlConfigValidation=String.raw`
+def load_config():
+    def reject(message='Invalid DSQL configuration'):
+        raise RuntimeError(message)
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:
+                reject()
+            result[key]=value
+        return result
+    path=Path(__file__).resolve().parent/'DSQL-CONFIG.json'
+    with path.open('rb') as source:
+        raw=source.read(65537)
+    if len(raw)>65536:
+        reject()
+    try:
+        c=json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=lambda value:reject())
+    except (ValueError,UnicodeError,RecursionError):
+        reject()
+    base={'region','name','account','kms','subnets','clients','role','roleName','dbRole','schema'}
+    if not isinstance(c,dict) or set(c) not in (base,base|{'witnessRegion','peerRegion'}):
+        reject()
+    regions={'us-east-1','us-east-2','us-west-2'}
+    if any(not isinstance(c[k],str) for k in base-{'subnets','clients'}):
+        reject()
+    if c['region'] not in regions or not re.fullmatch(r'[a-z][a-z0-9-]{1,38}[a-z0-9]',c['name']) or not re.fullmatch(r'[0-9]{12}',c['account']):
+        reject()
+    if not re.fullmatch(r'arn:aws:kms:'+re.escape(c['region'])+':'+c['account']+r':key/(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|mrk-[0-9a-f]{32})',c['kms']):
+        reject()
+    role=re.fullmatch(r'arn:aws:iam::'+c['account']+r':role/([A-Za-z0-9_+=,.@/-]+)',c['role'])
+    if not role:
+        reject()
+    role_path=role.group(1)
+    role_name=role_path.rsplit('/',1)[-1]
+    iam_path='/'+role_path[:role_path.rfind('/')+1]
+    if not re.fullmatch(r'[A-Za-z0-9_+=,.@-]{1,64}',role_name) or len(iam_path)>512 or c['roleName']!=role_name:
+        reject()
+    for key in ['dbRole','schema']:
+        value=c[key]
+        if not re.fullmatch(r'[a-z][a-z0-9_]{0,62}',value) or value.startswith('pg_') or value in {'admin','postgres','public','information_schema','sys'}:
+            reject()
+    for key,prefix,low,high in [('subnets','subnet',2,2),('clients','sg',1,10)]:
+        items=c[key]
+        if not isinstance(items,list) or not low<=len(items)<=high or any(not isinstance(item,str) or not re.fullmatch(prefix+r'-(?:[0-9a-f]{8}|[0-9a-f]{17})',item) for item in items) or len(set(items))!=len(items):
+            reject()
+    if 'witnessRegion' in c:
+        if any(not isinstance(c[k],str) or c[k] not in regions for k in ['witnessRegion','peerRegion']) or len({c['region'],c['peerRegion'],c['witnessRegion']})!=3:
+            reject()
+    return c
+`;
+
 export const dsqlInspection=String.raw`import argparse
 import json
 import re
 from pathlib import Path
 import boto3
 from botocore.config import Config
+${dsqlConfigValidation}
 
 def require(condition,message):
     if not condition:
@@ -18,11 +71,11 @@ def main():
     args=parser.parse_args()
     require(bool(args.cluster)==bool(args.endpoint),'Supply both cluster and endpoint output IDs')
     require(not args.emit_policy_review or args.cluster,'Policy review requires exact deployed resource IDs')
-    c=json.loads((Path(__file__).resolve().parent/'DSQL-CONFIG.json').read_text())
+    c=load_config()
     require(not args.peer_cluster or (c.get('witnessRegion') and args.cluster),'Peer ID is only valid for a deployed multi-Region component')
     require(not (c.get('witnessRegion') and args.cluster) or (args.peer_cluster and re.fullmatch(r'[a-z0-9]{26}',args.peer_cluster)),'Multi-Region postcheck requires exact peer cluster ID')
     session=boto3.Session(region_name=c['region'])
-    cfg=Config(use_fips_endpoint=True,retries={'mode':'standard','total_max_attempts':3})
+    cfg=Config(region_name=c['region'],signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
     def client(name):
         return session.client(name,region_name=c['region'],config=cfg)
     require(client('sts').get_caller_identity()['Account']==c['account'],'Wrong AWS account')
@@ -106,6 +159,7 @@ from pathlib import Path
 import boto3
 from botocore.config import Config
 import psycopg
+${dsqlConfigValidation}
 
 def main():
     parser=argparse.ArgumentParser(description='Explicit owner-approved application-role TLS/SQL identity check only')
@@ -115,14 +169,14 @@ def main():
     args=parser.parse_args()
     if not args.confirm_approved_connect:
         raise RuntimeError('Requires owner-approved network/policy/SQL authorization and --confirm-approved-connect; no connection attempted')
-    c=json.loads((Path(__file__).resolve().parent/'DSQL-CONFIG.json').read_text())
+    c=load_config()
     if not re.fullmatch(r'[a-z0-9]{26}\.dsql-[a-z0-9]+\.'+re.escape(c['region'])+r'\.on\.aws',args.hostname):
         raise RuntimeError('Use exact verified cluster-cell private hostname, not a generic/public/third-party host')
     ca=Path(args.ca).resolve()
     if not ca.is_file():
         raise RuntimeError('Approved CA bundle missing')
     session=boto3.Session(region_name=c['region'])
-    cfg=Config(use_fips_endpoint=True,retries={'mode':'standard','total_max_attempts':3})
+    cfg=Config(region_name=c['region'],signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
     caller=session.client('sts',region_name=c['region'],config=cfg).get_caller_identity()
     if caller.get('Account')!=c['account'] or not re.fullmatch(r'arn:aws:sts::'+c['account']+r':assumed-role/'+re.escape(c['roleName'])+r'/[^/]+',caller.get('Arn','')):
         raise RuntimeError('Assume the exact approved application IAM role first; admin/user identity is not accepted')

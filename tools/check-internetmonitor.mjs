@@ -12,13 +12,17 @@ from pathlib import Path
 root=Path(__file__).resolve().parent;c=json.loads((root/'INTERNET-CONFIG.json').read_text())
 base={'account':c['account'],'absent':False,'error':'ResourceNotFoundException','vpcs':[{'VpcId':id,'OwnerId':c['account'],'State':'available'} for id in c['vpcs']],'gateways':[{'InternetGatewayId':'igw-12345678','OwnerId':c['account'],'Attachments':[{'VpcId':c['vpcs'][0],'State':'available'}]}],
 'monitor':{'MonitorName':c['name'],'MonitorArn':'arn:aws:internetmonitor:'+c['region']+':'+c['account']+':monitor/'+c['name'],'Status':'ACTIVE','Resources':c['resources'],'TrafficPercentageToMonitor':c['percentage'],'MaxCityNetworksToMonitor':c['cities'],'HealthEventsConfig':{'AvailabilityScoreThreshold':c['availability'],'PerformanceScoreThreshold':c['performance']},'ProcessingStatus':'OK'}}
+(root/'SDK-FIXTURE.json').write_text(json.dumps({'config':c,'data':base}))
 class ClientError(Exception):
  def __init__(self,code): self.response={'Error':{'Code':code}}
 class Config:
- def __init__(self,**kw): assert kw['use_fips_endpoint'] is True
+ def __init__(self,**kw): assert kw=={'region_name':c['region'],'signature_version':'v4','use_fips_endpoint':True,'use_dualstack_endpoint':False,'ignore_configured_endpoint_urls':True,'retries':{'mode':'standard','total_max_attempts':3}}
+sessions=0
 class Session:
- def __init__(self,**kw): assert kw=={'region_name':c['region']}
- def client(self,name,**kw): assert name in ['sts','ec2','internetmonitor'];return self
+ def __init__(self,**kw):
+  global sessions
+  sessions+=1;assert kw=={'region_name':c['region']}
+ def client(self,name,**kw): assert name in ['sts','ec2','internetmonitor'] and kw['region_name']==c['region'];return self
  def get_caller_identity(self): return {'Account':data['account']}
  def describe_vpcs(self,**kw): assert kw=={'VpcIds':c['vpcs']};return {'Vpcs':data['vpcs']}
  def describe_internet_gateways(self,**kw): assert kw=={'Filters':[{'Name':'attachment.vpc-id','Values':[c['vpcs'][0]]}]};return {'InternetGateways':data['gateways']}
@@ -61,6 +65,37 @@ for scenario in cases:
  success=scenario in ['preflight','check','collecting','insufficient','s3-disabled'];assert bool(failure)!=success,(scenario,failure)
  if success and scenario!='preflight':
   report=json.loads(out.getvalue());assert report['monitorMetadataVerified'] is True and report['coverageCompletenessProven'] is False and report['logEncryptionAndRetentionProven'] is False
-print(str(len(cases))+' Internet Monitor source/owner/gateway/coverage/processing cases passed; SDK doubles only')
+original=copy.deepcopy(c)
+for profile in [{'availability':0,'performance':0},{'availability':99.5,'performance':0.25}]:
+ c.update(profile);(root/'INTERNET-CONFIG.json').write_text(json.dumps(c));data=copy.deepcopy(base)
+ data['monitor']['HealthEventsConfig']={'AvailabilityScoreThreshold':c['availability'],'PerformanceScoreThreshold':c['performance']}
+ sys.argv=['INSPECT.py','--check']
+ with contextlib.redirect_stdout(io.StringIO()): runpy.run_path(str(root/'INSPECT.py'),run_name='__main__')
+c.clear();c.update(original)
+module=runpy.run_path(str(root/'INSPECT.py'),run_name='guard_test')
+invalid=[]
+for key in c:
+ bad=copy.deepcopy(c);del bad[key];invalid.append(json.dumps(bad))
+ for value in [None,True,{},[],"INVALID_VALUE"]:
+  bad=copy.deepcopy(c);bad[key]=value;invalid.append(json.dumps(bad))
+for patch in [{'region':'us-gov-west-1'},{'name':'bad name'},{'account':'bad'},{'vpcs':c['vpcs']*2},{'resources':list(reversed(c['resources']))},{'percentage':0},{'percentage':1.5},{'cities':0},{'cities':500001},{'availability':-0.1},{'performance':100.1}]:
+ bad=copy.deepcopy(c);bad.update(patch);invalid.append(json.dumps(bad))
+invalid+=['[]','null','{"name":"first","name":"second"}',json.dumps(c)[:-1]+',"extra":NaN}',json.dumps(c)[:-1]+',"extra":Infinity}',' '*65537,'{']
+for raw in invalid:
+ (root/'INTERNET-CONFIG.json').write_text(raw);before=sessions;sys.argv=['INSPECT.py']
+ try: module['main']()
+ except (ValueError,RuntimeError): pass
+ else: raise AssertionError('Invalid config accepted')
+ assert sessions==before,'Invalid config created credential session'
+valid_count=0
+for region in ['us-east-1','us-east-2','us-west-1','us-west-2']:
+ for count in [1,10]:
+  for availability,performance in [(0,0),(99.5,0.25)]:
+   good=copy.deepcopy(c);good.update(region=region,availability=availability,performance=performance)
+   good['vpcs']=['vpc-'+format(i+1,'017x') for i in range(count)]
+   good['resources']=['arn:aws:ec2:'+region+':'+c['account']+':vpc/'+item for item in good['vpcs']]
+   (root/'INTERNET-CONFIG.json').write_text(json.dumps(good));assert module['configuration']()==good;valid_count+=1
+(root/'INTERNET-CONFIG.json').write_text(json.dumps(c))
+print(str(len(cases)+2)+' Internet Monitor metadata/zero-fraction threshold cases and '+str(valid_count)+' valid/'+str(len(invalid))+' invalid pre-session configs passed; SDK doubles only')
 `);
 const check=spawnSync(process.env.PYTHON_PATH||'python',[join(work,'test.py')],{encoding:'utf8',windowsHide:true});process.stdout.write((check.stdout||'')+(check.stderr||''));if(check.error)throw check.error;if(check.status!==0)throw new Error('Inspect '+work);console.log(work);

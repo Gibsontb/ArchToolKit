@@ -4,7 +4,7 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 209,
+    "reviewed": 219,
     "locallyVerified": 103,
     "open": 599,
     "integrationOpen": 7
@@ -595,19 +595,29 @@
       ]
     },
     "finish-reviewed-workflow-variants": {
-      "count": 60,
+      "count": 70,
       "ids": [
         "amazon-api-gateway",
         "amazon-appflow",
         "amazon-application-recovery-controller-arc",
+        "amazon-athena",
         "amazon-augmented-ai",
+        "amazon-aurora",
+        "amazon-aurora-dsql",
+        "amazon-bedrock",
         "amazon-chime-sdk",
         "amazon-chime-sdk-meetings",
         "amazon-cloud-directory",
         "amazon-cloudfront",
+        "amazon-cloudfront-keyvaluestore",
         "amazon-cloudwatch",
+        "amazon-cloudwatch-application-insights",
+        "amazon-cloudwatch-internet-monitor",
         "amazon-cloudwatch-logs",
+        "amazon-cloudwatch-network-monitor",
         "amazon-codeguru",
+        "amazon-codeguru-profiler",
+        "amazon-cognito",
         "amazon-comprehend-medical",
         "amazon-dynamodb",
         "amazon-ec2-auto-scaling",
@@ -660,18 +670,8 @@
       ]
     },
     "qualify-existing-workflow": {
-      "count": 83,
+      "count": 73,
       "ids": [
-        "amazon-athena",
-        "amazon-aurora",
-        "amazon-aurora-dsql",
-        "amazon-bedrock",
-        "amazon-cloudfront-keyvaluestore",
-        "amazon-cloudwatch-application-insights",
-        "amazon-cloudwatch-internet-monitor",
-        "amazon-cloudwatch-network-monitor",
-        "amazon-codeguru-profiler",
-        "amazon-cognito",
         "amazon-cognito-identity",
         "amazon-data-firehose",
         "amazon-data-lifecycle-manager",
@@ -1180,9 +1180,9 @@
       "id": "amazon-athena",
       "name": "Amazon Athena",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1192,11 +1192,16 @@
       "otherTerraformForms": 6,
       "ansibleForms": 0,
       "nativeForms": 5,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "enforced-s3-sql-results-keys-engine-byte-limits-four-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "S3-backed enforced SQL workgroup subset locally qualified. Managedresults/CSE/Spark/provisionedcapacity/catalogs/otherfeatures/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1290,9 +1295,9 @@
       "id": "amazon-aurora",
       "name": "Amazon Aurora",
       "domain": "database",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1302,11 +1307,16 @@
       "otherTerraformForms": 7,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "private-pg-mysql-provisioned-serverless-zero-pause-metadata",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Private provisioned/Serverless v2 baseline andzero-pause subset locally qualified. HigherPGcapacity/providerAPIpath/global/snapshot/othernodes/security/network/operations/migration/live variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1314,9 +1324,9 @@
       "id": "amazon-aurora-dsql",
       "name": "Amazon Aurora DSQL",
       "domain": "database",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1327,11 +1337,16 @@
       "otherTerraformForms": 3,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "private-single-pair-native-endpoint-deny-config-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Private new-cluster single/pair network-policy/configuration subset locally qualified. Broader regions, existing-cluster adoption, identity/SQL/application compatibility, effective network authorization, migration/load/recovery/cost integration and live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1339,9 +1354,9 @@
       "id": "amazon-bedrock",
       "name": "Amazon Bedrock",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -1351,11 +1366,16 @@
       "otherTerraformForms": 10,
       "ansibleForms": 0,
       "nativeForms": 22,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "regional-text-inference-project-identity-endpoint-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Regional foundation-model text integration, commercial existing/default project, endpoint/identity/config guards locally qualified. Model-specific availability/terms, private perimeter, effective guardrail/data authorization, custom/imported/provisioned models, inference profiles, agents/RAG, advanced APIs/operations/migration/full cost integration and live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2010,9 +2030,9 @@
       "id": "amazon-cloudfront-keyvaluestore",
       "name": "Amazon CloudFront KeyValueStore",
       "domain": "network",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2022,11 +2042,16 @@
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "global-nonsecret-boolean-flag-strict-config-sigv4a",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Global nonsecret single-boolean flag and unpublished function subset locally qualified. Live edge propagation/cryptographic boundary/credential acceptance/publication/distribution association, broader key/import/concurrency/function scenarios, migration/project/TCO integration and actual authorization remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2108,9 +2133,9 @@
       "id": "amazon-cloudwatch-application-insights",
       "name": "Amazon CloudWatch Application Insights",
       "domain": "migration-operations",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2120,11 +2145,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "approved-ec2-group-initial-instrumentation-strict-scope",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Approved EC2-only initial instrumentation scope/configuration subset locally qualified. Actual guest/agent/telemetry/permissions, continuous dynamic membership, other tiers/ASGs/regions/notifications, migration/project/TCO integration and live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2154,9 +2184,9 @@
       "id": "amazon-cloudwatch-internet-monitor",
       "name": "Amazon CloudWatch Internet Monitor",
       "domain": "migration-operations",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2166,11 +2196,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "approved-vpc-active-monitor-fractional-threshold-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Approved same-owner VPC active-monitor positive-fraction threshold and strict-scope subset locally qualified. API-zero native provider gap, local health settings, other source types/regions, live telemetry/coverage/log authorization, migration/project/TCO integration and actual acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2207,9 +2242,9 @@
       "id": "amazon-cloudwatch-network-monitor",
       "name": "Amazon CloudWatch Network Monitor",
       "domain": "network",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2219,11 +2254,16 @@
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "approved-private-tcp-icmp-packet-range-route-scope",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Approved single-source/private-IPv4 TCP-ICMP probe and strict route/configuration subset locally qualified. Other regions/IPv6/public/multi-source/probe-state/advanced network scenarios, actual traffic/MTU/cryptographic authorization/metrics, migration/project/TCO integration and live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2293,9 +2333,9 @@
       "id": "amazon-codeguru-profiler",
       "name": "Amazon CodeGuru Profiler",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2305,11 +2345,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "disabled-group-ten-region-name-config-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Disabled new-group metadata staging, ten-region/name bounds and strict configuration subset locally qualified. Actual workload role/agent installation/enablement/language compatibility/effective access/telemetry/retention/overhead, advanced cases and migration/project/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2379,9 +2424,9 @@
       "id": "amazon-cognito",
       "name": "Amazon Cognito",
       "domain": "identity-security",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2392,11 +2437,16 @@
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 18,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "classic-web-typed-redirect-token-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Classic public-client web subset locally qualified. Actual classic branding/sign-in acceptance, complete M2M/Identity/federation/custom email/domain/user migration, regional/cryptographic policy, API authorization and migration/TCO integration remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
