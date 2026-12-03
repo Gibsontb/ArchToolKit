@@ -1,5 +1,6 @@
 /** Verified catalog names for the same control-plane setup. Runtime APIs and billing items are not aliases. */
 export const AWS_SERVICE_SETUP_ALIASES = {
+  'aws-account':{canonical:'aws-account-management',reference:'https://docs.aws.amazon.com/boto3/latest/reference/services/account.html'},
   'agent-registry-control':{canonical:'aws-agent-registry',nativePrefixes:['AWS::AgentRegistry::'],reference:'https://docs.aws.amazon.com/agent-registry-control/latest/APIReference/Welcome.html'},
   // Published Bedrock product/service-code label; reuse setup, not a second model host or merged price data.
   'amazon-bedrock-service': {canonical:'amazon-bedrock',nativePrefixes:['AWS::Bedrock::'],reference:'https://docs.aws.amazon.com/PRM/latest/aws-prm-onboarding-guide/user-agent-included-services.html'},

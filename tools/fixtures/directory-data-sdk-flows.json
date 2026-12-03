@@ -1,0 +1,32 @@
+[
+  {
+    "id": "directory-users-us-east-1",
+    "service": "aws-directory-service-data",
+    "blueprint": "aws_service_directory_data_read",
+    "pageRegion": "us-west-2",
+    "values": { "aws_region": "us-east-1", "account": "123456789012", "directory": "d-1234567890", "operation": "USERS", "pages": 2, "approved": "true" },
+    "invalid": { "field": "approved", "value": "false" },
+    "project": true
+  },
+  {
+    "id": "directory-groups-us-east-2",
+    "service": "aws-directory-service-data",
+    "blueprint": "aws_service_directory_data_read",
+    "pageRegion": "us-east-1",
+    "values": { "aws_region": "us-east-2", "account": "123456789012", "directory": "d-1234567890", "operation": "GROUPS", "pages": 2, "approved": "true" }
+  },
+  {
+    "id": "directory-members-us-west-1",
+    "service": "aws-directory-service-data",
+    "blueprint": "aws_service_directory_data_read",
+    "pageRegion": "us-west-2",
+    "values": { "aws_region": "us-west-1", "account": "123456789012", "directory": "d-1234567890", "operation": "MEMBERS", "principal": "OpsGroup", "pages": 2, "approved": "true" }
+  },
+  {
+    "id": "directory-groups-for-member-us-west-2",
+    "service": "aws-directory-service-data",
+    "blueprint": "aws_service_directory_data_read",
+    "pageRegion": "us-east-1",
+    "values": { "aws_region": "us-west-2", "account": "123456789012", "directory": "d-1234567890", "operation": "GROUPS_FOR_MEMBER", "principal": "app-user", "pages": 2, "approved": "true" }
+  }
+]

@@ -84,4 +84,31 @@ const report={schemaVersion:1,meaning:'Fixed-scope AWS work queue. Open review d
  completionCriteria:['Every frozen catalog entry has a reviewed applicable disposition.','Every deployable/runtime service has an explicit relevant variant list and all required local evidence.','Aliases inherit only their actual canonical implementation and remain open while it is open.','All eight integration gates have specific evidence.','The platform-delivery check passes without narrowing the frozen scope.'],
  sourceImplementationsConsumedByWrappers:consumedImplementations,records};
 writeFileSync(resolve(ROOT,'docs/aws-completion-backlog.json'),JSON.stringify(report,null,2)+'\n');
+// A bounded execution list: already-wired code is not a new implementation job,
+// and aliases must not trigger duplicate implementations or repeated validation.
+const queue=records.filter(row=>row.state!=='locally-verified').map(row=>{
+ const service=byId.get(row.id),review=reviews.services?.[row.id],progress=reviews.serviceProgress?.[row.id];
+ const primary=!!service.setupAliasOf?'canonical-dependency':row.wiring==='unwired'?'resolve-applicability-and-implementation':row.openGates.includes('variant-coverage-review')?'finish-explicit-variant-requirements':'complete-open-evidence';
+ return {id:row.id,name:row.name,domain:row.domain,work:primary,
+  dependsOn:service.setupAliasOf?[service.setupAliasOf]:[],
+  existing:{terraform:service.terraform.map(b=>b.id),ansible:service.ansible.map(b=>b.id),native:[...service.native],runtime:service.runtimeApi??null,featureRoutes:service.entryGuidance?.setups??(service.entryGuidance?.setup?[service.entryGuidance.setup]:[])},
+  acceptance:row.openGates,
+  requirements:review?.remainingWork??progress?.remainingWork??[],
+  requirementsStatus:(review?.remainingWork??progress?.remainingWork)?.length?'explicit-open-requirements':primary==='canonical-dependency'?'follow-canonical-requirements':'requirements-must-be-reconciled-before-more-variants',
+  progress:progress??null,
+  evidenceAlreadyRecorded:row.reviewedVariants,
+ };
+});
+assert.equal(queue.length,status.counts.open);
+assert.ok(queue.every(item=>item.dependsOn.every(id=>records.some(row=>row.id===id))));
+const execution={scopeEntries:scope.services.length,softwareComplete:status.softwareComplete,
+ policy:'Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.',
+ counts:{openServices:queue.length,unresolvedEntries:queue.filter(t=>t.work==='resolve-applicability-and-implementation').length,canonicalDependencies:queue.filter(t=>t.work==='canonical-dependency').length,requirementsReviews:queue.filter(t=>t.work==='finish-explicit-variant-requirements').length},
+ integration:status.integration.filter(gate=>gate.state==='open').map(gate=>({...gate,progress:reviews.integrationProgress?.[gate.id]??null})),
+ tasks:queue,
+ closedScopeEntries:records.filter(row=>row.state==='locally-verified').map(row=>row.id),
+ completionCheck:'node tools/platform-delivery.mjs --check',
+};
+assert.equal(execution.closedScopeEntries.length+execution.tasks.length,scope.services.length);
+writeFileSync(resolve(ROOT,'docs/aws-completion-queue.json'),JSON.stringify(execution,null,2)+'\n');
 console.log(JSON.stringify({scopeEntries:report.scopeEntries,counts:status.counts,actions:Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,v.count])),sourceImplementationsToReview:orphaned},null,2));

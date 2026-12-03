@@ -633,6 +633,11 @@
 export function scopedKey(vcenter                    , name        )         {
   return `${(vcenter ?? '').toLowerCase()}|${name}`;
 }
+/** Stable planner/tracker identity; display names remain separate for legacy plans. */
+export function inventoryVmSourceUid(vm            )                 {
+  const uuid=vm.uuid?.trim(),moid=vm.vmId?.trim();
+  return uuid?scopedKey(vm.vcenter,'uuid:'+uuid.toLowerCase()):moid?scopedKey(vm.vcenter,'moid:'+moid):undefined;
+}
 
 /** VMs that are workloads: not templates and not SRM placeholders. */
 export function isWorkload(vm             )          {

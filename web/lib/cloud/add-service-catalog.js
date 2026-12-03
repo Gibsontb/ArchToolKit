@@ -51,6 +51,7 @@ import { AWS_ECS_SCALING_SERVICE } from './aws-ecs-scaling-service.js';
 import { AWS_INTERNETMONITOR_SERVICE } from './aws-internetmonitor-service.js';
 import { AWS_DSQL_MULTIREGION_SERVICE } from './aws-dsql-multiregion-service.js';
 import { AWS_STEPFUNCTIONS_SERVICE } from './aws-stepfunctions-service.js';
+import {AWS_ACCOUNT_REGION_SERVICE}from'./aws-account-region-service.js';
 import { AWS_ACM_SERVICE } from './aws-acm-service.js';
 import { AWS_BACKUP_SERVICE } from './aws-backup-service.js';
 import { AWS_ECS_APP_SERVICE } from './aws-ecs-app-service.js';
@@ -114,6 +115,7 @@ import { AWS_MQ_SERVICE } from './aws-mq-service.js';
 import { AWS_DOCDB_SERVICE } from './aws-docdb-service.js';
 import { AWS_FSX_WINDOWS_SERVICE } from './aws-fsx-windows-service.js';
 import { AWS_DIRECTORY_SERVICE } from './aws-directory-service.js';
+import { AWS_DIRECTORY_DATA_SERVICE } from './aws-directory-data-service.js';
 import { AWS_PRIVATE_API_SERVICE } from './aws-private-api-service.js';
 import { AWS_SERVICE_SETUP_ALIASES } from './aws-service-setup-aliases.js';
 import { AWS_BEDROCK_SERVICE } from './aws-bedrock-service.js';
@@ -135,6 +137,9 @@ import { AWS_ARC_SERVICE } from './aws-arc-service.js';
 import { AWS_ARC_ZONAL_SERVICE } from './aws-arc-zonal-service.js';
 import { AWS_GAMELIFT_QUEUE_SERVICE } from './aws-gamelift-queue-service.js';
 import { AWS_PRICELIST_SERVICE } from './aws-pricelist-service.js';
+import { AWS_ARTIFACT_REPORT_SERVICE } from './aws-artifact-service.js';
+import { AWS_ARTIFACT_DOWNLOAD_SERVICE } from './aws-artifact-download-service.js';
+import { AWS_CONTROL_CATALOG_SERVICE } from './aws-controlcatalog-service.js';
 import { AWS_EBS_PRICELIST_SERVICE } from './aws-pricelist-ebs-service.js';
 import { AWS_CHIME_MEETINGS_SERVICE } from './aws-chime-meetings-service.js';
 import { AWS_BLOCKCHAIN_QUERY_SERVICE } from './aws-blockchain-query-service.js';
@@ -311,6 +316,8 @@ export function addServicesFor(platform       )                      {
   if(!cloud)rows.push(...ansible.map(blueprint=>({id:'ansible:'+blueprint.id,name:blueprint.label,category:blueprint.group??'Platform services',description:blueprint.description,terraform:[],ansible:[blueprint],native:[]})));
   const merged=applyTaxonomy(key,rows);
   if(key==='aws'){
+    const accountManagement=merged.find(row=>row.id==='aws-account-management');
+    if(accountManagement)merged[merged.indexOf(accountManagement)]={...accountManagement,description:'Manage contact details and opt-in Region availability for existing accounts. Creating an AWS Organizations account is a separate workflow.',terraform:[AWS_ACCOUNT_REGION_SERVICE,...accountManagement.terraform]};
     const macie = merged.find(row => row.id === 'amazon-macie');
     if (macie) merged[merged.indexOf(macie)] = { ...macie, terraform: [AWS_MACIE_SERVICE, ...macie.terraform] };
     const lustre = merged.find(row => row.id === 'taxonomy:fsxforlustre');
@@ -525,6 +532,8 @@ export function addServicesFor(platform       )                      {
     if(fsxWindows)merged[merged.indexOf(fsxWindows)]={...fsxWindows,terraform:[AWS_FSX_WINDOWS_SERVICE,...fsxWindows.terraform]};
     const directory=merged.find(row=>row.id==='aws-directory-service');
     if(directory)merged[merged.indexOf(directory)]={...directory,terraform:[AWS_DIRECTORY_SERVICE,...directory.terraform]};
+    const directoryData=merged.find(row=>row.id==='aws-directory-service-data');
+    if(directoryData)merged[merged.indexOf(directoryData)]={...directoryData,terraform:[AWS_DIRECTORY_DATA_SERVICE,...directoryData.terraform]};
     const bedrock=merged.find(row=>row.id==='amazon-bedrock');
     for(const id of ['aws-agent-registry','agent-registry-control']){
       const index=merged.findIndex(row=>row.id===id);if(index<0)continue;const row=merged[index] ;
@@ -573,6 +582,10 @@ export function addServicesFor(platform       )                      {
     const eventsV2=merged.find(row=>row.id==='amazon-eventbridgev2');
     if(eventsV2)merged[merged.indexOf(eventsV2)]={...eventsV2,category:'integration-messaging',categories:[...new Set([...(eventsV2.categories??[]),'integration-messaging'])],description:'Enhanced Custom Event Bus with retained events, subscribers, sources and resource policies. Separate EventsV2 resources and API; Classic EventBridge rules and buses remain separate.',native:['EventBus','Subscriber','EventSource','ResourcePolicy'].map(name=>'AWS::EventsV2::'+name)};
     const priceList=merged.find(row=>row.id==='aws-price-list-service');
+    const artifact=merged.find(row=>row.id==='aws-artifact');
+    const controlCatalog=merged.find(row=>row.id==='aws-control-catalog');
+    if(controlCatalog)merged[merged.indexOf(controlCatalog)]={...controlCatalog,terraform:[AWS_CONTROL_CATALOG_SERVICE,...controlCatalog.terraform]};
+    if(artifact)merged[merged.indexOf(artifact)]={...artifact,terraform:[AWS_ARTIFACT_REPORT_SERVICE,AWS_ARTIFACT_DOWNLOAD_SERVICE,...artifact.terraform]};
     if(priceList)merged[merged.indexOf(priceList)]={...priceList,terraform:[AWS_PRICELIST_SERVICE,AWS_EBS_PRICELIST_SERVICE,...priceList.terraform]};
     const blockchainQuery=merged.find(row=>row.id==='amazon-managed-blockchain-query');
     if(blockchainQuery)merged[merged.indexOf(blockchainQuery)]={...blockchainQuery,terraform:[AWS_BLOCKCHAIN_QUERY_SERVICE,...blockchainQuery.terraform],description:'Existing-customer AMB Query source observations for migration qualification before service shutdown. Native ETH balance reader is separate from AMB Access node/member/accessor deployment; no transactions, transfers or full application migration.'};
@@ -628,6 +641,30 @@ export function addServicesFor(platform       )                      {
     }
     // The retired Chime application shared a catalog namespace with active SDK resources.
     // Move those resources to their actual SDK capabilities before lifecycle gates apply.
+    // Cases has its own CloudFormation namespace; do not alias the whole Connect service.
+    const cases=merged.find(row=>row.id==='amazonconnectcases');
+    if(cases)merged[merged.indexOf(cases)]={...cases,native:[...new Set([...cases.native,...['Case','CaseRule','Domain','Field','Layout','RelatedItem','Template'].map(name=>'AWS::Cases::'+name)])],description:'Configure Connect Cases domains, schema, templates, rules, cases and related items through their existing native resource forms. Review existing domain ownership, Connect integration, permissions and data handling before creating or adopting resources. Case history, attachments, contact associations, identity and cutover migration require separate reviewed work; this routing does not create a contact center or perform a migration.'};
+    // Contact Lens configuration reuses only the relevant Connect primitives.
+    // A Rule can target other event sources; these routes do not imply analytics enablement.
+    const connectCustomer=merged.find(row=>row.id==='amazon-connect-customer');
+    if(connectCustomer){
+      const lensTypes=new Set(['AWS::Connect::Rule','AWS::Connect::EvaluationForm']);
+      for(const id of ['amazon-connect-contact-lens','contact-lens-for-amazon-connect']){
+        const lens=merged.find(row=>row.id===id);
+        if(lens)merged[merged.indexOf(lens)]={...lens,native:[...new Set([...lens.native,...connectCustomer.native.filter(type=>lensTypes.has(type))])],description:'Configure Connect rules and evaluation forms through their existing native resource forms. Rules support event sources beyond Contact Lens; choose the intended analytics event and action configuration. Reuse an approved existing Connect Customer instance. Feature availability, recording and analytics enablement, storage/key access, consent, redaction and retention are separate prerequisites. This routing enables no recording or analytics and does not implement a conversation-stream client or a complete migration.'};
+      }
+    }
+    // Shared IoT namespace resources also belong in their actual product workflows.
+    // Keep IoT Core intact; Device Defender Detect eligibility is resource-specific.
+    const iotCore=merged.find(row=>row.id==='aws-iot-core');
+    if(iotCore){
+      const defenderTypes=new Set(['AWS::IoT::AccountAuditConfiguration','AWS::IoT::ScheduledAudit','AWS::IoT::MitigationAction','AWS::IoT::SecurityProfile','AWS::IoT::CustomMetric','AWS::IoT::Dimension']);
+      const defender=merged.find(row=>row.id==='aws-iot-device-defender');
+      if(defender)merged[merged.indexOf(defender)]={...defender,native:[...new Set([...defender.native,...iotCore.native.filter(type=>defenderTypes.has(type))])],description:'Configure Device Defender Audit and, for eligible existing Detect customers, security profiles and their metric resources. Audit availability is separate from Detect eligibility. Review existing account audit settings, IAM roles, notifications, telemetry handling and mitigation effects before applying a change.'};
+      const management=merged.find(row=>row.id==='aws-iot-device-management');
+      const managementTypes=new Set(['AWS::IoT::Job','AWS::IoT::JobTemplate']);
+      if(management)merged[merged.indexOf(management)]={...management,native:[...new Set([...management.native,...iotCore.native.filter(type=>managementTypes.has(type))])],description:'Configure IoT jobs and job templates through their existing native resource forms. Review the approved device targets, job document, rollout and abort/retry behavior before deployment. This routing does not execute a remote operation or qualify a complete device-management migration.'};
+    }
     const chime=merged.find(row=>row.id==='amazon-chime');
     if(chime){
       const capabilities                        ={

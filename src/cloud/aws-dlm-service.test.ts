@@ -19,3 +19,13 @@ test('DLM rejects unsafe scope, retention, keys and schedule and accepts every s
   for(const [key,value]of Object.entries({aws_region:'us-gov-west-1',name:'bad name',account:'bad',volumes:'vol-12345678,vol-12345678',keys:'alias/aws/ebs',role:'arn:aws:iam::000000000000:role/dlm',tag_key:'aws:reserved',tag_value:'',interval:'5',time:'24:00',retain:'0'}))assert.ok(blueprint.build({...values,[key]:value}).findings.some(f=>f.path===key),key);
   for(const interval of [1,2,3,4,6,8,12,24])assert.deepEqual(blueprint.build({...values,interval:String(interval)}).findings,[]);
 });
+test('DLM rejects saved value coercion without artifacts and pins all metadata to its owner provider',()=>{
+  for(const key of ['aws_region','name','account','volumes','keys','role','tag_key','tag_value','time'])for(const value of [[],['value'],{},true,123]){
+    const result=blueprint.build({...values,[key]:value});assert.ok(result.findings.some(f=>f.path===key),key);assert.deepEqual(result.files,{});
+  }
+  for(const key of ['interval','retain'])for(const value of [[],[7],{},true,false,null,'',' ',NaN,Infinity]){const result=blueprint.build({...values,[key]:value});assert.ok(result.findings.some(f=>f.path===key),key);assert.deepEqual(result.files,{});}
+  for(const role of ['arn:aws:iam::123456789012:role/'+ 'a'.repeat(65),'arn:aws:iam::123456789012:role/path//Role']){const result=blueprint.build({...values,role});assert.ok(result.findings.some(f=>f.path==='role'));assert.deepEqual(result.files,{});}
+  const main=blueprint.build(values).files['main.tf']!;
+  for(const kind of ['aws_caller_identity','aws_iam_role','aws_ebs_volume','aws_kms_key'])assert.match(main,new RegExp('data "'+kind+'"[^}]+provider\\s+= aws.snapshots'));
+  assert.match(main,/availability_zone/);assert.match(main,/outpost_arn, null\) == null/);
+});

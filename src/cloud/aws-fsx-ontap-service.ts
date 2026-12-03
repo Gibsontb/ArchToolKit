@@ -3,6 +3,7 @@ import type { Blueprint } from '../kit/blueprint.ts';
 import { blk, dat, hcl, output, res, x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.ts';
 import {ontapInspection} from './aws-fsx-ontap-files.ts';
+import {fsxInputs,fsxRegionalKey,fsxKeyLookup} from './aws-fsx-inputs.ts';
 const first = ['SINGLE_AZ_1', 'MULTI_AZ_1'], second = ['SINGLE_AZ_2', 'MULTI_AZ_2'];
 export const AWS_FSX_ONTAP_SERVICE = {
   id: 'aws_service_fsx_ontap', label: 'Set up FSx for ONTAP NFS storage',
@@ -33,12 +34,12 @@ export const AWS_FSX_ONTAP_SERVICE = {
   build(values): ReturnType<typeof awsServiceModule> {
     const findings: Finding[] = [];
     const reject = (path: string, message: string) => findings.push(error('aws.fsx.ontap.' + path, message, { path }));
-    const region = String(values.aws_region ?? ''), partition = awsServicePartition(region), name = String(values.name ?? '').trim(), deployment = String(values.deployment ?? ''), multi = deployment.startsWith('MULTI'), generation2 = second.includes(deployment), volume = String(values.volume ?? '').trim(), kms = String(values.kms ?? '').trim();
-    const account=String(values.account??'').trim();
-    const storage = Number(values.storage), volumeGib = Number(values.volume_gib), uid = Number(values.uid), gid = Number(values.gid), retention = Number(values.retention);
-    const throughput = Number(values[generation2 ? (multi ? 'throughput_multi2' : 'throughput_single2') : 'throughput_first']);
-    const list = (id: string) => [...new Set(String(values[id] ?? '').split(',').map(value => value.trim()).filter(Boolean))];
-    const subnets = list('subnets'), clients = list('clients'), admins = list('admins'), cidrs = list('client_cidrs'), routes = multi ? list('routes') : [], endpointCidr = multi ? String(values.endpoint_cidr ?? '').trim() : '';
+    const {text,number,list,region}=fsxInputs(values,reject);
+    const partition = awsServicePartition(region), name = text('name'), deployment = text('deployment'), multi = deployment.startsWith('MULTI'), generation2 = second.includes(deployment), volume = text('volume'), kms = text('kms');
+    const account=text('account');
+    const storage = number('storage'), volumeGib = number('volume_gib'), uid = number('uid'), gid = number('gid'), retention = number('retention');
+    const throughput = number(generation2 ? (multi ? 'throughput_multi2' : 'throughput_single2') : 'throughput_first');
+    const subnets = list('subnets'), clients = list('clients'), admins = list('admins'), cidrs = list('client_cidrs'), routes = multi ? list('routes') : [], endpointCidr = multi ? text('endpoint_cidr') : '';
     const validCidr = (value: string, minimum: number, maximum: number) => {
       const parts = value.split('/'), octets = parts[0]?.split('.').map(Number) ?? [], prefix = Number(parts[1]);
       if (!/^\d+\.\d+\.\d+\.\d+\/\d+$/.test(value) || octets.length !== 4 || octets.some(part => !Number.isInteger(part) || part < 0 || part > 255) || !Number.isInteger(prefix) || prefix < minimum || prefix > maximum) return false;
@@ -59,7 +60,8 @@ export const AWS_FSX_ONTAP_SERVICE = {
     if (!Number.isInteger(volumeGib) || volumeGib < 1 || volumeGib > Math.floor(storage * 0.8)) reject('volume_gib', 'Use a positive whole GiB volume within 80% of this filesystem SSD capacity; account separately for root volume, snapshots and growth.');
     for (const [id, value] of [['uid', uid], ['gid', gid]] as const) if (!Number.isInteger(value) || value < 1 || value > 2147483647) reject(id, 'Use a non-root positive UNIX ID up to 2,147,483,647.');
     if (!Number.isInteger(retention) || retention < 1 || retention > 90) reject('retention', 'Use 1–90 days of automatic backup retention.');
-    if (kms && !new RegExp('^arn:' + partition + ':kms:' + region + ':\\d{12}:key/(?:[a-f0-9-]{36}|mrk-[a-f0-9]{32})$').test(kms)) reject('kms', 'Use an existing regional symmetric KMS key ARN.');
+    if (kms && !fsxRegionalKey(kms,partition,region)) reject('kms', 'Use an existing regional symmetric KMS key ARN.');
+    if(findings.length)return {...awsServiceModule(region,[],'',findings),files:{}};
     const allGroups = [...new Set([...clients, ...admins])], svm = name + '-svm';
     const ipNumber = (cidr: string, host: number) => 'sum([for index, octet in split(".", cidrhost(' + cidr + ', ' + host + ')) : tonumber(octet) * pow(256, 3 - index)])';
     const noEndpointOverlap = multi ? ' && alltrue([for subnet in data.aws_subnet.vpc : try(!(' + ipNumber(JSON.stringify(endpointCidr), 0) + ' <= ' + ipNumber('subnet.cidr_block', -1) + ' && ' + ipNumber('subnet.cidr_block', 0) + ' <= ' + ipNumber(JSON.stringify(endpointCidr), -1) + '), false)])' : '';
@@ -81,7 +83,7 @@ export const AWS_FSX_ONTAP_SERVICE = {
       ...(multi ? [dat('aws_subnets', 'vpc', {}, [blk('filter', { name: 'vpc-id', values: x('[data.aws_subnet.selected[' + JSON.stringify(subnets[0] ?? '') + '].vpc_id]') })]), dat('aws_subnet', 'vpc', { for_each: x('toset(data.aws_subnets.vpc.ids)'), id: x('each.value') })] : []),
       dat('aws_security_group', 'selected', { for_each: x('toset(' + JSON.stringify(allGroups) + ')'), id: x('each.value') }),
       dat('aws_route_table', 'selected', { for_each: x('toset(' + JSON.stringify(routes) + ')'), route_table_id: x('each.value') }),
-      ...(kms ? [dat('aws_kms_key', 'storage', { key_id: kms })] : []),
+      ...fsxKeyLookup(kms),
       res('aws_security_group', 'filesystem', { name: name + '-ontap', description: 'Approved ONTAP NFSv4.1 and storage administrators', vpc_id: x('data.aws_subnet.selected[' + JSON.stringify(subnets[0] ?? '') + '].vpc_id') }, [
         blk('ingress', { protocol: 'tcp', from_port: 2049, to_port: 2049, security_groups: clients }),
         ...[22, 443].map(port => blk('ingress', { protocol: 'tcp', from_port: port, to_port: port, security_groups: admins })),

@@ -1,10 +1,24 @@
 export function awsServiceDelivery(input:{service:string;region:string;account:string;engine:string;files:Readonly<Record<string,string>>}):string{
+ const link=(name:string)=>'['+name.replace(/[\[\]]/g,'')+']('+name.split('/').map(encodeURIComponent).join('/')+')';
+ const names=Object.keys(input.files).filter(name=>name!=='IMPLEMENTATION.md').sort();
+ const guides=names.filter(name=>/\.(md|html)$/i.test(name));
+ const procedures=names.filter(name=>/\.(ps1|py|sh)$/i.test(name));
+ const artifacts=names.filter(name=>!guides.includes(name)&&!procedures.includes(name));
  const lines=['# AWS service implementation', '', 'Service: '+input.service,'Region: '+input.region,'Expected account: '+(input.account||'Set and verify before deployment'),'',
+ '## Included setup and procedures','Read the service-specific setup before the general deployment sequence below. It defines supported variants, dependencies, read-only checks, explicit execution steps and recovery limits. Files listed here are generated artifacts; none has been executed by exporting this package.','',
+ ...guides.map(name=>'- Setup guide: '+link(name)),...procedures.map(name=>'- Procedure: '+link(name)),...artifacts.map(name=>'- Build or configuration: '+link(name)),'',
  '## 1. Prerequisites','Use an authenticated AWS CLI profile for the intended account and partition. Confirm service availability, quotas, IAM permissions and required existing VPCs, subnets, security groups, keys and dependent resources for the selected resource. The catalog does not establish regional availability.','',
  'Run in this service directory. Keep credentials outside these files.','', '    aws sts get-caller-identity','',
  'Compare the returned Account and Arn with the intended deployment account and partition. Configure AWS_REGION for the selected region in your shell or profile.','',
  '## 2. Configure and validate','Review all generated inputs and resource files. Replace example values, resolve dependencies and select the intended backend/state boundary.',''];
- if(input.engine==='terraform')lines.push(
+ if(input.engine==='terraform'&&procedures.length&&!names.some(name=>/\.tf(?:\.json)?$/i.test(name))){
+ const start=lines.indexOf('## 1. Prerequisites');
+ lines.splice(start);
+ lines.push('## Run the service procedure','This package contains SDK or command-line procedures and no Terraform configuration. Follow the linked service-specific setup guide for dependencies, identity verification, approval flags and exact execution commands. Exporting this package runs none of them.','',
+ '## Verify and retain evidence','Review the procedure result and its completeness/provenance fields. Check the guide for partial results, retries and failure handling. Keep retained evidence within its approved data boundary.','',
+ '## Recovery','Use the service-specific procedure. Re-running a reader does not reverse changes made by another system; never infer rollback or document acceptance from a metadata result.');
+ }
+ else if(input.engine==='terraform')lines.push(
  '    terraform init','    terraform fmt -check','    terraform validate','    terraform plan -out=service.tfplan','    terraform show service.tfplan','',
  '## 3. Implement','Review the saved plan, including replacements, deletion, IAM and network changes. After approval, execute exactly that plan. Applying a saved plan does not prompt again.','',
  '    terraform apply service.tfplan','',

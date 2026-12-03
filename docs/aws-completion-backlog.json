@@ -4,14 +4,14 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 219,
-    "locallyVerified": 103,
-    "open": 599,
+    "reviewed": 249,
+    "locallyVerified": 114,
+    "open": 588,
     "integrationOpen": 7
   },
   "actionGroups": {
     "follow-canonical-service": {
-      "count": 28,
+      "count": 29,
       "ids": [
         "access-analyzer",
         "agent-registry-control",
@@ -29,6 +29,7 @@
         "amazon-prometheus-service",
         "amazon-sagemaker",
         "amazon-simple-systems-manager-ssm",
+        "aws-account",
         "aws-certificate-manager-private-certificate-authority",
         "aws-cloudhsm-v2",
         "aws-codestar-connections",
@@ -44,7 +45,7 @@
       ]
     },
     "qualify-and-complete-existing-resource-forms": {
-      "count": 226,
+      "count": 227,
       "ids": [
         "account-access",
         "agents-for-amazon-bedrock",
@@ -118,7 +119,6 @@
         "amazonconnectcampaignservicev2",
         "amazonmwaaserverless",
         "appstream-2-0",
-        "aws-account-management",
         "aws-agent-registry",
         "aws-ai-ops",
         "aws-amplify",
@@ -171,6 +171,8 @@
         "aws-invoicing",
         "aws-iot-core",
         "aws-iot-core-device-advisor",
+        "aws-iot-device-defender",
+        "aws-iot-device-management",
         "aws-iot-fleetwise",
         "aws-iot-greengrass",
         "aws-iot-greengrass-v2",
@@ -275,7 +277,7 @@
       ]
     },
     "closed-local-review": {
-      "count": 103,
+      "count": 114,
       "ids": [
         "agent-toolkit-for-aws",
         "alexa-for-business",
@@ -311,27 +313,37 @@
         "amazon-quantum-ledger-database",
         "amazon-rds-optimize-cpu-license-included-third-party-fees",
         "amazon-sagemaker-edge-manager",
+        "amazon-silk",
         "amazon-sumerian",
         "amazon-voice-id",
         "amazon-workdocs",
         "amazon-worklink",
         "amazon-workspaces-application-manager",
+        "apache-mxnet-on-aws",
+        "aws-amplify-aws-mobile-sdk-for-android",
+        "aws-amplifyios-aws-mobile-sdk-for-ios",
         "aws-app-mesh",
+        "aws-app2container",
         "aws-business-support",
         "aws-cloud-development-kit-aws-cdk",
+        "aws-cloud-digital-interface-sdk",
+        "aws-cloudshell",
         "aws-command-line-interface",
         "aws-console-mobile-application",
+        "aws-countdown",
         "aws-crypto-tools",
         "aws-deep-learning-amis",
         "aws-deep-learning-containers",
         "aws-elemental-mediastore",
         "aws-elemental-mediastore-data-plane",
         "aws-govcloud-us",
+        "aws-infrastructure-composer",
         "aws-iot-1-click",
         "aws-iot-analytics",
         "aws-iot-events",
         "aws-iot-things-graph",
         "aws-management-console",
+        "aws-mobile-sdk-for-unity",
         "aws-opsworks",
         "aws-panorama",
         "aws-private-5g",
@@ -366,6 +378,7 @@
         "sdk-for-swift",
         "sdks-and-tools-reference-guide",
         "security-documentation",
+        "taxonomy:applicationcomposer",
         "taxonomy:cli",
         "taxonomy:codestar",
         "taxonomy:deepcomposer",
@@ -418,7 +431,7 @@
       ]
     },
     "review-and-implement-unwired-entry": {
-      "count": 172,
+      "count": 153,
       "ids": [
         "alexa-top-sites",
         "alexa-web-information-service",
@@ -436,37 +449,24 @@
         "amazon-q-connect",
         "amazon-quick",
         "amazon-quick-suite",
-        "amazon-s3-glacier-deep-archive",
         "amazon-sagemaker-geospatial-capabilities",
         "amazon-sagemaker-metrics-service",
-        "amazon-silk",
         "amazon-simpledb-v2",
         "amazon-workmail-message-flow",
         "amazon-workspaces-core",
         "amazonconnectcases",
         "amplifybackend",
-        "apache-mxnet-on-aws",
-        "aws-account",
-        "aws-amplify-aws-mobile-sdk-for-android",
-        "aws-amplifyios-aws-mobile-sdk-for-ios",
         "aws-app-studio",
-        "aws-app2container",
         "aws-application-cost-profiler",
         "aws-application-discovery-service",
-        "aws-artifact",
         "aws-backup-search",
         "aws-billing-and-cost-management",
         "aws-billing-and-cost-management-dashboards",
         "aws-billing-and-cost-management-recommended-actions",
         "aws-blockchain-templates",
-        "aws-cloud-digital-interface-sdk",
-        "aws-cloudshell",
-        "aws-control-catalog",
-        "aws-countdown",
         "aws-data-transfer",
         "aws-data-transfer-terminal",
         "aws-deepracer",
-        "aws-directory-service-data",
         "aws-elemental-mediapackage-vod",
         "aws-elemental-on-premises",
         "aws-end-user-messaging-push",
@@ -474,15 +474,11 @@
         "aws-end-user-messaging-third-party-fees",
         "aws-enterprise-on-ramp",
         "aws-events-api",
-        "aws-fargate",
         "aws-free-tier",
         "aws-glue-elastic-views",
         "aws-import-export",
         "aws-import-export-snowball",
         "aws-incident-detection-and-response",
-        "aws-infrastructure-composer",
-        "aws-iot-device-defender",
-        "aws-iot-device-management",
         "aws-iot-expresslink",
         "aws-iot-jobs-data-plane",
         "aws-license-manager-linux-subscriptions",
@@ -502,7 +498,6 @@
         "aws-migration-hub-config",
         "aws-migration-hub-orchestrator",
         "aws-migration-hub-refactor-spaces",
-        "aws-mobile-sdk-for-unity",
         "aws-modular-data-center",
         "aws-network-security-manager",
         "aws-parallelcluster",
@@ -557,7 +552,6 @@
         "runtime-for-amazon-bedrock-data-automation",
         "sagemaker-job-runtime-service",
         "tax-settings",
-        "taxonomy:applicationcomposer",
         "taxonomy:copilot",
         "taxonomy:distroforopentelemetry",
         "taxonomy:ec2spotinstances",
@@ -595,7 +589,7 @@
       ]
     },
     "finish-reviewed-workflow-variants": {
-      "count": 70,
+      "count": 84,
       "ids": [
         "amazon-api-gateway",
         "amazon-appflow",
@@ -618,7 +612,12 @@
         "amazon-codeguru",
         "amazon-codeguru-profiler",
         "amazon-cognito",
+        "amazon-cognito-identity",
         "amazon-comprehend-medical",
+        "amazon-data-firehose",
+        "amazon-data-lifecycle-manager",
+        "amazon-detective",
+        "amazon-documentdb-with-mongodb-compatibility",
         "amazon-dynamodb",
         "amazon-ec2-auto-scaling",
         "amazon-elastic-block-store",
@@ -628,8 +627,12 @@
         "amazon-elastic-file-system",
         "amazon-elastic-kubernetes-service",
         "amazon-elasticache",
+        "amazon-emr",
         "amazon-eventbridge",
+        "amazon-eventbridge-pipes",
+        "amazon-eventbridge-scheduler",
         "amazon-gamelift",
+        "amazon-guardduty",
         "amazon-keyspaces-for-apache-cassandra",
         "amazon-machine-learning",
         "amazon-managed-blockchain-query",
@@ -641,12 +644,16 @@
         "amazon-simple-storage-service",
         "amazon-virtual-private-cloud",
         "arc-region-switch",
+        "aws-account-management",
         "aws-app-runner",
         "aws-application-migration-service",
         "aws-arc-zonal-shift",
+        "aws-artifact",
         "aws-backup",
         "aws-certificate-manager",
         "aws-cloudtrail",
+        "aws-control-catalog",
+        "aws-directory-service-data",
         "aws-health",
         "aws-identity-and-access-management",
         "aws-key-management-service",
@@ -666,22 +673,14 @@
         "elastic-load-balancing",
         "service-quotas",
         "tag-editor",
+        "taxonomy:fsxforwindowsfileserver",
         "taxonomy:resourcegroupstageditor"
       ]
     },
     "qualify-existing-workflow": {
-      "count": 73,
+      "count": 63,
       "ids": [
-        "amazon-cognito-identity",
-        "amazon-data-firehose",
-        "amazon-data-lifecycle-manager",
-        "amazon-detective",
-        "amazon-documentdb-with-mongodb-compatibility",
-        "amazon-emr",
-        "amazon-eventbridge-pipes",
-        "amazon-eventbridge-scheduler",
         "amazon-fsx",
-        "amazon-guardduty",
         "amazon-inspector",
         "amazon-interactive-video-service",
         "amazon-ivs-chat",
@@ -736,7 +735,6 @@
         "taxonomy:fsxforlustre",
         "taxonomy:fsxfornetappontap",
         "taxonomy:fsxforopenzfs",
-        "taxonomy:fsxforwindowsfileserver",
         "taxonomy:iamaccessanalyzer",
         "taxonomy:kinesisdataanalytics",
         "taxonomy:kinesisdatastreams",
@@ -745,6 +743,13 @@
         "taxonomy:rdsproxy",
         "taxonomy:systemsmanagerparameterstore",
         "taxonomy:systemsmanagersessionmanager"
+      ]
+    },
+    "qualify-reference-route": {
+      "count": 2,
+      "ids": [
+        "amazon-s3-glacier-deep-archive",
+        "aws-fargate"
       ]
     }
   },
@@ -2441,6 +2446,10 @@
         {
           "id": "classic-web-typed-redirect-token-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "hosted-m2m-typed-config-probe-guards",
+          "missingEvidence": []
         }
       ],
       "openGates": [
@@ -2454,9 +2463,9 @@
       "id": "amazon-cognito-identity",
       "name": "Amazon Cognito Identity",
       "domain": "identity-security",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2466,11 +2475,16 @@
       "otherTerraformForms": 3,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "shared-prefix-strict-config-regional-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Authenticated public-client/shared-prefix subset locally qualified; real client public/auth settings, browser federation, object allowed/denied access, effective permissions, broader IdPs/per-user isolation/migration/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2784,9 +2798,9 @@
       "id": "amazon-data-firehose",
       "name": "Amazon Data Firehose",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2796,11 +2810,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "extended-s3-source-buffer-producer-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Direct/Kinesis-to-extended-S3 subset and input/producer/preflight/buffering guards locally qualified. Actual CLI transport/source-consumption/delivery/object encryption/replay/effective role policies, broader sources/destinations/processing, advanced variants and migration/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2808,9 +2827,9 @@
       "id": "amazon-data-lifecycle-manager",
       "name": "Amazon Data Lifecycle Manager",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2820,11 +2839,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "disabled-volume-schedule-config-scope-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Disabled encrypted-volume count-retention staging and strict config/owner/schedule/location subset locally qualified. Actual enablement/snapshot creation/retention deletion/application-consistent restore, effective role policies, advanced schedules/copies/AMI/archive/regions and migration/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2876,9 +2900,9 @@
       "id": "amazon-detective",
       "name": "Amazon Detective",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2888,11 +2912,16 @@
       "otherTerraformForms": 5,
       "ansibleForms": 0,
       "nativeForms": 3,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "owned-graph-typed-approval-config-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Owned graph enablement/default-source approval and strict metadata subset locally qualified. Actual telemetry/effective investigator permissions/assistant optout/organization enrollment/retention and broader regions/packages/investigation/migration/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2944,9 +2973,9 @@
       "id": "amazon-documentdb-with-mongodb-compatibility",
       "name": "Amazon DocumentDB (with MongoDB compatibility)",
       "domain": "database",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2956,11 +2985,16 @@
       "otherTerraformForms": 8,
       "ansibleForms": 0,
       "nativeForms": 6,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "private-instance-offering-parameter-preflight-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Private instance cluster and strict native/network/key/offering-parameter subset locally qualified. Actual regional storage/patch availability, first-variant native AZ reconciliation, owner/account/key permissions, live TLS/Mongo compatibility/failover/restore/data migration, serverless/global/elastic variants and TCO/project acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3165,6 +3199,10 @@
         {
           "id": "server-image-network-protection-and-existing-group-baseline-four-regions",
           "missingEvidence": []
+        },
+        {
+          "id": "exact-regional-ami-instance-compatibility",
+          "missingEvidence": []
         }
       ],
       "openGates": [
@@ -3246,6 +3284,18 @@
       "reviewedVariants": [
         {
           "id": "existing-active-cluster-and-pinned-fargate-task-ipv4-four-regions",
+          "missingEvidence": []
+        },
+        {
+          "id": "existing-associated-ip-target-tcp-container-port",
+          "missingEvidence": []
+        },
+        {
+          "id": "new-linux-fargate-app-strict-inputs-count-owner-network-target",
+          "missingEvidence": []
+        },
+        {
+          "id": "fargate-capacity-on-demand-spot-mixed",
           "missingEvidence": []
         }
       ],
@@ -3436,9 +3486,9 @@
       "id": "amazon-emr",
       "name": "Amazon EMR",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3448,11 +3498,16 @@
       "otherTerraformForms": 8,
       "ansibleForms": 0,
       "nativeForms": 8,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "bounded-serverless-spark-request-capacity-region-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Bounded Serverless Spark configuration and guarded explicit submission subset locally qualified. Live regional release/architecture/library availability, account capacity, effective role/key/network/crypto boundaries, actual job completion/output integrity, advanced EC2/Hive/streaming/Lake Formation/dependency variants and migration/TCO acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3511,9 +3566,9 @@
       "id": "amazon-eventbridge-pipes",
       "name": "Amazon EventBridge Pipes",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3523,11 +3578,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "owned-sqs-published-lambda-staged-metadata-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Bounded stopped SQS-to-published-Lambda pipe and metadata/native/export guards locally qualified. Actual effective key/IAM context, competing-consumer inventory, handler/partial-failure/redrive/data-integrity acceptance, wider regions/sources/targets/filter/enrichment/logging and migration/TCO integration remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3535,9 +3595,9 @@
       "id": "amazon-eventbridge-scheduler",
       "name": "Amazon EventBridge Scheduler",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3547,11 +3607,16 @@
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 2,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "published-lambda-five-schedule-types-six-regions-input-guards",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Bounded disabled published-Lambda calendar/interval/one-time subset and strict input/metadata/native/export guards locally qualified. Actual future-DST/timing, effective policies/crypto, Lambda async/application/recovery acceptance, broader targets/regions/start-end/flexible/delete variants and migration/TCO integration remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3860,9 +3925,9 @@
       "id": "amazon-guardduty",
       "name": "Amazon GuardDuty",
       "domain": "identity-security",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3872,11 +3937,16 @@
       "otherTerraformForms": 13,
       "ansibleForms": 0,
       "nativeForms": 11,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "runtime-agents-new-existing-legacy-transition",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Regional detector/five existing protection choices plus bounded runtime/explicit agent/staged legacy transition subset implemented and locally qualified. Actual coverage/platform compatibility/effective policies/organization/other regions/AI/findings delivery and TCO/authorization acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5796,9 +5866,9 @@
       "id": "amazon-s3-glacier-deep-archive",
       "name": "Amazon S3 Glacier Deep Archive",
       "domain": "storage",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-reference-route",
+      "wiring": "reference-route",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -5806,11 +5876,16 @@
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "s3-lifecycle-feature-route-direct-deferred-region",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "S3 storage-class feature workflow routed to existing S3 lifecycle builder with Deep Archive preset. Not a standalone Glacier vault deployment or alias of the entire S3 product. Underlying S3 broader variants/authorization/TCO remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -6062,10 +6137,10 @@
       "id": "amazon-silk",
       "name": "Amazon Silk",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -6073,10 +6148,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Amazon Silk is an end-user browser on compatible Amazon devices, not independently provisionable customer AWS infrastructure. Entry now guides approved device/browser compatibility and actual application hosting. No browser backend or website stack is invented.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -6940,10 +7013,10 @@
       "id": "apache-mxnet-on-aws",
       "name": "Apache MXNet on AWS",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -6951,10 +7024,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "MXNet is a framework/library, retired by Apache September2023 and archived February2024, not an independently provisionable AWS service. Entry explicitly calls for reviewed code/model migration, validation and approved maintained hosting; it does not retire or suppress unrelated EC2/SageMaker capabilities.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7037,21 +7108,23 @@
       "id": "aws-account",
       "name": "AWS Account",
       "domain": "cost-governance",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "follow-canonical-service",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "alias",
       "state": "open",
-      "canonical": null,
+      "canonical": "aws-account-management",
       "availability": null,
-      "dedicatedBuilds": [],
-      "otherTerraformForms": 0,
+      "dedicatedBuilds": [
+        "aws_service_account_region"
+      ],
+      "otherTerraformForms": 3,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "canonical-service-open-or-alias-cycle"
       ],
-      "rationale": null,
+      "rationale": "Official AWS Account.Client SDK is AWS Account Management; opens the same canonical builders, not Organizations account creation. Canonical workflow remains open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7059,21 +7132,28 @@
       "id": "aws-account-management",
       "name": "AWS Account Management",
       "domain": "cost-governance",
-      "action": "qualify-and-complete-existing-resource-forms",
-      "wiring": "existing-resource-forms",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_account_region"
+      ],
       "otherTerraformForms": 3,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "current-account-opt-in-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Current-commercial-account opt-in Region enable/disable subset locally qualified; contact, member/Organizations variants and actual boundary/permission/integration acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7184,10 +7264,10 @@
       "id": "aws-amplify-aws-mobile-sdk-for-android",
       "name": "AWS Amplify (AWS Mobile SDK for Android)",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -7195,10 +7275,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7228,10 +7306,10 @@
       "id": "aws-amplifyios-aws-mobile-sdk-for-ios",
       "name": "AWS AmplifyiOS (AWS Mobile SDK for iOS)",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -7239,10 +7317,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7321,10 +7397,10 @@
       "id": "aws-app2container",
       "name": "AWS App2Container",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -7332,10 +7408,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "App2Container is source-host analysis/containerization tooling, not an independent customer AWS control-plane resource. Entry routes the process to authorized tool use and the actual compatible ECS/EKS/AppRunner hosting workflow, with source/image/secret/artifact review and separate real hosting costs. The toolkit does not claim to have executed conversion or generated every application deployment.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7536,21 +7610,37 @@
       "id": "aws-artifact",
       "name": "AWS Artifact",
       "domain": "identity-security",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_artifact_reports",
+        "aws_service_artifact_report_download"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "commercial-us-east-1-report-catalog-or-exact-version-metadata",
+          "missingEvidence": []
+        },
+        {
+          "id": "commercial-us-east-1-two-stage-reviewed-report-pdf-four-approved-us-s3-signing-regions",
+          "missingEvidence": []
+        },
+        {
+          "id": "commercial-us-east-1-calling-identity-customer-agreement-visibility",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial Artifact metadata/catalog, exact-version terms and reviewed PDF retrieval, plus bounded read-only customer-agreement visibility implemented. Remaining partition/regional requirements require separate qualification; no automatic account/org agreement mutation.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8058,10 +8148,10 @@
       "id": "aws-cloud-digital-interface-sdk",
       "name": "AWS Cloud Digital Interface SDK",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -8069,10 +8159,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8239,10 +8327,10 @@
       "id": "aws-cloudshell",
       "name": "AWS CloudShell",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -8250,10 +8338,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Official CloudShell FAQ explicitly says console use with no supported programmatic API; boto3/botocore1.44.12 service list has no cloudshell client. Console VPC environment creation is documented separately (name/VPC/subnet/up to5securitygroups), not an invented public SDK/TF stack. Entry provides identity/region/VPC/network/storage/data handling and actual console setup steps.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8609,21 +8695,28 @@
       "id": "aws-control-catalog",
       "name": "AWS Control Catalog",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_controlcatalog_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "commercial-us-east-1-six-catalog-read-operations-and-supported-filters",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Actual read-only Control Catalog discovery, filters, mappings and exact details implemented for six public SDK operations. No control enablement, workload assessment or authorization. Regional/partition qualification remains separate.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8699,10 +8792,10 @@
       "id": "aws-countdown",
       "name": "AWS Countdown",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -8710,10 +8803,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Countdown is a support engagement offering for migrations/critical events. Contract, plan eligibility, event scope, runbooks/escalations and actual support fees require the authorized owner; this catalog reference does not deploy infrastructure, subscribe, open cases or promise an engagement.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9057,21 +9148,28 @@
       "id": "aws-directory-service-data",
       "name": "AWS Directory Service Data",
       "domain": "identity-security",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_directory_data_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "four-us-commercial-regions-owned-primary-enabled-microsoftad-four-local-realm-reads",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Actual read-only inventory of existing eligible owned Managed Microsoft AD users, groups and local-realm membership implemented. It does not create/enable/modify directory identities or perform identity migration. Other directory/realm/partition variants remain separate.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9541,9 +9639,9 @@
       "id": "aws-fargate",
       "name": "AWS Fargate",
       "domain": "compute",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-reference-route",
+      "wiring": "reference-route",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -9551,11 +9649,16 @@
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "ecs-app-existing-task-eks-profile-region-aware-routes",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Fargate compute feature routes to actual existing ECS application/service or EKS Fargate profile setup. No independent invented Fargate resource or whole-product alias. Underlying ECS/EKS full variants/authorization/TCO and offering qualification remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10027,10 +10130,10 @@
       "id": "aws-infrastructure-composer",
       "name": "AWS Infrastructure Composer",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -10038,10 +10141,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Same visual-template authoring tool after Oct4,2024 rename. Standalone console closednewcustomersOct29,2026/endsDec7,2026; AWS Toolkit forVSCode authoring continues. Guidance preserves reviewedCloudFormation/SAM templates and actual deploymentworkflow; no falsewholetoolretirement or inventedresource.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10199,21 +10300,29 @@
       "id": "aws-iot-device-defender",
       "name": "AWS IoT Device Defender",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 6,
+      "reviewedVariants": [
+        {
+          "id": "existing-native-audit-three-and-eligible-detect-three-resource-routing",
+          "missingEvidence": [
+            "provider-validation"
+          ]
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review",
+        "existing-native-audit-three-and-eligible-detect-three-resource-routing:provider-validation"
+      ],
+      "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10221,21 +10330,29 @@
       "id": "aws-iot-device-management",
       "name": "AWS IoT Device Management",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 2,
+      "reviewedVariants": [
+        {
+          "id": "existing-native-job-and-jobtemplate-routing",
+          "missingEvidence": [
+            "provider-validation"
+          ]
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review",
+        "existing-native-job-and-jobtemplate-routing:provider-validation"
+      ],
+      "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11046,10 +11163,10 @@
       "id": "aws-mobile-sdk-for-unity",
       "name": "AWS Mobile SDK for Unity",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -11057,10 +11174,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -15522,10 +15637,10 @@
       "id": "taxonomy:applicationcomposer",
       "name": "AWS Application Composer",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -15533,10 +15648,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Same visual-template authoring tool after Oct4,2024 rename. Standalone console closednewcustomersOct29,2026/endsDec7,2026; AWS Toolkit forVSCode authoring continues. Guidance preserves reviewedCloudFormation/SAM templates and actual deploymentworkflow; no falsewholetoolretirement or inventedresource.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -16009,9 +16122,9 @@
       "id": "taxonomy:fsxforwindowsfileserver",
       "name": "Amazon FSx for Windows File Server",
       "domain": "storage",
-      "action": "qualify-existing-workflow",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -16021,11 +16134,16 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "private-windows-ad-storage-high-throughput-bound-administration",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Private Windows AD/storage/high-throughput and guarded administration subset locally qualified. Live regional offerings/AD delegation/private routing/effective key and Kerberos permissions/client integrity/failover/restore,12288provider fix/manual SSD IOPS/shared directories/advanced variants and full migration/TCO/authorization acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

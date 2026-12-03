@@ -1,0 +1,29 @@
+                                                import{error,            }from'../core/findings.js';import{controlCatalogProgram,controlCatalogGuide}from'./aws-controlcatalog-files.js';
+export const CONTROL_CATALOG_OPERATIONS=[['CONTROLS','List available controls'],['GET','Read exact control details and regional scope'],['MAPPINGS','List framework, common or related-control mappings'],['DOMAINS','List domains'],['OBJECTIVES','List objectives'],['COMMON','List common controls']]        ;
+const arn=(value       ,kind       )=>new RegExp('^arn:aws:controlcatalog:::'+kind+'/[a-z0-9]+$').test(value)&&value.length<=2048;
+const controlArn=(value       )=>/^arn:aws:(?:controlcatalog:::|controltower:(?!us-gov-|cn-|eusc-)[a-z0-9-]+::)control\/[A-Za-z0-9_-]+$/.test(value)&&value.length<=2048;
+export const AWS_CONTROL_CATALOG_SERVICE={id:'aws_service_controlcatalog_read',label:'Read control catalog, regional details and framework mappings (SDK)',description:'Read-only catalog discovery with account/retention verification, exact filters, bounded pagination and preserved vendor metadata. Does not enable controls, assess workloads or grant authorization.',emits:[],inputs:[
+ {id:'aws_region',label:'Catalog API region',control:'select',blankLabel:'Select the reviewed API region',options:[{value:'us-east-1',label:'US East (N. Virginia) — commercial catalog API'}]},
+ {id:'account',label:'Expected querying account ID',control:'text'},
+ {id:'operation',label:'Catalog operation',control:'select',default:'CONTROLS',options:CONTROL_CATALOG_OPERATIONS.map(([value,label])=>({value,label}))},
+ {id:'pages',label:'Maximum pages',control:'number',default:10,min:1,max:50,showWhen:{input:'operation',notEquals:['GET']},hint:'100 records per page; incomplete output is explicitly marked.'},
+ {id:'token',label:'Resume token',control:'text',showWhen:{input:'operation',notEquals:['GET']},hint:'Optional exact token from a prior incomplete result with the same operation and filters.'},
+ {id:'control',label:'Control ARN',control:'text',showWhen:{input:'operation',equals:['GET','MAPPINGS']},hint:'Required for exact details; optional mapping filter. Accepts a commercial global catalog ARN or regional Control Tower control alias.'},
+ {id:'domain',label:'Domain ARN filter',control:'text',showWhen:{input:'operation',equals:['OBJECTIVES']},hint:'Optional single domain ARN returned by the catalog.'},
+ {id:'objective',label:'Objective ARN filter',control:'text',showWhen:{input:'operation',equals:['COMMON']},hint:'Optional single objective ARN returned by the catalog.'},
+ {id:'common',label:'Common control ARN filter',control:'text',showWhen:{input:'operation',equals:['MAPPINGS']},hint:'Optional single common-control ARN.'},
+ {id:'mapping',label:'Mapping type',control:'select',default:'ALL',options:[{value:'ALL',label:'All mapping types'},{value:'FRAMEWORK',label:'Framework mappings'},{value:'COMMON_CONTROL',label:'Common controls'},{value:'RELATED_CONTROL',label:'Related controls'}],showWhen:{input:'operation',equals:['MAPPINGS']}},
+ {id:'approved',label:'Catalog query and local evidence retention approved',control:'select',default:'false',options:[{value:'false',label:'Approval not recorded'},{value:'true',label:'Approved for this identity and metadata boundary'}]},
+],build(values)                                                 {
+ const findings          =[],reject=(path       ,message       )=>findings.push(error('aws.controlcatalog.'+path,message,{path}));const text=(key       )=>{const value=values[key];if(value!==undefined&&typeof value!=='string')reject(key,'Use a text selection.');return typeof value==='string'?value.trim():'';};
+ const region=text('aws_region'),account=text('account'),operation=text('operation'),approved=text('approved');
+ if(region!=='us-east-1')reject('aws_region','Select the reviewed commercial catalog API region.');if(!/^\d{12}$/.test(account))reject('account','Enter the expected12-digit querying account.');if(!CONTROL_CATALOG_OPERATIONS.some(([id])=>id===operation))reject('operation','Choose a listed catalog operation.');if(approved!=='true')reject('approved','Record actual query and evidence-retention approval.');
+ const filters                      ={};let pages                 ;
+ if(operation!=='GET'){const token=values.token;if(token!==undefined&&typeof token!=='string'||typeof token==='string'&&token.length>1024)reject('token','Use an exact text token up to1024characters.');else if(typeof token==='string'&&token!=='')filters.startToken=token;}
+ if(operation!=='GET'){const value=values.pages;pages=typeof value==='number'||typeof value==='string'&&value.trim()!==''?Number(value):NaN;if(!Number.isSafeInteger(pages)||pages<1||pages>50)reject('pages','Use1..50whole pages.');}
+ if(operation==='GET'||operation==='MAPPINGS'){const value=text('control');if(operation==='GET'&&!value||value&&!controlArn(value))reject('control','Use an exact commercial catalog or regional Control Tower control ARN.');if(value)filters.control=value;}
+ for(const[key,op,kind]of [['domain','OBJECTIVES','domain'],['objective','COMMON','objective'],['common','MAPPINGS','common-control']]        )if(operation===op){const value=text(key);if(value&&!arn(value,kind))reject(key,'Use the exact matching catalog ARN.');if(value)filters[key]=value;}
+ if(operation==='MAPPINGS'){const value=text('mapping');if(!['ALL','FRAMEWORK','COMMON_CONTROL','RELATED_CONTROL'].includes(value))reject('mapping','Choose a listed mapping type.');filters.mapping=value;}
+ if(findings.length)return{files:{},findings};
+ return{files:{'CATALOG-CONFIG.json':JSON.stringify({region,account,operation,approved:true,...(pages!==undefined?{pages}:{}),...filters},null,2)+'\n','READ-CATALOG.py':controlCatalogProgram,'SERVICE-SETUP.md':controlCatalogGuide,'requirements.txt':'boto3>=1.44.12,<2\n'},findings};
+}}                            ;

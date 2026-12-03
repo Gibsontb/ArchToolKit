@@ -87,6 +87,8 @@ export interface ServerRecord {
   readonly attributes?: Readonly<Record<string, string>>;
   readonly dependsOn?: readonly string[];
   readonly sourceKey?: string;
+  readonly sourceUid?: string;
+  readonly dependsOnSourceUids?: readonly string[];
   readonly facts?: WorkloadFacts;
   /** Raw OS strings, for `dbFromVm` (it reads them only to tell Windows). */
   readonly guestOs?: string;
@@ -133,6 +135,7 @@ export function workloadFromServer(rec: ServerRecord, source: ItemSource, critic
     dependsOn: [...(rec.dependsOn ?? [])],
     source,
     ...(rec.sourceKey ? { sourceKey: rec.sourceKey } : {}),
+    ...(rec.sourceUid ? { sourceUid: rec.sourceUid } : {}),
     facts,
   };
 }
@@ -160,6 +163,8 @@ export function completeDatabase(partial: Partial<Database>, app: string): Datab
     ...(partial.pinService ? { pinService: partial.pinService } : {}),
     inferred: partial.inferred ?? true,
     source: partial.source ?? 'estate',
+    ...(partial.sourceKey?{sourceKey:partial.sourceKey}:{}),
+    ...(partial.sourceUid?{sourceUid:partial.sourceUid}:{}),
   };
 }
 
@@ -192,6 +197,7 @@ export function intakeFromServers(records: readonly ServerRecord[], opts: Server
   const seen = new Map<string, number>();
   const duplicates: string[] = [];
   const owners = new Map<string, string>();
+  const sourceLinks=new Map<string,readonly string[]>();
 
   for (const rec0 of records) {
     const key = itemId('workload', rec0.name);
@@ -219,15 +225,18 @@ export function intakeFromServers(records: readonly ServerRecord[], opts: Server
       },
       rec.os,
     );
-    const db = dbPartial ? completeDatabase({ ...dbPartial, source: opts.source === 'csv' ? 'csv' : 'estate' }, w.app) : undefined;
+    const db = dbPartial ? completeDatabase({ ...dbPartial, ...(rec.sourceKey?{sourceKey:rec.sourceKey}:{}),...(rec.sourceUid?{sourceUid:rec.sourceUid}:{}), source: opts.source === 'csv' ? 'csv' : 'estate' }, w.app) : undefined;
     if (db) {
       databases.push(db);
       if (w.role !== 'db') w = { ...w, role: 'db' };
     }
     workloads.push(w);
+    if(rec.dependsOnSourceUids?.length)sourceLinks.set(w.id,rec.dependsOnSourceUids);
     if (rec.owner && w.app && !owners.has(w.app)) owners.set(w.app, rec.owner);
   }
 
+  const sourceNames=new Map<string,string>();for(const w of workloads)if(w.sourceUid&&!sourceNames.has(w.sourceUid))sourceNames.set(w.sourceUid,w.name);
+  for(let i=0;i<workloads.length;i++){const w=workloads[i]!,links=sourceLinks.get(w.id);if(links)workloads[i]={...w,dependsOn:[...new Set([...w.dependsOn,...links.flatMap(uid=>sourceNames.has(uid)?[sourceNames.get(uid)!]:[])])].sort()};}
   const apps = appsForNames([...workloads.map((w) => w.app), ...databases.map((d) => d.app)], opts.source, owners);
 
   const unknown = workloads.filter((w) => w.os === 'unknown').map((w) => w.name);

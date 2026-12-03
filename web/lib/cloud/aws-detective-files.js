@@ -6,22 +6,46 @@ import boto3
 from botocore.config import Config
 def require(ok,message):
     if not ok: raise ValueError(message)
+
+def load_configuration():
+    import math
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:raise ValueError('Duplicate configuration key')
+            result[key]=value
+        return result
+    def invalid(value):raise ValueError('Nonfinite JSON')
+    def finite(value):
+        number=float(value)
+        if not math.isfinite(number):raise ValueError('Nonfinite JSON number')
+        return number
+    with Path(__file__).with_name('DETECTIVE-CONFIG.json').open('rb') as source:raw=source.read(65537)
+    require(len(raw)<=65536,'Configuration exceeds64KiB')
+    c=json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=invalid,parse_float=finite)
+    require(isinstance(c,dict) and set(c)=={'region','name','account','approvedPackages'},'Unexpected configuration fields')
+    require(all(isinstance(c[key],str) for key in ['region','name','account']),'Invalid configuration text types')
+    require(c['region'] in ['us-east-1','us-east-2','us-west-1','us-west-2'] and re.fullmatch(r'[a-z][a-z0-9-]{1,38}[a-z0-9]',c['name']) and re.fullmatch(r'[0-9]{12}',c['account']),'Invalid graph scope')
+    packages=c['approvedPackages']
+    require(isinstance(packages,list) and len(packages)==3 and all(isinstance(value,str) for value in packages) and set(packages)=={'DETECTIVE_CORE','EKS_AUDIT','ASFF_SECURITYHUB_FINDING'},'Unexpected approved default package scope')
+    return c
 def pages(method,key,**request):
     token=None;tokens=set()
     for page in range(100):
         response=method(**request,**({'NextToken':token} if token else {}))
         yield response.get(key,[])
         token=response.get('NextToken')
-        if not token: return
-        require(token not in tokens,'Repeated Detective pagination token');tokens.add(token)
+        if token is None or token=='': return
+        require(isinstance(token,str) and len(token)<=2048 and token not in tokens,'Invalid/repeated Detective pagination token');tokens.add(token)
     raise ValueError('Detective pagination limit exceeded')
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--graph');args=parser.parse_args()
-    c=json.loads(Path(__file__).with_name('DETECTIVE-CONFIG.json').read_text())
-    if args.graph: require(re.fullmatch('arn:aws:detective:'+re.escape(c['region'])+':'+c['account']+r':graph:[a-f0-9]{32}',args.graph),'Unexpected graph region/owner/identifier')
-    session=boto3.Session(region_name=c['region']);cfg=Config(use_fips_endpoint=True,retries={'mode':'standard','max_attempts':3})
-    require(session.client('sts',config=cfg).get_caller_identity()['Account']==c['account'],'Wrong graph administrator account')
-    client=session.client('detective',config=cfg)
+    c=load_configuration()
+    if args.graph is not None: require(re.fullmatch('arn:aws:detective:'+re.escape(c['region'])+':'+c['account']+r':graph:[a-f0-9]{32}',args.graph),'Unexpected graph region/owner/identifier')
+    session=boto3.Session(region_name=c['region']);cfg=Config(region_name=c['region'],signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
+    caller=session.client('sts',region_name=c['region'],config=cfg).get_caller_identity()
+    require(caller.get('Account')==c['account'] and re.fullmatch(r'arn:aws:(?:iam|sts)::'+c['account']+r':[^\s]+',caller.get('Arn','')),'Wrong graph administrator identity')
+    client=session.client('detective',region_name=c['region'],config=cfg)
     graphs=[g for page in pages(client.list_graphs,'GraphList',MaxResults=100) for g in page]
     require(len({g['Arn'] for g in graphs})==len(graphs),'Duplicate graph returned by pagination')
     if not args.graph:

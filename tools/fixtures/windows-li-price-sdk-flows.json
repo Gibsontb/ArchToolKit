@@ -1,0 +1,1 @@
+[{"id":"windows-li-quote","service":"aws-price-list-service","blueprint":"aws_service_pricelist_ec2","pageRegion":"us-west-2","values":{"aws_region":"us-east-1","account":"123456789012","instance":"m5.large","platform":"WINDOWS_LI","hours":730,"approved":"true"},"invalid":{"field":"approved","value":"false"}}]

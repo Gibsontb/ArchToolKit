@@ -30,6 +30,7 @@ import { fill, note, rowsTable } from '../multicloud/pane-kit.ts';
 import { burnDownChart, cumulativeFlowChart, renderSvg } from './charts.ts';
 import { BURN_TARGETS } from './timeline.ts';
 import { otherPlanNode, todayIso, watchTrack, type TrackView } from './track-kit.ts';
+import { PROJECT_PARTS, archiveProject, assembleMigrationProject } from '../multicloud/project.ts';
 
 export interface StoredExtras {
   readonly ratecard?: RateCard;
@@ -137,8 +138,27 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
     const waveSel = el('select', { attrs: { 'aria-label': 'Wave', 'data-control': 'report-wave' } }) as HTMLSelectElement;
     for (const w of waves) append(waveSel, el('option', { text: `Wave ${w.n}`, attrs: { value: String(w.n) } }));
     const md = 'text/markdown';
+    let migrationProject:ReturnType<typeof assembleMigrationProject>|undefined;
+    const projectOf=()=>{
+      if(v.failure)throw new Error(v.failure);
+      return migrationProject??=assembleMigrationProject({plan:v.plan,decision:v.decision,design:v.design,waves:v.waves},{parts:PROJECT_PARTS.filter(part=>part.id!=='app-slices').map(part=>part.id)});
+    };
     fill(downloads,
       v.stored ? null : note('Nothing is recorded in the tracker yet, so the reports show the plan only.'),
+      el('div', { class: 'btn-row' },
+        el('strong', { class: 'small', text: 'Migration plan and implementation' }),
+        button('Migration plan (.html)', 'report-migration-plan', () => {
+          const project=projectOf();
+          downloadFile(reportFileName(rctx(),'migration-project-plan','html'),project.files[project.root+'/reports/migration-project-plan.html']!,'text/html');
+          status.textContent='The ZIP contains the procedures and code linked from the plan. Read generation findings before deployment.';
+        }),
+        button('Migration plan + code (.zip)', 'report-migration-project', async () => {
+          const project=projectOf();
+          const bytes=await archiveProject(v.plan,project.files);
+          downloadFile(reportFileName(rctx(),'migration-project','zip'),bytes,'application/zip');
+          const errors=project.findings.filter(f=>f.severity==='error').length;
+          status.textContent=`Migration project: ${Object.keys(project.files).length} files. ${errors?`${errors} generation errors; read the project plan before deployment.`:'Read reports/migration-project-plan.md inside the project folder for decisions, sizing, waves and code.'}`;
+        })),
       el('div', { class: 'btn-row' },
         el('strong', { class: 'small', text: 'Status report' }),
         button('Status report (.md)', 'report-status', () => {

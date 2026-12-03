@@ -10,6 +10,9 @@ export function servicePlacementAccount(platform       ,values                ,r
   // This workflow explicitly binds the Terraform caller to the cluster-role owner;
   // the STANDARD administrator role may legitimately belong to another account.
   if(blueprint==='aws_service_eks')actual=/^arn:[^:]+:iam::(\d{12}):role\/.+$/.exec(text('cluster_role'))?.[1]??'';
+  else if(blueprint==='aws_service_ecs')actual=/^arn:[^:]+:ecs:[^:]+:(\d{12}):cluster\/[A-Za-z0-9_-]+$/.exec(text('cluster'))?.[1]??'';
+  else if(blueprint==='aws_service_ecs_application')actual=/^arn:[^:]+:iam::(\d{12}):role\/.+$/.exec(text('execution_role'))?.[1]??'';
+  else if(blueprint==='cfn:AWS::Cases::Domain'&&text('cases_setup')==='NEW_DOMAIN_EXISTING_INSTANCE')actual=/^\d{12}$/.test(text('cases_account'))?text('cases_account'):'';
   else if(blueprint==='aws_service_apprunner'){
    // This bounded recipe checks all these references against the Terraform caller.
    actual=(text('repository')==='ECR'?/^(\d{12})\.dkr\.ecr\./.exec(text('image'))?.[1]:'')||/^arn:aws:iam::(\d{12}):role\/.+$/.exec(text('role'))?.[1]||/^arn:aws:apprunner:[^:]+:(\d{12}):vpcconnector\/.+$/.exec(text('connector'))?.[1]||'';

@@ -11,3 +11,12 @@ test('AWS implementation documents preserve region/account and require reviewing
  for(const expected of ['us-gov-west-1','123456789012','aws sts get-caller-identity','terraform validate','terraform show service.tfplan','terraform apply service.tfplan','does not prompt again','not a data backup'])assert.ok(text.includes(expected),expected);
  assert.ok(!text.includes('-auto-approve'));assert.ok(!text.includes('terraform destroy'));
 });
+
+test('implementation links the actual service procedures and configs before the general deployment sequence',()=>{
+ const files={'main.tf':'','SERVICE-SETUP.md':'','PREFLIGHT.ps1':'','tools/check metadata.py':'','CHECK-CONFIG.json':''};
+ const text=awsServiceDelivery({service:'Account Management',region:'af-south-1',account:'123456789012',engine:'terraform',files});
+ for(const link of ['(SERVICE-SETUP.md)','(PREFLIGHT.ps1)','(tools/check%20metadata.py)','(CHECK-CONFIG.json)','(main.tf)'])assert.ok(text.includes(link),link);
+ assert.ok(text.indexOf('(SERVICE-SETUP.md)')<text.indexOf('terraform init'));
+ assert.match(text,/none has been executed/);
+ assert.ok(!text.includes('EXECUTE.ps1'));
+});

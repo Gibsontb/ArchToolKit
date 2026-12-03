@@ -1,9 +1,44 @@
+const configuration=String.raw`
+def read_json(raw):
+    import math
+    if isinstance(raw,str):raw=raw.encode('utf-8')
+    if not isinstance(raw,bytes) or len(raw)>65536:raise ValueError('Invalid JSON size')
+    def unique(pairs):
+        result={}
+        for key,value in pairs:
+            if key in result:raise ValueError('Duplicate JSON key')
+            result[key]=value
+        return result
+    def invalid(value):raise ValueError('Nonfinite JSON')
+    def finite(value):
+        number=float(value)
+        if not math.isfinite(number):raise ValueError('Nonfinite JSON number')
+        return number
+    return json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=invalid,parse_float=finite)
+
+def load_configuration():
+    with Path(__file__).with_name('DLM-CONFIG.json').open('rb') as source:c=read_json(source.read(65537))
+    if not isinstance(c,dict) or set(c)!={'region','name','account','volumes','keys','role','tagKey','tagValue','interval','time','retain'}:raise ValueError('Invalid configuration fields')
+    if not all(isinstance(c[key],str) for key in ['region','name','account','role','tagKey','tagValue','time']):raise ValueError('Invalid text types')
+    region,account=c['region'],c['account']
+    if region not in ['us-east-1','us-east-2','us-west-1','us-west-2'] or not re.fullmatch(r'[0-9]{12}',account) or not re.fullmatch(r'[a-z][a-z0-9-]{1,38}[a-z0-9]',c['name']):raise ValueError('Invalid region/owner/name')
+    volumes,keys=c['volumes'],c['keys']
+    if not isinstance(volumes,list) or not 1<=len(volumes)<=50 or not all(isinstance(value,str) and re.fullmatch(r'vol-(?:[a-f0-9]{8}|[a-f0-9]{17})',value) for value in volumes) or len(set(volumes))!=len(volumes):raise ValueError('Invalid source volume list')
+    key_pattern=re.escape('arn:aws:kms:'+region+':'+account+':key/')+r'(?:[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}|mrk-[a-f0-9]{32})'
+    if not isinstance(keys,list) or not 1<=len(keys)<=20 or not all(isinstance(value,str) and re.fullmatch(key_pattern,value) for value in keys) or len(set(keys))!=len(keys):raise ValueError('Invalid owned key list')
+    role=c['role'];resource=role.split(':role/')[-1];basename=resource.split('/')[-1];path=resource[:-len(basename)] if basename else resource
+    if not re.fullmatch('arn:aws:iam::'+account+r':role/[A-Za-z0-9_+=,.@/-]+',role) or not 1<=len(basename)<=64 or len(path)+1>512 or '//' in resource:raise ValueError('Invalid role scope')
+    if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/+@-]{0,126}',c['tagKey']) or c['tagKey'].lower().startswith('aws:') or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/+=@-]{0,127}',c['tagValue']):raise ValueError('Invalid target tag')
+    if type(c['interval']) is not int or c['interval'] not in [1,2,3,4,6,8,12,24] or type(c['retain']) is not int or not 1<=c['retain']<=1000 or not re.fullmatch(r'(?:[01][0-9]|2[0-3]):[0-5][0-9]',c['time']):raise ValueError('Invalid schedule/retention')
+    return c
+`;
 export const dlmInspection=String.raw`#!/usr/bin/env python3
 """Read-only DLM metadata checks. No snapshot or policy mutation."""
 import argparse,json,re,sys
 from pathlib import Path
 import boto3
 from botocore.config import Config
+${configuration}
 
 def require(ok,message):
     if not ok: raise ValueError(message)
@@ -15,11 +50,12 @@ def main():
     args=parser.parse_args()
     require(not args.expect_enabled or args.policy,'Enabled checks require an exact policy ID')
     if args.policy: require(re.fullmatch(r'policy-[a-f0-9]+',args.policy),'Invalid policy ID')
-    c=json.loads(Path(__file__).with_name('DLM-CONFIG.json').read_text())
+    c=load_configuration()
     session=boto3.Session(region_name=c['region'])
-    cfg=Config(use_fips_endpoint=True,retries={'mode':'standard','max_attempts':3})
-    clients={name:session.client(name,config=cfg) for name in ['sts','ec2','kms','iam','dlm']}
-    require(clients['sts'].get_caller_identity()['Account']==c['account'],'Wrong owner account')
+    cfg=Config(region_name=c['region'],signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
+    clients={name:session.client(name,region_name=c['region'],config=cfg) for name in ['sts','ec2','kms','iam','dlm']}
+    caller=clients['sts'].get_caller_identity()
+    require(caller.get('Account')==c['account'] and re.fullmatch(r'arn:aws:(?:iam|sts)::'+c['account']+r':[^\s]+',caller.get('Arn','')),'Wrong owner identity')
     ec2,dlm=clients['ec2'],clients['dlm']
     token=None;seen_tokens=set();volumes={}
     for page in range(100):
@@ -31,8 +67,8 @@ def main():
             require(identifier not in volumes,'Duplicate volume in paginated inventory')
             volumes[identifier]=v
         token=response.get('NextToken')
-        if not token: break
-        require(token not in seen_tokens,'Repeated volume pagination token');seen_tokens.add(token)
+        if token is None or token=='': break
+        require(isinstance(token,str) and len(token)<=2048 and token not in seen_tokens,'Invalid/repeated volume pagination token');seen_tokens.add(token)
     else: raise ValueError('Volume pagination limit exceeded')
     require(set(volumes)==set(c['volumes']) and len(c['volumes'])==len(set(c['volumes'])),'Tag-target inventory differs from expected exact volume baseline')
     used_keys=set();total=0
@@ -54,7 +90,7 @@ def main():
     trust=role['AssumeRolePolicyDocument']
     if isinstance(trust,str):
         from urllib.parse import unquote
-        trust=json.loads(unquote(trust))
+        trust=read_json(unquote(trust))
     def as_list(value): return value if isinstance(value,list) else [value]
     require(any(s.get('Effect')=='Allow' and 'sts:AssumeRole' in as_list(s.get('Action',[])) and 'dlm.amazonaws.com' in as_list(s.get('Principal',{}).get('Service',[])) for s in trust.get('Statement',[])),'Missing DLM service trust; effective conditions/denies require owner review')
     # This API has no pagination token. Do not invent NextToken/MaxResults parameters.
@@ -94,6 +130,7 @@ from datetime import datetime,timezone
 from pathlib import Path
 import boto3
 from botocore.config import Config
+${configuration}
 def require(ok,message):
     if not ok: raise ValueError(message)
 def main():
@@ -103,10 +140,11 @@ def main():
     args=parser.parse_args()
     require(re.fullmatch(r'policy-[a-f0-9]+',args.policy),'Invalid policy ID')
     require(0<args.max_age_hours<=8760,'Owner must supply an approved freshness bound of0–8760hours')
-    c=json.loads(Path(__file__).with_name('DLM-CONFIG.json').read_text())
-    session=boto3.Session(region_name=c['region']);cfg=Config(use_fips_endpoint=True,retries={'mode':'standard','max_attempts':3})
-    require(session.client('sts',config=cfg).get_caller_identity()['Account']==c['account'],'Wrong owner')
-    ec2=session.client('ec2',config=cfg);token=None;tokens=set();ids=set();by_volume={v:[] for v in c['volumes']};pending=0;now=datetime.now(timezone.utc)
+    c=load_configuration()
+    session=boto3.Session(region_name=c['region']);cfg=Config(region_name=c['region'],signature_version='v4',use_fips_endpoint=True,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={'mode':'standard','total_max_attempts':3})
+    caller=session.client('sts',region_name=c['region'],config=cfg).get_caller_identity()
+    require(caller.get('Account')==c['account'] and re.fullmatch(r'arn:aws:(?:iam|sts)::'+c['account']+r':[^\s]+',caller.get('Arn','')),'Wrong owner identity')
+    ec2=session.client('ec2',region_name=c['region'],config=cfg);token=None;tokens=set();ids=set();by_volume={v:[] for v in c['volumes']};pending=0;now=datetime.now(timezone.utc)
     for page in range(100):
         request={'OwnerIds':[c['account']],'Filters':[{'Name':'tag:aws:dlm:lifecycle-policy-id','Values':[args.policy]}],'MaxResults':1000}
         if token: request['NextToken']=token
@@ -123,8 +161,8 @@ def main():
             by_volume[s['VolumeId']].append(s)
             if s['State']=='pending': pending+=1
         token=response.get('NextToken')
-        if not token: break
-        require(token not in tokens,'Repeated snapshot pagination token');tokens.add(token)
+        if token is None or token=='': break
+        require(isinstance(token,str) and len(token)<=2048 and token not in tokens,'Invalid/repeated snapshot pagination token');tokens.add(token)
     else: raise ValueError('Snapshot pagination limit exceeded')
     reports=[]
     for volume,snapshots in by_volume.items():

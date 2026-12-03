@@ -4,6 +4,12 @@ import { defaultValues } from '../kit/blueprint.ts';
 import { AWS_FSX_OPENZFS_SERVICE } from './aws-fsx-openzfs-service.ts';
 import { addServicesFor } from './add-service-catalog.ts';
 const values = { ...defaultValues(AWS_FSX_OPENZFS_SERVICE), aws_region: 'us-east-1', name: 'application-files', subnet: 'subnet-0123456789abcdef0', groups: 'sg-0123456789abcdef0', clients: '10.0.0.0/16' };
+test('OpenZFS mount command follows selected protocol and read-only access',()=>{
+  for(const nfs_version of ['3','4.0','4.1','4.2']){
+    const r=AWS_FSX_OPENZFS_SERVICE.build({...values,nfs_version,access:'ro'});assert.deepEqual(r.findings,[]);assert.ok(r.files['outputs.tf']!.includes('nfsvers='+nfs_version+',ro '));
+  }
+  const invalid=AWS_FSX_OPENZFS_SERVICE.build({...values,nfs_version:'2'});assert.ok(invalid.findings.some(f=>f.path==='nfs_version'));assert.deepEqual(invalid.files,{});
+});
 test('OpenZFS creates protected single-AZ 2 storage with explicit exports and backups', () => {
   assert.equal(addServicesFor('aws').find(row => row.id === 'taxonomy:fsxforopenzfs')?.terraform[0], AWS_FSX_OPENZFS_SERVICE);
   const result = AWS_FSX_OPENZFS_SERVICE.build(values);

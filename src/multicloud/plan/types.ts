@@ -118,6 +118,7 @@ export interface Workload {
   readonly source: ItemSource;
   /** `scopedKey(vcenter, name)` from the estate. */
   readonly sourceKey?: string;
+  readonly sourceUid?: string;
   /** From the estate, used by rules. */
   readonly facts?: WorkloadFacts;
   readonly edited?: readonly (keyof Workload)[];
@@ -201,6 +202,9 @@ export type DbLicence = 'li' | 'byol-sa' | 'byol-perpetual' | 'oracle-processor'
   | 'community' | 'commercial-other';
 
 export interface Database {
+  readonly sourceUid?: string;
+  /** Stable identity for a database inferred from an inventoried server. */
+  readonly sourceKey?: string;
   readonly id: ItemId;
   readonly name: string;
   readonly engine: DbEngine;
@@ -1395,6 +1399,8 @@ export interface Plan {
   readonly designOverrides: Readonly<Record<string, string>>;
   readonly waveSettings: WaveSettings;
   readonly intake?: IntakeSettings;
+  /** Persistent import errors; cleared by a successful reviewed intake. */
+  readonly intakeFindings?: readonly Finding[];
   readonly generate?: GenerateSettings;
   // ---- addendum A.11.1 (all optional; `planFromEnvelope` fills the defaults) ----
   /** Default 'migrate'. */

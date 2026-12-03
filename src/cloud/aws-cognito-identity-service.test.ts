@@ -20,3 +20,12 @@ test('Federation validates exact owner/client/prefix/key and partition-specific 
     const partition=aws_region.startsWith('us-gov-')?'aws-us-gov':'aws';const r=blueprint.build({...values,aws_region,user_pool:aws_region+'_Approved123',kms:'arn:'+partition+':kms:'+aws_region+':123456789012:key/12345678-abcd-4bcd-8bcd-123456789abc'});assert.deepEqual(r.findings,[]);assert.equal(JSON.parse(r.files['IDENTITY-CONFIG.json']!).partition,partition);
   }
 });
+test('Identity Pools rejects saved value coercion and uses its account-restricted provider for all metadata',()=>{
+  for(const key of ['aws_region','name','account','user_pool','client','bucket','prefix','kms'])for(const value of [[],[values[key as keyof typeof values]],{},true,123]){
+    const result=blueprint.build({...values,[key]:value});assert.ok(result.findings.some(f=>f.path===key),key);assert.deepEqual(result.files,{});
+  }
+  for(const approved of [['true'],{},1,'TRUE',false]){const result=blueprint.build({...values,approved:approved as never});assert.ok(result.findings.some(f=>f.path==='approved'));assert.deepEqual(result.files,{});}
+  assert.deepEqual(blueprint.build({...values,approved:true}).findings,[]);
+  const main=blueprint.build(values).files['main.tf']!;
+  for(const kind of ['aws_caller_identity','aws_cognito_user_pool','aws_s3_bucket','aws_kms_key'])assert.match(main,new RegExp('data "'+kind+'"[^}]+provider\\s+= aws.federation'));
+});

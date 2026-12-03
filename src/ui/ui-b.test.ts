@@ -338,6 +338,18 @@ describe('landing zones: the card as the plan holds it', () => {
 });
 
 describe('generate: the migration project (swap point for generateProject)', () => {
+  it('withholds executable parts when source identities need reconciliation, retaining review reports', () => {
+    const base = plan();
+    const p: Plan = { ...base, intakeFindings: [{ code: 'plan.sources.duplicate-name', severity: 'error', message: 'Ambiguous source identity' }] };
+    const model = planModel(p);
+    const project = assembleMigrationProject({ plan: p, decision: model.decision, design: model.design, waves: wavePlanFor(p, model.decision) }, { parts: PROJECT_PARTS.map(x => x.id) });
+    const paths = Object.keys(project.files);
+    expect(paths.some(path => /\.(?:tf|tfvars|ps1|py|sh|ya?ml)$/.test(path))).toBe(false);
+    expect(paths.some(path => path.endsWith('/plan/plan.json'))).toBe(true);
+    expect(paths.some(path => path.endsWith('/reports/migration-project-plan.html'))).toBe(true);
+    expect(paths.some(path => path.endsWith('/SOURCE-IDENTITY-BLOCKED.md'))).toBe(true);
+    expect(project.findings.some(f => f.code === 'plan.sources.duplicate-name')).toBe(true);
+  });
   const p = plan();
   const model = planModel(p);
   const waves = wavePlanFor(p, model.decision);
@@ -353,6 +365,15 @@ describe('generate: the migration project (swap point for generateProject)', () 
       expect(has(prefix)).toBe(true);
     }
     expect(project.parts.every((x) => !x.findings.some((f) => f.code === 'project.part-failed'))).toBe(true);
+    const report=project.files['wave-test/reports/migration-project-plan.md']!;
+    expect(report.includes('## Target infrastructure')).toBe(true);
+    expect(report.includes('## Workload migration decisions')).toBe(true);
+    for(const workload of p.workloads)expect(report.includes(workload.name)).toBe(true);
+    const index=JSON.parse(project.files['wave-test/reports/generated-code-index.json']!);
+    expect(index.executionStatus).toBe('not-executed');
+    expect(index.code.length>0).toBe(true);
+    for(const path of index.code)expect(Object.hasOwn(project.files,'wave-test/'+path)).toBe(true);
+    for(const wave of waves.waves)expect(Object.hasOwn(project.files,`wave-test/reports/waves/wave-${wave.n}.md`)).toBe(true);
   });
 
   it('leaves out what is not ticked', () => {

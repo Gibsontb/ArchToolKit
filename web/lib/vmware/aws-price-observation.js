@@ -7,6 +7,8 @@
  
 
                                      
+                                             
+                                                
                          
                              
                                
@@ -41,10 +43,12 @@ function decimal(value        )                                             {
   return {raw,coefficient:BigInt(whole +fraction),scale:fraction.length};
 }
 
-/** Bundled Linux/shared On-Demand compute only; never infer estate instance count. */
+/** Bundled shared On-Demand Linux or Windows LI; never infer estate instance count. */
 export function parseAwsEc2RateObservation(value        )                   {
   const report=object(value,'Compute quote');
-  if(report.scope!=='EC2_LINUX_BUNDLED_ONDEMAND_COMPUTE_LIST_PRICE_ONLY'||report.currency!=='USD'||report.pricingApiRegion!=='us-east-1'||report.rateSelectionState!=='ONE_PUBLISHED_CANDIDATE'||report.cpuAndRamIncludedTogether!==true)throw Error('Use one unambiguous bundled Linux On-Demand compute report from the AWS Price List reader.');
+  const windows=report.scope==='EC2_WINDOWS_LICENSE_INCLUDED_BUNDLED_ONDEMAND_COMPUTE_LIST_PRICE_ONLY';
+  if(!windows&&report.scope!=='EC2_LINUX_BUNDLED_ONDEMAND_COMPUTE_LIST_PRICE_ONLY'||report.currency!=='USD'||report.pricingApiRegion!=='us-east-1'||report.rateSelectionState!=='ONE_PUBLISHED_CANDIDATE'||report.cpuAndRamIncludedTogether!==true)throw Error('Use one unambiguous bundled Linux or Windows license-included On-Demand compute report from the AWS Price List reader.');
+  if(windows&&(report.windowsServerLicenseIncluded!==true||report.sqlServerIncluded!==false||report.defaultInstanceCpuConfiguration!==true)||!windows&&report.windowsServerLicenseIncluded===true)throw Error('The quote does not establish the supported Windows license-included/default CPU scope.');
   for(const key of ['separateCpuOrRamChargesAdded','capacityOrRegionalAvailabilityProven','accountInvoiceOrContractPriceProven','fullTcoCalculated','tcoFieldsChanged','purchaseOrDeploymentRequested','atomicPriceSnapshotGuaranteed'])if(report[key]!==false)throw Error('Unexpected compute quote scope: '+key+'.');
   const region=text(report.workloadRegion,'workload region');
   if(!['us-east-1','us-east-2','us-west-1','us-west-2'].includes(region))throw Error('This report is outside the qualified commercial workload regions.');
@@ -63,7 +67,8 @@ export function parseAwsEc2RateObservation(value        )                   {
   const matches=report.products.map(item=>object(item,'Compute product')).filter(item=>item.sku===sku);
   if(matches.length!==1)throw Error('The compute SKU needs one matching product.');
   const product=matches[0] ;
-  for(const [field,expected] of [['regionCode',region],['instanceType',instanceType],['operatingSystem','Linux'],['tenancy','Shared'],['preInstalledSw','NA'],['capacitystatus','Used'],['licenseModel','No License required']]         )if(product[field]!==expected)throw Error('Compute product differs from the requested platform.');
+  for(const [field,expected] of [['regionCode',region],['instanceType',instanceType],['operatingSystem',windows?'Windows':'Linux'],['tenancy','Shared'],['preInstalledSw','NA'],['capacitystatus','Used'],['licenseModel','No License required']]         )if(product[field]!==expected)throw Error('Compute product differs from the requested platform.');
+  if(windows&&product.operation!=='RunInstances:0002')throw Error('Windows pricing must match the Windows license-included usage operation; BYOL, SQL Server and custom CPU pricing are separate.');
   const vcpus=product.defaultInstanceVcpus;
   if(typeof vcpus!=='number'||!Number.isInteger(vcpus)||vcpus<1||vcpus>999999)throw Error('Invalid instance vCPU metadata.');
   const memory=decimal(product.memoryGiB),vendorMemory=text(product.vendorMemoryText,'vendor memory',128);
@@ -73,7 +78,7 @@ export function parseAwsEc2RateObservation(value        )                   {
   if(memory.coefficient*10n**BigInt(vendor.scale)!==vendor.coefficient*10n**BigInt(memory.scale))throw Error('Instance memory metadata does not reconcile.');
   const publishedAt=text(product.publicationDate,'publication time'),effectiveAt=text(quote.effectiveDate,'effective time');
   if(instant(publishedAt,'Publication time')>observed||instant(effectiveAt,'Effective time')>observed)throw Error('Future compute prices cannot be applied to an earlier observation.');
-  return {region,observedAt,instanceType,usdPerInstanceHour:rate.raw,instanceVcpus:vcpus,instanceMemoryGiB:memory.raw,reportHours:hours,sku,version:text(product.priceListVersion,'price-list version',128),publishedAt,effectiveAt,dimension};
+  return {operatingSystem:windows?'Windows':'Linux',windowsServerLicenseIncluded:windows,region,observedAt,instanceType,usdPerInstanceHour:rate.raw,instanceVcpus:vcpus,instanceMemoryGiB:memory.raw,reportHours:hours,sku,version:text(product.priceListVersion,'price-list version',128),publishedAt,effectiveAt,dimension};
 }
 export function parseAwsEbsRateObservation(value        )                   {
   const report=object(value,'Quote');

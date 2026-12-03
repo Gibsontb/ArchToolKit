@@ -112,6 +112,23 @@ describe('workloadsFromInventory: the estate fixture', () => {
     expect(INTAKE_ADAPTERS.map((a) => a.id).slice(0, 3)).toEqual(['vmware', 'csv', 'portfolio']);
     expect(intakeAdapter('vmware')).toBe(VMWARE_ADAPTER as unknown as NonNullable<ReturnType<typeof intakeAdapter>>);
   });
+
+  it('offers separate same-name clusters per vCenter and keeps folder host scope within its vCenter', () => {
+    const choices = scopeChoices(inv).clusterOptions.filter(c => c.label.startsWith('Cluster Cluster01 — '));
+    expect(choices).toHaveLength(2);
+    for (const choice of choices) {
+      const scoped = scopeInventory(inv, choice.value);
+      expect(scoped.vms.length > 0).toBe(true);
+      const centers = new Set(scoped.vms.map(v => v.vcenter?.toLowerCase()));
+      expect(centers.size).toBe(1);
+      expect(scoped.hosts.every(h => centers.has(h.vcenter?.toLowerCase()) && h.cluster === 'Cluster01')).toBe(true);
+      expect(scoped.clusters.every(c => centers.has(c.vcenter?.toLowerCase()) && c.name === 'Cluster01')).toBe(true);
+    }
+    const folder = scopeInventory(inv, '/DC1/Apps');
+    expect(folder.hosts.every(h => h.vcenter === 'vc01.example.com')).toBe(true);
+    // Existing saved bare names retain their explicitly labelled aggregate scope.
+    expect(new Set(scopeInventory(inv, 'Cluster01').vms.map(v => v.vcenter)).size).toBe(2);
+  });
 });
 
 describe('workloadsFromInventory: inferred databases and details', () => {

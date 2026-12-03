@@ -166,7 +166,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
   const computeQuoteFile=el('input',{attrs:{type:'file',accept:'.json,application/json',id:'tco-aws-compute-quote-file'}})                    ;
   const computeQuoteStatus=el('div',{attrs:{role:'status',id:'tco-aws-compute-quote-status'}});
   const computeQuoteProvenance=el('div');
-  const computeQuoteImport=el('div',{class:'stack'},field('Import AWS bundled Linux compute report or reviewed group portfolio',computeQuoteFile),computeQuoteStatus,computeQuoteProvenance);
+  const computeQuoteImport=el('div',{class:'stack'},field('Import AWS bundled EC2 compute report or reviewed Linux group portfolio',computeQuoteFile),computeQuoteStatus,computeQuoteProvenance);
   let computeQuoteRevision=0;
   computeQuoteFile.addEventListener('change',async()=>{
     const file=computeQuoteFile.files?.[0];if(!file)return;
@@ -188,7 +188,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
       if(region.value.trim()&&region.value.trim()!==quote.region)throw Error('The report is for '+quote.region+'. Set Region or quote reference to that region before importing.');
       for(const [id,value] of [['hourly',quote.usdPerInstanceHour],['region',quote.region],['ec2-rate-observation',JSON.stringify(quote)]]         )save(providerKey('aws',id),value);
       loadQuote();render();
-      computeQuoteStatus.textContent='Imported bundled '+quote.instanceType+' hourly rate for '+quote.region+'. Instance count, hours, inventory and storage were preserved; confirm the actual destination instance count.';
+      computeQuoteStatus.textContent='Imported bundled '+quote.instanceType+' hourly rate for '+quote.region+'. '+(quote.windowsServerLicenseIncluded?'Windows Server licensing is included; do not add that license again. ':'')+'Instance count, hours, inventory and storage were preserved; confirm the actual destination instance count.';
     }catch(error){if(revision===computeQuoteRevision)computeQuoteStatus.textContent='Not imported: '+(error instanceof Error?error.message:'The compute report could not be read.');}
     finally{if(revision===computeQuoteRevision)computeQuoteFile.value='';}
   });
@@ -342,9 +342,10 @@ export function estateTcoPanel(estimate                       , lifeYears       
     computeQuoteImport.hidden=provider!=='aws'||!['hourly','monthly'].includes(basis.value)||reservation;
     if(provider==='aws'&&hourlyBasis&&computeObservation){
       fill(computeQuoteProvenance,
-        note('Imported '+computeObservation.instanceType+' · Linux / shared / On-Demand · '+computeObservation.instanceVcpus+' vCPUs / '+computeObservation.instanceMemoryGiB+' GiB per instance.'),
+        note('Imported '+computeObservation.instanceType+' · '+(computeObservation.operatingSystem==='Windows'?'Windows Server (license included)':'Linux')+' / shared / On-Demand · '+computeObservation.instanceVcpus+' vCPUs / '+computeObservation.instanceMemoryGiB+' GiB per instance.'),
         note('Observation: '+computeObservation.region+' · '+computeObservation.observedAt+(get('aws','hourly')!==computeObservation.usdPerInstanceHour?' · Hourly rate has been edited.':'')),
         region.value.trim()!==computeObservation.region?note('The current region differs from this observation; retained compute rates are manual assumptions.'):null,
+        computeObservation.windowsServerLicenseIncluded?note('The matched hourly rate also includes Windows Server licensing. Do not add a separate Windows Server license charge. SQL Server and custom CPU configurations are not covered.'):null,
         note('Compute = instance count × current billable hours × bundled hourly rate. CPU and RAM are included. Report hours ('+computeObservation.reportHours+') were not applied. This one instance type does not establish a full estate sizing plan.'),
         el('details',{},el('summary',{text:'Imported compute provenance'}),rowsTable(['SKU','Version','Effective time','Dimension'],[[computeObservation.sku,computeObservation.version,computeObservation.effectiveAt,computeObservation.dimension]])));
     }else if(provider==='aws'&&basis.value==='monthly'&&computePortfolio){

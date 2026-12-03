@@ -2,6 +2,7 @@ import {awsCloudFormationBuild} from '../cloud/aws-cloudformation-builds.js';
 import {withAwsServiceEligibility} from '../cloud/aws-service-eligibility.js';
 import {awsServiceDelivery} from '../cloud/aws-service-delivery.js';
 import {servicePlacementAccount} from '../cloud/service-placement-account.js';
+import {servicePlacementRegion} from '../cloud/service-placement-region.js';
 import {error} from '../core/findings.js';
 import { addServicesFor,                 } from '../cloud/add-service-catalog.js';
 import { LANDING_ZONE_TARGETS } from './multicloud/landing-zone-flow.js';
@@ -14,6 +15,8 @@ import { categories } from '../cloud/service-catalog.js';
 import { placementRegionOptions, regionEnvironment, requiresRestrictedSite, RESTRICTED_SITES } from '../kit/placement-regions.js';
 import { zip } from '../kit/archive.js';
                                                             
+                                                         
+import {setupRoutesForRegion} from '../cloud/service-entry-guidance.js';
 
 export function mountAddServicePage(root            )      {
   const query=new URLSearchParams(location.search);
@@ -34,14 +37,14 @@ export function mountAddServicePage(root            )      {
   const details=el('div'),generator=el('div'),implementation=el('div');
   let initialPlacement=true;
   const projectRows=el('div',{class:'stack'});
-                                                                         
+                                                                                                  
   let lastBuild                ;
   let generation=0;
-  let requestedSetup                                                          ;
+  let requestedSetup                                                                                  ;
   const exportService=el('button',{class:'btn btn-primary',text:'Export deployment package',attrs:{type:'button',disabled:true},on:{click:()=>{
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
     const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
-    const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:region.value.trim(),account:placement.account,placementReference:placement.reference,files:Object.keys(lastBuild.files)};
+    const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:lastBuild.placementRegion,account:placement.account,placementReference:placement.reference,files:Object.keys(lastBuild.files)};
     const files={...lastBuild.files,'service-deployment.json':JSON.stringify(manifest,null,2)};
     const filename=(platform.value+'-'+chosen.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'-deployment.zip';
     void zip(files,new Date()).then(bytes=>downloadFile(filename,bytes,'application/zip'));
@@ -50,14 +53,15 @@ export function mountAddServicePage(root            )      {
   let sequence=0;
   const projectData=()=>({kind:'archtoolkit.service-project',version:1,services:project.map(({files,...item})=>({...item,files:Object.keys(files)}))});
   const archive=el('button',{class:'btn btn-primary',text:'Download service project',attrs:{type:'button',disabled:true},on:{click:()=>{
-    const files                      ={'service-project.json':JSON.stringify(projectData(),null,2),'README.md':'# Service project\n\nEach numbered service directory is a separate deployment and state boundary. Review its account, environment, region and variables before running its Terraform or Ansible project. Dependencies and shared resources must be resolved before deployment.\n'};
+    const files                      ={'service-project.json':JSON.stringify(projectData(),null,2),'README.md':'# Service project\n\nEach numbered service directory contains its own workflow. Review its account, environment, region, IMPLEMENTATION.md and service-specific setup before running anything. Follow the procedure declared there: Terraform, Ansible or SDK/command-line packages have different execution steps. Resource deployments retain separate state boundaries; resolve shared resources and dependencies before deployment. Exporting this project executes none of its workflows.\n'};
     for(const item of project)for(const [name,body] of Object.entries(item.files))files[item.id+'-'+item.platform+'/'+name]=body;
     void zip(files,new Date()).then(bytes=>downloadFile('service-project.zip',bytes,'application/zip'));
   }}});
   const add=el('button',{class:'btn',text:'Add configured service to project',attrs:{type:'button',disabled:true},on:{click:()=>{
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
     const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
-    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:environment(),region:region.value.trim(),account:placement.account,placementReference:placement.reference,service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
+    const generatedRegion=lastBuild.placementRegion;
+    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:regionEnvironment(platform.value,generatedRegion),region:generatedRegion,account:placement.account,placementReference:placement.reference,service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
     drawProject();
   }}});
   const invalidate=()=>{lastBuild=undefined;add.disabled=true;exportService.disabled=true;replace(implementation);};
@@ -101,13 +105,14 @@ export function mountAddServicePage(root            )      {
       settingsKind:'archtoolkit.add-service.'+engine.value,sharedPlatform:false,
       idleHint:'Configure the service resource and generate its build files.',
       valuesFor:next=>({'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='aws'&&/^\d{12}$/.test(account.value.trim())&&next.inputs.some(input=>input.id==='account')?{account:account.value.trim()}:{}),...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}),
-      openWith:()=>({blueprint:initialBlueprint.id,values:{'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}}),
+      openWith:()=>({blueprint:initialBlueprint.id,values:{'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{}),...requested?.values}}),
       onGenerated:result=>{
         if(currentGeneration!==generation)return;
         const placement=servicePlacementAccount(platform.value,result.values,account.value,result.blueprint);
         const findings=placement.conflict?[...result.findings,error('service.placement.account','The placement account and generated resource owner differ. Match the account selections before exporting this service project.',{path:'account'})]:result.findings;
-        const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen .name,region:region.value,account:placement.account,engine:engine.value,files:result.files})}:result.files;
-        lastBuild={...result,files,findings};
+        const generatedRegion=servicePlacementRegion(platform.value,result.values,region.value,result.blueprint,blueprints.find(build=>build.id===result.blueprint)?.inputs.map(input=>input.id)??[]);
+        const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen .name,region:generatedRegion,account:placement.account,engine:engine.value,files:result.files})}:result.files;
+        lastBuild={...result,files,findings,placementRegion:generatedRegion};
         if(placement.conflict)replace(implementation,card('Account mismatch',el('p',{text:findings[findings.length-1] .message})));
         else if(platform.value==='aws'&&!findings.some(f=>f.severity==='error'))replace(implementation,card('Implementation',el('p',{text:'Export this deployment package with its build files and IMPLEMENTATION.md, or add it to a multi-service project.'}),el('details',{},el('summary',{text:'View deployment instructions'}),el('pre',{text:files['IMPLEMENTATION.md']}))));
         add.disabled=findings.some(f=>f.severity==='error');exportService.disabled=add.disabled;
@@ -118,7 +123,7 @@ export function mountAddServicePage(root            )      {
   function showService()     {
     generation++;invalidate();
     chosen=rows.find(row=>row.id===service.value);replace(details);replace(generator);if(!chosen)return;
-    const runtime=chosen.runtimeApi,related=runtime?rows.find(row=>row.id===runtime.setupService):undefined;
+    const runtime=chosen.runtimeApi,entrySetup=chosen.entryGuidance?.setup,related=rows.find(row=>row.id===(runtime?.setupService??entrySetup?.service));
     const options=chosen.availability?.status==='retired'||chosen.availability?.newDeploymentsBlocked?[]:[...(chosen.terraform.length?[{value:'terraform',label:'Terraform'}]:[]),...(chosen.ansible.length?[{value:'ansible',label:'Ansible'}]:[]),...(platform.value==='aws'&&chosen.native.some(type=>awsCloudFormationBuild(type))?[{value:'cloudformation',label:'CloudFormation'}]:[])];
     replace(engine,...options.map(option=>el('option',{text:option.label,attrs:{value:option.value}})));
     if(requestedSetup?.service===chosen.id&&options.some(option=>option.value===requestedSetup?.engine))engine.value=requestedSetup.engine;
@@ -128,9 +133,19 @@ export function mountAddServicePage(root            )      {
       runtime?el('a',{text:'API reference',attrs:{href:runtime.reference,target:'_blank',rel:'noopener'}}):null,
       chosen.entryGuidance?el('p',{class:'small',text:chosen.entryGuidance.message}):null,
       chosen.entryGuidance?el('a',{text:'Provider guidance',attrs:{href:chosen.entryGuidance.reference,target:'_blank',rel:'noopener'}}):null,
-      related?el('button',{class:'btn',text:'Open '+related.name+' setup',attrs:{type:'button'},on:{click:()=>{search.value='';category.value='';filter();requestedSetup=runtime?.setupBlueprint?{service:related.id,engine:runtime.setupEngine??'terraform',blueprint:runtime.setupBlueprint}:undefined;service.value=related.id;showService();}}}):null,
+      related?el('button',{class:'btn',text:'Open '+related.name+' setup',attrs:{type:'button'},on:{click:()=>{search.value='';category.value='';filter();requestedSetup=runtime?.setupBlueprint?{service:related.id,engine:runtime.setupEngine??'terraform',blueprint:runtime.setupBlueprint}:entrySetup?{service:related.id,engine:entrySetup.engine??'terraform',blueprint:entrySetup.blueprint,...(entrySetup.values?{values:entrySetup.values}:{})}:undefined;service.value=related.id;showService();}}}):null,
       options.length?field('Build with',engine):runtime||chosen.entryGuidance||chosen.availability?.status==='retired'||chosen.availability?.newDeploymentsBlocked?null:el('p',{text:chosen.native.length?'Available through provider-native templates. No Terraform or Ansible build definition is loaded for this service.':'No build definition is loaded for this service.'}),
       chosen.native.length?el('details',{},el('summary',{text:'Provider-native resource types'}),el('pre',{text:chosen.native.join('\n')})):null));
+    const setupRoutes=chosen.entryGuidance?.setups?setupRoutesForRegion(chosen.entryGuidance.setups,region.value):undefined;
+    if(setupRoutes?.length){
+      const routeChoice=select([{value:'',label:'Choose a workflow'},...setupRoutes.map((route,index)=>({value:String(index),label:route.label??route.blueprint}))],'');
+      const openSetup=el('button',{class:'btn',text:'Open selected setup',attrs:{type:'button',disabled:true},on:{click:()=>{
+        if(routeChoice.value==='')return;const route=setupRoutes[Number(routeChoice.value)],destination=rows.find(row=>row.id===route?.service);if(!route||!destination)return;
+        search.value='';category.value='';filter();requestedSetup={service:destination.id,engine:route.engine??'terraform',blueprint:route.blueprint,...(route.values?{values:route.values}:{})};service.value=destination.id;showService();
+      }}});
+      routeChoice.addEventListener('change',()=>{openSetup.disabled=routeChoice.value===''||!setupRoutes[Number(routeChoice.value)];});
+      details.append(card('Service workflow',field('Workflow',routeChoice),openSetup));
+    }
     if(platform.value!=='aws'&&chosen.native.length&&!requiresRestrictedSite(platform.value,region.value)){
       const resource=select(chosen.native.map(type=>({value:type,label:type})),chosen.native[0] );
       details.append(card('Provider-native template',field('Native resource type',resource),el('button',{
@@ -158,7 +173,7 @@ export function mountAddServicePage(root            )      {
     const choices=placementRegionOptions(platform.value);
     region=choices.length?select([{value:'',label:'Choose a region / site'},...choices],''):el('input',{attrs:{type:'text',placeholder:'Enter the site or platform endpoint'}});
     region.required=choices.length>0;
-    region.addEventListener('change',showGenerator);
+    region.addEventListener('change',()=>{if(chosen?.entryGuidance?.setups)showService();else showGenerator();});
     replace(regionField,field('Region / site',region));
   }
   account.addEventListener('change',showGenerator);

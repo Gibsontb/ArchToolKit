@@ -15,7 +15,7 @@ export function runMockServicePlans(name,cases){
   for(const [file,body]of Object.entries(item.files))if(/^[a-zA-Z0-9_.-]+\.tf$/.test(file))writeFileSync(join(directory,file),body);
   writeFileSync(join(directory,'service.tftest.hcl'),item.tests);
   for(const args of [['init','-backend=false','-input=false','-no-color'],['test','-no-color']]){
-   const result=spawnSync(process.env.TERRAFORM_PATH||resolve(WORK_TMP,'terraform-cli/terraform.exe'),['-chdir='+directory,...args],{env:terraformEnv({TF_PLUGIN_CACHE_DIR:cache,TF_DATA_DIR:join(work,'terraform-data')}),encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024,windowsHide:true});
+   const result=spawnSync(process.env.TERRAFORM_PATH||resolve(WORK_TMP,'terraform-cli/terraform.exe'),['-chdir='+directory,...args],{env:terraformEnv({TF_PLUGIN_CACHE_DIR:cache,TF_DATA_DIR:join(directory,'terraform-data')}),encoding:'utf8',timeout:120000,maxBuffer:8*1024*1024,windowsHide:true});
    writeFileSync(join(directory,args[0]+'.log'),(result.stdout||'')+(result.stderr||''));if(result.error)throw result.error;if(result.status!==0)throw Error('Inspect '+join(directory,args[0]+'.log'));
   }
  }

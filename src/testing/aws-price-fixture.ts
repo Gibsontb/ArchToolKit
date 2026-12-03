@@ -21,6 +21,13 @@ export function awsEc2RateFixture(region='us-east-1'){
   return {scope:'EC2_LINUX_BUNDLED_ONDEMAND_COMPUTE_LIST_PRICE_ONLY',observedAt:'2026-11-30T00:00:00+00:00',pricingApiRegion:'us-east-1',workloadRegion:region,instanceType:'m5.large',usageHoursAssumed:730,currency:'USD',rateSelectionState:'ONE_PUBLISHED_CANDIDATE',selectedQuote:selected,candidates:[{...selected}],products:[{sku,priceListVersion:'SYNTHETIC_TEST_RATES_NOT_A_QUOTE',publicationDate:'2026-11-24T00:00:00Z',instanceType:'m5.large',regionCode:region,operatingSystem:'Linux',tenancy:'Shared',preInstalledSw:'NA',capacitystatus:'Used',licenseModel:'No License required',defaultInstanceVcpus:2,vendorMemoryText:'8 GiB',memoryGiB:'8',memoryGB:'8.589934592'}],cpuAndRamIncludedTogether:true,separateCpuOrRamChargesAdded:false,capacityOrRegionalAvailabilityProven:false,accountInvoiceOrContractPriceProven:false,fullTcoCalculated:false,tcoFieldsChanged:false,purchaseOrDeploymentRequested:false,atomicPriceSnapshotGuaranteed:false};
 }
 
+/** Synthetic Windows LI rate, not a vendor price or invoice. */
+export function awsWindowsEc2RateFixture(region='us-east-1'){
+  const source=awsEc2RateFixture(region),sku='MODELWIN00000001',term=sku+'.MODELTERM0';
+  const selected={...source.selectedQuote,sku,termReference:term,dimensionReference:term+'.MODELDIM00',usdPerHour:'0.25',usdForSelectedHours:'182.50'};
+  return {...source,scope:'EC2_WINDOWS_LICENSE_INCLUDED_BUNDLED_ONDEMAND_COMPUTE_LIST_PRICE_ONLY',selectedQuote:selected,candidates:[{...selected}],products:source.products.map(product=>({...product,sku,operatingSystem:'Windows',operation:'RunInstances:0002'})),windowsServerLicenseIncluded:true,sqlServerIncluded:false,defaultInstanceCpuConfiguration:true};
+}
+
 export function awsComputePortfolioFixture(){
   const first=awsEc2RateFixture(),second=awsEc2RateFixture(),sku='MODELEC200000002',term=sku+'.MODELTERM0';
   second.instanceType='r5.xlarge';Object.assign(second.products[0]!,{sku,instanceType:'r5.xlarge',defaultInstanceVcpus:4,memoryGiB:'32',vendorMemoryText:'32 GiB'});

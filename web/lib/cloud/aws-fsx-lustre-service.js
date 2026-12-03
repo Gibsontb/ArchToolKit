@@ -2,6 +2,7 @@ import { error,              } from '../core/findings.js';
                                                      
 import { blk, dat, hcl, output, res, x } from '../terraform/blueprints/migration/common.js';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.js';
+import {fsxInputs,fsxRegionalKey,fsxKeyLookup,fsxKeyCondition} from './aws-fsx-inputs.js';
 export const AWS_FSX_LUSTRE_SERVICE = {
   id: 'aws_service_fsx_lustre', label: 'Set up FSx for Lustre parallel storage',
   description: 'Create persistent or scratch SSD storage with compatible capacity, throughput, encryption, networking and client mount instructions.',
@@ -24,24 +25,27 @@ export const AWS_FSX_LUSTRE_SERVICE = {
   build(values) {
     const findings            = [];
     const reject = (path        , message        ) => findings.push(error('aws.fsx-lustre.' + path, message, { path }));
-    const region = String(values.aws_region ?? ''), partition = awsServicePartition(region), name = String(values.name ?? '').trim(), deployment = String(values.deployment ?? ''), persistent = deployment === 'PERSISTENT_2', version = String(values.version ?? ''), storage = Number(values.storage), throughput = Number(values.throughput), subnet = String(values.subnet ?? '').trim(), compression = String(values.compression ?? ''), maintenance = String(values.maintenance ?? '');
+    const {text,number,list,region}=fsxInputs(values,reject);
+    const partition = awsServicePartition(region), name = text('name'), deployment = text('deployment'), persistent = deployment === 'PERSISTENT_2', version = text('version'), storage = number('storage'), throughput = persistent?number('throughput'):0, subnet = text('subnet'), compression = text('compression'), maintenance = text('maintenance');
     if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,99}$/.test(name)) reject('name', 'Use 1–100 letters, numbers, dots, underscores or hyphens.');
     if (!['PERSISTENT_2', 'SCRATCH_2'].includes(deployment)) reject('deployment', 'Choose persistent or scratch storage.');
     if (!['2.12', '2.15'].includes(version)) reject('version', 'Choose a supported Lustre version.');
     if (!Number.isInteger(storage) || storage < 1200 || storage > 100800 || storage !== 1200 && storage % 2400 !== 0) reject('storage', 'Use 1200 GiB or multiples of 2400 GiB, up to this workflow\'s 100,800 GiB ceiling, and verify regional quotas.');
     if (persistent && ![125, 250, 500, 1000].includes(throughput)) reject('throughput', 'Choose persistent per-unit throughput.');
     if (!/^subnet-(?:[a-f0-9]{8}|[a-f0-9]{17})$/.test(subnet)) reject('subnet', 'Enter the existing storage subnet ID.');
-    const groups = [...new Set(String(values.groups ?? '').split(',').map(value => value.trim()).filter(Boolean))];
+    const groups = list('groups');
     if (!groups.length || groups.length > 5 || groups.some(value => !/^sg-(?:[a-f0-9]{8}|[a-f0-9]{17})$/.test(value))) reject('groups', 'Use 1–5 existing security groups in the subnet VPC.');
     if (!['LZ4', 'NONE'].includes(compression)) reject('compression', 'Select compression.');
     if (!/^[1-7]:(?:[01]\d|2[0-3]):[0-5]\d$/.test(maintenance)) reject('maintenance', 'Use day:HH:MM UTC with day 1–7.');
-    const kms = persistent ? String(values.kms ?? '').trim() : '', retention = Number(values.retention), backup = String(values.backup ?? '');
-    if (kms && !new RegExp('^arn:' + partition + ':kms:' + region + ':\\d{12}:key/[A-Za-z0-9-]+$').test(kms)) reject('kms', 'Use a regional KMS key ARN in the selected partition.');
+    const kms = persistent ? text('kms') : '', retention = persistent?number('retention'):0, backup = persistent?text('backup'):'';
+    if (kms && !fsxRegionalKey(kms,partition,region)) reject('kms', 'Use a regional KMS key ARN in the selected partition.');
     if (persistent && (!Number.isInteger(retention) || retention < 1 || retention > 90)) reject('retention', 'Use 1–90 days of persistent backup retention.');
     if (persistent && !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(backup)) reject('backup', 'Use a UTC HH:MM backup start time.');
+    if(findings.length)return {...awsServiceModule(region,[],'',findings),files:{}};
     return awsServiceModule(region, [
+      ...fsxKeyLookup(kms),
       dat('aws_subnet', 'selected', { id: subnet }), dat('aws_security_group', 'selected', { for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') }),
-      res('aws_fsx_lustre_file_system', 'configured', { deployment_type: deployment, file_system_type_version: version, storage_type: 'SSD', storage_capacity: storage, subnet_ids: [subnet], security_group_ids: groups, data_compression_type: compression, weekly_maintenance_start_time: maintenance, skip_final_backup: !persistent, tags: x(hcl({ Name: name })), ...(persistent ? { per_unit_storage_throughput: throughput, automatic_backup_retention_days: retention, daily_automatic_backup_start_time: backup, copy_tags_to_backups: true, ...(kms ? { kms_key_id: kms } : {}) } : {}) }, [blk('lifecycle', { prevent_destroy: true }, [blk('precondition', { condition: x('alltrue([for group in data.aws_security_group.selected : group.vpc_id == data.aws_subnet.selected.vpc_id])'), error_message: 'All Lustre security groups must belong to the selected subnet VPC.' })])]),
+      res('aws_fsx_lustre_file_system', 'configured', { deployment_type: deployment, file_system_type_version: version, storage_type: 'SSD', storage_capacity: storage, subnet_ids: [subnet], security_group_ids: groups, data_compression_type: compression, weekly_maintenance_start_time: maintenance, skip_final_backup: !persistent, tags: x(hcl({ Name: name })), ...(persistent ? { per_unit_storage_throughput: throughput, automatic_backup_retention_days: retention, daily_automatic_backup_start_time: backup, copy_tags_to_backups: true, ...(kms ? { kms_key_id: kms } : {}) } : {}) }, [blk('lifecycle', { prevent_destroy: true }, [blk('precondition', { condition: x('alltrue([for group in data.aws_security_group.selected : group.vpc_id == data.aws_subnet.selected.vpc_id])'+fsxKeyCondition(kms)), error_message: 'Use same-VPC security groups and the exact enabled symmetric customer storage key.' })])]),
       output('file_system_id', 'aws_fsx_lustre_file_system.configured.id'), output('dns_name', 'aws_fsx_lustre_file_system.configured.dns_name'), output('mount_name', 'aws_fsx_lustre_file_system.configured.mount_name'), output('mount_command', '"sudo mount -t lustre -o relatime,flock ${aws_fsx_lustre_file_system.configured.dns_name}@tcp:/${aws_fsx_lustre_file_system.configured.mount_name} /mnt/fsx"'),
     ], `# FSx for Lustre parallel storage
 

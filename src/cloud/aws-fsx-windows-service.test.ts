@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { defaultValues } from '../kit/blueprint.ts';
-import { AWS_FSX_WINDOWS_SERVICE } from './aws-fsx-windows-service.ts';
+import { AWS_FSX_WINDOWS_SERVICE,fsxWindowsRates,fsxWindowsHighThroughputRegions } from './aws-fsx-windows-service.ts';
 import { addServicesFor } from './add-service-catalog.ts';
 const values = { ...defaultValues(AWS_FSX_WINDOWS_SERVICE), aws_region: 'us-east-1', name: 'application-shares', subnet: 'subnet-0123456789abcdef0', standby: 'subnet-0123456789abcdef1', groups: 'sg-0123456789abcdef0', directory: 'd-0123456789' };
 test('FSx Windows managed AD checks VPC, distinct AZs and region before protected SMB storage creation', () => {
@@ -31,4 +31,15 @@ test('FSx Windows enforces audit sink/throughput and storage/topology limits', (
   assert.deepEqual(AWS_FSX_WINDOWS_SERVICE.build(audit).findings, []);
   for (const [key, value] of Object.entries({ throughput: '16', audit_arn: 'invalid', standby: values.subnet, capacity: 31, retention: 0, backup_time: '25:01' })) assert.ok(AWS_FSX_WINDOWS_SERVICE.build({ ...audit, [key]: value }).findings.some(finding => finding.path === key), key);
   assert.ok(AWS_FSX_WINDOWS_SERVICE.build({ ...values, storage: 'HDD' }).findings.some(finding => finding.path === 'capacity'));
+});
+test('FSx Windows rejects malformed saved fields without exporting a credential or executable package',()=>{
+  for(const [key,value]of Object.entries({name:['shares'],groups:['sg-00000001'],capacity:true,retention:null,kms:'arn:aws:kms:us-east-1:123456789012:key/not-a-key',throughput:12288})){
+    const r=AWS_FSX_WINDOWS_SERVICE.build({...values,[key]:value});assert.ok(r.findings.some(f=>f.path===key),key);assert.deepEqual(r.files,{},key);
+  }
+  assert.deepEqual(AWS_FSX_WINDOWS_SERVICE.build({...values,ad:'MANAGED',domain:{stale:true},dns:['stale'],audit:'NONE',audit_arn:false} as never).findings,[]);
+});
+test('FSx Windows exposes native-supported high throughput only in published high-throughput regions',()=>{
+  assert.equal(fsxWindowsRates.length,12);
+  for(const region of fsxWindowsHighThroughputRegions)for(const throughput of [4608,6144,9216])assert.deepEqual(AWS_FSX_WINDOWS_SERVICE.build({...values,aws_region:region,throughput}).findings,[]);
+  for(const throughput of [4608,6144,9216,12228,12288])assert.ok(AWS_FSX_WINDOWS_SERVICE.build({...values,aws_region:'us-west-1',throughput}).findings.some(f=>f.path==='throughput'));
 });

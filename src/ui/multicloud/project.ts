@@ -28,8 +28,9 @@ import { cmdbFiles } from '../../multicloud/plan/governance/cmdb.ts';
 import { commsFiles, waveViews } from '../../multicloud/plan/governance/comms.ts';
 import { opsFiles } from '../../multicloud/plan/governance/ops-runbooks.ts';
 import { defaultRaci, raciFiles } from '../../multicloud/plan/governance/raci.ts';
-import { capacityGrids, executiveSummary, gridCsv } from '../../multicloud/plan/governance/reports.ts';
+import { capacityGrids, executiveSummary, gridCsv, markdownToHtml, waveReport } from '../../multicloud/plan/governance/reports.ts';
 import { collectorFiles } from '../../multicloud/plan/intake/sources/collectors.ts';
+import { validatePlan } from '../../multicloud/plan/intake/validate.ts';
 import { backendBootstrapFiles } from '../../multicloud/plan/pipeline/backend-bootstrap.ts';
 import { azureDevOpsFiles } from '../../multicloud/plan/pipeline/ci-azdo.ts';
 import type { CiOptions } from '../../multicloud/plan/pipeline/ci-common.ts';
@@ -59,7 +60,7 @@ export const PROJECT_PARTS: readonly { readonly id: ProjectPart; readonly label:
   { id: 'execution', label: 'Execution kit', folder: 'migration/execute/', note: 'Replication, test, cutover, rollback, validation and decommission scripts per path.' },
   { id: 'waves', label: 'Waves', folder: 'migration/', note: 'waves.csv and move-groups.csv (and the exit sequence in data-centre exit mode).' },
   { id: 'governance', label: 'Governance', folder: 'governance/', note: 'RACI, communications per wave, change requests, CMDB feeds and the operations runbooks.' },
-  { id: 'reports', label: 'Reports', folder: 'reports/, capacity/', note: 'The executive summary, the capacity grids and the fetch-quotas script.' },
+  { id: 'reports', label: 'Reports', folder: 'reports/, capacity/', note: 'The migration project plan, wave reports, executive summary, capacity grids and generated-code index.' },
   { id: 'pipeline', label: 'Pipeline', folder: 'images/, ci/, backend-bootstrap/', note: 'Golden images (Packer), the CI/CD pipeline and the state-store bootstrap.' },
   { id: 'collectors', label: 'Collectors', folder: 'discovery/, coupling/', note: 'The discovery and coupling collectors to run on the source servers.' },
 ];
@@ -105,6 +106,7 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
   const withDecision: Plan = { ...plan, decision };
   const root = slugName(plan.name) || 'migration-plan';
   const want = new Set(options.parts);
+  const identityBlockers = validatePlan(plan).filter(f => f.code === 'plan.sources.duplicate-name' && f.severity === 'error');
   const backend = options.backend ?? plan.generate?.backend ?? 'platform';
   const planB: Plan = { ...withDecision, generate: { parts: plan.generate?.parts ?? ['terraform', 'ansible', 'waves', 'bom', 'record'], archive: plan.generate?.archive ?? 'zip', backend } };
   const governance = plan.governance ?? defaultGovernance();
@@ -116,6 +118,10 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
 
   const run = (part: ProjectPart, make: () => { files: Readonly<Record<string, string>>; findings?: readonly Finding[] }): void => {
     if (!want.has(part)) return;
+    if (identityBlockers.length && part !== 'plan' && part !== 'reports') {
+      parts.push({ part, findings: [...identityBlockers], paths: [] });
+      return;
+    }
     const findings: Finding[] = [];
     const paths: string[] = [];
     try {
@@ -207,9 +213,10 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
     const files: Record<string, string> = {
       'reports/executive-summary.md': summary.markdown,
       'reports/executive-summary.html': summary.html,
-      'capacity/fetch-quotas.sh': fetchQuotasScript(plan),
+      ...(!identityBlockers.length ? { 'capacity/fetch-quotas.sh': fetchQuotasScript(plan) } : {}),
     };
     for (const g of capacityGrids(ctx)) files[`reports/capacity/${slugName(g.name) || 'grid'}.csv`] = gridCsv(g);
+    for(const wave of views){const report=waveReport(ctx,wave.n);files[`reports/waves/wave-${wave.n}.md`]=report.markdown;files[`reports/waves/wave-${wave.n}.html`]=report.html;}
     return { files };
   });
 
@@ -233,12 +240,62 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
 
   run('collectors', () => ({ files: { ...prefix('discovery', collectorFiles()), ...prefix('coupling', couplingFiles()) } }));
 
+  if (identityBlockers.length) out['SOURCE-IDENTITY-BLOCKED.md'] = '# Source identity requires reconciliation\n\nExecutable migration files were withheld. Back up the plan and reconcile ambiguous source identities before generating again. Replace intake only after reviewing which existing edits will be lost.\n\n' + identityBlockers.map(f => '- ' + f.message).join('\n') + '\n';
+  const findings=[...new Map([...identityBlockers,...decision.findings,...Object.values(decision.items).flatMap(item=>item.findings),...design.findings,...waves.findings,...parts.flatMap(part=>part.findings)].map(f=>[JSON.stringify(f),f])).values()];
+  if(want.has('reports')){
+    const code=Object.keys(out).filter(path=>/\.(?:tf|tfvars|yml|yaml|ps1|py|sh|sql|json)$/.test(path)&&!path.startsWith('plan/')).sort();
+    const procedures=Object.keys(out).filter(path=>/\.md$/.test(path)&&/^(?:migration|governance|apps|terraform|ansible)\//.test(path)).sort();
+    const cell=(value:unknown)=>String(value??'—').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
+    const table=(headers:string[],rows:unknown[][])=>[headers.join(' | '),headers.map(()=>'---').join(' | '),...rows.map(row=>row.map(cell).join(' | '))].join('\n');
+    const link=(path:string)=>`[${path}](../${encodeURI(path)})`;
+    const report=[
+      `# Migration project plan: ${plan.name}`,'',`Plan saved: ${plan.savedAt}. Destination platforms: ${decision.platforms.join(', ')||'not selected'}.`,'',
+      `Generated package; deployment and migration have not run. ${findings.filter(f=>f.severity==='error').length} generation error(s), ${findings.filter(f=>f.severity==='warning').length} warning(s).`,'',
+      '## Workload migration decisions','',
+      table(['Item','Kind','Source','Destination','Method','Disposition','Wave'],[...plan.workloads.map(w=>({...w,kind:'workload'})),...plan.databases.map(d=>({...d,kind:'database'}))].map(item=>{
+        const choice=decision.items[item.id];const wave=views.find(w=>w.items.some(i=>i.id===item.id));
+        return [item.name,item.kind,'origin' in item?item.origin:'—',choice?.chosen?.platform??(['retain','retire'].includes(choice?.disposition??'')?'N/A':'Unresolved'),choice?.method??'Unresolved',choice?.disposition??'Unresolved',wave?.n??'Unassigned'];
+      })),'',
+      '## Target infrastructure','',
+      table(['Platform','Region','Recovery region','Networks','Log retention days'],design.platforms.map(p=>[p.platform,p.region,p.drRegion??'Not selected',p.networks.length,p.logRetentionDays])),'',
+      '### Servers','',
+      table(['Workload','Platform','Size','vCPU','RAM (GiB)','Storage (GiB)','Network','Zone','Arrival method'],design.platforms.flatMap(p=>p.compute.map(c=>[plan.workloads.find(w=>w.id===c.workload)?.name??c.workload,p.platform,c.size,c.vcpu,c.ramGib,c.disks.reduce((sum,disk)=>sum+disk.gib,0),c.network,c.zone,c.method??decision.items[c.workload]?.method??'Unresolved']))),'',
+      '### Databases','',
+      table(['Database','Platform','Service','Class','Storage (GiB)','Engine version','Availability'],design.platforms.flatMap(p=>p.databases.map(d=>[plan.databases.find(db=>db.id===d.database)?.name??d.database,p.platform,d.service,d.classOrShape,d.storageGib,d.engineVersion,d.ha]))),'',
+      '## Selected security and data requirements','',
+      table(['Setting','Selection'],[['Frameworks',plan.requirements.frameworks.join(', ')||'None selected'],['Sovereignty',plan.requirements.sovereignty],['Default residency',plan.requirements.defaultResidency],['Security baseline',plan.requirements.securityBaseline],['Key management',plan.requirements.keys],['Identity strategy',plan.requirements.identity.adStrategy],['Connectivity',plan.requirements.connection]]),'',
+      'These are the plan selections, not evidence of agency approval, ATO, product-list acceptance or authorization to transfer data. Resolve the recorded findings and obtain the applicable workload and receiving-boundary decisions before execution.','',
+      '## Application dependencies','',
+      table(['From','To','Dependency kind'],plan.edges.map(edge=>[edge.from,edge.to,edge.kind])),'',
+      '## Implementation sequence','',
+      '1. Resolve the findings below and confirm inventory, dependencies, target sizing, region, data handling and the approved receiving boundary.',
+      '2. Prepare remote state and the landing zone using the generated backend and Terraform files. Review the saved Terraform plan before applying it.',
+      '3. Build application infrastructure and configure hosts with the included application Terraform and Ansible files.',
+      '4. Follow the generated execution kit for replication and isolated testing. Check application dependencies, access, integrity, recovery and owner acceptance before cutover.',
+      '5. Execute one approved wave at a time. Preserve rollback checkpoints; reconcile failures before retrying.',
+      '6. Validate application behavior and data after cutover. Retain source recovery and required records until the approved decommission step.',
+      '', '## Waves','',
+      ...views.map(w=>`- [Wave ${w.n}${w.name?': '+cell(w.name):''}](waves/wave-${w.n}.md): ${w.items.length} items; ${w.start??'start unassigned'} → ${w.end??'end unassigned'}.`),
+      ...(views.length?[]:['No waves assigned. Assign dependency-aware move groups and windows before execution.']),
+      '', '## Included procedures and code','',
+      ...parts.map(part=>`- ${PROJECT_PARTS.find(p=>p.id===part.part)?.label??part.part}: ${part.paths.length} files${part.findings.some(f=>f.severity==='error')?' — generation errors require resolution':''}.`),
+      '', '### Procedures','',...procedures.map(path=>'- '+link(path)),
+      '', '### Code','',...code.map(path=>'- '+link(path)),
+      '', '## Generation findings','',
+      ...(findings.length?findings.map(f=>`- ${cell(f.severity)}: ${cell(f.message)}${f.path?' ('+cell(f.path)+')':''}`):['No generation findings were reported. This does not establish deployment, authorization or application acceptance.']),
+      '', 'Omitted project parts are not included in this download. Select the required infrastructure, configuration, execution and governance parts before using this as the complete delivery package.','',
+    ].join('\n');
+    out['reports/migration-project-plan.md']=report;
+    out['reports/migration-project-plan.html']=markdownToHtml(report,`${plan.name}: migration project plan`);
+    out['reports/generated-code-index.json']=JSON.stringify({planId:plan.id,savedAt:plan.savedAt,platforms:decision.platforms,executionStatus:'not-executed',findings,parts:parts.map(p=>({part:p.part,files:p.paths,findings:p.findings})),procedures,code},null,2)+'\n';
+    const reports=parts.find(p=>p.part==='reports');reports?.paths.push('reports/migration-project-plan.md','reports/migration-project-plan.html','reports/generated-code-index.json');
+  }
   out['README.md'] = readme(plan, parts);
   const files: Record<string, string> = {};
   for (const k of Object.keys(out).sort()) files[`${root}/${k}`] = out[k] as string;
   return {
     files,
-    findings: parts.flatMap((p) => p.findings),
+    findings,
     parts: parts.map((p) => ({ ...p, paths: p.paths.map((x) => `${root}/${x}`) })),
     handoffs,
     root,
@@ -249,7 +306,7 @@ function readme(plan: Plan, parts: readonly { part: ProjectPart; paths: readonly
   const lines = [
     `# ${plan.name}: migration project`,
     '',
-    'Everything here applies as generated. Credentials are never in these files: they come from environment variables, Ansible Vault (`vault_*`, `no_log: true`), sensitive Terraform variables or the cloud\'s own secret stores.',
+    'Review generation findings, target configuration and the saved deployment plan before applying any files. Generation does not execute deployment or migration. Supply credentials through the generated sensitive variables, approved environment, Ansible Vault or the platform secret store; protect exported configuration and state.',
     '',
     '## Parts',
     '',
@@ -260,6 +317,7 @@ function readme(plan: Plan, parts: readonly { part: ProjectPart; paths: readonly
     '',
     '## Order of operations',
     '',
+    ...(parts.some(p=>p.part==='reports')?['Start with [the migration project plan](reports/migration-project-plan.md) for workload decisions, waves, findings and links to included procedures and code.','']:[]),
     '1. `backend-bootstrap/<platform>/` once, where the stacks keep remote state.',
     '2. `terraform/<platform>/`: the landing zones (wave 0).',
     '3. `apps/…`: the application stacks, then `ansible/`.',

@@ -1,0 +1,9 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{awsWindowsEc2RateFixture,awsComputePortfolioFixture}from'../testing/aws-price-fixture.ts';import{parseAwsEc2RateObservation}from'./aws-price-observation.ts';import{calculateAwsComputePortfolio}from'./aws-compute-portfolio.ts';
+test('Windows LI observation imports its bundled instance rate with explicit OS/license provenance',()=>{
+ const input=awsWindowsEc2RateFixture(),copy=JSON.stringify(input),result=parseAwsEc2RateObservation(input);assert.equal(result.operatingSystem,'Windows');assert.equal(result.windowsServerLicenseIncluded,true);assert.equal(result.usdPerInstanceHour,'0.25');assert.equal(result.instanceVcpus,2);assert.equal(result.instanceMemoryGiB,'8');assert.equal(result.reportHours,730);assert.equal(JSON.stringify(input),copy);
+ const portfolio=awsComputePortfolioFixture();portfolio.observations[0]!.report=input;assert.throws(()=>calculateAwsComputePortfolio(portfolio),/Linux-only/);
+});
+test('Windows LI observation fails closed on BYOL, SQL, unsupported CPU scope and mismatched platform',()=>{
+ const mutate:((value:Record<string,any>)=>void)[]=[q=>q.products[0].operatingSystem='Linux',q=>q.products[0].operation='RunInstances:0800',q=>q.products[0].operation='RunInstances:0006',q=>q.products[0].operation='RunInstances:0102',q=>q.products[0].operation='RunInstances:0202',q=>q.products[0].preInstalledSw='SQL Std',q=>q.products[0].tenancy='Dedicated',q=>q.products[0].licenseModel='Bring your own license',q=>q.windowsServerLicenseIncluded=false,q=>q.sqlServerIncluded=true,q=>q.defaultInstanceCpuConfiguration=false,q=>q.scope='EC2_LINUX_BUNDLED_ONDEMAND_COMPUTE_LIST_PRICE_ONLY'];
+ for(const change of mutate){const input=awsWindowsEc2RateFixture();change(input);assert.throws(()=>parseAwsEc2RateObservation(input));}
+});

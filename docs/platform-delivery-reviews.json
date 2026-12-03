@@ -1481,6 +1481,20 @@
               "cost-inputs": "No instance/CPU/root selection to bill/savings/OS/license/IPv4/network entitlement inference; separate TCO unchanged.",
               "data-boundary": "Synthetic local exports and actual Terraform mock plans only; no AWS metadata read, server launch/stop/guest login/credential operations, security changes or live deployment. Full variants remain open."
             }
+          },
+          {
+            "id": "exact-regional-ami-instance-compatibility",
+            "evidence": {
+              "requirements": "December2 official AWS ComponentsAMIs guide reviewed: selected AMI must match instance architecture, root device and virtualization; launch permissions separately required. Actual provider5.100 data-source schema checked for exact AMI/instance capabilities. No invented image provenance/entitlement/capacity guarantee.",
+              "implementation": "Exact image-id data lookup for custom or public SSM image; all modes read selected instance-type capabilities. Native precondition requires available EBS-backed image and matching architecture/root-device/virtualization. Existing custom guest CPU and SG-VPC guards retained. No dropdown change or image copy.",
+              "input-validation": "Five focused EC2 tests pass; default CPU still omits override but now intentionally includes compatibility lookup. Existing saved booleans/root/network/key syntax validation unchanged.",
+              "code-export": "qNqnkR27 actual Chrome source-exact EC2 exports/main-output-provider-guide comparisons; defaults, Windows/custom image, custom CPU/network/settings fixtures. Build1049/16.",
+              "browser-flow": "27 setup/download/edit-invalidation fixtures pass. Initial old browser assertion expected no instance-type lookup for default CPU; updated to require metadata guard while still disallowing a cpu_options override. Final all27 pass.",
+              "provider-validation": "2kj6gB one generated module/six actual native mock plans all pass: compatible custom image/custom CPU, wrong architecture, instance-store root, wrong virtualization, unavailable image, invalid CPU cores. ok1afS two representative actual exported packages (indices0/26) initvalidate ALLvalid/fullreport/no result reuse. NOT27 additional provider validations. No apply or AWS call. Existing EC2 native suites reconciled for new metadata:0J4KVa4modules20CPUplans and Oz6Nnm5modules7baselineplans ALLlogs pass, including ARM/Windows/custom/SG branches. Scoped final TS has no changed-workflow diagnostics; older unrelated errors remain.",
+              "procedures": "SERVICE-SETUP.md describes exact plan-time metadata checks and separate image permissions/marketplace/boot-driver/root snapshot/provenance/capacity and guest acceptance requirements. Shared IMPLEMENTATION now links actual service guide and scripts. No source image conversion or guest launch.",
+              "cost-inputs": "Instance and EBS configuration/rates unchanged. Compatibility metadata does not rightsize quantities, establish entitlements or guarantee savings. Actual cost/rightsizing/TCO acceptance stays open.",
+              "data-boundary": "Only local generation/mock plans/provider validation/browser exports. No real image/instance/account data read, no deployment. Actual regional capacity, image provenance, launch permission, boot/drivers, root-size, effective IAM/KMS/network/backup/application and civilian/DoD/State authorization remain open."
+            }
           }
         ]
       },
@@ -2322,6 +2336,48 @@
               "cost-inputs": "Task counts are not VM vCPU totals; task CPU/memory, platform, images, logging, transfer/NAT/endpoints and replacement headroom require actual design/rates. No price or guaranteed savings inferred.",
               "data-boundary": "Synthetic local browser exports and mocked provider metadata only. No actual AWS identity/cluster/task definition, secrets, images, task execution, service deployment, traffic change or source data access. Full variants remain open."
             }
+          },
+          {
+            "id": "existing-associated-ip-target-tcp-container-port",
+            "evidence": {
+              "requirements": "December2 primary ECS service-load-balancing/alb guides and actual provider5.100 target-group/task-definition schemas reviewed. awsvpc requires IP targets; configured target associated with load balancer, unique service target recommended; config changes start deployment. Same-VPC/single-target/TCP recipe explicitly bounded, not all AWS-supported designs.",
+              "implementation": "Existing Load balancing dropdown adds no-LB or existing ALB/NLB TCP target group; active-only target ARN/container/port/grace inputs. Same cluster account/region/partition, IP target HTTP/HTTPS/TCP/TLS/associated LB/same task VPC native checks. Pinned task JSON must contain exact selected container and TCP port. No listener/LB/certificate/DNS creation. Explicit Task count controlled by dropdown: default Terraform maintains count; Application Auto Scaling emits lifecycle ignore_changes=[desired_count] only, retains initial count and all other service configuration. Does not create a scaling policy. Guide explains handoff/return and that later form-count edits do not resize existing services while ignored. Provider-level allowed_account_ids now binds the ENTIRE ECS package to the validated cluster/execution-role owner, in addition to resource preconditions; new-app cluster/log/task resources also inherit this guard. awsServiceModule optional-account argument leaves other callers unchanged.",
+              "input-validation": "Five focused ECS tests pass: malformed cross-account/region targets, malformed container/port/grace reject/no artifacts; inactive stale LB fields ignored. Initial test expected unaligned HCL whitespace; corrected to meaningful attribute regex before final pass. Desired count now accepts explicit numeric/string0, rejects negative counts; default2 retained. Guide distinguishes no desired tasks from application readiness and notes external autoscaling can change the count and dependencies continue billing. Primary ECS service-auto-scaling guidance checked. No automatic scaling policy created. Six focused ECS tests now pass, including explicit autoscaling/invalid controller/default no-ignore.",
+              "code-export": "JXz9Hm10 actual Chrome source-exact ECS exports:8 existing four-region/public-private fixtures preserved plus commercial/GovCloud existing target cases and grace60/0. Build1049/16.",
+              "browser-flow": "Ten focused setup/download/edit invalidation cases pass with --exports-only. Full unrelated routing/lifecycle suite intentionally not repeated. Dynamic followups selected in existing form, default no-LB preserved. Latest yG86VX11 source-exact focused exports include explicit stopped service0 plus previous10cases; build1049/16. No extra native/provider run claimed for zero count. Latest1rrcvJ11 EVERY reviewed-file source-exact actual Chrome exports preserve manual/default/GovCloud paths and commercial explicit-autoscaling path; stopped-service0 retained. Build1049/16. Latest ZVDrNX13 source-exact actual Chrome exports (all11existing+2new-app cases), manifest owner assertions and edit invalidation pass/build1049-16.",
+              "provider-validation": "OWwXe2 one generated module/six actual native mock plans allpass: selected target/container/port/grace, instance target, wrong VPC, unattached target, UDP target and missing port reject. First test-file HCL multiline override_data formatting corrected before final pass. vT0oMH2 actual commercial/GovCloud exported modules initvalidate ALLvalid/fullreport/no validation-result reuse. No ECS/LB apply/cloud calls. av5U7h2 additional actual stopped-service0 and explicit autoscaling-ignore exported modules initvalidate ALLvalid/fullreport/no result reuse. Scoped final TS has no changed ECS/EC2/delivery/placement/add-service diagnostics; older unrelated errors remain. No additional native-plan/lifecycle state-transition test claimed. gZsfVH2 additional actual owner-bound exported modules (new-app ARM/ALB/zero/autoscaling and existing-service ALB/autoscaling) initvalidate ALLvalid/fullreport/no result reuse. Seventeen focused combined ECS/app/placement tests pass. New provider config NOT a live wrong-credential check or new native plan run. Final scoped TS no changed ECS/app/module/placement/add-service diagnostics; older unrelated errors remain.",
+              "procedures": "Generated guide describes existing listener forwarding, AZ coverage, security rules, TLS/health checks, deregistration, unique target, service-linked role and new rollout effects. Grace period not application readiness. Preserve pinned revision/rollback procedure; confirm traffic/target health/steady-state before cutover. Other cross-VPC/UDP/Gateway/multiple-target/blue-green designs remain separate/open.",
+              "cost-inputs": "Existing selected replicas retained; load-balancer target attachment does not infer free LB use, allocated hourly/capacity/data charges, rightsizing or full TCO. Actual provider quotes/rates/traffic/health replacement overhead remain project inputs.",
+              "data-boundary": "Only local mock/provider/browser tests; no real cluster/task/target metadata or environment read, no traffic/cert/DNS/IAM changes. Task metadata can contain plaintext environment values in state. Actual civilian/DoD/State data/classification/authorization, effective permissions/network/application/live recovery acceptance remain open."
+            }
+          },
+          {
+            "id": "new-linux-fargate-app-strict-inputs-count-owner-network-target",
+            "evidence": {
+              "requirements": "Existing new-application builder inspected before changing; retained original cluster/task/log/service workflow rather than adding duplicate. Primary ECS/alb/scaling docs and actual provider5.100 data-source schemas reviewed in current container batch. Linux Fargate1.4.0, one digest-pinned container and listed CPU/memory pairs are bounded recipe, not all platform offerings.",
+              "implementation": "New-app form now aligns explicit Terraform/autoscaling task-count ownership and0desired tasks; strict saved text/number/flag validation; any finding returns no executable files. Available IPv4 subnets/free addresses, associated HTTP/HTTPS IP target in task VPC. Native caller bound to role-account list; package owner now derived only from execution role. Other account inference avoided. Provider-level allowed_account_ids now binds the ENTIRE ECS package to the validated cluster/execution-role owner, in addition to resource preconditions; new-app cluster/log/task resources also inherit this guard. awsServiceModule optional-account argument leaves other callers unchanged.",
+              "input-validation": "Four focused application tests plus seven placement tests pass: malformed saved arrays/flags/objects/blank or invalid numbers/region/controller rejected without files; zero/autoscaling/read-only/public-IP honored. Legacy existing-app cases retained.",
+              "code-export": "QE6itG2 actual Chrome exports EVERY generated blueprint file source-exact, default new Linux app and ARM/ALB/zero/autoscaling/mutable-root/non-secret environment variant. Build1049/16.",
+              "browser-flow": "Both focused setup/download/edit invalidation fixtures pass; manifest owner123456789012 from bound execution role asserted. Existing dropdown and sibling builders retained. No full unrelated routing suite repeated. Latest ZVDrNX13 source-exact actual Chrome exports (all11existing+2new-app cases), manifest owner assertions and edit invalidation pass/build1049-16.",
+              "provider-validation": "2wXplUone generated module/six native mock plans ALLpass: zero initial count/task CPU-RAM/ALB selected, no free address, unavailable subnet, IPv6-only, unattached target and wrong role-owner cases. zIkg3k2 distinct actual exported provider5.100 initvalidate results ALLvalid/fullreport/no validation-result reuse. Scoped TS no app/placement/add-service diagnostics; older unrelated ArchPad/vendor/VCF errors remain. No live rollout or post-create ignore lifecycle transition claimed. gZsfVH2 additional actual owner-bound exported modules (new-app ARM/ALB/zero/autoscaling and existing-service ALB/autoscaling) initvalidate ALLvalid/fullreport/no result reuse. Seventeen focused combined ECS/app/placement tests pass. New provider config NOT a live wrong-credential check or new native plan run. Final scoped TS no changed ECS/app/module/placement/add-service diagnostics; older unrelated errors remain.",
+              "procedures": "Guide clarifies later ignored count edits, separate scaling policy/handoff/return, zero is not application readiness/automatic wake-up, CPU metrics bootstrap, continued dependency charges. Native metadata checks do not prove image/roles/routes/listener/health/capacity. Corrected false no-secret-export assertion: environment values enter generated code/plan/state; runtime secrets require approved retrieval. Existing verify/recovery and explicit remaining multi-container/Windows/volumes/private-registry builders retained.",
+              "cost-inputs": "Selected task CPU/RAM/replicas/log retention and dependencies unchanged unless user chooses edits; count0 does not remove LB/registry/log/other costs. No automatic TCO integration, live invoice or savings claim. Metrics/platform/egress/capacity inputs require actual rates and acceptance.",
+              "data-boundary": "Only local native mocks/provider validation/browser export; no real image/service/role/target data read or deployed. Explicit civilian/DoD/State classification/privacy/residency/image/account/Region/network/log/secret/state and authorization handling guide. Digest/private addressing/Region not ATO or approved-crypto claim. Actual permissions/application/recovery/other variants/TCO remain open."
+            }
+          },
+          {
+            "id": "fargate-capacity-on-demand-spot-mixed",
+            "evidence": {
+              "requirements": "Primary CapacityProviderStrategyItem and Fargate capacity-provider guides reviewed: explicit weights0–1000/one base0–100000, positive total weight, association required, Spot Linux X86/ARM platform minimums, two-minute notice and no automatic on-demand fallback. Actual5.100 cluster data schema lacks capacityProviders; no invented Terraform data field.",
+              "implementation": "Shared on-demand(default)/Spot/mixed inputs for existing-task and new-app forms, inactive weights ignored, strict bounds/no artifacts on findings. New-app association only on newly owned cluster, explicit service strategy/dependency, no default cluster strategy. Existing cluster association unchanged and checked by exported read-only CAPACITY-CHECK.ps1. Strategy mode pins Linux1.4.0/requests deployment; native existing-task Linux guard. New-app stopTimeout120. Provider account guards/count ownership/LB gates retained.",
+              "input-validation": "12 focused capacity/ECS/app tests pass for defaults, both strategy modes, boundaries, malformed/all-zero weights, hidden inputs/no files. Explicit Record<string,string> file maps corrected TypeScript inference after optional script addition.",
+              "code-export": "PADuLS4 actual Chrome EVERY-file source-exact exports from Fargate entry: new/existing Spot/mixed, including ARM mixed, strategy-only HCL and indexed capacity script. u54RbF13 preceding existing/default fixtures passed. Initial Spot fixture incorrectly attempted hidden mixed inputs; fixed fixture to fill them only for mixed. Build1051/16.",
+              "browser-flow": "Actual existing Workflow selector opens intended ECS form; all4 selected-capacity setup/download/invalidation cases pass in focused mode. No unrelated full matrices repeated.",
+              "provider-validation": "XwGhqA2generated modules6native mock plans ALLlogs3pass0fail: Spot existing/Mixed new association/weights/base/version/deployment plus owner/Windows/address rejection. dCaQoW2distinct actual exported mixed-ARM-app/Spot-service provider initvalidate ALLvalid/fullreport/no result reuse. Scoped final typecheck no changed capacity/ECS/app diagnostics; older unrelated errors remain.",
+              "procedures": "fyhDee9 actual exported PS5 scripts with local CLI doubles pass: new/existing ready, wrong account, missing/inactive/duplicate provider, missing association, wrong cluster and CLI failure.2–3metadata reads/ignored endpoint URLs/bounded attempts and timeouts/settings restore; no actual AWS executable. Guide requires preflight, warns capacity not reserved/Spot no fallback, graceful SIGTERM/checkpoints/120stop timeout/new deployment or replacement risk. No live availability/interruption/rollout tested.",
+              "cost-inputs": "No rate/TCO value changed or savings guaranteed. Mixed baseline then weighted placement is not guaranteed instantaneous cost ratio; actual on-demand/Spot runtime/architecture/CPU-RAM/storage/network/logs and interruptions need pricing and measured quantities.",
+              "data-boundary": "Local generated code/native mocks/provider validation/browser/CLI doubles only. No cluster association/tasks/traffic changed or capacity purchased. Existing association never taken over. Real account/region/permissions/application/availability/classification/agency authorization and complete integration remain owner-qualified/open."
+            }
           }
         ]
       },
@@ -3142,6 +3198,548 @@
               "cost-inputs": "Lite tier preserved; no fabricated savings/pricing, managed Essentials upgrade or user migration. Actual regional MAU/email requirements and TCO integration remain open.",
               "data-boundary": "No real identities, sessions, secrets, token minting, application sign-in or AWS calls. Explicit civilian/DoD/State identity boundary/APL/authorization requirements; TOTP/password complexity is not PIV/CAC/phishing-resistant compliance and hosted browser FIPS is not claimed."
             }
+          },
+          {
+            "id": "hosted-m2m-typed-config-probe-guards",
+            "evidence": {
+              "requirements": "Existing dedicated Lite hosted-domain client_credentials scope retained; no human browser login, domainless API or automatic token minting. Generated endpoint/client/pool scopes remain distinct from Identity Pools.",
+              "implementation": "Typed text/numeric scalar guards and canonical UUID/MRK key validation; no artifacts on findings. Probe extracted into dedicated source module. Bounded64KiB unique finite JSON for state configuration, secret and token response; exact keys/types, generated region/hosted endpoint/scopes/issuer, account/client and owned exact secret-name ARN before SDK session. Standard regional SigV4/no FIPS/no dual/ignored configured URLs/3 total metadata attempts, actual caller ARN/account, bounded one-shot token HTTP request and no redirects. CLI sanitizes raw errors; excludes ID/refresh tokens and boolean expiry.",
+              "input-validation": "Seven combined web/M2M focused tests pass.22 local probe cases pass with pre-session rejection and stdout/stderr credential suppression; refreshed bundled Python26.1130 runtime used. Saved arrays/objects/flags/blank numeric fields and malformed keys produce no export. Exponent overflow JSON now rejected using finite parse_float; current22 probe cases and refreshed nine real-SDK cases pass. Latest typecheck has no Cognito diagnostics after two malformed-input fixture annotations were corrected.",
+              "code-export": "Refreshed nHxHNy8 source-exact M2M exports match every builder file after finite-number parser strengthening; build1040/16. iJC9bt includes eight distinct actual provider validations for these current exports, full20report asserted. Previous fXtSQs/pwZIkN evidence retained as earlier run.",
+              "browser-flow": "Established dropdown flow and separate public web/Identity/Sync modules preserved. No browser callback added to M2M and no token request runs on form selection/export.",
+              "provider-validation": "pwZIkN8 distinct actual Terraform1.17.2/AWS5.100 init/validate results all valid, fullreport asserted with no validation-result reuse. APOIW5six native mock modules/nine plans pass including disabled-customer-key rejection and exact generated secret binding. Final622regression tests9suites pass; no touched Cognito typecheck diagnostics, older unrelated remain.",
+              "procedures": "Guide describes exact pre-session configuration validation, state/plan secret protection, approved dependencies/reader role, one explicit potentially billable request, token caching/lifetimes, external receiving API signature/issuer/client/scope enforcement and rotation/recovery. No automatic IAM grants, secret distribution or production token manager.",
+              "cost-inputs": "Actual active machine clients/token requests/current regional terms and cache/lifetime required; no fixed VM sizing or guaranteed savings.",
+              "data-boundary": "4rMHWb9 actual exported probe cases/nine real botocore1.44.12 Stubber reads across US1/West2/GovWest with dummy credentials, hostile configured endpoint ignored and sockets/DNS blocked. Token HTTP response explicitly doubled, not live minting/auth proof.22 local SDK/HTTP double cases validate rejection and no credential output. No real secrets/tokens/identities/AWS resources queried or changed."
+            }
+          }
+        ]
+      },
+      "amazon-cognito-identity": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "47ca5c377df0e31027ba3e40c869d7b85ccad37d2b8d11b7fbe83db6aefa6186",
+        "rationale": "Authenticated public-client/shared-prefix subset locally qualified; real client public/auth settings, browser federation, object allowed/denied access, effective permissions, broader IdPs/per-user isolation/migration/TCO/live acceptance remain open.",
+        "variants": [
+          {
+            "id": "shared-prefix-strict-config-regional-guards",
+            "evidence": {
+              "requirements": "Existing six-US-region authenticated-only public-user-pool-client/shared-read-only-S3-prefix flow retained. No guest, per-user isolation, alternate IdP, M2M token or retired Sync claims.",
+              "implementation": "Typed text/literal owner approval/no artifacts on findings; region dropdown limited to actual six-region recipe. Native caller/pool/bucket/key metadata moved to account-restricted FIPS federation alias. Both exported scripts validate bounded64KiB unique finite JSON, exact13 string fields and region/partition/owner/pool/client/bucket/prefix/key plus derived ARNs before sessions. Inspector derives policy from validated configuration instead of trusting editable policy-review JSON; strict parsed policy documents, bounded/repeated pagination checks, owned caller ARN/account. Explicit regional SigV4/FIPS/no dual/ignored endpoint URLs, three total metadata attempts and one total explicit federation attempt. Child metadata timeout300sec, numeric finite token claims and SDK floor1.44.12.",
+              "input-validation": "IDDrgl12 valid config/policy derivations and1164 invalid exported-script main calls reject before sessions, sockets/DNS blocked. Three Identity tests/ten combined Cognito focused tests pass, saved arrays/objects/flags/approval coercions blocked. Two intentional malformed-input fixture typing diagnostics corrected; latest scoped check has no Cognito diagnostics, older unrelated remain. Latest xvVUpE repeats12valid/1164invalid cases with a syntactically valid duplicate account-key fixture (trailing newline stripped correctly).",
+              "code-export": "nHxHNy20 source-exact actual Chrome exports (12Identity+8M2M) match every current builder file, including requirements/guide/helper assets, six regional UUID/MRK/source/prefix/name/client/bucket bounds and two synthetic owners. Build1040modules16assets.",
+              "browser-flow": "Established dropdown flow preserved, Identity region choices now reflect its implemented recipe. Human web, M2M, Identity Pools and retired Sync remain separate.",
+              "provider-validation": "iJC9bt20 distinct actual Terraform1.17.2/AWS5.100 init/validate all pass; fullreport asserted20valid/zero validation-result reuse. OWXnEp7 original native plans plus1eXjIRsix modules/18 actual regional variant plans pass, exact audience/authenticated trust/shared policy/sole role, foreign owner and disabled key rejection.623regression tests9suites pass; latest ten focused tests pass after fixture typing correction.",
+              "procedures": "Guide distinguishes actual browser/federation/object cryptographic authorization from FIPS management endpoints, public-client owner confirmation from client membership, exact policy metadata from effective access, and explicit potentially identity-linking live tests from generation. Source identities/data preserved; broader federation/per-user isolation/migration/TCO/live acceptance remain open.",
+              "cost-inputs": "Actual identity/auth/S3/requests/egress/key/log/network/overlap inputs required; no VM sizing proxy or guaranteed savings.",
+              "data-boundary": "H8bEwEsix actual exported preflight cases/66 real botocore1.44.12 Stubber reads across six regions/six services, dummy credentials, hostile endpoint ignored/sockets-DNS blocked. SDK consumes ignore-configured-URLs flag during endpoint construction; actual resolved URL verified, not nonexistent retained metadata. Stubber US1 location omitted rather than invalid modeled null; existing semantic double tests null handling. t5IXAf40 metadata+15 explicit federation/token/temporary-session/error-sanitization double cases pass, refreshed current log also passes after caller ARN guard. No real users/tokens/credentials/object content/AWS operations."
+            }
+          }
+        ]
+      },
+      "amazon-data-firehose": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "6cf16ff7b61ed70af3cd11905cc73f6f89d08550e7b06fad1d4c05985ed64c52",
+        "rationale": "Direct/Kinesis-to-extended-S3 subset and input/producer/preflight/buffering guards locally qualified. Actual CLI transport/source-consumption/delivery/object encryption/replay/effective role policies, broader sources/destinations/processing, advanced variants and migration/TCO/live acceptance remain open.",
+        "variants": [
+          {
+            "id": "extended-s3-source-buffer-producer-guards",
+            "evidence": {
+              "requirements": "December2 primary BufferingHints/CreateDeliveryStream and provider5.100 extended-S3 expansion inspected: API names1–64 letters/digits/dot/underscore/hyphen, interval0–900, native expansion passes explicit Int32 pointers including0. Added dropdown0/1/30 while default300 and existing choices retained. CLI primary docs confirm ignore-configured-endpoint URLs and AWS_MAX_ATTEMPTS total attempts; current approved CLIv2 required. No live provider/CLI wire proof.",
+              "implementation": "Typed text/numeric saved scalar guards/no artifact on findings, hidden source settings ignored, role basename64/path512/no double slash. Retained delivery log group skip_destroy. Destination-KMS preflight now verifies algorithm AND exact key ARN instead of accepting any one-rule encryption when key supplied. Producer exact typed8-field state/source/ARN/bucket/prefix binding before AWS reads,64KiB state/8MiB example-file bounds, per-record Firehose RecordId or Kinesis ShardId+SequenceNumber. Each CLI call temporarily sets ignore-configured-URLs/one total attempt/no pager and restores caller settings on failure. Source/write operation separation preserved.",
+              "input-validation": "Five focused tests pass,70 compression/source/interval builds exercise all current choices and name1/64; malformed arrays/objects/flags/blank numeric/role path rejected with no artifacts. Hidden Direct stream/Kinesis buffer key saved values ignored. nQDTZH32 PS5 sender+5 bucket+3 exact customer-key cases pass, including no-read preview, no-AWS-read malformed state, partial failures/missing acceptance IDs, retry/endpoint controls and settings restoration.",
+              "code-export": "7JehIL33 actual Chrome canonical/legacy exports match every builder file, all five compressions/both sources/seven intervals/five sizes/seven retentions across US1/Ireland/GovWest, UUID/MRK/two owners/name1-64. Initial GUI fixture incorrectly tried a hidden DIRECT stream control; fixed, final33 pass. Build1040modules16assets.",
+              "browser-flow": "Existing Direct/Kinesis dropdown flow preserved; only valid visible source fields populated. No automatic send or source consumption during generation; owner apply of a Kinesis-backed stream still starts real consumption. Other modules separate.",
+              "provider-validation": "aPb0ki33 distinct actual Terraform1.17.2/AWS5.100 init/validate all valid, fullreport asserted33/zero validation-result reuse. HRAgmw12 modules/24 actual native plans pass across three regions/Direct owned-customer/Kinesis unencrypted-encrypted, compression/short buffer/retained logs and foreign caller rejection. Initial mock policy-count/log-ARN metadata fixtures corrected before qualification.625regression tests9suites pass; no Firehose/Cognito typecheck diagnostics after deliberate malformed-fixture casts, older unrelated remain.",
+              "procedures": "Guide distinguishes hints from guaranteed latency/exactly-once, small-object/request/multipart/downstream overhead, retained logs from retention expiry, exact encryption layers, Kinesis LATEST and real source consumption, replay/uncertain acceptance/record event IDs, role and key policies/effective authorization, civilian/DoD/State classification/ATO/APL/crypto approvals and no FIPS/private-path certification. CLI retry handling now agrees with no automatic batch-resend intent; service duplicates remain possible.",
+              "cost-inputs": "Actual ingestion/request-volume, short-interval small objects/multipart S3 requests, compression/output storage, KMS/log/network/overlap and source consumers needed. No guaranteed savings or provisioned VM proxy.",
+              "data-boundary": "IBSqNM70 modeled CreateDeliveryStream plus70 exported-record producer request serializations using botocore1.44.12 pass, explicit zero retained, dummy credentials/sockets-DNS blocked. No Create/Put method called; request-model serialization is not actual PowerShell/AWSCLI/provider transport or live delivery. PS5 tests invoke local functions only, no AWS executable/network/data operations."
+            }
+          }
+        ]
+      },
+      "amazon-data-lifecycle-manager": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "17f77a2347e8f9a3a5e783c85c361e0398971b04cb1673a752bacb5bb89f1809",
+        "rationale": "Disabled encrypted-volume count-retention staging and strict config/owner/schedule/location subset locally qualified. Actual enablement/snapshot creation/retention deletion/application-consistent restore, effective role policies, advanced schedules/copies/AMI/archive/regions and migration/TCO/live acceptance remain open.",
+        "variants": [
+          {
+            "id": "disabled-volume-schedule-config-scope-guards",
+            "evidence": {
+              "requirements": "December2 primary DLM CreateRule/RetainRule reviewed: all eight hourly intervals and retention1–1000 preserved. Disabled custom encrypted-volume staging retained, no automatic enablement or snapshot/deletion/restore execution. Four-US-commercial FIPS recipe remains bounded, no invented GovCloud support.",
+              "implementation": "Typed scalar input/no artifact on findings, bounded role basename/path, actual recipe regions only in dropdown. Account-restricted snapshots FIPS alias now also used by ALL metadata reads. Native standard-regional AZ guard and null-safe absent Outpost. Both scripts bounded64KiB unique finite exact11-field configuration/typed lists/owner/region/keys/role/tag/schedule before sessions. Caller ARN/account, regional SigV4/FIPS/no dual/ignored configured endpoint URLs/three total reads, bounded repeated-token validation and strict IAM trust JSON. SDK floor1.44.12.",
+              "input-validation": "Three focused tests pass, including invalid arrays/objects/flags/blank numeric/role scope/no artifacts and provider alias source assertions. rc30JX8 valid/656 invalid actual exported script main calls reject before sessions, sockets/DNS blocked. Initial generic bad-config fixture supplied a valid name string, corrected to actually invalid types/scope before final pass.",
+              "code-export": "WV3OtZ36 actual Chrome exports match every builder file, four regions/all eight hourly intervals/name3-40/UTC00:00-23:59/retention1-1000/1-50volumes/1-20keys/UUID-MRK/two owners. Build1040modules16assets.",
+              "browser-flow": "Existing disabled snapshot staging flow retained, only four implemented region choices shown. No enable/delete/restore action silently added; backup/source mutation separate.",
+              "provider-validation": "eXNwQo36 distinct actual Terraform1.17.2/AWS5.100 init/validate ALLvalid/fullreport asserted/no validation-result reuse. jFdZ3Y10 original native plans plus sC9vLBeight modules/32 native plans pass over four regions/all eight schedules/short-long names/retention bounds, disabled state/no tag copy, foreign owner/local-zone/changed-tag guards.626regression tests9suites and three focused tests pass; no DLM typecheck diagnostics, older unrelated remain.",
+              "procedures": "Guide retains exact tag baseline versus current/future target expansion, separate overlapping policy/IAM/PassRole/key/health review, disabled staging, independently approved enablement as real backup AND permanent-retention-deletion authorization, count retention versus legal hold, crash-consistency versus actual application recovery, snapshot freshness versus restore integrity and preservation of keys/evidence. Native check handles absent Outpost logically; no separate live null-state claim.",
+              "cost-inputs": "Snapshots incremental: use actual retained changed blocks/change rates, key/storage/retention/copy/restore/overlap costs; do not multiply full provisioned capacity by snapshot count. Inventory/TCO/migration integration remains open.",
+              "data-boundary": "bizZAL35 metadata+19 snapshot lineage/freshness/pagination SDK-double cases pass. fS0kVc8 actual exported preflight cases/116 real botocore1.44.12 Stubber reads cover four regions/1-50volumes/1-20keys, dummy credentials, FIPS config/hostile URL ignored/sockets-DNS blocked. Initial IAM model fixture corrected to API JSON-string trust and report assertion corrected to actual fields before qualification. No snapshot contents/policy writes/enable/delete/restore/live AWS operations; snapshot-reader and restoration live acceptance remain unproven."
+            }
+          }
+        ]
+      },
+      "amazon-detective": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "795e332e65b421641f92744c5dbdb0067e8270fa33334ea8979cbe82d34ca2c2",
+        "rationale": "Owned graph enablement/default-source approval and strict metadata subset locally qualified. Actual telemetry/effective investigator permissions/assistant optout/organization enrollment/retention and broader regions/packages/investigation/migration/TCO/live acceptance remain open.",
+        "variants": [
+          {
+            "id": "owned-graph-typed-approval-config-guards",
+            "evidence": {
+              "requirements": "December2 primary CreateGraph/default EKS/ASFF sources reviewed: graph creation starts ingestion and can return existing graph, so absence preflight and coordinated state remain necessary. No unrelated Fraud Detector/service restriction imposed. Primary FindingGroupSummary docs now describe February16,2026 geographic cross-region inference and role-level detective:InvokeAssistant deny; bounded recipe remains four US commercial FIPS regions.",
+              "implementation": "Literal true approval, typed scalar owner/name/region and no artifacts on findings; actual recipe regions only in dropdown. Native caller metadata uses account-restricted investigation alias; graph postcondition validates full32hex ARN instead of only prefix. Inspector bounded64KiB unique finite exact4-field JSON/approved3-source-package set, name/account/region before sessions; owned caller ARN/account, explicit regional SigV4/FIPS/no dual/ignored configured URLs/three total reads and bounded repeated pagination. SDK floor1.44.12. Review-only deny JSON prevents no live changes; actual investigator role attachment/optout remains owner work.",
+              "input-validation": "Three focused tests pass including saved array/object/flag/coerced approval rejection with no artifacts, bool true support, exact deny-only assistant review policy and metadata alias.6q4Kia4 valid/156 invalid exported config/graph argument main cases reject before SDK sessions, sockets/DNS blocked.",
+              "code-export": "ohuzF312 actual Chrome exports match every builder file, four regions/name3-40/two owners, requirements and assistant deny review JSON included; build1040modules16assets.",
+              "browser-flow": "Existing explicit ingestion approval flow retained; hint identifies separate assistant processing boundary. No fake package disable/retention/enrollment/tier setting added and no role modified.",
+              "provider-validation": "ftRFRF12 distinct actual Terraform1.17.2/AWS5.100 init/validate ALLvalid/fullreport asserted/no validation-result reuse. LF6dFD3 original native plans plus yGKJWU8modules/32 native variant plans pass over four regions/two owners/namebounds, exact graph output and malformed/foreign graph/caller rejection.627regression tests9suites/3focused pass; no Detective typecheck diagnostics, older unrelated remain.",
+              "procedures": "Guide distinguishes actual ingestion enablement/default optional sources, graph absence versus existing returned graph, non-atomic state ownership, telemetry approval/retention/legal hold, investigator access versus metadata status and source/org enrollment. Cross-region AI summary processing boundary and documented assistant deny/console optout need independent owner verification before console access when unapproved. Review JSON is not an attached deny or proof summaries disabled; no summary invocation or investigation performed.",
+              "cost-inputs": "Use actual ingested volume/account/package/region/current terms and independently determined trial eligibility, not VM CPU/storage sizing or invented savings. TCO/migration project gates remain open.",
+              "data-boundary": "Ykqx4Z24 metadata/package/owner/pagination semantic double cases pass. gEQhcH8 actual exported pre/post graph metadata cases/28 real botocore1.44.12 Stubber reads across four regions pass with dummy credentials/FIPS/hostile URL ignored/sockets-DNS blocked. No real graph/member/org/sourcepackage/telemetry/assistant/findings/AWS operations, no actual authorization or ingestion completeness proof."
+            }
+          }
+        ]
+      },
+      "amazon-documentdb-with-mongodb-compatibility": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "72ef3b4ebf051862d83127d435b2a1ef2a5cddd79d07b96293a87e6cd980f9c2",
+        "rationale": "Private instance cluster and strict native/network/key/offering-parameter subset locally qualified. Actual regional storage/patch availability, first-variant native AZ reconciliation, owner/account/key permissions, live TLS/Mongo compatibility/failover/restore/data migration, serverless/global/elastic variants and TCO/project acceptance remain open.",
+        "variants": [
+          {
+            "id": "private-instance-offering-parameter-preflight-guards",
+            "evidence": {
+              "requirements": "December2 primary DocumentDB engine/feature/storage/TLS/VPC/API docs and actual SDK models checked. Existing instance clusters4/5/8,1-3nodes, Standard/I/O-Optimized,audit and managed admin credential flow retained. Provider5.100 orderable source inspected from official GitHub: explicit class singular-result error when multiple storage variants; preferred-class path chooses first class match. Both5.100/6.74 lack storage field. Public access is computed-only and absent from actual CreateDBInstance SDK input, so no fake configurable flag or unqualified upgrade.",
+              "implementation": "Typed saved scalars/no artifact on findings, provider-supported UUID version1–5/variant8-9-a-b or MRK customer key lookup and exact enabled/customer/symmetric/encrypt-decrypt metadata, available DNS-enabled VPC/private-launch IPv4 standard-AZ non-Outpost subnets/two free-IP recipe check, retained audit group. Computed public-access postcondition per instance. One-entry preferred class list plus exact returned-class postcondition avoids singular lookup failure without pretending to filter storage. Exported read-only CHECK-CAPACITY.py binds strict64KiB unique finite exact configuration before session; exact engine/audit export, explicit selected StorageType/class/AZ, subnet AZs and modifiable static-TLS/dynamic-audit allowed values; regional standard SigV4/no FIPS/no dual/ignored URLs/three total reads/bounded markers/SDK floor1.44.12.",
+              "input-validation": "Four focused tests pass; saved arrays/objects/flags/blank numeric/invalid scope emit no files. vtqdD2666 actual helper-main invalid config cases reject before sessions;72 modeled capacity/parameter cases include wrong/missing storage and wrong TLS, with wrong first storage option ignored.",
+              "code-export": "PcQKct57 actual Chrome exports match every builder file, selected4/5/8 versions/1-3nodes/both storage/three audit choices/three modeled regions/five class suggestions/retention1-35/seven log retentions/UUID-MRK/username63/name55/final snapshot255/client-group variants. Build1041modules16assets.",
+              "browser-flow": "Existing dropdown/text/combo flow preserved, no data/password collection or automatic connection. New capacity script/config/requirements exported in same package; inventory/TCO/migration/VCF separate.",
+              "provider-validation": "oInMo257 distinct actual Terraform1.17.2/AWS5.100 init/validate ALLvalid/fullreport asserted/no validation-result reuse.8UUjrJ9 modules/51 actual native plans confirmed from every test.log, all zero failures, across engine4/5/8/node1-3/storage/network/key/private-report guards. Initial computed publicly_accessible assignment was an implementation mistake caught by native validation; removed, replaced by postcondition and true-value negative plan. InitialkUlgxn pre-preferred-class plans superseded by latest8UUjrJ.Earlier m17yAR fullreport had56valid/1invalid old legacy fixture UUID; guard blocked recording, source now matches pinned KMS validate.go/verify.go UUID rule and corrected fresh PcQKct/oInMo2 full57rerun passes.628regression tests9suites/4focused pass; no DocDB typecheck diagnostics, older unrelated remain.",
+              "procedures": "Guide requires actual regional capacity preflight, exact storage metadata rather than inferred Standard, qualified parameter patch/getEngineVersion runtime test, private route/NACL/DNS/key/shared-VPC ownership and actual endpoint checks, application Mongo compatibility/least privilege/failover/audit/restore. Two currently free IPs means one initial+one recovery spare for this recipe, not universal AWS quota. Native preferred-class AZ list can reflect first storage variant, so reconcile with selected-storage preflight rather than remove guards. Metadata does not prove live offering/authorization/TLS/network privacy or migration integrity.",
+              "cost-inputs": "Selected Standard IO versus I/O-Optimized charges require actual regional offering, workload I/O/storage/instance/backup/log/secret/network usage; no guaranteed savings or VM-provisioned footprint proxy. TCO/project integration open.",
+              "data-boundary": "vtqdD272 actual exported offering/parameter cases/216 real botocore1.44.12 Stubber reads across three modeled endpoints/engine4-5-8/both storage/1-3nodes and666 invalid pre-session configs pass with dummy credentials/sockets-DNS blocked/hostile configured URL ignored. Synthetic metadata is NOT live regional offering proof. No DB creation/connection/secret read/data writes/AWS operations; actual federal/agency authorization not established."
+            }
+          }
+        ]
+      },
+      "amazon-emr": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "19edab2d00903dc91d8bb70598a160b75569ded0c13e69749e65516b97510702",
+        "rationale": "Bounded Serverless Spark configuration and guarded explicit submission subset locally qualified. Live regional release/architecture/library availability, account capacity, effective role/key/network/crypto boundaries, actual job completion/output integrity, advanced EC2/Hive/streaming/Lake Formation/dependency variants and migration/TCO acceptance remain open.",
+        "variants": [
+          {
+            "id": "bounded-serverless-spark-request-capacity-region-guards",
+            "evidence": {
+              "requirements": "December2 primary Serverless releases/endpoints/AZ IDs/scaling/jobs/worker architecture/logging and Glue lineage documentation reviewed; explicit regional minimums, GA6.6-8.2 labels. Earlier ARM support documentation is inconsistent; actual regional release/architecture pilot remains required. Account quota, workload footprint and authorization are separate from application capacity.",
+              "implementation": "Typed saved inputs/no artifact on findings;28 GA release dropdown/37 published regions/min releases/8.2 three scaling profiles and submitted-job OpenLineage disable. Fixed8CPU default initialExecutors3 conflict: initial/min1/max(cpu/4-1), explicit four-core14g+2g overhead workers. Exact shared JOB-TEMPLATE/output/launcher; account-restricted provider alias for ALL metadata/resources, healthy regional symmetric key, DNS-enabled IPv4 standard private distinct-AZ subnets/published physical AZ IDs/free IP floor per all recipe workers. Retained log group/no preinitial capacity/no automatic job.",
+              "input-validation": "Six focused tests pass,280 release/architecture/capacity permutations plus37 region builds/minimums/profile/typed/hidden-field no-artifact cases. All28 labels are recipe choices, not evidence every architecture/library is live available.",
+              "code-export": "ksmeXw67 actual Chrome packages match EVERY builder file across all28 releases/37 regions/three scaling profiles/two architectures/five caps/private custom-key variant. Build1043modules16assets.",
+              "browser-flow": "Existing dropdown flow preserved; scaling appears only8.2 and stale hidden inputs ignored. Inventory/TCO/migration/VCF unchanged by this subset.",
+              "provider-validation": "wuOI0u67 DISTINCT actual Terraform1.17.2/AWS5.100 init/validate packages ALLvalid/fullreport asserted/zero validation-result reuse. s0ryLwfive native mock modules/22 plans ALLpass from every test.log: exact request-template equality/capacity/account/private public-IP/free-IP/unsupported AZ guards.631 regression tests9suites pass before subsequent Pipes edits; no EMR typecheck diagnostics/older unrelated errors remain.",
+              "procedures": "Preview invokes Terraform output and may use protected remote backend; no AWS CLI/job call. Explicit start verifies exact job shape, owned caller/application/release/architecture/capacity/idle/network, script-bucket public blocks/object key encryption. CLI ignores configured URLs/one total attempt/restores caller settings; preserves idempotent request before start. Actual script content/version is not pinned and metadata does not approve provenance. Acceptance is not completion; reconcile terminal job/log/output, restore/replay and effective permissions separately. No live job/application/auth/data operation.",
+              "cost-inputs": "Selected worker/request bounds are not account quota or spend guarantees. Benchmark actual CPU/memory/disk/duration/autostart/idle/log/network/KMS pricing and workload parallelism; full TCO/inventory sizing/project integration remains open.",
+              "data-boundary": "gjGKmX88 PS5 cases: original22+privateARM8CPU+private8.2performance+ARMcustom-key8.2cost,22each; no AWS executable/job.7eDVPE213 actual botocore1.44.12 exported StartJobRun SERIALIZATIONS, dummy credentials/sockets-DNS blocked; no SDK operation invoked. Job-level lineage disabled8.2 is not global IAM deny. Exact civilian/DoD/State classification/metadata/log/crypto/APL/ATO approval and live endpoint/effective permission checks remain owner acceptance, not inferred from platform."
+            }
+          }
+        ]
+      },
+      "amazon-eventbridge-pipes": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "e9f2c5da6d8076a03db63dec4024ad72e809867caacdb009da4634df8ad02bdd",
+        "rationale": "Bounded stopped SQS-to-published-Lambda pipe and metadata/native/export guards locally qualified. Actual effective key/IAM context, competing-consumer inventory, handler/partial-failure/redrive/data-integrity acceptance, wider regions/sources/targets/filter/enrichment/logging and migration/TCO integration remain open.",
+        "variants": [
+          {
+            "id": "owned-sqs-published-lambda-staged-metadata-guards",
+            "evidence": {
+              "requirements": "December2 primary SQS source, feature availability, GovCloud differences, endpoint/FIPS and pipe KMS context docs checked. GovCloud guide and feature table explicitly say Pipes unavailable despite quota table listing it. Four-US bounded recipe preserved; Canada FIPS endpoint is published but unqualified here. Standard/FIFO source-redrive/encrypted/published sync Lambda contract retained.",
+              "implementation": "Typed saved fields and number guards, canonical UUID/MRK keys, four recipe-region dropdown, no artifacts on findings. Toggle accepts actual UI true/false strings or booleans; array/object flags rejected. Account-restricted FIPS provider alias for ALL native metadata/resources. Strict64KiB unique finite exact19field exported configuration before session; derived owned source/redrive/target/role/pipe checks; regional SigV4/FIPS/no dual/ignored configured URLs/three total read attempts; owned caller ARN and regional exact queue URLs, duplicate/redrive bool rejection.",
+              "input-validation": "Three focused tests pass. HMF8sX163 explicit malformed exported script-main config cases reject before SDK session; valid exact load passes. Initial dynamic fixture selection replaced with explicit invalid type matrix, so rejection set is not inferred from implementation.",
+              "code-export": "UCSF5y20 actual Chrome exports match EVERY builder file, four recipe regions/both encryption modes/standard-FIFO/1-10batch/0-300window/48charname/UUID-MRK/disabled-explicit-running. Build1044modules16assets.",
+              "browser-flow": "First GUI check caught own overly strict boolean guard rejecting UI true/false strings; corrected and full20 rerun passes. Existing dropdowns preserved, unrelated inventory/TCO/migration/VCF untouched.",
+              "provider-validation": "F2Ktnv20 distinct actual Terraform1.17.2/AWS5.100 init/validate packages ALLvalid/fullreport asserted/zero validation-result reuse. w4JO2p8modules/32 actual native plans ALLpass from every test.log across regions/encryption/batching/state/foreign-account/disabled-wrong-key guards. Earlier jrDitD stopped after3modules because Windows denied unlink of shared TF_DATA_DIR executable; runner now isolates data directories per generated module, shared cache retained.632regression9suites/three focused pass before later Scheduler edits; no Pipes typecheck diagnostics/older unrelated remain.",
+              "procedures": "Default STOPPED, explicit reviewed start can poll/delete source messages and invoke application side effects. Inspector does not receive/delete/invoke/start; checks selected keys/Lambda/queue/redrive/visibility/retention and optional stable exact pipe with no filters/transforms/enrichment/logging. Handler must accept Pipes array contract and implement idempotent/partial failure acceptance. Dual documented pipe encryption-context spellings remain exact-ARN scoped, real effective context/key-policy/crypto checks open. Stopping cannot undo acknowledged messages or side effects; preserve queues/reconcile before authorized replay.",
+              "cost-inputs": "Actual source request rate, events/batches, Lambda duration/memory/concurrency, encrypted queue/KMS/DLQ/retention/metrics and network need measured regional rates. No guaranteed savings or complete TCO/project integration claim.",
+              "data-boundary": "R6XBq753 metadata double cases and OOPrqx16 actual exported inspector cases/144 real botocore1.44.12 Stubber reads pass across four FIPS endpoints, dummy credentials/sockets-DNS blocked. No actual AWS/messages/Lambda/pipe start. GetFunctionConfiguration may hold environment metadata in memory, never printed/persisted by inspector. Actual civilian/DoD/State classification/APL/ATO/CMVP/effective IAM/target acceptance and broader sources/enrichment/filter/log variants remain OPEN."
+            }
+          }
+        ]
+      },
+      "amazon-eventbridge-scheduler": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "8c92645f594f1803867575f0c19b716b799f821e48446f19f444caf6f88e1bfb",
+        "rationale": "Bounded disabled published-Lambda calendar/interval/one-time subset and strict input/metadata/native/export guards locally qualified. Actual future-DST/timing, effective policies/crypto, Lambda async/application/recovery acceptance, broader targets/regions/start-end/flexible/delete variants and migration/TCO integration remain open.",
+        "variants": [
+          {
+            "id": "published-lambda-five-schedule-types-six-regions-input-guards",
+            "evidence": {
+              "requirements": "December2 primary schedule types/DST/time zones, exact GROUP SourceArn trust and Scheduler/STS/KMS endpoints reviewed. Actual AWS5.100 schema lacks action_after_completion; preserve no automatic deletion instead of inventing field. Six bounded regions retained; Canada endpoints are separately published, not yet qualified.",
+              "implementation": "Typed saved fields/numbers/UI boolean strings, UUID-MRK key/no artifacts on findings/six-region dropdown/hidden mode values ignored. Strict unique finite8KiB target JSON prevents duplicate and overflow mutation. ALL native metadata/resources through account-restricted FIPS alias. New strict64KiB unique finite exact20field helper config/derived owner-partition-target-group-role-queue checks, bounded rate-cron-at expressions/real installed ZoneInfo validation before session; regional SigV4/FIPS/no dual/ignored URLs/three metadata-read attempts/owned caller and queue URLs. Exact input-string comparison prevents Python true==1 normalization. Requirements boto3==1.44.12/tzdata==2026.6, bundle metadata verified.",
+              "input-validation": "Three focused tests pass. aKOvvN30 valid allregion-type configs/174 explicit malformed actual script-main configs rejected before SDK session; invalid matrix tested once and valid expression/partition branches all30. Earlier full malformed matrix repeated30times timed out60s, reduced redundant repetition before final pass.",
+              "code-export": "pbrXpz36 actual Chrome packages match EVERY builder file: allsix regions/fivetypes/nine timezones/sevenweekdays/three rate units/1-2interval/leapdate/1-28-29-30-31monthdays/retry0-185/age60-86400/enabled-disabled/name48/UUID-MRK. Build1045modules16assets.",
+              "browser-flow": "Existing schedule mode dropdown and conditional fields preserved; explicit enable required, no automatic test invocation or deletion. Separate inventory/TCO/migration/VCF preserved.",
+              "provider-validation": "Ou5tJH36 distinct actual Terraform1.17.2/AWS5.100 init/validate ALLvalid/fullreport asserted/no validation-result reuse. XczyE130modules/90 actual native mock plans verified from EVERY test.log, threepass/zerofail each, across sixregions/fivemodes/exact literal interpolation payload/retries/state/account/key guards.633regression9suites/three focused pass; no Scheduler typecheck diagnostics/older unrelated remain.",
+              "procedures": "Default DISABLED. Review future/ambiguous/nonexistent time zones against installed/service tzdb, sixty-second precision, skipped monthly dates/rate24h semantics, exact target GROUP-scoped trust/key policy/PassRole/role privileges and separate Lambda async retries/failures. Input remains in package/state/metadata; protect authorized data. New14day SSE-SQS delivery DLQ is not selected payload CMK. No automatic invocation/redrive/cleanup; disable future delivery before recovery but cannot undo accepted async application work.",
+              "cost-inputs": "Actual scheduled deliveries/retries/target Lambda duration-memory/downstream effects/KMS/DLQ/monitoring/retention need regional measured rates; no guaranteed savings or complete TCO/project integration claim.",
+              "data-boundary": "3YEbSP36 metadata doubles cover malformed caller/queue URL/input duplicate/bool-number mismatch. WlhYkh60 actual exported inspectors/300 real botocore1.44.12 Stubber metadata reads+60 offline CreateSchedule SERIALIZATIONS across six regions/five modes pass, dummy credentials/sockets-DNS blocked; no write method invoked. Initial hostname test incorrectly required literal fips in Gov STS/SQS; checked exact SDK-resolved Gov endpoints with FIPS config true instead. No runtime crypto/CMVP or civilian/DoD/State/APL/ATO authorization claim; actual timing/effective policies/application acceptance/advanced targets/regions/start-end-flexible-delete variants remain OPEN."
+            }
+          }
+        ]
+      },
+      "taxonomy:fsxforwindowsfileserver": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "ba58ab8be8ccd3d50c716b144d61032bac0a4ba90dc3fc3fec45ab3bca76ac90",
+        "rationale": "Private Windows AD/storage/high-throughput and guarded administration subset locally qualified. Live regional offerings/AD delegation/private routing/effective key and Kerberos permissions/client integrity/failover/restore,12288provider fix/manual SSD IOPS/shared directories/advanced variants and full migration/TCO/authorization acceptance remain open.",
+        "variants": [
+          {
+            "id": "private-windows-ad-storage-high-throughput-bound-administration",
+            "evidence": {
+              "requirements": "December2 primary Windows performance/throughput and CreateFileSystemWindowsConfiguration docs reviewed. Six published high-throughput regions; actual AWS5.100 and6.74 official validators list12228 instead of published12288. Both excluded; no fake provider upgrade or invalid substitute. SINGLE_AZ_2/MULTI_AZ_1, managed/self AD, SSD/HDD defaults retained.",
+              "implementation": "Typed saved inputs/numbers/UUID-MRK/no artifacts on findings; adds4608/6144/9216 options restricted to documented regions. Available DNS VPC/private IPv4 standard-AZ non-Outpost subnets/two free-IP recipe floor and healthy enabled customer symmetric key native guards. Sensitive AD deployment variable retains no default and1-256 provider bound. New administration metadata output and guarded PS5 script bind actual owned ID/ARN/region/type/AVAILABLE/deployment/subnets/directory/endpoint before Kerberos remote command; explicit encryption switch only; CLI ignored endpoint overrides/three metadata read attempts/restored settings.",
+              "input-validation": "Five focused FSx tests pass: typed/no-artifact/hidden input behavior/storage-audit-topology/high tier restrictions across six published regions; no unsupported12228/12288 output. Existing whitespace-only assertion adjusted by preserving script if spacing, no functional failure hidden.",
+              "code-export": "qUegQYeight actual browser exports EVERY file source-exact across managed/self AD/single-multi AZ/SSD-HDD/audit sink/three new high tiers/MRK/minSSD32/retention90/backup23:59. Build1046modules16assets; no actual credential exported.",
+              "browser-flow": "Existing dropdown/AD conditionals preserved; high tiers extend present throughput dropdown. Inventory/TCO/migration/VCF separation unchanged.",
+              "provider-validation": "2DmkpO8 distinct actual Terraform1.17.2/AWS5.100 init/validate ALLvalid/fullreport asserted/no result reuse. XwjzoL11 native mock modules/33 plans ALLlogs threepass/zerofail across all8AD-deployment-storage variants and3new tiers/public subnet/disabled key/output identity.7VwMuZ10 actual validate checks under both5.100/6.74 confirm high tiers and typo accepted/published12288 rejected. Initial constraint was looked for in main instead of shared root file and diagnostic detail instead of summary; test fixed before final pass. Five focused unit/eight PS5 checks pass; no FSx/project/report typecheck diagnostics/older unrelated errors remain. No new633-test regression claim after these changes.",
+              "procedures": "JMu1ny8 generated PS5 administration cases use local Terraform/AWS/Invoke-Command doubles: inspect versus explicit enforcement, foreign caller/identity/unready/directory/subnet/endpoint guards and restored CLI settings. No AWS executable/SMB/domain remote call. Guide documents required metadata permissions/Kerberos/domain host, private network/key checks, actual address/AD delegation/port/client/backup/failover/restore/cutback qualification. Two free IPs is recipe floor, not universal service/maintenance quota; three available standard AZ guard is a conservative account recipe limitation. No live regional offering or effective SMB/AD authorization claim.",
+              "cost-inputs": "Actual Windows availability/region/capacity/throughput/SSD IO/cache-HDD workload/backup/data transfer/AD/license/audit rates require measured sizing and actual quotes. Server throughput is not disk throughput or guaranteed savings; full TCO integration remains open.",
+              "data-boundary": "No actual FSx creation, AD join, password collection, SMB contact/data copy or encryption enforcement. Sensitive AD variable is retained by provider state; approved injection/state handling required. Real civilian/DoD/State classification/APL/ATO/crypto/key/AD/backup/log/retention decisions and actual regional high-tier/application/failover/restore/migration acceptance remain OPEN."
+            }
+          }
+        ]
+      },
+      "amazon-guardduty": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "39e8ff45f8ba97dfe27ddbb6fff0bc7d29c45074527652c72635511838ebb466",
+        "rationale": "Regional detector/five existing protection choices plus bounded runtime/explicit agent/staged legacy transition subset implemented and locally qualified. Actual coverage/platform compatibility/effective policies/organization/other regions/AI/findings delivery and TCO/authorization acceptance remain open.",
+        "variants": [
+          {
+            "id": "runtime-agents-new-existing-legacy-transition",
+            "evidence": {
+              "requirements": "December2 primary DetectorFeatureConfiguration/DetectorAdditionalConfiguration/runtime configuration and legacy migration docs reviewed. API prohibits both runtime feature names in ONE request, not the documented staged overlap. AWS migration guide explicitly requires new runtime enabled FIRST, coverage/settings verified, then legacy EKS runtime disabled. Corrected initial overbroad preflight conflict block before final delivery. Four-US commercial runtime recipe; other regional offerings/AI features not inferred.",
+              "implementation": "Adds RUNTIME_MONITORING to existing protection dropdowns with explicit EKS_ADDON_MANAGEMENT/EC2_AGENT_MANAGEMENT/ECS_FARGATE_AGENT_MANAGEMENT choices. Review placeholder must be resolved for all3; no silent agent defaults. New/existing detector modes emit native additional_configuration; legacy cleanup separate JSON request only after acceptance. Preflight preserves confirmed existing EKS management, reports operator account/region, ignores configured endpoint URLs/three metadata-read attempts/restores settings. Typed saved inputs/no artifacts on findings and hidden frequency ignored for existing mode.",
+              "input-validation": "Four focused tests pass: new/existing runtime/native names/statuses, required explicit agent decisions, invalid saved types/no files, inactive fields. Initial syntax error submitting test-file patch executed nothing; corrected patch and actual tests pass.",
+              "code-export": "8n30dy4 final actual Chrome exports EVERY file source-exact, includes legacy retirement JSON. rfpqs5 previous4 actual validation modules retained byte-identical final Terraform files, asserted by guardduty-package-reconciliation.json. Build1047modules16assets.",
+              "browser-flow": "Existing form/dropdowns extended; new agent choices appear only with runtime enabled; existing hidden frequency no longer blocks valid generation. No automatic detector/agent operations in browser.",
+              "provider-validation": "1pomOm4 distinct actual Terraform1.17.2/AWS5.100 initvalidate ALLvalid/fullreport asserted/no validation-result reuse. js6xQV4 modules/4 native runtime plans ALLlogs pass, covering new/existing/all enabled/all disabled agent settings/exactnames and selected detector. Final guide/preflight/retirement changes do not alter Terraform bytes; no four additional provider runs claimed. No GuardDuty scoped typecheck diagnostics/older unrelated remain. No repeated broad regression matrix.",
+              "procedures": "eQXqCg9 generated PS5 preflight cases pass with local CLI doubles: new/existing/presence/status/metadata failure/valid legacy transition/agent mismatch/restored CLI settings. No AWS executable or detector/agent change. Runtime agent installation requires actual supported OS/kernel/architecture/EKS-ECS prerequisites, network/service roles, selection tags and telemetry/coverage verification. Preserve old managed-agent status for transition; update new runtime first, then coordinate old Terraform/org owner and explicitly apply provided RETIRE-LEGACY-EKS.json after coverage acceptance. No automatic retirement/remediation/uninstall.",
+              "cost-inputs": "Explicit feature/agent plans incur feature/telemetry/compute/network dependencies; AWS defaults can include paid enabled plans. Leaving legacy plan enabled can continue charges. Actual regional rates/trials/coverage quantities and endpoint usage require measured inputs; no promised savings or full TCO acceptance.",
+              "data-boundary": "All activity local generation/native mock plan/preflight doubles/browser exports. No real agents installed, no findings/telemetry read or uploaded, no AWS settings changed. Owner must authorize actual civilian/DoD/State data/agent/runtime/finding/log/network/region/crypto/retention boundary; no ATO/APL/CMVP claim. Organization control, all-region support, AI features, notification/export/coverage/application/effective permission and broader variants remain OPEN."
+            }
+          }
+        ]
+      },
+      "aws-amplify-aws-mobile-sdk-for-android": {
+        "disposition": "not-deployable",
+        "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
+        "source": "https://docs.amplify.aws/gen1/android/start/",
+        "blockedExportEvidence": "December2 service-entry-guidance.ts and add-service-page.ts invalidate old exports and return before mounting a generator for tool guidance. Existing seven focused guidance tests verify these four exact IDs have zero Terraform/Ansible/native resources and retain official provider guidance, while EC2/Lambda/Amplify backend paths remain separate. Build1047/16 passes. No new browser check or actual SDK installation claimed.",
+        "reviewedWiring": "dd0e611ae2f0929af8ee85b0ebb893907064ac390cb6e92f94fab9c5e6d7c6cd"
+      },
+      "aws-amplifyios-aws-mobile-sdk-for-ios": {
+        "disposition": "not-deployable",
+        "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
+        "source": "https://docs.amplify.aws/gen1/swift/start/",
+        "blockedExportEvidence": "December2 service-entry-guidance.ts and add-service-page.ts invalidate old exports and return before mounting a generator for tool guidance. Existing seven focused guidance tests verify these four exact IDs have zero Terraform/Ansible/native resources and retain official provider guidance, while EC2/Lambda/Amplify backend paths remain separate. Build1047/16 passes. No new browser check or actual SDK installation claimed.",
+        "reviewedWiring": "b654e9013b1c9a9cddbe24e3bcbc700a8ba132490a7e3bd70a184c508c237691"
+      },
+      "aws-mobile-sdk-for-unity": {
+        "disposition": "not-deployable",
+        "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
+        "source": "https://docs.aws.amazon.com/mobile/sdkforunity/developerguide/what-is-unity-plugin.html",
+        "blockedExportEvidence": "December2 service-entry-guidance.ts and add-service-page.ts invalidate old exports and return before mounting a generator for tool guidance. Existing seven focused guidance tests verify these four exact IDs have zero Terraform/Ansible/native resources and retain official provider guidance, while EC2/Lambda/Amplify backend paths remain separate. Build1047/16 passes. No new browser check or actual SDK installation claimed.",
+        "reviewedWiring": "db2b73f3b802b85761d4f44eba332248c742ac3d146fa8559e08b25d415259e6"
+      },
+      "aws-cloud-digital-interface-sdk": {
+        "disposition": "not-deployable",
+        "rationale": "Reviewed client SDK entry, not an independently provisioned AWS infrastructure service. Application integration/host/backend deployment is separate; no SDK installation or supported-lifecycle/compliance guarantee inferred.",
+        "source": "https://github.com/aws/aws-cdi-sdk",
+        "blockedExportEvidence": "December2 service-entry-guidance.ts and add-service-page.ts invalidate old exports and return before mounting a generator for tool guidance. Existing seven focused guidance tests verify these four exact IDs have zero Terraform/Ansible/native resources and retain official provider guidance, while EC2/Lambda/Amplify backend paths remain separate. Build1047/16 passes. No new browser check or actual SDK installation claimed.",
+        "reviewedWiring": "8c7f4c0c61eaf9c58825359ca4c46eb88966c4ba54cb5d64bdfce41521b87195"
+      },
+      "aws-account-management": {
+        "disposition": "workflow",
+        "reviewedWiring": "6a845c442da03e9eca00942114cf6de92f2dba1b0b4ad46021caa88a47817de6",
+        "variantCoverage": "",
+        "rationale": "Current-commercial-account opt-in Region enable/disable subset locally qualified; contact, member/Organizations variants and actual boundary/permission/integration acceptance remain open.",
+        "variants": [
+          {
+            "id": "current-account-opt-in-regions",
+            "evidence": {
+              "requirements": "Primary AWS Account Management SDK/manage-acct-regions documentation and official AWS provider5.100 region resource reviewed. Seventeen commercial opt-in Regions only; current-account API omits AccountId. Provider delete is a no-op; no member or Organizations account creation claim.",
+              "implementation": "Guided first account-region setup, explicit Enable/Disable required, current account bound to commercial us-east-1 control plane. Both exact Account names share canonical setup; existing contact/raw forms retained.",
+              "input-validation": "Two focused tests pass, all17 targets and both operations build; bad scalar types/default/other-partition Regions reject without artifacts.",
+              "code-export": "Build1048modules16assets; JgkG1I two actual Chrome packages EVERY file source-exact.",
+              "provider-validation": "P1jN89 two distinct actual AWS5.100 initvalidate results all valid with no validation-result reuse. XEdsQC two native modules/four mock plans all logs2passed0failed. No apply or AWS operation.",
+              "browser-flow": "Canonical and SDK alias first guided forms pass setup/download/edit invalidation in real Chrome.",
+              "procedures": "bPX71F six actual exported Windows PowerShell cases pass using local CLI double: disabled/enabled/wrong account/wrong Region/inflight/CLI failure; ignores configured URLs, bounded attempts, restores settings, no writes. Actual enable/disable permission and asynchronous outcome still require authorized live validation.",
+              "cost-inputs": "Disabling does not delete resources or stop billing; reconcile dependencies/backups/charges first. No fabricated rates, savings or TCO acceptance.",
+              "data-boundary": "All checks local export/provider validation/native mocks/local CLI double. No live AWS account requests or changes. Region availability does not establish residency, civilian/DoD/State authorization or ATO. Organizations/member account/contact variants, actual permissions, broader integration and classification remain open."
+            }
+          }
+        ]
+      },
+      "aws-account": {
+        "disposition": "alias",
+        "aliasOf": "aws-account-management",
+        "reviewedWiring": "e61167c408ab19b72cf31e7a4507d9318117d0abcae7a35ebd1fd54b87e3d342",
+        "rationale": "Official AWS Account.Client SDK is AWS Account Management; opens the same canonical builders, not Organizations account creation. Canonical workflow remains open.",
+        "source": "https://docs.aws.amazon.com/boto3/latest/reference/services/account.html"
+      },
+      "amazon-s3-glacier-deep-archive": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "34da4961df4d151d9acdd4fab2c82fac04c37969e578f3127764a486e0704109",
+        "rationale": "S3 storage-class feature workflow routed to existing S3 lifecycle builder with Deep Archive preset. Not a standalone Glacier vault deployment or alias of the entire S3 product. Underlying S3 broader variants/authorization/TCO remain open.",
+        "source": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html",
+        "variants": [
+          {
+            "id": "s3-lifecycle-feature-route-direct-deferred-region",
+            "evidence": {
+              "requirements": "December2 primary AWS S3 storage-class guide confirms DEEP_ARCHIVE is an S3 object class; archived objects remain in S3 and cannot be accessed through original Glacier service. Restore/duration/retrieval tradeoffs remain workload decisions.",
+              "implementation": "Shared ServiceEntryGuidance feature setup descriptor links canonical amazon-simple-storage-service/aws_service_s3 with transition_class=DEEP_ARCHIVE. Related setup button reuses existing generator; preserved region/account context and deferred region intent. Preset applies on initial setup, no duplicated infrastructure or automatic upload.",
+              "input-validation": "Eight existing/feature guidance tests pass; actual destination/blueprint exists, built class exact DEEP_ARCHIVE and no aws_glacier_vault. Feature still zero own Terraform/Ansible/native forms; original vault eligibility not inherited. Initial UI edit delimiter and test build-name typing corrected before final build/checks.",
+              "code-export": "Ay9N9J2 actual Chrome S3 exports source-exact for direct us-east-1 and deferred us-gov-west-1 setup. Both assert class before filling fields, generated class and edit invalidation. Build1049/16.",
+              "browser-flow": "Hoynqd full shared runtime/reference/alias/lifecycle/standalone navigation regression passes ONCE because product routing changed. New --from-entry selects just feature exports; two focused export checks do not repeat40S3fixtures. Default routing checks remain available. Existing UI schema and module separation retained.",
+              "provider-validation": "No new Terraform recipe or HCL mutation: expected output compared to actual existing S3 builder. Prior canonical S3 evidence udRhRi44actual provider validations/6FsiBa12modules13nativeplans covers storage classes and independent restrictions. No new native/provider/live archive test claimed. Scoped final TS no guidance/add-service diagnostics, older unrelated errors remain.",
+              "procedures": "Feature opens existing private-bucket lifecycle/encryption/versioning/retention form and its setup/implementation package. User must choose actual bucket/timing, validate object eligibility, account and approved boundary, upload/transition/restore/verify separately. No original-vault new-customer restriction applied. Current route creates a NEW configured bucket; changes to existing bucket require its managed state/import and review. User-facing guidance now explicitly says this route creates a new bucket; existing buckets require their owned lifecycle configuration. Preset and destination unchanged.",
+              "cost-inputs": "Guidance names minimum storage-duration/retrieval charges and restore latency. No invented archival rates, whole-estate archival rightsizing or guaranteed savings; no TCO profile overwritten.",
+              "data-boundary": "Local source generation/browser only; no object transferred/restored/deleted and no bucket created. Actual classification/privacy/residency/encryption/records retention and agency authorization remain owner-approved. General S3/DeepArchive offering not ATO/APL evidence."
+            }
+          }
+        ]
+      },
+      "aws-fargate": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "46653751de76996ef622f3bd2685a2ac8269e9561a03ef2605e7f036a3ffc157",
+        "rationale": "Fargate compute feature routes to actual existing ECS application/service or EKS Fargate profile setup. No independent invented Fargate resource or whole-product alias. Underlying ECS/EKS full variants/authorization/TCO and offering qualification remain open.",
+        "source": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+        "variants": [
+          {
+            "id": "ecs-app-existing-task-eks-profile-region-aware-routes",
+            "evidence": {
+              "requirements": "Primary ECS Fargate/EKS Fargate/GovCloud EKS docs reviewed; GovCloud supports ECS Fargate but not EKS Fargate. IMPORTANT corrected initial China exclusion after directly checking AWS China launch/current FAQ: EKS Fargate IS supported in Beijing/Ningxia. Earlier search excerpt referred to Nitro Sandboxes, not Fargate. Final guard excludes ONLY us-gov prefixes. Official China source https://www.amazonaws.cn/en/new/2022/amazon-fargate-elastic-kubernetes-available/ .",
+              "implementation": "Existing feature entry now Workflow dropdown: new ECS app, existing ECS task revision, or EKS raw Fargate profile. Blank selection requires explicit choice. Shared guidance setups preserve intended blueprint/region; region change resets selection. Known unsupported Gov EKS choice removed; ECS remains. withAwsRegionAvailability hooks existing eligibility pipeline and blocks emitted Terraform/native EKS profile build for selected Gov region, preserves lazy schema and reads declared region instead of stale seeded fields. Other managed-node EKS forms untouched. Exclusions not universal offering proof.",
+              "input-validation": "27 focused guidance/eligibility/regional tests pass: raw/native/groups reject Gov profile without calling builder; China paths retained; lazy loading and p.region-vs-unused-aws_region precedence; old lifecycle gates preserved. Earlier wrong China tests/guard superseded by final Gov-only checks before recording.",
+              "code-export": "No new HCL/deployment implementation: selected workflows reuse existing ECS/app/EKS profile builders. Build1050modules16assets. Three raw/native constructors remain their original interfaces. No fake independent Fargate form or upload.",
+              "browser-flow": "Final3HKuM3 actual Chrome8 route cases: US3/Gov2/China3, correct destination/blueprint/region and loaded fields, blank-selection/open-button/stale-export protection; selecting EKS then changing US-to-Gov clears unsupported choice. Previous WyJTz4seven-case run contained wrong China exclusion and is superseded. Navigation-only0packages; no code-export or live offering proof claimed for these8cases.",
+              "provider-validation": "No new provider/native run: no HCL mutation by feature route; underlying ECS/app prior gZsfVH validations/6+6 native plans retained, raw EKS profile navigation only. Scoped final typecheck no changed guidance/region/eligibility/add-service diagnostics; older unrelated ArchPad/vendor/VCF errors remain. No provider account, actual regional capacity or Windows/platform availability acceptance claimed.",
+              "procedures": "Selected ECS app/service packages provide setup/implementation; EKS profile uses actual raw schema fields for existing cluster/subnets/pod execution role/selectors, workload pod resources must be configured in its manifest. EKS requires private subnets, supported pod features/roles/network/health and matching selectors. Profile creation is not pod migration/deployment. Existing source docs describe no EKS Fargate Spot/GPU/DaemonSets/EBS, owner must verify applicable workload restrictions.",
+              "cost-inputs": "Fargate routes do not provision extra servers, infer savings or rewrite rates. Actual task/pod CPU-memory-duration/platform, architecture/storage/network/LB/logging/cluster and continued resources require workload quantities and approved regional prices. No new TCO integration claim.",
+              "data-boundary": "Only local navigation and stub-builder unit tests; no AWS cluster/task/profile created or real metadata uploaded/read. No Gov EKS provisioning generated by guarded selected-region routes. Region/service availability not civilian/DoD/State authorization, ATO/APL/CMVP evidence. Full underlying workflows and integration remain open."
+            }
+          }
+        ]
+      },
+      "aws-artifact": {
+        "disposition": "workflow",
+        "rationale": "Partial Artifact metadata/catalog, exact-version terms and reviewed PDF retrieval, plus bounded read-only customer-agreement visibility implemented. Remaining partition/regional requirements require separate qualification; no automatic account/org agreement mutation.",
+        "reviewedWiring": "237bda7adecdebb520ff9ab57265555b8c55e91e44b12f2205986d3d2dc6f8e6",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Qualify other supported partitions/regions and operational entitlement separately; current metadata recipe is commercial us-east-1 only."
+        ],
+        "variants": [
+          {
+            "id": "commercial-us-east-1-report-catalog-or-exact-version-metadata",
+            "evidence": {
+              "requirements": "Official Artifact ListReports/GetReportMetadata and Service Authorization Reference reviewed December2. Catalog100perpage/max20pages with incomplete marker, exact report ID/version, owner identity and metadata retention scope; document/terms/agreement operations excluded explicitly.",
+              "implementation": "src/cloud/aws-artifact-service.ts; src/cloud/aws-artifact-files.ts; catalog wiring. AWS SDK reader only, no fake Terraform module.",
+              "input-validation": "2focused builder tests reject malformed owner/region/approval/operation/numerics/non-scalars with no files; inactive fields ignored. ActualSDK23cases A1arB5 test strict configuration, duplicate/nonfinite JSON, no-session-before-approval, exact report response, ownership, bounded/repeated-token pagination and conflict handling.",
+              "code-export": "ActualChrome y8kji4:2catalog/metadata ZIPs compare EVERY source artifact, manifest account/region, conditional fields, approval rejection and SDK-only implementation procedure. Earlier AtwM1B superseded only by added cost-guide paragraph; executable reader unchanged.",
+              "provider-validation": "Not applicable: this variant emits no Terraform/CloudFormation infrastructure. Actual boto3/botocore1.44.12 SDK model/Stubber A1arB5 validates real method/parameter/response shapes and pinned constructor configuration with DNS/sockets blocked/dummy credentials. No provider init/validate or live API run claimed.",
+              "browser-flow": "tools/check-artifact-flow.mjs y8kji4;2exact-source exports pass. tools/check-service-entry-guidance.mjs aws-cloudshell passes. Build1053modules/16assets.",
+              "procedures": "SERVICE-SETUP.md: reviewed temporary identity/permissions, dependency installation, explicit --approve-metadata-retention/new-directory command, incomplete catalog/observation reconciliation, retention and separate approved document terms/download steps. SDK-only IMPLEMENTATION.md no longer issues nonexistent Terraform commands.",
+              "cost-inputs": "Setup explicitly states no infrastructure provisioned or price/savings inferred. Actual operator/network/evidence storage costs and supplier terms belong in separate TCO; no invented price.",
+              "data-boundary": "Metadata-only retention approval/config and operator flag before SDK session; account/partition verified before Artifact reads, explicit us-east-1 TLS/SigV4 endpoints ignore configured URLs, one-attempt bounded reads/exclusive local report. No inventory upload/report PDF/download token/agreement action; no GovCloud/FIPS/classified/ATO claim."
+            }
+          },
+          {
+            "id": "commercial-us-east-1-two-stage-reviewed-report-pdf-four-approved-us-s3-signing-regions",
+            "evidence": {
+              "requirements": "Official GetTermForReport/GetReport/downloading reports primary sources reviewed December2. Separate terms capture then explicit reviewed hash/account/retention confirmation for one exact report version, PDF-only, approved S3 signing region and configured1..100MiB size cap.",
+              "implementation": "src/cloud/aws-artifact-download-service.ts; src/cloud/aws-artifact-download-files.ts; shared READ-REPORTS.py exact-version identity reader; catalog has separate metadata and document workflows.",
+              "input-validation": "2download builder tests pass across4document regions, malformed inputs nofiles.29SDK/transport cases RYiAW6 pass: changed fresh terms reference/unpublished report/accessdenied, receipt config/age/hash/localbytes/version guards before sessions, URL scheme/host/credentials/region/duplicatekey/fragment rejection, no redirects, PDF/size/Content-Length guards and inactive CLI flag rejection.",
+              "code-export": "ActualChrome vgAD68 FOUR source-exact ZIP exports (catalog, exactversion metadata, documentUS1/documentWest2), each distinct preserved filename, every source file compared. HDjTft earlier4comparison run retained2DOWNLOADs under one tempfilename; vgAD68 supersedes that evidence storage issue.",
+              "provider-validation": "No Terraform/CFN resources: provider init/validate not applicable. Real boto3/botocore1.44.12 Stubber RYiAW6 validates actual GetReportMetadata/GetTermForReport/GetReport request and response shapes, TLS/SigV4/pinned-client construction; synthetic HTTP transport and networkblocked/dummyidentity. No vendor report or terms acceptance performed.",
+              "browser-flow": "tools/check-artifact-flow.mjs vgAD68 FOUR exports pass conditionalcontrols/separate documentRegion/account/APIregion/approval rejection/no fakeTerraform guide.17focused tests pass; build1055modules/16assets; completed full scoped TS no changed production/test diagnostics, older unrelated remain.",
+              "procedures": "Exported SERVICE-SETUP.md gives two explicit commands, authorized manual review, reviewed SHA256/account confirmation,1hour localreceipt freshness (not AWS lifetime claim), shared-RDM-independent evidence retention, PDF attachments, protected tokenreceipt and failure/partialdirectory recovery. SDK-only delivery guidance links real procedures.",
+              "cost-inputs": "No cloud resources or fabricated charges/savings. Guide requires actual operator/network/evidence storage and supplier terms as separateTCO inputs.",
+              "data-boundary": "Separate explicit document-region approval, config-bound localreceipt, localPDF hash+operatorconfirmedhash+account before SDK; fresh servermetadata termsreference check beforeGetReport. HTTPS commercial S3 SigV4 signing-region/host bound, no redirects/environmentproxy, cappedPDF transport, presigned URLs absentfromreceipts/console, tokens onlyprotectedlocaltermsreceipt. No account/orgagreement API; no Gov/FIPS/classified/ATO claim."
+            }
+          },
+          {
+            "id": "commercial-us-east-1-calling-identity-customer-agreement-visibility",
+            "evidence": {
+              "requirements": "Official ListCustomerAgreements/CustomerAgreementSummary and managing-agreements primary sources reviewedDecember2; SDK1.44.12 includes actual ListCustomerAgreements. Read agreements applicable to calling identity, preserve inherited orgowner/state/terms references, no cross-account or all-member coverage inference.",
+              "implementation": "Existing aws_service_artifact_reports Metadata operation dropdown adds AGREEMENTS; shared READ-REPORTS.py uses bounded ListCustomerAgreements and separate AGREEMENT-METADATA.json output. No invented acceptance API, permissions grant or Terraform resource.",
+              "input-validation": "Builder active/inactive field guards and report/metadata predicates retained;31realSDKmodel cases znEnjD pass including account/inherited-org/empty/duplicate/partial/conflicting/missing-ID/unknown-state agreement results, approval/config/pagination/report/error guards. Foreign management owner is preserved rather than falsely rejected or relabelled.",
+              "code-export": "ActualChrome jBQWHD FIVE distinct preserved ZIPs compare every source file: reportcatalog/exactmetadata/agreements and2documentregion packages. Manifest/conditionalfields/approval rejection/no fakeTerraform instructions pass.",
+              "provider-validation": "No infrastructure resources, Terraform/CFN provider validation not applicable. Real boto3/botocore1.44.12 SDK model/Stubber31metadata+agreements znEnjD and29document transport ym0asN pass with networkblocked/dummy credentials; no live API or legal action.",
+              "browser-flow": "tools/check-artifact-flow.mjs jBQWHD5source-exactexports;17focusedtests/build1055-16; completedfullTS no changed artifact/delivery/catalog/guidance production or newtest diagnostics (older unrelated catalogtest/ArchPad/VCF diagnostics remain).",
+              "procedures": "Metadata guide documents calling-identity scope, completeness, activecount, inherited management ownership, no offline/historical/fullmembership coverage; separately authorized account/org console decisions, owner evidence, offline agreements and membership reconciliation. Reportterms remain separate.",
+              "cost-inputs": "No provisioned infra or synthetic production rate; retain actual operator/network/metadata-storage costs and supplier terms in separateTCO.",
+              "data-boundary": "Same exact owner/partition-before-Artifact-read/config+operator metadata approval/pinnedTLS-SigV4/endpoints/oneattempt/size+pagecaps/exclusive output controls. Agreement metadata may be governed; retained only under approved boundary; no accept/terminate/reactivate/Organizations trust calls."
+            }
+          }
+        ]
+      },
+      "amazon-silk": {
+        "disposition": "not-deployable",
+        "rationale": "Amazon Silk is an end-user browser on compatible Amazon devices, not independently provisionable customer AWS infrastructure. Entry now guides approved device/browser compatibility and actual application hosting. No browser backend or website stack is invented.",
+        "source": "https://docs.aws.amazon.com/silk/latest/developerguide/what-is-silk.html",
+        "reviewedWiring": "3aebff5c9c0b6af38f391718693a64a356953bcc20b5da7a72c2f49400ca054d",
+        "evidence": "Official primary product documentation reviewed December2;11guidance tests pass; actual targeted Chrome check-service-entry-guidance.mjs amazon-silk aws-countdown verifies exact message/provider URL, absence of fake resource and disabled export. Build1055/16. No installation, support contact/subscription or cloud deployment."
+      },
+      "aws-countdown": {
+        "disposition": "not-deployable",
+        "rationale": "Countdown is a support engagement offering for migrations/critical events. Contract, plan eligibility, event scope, runbooks/escalations and actual support fees require the authorized owner; this catalog reference does not deploy infrastructure, subscribe, open cases or promise an engagement.",
+        "source": "https://aws.amazon.com/premiumsupport/aws-countdown/",
+        "reviewedWiring": "5e971b3180a9e41fa0649dbdc7402841c61679e71e726420137b51905d8b45e7",
+        "evidence": "Official primary product documentation reviewed December2;11guidance tests pass; actual targeted Chrome check-service-entry-guidance.mjs amazon-silk aws-countdown verifies exact message/provider URL, absence of fake resource and disabled export. Build1055/16. No installation, support contact/subscription or cloud deployment."
+      },
+      "aws-cloudshell": {
+        "disposition": "not-deployable",
+        "rationale": "Official CloudShell FAQ explicitly says console use with no supported programmatic API; boto3/botocore1.44.12 service list has no cloudshell client. Console VPC environment creation is documented separately (name/VPC/subnet/up to5securitygroups), not an invented public SDK/TF stack. Entry provides identity/region/VPC/network/storage/data handling and actual console setup steps.",
+        "source": "https://aws.amazon.com/cloudshell/faqs/",
+        "reviewedWiring": "699359475c563ecc3a2ade0e2ce83fcd1103031fe772bc15a178b15e8cf3c13a",
+        "evidence": "Primary documentation checkedDecember2;12guidance tests pass; actual targetedChrome check-service-entry-guidance.mjs aws-cloudshell apache-mxnet-on-aws aws-app2container verifies exact text/providerURL/no fake resource/disabled export. Build1055-16. Existing SageMaker hosting remains wired; no shell/host/conversion/model/cloud operations run."
+      },
+      "apache-mxnet-on-aws": {
+        "disposition": "not-deployable",
+        "rationale": "MXNet is a framework/library, retired by Apache September2023 and archived February2024, not an independently provisionable AWS service. Entry explicitly calls for reviewed code/model migration, validation and approved maintained hosting; it does not retire or suppress unrelated EC2/SageMaker capabilities.",
+        "source": "https://attic.apache.org/projects/mxnet.html",
+        "reviewedWiring": "9b75615ba1bef1dc628e4c3758683dc4b596b05f1e296a0c942c3ebbd412c95b",
+        "evidence": "Primary documentation checkedDecember2;12guidance tests pass; actual targetedChrome check-service-entry-guidance.mjs aws-cloudshell apache-mxnet-on-aws aws-app2container verifies exact text/providerURL/no fake resource/disabled export. Build1055-16. Existing SageMaker hosting remains wired; no shell/host/conversion/model/cloud operations run."
+      },
+      "aws-app2container": {
+        "disposition": "not-deployable",
+        "rationale": "App2Container is source-host analysis/containerization tooling, not an independent customer AWS control-plane resource. Entry routes the process to authorized tool use and the actual compatible ECS/EKS/AppRunner hosting workflow, with source/image/secret/artifact review and separate real hosting costs. The toolkit does not claim to have executed conversion or generated every application deployment.",
+        "source": "https://docs.aws.amazon.com/app2container/latest/UserGuide/what-is-a2c.html",
+        "reviewedWiring": "c924f67fb3f42ea0b5453daa6bbbb3374e097b63b58bad2ad7302db9d773929f",
+        "evidence": "Primary documentation checkedDecember2;12guidance tests pass; actual targetedChrome check-service-entry-guidance.mjs aws-cloudshell apache-mxnet-on-aws aws-app2container verifies exact text/providerURL/no fake resource/disabled export. Build1055-16. Existing SageMaker hosting remains wired; no shell/host/conversion/model/cloud operations run."
+      },
+      "aws-control-catalog": {
+        "disposition": "workflow",
+        "rationale": "Actual read-only Control Catalog discovery, filters, mappings and exact details implemented for six public SDK operations. No control enablement, workload assessment or authorization. Regional/partition qualification remains separate.",
+        "reviewedWiring": "b4f7730b91d6ecae725373b84483f42c3282c890979af7ffbf0594d716141cf8",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Qualify additional API regions/partitions/FIPS where supported; current reviewed execution is commercial us-east-1."
+        ],
+        "variants": [
+          {
+            "id": "commercial-us-east-1-six-catalog-read-operations-and-supported-filters",
+            "evidence": {
+              "requirements": "Official Control Catalog API/GetControl/ListControlMappings/parent-filter docs and actual SDK1.44.12 shape reviewedDec2-3:6read operations, exact parent/control/common/mapping-type filters, GLOBAL/REGIONAL scope and alias semantics; not ControlTower governedRegions or workloadcompliance.",
+              "implementation": "src/cloud/aws-controlcatalog-service.ts/files.ts; actual catalog builder aws_service_controlcatalog_read. Strict active inputs/config, explicit retained evidence, exact owner/partition, pinnedTLS-SigV4, bounded reads/response/output, canonicalmetadata, pagination/resume and no writes.",
+              "input-validation": "2focused units plus31actual SDK model/Stubber cases M2QVo7 pass:all6operations, exact filters/mappingtypes, aliases/scopes, pagination/resume/full-prefix markers, dedup/conflict and identity/approval/JSON guards. Hidden stale fields ignored.",
+              "code-export": "ActualChrome u3e0sK SIX distinct source-exact ZIPs, one peroperation; every sourcefile/account/APIregion (overrides other page seed)/conditionalfields/invalidactive+approval guards. Separate project-onlyZ2C3Vb preserves allsource+exactIMPLEMENTATION/manifest under001-aws with correct SDK-aware rootREADME.",
+              "provider-validation": "No Terraform/CFN resources; provider init/validate not applicable. Actual boto3/botocore1.44.12 SDK model/Stubber M2QVo7 validates live-model request/response shapes and pinned constructors with sockets/DNSblocked/dummyidentity. No live API or enabledcontrol.",
+              "browser-flow": "tools/check-controlcatalog-flow.mjs6exportsu3e0sK +1separateprojectZ2C3Vb; reusablecheck-sdk-service-flow.mjs singlecase+project+invalidpages veJsWI qualified once (not relabelled6rerun). Latestbuild1059-16 and completed parallel-aws-typecheck.log no changedpathdiagnostics, older unrelatedremain.",
+              "procedures": "SERVICE-SETUP.md covers selected IAMaction, installation/explicitretentionflag/newoutput command, actualquery/record IDs, exactduplicates vs differentmappings, partial/resumedcatalog distinction, alias confirmation, GLOBAL/REGIONAL limitations, manualagencybaseline/authority/evidence review, retry/recovery/retention. SDK-onlydelivery and projectrootREADME now identify actualexecution.",
+              "cost-inputs": "No infrastructure provisioned or inventedprice/savings; operator/network/evidencestorage and actualcontrol-enforcement costs remain separateTCO inputs.",
+              "data-boundary": "Account/commercialpartition checked before catalogreads, config+operator retentionapproval beforeSDKsession, pinnedregionalTLS/SigV4/no configuredURLs/onereadattempt/caps/exclusiveoutput. No inventory/classification payload upload, controlenforcement/ATO/FIPS/DoDIN/CDM/DoS approval claims or internalpolicy invention."
+            }
+          }
+        ]
+      },
+      "aws-directory-service-data": {
+        "disposition": "workflow",
+        "rationale": "Actual read-only inventory of existing eligible owned Managed Microsoft AD users, groups and local-realm membership implemented. It does not create/enable/modify directory identities or perform identity migration. Other directory/realm/partition variants remain separate.",
+        "reviewedWiring": "550a6feb45a572197386b003f8ed5a7a46fc77d5d12329e571730f304e26d6a9",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Reconcile separately supported shared/trusted-realm/hybrid directory and other partition/FIPS variants; current read workflow deliberately requires owned Active MicrosoftAD, primary region and Enabled data access."
+        ],
+        "variants": [
+          {
+            "id": "four-us-commercial-regions-owned-primary-enabled-microsoftad-four-local-realm-reads",
+            "evidence": {
+              "requirements": "Primary DirectoryService region/admin/DataAccess and DirectoryServiceData APIs verifiedDec3. USERS/GROUPS/MEMBERS/GROUPS_FOR_MEMBER; actual DS DescribeDirectories +DescribeDirectoryDataAccess eligibility, own ActiveMicrosoftAD, primary-if-multiregion and Enabled dataaccess, localRealm/MemberRealm, no fakeeligibilityproperties.",
+              "implementation": "src/cloud/aws-directory-data-service.ts/files.ts; aws_service_directory_data_read catalogwiring; boundedread-onlySDKconfig/package, noTerraformresource or directoryenablement.",
+              "input-validation": "2focused units and35real boto3/botocore1.44.12 Stubber cases3suVHt pass acrossactual4reads/regions/owner/foreignDirectory/realm/primary/dataaccess/status/pagination/SIDdedup/conflict/approval/JSONguards. Exact SAM names reject whitespace ratherthan changing identity.",
+              "code-export": "Reusable targeted SDKharness qUaEhv FOUR preservedsourceexact ZIPs, fourops/4USregions; everyartifact+exactIMPLEMENTATION/account/APIregion overridesdifferentpageSeed. ONEprojectpreservessourcefiles and SDKguide; ONEapprovalinvalidation, no broadmatrixrepeat.",
+              "provider-validation": "NoTerraform/CFNresources; providerinit/validate notapplicable. ActualSDKmodel/Stubber35cases3suVHt with networkblocked/dummyidentity verifies DS+DSData method/parameter/response models and pinnedregionalclients. No livedirectorydataread.",
+              "browser-flow": "tools/check-sdk-service-flow.mjs --cases tools/fixtures/directory-data-sdk-flows.json qUaEhv4exports+1project+1approval; build1059-16, rootcombinedreaderunits4pass and completedscopedTS no changedDirectoryData/catalog/UIpaths.",
+              "procedures": "SERVICE-SETUP.md givesexistingIAMpermissions, explicitretentioncommand, eligibility/status/realmboundary checks, resultcompleteness/notbackup, localSID/name/membership provenance and separateowner-approved migration/login/rollback verification. No userpasswords or membershipwrites.",
+              "cost-inputs": "Existing directory/operator/network/evidencestorage actualcosts remain separateTCO; no newdirectoryprice/savings assumption.",
+              "data-boundary": "Directorynames/SIDs/grouprelations treatedassensitivedata underowner/agency/classification/retentionapproval beforeSDK; exactaccount/directory/localrealm checks, HTTPS/SigV4/ignoredURLoverrides/oneattempt/caps/exclusiveoutputs. No trustedrealm enumeration, identitywrites, datauploadotherService, Gov/FIPS/classified/ATO claim."
+            }
+          }
+        ]
+      },
+      "aws-infrastructure-composer": {
+        "disposition": "not-deployable",
+        "rationale": "Same visual-template authoring tool after Oct4,2024 rename. Standalone console closednewcustomersOct29,2026/endsDec7,2026; AWS Toolkit forVSCode authoring continues. Guidance preserves reviewedCloudFormation/SAM templates and actual deploymentworkflow; no falsewholetoolretirement or inventedresource.",
+        "source": "https://docs.aws.amazon.com/infrastructure-composer/latest/dg/infrastructure-composer-end-of-support.html",
+        "reviewedWiring": "1ddd9c50847de362f450242a94b4bbd3f9aebf9a7ec01edded7bfc8f312b362e",
+        "evidence": "Primaryrename+lifecycle docs verifiedbyagentDec3;13focusedguidancetests and actualtargetedChrome bothentries pass; build1057/16then1059/16. No editorinstall/templateapply/cloudoperation."
+      },
+      "taxonomy:applicationcomposer": {
+        "disposition": "not-deployable",
+        "rationale": "Same visual-template authoring tool after Oct4,2024 rename. Standalone console closednewcustomersOct29,2026/endsDec7,2026; AWS Toolkit forVSCode authoring continues. Guidance preserves reviewedCloudFormation/SAM templates and actual deploymentworkflow; no falsewholetoolretirement or inventedresource.",
+        "source": "https://docs.aws.amazon.com/infrastructure-composer/latest/dg/infrastructure-composer-end-of-support.html",
+        "reviewedWiring": "79fc1a7a94074a816a9d019f89cd8c08b94a42eb4248a73fa6cd8c6ae32ac571",
+        "evidence": "Primaryrename+lifecycle docs verifiedbyagentDec3;13focusedguidancetests and actualtargetedChrome bothentries pass; build1057/16then1059/16. No editorinstall/templateapply/cloudoperation."
+      },
+      "aws-iot-device-defender": {
+        "disposition": "workflow",
+        "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
+        "reviewedWiring": "f0bff4d531377b76701bc663e82df250518e1bde4b97f47a5721cbd7eef88b69",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Qualify audit setting/notification/role ownership and required audit/mitigation scenarios; native routing alone is not full audit deployment or mitigation readiness.",
+          "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants.",
+          "Complete applicable local native-template/provider semantic qualification beyond registry schema/source-exact export; no live validation or deployment is recorded."
+        ],
+        "variants": [
+          {
+            "id": "existing-native-audit-three-and-eligible-detect-three-resource-routing",
+            "evidence": {
+              "requirements": "Existing native forms now correctly exposed under DeviceDefender:AccountAuditConfiguration/ScheduledAudit/MitigationAction (Audit) and SecurityProfile/CustomMetric/Dimension (Detect). Detect-only new-customer restriction2026-08-31 from official availability notice; Audit stays available. Pre-existing SecurityProfile gate extended to Detect-only metric/dimension types, not duplicated.",
+              "implementation": "src/cloud/add-service-catalog.ts; existing native forms reused, no new CFN resource implementation. Defender resource-specific eligibility in aws-service-availability.ts preserves original SecurityProfile/attachment guards and leaves Audit independent.",
+              "input-validation": "18focused routing+existing eligibility tests pass in .work/tmp/iot-product-routing-tests.log. Existing vendor native schemas/guarded builder validation retained; no unrelated product suppression.",
+              "code-export": "ActualChrome QbswKi8preserved source-exact native ZIPs across Audit3/Detect3/Job+Template2. Each generated file matches existing source builder, manifest account/region/resource checked, Retain policies preserved; audit AccountId/RoleArn exact.",
+              "provider-validation": "",
+              "browser-flow": "tools/check-iot-product-flow.mjs QbswKi8exports and6unapprovedDetect generation rejections (Defender+IoTCore), Audit3 noDetectflag, originalIoTCore retainsall8. HeadlesslocalChrome only, no AWS/device calls. Build1059/16.",
+              "procedures": "Native generated setup instructions and new product descriptions retain owner review: audit settings/IAM/notification/mitigation effects versus job targets/document/rollout/abort/retry. Full service runbooks remain explicitly open.",
+              "cost-inputs": "No new production price or savings assumed; actual telemetry/audit/mitigation/job/device/network charges require the separate reviewed service TCO inputs.",
+              "data-boundary": "Audit remains available without Detect attestation; Detect guards apply only exact affected resources. Account/region/role literal metadata preserved in templates; no telemetry read, device commands, mitigation execution or live resources. Classification/authorization are not established by native export."
+            }
+          }
+        ]
+      },
+      "aws-iot-device-management": {
+        "disposition": "workflow",
+        "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
+        "reviewedWiring": "13698c75ab3c8e5307ede9accd183418726fa3f4ded6a10ba4f0a1df12bf6531",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Qualify approved targets/job-document permissions, rollout/abort/retry/timeouts and device execution/rollback/status procedures.",
+          "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage."
+        ],
+        "variants": [
+          {
+            "id": "existing-native-job-and-jobtemplate-routing",
+            "evidence": {
+              "requirements": "Existing native Job/JobTemplate forms now exposed under DeviceManagement while retained under IoTCore; no whole-product alias, device command or customresource invention.",
+              "implementation": "src/cloud/add-service-catalog.ts; existing native forms reused, no new CFN resource implementation. Defender resource-specific eligibility in aws-service-availability.ts preserves original SecurityProfile/attachment guards and leaves Audit independent.",
+              "input-validation": "18focused routing+existing eligibility tests pass in .work/tmp/iot-product-routing-tests.log. Existing vendor native schemas/guarded builder validation retained; no unrelated product suppression.",
+              "code-export": "ActualChrome QbswKi8preserved source-exact native ZIPs across Audit3/Detect3/Job+Template2. Each generated file matches existing source builder, manifest account/region/resource checked, Retain policies preserved; audit AccountId/RoleArn exact.",
+              "provider-validation": "",
+              "browser-flow": "tools/check-iot-product-flow.mjs QbswKi8exports and6unapprovedDetect generation rejections (Defender+IoTCore), Audit3 noDetectflag, originalIoTCore retainsall8. HeadlesslocalChrome only, no AWS/device calls. Build1059/16.",
+              "procedures": "Native generated setup instructions and new product descriptions retain owner review: audit settings/IAM/notification/mitigation effects versus job targets/document/rollout/abort/retry. Full service runbooks remain explicitly open.",
+              "cost-inputs": "No new production price or savings assumed; actual telemetry/audit/mitigation/job/device/network charges require the separate reviewed service TCO inputs.",
+              "data-boundary": "Audit remains available without Detect attestation; Detect guards apply only exact affected resources. Account/region/role literal metadata preserved in templates; no telemetry read, device commands, mitigation execution or live resources. Classification/authorization are not established by native export."
+            }
           }
         ]
       }
@@ -3157,8 +3755,72 @@
       },
       "plan-procedures-code-report": {
         "state": "partial-open",
-        "updated": "2026-12-01",
-        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion. EKS owner propagation now follows the cluster-role account, which its Terraform caller precondition enforces; STANDARD admin may be cross-account. Eight focused EKS/placement tests and pzIo4w34GUI/4project checks pass, RYEBqx34provider modules and EyCajO16mock plans pass. This remains partial; complete cross-service estate/report integration is not closed."
+        "updated": "2026-12-02",
+        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion. EKS owner propagation now follows the cluster-role account, which its Terraform caller precondition enforces; STANDARD admin may be cross-account. Eight focused EKS/placement tests and pzIo4w34GUI/4project checks pass, RYEBqx34provider modules and EyCajO16mock plans pass. This remains partial; complete cross-service estate/report integration is not closed. December2 user-facing delivery: combined project plan Markdown/HTML with workload routing/method/wave, selected target sizing/regions, per-wave reports, upstream decision/design/wave/part findings and exact included procedure/code index. Direct Reports HTML and ZIP downloads reuse same assembly; README removes unqualified apply claim. nlsybd actual Chrome HTML/ZIP download and every indexed code/procedure/report link pass, with existing synthetic RVTools-to-waves/execution flow. Focused19 UI tests/build1045-16 pass. No cloud operations. This fixes report delivery, not all AWS service/authorization/TCO integration gates. December2 shared AWS IMPLEMENTATION.md now links every actual included setup guide/procedure/build-config artifact before generic deployment steps; names/path URLs escaped and no execution claim. Five focused wiring/placement tests and actual Chrome vYCdBO account canonical+alias packages verify exported setup/preflight/main links, generated Region and project download. Build1049/16. No Terraform change or extra provider run. Full integration remains open. December2 ECS export owner now derives only from cluster ARN whose account the generated Terraform caller precondition enforces. Header conflict rejected via shared placement guard; freeform reference retained. Twelve focused ECS/placement tests and ak538k11 actual Chrome source-exact exports verify owner123456789012 including GovCloud/default/LB/zero/autoscaling fixtures. Build1049/16. Project/implementation use the same resolver; no separate new project/conflict browser case claimed, no HCL change or extra native/provider run. Integration still partial-open."
+      },
+      "region-and-platform-routing": {
+        "state": "partial-open",
+        "updated": "2026-12-02",
+        "evidence": "AWS service package manifest, IMPLEMENTATION.md and service-project Region/environment now follow the active generated blueprint Region, not the original page seed. Only declared blueprint input IDs are considered, so stale injected aws_region cannot override an edited raw p.region/r.region. Stack and other provider behavior retained. Seven focused placement/account tests pass; actual Chrome RJK1gs verifies canonical and Account SDK alias exports plus service-project download, including header af-south-1/form eu-south-1 with manifest/instructions/project all eu-south-1. Build1049/16; final scoped typecheck has no placement/account/add-service diagnostics; older unrelated errors remain. Account provider bytes previously validated P1jN89 unchanged; no extra provider runs claimed. Full region/platform/service offering, site, migration and authorization routing remains OPEN."
+      },
+      "inventory-to-sizing": {
+        "state": "partial-open",
+        "updated": "2026-12-02",
+        "evidence": "Stable scoped VM UUID, falling back to managed-object ID, now flows through planner workloads, inferred databases, affinity links and tracker reconciliation. Reordered same-name VMs and renames retain row IDs/edited cells, duplicate UUIDs merge once, distinct sources do not bind by name. Legacy unique identities upgrade; ambiguous old identities block refresh visibly and persist in saved plans; unrelated imports do not clear conflicts. Executable migration package parts and quota script are withheld on identity errors, while plan/report exports remain reviewable.143focused intake/UI/tracker checks pass;11identity checks rerun with persistence/unrelated-intake assertions pass, including3000-row same-name refresh. ActualChromeQmzeXv waves/execution/Reports ZIP/index flow passes; build1051modules/16assets. Completed full typecheck retains older unrelated errors; changed production paths have no diagnostics. Original workbook/parser/TCO/VCF unchanged except pure inventory identity helper; no cloud operation. Additional synthetic XLSX-to-AWS checks December2: independently known running totals6vCPU/24GiB/300GiB versus all14/56/700, templates excluded, repeated import unchanged, actual AWS design m7i.large/xlarge and generated compute HCL retain correct instance/disks. Shared1024GiB raw LUN across2VMs costs capacity once(1324GiB total) and remains an explicit migration exception rather than duplicate EBS.2flow checks pass. ActualChrome complete cost-page import/scope/reimport/reset check passes; actualChromeRDGwJZ AWS gp3/EC2/portfolio exact costing/import/persistence/CSV checks pass. All observations synthetic/local; no current vendor quote or AWS provisioning. Cluster scope defect fixed: duplicate cluster names now have vCenter-qualified dropdown values; saved aggregate names remain explicitly labelled, missing saved scope cannot silently become the whole estate, folder host/cluster scoping uses vCenter identity.146focused checks/32suites and build1051/16 pass. Actual Sources browser check-inventory-scope-flow.mjs passes both vCenter-specific Replace imports, saved aggregate labelling and vanished-scope reselection. Initial completed scoped TS check no changed scope production diagnostics; latest UI missing-scope patch built/browser-tested, no newer TS claim. Final Replace-mode correction: duplicate modern sourceUid entries deduplicate once in Replace as in Merge, with inferred DB host relinked. Existing unresolved identity errors survive additional conflict batches.146focused checks pass; final build1051/16 and completed full TypeScript check no changed production diagnostics (older unrelated diagnostics remain).",
+        "remainingWork": [
+          "Confirm multi-platform/large-estate scope and target sizing approval workflow, including unresolved shared-RDM destination design. AWS synthetic quantity propagation and unchanged source importer evidence are recorded; do not repeat those matrices."
+        ]
+      }
+    },
+    "serviceProgress": {
+      "aws-cloudshell": {
+        "state": "locally-verified-access",
+        "updated": "2026-12-02",
+        "evidence": "Prior open question resolved by official FAQ: no supported public programmatic API. Console/VPC setup/permissions/network/storage guidance and actual targetedbrowser checks complete for this access entry; no private API reverse engineering.",
+        "remainingWork": []
+      },
+      "aws-artifact": {
+        "state": "partial-open",
+        "updated": "2026-12-02",
+        "evidence": "Catalog/exactmetadata, stagedterms+reviewedPDF, and real customeragreement read-only visibility implemented; latest31metadataSDK znEnjD/29documentSDK ym0asN/fiveactualsourceexactChrome jBQWHD/17focusedtests/build1055-16/scopedTSclean. No liveAWS/vendorPDF/legaloperation.",
+        "remainingWork": [
+          "Qualify other supported partitions/regions and operational entitlement separately; current metadata recipe is commercial us-east-1 only."
+        ]
+      },
+      "aws-control-catalog": {
+        "state": "partial-open",
+        "updated": "2026-12-03",
+        "evidence": "Actual read-only Control Catalog discovery, filters, mappings and exact details implemented for six public SDK operations. No control enablement, workload assessment or authorization. Regional/partition qualification remains separate.",
+        "remainingWork": [
+          "Qualify additional API regions/partitions/FIPS where supported; current reviewed execution is commercial us-east-1."
+        ]
+      },
+      "aws-directory-service-data": {
+        "state": "partial-open",
+        "updated": "2026-12-03",
+        "evidence": "Actual read-only inventory of existing eligible owned Managed Microsoft AD users, groups and local-realm membership implemented. It does not create/enable/modify directory identities or perform identity migration. Other directory/realm/partition variants remain separate.",
+        "remainingWork": [
+          "Reconcile separately supported shared/trusted-realm/hybrid directory and other partition/FIPS variants; current read workflow deliberately requires owned Active MicrosoftAD, primary region and Enabled data access."
+        ]
+      },
+      "aws-iot-device-defender": {
+        "state": "partial-open",
+        "updated": "2026-12-03",
+        "evidence": "18focused checks;8actual source-exact native exports QbswKi;6Detect rejection checks; no AWS/device operations. Provider/backend qualification not claimed.",
+        "remainingWork": [
+          "Qualify audit setting/notification/role ownership and required audit/mitigation scenarios; native routing alone is not full audit deployment or mitigation readiness.",
+          "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants.",
+          "Complete applicable local native-template/provider semantic qualification beyond registry schema/source-exact export; no live validation or deployment is recorded."
+        ]
+      },
+      "aws-iot-device-management": {
+        "state": "partial-open",
+        "updated": "2026-12-03",
+        "evidence": "18focused checks;8actual source-exact native exports QbswKi;6Detect rejection checks; no AWS/device operations. Provider/backend qualification not claimed.",
+        "remainingWork": [
+          "Qualify approved targets/job-document permissions, rollout/abort/retry/timeouts and device execution/rollback/status procedures.",
+          "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage."
+        ]
       }
     }
   },

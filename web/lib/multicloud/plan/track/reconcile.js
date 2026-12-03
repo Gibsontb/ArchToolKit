@@ -10,36 +10,38 @@
  * | `track.reconcile.new-vm` | a workload VM in the estate that is not in the plan (suggests Add to plan) |
  * | `track.reconcile.hosts-free` | a host with no VMs whose planned VMs were all decommissioned (suggests a DecomRecord host entry) |
  *
- * A workload is matched to a VM by its `sourceKey` (vCenter and name), then by
- * name, case-insensitive. Only estate-sourced workloads (with a `sourceKey`,
- * or `origin` vSphere / unset and `source: 'estate'`) are expected in the
- * inventory. Each finding's `path` is the item id (the VM or host name for the
+ * A workload uses its UUID/managed-object identity when present. Legacy scoped
+ * names and unsourced display names match only when unambiguous; a missing
+ * modern identity never falls back to another VM with the same name. Explicit
+ * non-vSphere origins are excluded. Each finding's `path` is the item id (the VM or host name for the
  * last two).
  */
 
                                                          
 import { currentEstate } from '../../../kit/estate-store.js';
-import { isWorkload, scopedKey,                                  } from '../../../vmware/inventory.js';
+import { isWorkload, scopedKey,inventoryVmSourceUid,                                  } from '../../../vmware/inventory.js';
 import { ITEM_STATE_RANK } from '../options.js';
                                                            
 
 /** Reconcile against `inventory`, or the estate the page has loaded (`currentEstate()`); [] when there is neither. */
 export function reconcileEstate(tracker         , plan      , inventory                        = currentEstate()?.inventory)            {
   if (!inventory) return [];
-  const byKey = new Map                     ();
-  const byName = new Map                     ();
+  const byKey = new Map                               ();
+  const byName = new Map                               ();
+  const byUid = new Map                               ();
   for (const vm of inventory.vms) {
     if (!isWorkload(vm)) continue;
-    byKey.set(scopedKey(vm.vcenter, vm.name).toLowerCase(), vm);
-    if (!byName.has(vm.name.toLowerCase())) byName.set(vm.name.toLowerCase(), vm);
+    const key=scopedKey(vm.vcenter,vm.name),name=vm.name.toLowerCase(),uid=inventoryVmSourceUid(vm);
+    byKey.set(key,byKey.has(key)?undefined:vm);byName.set(name,byName.has(name)?undefined:vm);if(uid)byUid.set(uid,byUid.has(uid)?undefined:vm);
   }
   const find = (w          )                          =>
-    (w.sourceKey ? byKey.get(w.sourceKey.toLowerCase()) : undefined) ?? byName.get(w.name.toLowerCase());
-  const fromEstate = (w          )          => !!w.sourceKey || (w.source === 'estate' && (!w.origin || w.origin === 'vsphere'));
+    w.sourceUid?byUid.get(w.sourceUid):w.sourceKey?byKey.get(w.sourceKey):byName.get(w.name.toLowerCase());
+  const fromEstate = (w          )          => (!w.origin||w.origin==='vsphere')&&(!!w.sourceUid||!!w.sourceKey||w.source==='estate');
 
   const out            = [];
   const matched = new Set             ();
   for (const w of plan.workloads) {
+    if(!fromEstate(w))continue;
     const vm = find(w);
     if (vm) matched.add(vm);
     const s = tracker.items[w.id];

@@ -12,12 +12,14 @@ for(const name of ['INSPECT.py','PIPE-CONFIG.json'])writeFileSync(join(work,name
 writeFileSync(join(work,'harness.py'),String.raw`import contextlib, copy, io, json, pathlib, runpy, sys, types
 root=pathlib.Path(__file__).resolve().parent; original=json.loads((root/'PIPE-CONFIG.json').read_text())
 class Config:
-    def __init__(self,retries,use_fips_endpoint): assert retries==dict(total_max_attempts=1,mode='standard') and use_fips_endpoint is True
+    def __init__(self,retries,use_fips_endpoint,**kwargs):
+        assert retries==dict(total_max_attempts=3,mode='standard') and use_fips_endpoint is True
+        assert kwargs==dict(region_name=config['region'],signature_version='v4',use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True)
 class Session:
     def __init__(self,region_name): assert region_name==config['region']
     def client(self,name,config):
         assert name in ['sts','kms','lambda','sqs','pipes'] and isinstance(config,Config); return self
-    def get_caller_identity(self): return {'Account':'000000000000' if scenario=='account' else config['account']}
+    def get_caller_identity(self): return {'Account':'000000000000' if scenario=='account' else config['account'],'Arn':'bad' if scenario=='caller-malformed' else 'arn:aws:sts::234567890123:assumed-role/operator/session' if scenario=='caller-foreign' else 'arn:aws:sts::123456789012:assumed-role/operator/session'}
     def describe_key(self,**kwargs):
         assert kwargs['KeyId'] in [config['kms'],config['queueKey'],'alias/queue']
         arn=config['queueKey'] if kwargs['KeyId']=='alias/queue' else kwargs['KeyId']
@@ -34,7 +36,7 @@ class Session:
         return value
     def get_queue_url(self,**kwargs):
         assert kwargs['QueueName'] in [config['queueName'],config['dlqName']] and kwargs['QueueOwnerAWSAccountId']==config['account']
-        return {'QueueUrl':'https://sqs.us-east-1.amazonaws.com/'+config['account']+'/'+kwargs['QueueName']}
+        return {'QueueUrl':'https://unapproved.invalid/queue' if scenario=='queue-url-host' else 'https://sqs.us-east-1.amazonaws.com/234567890123/'+kwargs['QueueName'] if scenario=='queue-url-owner' else 'https://sqs.us-east-1.amazonaws.com/'+config['account']+'/'+kwargs['QueueName']}
     def get_queue_attributes(self,**kwargs):
         assert set(kwargs['AttributeNames'])==set(['QueueArn','FifoQueue','VisibilityTimeout','MessageRetentionPeriod','RedrivePolicy','SqsManagedSseEnabled','KmsMasterKeyId'])
         dead=kwargs['QueueUrl'].endswith('/'+config['dlqName'])
@@ -46,6 +48,8 @@ class Session:
         if scenario=='dlq-retention' and dead: value['MessageRetentionPeriod']='60'
         if scenario=='dlq-arn' and dead: value['QueueArn']='other'
         if scenario=='sse-with-kms' and not dead: value['KmsMasterKeyId']='alias/queue'
+        if scenario=='redrive-duplicate' and not dead: value['RedrivePolicy']='{"deadLetterTargetArn":"'+config['dlq']+'","maxReceiveCount":1,"maxReceiveCount":5}'
+        if scenario=='redrive-bool' and not dead: value['RedrivePolicy']=json.dumps({'deadLetterTargetArn':config['dlq'],'maxReceiveCount':True})
         return {'Attributes':value}
     def describe_pipe(self,**kwargs):
         assert kwargs==dict(Name=config['name']) and scenario!='preflight'
@@ -67,6 +71,7 @@ sdk=types.ModuleType('boto3'); sdk.Session=Session; sys.modules['boto3']=sdk
 botocore=types.ModuleType('botocore'); botocore.__path__=[]; sys.modules['botocore']=botocore
 module=types.ModuleType('botocore.config'); module.Config=Config; sys.modules['botocore.config']=module
 scenarios=['preflight','check','empty-defaults','account','key-arn','key-disabled','key-spec','key-usage','service-key','function-arn','function-version','function-state','function-update','function-timeout','queue-arn','queue-type','queue-unencrypted','visibility','redrive-absent','redrive-wrong','redrive-count','redrive-json','source-retention','dlq-retention','dlq-arn','sse-with-kms','pipe-arn','pipe-source','pipe-target','pipe-role','pipe-key','desired-state','current-state','enrichment','batch','window','filter','alternate-source','async','transform','log-level','log-data','log-destination','kms-valid','queue-key','fifo-valid','running-valid']
+scenarios+=['caller-malformed','caller-foreign','queue-url-host','queue-url-owner','redrive-duplicate','redrive-bool']
 for scenario in scenarios:
     config=copy.deepcopy(original)
     if scenario in ['kms-valid','queue-key']: config['encryption']='KMS'; config['queueKey']=config['kms'][:-1]+'d'

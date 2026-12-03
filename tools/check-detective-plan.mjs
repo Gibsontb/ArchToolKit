@@ -16,11 +16,13 @@ writeFileSync(join(work,'graph.tftest.hcl'),`mock_provider "aws" {
 mock_provider "aws" {
  alias = "investigation"
  override_during = plan
+ mock_data "aws_caller_identity" { defaults = { account_id = "${account}" } }
  mock_resource "aws_detective_graph" { defaults = { graph_arn = "${arn}" } }
 }
 mock_provider "aws" {
  alias = "wrong_owner"
  override_during = plan
+ mock_data "aws_caller_identity" { defaults = { account_id = "${account}" } }
  mock_resource "aws_detective_graph" { defaults = { graph_arn = "${arn.replace(account,'000000000000')}" } }
 }
 run "owned_graph_output" {

@@ -30,6 +30,20 @@ test('EKS export owner follows the caller-bound cluster role, not a cross-accoun
  assert.equal(resolve('aws',values,'234567890123','aws_service_eks').conflict,true);
  assert.equal(resolve('aws',{...values,cluster_role:'var.cluster_role'},'declared-owner','aws_service_eks').account,'declared-owner');
 });
+
+test('ECS owner follows the caller-bound cluster account and rejects a conflicting placement account',()=>{
+ const values={cluster:'arn:aws-us-gov:ecs:us-gov-west-1:123456789012:cluster/production',account:'999999999999'};
+ assert.equal(resolve('aws',values,'','aws_service_ecs').account,'123456789012');
+ assert.equal(resolve('aws',values,'agency-site','aws_service_ecs').reference,'agency-site');
+ assert.equal(resolve('aws',values,'210987654321','aws_service_ecs').conflict,true);
+ assert.equal(resolve('aws',{cluster:'var.cluster'},'declared-owner','aws_service_ecs').account,'declared-owner');
+});
+
+test('new ECS application owner follows the caller-bound execution role',()=>{
+ const values={execution_role:'arn:aws:iam::123456789012:role/application/Execution',task_role:'arn:aws:iam::123456789012:role/Application'};
+ assert.equal(resolve('aws',values,'','aws_service_ecs_application').account,'123456789012');
+ assert.equal(resolve('aws',values,'210987654321','aws_service_ecs_application').conflict,true);
+});
 test('App Runner owner uses only references bound to its deployment caller',()=>{
  const image='123456789012.dkr.ecr.us-east-1.amazonaws.com/application:release';
  assert.equal(resolve('aws',{repository:'ECR',image,account:'999999999999'},'','aws_service_apprunner').account,'123456789012');
@@ -37,4 +51,11 @@ test('App Runner owner uses only references bound to its deployment caller',()=>
  assert.equal(resolve('aws',{repository:'ECR_PUBLIC',role:'arn:aws:iam::123456789012:role/AppRuntime'},'','aws_service_apprunner').account,'123456789012');
  assert.equal(resolve('aws',{repository:'ECR_PUBLIC',connector:'arn:aws:apprunner:us-east-1:123456789012:vpcconnector/application/1/id'},'','aws_service_apprunner').account,'123456789012');
  assert.equal(resolve('aws',{repository:'ECR_PUBLIC',image:'public.ecr.aws/example/application:release',account:'999999999999'},'declared-owner','aws_service_apprunner').account,'declared-owner','Public images without owned references do not establish a caller account');
+});
+
+test('guided Cases placement retains its approved account and ignores hidden raw-mode fields',()=>{
+ const values={cases_setup:'NEW_DOMAIN_EXISTING_INSTANCE',cases_account:'123456789012'};
+ assert.deepEqual(resolve('aws',values,'','cfn:AWS::Cases::Domain'),{account:'123456789012',reference:'',conflict:false});
+ assert.equal(resolve('aws',values,'999999999999','cfn:AWS::Cases::Domain').conflict,true);
+ assert.equal(resolve('aws',{...values,cases_setup:'RAW'},'999999999999','cfn:AWS::Cases::Domain').account,'999999999999');
 });

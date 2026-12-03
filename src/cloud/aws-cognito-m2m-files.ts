@@ -1,6 +1,6 @@
 /** Explicit, one-shot client-credentials probe. Generation makes no requests. */
 export function cognitoMachineProbe(expected: {region:string;partition:string;endpoint:string;name:string;scopes:string[]}) {
-return 'EXPECTED = ' + JSON.stringify(expected) + '\n' + String.raw`import argparse,base64,json,re,subprocess,sys,urllib.error,urllib.parse,urllib.request
+return 'EXPECTED = ' + JSON.stringify(expected) + '\n' + String.raw`import argparse,base64,json,math,re,subprocess,sys,urllib.error,urllib.parse,urllib.request
 
 def read_json(raw):
     if isinstance(raw,str): raw=raw.encode('utf-8')
@@ -12,7 +12,11 @@ def read_json(raw):
             result[key]=value
         return result
     def invalid(value): raise ValueError('Nonfinite JSON')
-    return json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=invalid)
+    def finite(value):
+        number=float(value)
+        if not math.isfinite(number): raise ValueError('Nonfinite JSON number')
+        return number
+    return json.loads(raw.decode('utf-8'),object_pairs_hook=unique,parse_constant=invalid,parse_float=finite)
 
 def validate(config):
     if not isinstance(config,dict) or set(config)!={'account','region','client_id','secret_arn','token_endpoint','issuer','scopes'}: raise ValueError('Unexpected configuration fields')

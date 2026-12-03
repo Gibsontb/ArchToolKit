@@ -24,3 +24,13 @@ test('Scheduler rejects ambiguous target identities, dates, time zones and hidde
   assert.equal(JSON.parse(blueprint.build({...values,interval:2,unit:'minutes'}).files['SCHEDULE-CONFIG.json']!).expression,'rate(2 minutes)');
   const gov={...values,aws_region:'us-gov-west-1',target:values.target.replace('arn:aws:','arn:aws-us-gov:').replace('us-east-1','us-gov-west-1'),kms:values.kms.replace('arn:aws:','arn:aws-us-gov:').replace('us-east-1','us-gov-west-1')};assert.deepEqual(blueprint.build(gov).findings,[]);
 });
+test('Scheduler preserves exact finite payloads and rejects malformed saved values without artifacts',()=>{
+  for(const payload of ['{"x":1,"x":2}','{"x":1e309}','{"x":NaN}','{"x":"'+'a'.repeat(8192)+'"}']){
+    const r=blueprint.build({...values,payload});assert.ok(r.findings.some(f=>f.path==='payload'));assert.deepEqual(r.files,{});
+  }
+  for(const [key,value]of Object.entries({name:['nightly'],target:{value:values.target},interval:true,attempts:null,enabled:['true'],payload:{x:1}})){
+    const r=blueprint.build({...values,[key]:value});assert.ok(r.findings.some(f=>f.path===key),key);assert.deepEqual(r.files,{},key);
+  }
+  assert.deepEqual(blueprint.build({...values,mode:'RATE',timestamp:{stale:true},weekday:['stale'],hour:false} as never).findings,[]);
+  for(const enabled of ['true','false'])assert.deepEqual(blueprint.build({...values,enabled,payload:'{"x":0,"unicode":"é"}'}).findings,[]);
+});

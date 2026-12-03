@@ -9,6 +9,7 @@ import {awsCloudFormation} from '../editor/profiles/aws.js';
                                            
 import {withGameLiftStreamsSetup} from './aws-gameliftstreams-native.js';
 import {withEventsV2Setup} from './aws-eventsv2-native.js';
+import {withConnectCasesSetup} from './aws-connect-cases-service.js';
 function field(name       ,spec        ,required        )               {
  const code=typeof spec==='string'?spec:spec[0];const choices=typeof spec==='string'?undefined:spec[1];
  return {id:name,label:name+(required?' *':''),control:choices?'select':code==='b'?'select':code==='n'||code==='i'?'number':code.startsWith('a:')||code.startsWith('o:')||code==='j'?'textarea':'text',
@@ -32,5 +33,5 @@ export function awsCloudFormationBuild(type       )                    {
  findings.push(...(awsCloudFormation.validate?.(template)??[]));
  return {files:{'template.json':JSON.stringify(template,null,2)+'\n'},findings};}
  };
- return type.startsWith('AWS::GameLiftStreams::')?withGameLiftStreamsSetup(blueprint,type):type.startsWith('AWS::EventsV2::')?withEventsV2Setup(blueprint,type):CHIME_MESSAGING_TYPES.includes(type)?withChimeMessagingSetup(blueprint,type):type==='AWS::AgentRegistry::Registry'?withAgentRegistrySetup(blueprint):type==='AWS::AgentRegistry::RegistryRecord'?withAgentRegistryRecordSetup(blueprint):type==='AWS::AgentRegistry::Publisher'?withAgentRegistryPublisherSetup(blueprint):blueprint;
+ return type==='AWS::Cases::Domain'?withConnectCasesSetup(blueprint):type.startsWith('AWS::GameLiftStreams::')?withGameLiftStreamsSetup(blueprint,type):type.startsWith('AWS::EventsV2::')?withEventsV2Setup(blueprint,type):CHIME_MESSAGING_TYPES.includes(type)?withChimeMessagingSetup(blueprint,type):type==='AWS::AgentRegistry::Registry'?withAgentRegistrySetup(blueprint):type==='AWS::AgentRegistry::RegistryRecord'?withAgentRegistryRecordSetup(blueprint):type==='AWS::AgentRegistry::Publisher'?withAgentRegistryPublisherSetup(blueprint):blueprint;
 }

@@ -43,7 +43,24 @@ try {
  for(const item of mail){assert.equal(item.path,'saas-exchange');assert.equal(item.script,'paths/m365/exchange.ps1');assert.ok(item.wave>0);assert.equal(item.wave,sourceMail.find(source=>source.id===item.id).wave);}
  assert.equal(await zip.text('migration/execute/paths/m365/exchange.ps1'),fixture.kit.files['paths/m365/exchange.ps1']);
  assert.equal(zip.names.filter(name=>name.startsWith('migration/execute/paths/m365/batches/')&&name.includes('exch-')).length,2);
+ await page.goto('https://archtoolkit.test/app/multicloud.html#reports');
+ const planDownload=page.waitForEvent('download');await page.locator('[data-control=report-migration-plan]').click();
+ const planFile=path.join(out,'migration-project-plan.html');await(await planDownload).saveAs(planFile);
+ assert.ok((await readFile(planFile,'utf8')).includes('Target infrastructure'));
+ const projectDownload=page.waitForEvent('download');await page.locator('[data-control=report-migration-project]').click();
+ const projectFile=path.join(out,'migration-project.zip');await(await projectDownload).saveAs(projectFile);
+ const project=await openZip(new Uint8Array(await readFile(projectFile)));
+ const reportPath=project.names.find(name=>name.endsWith('/reports/migration-project-plan.md'));assert.ok(reportPath,'Project plan missing');
+ const prefix=reportPath.slice(0,-'reports/migration-project-plan.md'.length),report=await project.text(reportPath);
+ assert.ok(report.includes('## Target infrastructure'));assert.ok(report.includes('## Workload migration decisions'));
+ const index=JSON.parse(await project.text(prefix+'reports/generated-code-index.json'));assert.equal(index.executionStatus,'not-executed');
+ assert.ok(index.code.some(name=>name.endsWith('.tf')));assert.ok(index.code.some(name=>name.startsWith('migration/execute/')));
+ assert.ok(project.names.includes(prefix+'reports/migration-project-plan.html'));
+ for(const name of index.procedures)assert.ok(project.names.includes(prefix+name),'Procedure missing: '+name);
+ for(const name of index.code)assert.ok(project.names.includes(prefix+name),'Indexed file missing: '+name);
+ for(const match of report.matchAll(/\]\(\.\.\/([^\n)]+)\)/g))assert.ok(project.names.includes(prefix+decodeURI(match[1])),'Broken report link: '+match[1]);
  assert.deepEqual(errors,[]);
  console.log('PASS: actual migration waves pane shows the scheduled Mail group; actual execution settings downloads a two-mailbox SaaS kit with positive wave assignments and the exact M365 script. No mailbox/cloud operation runs.');
  console.log('Saved synthetic execution kit to '+out);
+ console.log('PASS: Reports pane downloads the migration project with decisions, target infrastructure, waves and code; every indexed file and report code link exists. No cloud operation runs.');
 } finally {await browser.close();}

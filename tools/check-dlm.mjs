@@ -21,7 +21,7 @@ class Config:
 class Session:
  def __init__(self,**kw): assert kw=={'region_name':c['region']}
  def client(self,name,**kw): assert name in ['sts','ec2','kms','iam','dlm'];return self
- def get_caller_identity(self): return {'Account':data['account']}
+ def get_caller_identity(self): return {'Account':data['account'],'Arn':'arn:aws:sts::'+data['account']+':assumed-role/reader/session'}
  def describe_volumes(self,**kw):
   calls.append(('volumes',kw));assert kw['Filters']==[{'Name':'tag:'+c['tagKey'],'Values':[c['tagValue']]}] and kw['MaxResults']==500
   if scenario=='pagination': return {'Volumes':data['volumes'][1:] if kw.get('NextToken') else data['volumes'][:1],**({} if kw.get('NextToken') else {'NextToken':'page-two'})}

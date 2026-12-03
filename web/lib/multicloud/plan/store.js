@@ -22,6 +22,7 @@
  */
 
 import { open, run } from '../../kit/idb.js';
+                                                    
 import { openEnvelope, stripSecrets, SETTINGS_KINDS,                       } from '../../kit/settings-file.js';
 import { isRecord,           } from '../../editor/doc.js';
 import {
@@ -429,6 +430,7 @@ export function planFromEnvelope(value      )                                   
     designOverrides: rec(v.designOverrides)                                      ,
     waveSettings: { ...DEFAULT_WAVE_SETTINGS, ...(w                                            ), freezes: arr(w.freezes) },
     ...(isRecord(v.intake) ? { intake: v.intake                                           } : {}),
+    ...(Array.isArray(v.intakeFindings)?{intakeFindings:arr         (v.intakeFindings)}:{}),
     ...(isRecord(v.generate) ? { generate: v.generate                                             } : {}),
     mode,
     appPlans: arr(v.appPlans),

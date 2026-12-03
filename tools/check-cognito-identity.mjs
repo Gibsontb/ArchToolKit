@@ -23,7 +23,7 @@ class Config:
 class Session:
  def __init__(self,**kw):assert kw=={'region_name':c['region']}
  def client(self,name,**kw):assert name in ['sts','cognito-idp','cognito-identity','s3','kms','iam'];return self
- def get_caller_identity(self):return {'Account':data['account']}
+ def get_caller_identity(self):return {'Account':data['account'],'Arn':'arn:aws:sts::'+data['account']+':assumed-role/reader/session'}
  def describe_user_pool(self,**kw):assert kw=={'UserPoolId':c['userPool']};return {'UserPool':data['user']}
  def list_user_pool_clients(self,**kw):
   assert kw['UserPoolId']==c['userPool'] and kw['MaxResults']==60
@@ -120,7 +120,7 @@ class FederationSession:
   federation_calls.append('sts')
   if scenario=='sts-error':raise ValueError('SYNTHETIC-SECRET')
   return {'Account':c['account'],'Arn':'arn:aws:sts::'+c['account']+':assumed-role/'+('wrong-role' if scenario=='wrong-role' else c['roleName'])+'/synthetic-session'}
-def fake_run(command,**kw):assert command==[sys.executable,str(root/'INSPECT.py'),'--identity-pool',pool] and kw=={'capture_output':True,'text':True};return types.SimpleNamespace(returncode=1 if scenario=='metadata-failed' else 0,stdout='SYNTHETIC-CHILD-DETAIL',stderr='SYNTHETIC-SECRET')
+def fake_run(command,**kw):assert command==[sys.executable,str(root/'INSPECT.py'),'--identity-pool',pool] and kw=={'capture_output':True,'text':True,'timeout':300};return types.SimpleNamespace(returncode=1 if scenario=='metadata-failed' else 0,stdout='SYNTHETIC-CHILD-DETAIL',stderr='SYNTHETIC-SECRET')
 subprocess.run=fake_run;sys.modules['boto3']=types.SimpleNamespace(Session=FederationSession)
 federation_cases=['success','no-confirm','metadata-failed','bad-token','access-token','wrong-client','wrong-issuer','expired-token','future-token','wrong-identity','credential-identity','credential-error','expired-credentials','wrong-role','sts-error']
 for scenario in federation_cases:

@@ -8,9 +8,9 @@
       "liveDeployment": "not-run-or-not-recorded",
       "counts": {
         "catalogEntries": 702,
-        "reviewed": 219,
-        "locallyVerified": 103,
-        "open": 599,
+        "reviewed": 249,
+        "locallyVerified": 114,
+        "open": 588,
         "integrationOpen": 7
       },
       "scopeErrors": [],
@@ -813,7 +813,7 @@
           "category": "Security, Identity, and Compliance",
           "disposition": "workflow",
           "currentWiring": "7f7c0b73b26c238d2bae1a62acf488f0cfa12f56540ac07982e338d67c3fb4b9",
-          "variants": 1,
+          "variants": 2,
           "open": [
             "variant-coverage-review"
           ],
@@ -824,11 +824,11 @@
           "id": "amazon-cognito-identity",
           "name": "Amazon Cognito Identity",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "47ca5c377df0e31027ba3e40c869d7b85ccad37d2b8d11b7fbe83db6aefa6186",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1007,11 +1007,11 @@
           "id": "amazon-data-firehose",
           "name": "Amazon Data Firehose",
           "category": "Analytics",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "6cf16ff7b61ed70af3cd11905cc73f6f89d08550e7b06fad1d4c05985ed64c52",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1020,11 +1020,11 @@
           "id": "amazon-data-lifecycle-manager",
           "name": "Amazon Data Lifecycle Manager",
           "category": "management-governance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "17f77a2347e8f9a3a5e783c85c361e0398971b04cb1673a752bacb5bb89f1809",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1059,11 +1059,11 @@
           "id": "amazon-detective",
           "name": "Amazon Detective",
           "category": "Security, Identity, and Compliance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "795e332e65b421641f92744c5dbdb0067e8270fa33334ea8979cbe82d34ca2c2",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1098,11 +1098,11 @@
           "id": "amazon-documentdb-with-mongodb-compatibility",
           "name": "Amazon DocumentDB (with MongoDB compatibility)",
           "category": "Databases",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "72ef3b4ebf051862d83127d435b2a1ef2a5cddd79d07b96293a87e6cd980f9c2",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1202,7 +1202,7 @@
           "category": "Compute",
           "disposition": "workflow",
           "currentWiring": "05ca9b73583d57f40c67e1591b68850da8da92e385a013c30c816da9940ca414",
-          "variants": 2,
+          "variants": 3,
           "open": [
             "variant-coverage-review"
           ],
@@ -1241,7 +1241,7 @@
           "category": "Containers",
           "disposition": "workflow",
           "currentWiring": "ffddd4a1438dc2b14fdd49ea2d3b7b41e1e3454b290de6ba207d4a56a39a5acc",
-          "variants": 1,
+          "variants": 4,
           "open": [
             "variant-coverage-review"
           ],
@@ -1340,11 +1340,11 @@
           "id": "amazon-emr",
           "name": "Amazon EMR",
           "category": "Analytics",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "19edab2d00903dc91d8bb70598a160b75569ded0c13e69749e65516b97510702",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1379,11 +1379,11 @@
           "id": "amazon-eventbridge-pipes",
           "name": "Amazon EventBridge Pipes",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "e9f2c5da6d8076a03db63dec4024ad72e809867caacdb009da4634df8ad02bdd",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1392,11 +1392,11 @@
           "id": "amazon-eventbridge-scheduler",
           "name": "Amazon EventBridge Scheduler",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "8c92645f594f1803867575f0c19b716b799f821e48446f19f444caf6f88e1bfb",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1554,11 +1554,11 @@
           "id": "amazon-guardduty",
           "name": "Amazon GuardDuty",
           "category": "Security, Identity, and Compliance",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "39e8ff45f8ba97dfe27ddbb6fff0bc7d29c45074527652c72635511838ebb466",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2616,11 +2616,11 @@
           "id": "amazon-s3-glacier-deep-archive",
           "name": "Amazon S3 Glacier Deep Archive",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "5b8f74083f189e670f2390d7ccc60b8db9bf1f075c8ab9f688408d8c88407dc3",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "34da4961df4d151d9acdd4fab2c82fac04c37969e578f3127764a486e0704109",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2771,13 +2771,11 @@
           "id": "amazon-silk",
           "name": "Amazon Silk",
           "category": "developer-tools",
-          "disposition": "unreviewed",
-          "currentWiring": "b3451cd91be77d0c669fbadc2e31199f58f7d8718732a4507007a2bc4c253ed4",
+          "disposition": "not-deployable",
+          "currentWiring": "3aebff5c9c0b6af38f391718693a64a356953bcc20b5da7a72c2f49400ca054d",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -3260,13 +3258,11 @@
           "id": "apache-mxnet-on-aws",
           "name": "Apache MXNet on AWS",
           "category": "Machine Learning and AI",
-          "disposition": "unreviewed",
-          "currentWiring": "22525f4b27b5619d41a8bd2e3601d3e4e7b56715c9bc5f1cf3784c96c6209d6a",
+          "disposition": "not-deployable",
+          "currentWiring": "9b75615ba1bef1dc628e4c3758683dc4b596b05f1e296a0c942c3ebbd412c95b",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -3312,11 +3308,12 @@
           "id": "aws-account",
           "name": "AWS Account",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "56cba18cfa6589900950ea8dcb8a7434799adbc3c23101483abc92b2eacd4189",
+          "disposition": "alias",
+          "aliasOf": "aws-account-management",
+          "currentWiring": "e61167c408ab19b72cf31e7a4507d9318117d0abcae7a35ebd1fd54b87e3d342",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "canonical-service-open-or-alias-cycle"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3325,11 +3322,11 @@
           "id": "aws-account-management",
           "name": "AWS Account Management",
           "category": "management-governance",
-          "disposition": "unreviewed",
-          "currentWiring": "a0cbbb32a38a3828e9a4455e66ac2fedd80b9806373c6cb092b2afc331e9ef0a",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "6a845c442da03e9eca00942114cf6de92f2dba1b0b4ad46021caa88a47817de6",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3385,13 +3382,11 @@
           "id": "aws-amplify-aws-mobile-sdk-for-android",
           "name": "AWS Amplify (AWS Mobile SDK for Android)",
           "category": "Front-End Web and Mobile",
-          "disposition": "unreviewed",
-          "currentWiring": "8600cd4d54905da7e1f86d11dfae7d385d7b86c9463e47f4044e2cc59080b500",
+          "disposition": "not-deployable",
+          "currentWiring": "dd0e611ae2f0929af8ee85b0ebb893907064ac390cb6e92f94fab9c5e6d7c6cd",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -3411,13 +3406,11 @@
           "id": "aws-amplifyios-aws-mobile-sdk-for-ios",
           "name": "AWS AmplifyiOS (AWS Mobile SDK for iOS)",
           "category": "developer-tools",
-          "disposition": "unreviewed",
-          "currentWiring": "4ae27d289b021bf94d6424a2b6a33e580946c9f5881a7bc6809b7fa18b1a70de",
+          "disposition": "not-deployable",
+          "currentWiring": "b654e9013b1c9a9cddbe24e3bcbc700a8ba132490a7e3bd70a184c508c237691",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -3461,13 +3454,11 @@
           "id": "aws-app2container",
           "name": "AWS App2Container",
           "category": "Containers",
-          "disposition": "unreviewed",
-          "currentWiring": "367e35111b1411e8223fc479eee5b7bae175d8f295cce42921322b089138e4ef",
+          "disposition": "not-deployable",
+          "currentWiring": "c924f67fb3f42ea0b5453daa6bbbb3374e097b63b58bad2ad7302db9d773929f",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -3578,11 +3569,11 @@
           "id": "aws-artifact",
           "name": "AWS Artifact",
           "category": "Developer Tools",
-          "disposition": "unreviewed",
-          "currentWiring": "10326e3dcaa3af41f897570714a35b5d97d62d15aa4ccb0caf513a108a686be1",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "237bda7adecdebb520ff9ab57265555b8c55e91e44b12f2205986d3d2dc6f8e6",
+          "variants": 3,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3874,13 +3865,11 @@
           "id": "aws-cloud-digital-interface-sdk",
           "name": "AWS Cloud Digital Interface SDK",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "b1350ca7f4cac9673acbc0457f126dfb8ebdc044a97cdd1be69b744a873139a0",
+          "disposition": "not-deployable",
+          "currentWiring": "8c7f4c0c61eaf9c58825359ca4c46eb88966c4ba54cb5d64bdfce41521b87195",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -3970,13 +3959,11 @@
           "id": "aws-cloudshell",
           "name": "AWS CloudShell",
           "category": "Developer Tools",
-          "disposition": "unreviewed",
-          "currentWiring": "4bfdf6e51b08a7b6938d3ad087c417f4009bf8301cc3e45925053128a27c7645",
+          "disposition": "not-deployable",
+          "currentWiring": "699359475c563ecc3a2ade0e2ce83fcd1103031fe772bc15a178b15e8cf3c13a",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -4170,11 +4157,11 @@
           "id": "aws-control-catalog",
           "name": "AWS Control Catalog",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "11d9a18144b586176b2aae13f94851724d82380b0125f7584ab2de474c2adc7a",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "b4f7730b91d6ecae725373b84483f42c3282c890979af7ffbf0594d716141cf8",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -4222,13 +4209,11 @@
           "id": "aws-countdown",
           "name": "AWS Countdown",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "b57dcc0649cfbc2a2066adf965d7e2576c47297274fbdafe3a9086a89947e6e1",
+          "disposition": "not-deployable",
+          "currentWiring": "5e971b3180a9e41fa0649dbdc7402841c61679e71e726420137b51905d8b45e7",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -4424,11 +4409,11 @@
           "id": "aws-directory-service-data",
           "name": "AWS Directory Service Data",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "24b8a3453204f4f0ebc0de00be71178f89330f95560f0b4ff773f2aab2bad6cc",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "550a6feb45a572197386b003f8ed5a7a46fc77d5d12329e571730f304e26d6a9",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -4706,11 +4691,11 @@
           "id": "aws-fargate",
           "name": "AWS Fargate",
           "category": "Containers",
-          "disposition": "unreviewed",
-          "currentWiring": "0f65faea2c07cdecf9f228384b27cae9b2d75755e0c9f9102b414534ee69be59",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "46653751de76996ef622f3bd2685a2ac8269e9561a03ef2605e7f036a3ffc157",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -4980,13 +4965,11 @@
           "id": "aws-infrastructure-composer",
           "name": "AWS Infrastructure Composer",
           "category": "Developer Tools",
-          "disposition": "unreviewed",
-          "currentWiring": "ab452109731469d7b172e781c39fe206daaac0d5ada4a0e1faf62bc714e7e542",
+          "disposition": "not-deployable",
+          "currentWiring": "1ddd9c50847de362f450242a94b4bbd3f9aebf9a7ec01edded7bfc8f312b362e",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -5080,11 +5063,12 @@
           "id": "aws-iot-device-defender",
           "name": "AWS IoT Device Defender",
           "category": "Internet of Things (IoT)",
-          "disposition": "unreviewed",
-          "currentWiring": "fe75c8cbcdcfd4afc8da61a75b278a67d7ff438728cb2630afdedb008b429cdd",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "f0bff4d531377b76701bc663e82df250518e1bde4b97f47a5721cbd7eef88b69",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review",
+            "existing-native-audit-three-and-eligible-detect-three-resource-routing:provider-validation"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5093,11 +5077,12 @@
           "id": "aws-iot-device-management",
           "name": "AWS IoT Device Management",
           "category": "Internet of Things (IoT)",
-          "disposition": "unreviewed",
-          "currentWiring": "b9200e8262be6a6cf9394b94c01134a05776295f3168f112b4c676a3631ee915",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "13698c75ab3c8e5307ede9accd183418726fa3f4ded6a10ba4f0a1df12bf6531",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review",
+            "existing-native-job-and-jobtemplate-routing:provider-validation"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5568,13 +5553,11 @@
           "id": "aws-mobile-sdk-for-unity",
           "name": "AWS Mobile SDK for Unity",
           "category": "developer-tools",
-          "disposition": "unreviewed",
-          "currentWiring": "140a7b37be6c31c6a814e769c17411d19c647f75a64f0f738e63562e13301d9a",
+          "disposition": "not-deployable",
+          "currentWiring": "db2b73f3b802b85761d4f44eba332248c742ac3d146fa8559e08b25d415259e6",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -8065,13 +8048,11 @@
           "id": "taxonomy:applicationcomposer",
           "name": "AWS Application Composer",
           "category": "Developer Tools",
-          "disposition": "unreviewed",
-          "currentWiring": "3c3c187217911bc1db1000667ed6a391031b121ff2b200285720b7b93dc4ea1e",
+          "disposition": "not-deployable",
+          "currentWiring": "79fc1a7a94074a816a9d019f89cd8c08b94a42eb4248a73fa6cd8c6ae32ac571",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -8344,11 +8325,11 @@
           "id": "taxonomy:fsxforwindowsfileserver",
           "name": "Amazon FSx for Windows File Server",
           "category": "Storage",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "ba58ab8be8ccd3d50c716b144d61032bac0a4ba90dc3fc3fec45ab3bca76ac90",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"

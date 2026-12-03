@@ -23,3 +23,13 @@ test('Pipes constrains queue/key/target identity and standard/FIFO batching vari
   const fifo={...values,source:values.source+'.fifo',dlq:values.dlq+'.fifo'};
   assert.deepEqual(blueprint.build(fifo).findings,[]);assert.ok(blueprint.build({...fifo,window:1}).findings.some(f=>f.path==='window'));
 });
+test('Pipes rejects malformed saved fields without emitting executable artifacts',()=>{
+  for(const [key,value]of Object.entries({name:['application'],source:{value:values.source},batch:true,window:null,enabled:['true'],kms:values.kms.replace('4bcd-8bcd','abcd-abcd')})){
+    const result=blueprint.build({...values,[key]:value});
+    assert.ok(result.findings.some(f=>f.path===key),key);
+    assert.deepEqual(result.files,{},key);
+  }
+  assert.deepEqual(blueprint.build({...values,queue_key:{stale:true}} as never).findings,[]);
+  for(const enabled of ['true','false'])assert.deepEqual(blueprint.build({...values,enabled}).findings,[]);
+  assert.deepEqual(blueprint.build({...values,kms:'arn:aws:kms:us-east-1:123456789012:key/mrk-'+'a'.repeat(32)}).findings,[]);
+});

@@ -1,15 +1,15 @@
 import type { Blueprint } from '../kit/blueprint.ts';
-import { bool } from '../kit/blueprint.ts';
 import { error,type Finding } from '../core/findings.ts';
 import { blk,dat,jsonencode,output,res,x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule,awsServiceRegion } from './aws-service-module.ts';
+import { pipesConfiguration } from './aws-pipes-files.ts';
 
 export const AWS_PIPES_SERVICE={
   id:'aws_service_pipes_sqs_lambda',label:'Process an SQS queue through Pipes and a published Lambda version',
   description:'Stage a stopped synchronous pipe with a new scoped role, existing encrypted source/redrive queues and customer-key pipe encryption. No filtering, enrichment or message operations during checks.',
   emits:['aws_iam_role','aws_iam_role_policy','aws_pipes_pipe'],
   inputs:[
-    awsServiceRegion,{id:'name',label:'Pipe name',control:'text'},
+    {...awsServiceRegion,options:awsServiceRegion.options!.filter(option=>['us-east-1','us-east-2','us-west-1','us-west-2'].includes(option.value))},{id:'name',label:'Pipe name',control:'text'},
     {id:'source',label:'Existing source SQS queue ARN',control:'text'},
     {id:'dlq',label:'Existing source redrive queue ARN',control:'text',hint:'The source queue must already redrive here. Same account/region and standard/FIFO type. This tool does not change its redrive policy.'},
     {id:'target',label:'Existing published Lambda version ARN',control:'text',hint:'Numeric version, same account/region; handler accepts a JSON array of source records. This differs from the Lambda SQS event-source envelope.'},
@@ -22,7 +22,9 @@ export const AWS_PIPES_SERVICE={
   ],
   build(values):ReturnType<typeof awsServiceModule>{
     const findings:Finding[]=[],reject=(path:string,message:string)=>findings.push(error('aws.pipes.'+path,message,{path}));
-    const region=String(values.aws_region??''),name=String(values.name??'').trim(),source=String(values.source??'').trim(),dlq=String(values.dlq??'').trim(),target=String(values.target??'').trim(),kms=String(values.kms??'').trim(),encryption=String(values.encryption??''),queueKey=encryption==='KMS'?String(values.queue_key??'').trim():'';
+    const text=(key:string)=>{const value=values[key];if(value!==undefined&&typeof value!=='string')reject(key,'Use a text value, not a saved array, object or flag.');return typeof value==='string'?value.trim():'';};
+    const numeric=(key:string)=>{const value=values[key];return typeof value==='number'||typeof value==='string'&&value.trim()!==''?Number(value):NaN;};
+    const region=text('aws_region'),name=text('name'),source=text('source'),dlq=text('dlq'),target=text('target'),kms=text('kms'),encryption=text('encryption'),queueKey=encryption==='KMS'?text('queue_key'):'';
     const queue=/^arn:aws:sqs:([^:]+):(\d{12}):([A-Za-z0-9_-]{1,80}(?:\.fifo)?)$/.exec(source),account=queue?.[2]??'',queueName=queue?.[3]??'',fifo=queueName.endsWith('.fifo');
     const dead=/^arn:aws:sqs:([^:]+):(\d{12}):([A-Za-z0-9_-]{1,80}(?:\.fifo)?)$/.exec(dlq);
     const fn=/^arn:aws:lambda:([^:]+):(\d{12}):function:([A-Za-z0-9_-]{1,64}):([1-9]\d*)$/.exec(target);
@@ -31,13 +33,15 @@ export const AWS_PIPES_SERVICE={
     if(!queue||queue[1]!==region||queueName.length>80)reject('source','Use an existing SQS ARN in the selected commercial region.');
     if(!dead||dead[1]!==region||dead[2]!==account||dead[3]!.length>80||dead[3]!.endsWith('.fifo')!==fifo||source===dlq)reject('dlq','Use a distinct same-account/region redrive queue with matching standard/FIFO type.');
     if(!fn||fn[1]!==region||fn[2]!==account)reject('target','Use a same-account/region numeric published Lambda version ARN.');
-    const validKey=(value:string)=>value.startsWith('arn:aws:kms:'+region+':'+account+':key/')&&/^arn:aws:kms:[^:]+:\d{12}:key\/[0-9a-f-]+$/.test(value);
+    const validKey=(value:string)=>value.startsWith('arn:aws:kms:'+region+':'+account+':key/')&&/^arn:aws:kms:[^:]+:\d{12}:key\/(?:[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[ab89][a-f0-9]{3}-[a-f0-9]{12}|mrk-[a-f0-9]{32})$/.test(value);
     if(!validKey(kms))reject('kms','Use an existing regional customer key ARN in the source account.');
     if(!['SSE-SQS','KMS'].includes(encryption))reject('encryption','Choose a queue encryption mode.');
     if(encryption==='KMS'&&!validKey(queueKey))reject('queue_key','Use the existing key ARN shared by source/redrive queues in this bounded workflow.');
-    const batch=Number(values.batch),window=Number(values.window),enabled=bool(values,'enabled');
+    const batch=numeric('batch'),window=numeric('window'),enabled=values.enabled===true||values.enabled==='true';
+    if(typeof values.enabled!=='boolean'&&values.enabled!=='true'&&values.enabled!=='false')reject('enabled','Use an explicit processing toggle.');
     if(values.batch===''||!Number.isInteger(batch)||batch<1||batch>10)reject('batch','Use1–10 messages for this bounded workflow.');
     if(values.window===''||!Number.isInteger(window)||window<0||window>300||fifo&&window!==0)reject('window',fifo?'FIFO requires a zero batch window.':'Use0–300 seconds.');
+    if(findings.length)return {...awsServiceModule(region,[],'',findings),files:{}};
     const pipeArn='arn:aws:pipes:'+region+':'+account+':pipe/'+name,roleArn='arn:aws:iam::'+account+':role/'+name+'-pipe';
     // The primary AWS page documents both context spellings. At least one must
     // exist, and every documented context key present must match this exact ARN.
@@ -49,11 +53,11 @@ export const AWS_PIPES_SERVICE={
       {Effect:'Allow',Action:['kms:GenerateDataKey','kms:Decrypt'],Resource:kms,Condition:context},
       ...(queueKey?[{Effect:'Allow',Action:'kms:Decrypt',Resource:queueKey}]:[]),
     ]};
-    const result=awsServiceModule(region,[dat('aws_caller_identity','current',{}),dat('aws_kms_key','pipe',{key_id:kms}),
-      ...(queueKey?[dat('aws_kms_key','queue',{key_id:queueKey})]:[]),
-      res('aws_iam_role','execution',{name:name+'-pipe',assume_role_policy:x(jsonencode({Version:'2012-10-17',Statement:[{Effect:'Allow',Principal:{Service:'pipes.amazonaws.com'},Action:'sts:AssumeRole',Condition:{StringEquals:{'aws:SourceAccount':account,'aws:SourceArn':pipeArn}}}]}))}),
-      res('aws_iam_role_policy','execution',{name:name+'-delivery',role:x('aws_iam_role.execution.id'),policy:x(jsonencode(policy))}),
-      res('aws_pipes_pipe','configured',{name,role_arn:x('aws_iam_role.execution.arn'),source,target,kms_key_identifier:kms,desired_state:enabled?'RUNNING':'STOPPED',depends_on:x('[aws_iam_role_policy.execution]')},[
+    const result=awsServiceModule(region,[blk('provider',{alias:'pipes',region,use_fips_endpoint:true,allowed_account_ids:[account]},[],['aws']),dat('aws_caller_identity','current',{provider:x('aws.pipes')}),dat('aws_kms_key','pipe',{provider:x('aws.pipes'),key_id:kms}),
+      ...(queueKey?[dat('aws_kms_key','queue',{provider:x('aws.pipes'),key_id:queueKey})]:[]),
+      res('aws_iam_role','execution',{provider:x('aws.pipes'),name:name+'-pipe',assume_role_policy:x(jsonencode({Version:'2012-10-17',Statement:[{Effect:'Allow',Principal:{Service:'pipes.amazonaws.com'},Action:'sts:AssumeRole',Condition:{StringEquals:{'aws:SourceAccount':account,'aws:SourceArn':pipeArn}}}]}))}),
+      res('aws_iam_role_policy','execution',{provider:x('aws.pipes'),name:name+'-delivery',role:x('aws_iam_role.execution.id'),policy:x(jsonencode(policy))}),
+      res('aws_pipes_pipe','configured',{provider:x('aws.pipes'),name,role_arn:x('aws_iam_role.execution.arn'),source,target,kms_key_identifier:kms,desired_state:enabled?'RUNNING':'STOPPED',depends_on:x('[aws_iam_role_policy.execution]')},[
         blk('source_parameters',{},[blk('sqs_queue_parameters',{batch_size:batch,maximum_batching_window_in_seconds:window})]),
         blk('target_parameters',{},[blk('lambda_function_parameters',{invocation_type:'REQUEST_RESPONSE'})]),
         blk('log_configuration',{level:'OFF'}),
@@ -66,14 +70,16 @@ export const AWS_PIPES_SERVICE={
 } satisfies Blueprint;
 
 const INSPECT=[
-  'import argparse, json, pathlib',
+  'import argparse, json, pathlib, re',
   'import boto3',
   'from botocore.config import Config',
+  pipesConfiguration,
   'parser=argparse.ArgumentParser(description="Read selected Pipes/SQS/Lambda/key metadata only; never poll, invoke, delete or start")',
   'parser.add_argument("--check",action="store_true"); args=parser.parse_args()',
-  'config=json.loads((pathlib.Path(__file__).resolve().parent/"PIPE-CONFIG.json").read_text())',
-  'session=boto3.Session(region_name=config["region"]); options=Config(retries={"total_max_attempts":1,"mode":"standard"},use_fips_endpoint=True)',
-  'if session.client("sts",config=options).get_caller_identity()["Account"]!=config["account"]: raise RuntimeError("Unexpected operator account")',
+  'config=load_configuration()',
+  'session=boto3.Session(region_name=config["region"]); options=Config(region_name=config["region"],signature_version="v4",use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,retries={"total_max_attempts":3,"mode":"standard"},use_fips_endpoint=True)',
+  'caller=session.client("sts",config=options).get_caller_identity()',
+  'if caller.get("Account")!=config["account"] or not re.fullmatch(r"arn:aws:(?:iam|sts)::"+config["account"]+r":[^\\s]+",caller.get("Arn","")): raise RuntimeError("Unexpected operator account or caller identity")',
   'kms=session.client("kms",config=options)',
   'for arn in set([config["kms"]]+([config["queueKey"]] if config["queueKey"] else [])):',
   '    key=kms.describe_key(KeyId=arn)["KeyMetadata"]',
@@ -83,6 +89,7 @@ const INSPECT=[
   'sqs=session.client("sqs",config=options)',
   'def attributes(name,arn):',
   '    url=sqs.get_queue_url(QueueName=name,QueueOwnerAWSAccountId=config["account"])["QueueUrl"]',
+  '    if url not in ["https://sqs."+config["region"]+".amazonaws.com/"+config["account"]+"/"+name,"https://sqs-fips."+config["region"]+".amazonaws.com/"+config["account"]+"/"+name]: raise RuntimeError("Unexpected owned regional queue URL")',
   '    attrs=sqs.get_queue_attributes(QueueUrl=url,AttributeNames=["QueueArn","FifoQueue","VisibilityTimeout","MessageRetentionPeriod","RedrivePolicy","SqsManagedSseEnabled","KmsMasterKeyId"]).get("Attributes",{})',
   '    if attrs.get("QueueArn")!=arn or attrs.get("FifoQueue","false")!=("true" if config["fifo"] else "false"): raise RuntimeError("Queue identity/type differs")',
   '    if config["encryption"]=="SSE-SQS":',
@@ -93,8 +100,8 @@ const INSPECT=[
   '    return attrs',
   'source=attributes(config["queueName"],config["source"]); dead=attributes(config["dlqName"],config["dlq"])',
   'if int(source.get("VisibilityTimeout","0"))<6*target["Timeout"]+config["window"]: raise RuntimeError("Increase source visibility to at least six target timeouts plus batch window before proceeding")',
-  'redrive=json.loads(source.get("RedrivePolicy","{}"))',
-  'if redrive.get("deadLetterTargetArn")!=config["dlq"] or not 1<=int(redrive.get("maxReceiveCount",0))<=1000: raise RuntimeError("Require selected source redrive policy and receive bound")',
+  'redrive=read_json(source.get("RedrivePolicy","{}"))',
+  'if not isinstance(redrive,dict) or set(redrive)!={"deadLetterTargetArn","maxReceiveCount"} or redrive.get("deadLetterTargetArn")!=config["dlq"] or isinstance(redrive.get("maxReceiveCount"),bool) or not 1<=int(redrive.get("maxReceiveCount",0))<=1000: raise RuntimeError("Require selected source redrive policy and receive bound")',
   'if not 60<=int(source.get("MessageRetentionPeriod",0))<=1209600 or not int(source["MessageRetentionPeriod"])<=int(dead.get("MessageRetentionPeriod",0))<=1209600: raise RuntimeError("Require reviewed source retention and redrive retention at least as long, up to14days")',
   'if args.check:',
   '    pipe=session.client("pipes",config=options).describe_pipe(Name=config["name"])',
@@ -108,6 +115,8 @@ const INSPECT=[
 ].join('\n')+'\n';
 
 const GUIDE=`# Staged SQS-to-Lambda EventBridge Pipe
+
+The exported inspector requires an exact bounded configuration before creating any SDK session. Duplicate keys, nonfinite numbers, saved type errors and altered derived identities are rejected. Read calls use regional SigV4/FIPS endpoints, ignore configured URL overrides and allow at most three total attempts; these are metadata reads only. Native Terraform metadata and resources use the same account-restricted FIPS provider alias. Endpoint selection does not certify the operator runtime or establish federal authorization. Queue URLs and caller ARNs are checked against the selected owner and region. Previewing metadata does not qualify application side effects or effective key permissions.
 
 Creates only a new pipe execution role/policy and pipe; defaults STOPPED. Existing encrypted standard/FIFO source and matching redrive queues and a numeric published Lambda version must already exist in the same account/region. Source and redrive use SSE-SQS or the same explicitly selected customer key in this bounded path. Published target timeout is bounded to1–60seconds, batches1–10, FIFO batch window0. Four US commercial FIPS-API regions only; current AWS feature table says Pipes is unavailable in GovCloud. No classification/ATO/CMVP/STIG/APL/CDM/DoDIN/State approval follows from these controls. Preserve the separate existing Lambda event-source mapping workflow and EventBridge rules/Scheduler flows.
 

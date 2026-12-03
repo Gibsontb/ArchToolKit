@@ -10,7 +10,7 @@ export const awsServiceRegion: BlueprintInput = {
   options: placementRegionOptions('aws'), blankLabel: 'Select a region',
 };
 
-export function awsServiceModule(location: string, resources: readonly HclBlock[], guide: string, findings: Finding[]): ReturnType<typeof asRootModule> & { files: Record<string, string>; findings: Finding[] } {
+export function awsServiceModule(location: string, resources: readonly HclBlock[], guide: string, findings: Finding[], account?:string): ReturnType<typeof asRootModule> & { files: Record<string, string>; findings: Finding[] } {
   if (!awsServiceRegion.options!.some(option => option.value === location)) {
     findings.push(error('aws.service.region', 'Select a supported region.', { path: 'aws_region' }));
   }
@@ -18,7 +18,7 @@ export function awsServiceModule(location: string, resources: readonly HclBlock[
     files: {
       'main.tf': renderFile([
         blk('terraform', {}, [blk('required_providers', { aws: x('{ source = "hashicorp/aws", version = "~> 5.0" }') })]),
-        blk('provider', { region: location }, [], ['aws']),
+        blk('provider', { region: location, ...(account?{allowed_account_ids:[account]}:{}) }, [], ['aws']),
         ...resources,
       ]),
       'SERVICE-SETUP.md': guide,

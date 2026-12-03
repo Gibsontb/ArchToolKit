@@ -22,6 +22,7 @@
  */
 
 import { open, run } from '../../kit/idb.ts';
+import type {Finding} from '../../core/findings.ts';
 import { openEnvelope, stripSecrets, SETTINGS_KINDS, type SettingsEnvelope } from '../../kit/settings-file.ts';
 import { isRecord, type Json } from '../../editor/doc.ts';
 import {
@@ -429,6 +430,7 @@ export function planFromEnvelope(value: Json): { ok: Plan } | { error: string } 
     designOverrides: rec(v.designOverrides) as unknown as Plan['designOverrides'],
     waveSettings: { ...DEFAULT_WAVE_SETTINGS, ...(w as unknown as Partial<Plan['waveSettings']>), freezes: arr(w.freezes) },
     ...(isRecord(v.intake) ? { intake: v.intake as unknown as NonNullable<Plan['intake']> } : {}),
+    ...(Array.isArray(v.intakeFindings)?{intakeFindings:arr<Finding>(v.intakeFindings)}:{}),
     ...(isRecord(v.generate) ? { generate: v.generate as unknown as NonNullable<Plan['generate']> } : {}),
     mode,
     appPlans: arr(v.appPlans),

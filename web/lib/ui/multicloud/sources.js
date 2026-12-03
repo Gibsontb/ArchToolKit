@@ -138,9 +138,12 @@ export function mount(root             , ctx             )       {
     const choices = scopeChoices(inv);
     const keys = attributeKeys(inv);
     const defaults = defaultAttributes(inv);
+    const missingScope = !!s.scope && !choices.clusters.includes(s.scope) && !choices.clusterOptions.some(c => c.value === s.scope) && !choices.folders.includes(s.scope);
     const scopeSel = select([
       { value: '', label: 'The whole estate' },
-      ...choices.clusters.map((c) => ({ value: c, label: `Cluster ${c}` })),
+      ...(missingScope ? [{ value: s.scope, label: `Saved scope unavailable: ${s.scope}` }] : []),
+      ...(s.scope && choices.clusters.includes(s.scope) && !choices.clusterOptions.some(c => c.value === s.scope) ? [{ value: s.scope, label: `Cluster ${s.scope} — all matching vCenters (saved scope)` }] : []),
+      ...choices.clusterOptions,
       ...choices.folders.map((f) => ({ value: f, label: `Folder ${f}` })),
     ], s.scope);
     scopeSel.setAttribute('data-control', 'estate-scope');
@@ -164,9 +167,11 @@ export function mount(root             , ctx             )       {
         },
       },
     });
+    load.disabled = missingScope;
+    scopeSel.addEventListener('change', () => { load.disabled = missingScope && scopeSel.value === s.scope; });
     append(estateControls,
       el('div', { class: 'field-grid' },
-        field('Scope', scopeSel),
+        field('Scope', scopeSel, missingScope ? 'This saved scope is absent from the current inventory. Select a scope before loading.' : undefined),
         field('Include powered-off VMs', offSel, 'No: powered-off VMs are left out as candidates to retire.'),
         field('App attribute', appSel, 'Which custom attribute (or the folder leaf, or the vApp) names the application.'),
         field('Environment attribute', envSel),

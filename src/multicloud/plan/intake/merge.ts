@@ -3,7 +3,7 @@
  *
  * Every grid row records, in `edited`, the columns a person set (by typing in
  * the grid, or by importing a CSV that filled them). A reload in merge mode
- * matches rows by name (case-insensitive): an edited cell keeps its value, and
+ * matches source identity first, with unambiguous name fallback: an edited cell keeps its value, and
  * every other cell takes the fresh one. Rows only in the plan stay; rows only
  * in the import are added at the end. Replace mode takes the import as it is.
  */
@@ -17,12 +17,29 @@ export interface MergeableRow {
   readonly id: string;
   readonly name: string;
   readonly edited?: readonly string[];
+  readonly sourceKey?: string;
+  readonly sourceUid?: string;
 }
 
 const keyOf = (row: MergeableRow): string => row.name.trim().toLowerCase();
+/** Source IDs retain case: vCenter VM names can differ only by case. */
+export const mergeSourceKey=(row:MergeableRow):string|undefined=>row.sourceUid?'uid:'+row.sourceUid:row.sourceKey?'source:'+row.sourceKey:undefined;
+export const mergeRowKey=(row:MergeableRow):string=>mergeSourceKey(row)??'name:'+keyOf(row);
+function sourceRows<T extends MergeableRow>(rows:readonly T[]):Map<string,T>{
+ const out=new Map<string,T>(),aliases=new Map<string,number>();
+ for(const row of rows){const key=mergeSourceKey(row);if(key&&!out.has(key))out.set(key,row);if(row.sourceKey)aliases.set(row.sourceKey,(aliases.get(row.sourceKey)??0)+1);}
+ for(const row of rows)if(row.sourceKey&&aliases.get(row.sourceKey)===1&&!out.has('source:'+row.sourceKey))out.set('source:'+row.sourceKey,row);
+ return out;
+}
+/** A legacy name cannot select among several distinct modern identities. */
+export function sourceIdentityConflicts(existing:readonly MergeableRow[],incoming:readonly MergeableRow[]):string[]{
+ const groups=new Map<string,MergeableRow[]>(),oldGroups=new Map<string,MergeableRow[]>();
+ for(const[rows,map]of [[incoming,groups],[existing,oldGroups]]as const)for(const row of rows)if(row.sourceKey){const bucket=map.get(row.sourceKey);if(bucket)bucket.push(row);else map.set(row.sourceKey,[row]);}
+ return [...groups].filter(([key,rows])=>{if(new Set(rows.map(row=>row.sourceUid?'uid:'+row.sourceUid:'row:'+row.id)).size<=1)return false;const missing=rows.some(row=>!row.sourceUid);return(oldGroups.get(key)??[]).some(old=>!old.sourceUid||missing);}).map(([key])=>key);
+}
 
 /** Provenance: from the fresh import when it has it, else kept. */
-const PROVENANCE = ['facts', 'sourceKey', 'portfolio'] as const;
+const PROVENANCE = ['facts', 'sourceKey','sourceUid', 'portfolio'] as const;
 
 function mergeOne<T extends MergeableRow>(existing: T, incoming: T): T {
   const kept = new Set<string>(existing.edited ?? []);
@@ -55,19 +72,51 @@ function mergeOne<T extends MergeableRow>(existing: T, incoming: T): T {
  * refreshes the rest from the matching incoming row, and appends new rows.
  */
 export function mergeRows<T extends MergeableRow>(existing: readonly T[], incoming: readonly T[], mode: MergeMode): T[] {
-  if (mode === 'replace') return [...incoming];
+  if (mode === 'replace') {
+    const seen = new Set<string>();
+    return incoming.filter(row => {
+      if (!row.sourceUid) return true;
+      if (seen.has(row.sourceUid)) return false;
+      seen.add(row.sourceUid);
+      return true;
+    });
+  }
+  if(sourceIdentityConflicts(existing,incoming).length)return [...existing];
+  const sourceCounts=new Map<string,number>(),oldSourceCounts=new Map<string,number>();
+  for(const row of incoming){const key=mergeSourceKey(row);if(key)sourceCounts.set(key,(sourceCounts.get(key)??0)+1);}
+  for(const row of existing){const key=mergeSourceKey(row);if(key)oldSourceCounts.set(key,(oldSourceCounts.get(key)??0)+1);}
+  const stableSource=(row:MergeableRow)=>!!mergeSourceKey(row)&&(!!row.sourceUid||sourceCounts.get(mergeSourceKey(row)!)===1)&&(oldSourceCounts.get(mergeSourceKey(row)!)??0)<=1;
   const fresh = new Map<string, T>();
-  for (const row of incoming) if (!fresh.has(keyOf(row))) fresh.set(keyOf(row), row);
-  const used = new Set<string>();
+  for (const row of incoming){const key=mergeRowKey(row)+(!row.sourceUid&&mergeSourceKey(row)&&(sourceCounts.get(mergeSourceKey(row)!)??0)>1?'|name:'+keyOf(row):'');if(!fresh.has(key))fresh.set(key,row);}
+  const bySource=new Map([...fresh.values()].filter(stableSource).map(row=>[mergeSourceKey(row)!,row]));
+  const legacy=new Map<string,T[]>(),oldLegacy=new Map<string,number>();for(const row of fresh.values())if(row.sourceKey){const bucket=legacy.get(row.sourceKey);if(bucket)bucket.push(row);else legacy.set(row.sourceKey,[row]);}for(const row of existing)if(row.sourceKey)oldLegacy.set(row.sourceKey,(oldLegacy.get(row.sourceKey)??0)+1);
+  const byName=new Map<string,T[]>(),oldNames=new Map<string,number>();
+  for(const row of fresh.values()){const key=keyOf(row),bucket=byName.get(key);if(bucket)bucket.push(row);else byName.set(key,[row]);}
+  for(const row of existing)oldNames.set(keyOf(row),(oldNames.get(keyOf(row))??0)+1);
+  const oldSources=new Set(existing.flatMap(row=>mergeSourceKey(row)?[mergeSourceKey(row)!]:[]));
+  const used = new Set<T>();
   const out: T[] = existing.map((row) => {
-    const k = keyOf(row);
-    const match = fresh.get(k);
+    let match=mergeSourceKey(row)?bySource.get(mergeSourceKey(row)!):undefined;
+    if(!match&&row.sourceKey&&oldLegacy.get(row.sourceKey)===1){const aliases=legacy.get(row.sourceKey)??[];if(aliases.length===1&&(!row.sourceUid||!aliases[0]!.sourceUid))match=aliases[0];}
+    if(match&&used.has(match))match=undefined;
+    if(!match&&oldNames.get(keyOf(row))===1){
+      const candidates=(byName.get(keyOf(row))??[]).filter(next=>!used.has(next)&&!(row.sourceUid&&next.sourceUid&&row.sourceUid!==next.sourceUid)&&(!row.sourceKey||!next.sourceKey||row.sourceKey===next.sourceKey)&&!(mergeSourceKey(next)&&oldSources.has(mergeSourceKey(next)!)&&mergeSourceKey(row)!==mergeSourceKey(next))&&!(next.sourceKey&&oldLegacy.has(next.sourceKey)&&row.sourceKey!==next.sourceKey));
+      if(candidates.length===1)match=candidates[0];
+    }
     if (!match) return row;
-    used.add(k);
+    used.add(match);
     return mergeOne(row, match);
   });
-  const present = new Set(existing.map(keyOf));
-  for (const [k, row] of fresh) if (!used.has(k) && !present.has(k)) out.push(row);
+  const names=new Set(out.map(keyOf)),ids=new Set(out.map(row=>row.id)),sources=new Set(out.flatMap(row=>mergeSourceKey(row)?[mergeSourceKey(row)!]:[]));
+  for(const row of fresh.values()){
+    if(used.has(row)||stableSource(row)&&sources.has(mergeSourceKey(row)!))continue;
+    if(!mergeSourceKey(row)&&names.has(keyOf(row)))continue;
+    let name=row.name,id=row.id,n=2;
+    while(names.has(name.trim().toLowerCase()))name=row.name+'-'+n++;
+    n=2;while(ids.has(id))id=row.id+'-'+n++;
+    const added=name===row.name&&id===row.id?row:{...row,name,id};out.push(added);
+    names.add(keyOf(added));ids.add(id);if(mergeSourceKey(row))sources.add(mergeSourceKey(row)!);
+  }
   return out;
 }
 
@@ -141,14 +190,34 @@ export interface IntakeRows {
  * the portfolio does not empty the Workloads screen).
  */
 export function mergeIntake(current: IntakeRows, incoming: IntakeResult, mode: MergeMode): { workloads: Workload[]; databases: Database[]; apps: App[] } {
+  if(mode==='merge'&&sourceIdentityConflicts(current.workloads,incoming.workloads).length)return{workloads:[...current.workloads],databases:[...current.databases],apps:[...current.apps]};
   const pick = <T extends MergeableRow>(have: readonly T[], got: readonly T[]): T[] =>
     mode === 'replace' && got.length === 0 ? [...have] : mergeRows(have, got, mode);
-  const databases = pick(current.databases, incoming.databases);
+  const oldHosts=new Map<string,Workload|undefined>();for(const w of current.workloads){const key=keyOf(w);oldHosts.set(key,oldHosts.has(key)?undefined:w);}
+  const hostDbCounts=new Map<string,number>();for(const db of current.databases)for(const host of db.hosts)hostDbCounts.set(host.trim().toLowerCase(),(hostDbCounts.get(host.trim().toLowerCase())??0)+1);
+  const oldDatabases=current.databases.map(db=>{
+    if(db.sourceUid||db.source!=='estate'||db.hosts.length!==1)return db;
+    const host=db.hosts[0]!.trim().toLowerCase(),row=hostDbCounts.get(host)===1?oldHosts.get(host):undefined;
+    return row?.sourceKey?{...db,sourceKey:db.sourceKey??row.sourceKey,...(row.sourceUid?{sourceUid:row.sourceUid}:{})}:db;
+  });
   // Apps: an app from a richer source (the portfolio, a CSV) replaces the
   // estate's default row of the same name unless that row was edited.
   const apps0 = pick(current.apps, incoming.apps);
   const wl0 = pick(current.workloads, incoming.workloads);
-  const apps = ensureApps(apps0, wl0, databases);
-  const workloads = applyAppDefaults(applyDbHostRoles(wl0, databases), apps);
+  const freshSources=sourceRows(incoming.workloads),mergedSources=sourceRows(wl0);
+  const incomingDatabases=incoming.databases.map(db=>{
+    if(!mergeSourceKey(db)||db.edited?.includes('hosts'))return db;
+    const from=freshSources.get(mergeSourceKey(db)!)?.name,to=mergedSources.get(mergeSourceKey(db)!)?.name;if(!from||!to)return db;
+    return {...db,hosts:db.hosts.map(host=>host.trim().toLowerCase()===from.trim().toLowerCase()?to:host)};
+  });
+  const databases = pick(oldDatabases, incomingDatabases);
+  const peerLabels=new Map<string,string>();for(const fresh of incoming.workloads){const key=mergeSourceKey(fresh),target=key?mergedSources.get(key):undefined;if(target)peerLabels.set(keyOf(fresh),target.name);}
+  const linked=wl0.map(w=>{
+    const fresh=(mergeSourceKey(w)?freshSources.get(mergeSourceKey(w)!):undefined)??(w.sourceKey?freshSources.get('source:'+w.sourceKey):undefined);
+    if(w.edited?.includes('dependsOn')||!fresh||w.sourceUid&&fresh.sourceUid&&w.sourceUid!==fresh.sourceUid)return w;
+    return {...w,dependsOn:w.dependsOn.map(name=>peerLabels.get(name.trim().toLowerCase())??name)};
+  });
+  const apps = ensureApps(apps0, linked, databases);
+  const workloads = applyAppDefaults(applyDbHostRoles(linked, databases), apps);
   return { workloads, databases, apps };
 }

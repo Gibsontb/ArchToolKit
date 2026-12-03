@@ -64,15 +64,16 @@ def opener(*handlers):
 urllib.request.build_opener = opener
 scenarios=["preview","valid","endpoint","account","secret","redirect","http-error","incomplete","scope","region-config","client-config","secret-config","scope-config","issuer-config","account-config","extra-config","duplicate-config","oversize-config","boolean-expiry","id-token","refresh-token","oversize-token"]
 for scenario in scenarios:
-    calls, failure, output = [], None, io.StringIO()
+    calls, failure, output, errors = [], None, io.StringIO(), io.StringIO()
     sys.argv = ["TOKEN-PROBE.py"] + ([] if scenario == "preview" else ["--request-token"])
-    with contextlib.redirect_stdout(output):
+    with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
         try: runpy.run_path(str(root / "TOKEN-PROBE.py"), run_name="__main__")
         except SystemExit as error:
             if error.code != 0: failure = error
         except Exception as error: failure = error
     assert bool(failure) == (scenario not in ["preview","valid"]), (scenario,failure)
     assert "do-not-print-secret" not in output.getvalue() and "do-not-print-token" not in output.getvalue()
+    assert "do-not-print-secret" not in errors.getvalue() and "do-not-print-token" not in errors.getvalue()
     if scenario in ["preview","endpoint"] or scenario.endswith("-config"): assert calls == []
     if scenario == "account": assert calls == ["sts"]
     if scenario in ["secret","redirect"]: assert "http" not in calls

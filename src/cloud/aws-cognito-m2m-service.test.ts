@@ -30,7 +30,7 @@ test('Cognito M2M rejects coerced saved fields and malformed keys without export
     assert.deepEqual(result.files,{});
   }
   for (const value of [[],[15],{},true,false,null,'',' ',Infinity,NaN]) {
-    const result=AWS_COGNITO_M2M_SERVICE.build({...values,minutes:value});
+    const result=AWS_COGNITO_M2M_SERVICE.build({...values,minutes:value as never});
     assert.ok(result.findings.some(finding=>finding.path==='minutes'));
     assert.deepEqual(result.files,{});
   }

@@ -11,7 +11,7 @@
  */
 
 import { info, warning,              } from '../../../core/findings.js';
-import { isWorkload, scopedKey,                                               } from '../../../vmware/inventory.js';
+import { isWorkload, scopedKey, inventoryVmSourceUid,                                               } from '../../../vmware/inventory.js';
 import { assessVm } from '../../../vmware/vm-readiness.js';
 import { classifyVm, guestOsRaw } from '../os.js';
 import { ENV_OPTIONS, optionValue } from '../options.js';
@@ -24,6 +24,12 @@ import { intakeFromServers, isoDay,                                             
 
 /** A folder path without its leading slash, so '/DC1/Apps' and 'DC1/Apps' match. */
 const folderPath = (f                    )         => (f ?? '').replace(/^\/+/, '').replace(/\/+$/, '');
+const clusterScope = (vcenter        , cluster        )         => `cluster:${encodeURIComponent(vcenter.toLowerCase())}:${encodeURIComponent(cluster)}`;
+function scopedCluster(scope        )                                                   {
+  const match = /^cluster:([^:]*):(.*)$/.exec(scope);
+  if (!match) return undefined;
+  try { return { vcenter: decodeURIComponent(match[1] ), cluster: decodeURIComponent(match[2] ) }; } catch { return undefined; }
+}
 
 /**
  * The part of the estate in scope. `scope` is '' (all of it), a cluster name,
@@ -33,6 +39,11 @@ const folderPath = (f                    )         => (f ?? '').replace(/^\/+/, 
 export function scopeInventory(inventory           , scope         )            {
   const s = (scope ?? '').trim();
   if (!s) return inventory;
+  const exact = scopedCluster(s);
+  if (exact) {
+    const matches = (row                                                          ) => (row.vcenter ?? '').toLowerCase() === exact.vcenter && row.cluster === exact.cluster;
+    return { ...inventory, vms: inventory.vms.filter(matches), hosts: inventory.hosts.filter(matches), clusters: inventory.clusters.filter(c => matches({ ...c, cluster: c.name })) };
+  }
   if (inventory.vms.some((v) => v.cluster === s) || inventory.clusters.some((c) => c.name === s)) {
     return {
       ...inventory,
@@ -46,26 +57,34 @@ export function scopeInventory(inventory           , scope         )            
     const f = folderPath(v.folder).toLowerCase();
     return f === prefix || f.startsWith(`${prefix}/`);
   });
-  const clusters = new Set(vms.map((v) => v.cluster).filter((c)              => !!c));
+  const clusters = new Set(vms.filter(v => !!v.cluster).map(v => scopedKey(v.vcenter, v.cluster )));
   return {
     ...inventory,
     vms,
-    hosts: inventory.hosts.filter((h) => h.cluster !== undefined && clusters.has(h.cluster)),
-    clusters: inventory.clusters.filter((c) => clusters.has(c.name)),
+    hosts: inventory.hosts.filter((h) => h.cluster !== undefined && clusters.has(scopedKey(h.vcenter, h.cluster))),
+    clusters: inventory.clusters.filter((c) => clusters.has(scopedKey(c.vcenter, c.name))),
   };
 }
 
 /** The Sources screen's scope choices: every cluster, then every folder prefix, sorted. */
-export function scopeChoices(inventory           )                                                              {
+export function scopeChoices(inventory           )                                                                                                                           {
   const clusters = new Set        ();
+  const centers = new Map                     ();
   const folders = new Set        ();
   for (const vm of inventory.vms) {
     if (!isWorkload(vm)) continue;
-    if (vm.cluster) clusters.add(vm.cluster);
+    if (vm.cluster) {
+      clusters.add(vm.cluster);
+      const values = centers.get(vm.cluster) ?? new Set        ();
+      values.add((vm.vcenter ?? '').toLowerCase());
+      centers.set(vm.cluster, values);
+    }
     const parts = folderPath(vm.folder).split('/').filter(Boolean);
     for (let i = 1; i <= parts.length; i += 1) folders.add(`/${parts.slice(0, i).join('/')}`);
   }
-  return { clusters: [...clusters].sort(), folders: [...folders].sort() };
+  const names = [...clusters].sort();
+  const clusterOptions = names.flatMap(name => [...centers.get(name) ].sort().map(vc => ({ value: centers.get(name) .size > 1 ? clusterScope(vc, name) : name, label: `Cluster ${name}${centers.get(name) .size > 1 ? ` — ${vc || 'vCenter not recorded'}` : ''}` })));
+  return { clusters: names, clusterOptions, folders: [...folders].sort() };
 }
 
 // ---------------------------------------------------------------------------
@@ -254,7 +273,7 @@ function factsOf(vm             , collectedAt                    )              
  * together" rule depends on the others. Anti-affinity and VM-host rules say
  * nothing about dependencies and are left out.
  */
-function affinityPeers(vms                        )                             {
+function affinityPeers(vms                        )                                  {
   const groups = new Map                       ();
   for (const vm of vms) {
     const kinds = vm.clusterRules ?? [];
@@ -266,12 +285,12 @@ function affinityPeers(vms                        )                             
       groups.set(key, [...(groups.get(key) ?? []), vm]);
     });
   }
-  const out = new Map                       ();
+  const out = new Map                            ();
   for (const members of groups.values()) {
     if (members.length < 2) continue;
     for (const vm of members) {
-      const peers = members.filter((m) => m !== vm).map((m) => m.name);
-      out.set(vm, [...new Set([...(out.get(vm) ?? []), ...peers])].sort());
+      const peers = members.filter((m) => m !== vm);
+      out.set(vm, [...new Set([...(out.get(vm) ?? []), ...peers])]);
     }
   }
   return out;
@@ -332,6 +351,7 @@ export function serverFromVm(
     ...(vm.customAttributes ? { attributes: vm.customAttributes } : {}),
     dependsOn,
     sourceKey: scopedKey(vm.vcenter, vm.name),
+    ...(inventoryVmSourceUid(vm)?{sourceUid:inventoryVmSourceUid(vm) }:{}),
     facts: factsOf(vm, collectedAt),
     ...(vm.guestOsTools || vm.guestOs ? { guestOs: vm.guestOsTools ?? vm.guestOs ?? '' } : {}),
   };
@@ -367,9 +387,10 @@ export function workloadsFromInventory(inv           , opts                     
   const peers = affinityPeers(vms);
   const unreadEnv           = [];
   const records = vms.map((vm) => {
-    const { record, envUnread } = serverFromVm(vm, attrs, collectedAt, peers.get(vm) ?? []);
+    const peerVms=peers.get(vm)??[],uids=peerVms.flatMap(peer=>inventoryVmSourceUid(peer)?[inventoryVmSourceUid(peer) ]:[]);
+    const { record, envUnread } = serverFromVm(vm, attrs, collectedAt, peerVms.filter(peer=>!inventoryVmSourceUid(peer)).map(peer=>peer.name).sort());
     if (envUnread) unreadEnv.push(`${vm.name} (“${envUnread}”)`);
-    return record;
+    return {...record,...(uids.length?{dependsOnSourceUids:uids}:{})};
   });
 
   const result = intakeFromServers(records, { source: 'estate', noun: 'VM', on: opts.on ?? isoDay(collectedAt) });

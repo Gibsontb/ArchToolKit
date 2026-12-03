@@ -382,7 +382,10 @@ function appChecks(plan: Plan): Finding[] {
 // ---------------------------------------------------------------------------
 
 function sourceChecks(plan: Plan): Finding[] {
-  const out: Finding[] = [];
+  const out: Finding[] = [...(plan.intakeFindings??[])];
+  const identities=new Map<string,Workload[]>();
+  for(const row of plan.workloads){const key=row.sourceUid?'uid:'+row.sourceUid:row.sourceKey?'legacy:'+row.sourceKey:undefined;if(key){const bucket=identities.get(key);if(bucket)bucket.push(row);else identities.set(key,[row]);}}
+  for(const rows of identities.values())if(rows.length>1)out.push(error('plan.sources.duplicate-name','Multiple planner rows have the same source identity: '+rows.slice(0,8).map(row=>row.name).join(', ')+'.',{remediation:'Import stable UUID/managed-object identifiers and reconcile duplicated source rows before generating a migration.'}));
   if (!plan.name.trim()) out.push(warning('plan.sources.name-empty', 'The plan has no name.', { path: 'name' }));
   if (plan.workloads.length === 0 && plan.databases.length === 0) {
     out.push(info('plan.sources.empty', 'The plan has no workloads or databases yet.', {

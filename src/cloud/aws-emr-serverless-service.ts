@@ -2,14 +2,19 @@ import { error, type Finding } from '../core/findings.ts';
 import type { Blueprint } from '../kit/blueprint.ts';
 import { blk, dat, e, hcl, jsonencode, output, res, x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.ts';
+import { emrLauncher } from './aws-emr-serverless-files.ts';
+import { emrServerlessZones,emrServerlessMinimums,emrReleaseMeetsRegion } from './aws-emr-serverless-regions.ts';
+export const emrServerlessReleases=[...Array.from({length:10},(_,i)=>'emr-6.'+(i+6)+'.0'),...Array.from({length:15},(_,i)=>'emr-7.'+i+'.0'),'emr-spark-8.0.0','emr-spark-8.1.0','emr-spark-8.2.0'];
+const scalingReleases=emrServerlessReleases.filter(value=>/^emr-spark-8\.(?:[2-9]|[1-9][0-9]+)\./.test(value));
 export const AWS_EMR_SERVERLESS_SERVICE = {
   id: 'aws_service_emr_serverless', label: 'Set up an EMR Serverless Spark application',
   description: 'Bounded on-demand Spark application, existing execution role/script, retained CloudWatch logs, optional private networking and an explicit guarded job launcher.',
   emits: ['aws_emrserverless_application', 'aws_iam_role_policy', 'aws_cloudwatch_log_group'],
   inputs: [
-    awsServiceRegion,
+    {...awsServiceRegion,options:awsServiceRegion.options!.filter(option=>Object.hasOwn(emrServerlessZones,option.value))},
     { id: 'name', label: 'Application name', control: 'text' },
-    { id: 'release', label: 'Regional EMR Serverless release', control: 'text', default: 'emr-7.8.0', hint: 'Exact supported Serverless release. Review Spark/Python and native package compatibility for the selected region/architecture.' },
+    { id: 'release', label: 'Regional EMR Serverless release', control: 'select', default: 'emr-7.8.0', options:emrServerlessReleases.map(value=>({value,label:value})), hint: 'Published GA Serverless releases. Confirm the selected release in your region; classic EMR release labels and Serverless labels differ.' },
+    { id: 'scaling', label: 'Spark scaling profile', control: 'select', default:'balanced',showWhen:{input:'release',equals:scalingReleases},options:[{value:'balanced',label:'Balanced'},{value:'cost-optimized',label:'Cost optimized'},{value:'performance-optimized',label:'Performance optimized'}],hint:'Available from emr-spark-8.2.0. The explicit worker/executor/application limits still apply; benchmark actual workload cost and latency.'},
     { id: 'architecture', label: 'Worker architecture', control: 'select', default: 'X86_64', options: [{ value: 'X86_64', label: 'x86-64' }, { value: 'ARM64', label: 'Arm64 — compatible native dependencies required' }] },
     { id: 'cpu', label: 'Application maximum aggregate vCPUs', control: 'select', default: '16', options: [8, 16, 32, 64, 128].map(value => ({ value: String(value), label: String(value) })) },
     { id: 'timeout', label: 'Per-job execution timeout (minutes)', control: 'number', default: 60 },
@@ -25,31 +30,45 @@ export const AWS_EMR_SERVERLESS_SERVICE = {
   build(values): ReturnType<typeof awsServiceModule> {
     const findings: Finding[] = [];
     const reject = (path: string, message: string) => findings.push(error('aws.emr.serverless.' + path, message, { path }));
-    const region = String(values.aws_region ?? ''), partition = awsServicePartition(region), name = String(values.name ?? '').trim(), release = String(values.release ?? '').trim(), architecture = String(values.architecture ?? ''), role = String(values.role ?? '').trim(), script = String(values.script ?? '').trim(), kms = String(values.script_kms ?? '').trim(), network = String(values.private ?? '');
-    const cpu = Number(values.cpu), timeout = Number(values.timeout), idle = Number(values.idle), logDays = Number(values.log_days);
-    const list = (id: string) => [...new Set(String(values[id] ?? '').split(',').map(value => value.trim()).filter(Boolean))];
+    const text = (key: string) => {const value=values[key];if(value!==undefined&&typeof value!=='string')reject(key,'Use a text selection, not a saved array, object, number or flag.');return typeof value==='string'?value.trim():'';};
+    const number = (key: string) => {const value=values[key];return typeof value==='number'||typeof value==='string'&&value.trim()!==''?Number(value):NaN;};
+    const region = text('aws_region'), partition = awsServicePartition(region), name = text('name'), release = text('release'), architecture = text('architecture'), role = text('role'), script = text('script'), kms = text('script_kms'), network = text('private'),scaling=scalingReleases.includes(release)?text('scaling'):'';
+    const cpu = number('cpu'), timeout = number('timeout'), idle = number('idle'), logDays = number('log_days');
+    const list = (id: string) => [...new Set(text(id).split(',').map(value => value.trim()).filter(Boolean))];
     const subnets = network === 'YES' ? list('subnets') : [], groups = network === 'YES' ? list('groups') : [];
     const roleMatch = new RegExp('^arn:' + partition + ':iam::(\\d{12}):role/([A-Za-z0-9+=,.@_/-]*[A-Za-z0-9+=,.@_-])$').exec(role), account = roleMatch?.[1] ?? '';
     const scriptMatch = /^s3:\/\/([a-z0-9][a-z0-9.-]{1,61}[a-z0-9])\/([A-Za-z0-9][A-Za-z0-9._/-]{0,900}\.py)$/.exec(script);
     if (!/^[A-Za-z][A-Za-z0-9_-]{0,63}$/.test(name)) reject('name', 'Use a letter followed by up to 63 letters, digits, underscores or hyphens.');
-    if (!/^emr-(?:6|7)\.\d+\.\d+$/.test(release)) reject('release', 'Use an exact supported EMR Serverless 6.x/7.x release label.');
+    if (!emrServerlessReleases.includes(release)) reject('release', 'Choose a published GA Serverless release, starting at emr-6.6.0. Preview/classic-only releases require separate qualification.');
+    if(!Object.hasOwn(emrServerlessZones,region))reject('aws_region','Choose a published EMR Serverless region.');
+    if(emrServerlessReleases.includes(release)&&!emrReleaseMeetsRegion(region,release))reject('release','This region requires emr-'+(emrServerlessMinimums[region]??[6,6]).join('.')+'.0 or later.');
+    if(scalingReleases.includes(release)&&!['balanced','cost-optimized','performance-optimized'].includes(scaling))reject('scaling','Select a supported scaling profile.');
     if (!['X86_64', 'ARM64'].includes(architecture)) reject('architecture', 'Choose a supported worker architecture.');
     if (![8, 16, 32, 64, 128].includes(cpu)) reject('cpu', 'Select the bounded aggregate application capacity.');
     if (!Number.isInteger(timeout) || timeout < 1 || timeout > 480) reject('timeout', 'Use 1–480 execution minutes.');
     if (![5, 15, 30, 60].includes(idle)) reject('idle', 'Select an idle auto-stop duration.');
-    if (!roleMatch) reject('role', 'Use an existing same-account execution role ARN.');
-    if (!scriptMatch || scriptMatch[1]!.includes('..') || scriptMatch[2]!.split('/').some(part => part === '.' || part === '..') || script.includes('//', 5)) reject('script', 'Use an exact private regional PySpark S3 object URI, without traversal, wildcard or query string.');
-    if (kms && !new RegExp('^arn:' + partition + ':kms:' + region + ':\\d{12}:key/(?:[a-f0-9-]{36}|mrk-[a-f0-9]{32})$').test(kms)) reject('script_kms', 'Use an existing regional symmetric script key ARN.');
+    const roleResource=roleMatch?.[2]??'',roleBase=roleResource.split('/').at(-1)??'',rolePath=roleResource.slice(0,roleResource.length-roleBase.length);
+    if (!roleMatch||roleBase.length>64||rolePath.length+1>512||roleResource.includes('//')) reject('role', 'Use an existing same-account execution role ARN with role name up to64/path up to512 characters.');
+    if (!scriptMatch || scriptMatch[1]!.includes('..') || /^\d+\.\d+\.\d+\.\d+$/.test(scriptMatch[1]!) || scriptMatch[2]!.split('/').some(part => part === '.' || part === '..') || script.includes('//', 5)) reject('script', 'Use an exact private regional PySpark S3 object URI, without traversal, IP-address bucket, wildcard or query string.');
+    if (kms && !new RegExp('^arn:' + partition + ':kms:' + region + ':\\d{12}:key/(?:[a-f0-9]{8}-[a-f0-9]{4}-[1-5][a-f0-9]{3}-[ab89][a-f0-9]{3}-[a-f0-9]{12}|mrk-[a-f0-9]{32})$').test(kms)) reject('script_kms', 'Use an existing regional symmetric script key ARN supported by the provider.');
     if (![7, 14, 30, 60, 90, 180, 365].includes(logDays)) reject('log_days', 'Choose log retention.');
     if (!['YES', 'NO'].includes(network)) reject('private', 'Choose service-managed or private VPC networking.');
     if (network === 'YES') {
       if (subnets.length < 2 || subnets.length > 3 || subnets.some(value => !/^subnet-(?:[a-f0-9]{8}|[a-f0-9]{17})$/.test(value))) reject('subnets', 'Use two or three private distinct-AZ subnets.');
       if (!groups.length || groups.length > 5 || groups.some(value => !/^sg-(?:[a-f0-9]{8}|[a-f0-9]{17})$/.test(value))) reject('groups', 'Use 1–5 existing worker security groups.');
+      if((emrServerlessZones[region]?.length??3)<subnets.length)reject('subnets','Use two subnets here; the published service supports only two distinct AZ IDs in this region.');
     }
+    if (!awsServiceRegion.options!.some(option=>option.value===region))reject('aws_region','Select a supported region.');
+    if(findings.length)return {...awsServiceModule(region,[],'',findings),files:{}};
     const bucket = scriptMatch?.[1] ?? '', key = scriptMatch?.[2] ?? '', scriptArn = 'arn:' + partition + ':s3:::' + bucket + '/' + key;
-    const driver = { sparkSubmit: { entryPoint: script, sparkSubmitParameters: '--conf spark.dynamicAllocation.enabled=true --conf spark.dynamicAllocation.minExecutors=1 --conf spark.dynamicAllocation.maxExecutors=' + (cpu / 4 - 1) + ' --conf spark.driver.cores=4 --conf spark.driver.memory=14g --conf spark.executor.cores=4 --conf spark.executor.memory=14g' } };
+    const driver = { sparkSubmit: { entryPoint: script, sparkSubmitParameters: '--conf spark.dynamicAllocation.enabled=true --conf spark.dynamicAllocation.initialExecutors=1 --conf spark.dynamicAllocation.minExecutors=1 --conf spark.dynamicAllocation.maxExecutors=' + (cpu / 4 - 1) + ' --conf spark.driver.cores=4 --conf spark.driver.memory=14g --conf spark.driver.memoryOverhead=2g --conf spark.executor.cores=4 --conf spark.executor.memory=14g --conf spark.executor.memoryOverhead=2g'+(scaling?' --conf spark.emr-serverless.scalingProfile='+scaling+' --conf spark.openlineage.disabled=true':'') } };
+    const jobTemplate={executionRoleArn:role,name:name+'-job',executionTimeoutMinutes:timeout,jobDriver:driver,configurationOverrides:{monitoringConfiguration:{managedPersistenceMonitoringConfiguration:{enabled:false},cloudWatchLoggingConfiguration:{enabled:true,logGroupName:'/aws/emr-serverless/'+name,logStreamNamePrefix:name}}}};
+    const networkChecks=network==='YES'?' && data.aws_vpc.workers.state == "available" && data.aws_vpc.workers.enable_dns_support && data.aws_vpc.workers.enable_dns_hostnames && alltrue([for subnet in data.aws_subnet.selected : subnet.state == "available" && !subnet.map_public_ip_on_launch && !subnet.ipv6_native && subnet.available_ip_address_count >= '+cpu/4+' && (try(subnet.outpost_arn, null) == null || try(subnet.outpost_arn, "") == "") && can(regex('+JSON.stringify('^'+region+'[a-z]$')+', subnet.availability_zone))'+(emrServerlessZones[region]?' && contains('+hcl(emrServerlessZones[region])+', subnet.availability_zone_id)':'')+'])':'';
     const guide = [
       '# EMR Serverless Spark application',
+      '## Release, capacity and boundary decisions\nThe region dropdown contains the published Serverless endpoints; regional minimum releases and published physical AZ IDs are checked separately from account-specific AZ names. Newer regions can require 7.10 or later. Qualify the exact release/architecture and native libraries with actual regional metadata and a pilot. Each worker has four vCPUs, 14g Spark memory and explicit 2g memory overhead. Initial and minimum executor counts are one; the maximum reserves one worker for the driver, including the eight-vCPU application. No initial worker capacity is configured. An application cap does not grant account quota or guarantee a spending limit. From emr-spark-8.2.0 the selected scaling profile is explicit and this submitted job disables automatic OpenLineage emission to Glue; this is not an account-wide IAM denial or a guarantee about modified scripts.',
+      '## Launcher and private-network evidence\nPreview validates the complete job template and invokes Terraform output; a protected remote backend can require credentials and network access. Preview makes no AWS CLI calls and submits no job. Explicit start also checks actual application architecture, capacity, idle settings and network, the bucket public-access block and source object metadata/encryption. Metadata checks do not pin the object content or version: approve provenance and prevent unintended script replacement separately. CLI calls ignore configured endpoint URLs, use one total attempt and restore caller settings. The request with its client token is saved before submission; inspect that request and actual job status after an uncertain result instead of blindly starting again. Private subnet checks reserve enough free addresses for all recipe workers in any selected AZ; this floor is not a universal service quota or proof of routes, endpoint policies or effective egress.',
+      '## Authorization and retention\nBefore any workload transfer or job, record the actual civilian, DoD or State authorization boundary, data classification/handling, allowed region and service offering, role permissions, cryptographic requirements, metadata/log handling and retention decisions. Product presence does not establish an ATO, approved product status or FIPS validation. GovCloud feature availability and the approved operator endpoint configuration need separate verification. This package does not modify agency approvals or assert classified-workload eligibility.',
       '## Prepare\nVerify exact Serverless release/architecture availability, native Python/JAR dependencies, Spark compatibility and account vCPU quotas. This recipe provides 4-vCPU workers with 14g Spark memory plus platform overhead, an application cap of four GiB aggregate memory per vCPU, a bounded executor count and no preinitialized capacity. It is not a complete workload-sizing recommendation. Review the supplied existing script and data/service permissions. SYNTHETIC-EXAMPLE.py uses only generated numeric data and no external dataset, so it can be reviewed/uploaded separately for a pilot. This package does not upload or replace the existing script. The runtime role must trust emr-serverless.amazonaws.com with account/application-scoped conditions; output role_trust_example_json is a post-creation example for owner review, not an automatic trust update.',
       '## Deploy\nRun terraform init, terraform validate and terraform plan -out=service.tfplan. Review exact script bucket/role/key, capacity, optional worker network and log retention; apply the reviewed plan. The application has auto-start-on-job enabled and idle auto-stop, but no job is submitted and no initial worker capacity is allocated by this configuration. Optional existing VPC groups must permit required intra-worker traffic and S3/CloudWatch/KMS/data routing; endpoints, policies, DNS and address capacity remain owner prerequisites. The application is private worker infrastructure, not a public web endpoint. Custom scripts needing datasets, catalogs, secrets or writes require separately reviewed execution-role permissions; this scoped package grants only the selected script read, optional key decrypt and this log group write/discovery.',
       '## Submit explicitly\nReview START.ps1, then run it without -Start to inspect the local Terraform job request. When ready, run START.ps1 -Start from the approved operator identity. It checks the package name/region/account/runtime role/script request, STS account, actual application ARN/name/release/type and the existing source object owner before submitting. No arguments or dataset locations are accepted from the command line. Each explicit start gets a client token and one request; do not blindly resubmit after a timeout. Save JobRunId and inspect get-job-run for the same application/region until the terminal status is known. The caller needs application StartJobRun/GetApplication, exact role PassRole, object metadata access and any required monitoring permissions. The execution role is a different identity. No IAM token, access key, schedule or automatic job retry is created.',
@@ -57,17 +76,18 @@ export const AWS_EMR_SERVERLESS_SERVICE = {
       'https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/jobs-spark.html\nhttps://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/logging.html',
     ].join('\n\n') + '\n';
     const result = awsServiceModule(region, [
-      dat('aws_caller_identity', 'current', {}), dat('aws_iam_role', 'execution', { name: roleMatch?.[2]?.split('/').at(-1) ?? '' }), dat('aws_s3_bucket', 'script', { bucket }),
-      ...(kms ? [dat('aws_kms_key', 'script', { key_id: kms })] : []),
-      ...(network === 'YES' ? [dat('aws_subnet', 'selected', { for_each: x('toset(' + JSON.stringify(subnets) + ')'), id: x('each.value') }), dat('aws_security_group', 'workers', { for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') })] : []),
-      res('aws_cloudwatch_log_group', 'jobs', { name: '/aws/emr-serverless/' + name, retention_in_days: logDays }),
-      res('aws_emrserverless_application', 'configured', { name, release_label: release, type: 'SPARK', architecture, tags: x(hcl({ Name: name })) }, [
+      blk('provider',{alias:'spark',region,allowed_account_ids:[account]},[],['aws']),
+      dat('aws_caller_identity', 'current', {provider:x('aws.spark')}), dat('aws_iam_role', 'execution', {provider:x('aws.spark'),name:roleBase}), dat('aws_s3_bucket', 'script', {provider:x('aws.spark'),bucket }),
+      ...(kms ? [dat('aws_kms_key', 'script', {provider:x('aws.spark'), key_id: kms })] : []),
+      ...(network === 'YES' ? [dat('aws_subnet', 'selected', {provider:x('aws.spark'), for_each: x('toset(' + JSON.stringify(subnets) + ')'), id: x('each.value') }),dat('aws_vpc','workers',{provider:x('aws.spark'),id:x('data.aws_subnet.selected['+JSON.stringify(subnets[0]!) +'].vpc_id')}), dat('aws_security_group', 'workers', {provider:x('aws.spark'), for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') })] : []),
+      res('aws_cloudwatch_log_group', 'jobs', {provider:x('aws.spark'), name: '/aws/emr-serverless/' + name, retention_in_days: logDays, skip_destroy:true }),
+      res('aws_emrserverless_application', 'configured', {provider:x('aws.spark'), name, release_label: release, type: 'SPARK', architecture, tags: x(hcl({ Name: name })) }, [
         blk('maximum_capacity', { cpu: cpu + ' vCPU', memory: cpu * 4 + ' GB', disk: cpu / 4 * 20 + ' GB' }),
         blk('auto_start_configuration', { enabled: true }), blk('auto_stop_configuration', { enabled: true, idle_timeout_minutes: idle }),
         ...(network === 'YES' ? [blk('network_configuration', { subnet_ids: subnets, security_group_ids: groups })] : []),
-        blk('lifecycle', { prevent_destroy: true }, [blk('precondition', { condition: x('data.aws_caller_identity.current.account_id == ' + JSON.stringify(account) + ' && data.aws_iam_role.execution.arn == ' + JSON.stringify(role) + ' && data.aws_s3_bucket.script.region == ' + JSON.stringify(region) + (kms ? ' && data.aws_kms_key.script.enabled && data.aws_kms_key.script.key_spec == "SYMMETRIC_DEFAULT"' : '') + (network === 'YES' ? ' && length(distinct([for subnet in data.aws_subnet.selected : subnet.vpc_id])) == 1 && length(distinct([for subnet in data.aws_subnet.selected : subnet.availability_zone])) == ' + subnets.length + ' && alltrue([for group in data.aws_security_group.workers : contains([for subnet in data.aws_subnet.selected : subnet.vpc_id], group.vpc_id)])' : '')), error_message: 'Use this account role, regional script/key and distinct-AZ same-VPC subnets/groups.' })]),
+        blk('lifecycle', { prevent_destroy: true }, [blk('precondition', { condition: x('data.aws_caller_identity.current.account_id == ' + JSON.stringify(account) + ' && data.aws_iam_role.execution.arn == ' + JSON.stringify(role) + ' && data.aws_s3_bucket.script.region == ' + JSON.stringify(region) + (kms ? ' && data.aws_kms_key.script.arn == ' + JSON.stringify(kms) + ' && data.aws_kms_key.script.enabled && data.aws_kms_key.script.key_state == "Enabled" && data.aws_kms_key.script.key_spec == "SYMMETRIC_DEFAULT" && data.aws_kms_key.script.key_usage == "ENCRYPT_DECRYPT"' : '') + networkChecks + (network === 'YES' ? ' && length(distinct([for subnet in data.aws_subnet.selected : subnet.vpc_id])) == 1 && length(distinct([for subnet in data.aws_subnet.selected : subnet.availability_zone])) == ' + subnets.length + ' && alltrue([for group in data.aws_security_group.workers : contains([for subnet in data.aws_subnet.selected : subnet.vpc_id], group.vpc_id)])' : '')), error_message: 'Use this account role, regional script/key and distinct-AZ same-VPC subnets/groups.' })]),
       ]),
-      res('aws_iam_role_policy', 'execution', { name: name + '-spark-runtime', role: x('data.aws_iam_role.execution.name'), policy: x(jsonencode({ Version: '2012-10-17', Statement: [
+      res('aws_iam_role_policy', 'execution', {provider:x('aws.spark'), name: name + '-spark-runtime', role: x('data.aws_iam_role.execution.name'), policy: x(jsonencode({ Version: '2012-10-17', Statement: [
         { Effect: 'Allow', Action: ['s3:GetObject'], Resource: scriptArn },
         { Effect: 'Allow', Action: ['s3:GetBucketLocation'], Resource: 'arn:' + partition + ':s3:::' + bucket },
         { Effect: 'Allow', Action: ['logs:CreateLogGroup', 'logs:CreateLogStream', 'logs:DescribeLogStreams', 'logs:PutLogEvents'], Resource: e('format("%s:*", aws_cloudwatch_log_group.jobs.arn)') },
@@ -75,34 +95,11 @@ export const AWS_EMR_SERVERLESS_SERVICE = {
         ...(kms ? [{ Effect: 'Allow', Action: ['kms:Decrypt', 'kms:DescribeKey'], Resource: kms }] : []),
       ] })) }),
       output('application_id', 'aws_emrserverless_application.configured.id'),
-      output('start_job_request', '{ applicationId = aws_emrserverless_application.configured.id, executionRoleArn = ' + JSON.stringify(role) + ', name = ' + JSON.stringify(name + '-job') + ', executionTimeoutMinutes = ' + timeout + ', jobDriver = ' + hcl(driver) + ', configurationOverrides = { monitoringConfiguration = { managedPersistenceMonitoringConfiguration = { enabled = false }, cloudWatchLoggingConfiguration = { enabled = true, logGroupName = aws_cloudwatch_log_group.jobs.name, logStreamNamePrefix = ' + JSON.stringify(name) + ' } } } }'),
+      output('start_job_request', 'merge({ applicationId = aws_emrserverless_application.configured.id }, ' + hcl(jobTemplate) + ')'),
       output('application_metadata', '{ arn = aws_emrserverless_application.configured.arn, account = data.aws_caller_identity.current.account_id, region = ' + JSON.stringify(region) + ', name = ' + JSON.stringify(name) + ' }'),
       output('role_trust_example_json', 'jsonencode({ Version = "2012-10-17", Statement = [{ Effect = "Allow", Principal = { Service = "emr-serverless.amazonaws.com" }, Action = "sts:AssumeRole", Condition = { StringEquals = { "aws:SourceAccount" = ' + JSON.stringify(account) + ' }, ArnEquals = { "aws:SourceArn" = aws_emrserverless_application.configured.arn } } }] })'),
     ], guide, findings);
-    const start = [
-      'param([switch]$Start)',
-      "$ErrorActionPreference = 'Stop'",
-      '$raw = terraform output -json start_job_request; if ($LASTEXITCODE -ne 0) { throw "Read this applied package state." }; $job = $raw | ConvertFrom-Json',
-      'if (-not $Start) { $job | ConvertTo-Json -Depth 20; Write-Host "Preview only. No job submitted."; return }',
-      '$raw = terraform output -json application_metadata; if ($LASTEXITCODE -ne 0) { throw "Could not read application metadata." }; $meta = $raw | ConvertFrom-Json',
-      "if ($meta.account -ne '" + account + "' -or $meta.region -ne '" + region + "' -or $meta.name -ne '" + name + "' -or $job.executionRoleArn -ne '" + role + "' -or $job.jobDriver.sparkSubmit.entryPoint -ne '" + script + "') { throw 'Job state does not match this package.' }",
-      'function Read-AwsJson([string[]]$Arguments) { $raw = aws @Arguments; if ($LASTEXITCODE -ne 0) { throw ("AWS request failed: " + $Arguments[0] + " " + $Arguments[1]) }; return ($raw | ConvertFrom-Json) }',
-      "$identity = Read-AwsJson @('sts','get-caller-identity','--output','json'); if ($identity.Account -ne $meta.account) { throw 'Unexpected operator account.' }",
-      "$description = Read-AwsJson @('emr-serverless','get-application','--application-id',$job.applicationId,'--region',$meta.region,'--output','json')",
-      "if ($description.application.arn -ne $meta.arn -or $description.application.name -ne '" + name + "' -or $description.application.releaseLabel -ne '" + release + "' -or $description.application.type -ne 'SPARK' -or $description.application.state -notin @('CREATED','STOPPED','STARTED')) { throw 'Unexpected or unavailable Spark application.' }",
-      "$public = Read-AwsJson @('s3api','get-public-access-block','--bucket','" + bucket + "','--expected-bucket-owner',$meta.account,'--region',$meta.region,'--output','json')",
-      'foreach ($flag in @("BlockPublicAcls","IgnorePublicAcls","BlockPublicPolicy","RestrictPublicBuckets")) { if ($public.PublicAccessBlockConfiguration.$flag -ne $true) { throw "Require all four script-bucket public-access blocks." } }',
-      "$object = Read-AwsJson @('s3api','head-object','--bucket','" + bucket + "','--key','" + key + "','--expected-bucket-owner',$meta.account,'--region',$meta.region,'--output','json')",
-      "if ($object.ServerSideEncryption -like 'aws:kms*' -and $object.SSEKMSKeyId -ne '" + kms + "') { throw 'Enter the actual script KMS key ARN and regenerate before starting.' }",
-      '$job | Add-Member -NotePropertyName clientToken -NotePropertyValue ([guid]::NewGuid().ToString()) -Force',
-      '$requestPath = Join-Path $PSScriptRoot ("start-request-" + $job.clientToken + ".json")',
-      '[System.IO.File]::WriteAllText($requestPath, ($job | ConvertTo-Json -Depth 20), (New-Object System.Text.UTF8Encoding($false)))',
-      'Write-Host ("Preserved idempotent request: " + $requestPath)',
-      "$response = Read-AwsJson @('emr-serverless','start-job-run','--cli-input-json',('file://' + $requestPath),'--region',$meta.region,'--output','json')",
-      'if (-not $response.jobRunId) { throw "No JobRunId returned; reconcile request status before retrying." }',
-      '$response | ConvertTo-Json -Depth 10',
-      'Write-Host "Job request accepted. Record JobRunId and inspect get-job-run; completion is not yet verified."',
-    ].join('\n') + '\n';
-    return { ...result, files: { ...result.files, 'START.ps1': start, 'SYNTHETIC-EXAMPLE.py': 'from pyspark.sql import SparkSession\nspark = SparkSession.builder.appName("archtoolkit-synthetic-pilot").getOrCreate()\ntry:\n    spark.range(1000).selectExpr("id % 10 AS bucket").groupBy("bucket").count().orderBy("bucket").show()\nfinally:\n    spark.stop()\n' } };
+    const start=emrLauncher({region,partition,name,account,role,script,bucket,key,kms,release,architecture,cpu,idle,network,subnets,groups,job:jobTemplate});
+    return { ...result, files: { ...result.files, 'START.ps1': start, 'JOB-TEMPLATE.json':JSON.stringify(jobTemplate,null,2)+'\n', 'SYNTHETIC-EXAMPLE.py': 'from pyspark.sql import SparkSession\nspark = SparkSession.builder.appName("archtoolkit-synthetic-pilot").getOrCreate()\ntry:\n    spark.range(1000).selectExpr("id % 10 AS bucket").groupBy("bucket").count().orderBy("bucket").show()\nfinally:\n    spark.stop()\n' } };
   },
 } satisfies Blueprint;

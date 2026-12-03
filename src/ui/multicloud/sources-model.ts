@@ -6,10 +6,10 @@
  * the coupling files.
  */
 
-import { info, type Finding } from '../../core/findings.ts';
+import { error,info, type Finding } from '../../core/findings.ts';
 import type { Verification } from '../../vcf/provenance.ts';
 import { acceptEdges, type ProposedEdge } from '../../multicloud/plan/discovery/flows.ts';
-import { mergeIntake } from '../../multicloud/plan/intake/merge.ts';
+import { mergeIntake,mergeRowKey,sourceIdentityConflicts } from '../../multicloud/plan/intake/merge.ts';
 import { inventoryOptions, workloadsFromInventory } from '../../multicloud/plan/intake/from-inventory.ts';
 import type { StoredEstate } from '../../kit/estate-store.ts';
 import type { IntakeResult } from '../../multicloud/plan/intake/adapter.ts';
@@ -161,9 +161,16 @@ const key = (name: string): string => name.trim().toLowerCase();
  * summary of what was added and refreshed.
  */
 export function applyIntake(plan: Plan, result: IntakeResult, mode: MergeMode): { plan: Plan; summary: MergeSummary; findings: Finding[] } {
+  const conflicts=mode==='merge'?sourceIdentityConflicts(plan.workloads,result.workloads):[];
+  if(conflicts.length){
+    const problems=conflicts.map(key=>error('plan.sources.duplicate-name','Refresh stopped: legacy rows cannot be safely matched to distinct VM identities: '+key+'.',{path:'intake.identity.'+encodeURIComponent(key),remediation:'Back up the plan and reconcile these source identities. Use Replace only after reviewing the loss of existing row edits; imported UUID/managed-object identities will then be retained.'}));
+    const problemPaths = new Set(problems.map(problem => problem.path));
+    const retained = (plan.intakeFindings ?? []).filter(f => !problemPaths.has(f.path));
+    return{plan:{...plan,intakeFindings:[...retained,...problems]},findings:[...result.findings,...problems],summary:{mode,workloads:{added:0,refreshed:0,total:plan.workloads.length},databases:{added:0,refreshed:0,total:plan.databases.length},apps:{added:0,total:plan.apps.length}}};
+  }
   const before = {
-    w: new Set(plan.workloads.map((w) => key(w.name))),
-    d: new Set(plan.databases.map((d) => key(d.name))),
+    w: new Set(plan.workloads.map((w) => w.id)),
+    d: new Set(plan.databases.map((d) => d.id)),
     a: new Set(plan.apps.map((a) => key(a.name))),
   };
   const merged = mergeIntake(plan, result, mode);
@@ -177,29 +184,31 @@ export function applyIntake(plan: Plan, result: IntakeResult, mode: MergeMode): 
     workloads = merged.workloads.map((w) => byId.get(w.id) ?? w);
     findings.push(...d.findings);
   }
-  const incomingW = new Set(result.workloads.map((w) => key(w.name)));
-  const incomingD = new Set(result.databases.map((d) => key(d.name)));
+  const incomingW = new Set(result.workloads.map(mergeRowKey));
+  const incomingD = new Set(result.databases.map(mergeRowKey));
   const summary: MergeSummary = {
     mode,
     workloads: {
-      added: workloads.filter((w) => !before.w.has(key(w.name))).length,
-      refreshed: mode === 'merge' ? [...incomingW].filter((n) => before.w.has(n)).length : 0,
+      added: workloads.filter((w) => !before.w.has(w.id)).length,
+      refreshed: mode === 'merge' ? workloads.filter(w=>before.w.has(w.id)&&incomingW.has(mergeRowKey(w))).length : 0,
       total: workloads.length,
     },
     databases: {
-      added: merged.databases.filter((d) => !before.d.has(key(d.name))).length,
-      refreshed: mode === 'merge' ? [...incomingD].filter((n) => before.d.has(n)).length : 0,
+      added: merged.databases.filter((d) => !before.d.has(d.id)).length,
+      refreshed: mode === 'merge' ? merged.databases.filter(d=>before.d.has(d.id)&&incomingD.has(mergeRowKey(d))).length : 0,
       total: merged.databases.length,
     },
     apps: { added: merged.apps.filter((a) => !before.a.has(key(a.name))).length, total: merged.apps.length },
   };
-  return { plan: { ...plan, workloads, databases: merged.databases, apps: merged.apps }, summary, findings };
+  const resolved=new Set(result.workloads.filter(w=>w.sourceUid&&w.sourceKey).map(w=>'intake.identity.'+encodeURIComponent(w.sourceKey!)));
+  const intakeFindings=mode==='replace'&&result.workloads.length?[]:(plan.intakeFindings??[]).filter(f=>!(f.code==='plan.sources.duplicate-name'&&resolved.has(f.path??'')));
+  return { plan: { ...plan, workloads, databases: merged.databases, apps: merged.apps,intakeFindings }, summary, findings };
 }
 
 /** The summary in words. */
 export function summaryText(s: MergeSummary): string {
   const part = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
-  const verb = s.mode === 'replace' ? 'Replaced the rows' : 'Merged by name';
+  const verb = s.mode === 'replace' ? 'Replaced the rows' : 'Merged by source identity or name';
   return `${verb}: ${part(s.workloads.added, 'server')} added${s.mode === 'merge' ? `, ${s.workloads.refreshed} refreshed (edited cells kept)` : ''}; `
     + `${part(s.databases.added, 'database')} added; ${part(s.apps.added, 'application')} added. `
     + `The plan now has ${part(s.workloads.total, 'server')}, ${part(s.databases.total, 'database')} and ${part(s.apps.total, 'application')}.`;

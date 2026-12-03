@@ -7,25 +7,27 @@ export const AWS_DETECTIVE_SERVICE={
   id:'aws_service_detective_graph',label:'Enable a new account-owned Detective behavior graph',
   description:'New regional behavior graph starts telemetry ingestion immediately when applied. Existing graphs require reconciliation; no member invitations, organization enrollment or findings remediation.',
   emits:['aws_detective_graph'],
-  inputs:[awsServiceRegion,{id:'name',label:'Graph label (no sensitive data)',control:'text'},
+  inputs:[{...awsServiceRegion,options:awsServiceRegion.options .filter(option=>['us-east-1','us-east-2','us-west-1','us-west-2'].includes(option.value))},{id:'name',label:'Graph label (no sensitive data)',control:'text'},
     {id:'account',label:'Expected graph administrator account ID',control:'text'},
-    {id:'approved',label:'Owner approved default ingestion, retention and charges',control:'select',default:'false',options:[{value:'false',label:'Approval not recorded'},{value:'true',label:'Core, EKS audit and AWS security findings approved'}],hint:'New graphs enable both optional source packages by default. This provider workflow cannot pre-disable them before initial ingestion.'},
+    {id:'approved',label:'Owner approved default ingestion, retention and charges',control:'select',default:'false',options:[{value:'false',label:'Approval not recorded'},{value:'true',label:'Core, EKS audit and AWS security findings approved'}],hint:'New graphs enable both optional source packages by default. This provider cannot pre-disable them. Separately review console assistant cross-region processing before granting investigator access.'},
   ],
   build(values)                                    {
     const findings          =[],reject=(path       ,message       )=>findings.push(error('aws.detective.'+path,message,{path}));
-    const region=String(values.aws_region??''),name=String(values.name??'').trim(),account=String(values.account??'').trim(),approved=String(values.approved)==='true';
+    const text=(key       )=>{const value=values[key];if(value!==undefined&&typeof value!=='string')reject(key,'Use a text value, not a saved array, object, number or flag.');return typeof value==='string'?value.trim():'';};
+    const region=text('aws_region'),name=text('name'),account=text('account'),approved=values.approved===true||values.approved==='true';
     if(!['us-east-1','us-east-2','us-west-1','us-west-2'].includes(region))reject('aws_region','Initial workflow covers four US commercial Detective FIPS regions; other partitions/regions need qualification.');
     if(!/^[a-z][a-z0-9-]{1,38}[a-z0-9]$/.test(name))reject('name','Use3–40 lowercase letters/digits/internal hyphens, without sensitive metadata.');
     if(!/^\d{12}$/.test(account))reject('account','Use the12-digit graph administrator account.');
     if(!approved)reject('approved','Graph creation immediately enables telemetry ingestion, including both default optional packages. Record owner approval before generating this enablement plan.');
+    if(findings.length)return {...awsServiceModule(region,[],GUIDE,findings),files:{}};
     const result=awsServiceModule(region,[
       blk('provider',{alias:'investigation',region,use_fips_endpoint:true,allowed_account_ids:[account]},[],['aws']),
-      dat('aws_caller_identity','current',{}),
+      dat('aws_caller_identity','current',{provider:x('aws.investigation')}),
       res('aws_detective_graph','configured',{provider:x('aws.investigation'),tags:x(hcl({Name:name}))},[
         blk('lifecycle',{prevent_destroy:true},[blk('precondition',{condition:x('data.aws_caller_identity.current.account_id == '+JSON.stringify(account)),error_message:'Require exact approved graph administrator account; run INSPECT.py to reconcile existing graphs before apply.'}),
-          blk('postcondition',{condition:x('startswith(self.graph_arn, '+JSON.stringify('arn:aws:detective:'+region+':'+account+':graph:')+')'),error_message:'Graph ARN must match the approved region and administrator account.'})]),
+          blk('postcondition',{condition:x('can(regex('+JSON.stringify('^arn:aws:detective:'+region+':'+account+':graph:[a-f0-9]{32}$')+', self.graph_arn))'),error_message:'Graph ARN must match the approved region, administrator account and exact identifier.'})]),
       ]),output('graph_arn','aws_detective_graph.configured.graph_arn')],GUIDE,findings);
-    return {...result,files:{...result.files,'INSPECT.py':detectiveInspection,'DETECTIVE-CONFIG.json':JSON.stringify({region,name,account,approvedPackages:['DETECTIVE_CORE','EKS_AUDIT','ASFF_SECURITYHUB_FINDING']},null,2)+'\n'}};
+    return {...result,files:{...result.files,'requirements.txt':'boto3>=1.44.12,<2\nbotocore>=1.44.12,<2\n','ASSISTANT-DENY-REVIEW.json':JSON.stringify({Version:'2012-10-17',Statement:[{Sid:'DenyUnapprovedDetectiveAssistant',Effect:'Deny',Action:['detective:InvokeAssistant'],Resource:'*'}]},null,2)+'\n','INSPECT.py':detectiveInspection,'DETECTIVE-CONFIG.json':JSON.stringify({region,name,account,approvedPackages:['DETECTIVE_CORE','EKS_AUDIT','ASFF_SECURITYHUB_FINDING']},null,2)+'\n'}};
   },
 }                    ;
 const GUIDE=`# Account-owned Detective behavior graph enablement
@@ -35,6 +37,10 @@ This is actual service ENABLEMENT when an owner applies the plan, not an empty/d
 Initial four US commercial FIPS control API regions. Native provider alias restricts expected administrator account and region. Existing graphs must be reconciled/imported under independent owner review: CreateGraph can return the same existing graph instead of creating a new one, so a matching Terraform create plan is not proof the account has no graph. Run python INSPECT.py before plan; it paginates all account-owned administrator graphs and requires none. Do not reset/delete a graph to make preflight pass. Owner must coordinate graph creation/state ownership against concurrent changes; inspection and apply are not atomic.
 
 Before enablement approve actual telemetry contents, civilian/DoD/State classification, ATO/SSP/APL/CDM/DoDIN, privacy, CMVP, residency, retention/records/legal-hold, investigator permissions/support and expected ingestion fees. Metadata/logs/findings may contain sensitive identifiers. Detective retains received source data for up to one year; it is not a configurable archival/immutable evidence repository. Independent service streams do not use/reconfigure existing CloudTrail/VPC flow log destinations. There is no requirement to enable GuardDuty for48hours before Detective: AWS removed that prerequisite in2024. Do not create redundant trails/flow logs/GuardDuty as an invented prerequisite. Align investigation administrators with existing GuardDuty/SecurityHub ownership where appropriate under a separately reviewed organization design.
+
+Finding Group Summary has a separate data boundary: from February16,2026 AWS documents cross-region inference within its listed geographies; storage in the originating region does not mean all processing stays there. When this processing is unapproved, the identity owner must apply and test the documented detective:InvokeAssistant deny on investigator console roles before use. ASSISTANT-DENY-REVIEW.json is a deny-only policy for that review; this package does not attach it or set console preferences. Verify every actual access path. The metadata inspector neither invokes summaries nor proves they are disabled for other users.
+
+The inspector validates bounded64KiB unique finite JSON, exact fields/types, approved default-package set and owner/region/name before credentials are loaded. Clients pin regional SigV4/FIPS, disable dual-stack, ignore configured endpoint URLs and bound reads to three total attempts. Native caller metadata uses the same account-restricted FIPS provider. Install requirements.txt in an approved pinned environment. Neither endpoint metadata nor a graph plan establishes end-to-end cryptographic compliance, data authorization or ingestion coverage.
 
 Review the protected backend, least deployment/investigator roles, service roles, data-protection model, log API access and quotas. Run terraform init/validate/plan and owner-apply only the approved enablement plan. Graph prevent_destroy blocks ordinary Terraform deletion but is not an immutable-data guarantee or protection against separate AWS API callers. This package creates no broad investigator/admin IAM policy, member invitation/email, account autoenrollment or organization administrator. Do not call DeleteGraph as rollback.
 
@@ -50,4 +56,5 @@ https://docs.aws.amazon.com/detective/latest/userguide/source-data-types-asff.ht
 https://docs.aws.amazon.com/detective/latest/userguide/detective-source-data-about.html
 https://docs.aws.amazon.com/detective/latest/userguide/doc-history.html
 https://docs.aws.amazon.com/general/latest/gr/detective.html
+https://docs.aws.amazon.com/detective/latest/userguide/finding-group-summary.html
 `;

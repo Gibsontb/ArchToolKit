@@ -1,8 +1,10 @@
 import {isVisible,type Blueprint,type BlueprintGroup,type BlueprintInput} from '../kit/blueprint.ts';
 import { error } from '../core/findings.ts';
 import { AWS_BLUEPRINT_VARIANT_AVAILABILITY,awsAvailabilityForResource,type ServiceAvailability } from './aws-service-availability.ts';
+import {withAwsRegionAvailability} from './aws-region-availability.ts';
 /** Keep lazy schemas live and enforce catalog lifecycle on every engine's build path. */
 export function withAwsServiceEligibility(blueprint: Blueprint, availability?: ServiceAvailability): Blueprint {
+  blueprint=withAwsRegionAvailability(blueprint);
   const feature=blueprint.emits.map(type=>awsAvailabilityForResource(type)).find(Boolean);
   const variant=!feature&&!availability?AWS_BLUEPRINT_VARIANT_AVAILABILITY[blueprint.id]:undefined;
   availability=feature??availability??variant?.availability;

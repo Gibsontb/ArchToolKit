@@ -30,3 +30,12 @@ test('DocumentDB configures both audit parameter and log export with explicit re
 test('DocumentDB rejects incomplete multi-AZ topology and unsafe or unsupported inputs', () => {
   for (const [key, value] of Object.entries({ subnets: 'subnet-0123456789abcdef0,subnet-0123456789abcdef1', nodes: 4, username: 'bad_user', version: '3.6.0', audit: 'disabled', retention: 0, kms: 'bad' })) assert.ok(AWS_DOCDB_SERVICE.build({ ...values, [key]: value }).findings.some(finding => finding.path === key), key);
 });
+test('DocumentDB rejects coerced inputs without artifacts and resolves healthy customer keys',()=>{
+  for(const key of ['aws_region','name','version','instance','username','storage','kms','audit','snapshot','subnets','clients'])for(const value of [[],['value'],{},true,123]){const r=AWS_DOCDB_SERVICE.build({...values,[key]:value});assert.ok(r.findings.some(f=>f.path===key),key);assert.deepEqual(r.files,{});}
+  for(const key of ['nodes','retention','log_days'])for(const value of [[],[3],{},true,false,null,'',' ',NaN,Infinity]){const r=AWS_DOCDB_SERVICE.build({...values,[key]:value});assert.ok(r.findings.some(f=>f.path===key));assert.deepEqual(r.files,{});}
+  const key='arn:aws:kms:us-east-1:123456789012:key/mrk-'+'a'.repeat(32),r=AWS_DOCDB_SERVICE.build({...values,kms:key});assert.deepEqual(r.findings,[]);
+  for(const id of ['12345678-abcd-abcd-abcd-123456789abc','12345678-abcd-4bcd-7bcd-123456789abc']){const invalid=AWS_DOCDB_SERVICE.build({...values,kms:'arn:aws:kms:us-east-1:123456789012:key/'+id});assert.ok(invalid.findings.some(f=>f.path==='kms'));assert.deepEqual(invalid.files,{});}
+  assert.match(r.files['main.tf']!,/kms_key_id\s+= data.aws_kms_key.storage.arn/);assert.match(r.files['main.tf']!,/key_manager == "CUSTOMER"/);
+  assert.doesNotMatch(r.files['main.tf']!,/publicly_accessible\s*=(?!=)/);assert.match(r.files['main.tf']!,/self.publicly_accessible == false/);assert.match(r.files['main.tf']!,/skip_destroy\s+= true/);assert.match(r.files['main.tf']!,/available_ip_address_count >= 2/);
+  assert.match(r.files['CHECK-CAPACITY.py']!,/StorageType/);assert.doesNotMatch(r.files['CHECK-CAPACITY.py']!,/create_db_cluster\(|modify_db_cluster\(|get_secret_value\(/);
+});
