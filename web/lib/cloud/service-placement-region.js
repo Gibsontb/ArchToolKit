@@ -5,6 +5,7 @@ import {AWS_REGIONS} from '../kit/regions.js';
 export function servicePlacementRegion(platform       ,values                ,reference       ,blueprint        ,inputKeys                   )       {
  if(platform!=='aws'||blueprint==='stack')return reference.trim();
  if(blueprint==='cfn:AWS::Cases::Domain'&&values.cases_setup!=='NEW_DOMAIN_EXISTING_INSTANCE')return reference.trim();
+ if(blueprint==='cfn:AWS::IoT::Job'&&values.iot_job_setup!=='SNAPSHOT_THINGS')return reference.trim();
  for(const key of ['aws_region','p.region','r.region','region']){
   if(inputKeys&&!inputKeys.includes(key))continue;
   const value=values[key];

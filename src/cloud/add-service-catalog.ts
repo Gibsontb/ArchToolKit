@@ -9,6 +9,7 @@ import { AWS_SCHEDULER_SERVICE } from './aws-scheduler-service.ts';
 import { AWS_PIPES_SERVICE } from './aws-pipes-service.ts';
 import { AWS_REDSHIFT_PROVISIONED_SERVICE } from './aws-redshift-provisioned-service.ts';
 import { AWS_DRS_SERVICE } from './aws-drs-service.ts';
+import { AWS_DISCOVERY_SUMMARY_SERVICE } from './aws-discovery-summary-service.ts';
 import { AWS_DIRECTCONNECT_SERVICE } from './aws-directconnect-service.ts';
 import { AWS_CLOUDWAN_SERVICE } from './aws-cloudwan-service.ts';
 import { AWS_STORAGEGATEWAY_SERVICE } from './aws-storagegateway-service.ts';
@@ -72,6 +73,8 @@ import { AWS_CONFIG_SERVICE } from './aws-config-service.ts';
 import { AWS_APPCONFIG_SERVICE } from './aws-appconfig-service.ts';
 import { AWS_LAMBDA_SQS_SERVICE } from './aws-lambda-sqs-service.ts';
 import { AWS_IDENTITY_CENTER_SERVICE } from './aws-identity-center-service.ts';
+import { AWS_STS_IDENTITY_SERVICE } from './aws-sts-identity-service.ts';
+import { AWS_LINUX_SUBSCRIPTIONS_SERVICE } from './aws-linux-subscriptions-service.ts';
 import { AWS_SERVICE_AVAILABILITY, type ServiceAvailability } from './aws-service-availability.ts';
 import { AWS_APPRUNNER_SERVICE } from './aws-apprunner-service.ts';
 import { AWS_PROMETHEUS_SERVICE } from './aws-prometheus-service.ts';
@@ -346,6 +349,8 @@ export function addServicesFor(platform:string):readonly AddService[]{
     if (dataSync) merged[merged.indexOf(dataSync)] = { ...dataSync, terraform: [AWS_DATASYNC_SERVICE, AWS_DATASYNC_NFS_SERVICE, AWS_DATASYNC_EFS_SERVICE, AWS_DATASYNC_SMB_SERVICE, AWS_DATASYNC_FSX_WINDOWS_SERVICE, ...dataSync.terraform] };
     const mgn = merged.find(row => row.id === 'aws-application-migration-service');
     if (mgn) merged[merged.indexOf(mgn)] = { ...mgn, terraform: [AWS_MGN_SERVICE, AWS_MGN_CUTOVER_SERVICE, ...mgn.terraform] };
+    const discoverySummary=merged.find(row=>row.id==='aws-application-discovery-service');
+    if(discoverySummary)merged[merged.indexOf(discoverySummary)]={...discoverySummary,terraform:[AWS_DISCOVERY_SUMMARY_SERVICE,...discoverySummary.terraform]};
     const sageMaker=merged.find(row=>row.id==='amazon-sagemaker-ai');
     if(sageMaker)merged[merged.indexOf(sageMaker)]={...sageMaker,terraform:[AWS_SAGEMAKER_SERVICE,...sageMaker.terraform]};
     const eksIdentity=merged.find(row=>row.id==='amazon-elastic-kubernetes-service');
@@ -665,6 +670,27 @@ export function addServicesFor(platform:string):readonly AddService[]{
       const managementTypes=new Set(['AWS::IoT::Job','AWS::IoT::JobTemplate']);
       if(management)merged[merged.indexOf(management)]={...management,native:[...new Set([...management.native,...iotCore.native.filter(type=>managementTypes.has(type))])],description:'Configure IoT jobs and job templates through their existing native resource forms. Review the approved device targets, job document, rollout and abort/retry behavior before deployment. This routing does not execute a remote operation or qualify a complete device-management migration.'};
     }
+    const linuxSubscriptions=merged.find(row=>row.id==='aws-license-manager-linux-subscriptions');
+    if(linuxSubscriptions)merged[merged.indexOf(linuxSubscriptions)]={...linuxSubscriptions,terraform:[AWS_LINUX_SUBSCRIPTIONS_SERVICE,...linuxSubscriptions.terraform],description:'Inspect existing single-account commercial Linux subscription discovery for exact approved EC2 IDs. Separate from traditional license configurations and Windows/AD user subscriptions. No discovery enablement, provider secrets, subscription purchase or licensing/BYOL/migration-rights inference.'};
+    const stsIdentity=merged.find(row=>row.id==='aws-security-token-service');
+    if(stsIdentity)merged[merged.indexOf(stsIdentity)]={...stsIdentity,terraform:[AWS_STS_IDENTITY_SERVICE,...stsIdentity.terraform],description:'STS runtime identity and temporary-credential APIs, not independent infrastructure. Export a bounded identity-only existing role-session check; use approved IAM role/trust or Identity Center prerequisites separately. Exact caller identity is not permission, MFA, ATO or service readiness evidence.',runtimeApi:{setupService:'aws-identity-and-access-management',setupEngine:'terraform',setupBlueprint:'aws_service_iam',message:'IAM role/trust configuration is a separate prerequisite. For workforce federation use IAM Identity Center (aws-iam-identity-center / aws_service_identity_center), documented in the exported guide. Reuse approved existing temporary credentials; no token, role session or permission is created by this reader.',reference:'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html'}};
+    const qConnect=merged.find(row=>row.id==='amazon-q-connect'),qInConnect=merged.find(row=>row.id==='q-in-connect');
+    if(qConnect&&qInConnect){
+      const wisdomTypes=new Set(['AIAgent','AIAgentVersion','AIGuardrail','AIGuardrailVersion','AIPrompt','AIPromptVersion','Assistant','AssistantAssociation','KnowledgeBase','MessageTemplate','MessageTemplateVersion','QuickResponse'].map(name=>'AWS::Wisdom::'+name));
+      const description='Amazon Q in Connect uses the shared Wisdom API namespace, now documented with Connect Customer AI agents; it is separate from other Amazon Q products. Assistant is a foundation domain resource only. Knowledge sources, instance association, encryption/key access, flow configuration, permissions, prompts/model selection, consent and data/inference boundaries require separate qualification. Other native forms remain raw setup, not a qualified AI-agent workflow. Exporting an assistant does not ingest content, invoke a model, process a contact or establish a complete migration.';
+      merged[merged.indexOf(qConnect)]={...qConnect,name:'Amazon Q in Connect (QConnect API)',native:[...new Set([...qConnect.native,...qInConnect.native.filter(type=>wisdomTypes.has(type))])],description};
+      merged[merged.indexOf(qInConnect)]={...qInConnect,description};
+    }
+    const smsLegacy=merged.find(row=>row.id==='amazon-pinpoint-sms-and-voice-service'),smsV2=merged.find(row=>row.id==='amazon-pinpoint-sms-voice-v2');
+    if(smsLegacy&&smsV2){
+      const smsTypes=smsLegacy.native.filter(type=>type.startsWith('AWS::SMSVOICE::'));
+      merged[merged.indexOf(smsV2)]={...smsV2,name:'AWS End User Messaging SMS and Voice v2',native:[...new Set([...smsV2.native,...smsTypes])],description:'Current SMS and Voice v2 API (pinpoint-sms-voice-v2), separate from retired Pinpoint engagement analytics and the legacy v1 API. ConfigurationSet and OptOutList provide initial configuration structures; existing consent/suppression records and application callers require separate migration. Other native forms are raw, unqualified setup: phone-number/sender-ID/registration/pool operations can incur charges or regulatory effects. ProtectConfiguration defaults all country capabilities to ALLOW: explicitly review country rules before deployment. No message sending or number purchase is executed by this toolkit.'};
+      merged[merged.indexOf(smsLegacy)]={...smsLegacy,native:smsLegacy.native.filter(type=>!smsTypes.includes(type)),description:'Legacy SMS and Voice v1 API uses its own endpoint and request model. The SMSVOICE native resources belong to current AWS End User Messaging SMS and Voice v2, not a compatible v1 resource API. Existing v1 callers require separate reviewed API migration; this is not retired Pinpoint engagement analytics.',runtimeApi:{setupService:smsV2.id,setupEngine:'cloudformation',message:'Choose AWS End User Messaging SMS and Voice v2 for explicit native configuration setup. Legacy v1 and v2 are distinct APIs; changing setup does not migrate callers, consent, opt-outs or delivery behavior. No sending, number purchase or automatic migration is performed.',reference:'https://docs.aws.amazon.com/sms-voice/latest/userguide/'}};
+    }
+    const sap=merged.find(row=>row.id==='aws-systems-manager-for-sap');
+    if(sap)merged[merged.indexOf(sap)]={...sap,native:[...new Set([...sap.native,'AWS::SystemsManagerSAP::Application'])],description:'Register an existing SAP HANA or SAP ABAP application with Systems Manager for SAP. Supply the existing EC2 instances and approved application credential references as required. This resource does not provision SAP servers, install SAP, move a database or execute a migration.'};
+    const refactor=merged.find(row=>row.id==='aws-migration-hub-refactor-spaces');
+    if(refactor)merged[merged.indexOf(refactor)]={...refactor,native:[...new Set([...refactor.native,...['Application','Environment','Route','Service'].map(name=>'AWS::RefactorSpaces::'+name)])],description:'Configure Refactor Spaces environments, applications, services and routes for eligible existing customers completing ongoing projects. Review network ownership, transit gateway, VPC connectivity and API routing effects. These individual resources do not implement application refactoring or a complete migration.'};
     const chime=merged.find(row=>row.id==='amazon-chime');
     if(chime){
       const capabilities:Record<string,string[]>={

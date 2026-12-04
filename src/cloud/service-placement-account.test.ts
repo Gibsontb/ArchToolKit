@@ -59,3 +59,12 @@ test('guided Cases placement retains its approved account and ignores hidden raw
  assert.equal(resolve('aws',values,'999999999999','cfn:AWS::Cases::Domain').conflict,true);
  assert.equal(resolve('aws',{...values,cases_setup:'RAW'},'999999999999','cfn:AWS::Cases::Domain').account,'999999999999');
 });
+
+test('guided IoT Job placement binds the reviewed owner without using hidden RAW fields',()=>{
+ const values={iot_job_setup:'SNAPSHOT_THINGS',iot_job_account:'123456789012'};
+ assert.deepEqual(resolve('aws',values,'','cfn:AWS::IoT::Job'),{account:'123456789012',reference:'',conflict:false});
+ assert.equal(resolve('aws',values,'agency-reference','cfn:AWS::IoT::Job').account,'123456789012');
+ assert.equal(resolve('aws',values,'999999999999','cfn:AWS::IoT::Job').conflict,true);
+ assert.equal(resolve('aws',{...values,iot_job_setup:'RAW'},'999999999999','cfn:AWS::IoT::Job').account,'999999999999');
+ assert.equal(resolve('aws',{...values,iot_job_account:'var.owner'},'review-reference','cfn:AWS::IoT::Job').account,'review-reference');
+});

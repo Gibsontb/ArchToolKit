@@ -1,0 +1,1 @@
+[{"id":"linux-subscriptions-selected-instances","service":"aws-license-manager-linux-subscriptions","blueprint":"aws_service_linux_subscriptions_read","pageRegion":"us-west-2","values":{"aws_region":"us-east-1","source_region":"us-west-2","account":"123456789012","instances":"i-0123456789abcdef0 i-01234567","approved":"true"},"invalid":{"field":"approved","value":"false"}}]

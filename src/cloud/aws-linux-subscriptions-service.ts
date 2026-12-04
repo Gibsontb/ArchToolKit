@@ -1,0 +1,15 @@
+import type{Blueprint}from'../kit/blueprint.ts';import{error,type Finding}from'../core/findings.ts';import{linuxSubscriptionsGuide,linuxSubscriptionsProgram}from'./aws-linux-subscriptions-files.ts';
+export const LINUX_SUBSCRIPTION_REGIONS=['us-east-1','us-east-2','us-west-1','us-west-2']as const;
+export const AWS_LINUX_SUBSCRIPTIONS_SERVICE={id:'aws_service_linux_subscriptions_read',label:'Inspect existing Linux subscription discovery for selected instances (SDK)',description:'Read existing single-account Linux subscription discovery for 1–20 approved EC2 IDs, without enabling discovery, accessing provider secrets or inferring license rights/rates.',emits:[],inputs:[
+ {id:'aws_region',label:'Discovery home region',control:'select',blankLabel:'Choose an approved home region',options:LINUX_SUBSCRIPTION_REGIONS.map(value=>({value,label:value}))},
+ {id:'source_region',label:'Instances source region',control:'select',blankLabel:'Choose one source region',options:LINUX_SUBSCRIPTION_REGIONS.map(value=>({value,label:value}))},
+ {id:'account',label:'Expected querying and instance-owner account',control:'text'},
+ {id:'instances',label:'Exact EC2 instance IDs',control:'text',hint:'1–20 unique IDs, separated by commas or spaces; only this account/source region.'},
+ {id:'approved',label:'Exact scope, metadata disclosure and local retention approved',control:'select',default:'false',options:[{value:'false',label:'Approval not recorded'},{value:'true',label:'Approved account, IDs, metadata and retention'}]},
+],build(values):{files:Record<string,string>;findings:Finding[]}{const findings:Finding[]=[],text=(key:string)=>{const value=values[key];if(typeof value!=='string')findings.push(error('aws.linux-subscriptions.'+key,'Use an exact text selection.',{path:key}));return typeof value==='string'?value:'';};const homeRegion=text('aws_region'),sourceRegion=text('source_region'),account=text('account'),raw=text('instances'),approved=text('approved'),instances=raw.trim().split(/[\s,]+/);
+ if(!LINUX_SUBSCRIPTION_REGIONS.some(r=>r===homeRegion)||!LINUX_SUBSCRIPTION_REGIONS.some(r=>r===sourceRegion))findings.push(error('aws.linux-subscriptions.region','Choose reviewed US commercial home and source regions.'));
+ if(!/^\d{12}$/.test(account))findings.push(error('aws.linux-subscriptions.account','Use the expected12-digit account.'));
+ if(instances.length<1||instances.length>20||new Set(instances).size!==instances.length||instances.some(id=>!/^i-(?:[0-9a-f]{8}|[0-9a-f]{17})$/.test(id)))findings.push(error('aws.linux-subscriptions.instances','Use1–20unique exact EC2 IDs.'));
+ if(approved!=='true')findings.push(error('aws.linux-subscriptions.approval','Approve exact scope, metadata disclosure and retention.'));
+ if(findings.length)return{files:{},findings};return{files:{'LINUX-SUBSCRIPTIONS-CONFIG.json':JSON.stringify({homeRegion,sourceRegion,account,instances,approved:true},null,2)+'\n','READ-LINUX-SUBSCRIPTIONS.py':linuxSubscriptionsProgram,'SERVICE-SETUP.md':linuxSubscriptionsGuide,'requirements.txt':'boto3>=1.44.12,<2\n'},findings};
+}}as const satisfies Blueprint;

@@ -4,9 +4,9 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 249,
-    "locallyVerified": 114,
-    "open": 588,
+    "reviewed": 262,
+    "locallyVerified": 116,
+    "open": 586,
     "integrationOpen": 7
   },
   "actionGroups": {
@@ -45,7 +45,7 @@
       ]
     },
     "qualify-and-complete-existing-resource-forms": {
-      "count": 227,
+      "count": 233,
       "ids": [
         "account-access",
         "agents-for-amazon-bedrock",
@@ -62,6 +62,7 @@
         "amazon-codecatalyst",
         "amazon-codeguru-reviewer",
         "amazon-comprehend",
+        "amazon-connect-contact-lens",
         "amazon-connect-customer",
         "amazon-connect-customer-profiles",
         "amazon-datazone",
@@ -89,7 +90,8 @@
         "amazon-personalize",
         "amazon-pinpoint",
         "amazon-pinpoint-email-service",
-        "amazon-pinpoint-sms-and-voice-service",
+        "amazon-pinpoint-sms-voice-v2",
+        "amazon-q-connect",
         "amazon-q-developer-in-chat-applications",
         "amazon-quicksight",
         "amazon-rekognition",
@@ -117,6 +119,7 @@
         "amazonapigatewayv2",
         "amazonconnectcampaignservice",
         "amazonconnectcampaignservicev2",
+        "amazonconnectcases",
         "amazonmwaaserverless",
         "appstream-2-0",
         "aws-agent-registry",
@@ -184,6 +187,7 @@
         "aws-lambda-core",
         "aws-launch-wizard",
         "aws-mainframe-modernization",
+        "aws-migration-hub-refactor-spaces",
         "aws-multi-party-approval",
         "aws-network-firewall",
         "aws-network-manager",
@@ -208,6 +212,7 @@
         "aws-ssm-guiconnect",
         "aws-sso-identity-store",
         "aws-support-app",
+        "aws-systems-manager-for-sap",
         "aws-systems-manager-incident-manager",
         "aws-systems-manager-incident-manager-contacts",
         "aws-systems-manager-quicksetup",
@@ -228,6 +233,7 @@
         "cloudwatch-observability-admin-service",
         "cloudwatch-rum",
         "cloudwatch-synthetics",
+        "contact-lens-for-amazon-connect",
         "cost-and-usage-report",
         "documentdb-elastic",
         "dynamodb-accelerator-dax",
@@ -277,7 +283,7 @@
       ]
     },
     "closed-local-review": {
-      "count": 114,
+      "count": 116,
       "ids": [
         "agent-toolkit-for-aws",
         "alexa-for-business",
@@ -332,6 +338,7 @@
         "aws-console-mobile-application",
         "aws-countdown",
         "aws-crypto-tools",
+        "aws-data-transfer",
         "aws-deep-learning-amis",
         "aws-deep-learning-containers",
         "aws-elemental-mediastore",
@@ -362,6 +369,7 @@
         "aws-sign-in",
         "aws-simspace-weaver",
         "aws-snowball-edge",
+        "aws-snowball-extra-days",
         "aws-support-business",
         "aws-support-developer",
         "aws-support-enterprise",
@@ -396,7 +404,7 @@
       ]
     },
     "qualify-runtime-workflow": {
-      "count": 30,
+      "count": 31,
       "ids": [
         "agents-for-amazon-bedrock-runtime",
         "amazon-augmented-ai-runtime",
@@ -419,6 +427,7 @@
         "amazon-neptunedata",
         "amazon-personalize-events",
         "amazon-personalize-runtime",
+        "amazon-pinpoint-sms-and-voice-service",
         "amazon-sagemaker-feature-store-runtime",
         "amazon-sagemaker-runtime",
         "amazonapigatewaymanagementapi",
@@ -431,12 +440,11 @@
       ]
     },
     "review-and-implement-unwired-entry": {
-      "count": 153,
+      "count": 142,
       "ids": [
         "alexa-top-sites",
         "alexa-web-information-service",
         "amazon-bio-discovery",
-        "amazon-connect-contact-lens",
         "amazon-connect-decisions",
         "amazon-connect-health",
         "amazon-connect-talent",
@@ -444,9 +452,7 @@
         "amazon-eks-anywhere",
         "amazon-monitron",
         "amazon-nova",
-        "amazon-pinpoint-sms-voice-v2",
         "amazon-q",
-        "amazon-q-connect",
         "amazon-quick",
         "amazon-quick-suite",
         "amazon-sagemaker-geospatial-capabilities",
@@ -454,17 +460,14 @@
         "amazon-simpledb-v2",
         "amazon-workmail-message-flow",
         "amazon-workspaces-core",
-        "amazonconnectcases",
         "amplifybackend",
         "aws-app-studio",
         "aws-application-cost-profiler",
-        "aws-application-discovery-service",
         "aws-backup-search",
         "aws-billing-and-cost-management",
         "aws-billing-and-cost-management-dashboards",
         "aws-billing-and-cost-management-recommended-actions",
         "aws-blockchain-templates",
-        "aws-data-transfer",
         "aws-data-transfer-terminal",
         "aws-deepracer",
         "aws-elemental-mediapackage-vod",
@@ -497,7 +500,6 @@
         "aws-migration-hub",
         "aws-migration-hub-config",
         "aws-migration-hub-orchestrator",
-        "aws-migration-hub-refactor-spaces",
         "aws-modular-data-center",
         "aws-network-security-manager",
         "aws-parallelcluster",
@@ -506,16 +508,13 @@
         "aws-rds-dataservice",
         "aws-re-post-private",
         "aws-schema-conversion-tool",
-        "aws-security-token-service",
         "aws-service-management-connector",
         "aws-snow-device-management",
-        "aws-snowball-extra-days",
         "aws-sso-oidc",
         "aws-storage-gateway-deep-archive",
         "aws-supply-chain",
         "aws-support",
         "aws-support-managed-services",
-        "aws-systems-manager-for-sap",
         "aws-telco-network-builder",
         "aws-training-and-certification",
         "aws-transform",
@@ -531,7 +530,6 @@
         "contact-center-telecommunications-korea",
         "contact-center-telecommunications-service-sold-by-amcs-llc",
         "contact-center-telecommunications-south-africa",
-        "contact-lens-for-amazon-connect",
         "data-automation-for-amazon-bedrock",
         "freertos",
         "iam-toolbox-preview",
@@ -589,7 +587,7 @@
       ]
     },
     "finish-reviewed-workflow-variants": {
-      "count": 84,
+      "count": 86,
       "ids": [
         "amazon-api-gateway",
         "amazon-appflow",
@@ -646,6 +644,7 @@
         "arc-region-switch",
         "aws-account-management",
         "aws-app-runner",
+        "aws-application-discovery-service",
         "aws-application-migration-service",
         "aws-arc-zonal-shift",
         "aws-artifact",
@@ -664,6 +663,7 @@
         "aws-route53-recovery-control-config",
         "aws-secrets-manager",
         "aws-security-incident-response",
+        "aws-security-token-service",
         "aws-service-catalog",
         "aws-step-functions",
         "aws-sustainability",
@@ -2604,21 +2604,26 @@
       "id": "amazon-connect-contact-lens",
       "name": "Amazon Connect Contact Lens",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 2,
+      "reviewedVariants": [
+        {
+          "id": "native-rule-and-draft-evaluation-form-routing",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Native Rule/EvaluationForm routing with a DRAFT form export locally qualified. Complete analytics/recording setup and other Contact Lens workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5373,31 +5378,9 @@
       "id": "amazon-pinpoint-sms-and-voice-service",
       "name": "Amazon Pinpoint SMS and Voice Service",
       "domain": "other-catalog-services",
-      "action": "qualify-and-complete-existing-resource-forms",
-      "wiring": "native-resource-forms",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
-      "canonical": null,
-      "availability": null,
-      "dedicatedBuilds": [],
-      "otherTerraformForms": 0,
-      "ansibleForms": 0,
-      "nativeForms": 10,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
-      "effortEstimate": null,
-      "estimateStatus": "not-estimated-from-entry-counts"
-    },
-    {
-      "id": "amazon-pinpoint-sms-voice-v2",
-      "name": "Amazon Pinpoint SMS Voice V2",
-      "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-runtime-workflow",
+      "wiring": "runtime-route",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -5405,11 +5388,43 @@
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "legacy-v1-separated-from-current-native-v2-resources",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial correct API/native namespace routing and two locally qualified configuration structures; remaining service and migration workflows open.",
+      "effortEstimate": null,
+      "estimateStatus": "not-estimated-from-entry-counts"
+    },
+    {
+      "id": "amazon-pinpoint-sms-voice-v2",
+      "name": "Amazon Pinpoint SMS Voice V2",
+      "domain": "other-catalog-services",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
+      "state": "open",
+      "canonical": null,
+      "availability": null,
+      "dedicatedBuilds": [],
+      "otherTerraformForms": 0,
+      "ansibleForms": 0,
+      "nativeForms": 10,
+      "reviewedVariants": [
+        {
+          "id": "current-end-user-messaging-v2-configuration-and-optout-structures",
+          "missingEvidence": []
+        }
+      ],
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial correct API/native namespace routing and two locally qualified configuration structures; remaining service and migration workflows open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5492,21 +5507,26 @@
       "id": "amazon-q-connect",
       "name": "Amazon Q Connect",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 12,
+      "reviewedVariants": [
+        {
+          "id": "shared-wisdom-api-native-routing-assistant-foundation",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial exact shared API/native routing and one locally qualified Assistant foundation; functional AI-agent and migration workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -6947,21 +6967,26 @@
       "id": "amazonconnectcases",
       "name": "AmazonConnectCases",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 7,
+      "reviewedVariants": [
+        {
+          "id": "new-cases-domain-existing-connect-instance-and-native-routing",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Guided new-domain/existing-instance subset and native routing locally qualified. Existing-domain adoption, case/history/attachment migration, other templates/fields/layouts/rules and live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7507,21 +7532,28 @@
       "id": "aws-application-discovery-service",
       "name": "AWS Application Discovery Service",
       "domain": "migration-operations",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": "existing-customers-only",
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_discovery_summary"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "existing-account-two-us-home-region-aggregate-summary-reader",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Existing-account aggregate summary reader locally qualified in twoUS home regions. Full discovery setup, collector/agent deployment, detailed inventory/dependency import/export, migration and other regional/operational variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8876,10 +8908,10 @@
       "id": "aws-data-transfer",
       "name": "AWS Data Transfer",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -8887,10 +8919,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Usage billing label for traffic through actual services, not an independent deployable resource. Region, direction, volume, tiers, shared allowances and separate network processing must be reconciled in TCO; no assumed rate or free-transfer entitlement inserted.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10313,14 +10343,11 @@
       "reviewedVariants": [
         {
           "id": "existing-native-audit-three-and-eligible-detect-three-resource-routing",
-          "missingEvidence": [
-            "provider-validation"
-          ]
+          "missingEvidence": []
         }
       ],
       "openGates": [
-        "variant-coverage-review",
-        "existing-native-audit-three-and-eligible-detect-three-resource-routing:provider-validation"
+        "variant-coverage-review"
       ],
       "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
       "effortEstimate": null,
@@ -10343,16 +10370,17 @@
       "reviewedVariants": [
         {
           "id": "existing-native-job-and-jobtemplate-routing",
-          "missingEvidence": [
-            "provider-validation"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "explicit-things-bounded-snapshot-inline-document-guided-job",
+          "missingEvidence": []
         }
       ],
       "openGates": [
-        "variant-coverage-review",
-        "existing-native-job-and-jobtemplate-routing:provider-validation"
+        "variant-coverage-review"
       ],
-      "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
+      "rationale": "Partial guided explicit-Thing snapshot Job plus native Job/JobTemplate routing locally qualified. Broader Device Management, device-agent/artifact permissions, real device execution/recovery and other job variants remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11141,21 +11169,26 @@
       "id": "aws-migration-hub-refactor-spaces",
       "name": "AWS Migration Hub Refactor Spaces",
       "domain": "migration-operations",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
-      "availability": null,
+      "availability": "existing-customers-only",
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 4,
+      "reviewedVariants": [
+        {
+          "id": "existing-native-four-resource-routing-environment-qualified",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial exact native routing and representative local semantic/export qualification only; broader implementation and operational/migration coverage remains open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11518,13 +11551,25 @@
         {
           "id": "reviewed-regional-full-month-gp3-volume-layout",
           "missingEvidence": []
+        },
+        {
+          "id": "windows-server-license-included-default-cpu-bundled-ondemand",
+          "missingEvidence": []
+        },
+        {
+          "id": "reviewed-linux-windows-li-same-type-regional-portfolio",
+          "missingEvidence": []
+        },
+        {
+          "id": "manual-reviewed-os-instance-group-ui-editor",
+          "missingEvidence": []
         }
       ],
       "openGates": [
         "variant-coverage-review",
         "regional-gp3-three-monthly-components-four-us-regions:code-export"
       ],
-      "rationale": "Separate bundled Linux EC2 compute and regional single-AZ EBS gp3 capacity/extra-performance price readers, with explicit local rate imports into the independent TCO calculator, are implemented and locally checked. Full products/purchase models, heterogeneous sizing, actual invoices and live quote qualification remain open; this is not full TCO or guaranteed savings.",
+      "rationale": "Bundled Linux and Windows Server license-included EC2 On-Demand readers, explicit reviewed mixed-OS regional groups, and single-AZ gp3 readers support local imports into the independent TCO calculator. Automatic full-estate OS/licensing qualification, other distributions/purchase models and live invoice validation remain open; no guaranteed savings.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -12308,21 +12353,28 @@
       "id": "aws-security-token-service",
       "name": "AWS Security Token Service",
       "domain": "identity-security",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_sts_identity"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "regional-existing-assumed-role-identity-only-read",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial identity-only runtime read and explicit separate configuration prerequisites; credential issuance, authorization and broader integration workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -12644,10 +12696,10 @@
       "id": "aws-snowball-extra-days",
       "name": "AWS Snowball Extra Days",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -12655,10 +12707,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Additional onsite-duration billing label for an eligible existing device job, not a device purchase or migration resource. Actual device/job eligibility, included and billable days, return dates, fees and other charges require owner quote reconciliation; no availability of a new Snowball job inferred.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13018,21 +13068,26 @@
       "id": "aws-systems-manager-for-sap",
       "name": "AWS Systems Manager for SAP",
       "domain": "migration-operations",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 1,
+      "reviewedVariants": [
+        {
+          "id": "existing-native-sap-application-registration-routing",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial exact native routing and representative local semantic/export qualification only; broader implementation and operational/migration coverage remains open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13989,21 +14044,26 @@
       "id": "contact-lens-for-amazon-connect",
       "name": "Contact Lens for Amazon Connect",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "qualify-and-complete-existing-resource-forms",
+      "wiring": "native-resource-forms",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
-      "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "nativeForms": 2,
+      "reviewedVariants": [
+        {
+          "id": "native-rule-and-draft-evaluation-form-routing",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Native Rule/EvaluationForm routing with a DRAFT form export locally qualified. Complete analytics/recording setup and other Contact Lens workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -14971,7 +15031,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-and-complete-existing-resource-forms",
       "wiring": "native-resource-forms",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -14979,11 +15039,16 @@
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 12,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "shared-wisdom-api-native-routing-assistant-foundation",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial exact shared API/native routing and one locally qualified Assistant foundation; functional AI-agent and migration workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

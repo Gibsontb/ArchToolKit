@@ -8,9 +8,9 @@
       "liveDeployment": "not-run-or-not-recorded",
       "counts": {
         "catalogEntries": 702,
-        "reviewed": 249,
-        "locallyVerified": 114,
-        "open": 588,
+        "reviewed": 262,
+        "locallyVerified": 116,
+        "open": 586,
         "integrationOpen": 7
       },
       "scopeErrors": [],
@@ -894,11 +894,11 @@
           "id": "amazon-connect-contact-lens",
           "name": "Amazon Connect Contact Lens",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "7ac04d2d40fce50a8c0684bf8a4d80256fce49af8246dc512a76437e7cb1f281",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "824b5ce2287b958155445c10d84c4e401475412f3ac520663a2f7dfeb6090de0",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2346,11 +2346,11 @@
           "id": "amazon-pinpoint-sms-and-voice-service",
           "name": "Amazon Pinpoint SMS and Voice Service",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "3b30c6fb6aee78e637563db58310ee3242d194afbfce7ecbc83b6ee3f5ea3f1a",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "9ffb4105b9209c27ce55969750da6d45096cf0f8e68d06ac8f976a06979276dd",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2359,11 +2359,11 @@
           "id": "amazon-pinpoint-sms-voice-v2",
           "name": "Amazon Pinpoint SMS Voice V2",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "df4f754ed40dca6fcaf4617df06272908907d3c98e87d87b7ad1539f8b4f501c",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "371910859d69396cfd4fb0f04e77fe9eade44ac8507b31a646cdd35360565f5c",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2412,11 +2412,11 @@
           "id": "amazon-q-connect",
           "name": "Amazon Q Connect",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "4065ae21d570854177ac1c20715d9ac6d617f00c3999fe0162b48278a73705fe",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "8bec52a9a4ef94f2b3e310578ba1df5cfa33500cb09d7925808243bd70079f75",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3219,11 +3219,11 @@
           "id": "amazonconnectcases",
           "name": "AmazonConnectCases",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "9c60915641b4be9e6af21b9099f297f029f6f22b141b2e5ab5982efe5a032e7a",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "fa758ff38165fc370b28ff95acff69a9aad68c5db7ee340e9e53b6ff6533f00f",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3517,11 +3517,11 @@
           "id": "aws-application-discovery-service",
           "name": "AWS Application Discovery Service",
           "category": "Migration and Transfer",
-          "disposition": "unreviewed",
-          "currentWiring": "5dcba9eac7094e74c0f652b28e6fc3061172feeb83c0c20e8804fe6f56b00f11",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "3c3c22dbd658f7f33b6767f6a90d4dc74c06fd0d2960ac0741f1c46dafcb2da2",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -4257,13 +4257,11 @@
           "id": "aws-data-transfer",
           "name": "AWS Data Transfer",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "96b23c4a63089b8d0d522d064c4568554e9720cae604a0f1fb4d134289381e0a",
+          "disposition": "not-deployable",
+          "currentWiring": "88efe0b0af97c1bb13eb6d42aba42dcee8f991fa3618a9fe93b00729f44a002a",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -5067,8 +5065,7 @@
           "currentWiring": "f0bff4d531377b76701bc663e82df250518e1bde4b97f47a5721cbd7eef88b69",
           "variants": 1,
           "open": [
-            "variant-coverage-review",
-            "existing-native-audit-three-and-eligible-detect-three-resource-routing:provider-validation"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5079,10 +5076,9 @@
           "category": "Internet of Things (IoT)",
           "disposition": "workflow",
           "currentWiring": "13698c75ab3c8e5307ede9accd183418726fa3f4ded6a10ba4f0a1df12bf6531",
-          "variants": 1,
+          "variants": 2,
           "open": [
-            "variant-coverage-review",
-            "existing-native-job-and-jobtemplate-routing:provider-validation"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5540,11 +5536,11 @@
           "id": "aws-migration-hub-refactor-spaces",
           "name": "AWS Migration Hub Refactor Spaces",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "24ee2c3c38a54039362a82d66dfedfc8a4e0c0a30107b8d271d93b0a8d78630c",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "f217d0b059a9d8ae87a7deb8bae0945d461bc4cf0b2a1e8dee2b4107de6202b2",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5744,7 +5740,7 @@
           "category": "other",
           "disposition": "workflow",
           "currentWiring": "36fdb438f14663506919990b2a84a57a874d295d6ab803a28c1d36d91a828416",
-          "variants": 4,
+          "variants": 7,
           "open": [
             "variant-coverage-review",
             "regional-gp3-three-monthly-components-four-us-regions:code-export"
@@ -6171,11 +6167,11 @@
           "id": "aws-security-token-service",
           "name": "AWS Security Token Service",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "b9fdac54294d6e5705e713d9f898c9f7137289233d1c4ee2725418d0e8394a37",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "7f3001a204dad7f5588e34fa604ccceae5691c3894d6fcc53461d64e45075695",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -6361,13 +6357,11 @@
           "id": "aws-snowball-extra-days",
           "name": "AWS Snowball Extra Days",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "a213e8a14f49dc2de5ebe623b9858e95e3e3eed5b1a9bddc827749fb6dc676d1",
+          "disposition": "not-deployable",
+          "currentWiring": "6b42ce875e2d54dc49fe48ac75302c30d683bf7efafc80b5f11e1807efd81985",
           "variants": 0,
-          "open": [
-            "disposition-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -6563,11 +6557,11 @@
           "id": "aws-systems-manager-for-sap",
           "name": "AWS Systems Manager for SAP",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "748ef43af0032550399ae8ff0864b3f84c676c9f0fe5bba14bc24495ae596c81",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "5da89194a874019602370dc2e42f1adf94eb82155ec87705768e74a9537faadf",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -7126,11 +7120,11 @@
           "id": "contact-lens-for-amazon-connect",
           "name": "Contact Lens for Amazon Connect",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "0a60339857faddeda542e1e8204afd80220a4dd83a6ec3ff701f8501754acbc6",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "1a33c602e7c79b32a64a0f871d5a74868898a84c317da55ce152e8bb58ef4909",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -7679,11 +7673,11 @@
           "id": "q-in-connect",
           "name": "Q in Connect",
           "category": "Machine Learning and AI",
-          "disposition": "unreviewed",
+          "disposition": "workflow",
           "currentWiring": "8519850d682068380935c6dc17ccf46260d19b294691c1c03f7192bed1929dad",
-          "variants": 0,
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"

@@ -10,6 +10,7 @@ import type {Json} from '../editor/doc.ts';
 import {withGameLiftStreamsSetup} from './aws-gameliftstreams-native.ts';
 import {withEventsV2Setup} from './aws-eventsv2-native.ts';
 import {withConnectCasesSetup} from './aws-connect-cases-service.ts';
+import {withIotJobSetup} from './aws-iot-job-service.ts';
 function field(name:string,spec:CfnSpec,required:boolean):BlueprintInput{
  const code=typeof spec==='string'?spec:spec[0];const choices=typeof spec==='string'?undefined:spec[1];
  return {id:name,label:name+(required?' *':''),control:choices?'select':code==='b'?'select':code==='n'||code==='i'?'number':code.startsWith('a:')||code.startsWith('o:')||code==='j'?'textarea':'text',
@@ -33,5 +34,5 @@ export function awsCloudFormationBuild(type:string):Blueprint|undefined{
  findings.push(...(awsCloudFormation.validate?.(template)??[]));
  return {files:{'template.json':JSON.stringify(template,null,2)+'\n'},findings};}
  };
- return type==='AWS::Cases::Domain'?withConnectCasesSetup(blueprint):type.startsWith('AWS::GameLiftStreams::')?withGameLiftStreamsSetup(blueprint,type):type.startsWith('AWS::EventsV2::')?withEventsV2Setup(blueprint,type):CHIME_MESSAGING_TYPES.includes(type)?withChimeMessagingSetup(blueprint,type):type==='AWS::AgentRegistry::Registry'?withAgentRegistrySetup(blueprint):type==='AWS::AgentRegistry::RegistryRecord'?withAgentRegistryRecordSetup(blueprint):type==='AWS::AgentRegistry::Publisher'?withAgentRegistryPublisherSetup(blueprint):blueprint;
+ return type==='AWS::IoT::Job'?withIotJobSetup(blueprint):type==='AWS::Cases::Domain'?withConnectCasesSetup(blueprint):type.startsWith('AWS::GameLiftStreams::')?withGameLiftStreamsSetup(blueprint,type):type.startsWith('AWS::EventsV2::')?withEventsV2Setup(blueprint,type):CHIME_MESSAGING_TYPES.includes(type)?withChimeMessagingSetup(blueprint,type):type==='AWS::AgentRegistry::Registry'?withAgentRegistrySetup(blueprint):type==='AWS::AgentRegistry::RegistryRecord'?withAgentRegistryRecordSetup(blueprint):type==='AWS::AgentRegistry::Publisher'?withAgentRegistryPublisherSetup(blueprint):blueprint;
 }

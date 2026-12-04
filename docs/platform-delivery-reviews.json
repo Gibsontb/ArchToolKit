@@ -1536,7 +1536,7 @@
       },
       "aws-price-list-service": {
         "disposition": "workflow",
-        "rationale": "Separate bundled Linux EC2 compute and regional single-AZ EBS gp3 capacity/extra-performance price readers, with explicit local rate imports into the independent TCO calculator, are implemented and locally checked. Full products/purchase models, heterogeneous sizing, actual invoices and live quote qualification remain open; this is not full TCO or guaranteed savings.",
+        "rationale": "Bundled Linux and Windows Server license-included EC2 On-Demand readers, explicit reviewed mixed-OS regional groups, and single-AZ gp3 readers support local imports into the independent TCO calculator. Automatic full-estate OS/licensing qualification, other distributions/purchase models and live invoice validation remain open; no guaranteed savings.",
         "variantCoverage": "",
         "reviewedWiring": "36fdb438f14663506919990b2a84a57a874d295d6ab803a28c1d36d91a828416",
         "variants": [
@@ -1593,6 +1593,48 @@
               "procedures": "Eight-step local layout guide covers approved regionalEBSrate report and explicittarget design/counts/measurements/disjoint assignments, sourceRDM/shared semantics/MultiAttach limitation, actual instance/attachment/performance/encryption/AZ/resilience/backup/retention/classification/agency authorization qualification, regionalbounds/fullmonthscope, reviewedtemplate/localcommand/freshoutputs/exactpervolumebaselines, exactTCOunitbasis/region/import/intendedtargetcounts vs unchangedsourceinventory, manualedits/reset/audit/forecast assumptions and separateproration/replica/backup/other-volume design. No automatic data rightsizing/VMdisk transformation/provisioning/migration claim.",
               "cost-inputs": "capacity=sumcount×GiB; extraIOPS=sumcount×(perVolumeIOPS−3000); extraMiBps=sumcount×(perVolumeMiBps−125). Each monthly normalizedUSD rate applied once with exactdecimal output. No sharedbaseline once perestate, baseline surcharge or730multiplier. CurrentTCOCSV includes enteredcapacity plus original-layoutcapacity/extras/monthlycost/editflag/groups; computeenteredmonthly also explicit. No guaranteed savings or invoice/capacity/authorization evidence inferred.",
               "data-boundary": "Syntheticlocaldesign/quote fixtures only, no actualAWSidentity/quote/volume API, privateRVToolsupload/edit, diskcreation, data copy or cloudchange. Sourceinventory unchanged; targetquantities change only with explicitly reviewed layout. FullAWS/service/all-vendor/sizing/ATO/migration gates remainopen."
+            }
+          },
+          {
+            "id": "windows-server-license-included-default-cpu-bundled-ondemand",
+            "evidence": {
+              "requirements": "Primary EC2 billing-info-fields and AWS migration Microsoft licensing guidance distinguish Windows Server license-included RunInstances:0002 from BYOL/SQL; exact Windows/Shared/NA/No License required/Used filters, OnDemand USD Hrs and default CPU layout only. Four commercial US workload regions; independent US-East-1 pricing control plane.",
+              "implementation": "Existing aws_service_pricelist_ec2 platform dropdown adds WINDOWS_LI while LINUX remains the backward-compatible default. Strict Windows quote scope and OS/license provenance flow through the production parser into the separate TCO importer. Existing compute portfolios explicitly remain Linux-only; no silent mixed-OS estate pricing.",
+              "input-validation": "Twelve focused units passed (.work/tmp/windows-price-unit-tests.log). Actual boto3/botocore1.44.12 Stubber eleven scenarios in windows-pricelist-sdk-SMGlP4 cover two distinct synthetic regional prices and BYOL/SQL/dedicated/license-label/no-match/ambiguous/platform/approval rejection. Production parser accepts two valid Windows reports and rejects both unpriced/ambiguous reports.",
+              "code-export": "sdk-service-browser-0OYtSp/report.json: one actual Windows LI browser ZIP has every source artifact compared exactly, account 123456789012, actual API region us-east-1, and approval invalidation. Windows identity HCL unchanged from Linux, asserted by focused unit; no redundant provider run.",
+              "provider-validation": "Reuses unchanged identity-only Terraform provider evidence from the existing compute variant; focused unit asserts byte-identical Windows/Linux HCL for equal placement. Eleven actual SDK-model cases exercise exported Windows reader offline; no live Pricing/STS request or deployment.",
+              "browser-flow": "Source-exact Windows export sdk-service-browser-0OYtSp passes. windows-tco-browser-xrIfzB/report.json imports the actual synthetic SDK-produced quote: 3 instances x current 744 hours x USD0.25 + 1000GiB storage x USD0.25 = USD808/month. Ignores source730hours/stale CPU-RAM rates; preserves inventory/storage/other-vendor state; repeated import does not duplicate; BYOL mismatch rejected without state mutation; no page errors.",
+              "procedures": "Reader and TCO guides identify Windows Server license included, default CPU configuration, bundled CPU/RAM, quote provenance and independent current-hours assumptions. SQL, BYOL, OptimizeCPU, reservations, Savings Plans and Spot are excluded; manual owner licensing verification and actual rates are required.",
+              "cost-inputs": "Bundled per-instance hourly rate includes Windows Server license; no additional Windows surcharge or separate vCPU/RAM charge. Distinct synthetic East/West rates0.25/0.30 verify provider-sensitive rates, not vendor quotes. Storage/network/support/tax and other services remain separate. No forced savings or claim cloud must be cheaper.",
+              "data-boundary": "All SDK prices and account fixtures synthetic, offline Stubber and local Chrome only. No inventory uploaded, AWS queries/resources/purchases, live invoice validation, or deployment. Full mixed Linux/Windows portfolios and broader service/TCO qualification remain open."
+            }
+          },
+          {
+            "id": "reviewed-linux-windows-li-same-type-regional-portfolio",
+            "evidence": {
+              "requirements": "Owner-reviewed target OS/license mapping is required; RVTools guest labels do not establish Windows licensing or Linux paid-distribution entitlements. Separate mixed-OS scope preserves original Linux-only scope and strict existing Windows Server LI quote contract; default CPU/shared/OnDemand only.",
+              "implementation": "aws-compute-portfolio.ts supports reviewed mixed Linux/Windows LI groups with explicit matched LINUX or WINDOWS_LI per group, OS+instanceType quote identity, exact bigint decimal totals and platform subtotals. Local build-aws-compute-portfolio command emits portable quotes, calculation and OS-LICENSING.md. Separate TCO importer accepts both scopes and displays OS/license provenance. No catalog changes or automated OS guessing.",
+              "input-validation": "Seven focused calculator/local-command tests passed, including same m5.large type on both OSes, exact subtotals, legacy Linux compatibility, no-overwrite/contained quote handling and unknown/missing/mismatched platform rejection. Command-only three tests rerun after adding OS-LICENSING.md output; no old SDK/browser/provider matrix repeated.",
+              "code-export": "mixed-os-tco-browser-wi6IeI local command creates PORTFOLIO.json and CALCULATION.json consumed by the actual TCO importer; embedded original quote artifacts remain available, no inventory sizing inferred or source mapping modified. Subsequent OS-LICENSING.md addition passed command-only tests.",
+              "provider-validation": "No infrastructure/HCL or quote SDK reader changes; previous Linux/Windows reader and identity-provider evidence reused explicitly. This lane is pure local reviewed-group arithmetic and importer state handling, not a new deployment/provider execution.",
+              "browser-flow": "Actual Chrome mixed-os-tco-browser-wi6IeI/report.json passes: two Linux instances x100hours xUSD.12345 +three Windows LI instances x744hours xUSD.25 =USD582.69 compute; separate1000GiB xUSD.25 storage=USD250; totalUSD832.69. Reimport does not duplicate. Missing/unknown/mismatched platform inputs reject without state mutation. Inventory/storage/current single-type counts-hours/other-provider state preserved; no page errors. Completed scoped TS no changed-path diagnostics, older unrelated global errors remain.",
+              "procedures": "OS-LICENSING.md documents exact legacy/new scopes and reviewed group platform fields; quotes must match each group. Same type may have distinct OS quotes; platform totals and per-group source provenance retained. Windows Server licensing is already bundled; SQL/BYOL/custom CPU/paid Linux distributions require separate qualified treatment. No automatic RVTools OS inference.",
+              "cost-inputs": "Exact per-group instance count x group hours x OS-specific bundled instance rate; Linux24.69 +Windows558 =582.69/month for the synthetic example. CPU/RAM are not charged again; Windows Server license not charged twice. Storage and other costs remain independent. Unsupported/unknown OS never defaults to a Linux quote. All rates synthetic; no assumed savings.",
+              "data-boundary": "Offline local command/unit/browser artifacts only; no AWS queries, account changes, inventory uploads, purchases, resource deployment or live invoice verification. Reviewed mapping does not prove complete estate coverage, target suitability or a full migration/TCO. Additional OS/licensing/purchase/region qualifications remain open."
+            }
+          },
+          {
+            "id": "manual-reviewed-os-instance-group-ui-editor",
+            "evidence": {
+              "requirements": "User-facing dropdown/manual target-group construction replaces hand-authored JSON for this slice. Explicit OS/license and reviewed counts/hours; no source guest label inference or claim of complete RVTools coverage. Existing strict Linux/Windows LI quote contracts and supported regions unchanged.",
+              "implementation": "New estate-compute-group-editor.ts is visible only in separate TCO AWS/monthly/On-demand flow. Strict bounded quote library, blank OS dropdown, matching quote/type dropdown, editable group count/hours, add/remove groups and individual quotes, review checkbox invalidated by every edit, exact preview/apply/portable export. Shared existing portfolio calculator and panel apply guard preserve existing quote/import flow.",
+              "input-validation": "Actual focused browser compute-group-editor-Ro1GIn verifies absent OS and unreviewed actions blocked, OS-compatible quote choices only, duplicate quote and wrong-region rejection. Removing referenced rate clears only quote selections, preserves OS/counts/hours and invalidates approval; replacement import never silently substitutes a quote. Missing replacement selection rejects without TCO write.",
+              "code-export": "Actual Chrome portable reviewed-ec2-portfolio.json export independently recalculates with production portfolio calculator to582.6900000. Original reports and explicit group mapping retained. No deployment code or pricing SDK changes; source scope limited to new editor and narrow TCO hook.",
+              "provider-validation": "Pure local UI/arithmetic lane; unchanged strict quote reader, identity HCL and provider evidence reused. No new provider execution required or claimed. No live metadata or price requests.",
+              "browser-flow": "Final build1064/16 focused actual GUI compute-group-editor-Ro1GIn supersedes initial GtCHdy after rate-removal improvement. Linux2x100x.12345 +Windows3x744x.25 =582.69compute;1000GiB storage250; total832.69. Editing Windows count4 gives768.69compute; deleting Windows group gives24.69. Add/edit/remove/review/preview/apply/export, referenced-rate removal/replacement, clear, wrong-region and duplicate guards pass. Inventory/storage/single-type counts-hours/other-vendor fields remain unchanged; no page errors.",
+              "procedures": "Inline editor identifies manual target mapping, explicit OS/licensing review and unsupported unknown/paid Linux/SQL/BYOL scopes. Preview does not mutate TCO. Apply uses matching provider/basis/term/region; export is portable reviewed mapping. Clear preserves applied TCO. No RVTools assignment/coverage claim.",
+              "cost-inputs": "Only owner-reviewed instances x group hours x strict OS-specific bundled instance rate. Exact platform subtotals previewed. CPU/RAM and Windows Server license are not charged again. Inventory storage and all unrelated pricing inputs remain independent; all scenario rates synthetic.",
+              "data-boundary": "Local file reads/browser state/download only, no AWS calls, credentials, inventory upload, purchases or deployment. New manual editor does not establish VM identity assignment, full inventory reconciliation, target suitability or full TCO; these remain required integration work."
             }
           }
         ]
@@ -3697,8 +3739,7 @@
         "variantCoverage": "",
         "remainingWork": [
           "Qualify audit setting/notification/role ownership and required audit/mitigation scenarios; native routing alone is not full audit deployment or mitigation readiness.",
-          "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants.",
-          "Complete applicable local native-template/provider semantic qualification beyond registry schema/source-exact export; no live validation or deployment is recorded."
+          "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants."
         ],
         "variants": [
           {
@@ -3708,7 +3749,7 @@
               "implementation": "src/cloud/add-service-catalog.ts; existing native forms reused, no new CFN resource implementation. Defender resource-specific eligibility in aws-service-availability.ts preserves original SecurityProfile/attachment guards and leaves Audit independent.",
               "input-validation": "18focused routing+existing eligibility tests pass in .work/tmp/iot-product-routing-tests.log. Existing vendor native schemas/guarded builder validation retained; no unrelated product suppression.",
               "code-export": "ActualChrome QbswKi8preserved source-exact native ZIPs across Audit3/Detect3/Job+Template2. Each generated file matches existing source builder, manifest account/region/resource checked, Retain policies preserved; audit AccountId/RoleArn exact.",
-              "provider-validation": "",
+              "provider-validation": "Offline cfn-lint 1.61.0 evidence .work/tmp/native-export-lint-QDB1G7/report.json: eight actual template runs from QbswKi exports, seven without findings; SecurityProfile has W3697 lifecycle warning only, no schema errors. Warning maintenance date is not substituted for the official August31,2026 new-customer Detect restriction. No AWS calls, device operations or deployments; operational/service variants remain open.",
               "browser-flow": "tools/check-iot-product-flow.mjs QbswKi8exports and6unapprovedDetect generation rejections (Defender+IoTCore), Audit3 noDetectflag, originalIoTCore retainsall8. HeadlesslocalChrome only, no AWS/device calls. Build1059/16.",
               "procedures": "Native generated setup instructions and new product descriptions retain owner review: audit settings/IAM/notification/mitigation effects versus job targets/document/rollout/abort/retry. Full service runbooks remain explicitly open.",
               "cost-inputs": "No new production price or savings assumed; actual telemetry/audit/mitigation/job/device/network charges require the separate reviewed service TCO inputs.",
@@ -3719,12 +3760,13 @@
       },
       "aws-iot-device-management": {
         "disposition": "workflow",
-        "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
+        "rationale": "Partial guided explicit-Thing snapshot Job plus native Job/JobTemplate routing locally qualified. Broader Device Management, device-agent/artifact permissions, real device execution/recovery and other job variants remain open.",
         "reviewedWiring": "13698c75ab3c8e5307ede9accd183418726fa3f4ded6a10ba4f0a1df12bf6531",
         "variantCoverage": "",
         "remainingWork": [
-          "Qualify approved targets/job-document permissions, rollout/abort/retry/timeouts and device execution/rollback/status procedures.",
-          "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage."
+          "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage.",
+          "Qualify real effective device/artifact permissions and owner-controlled live pilot execution/recovery; no device-side acceptance is recorded.",
+          "Groups, continuous jobs, templates, schedules, S3/presigned documents, package-version and other regional/operational variants remain open."
         ],
         "variants": [
           {
@@ -3734,11 +3776,313 @@
               "implementation": "src/cloud/add-service-catalog.ts; existing native forms reused, no new CFN resource implementation. Defender resource-specific eligibility in aws-service-availability.ts preserves original SecurityProfile/attachment guards and leaves Audit independent.",
               "input-validation": "18focused routing+existing eligibility tests pass in .work/tmp/iot-product-routing-tests.log. Existing vendor native schemas/guarded builder validation retained; no unrelated product suppression.",
               "code-export": "ActualChrome QbswKi8preserved source-exact native ZIPs across Audit3/Detect3/Job+Template2. Each generated file matches existing source builder, manifest account/region/resource checked, Retain policies preserved; audit AccountId/RoleArn exact.",
-              "provider-validation": "",
+              "provider-validation": "Offline cfn-lint 1.61.0 evidence .work/tmp/native-export-lint-QDB1G7/report.json: eight actual template runs from QbswKi exports, seven without findings; SecurityProfile has W3697 lifecycle warning only, no schema errors. Warning maintenance date is not substituted for the official August31,2026 new-customer Detect restriction. No AWS calls, device operations or deployments; operational/service variants remain open.",
               "browser-flow": "tools/check-iot-product-flow.mjs QbswKi8exports and6unapprovedDetect generation rejections (Defender+IoTCore), Audit3 noDetectflag, originalIoTCore retainsall8. HeadlesslocalChrome only, no AWS/device calls. Build1059/16.",
               "procedures": "Native generated setup instructions and new product descriptions retain owner review: audit settings/IAM/notification/mitigation effects versus job targets/document/rollout/abort/retry. Full service runbooks remain explicitly open.",
               "cost-inputs": "No new production price or savings assumed; actual telemetry/audit/mitigation/job/device/network charges require the separate reviewed service TCO inputs.",
               "data-boundary": "Audit remains available without Detect attestation; Detect guards apply only exact affected resources. Account/region/role literal metadata preserved in templates; no telemetry read, device commands, mitigation execution or live resources. Classification/authorization are not established by native export."
+            }
+          },
+          {
+            "id": "explicit-things-bounded-snapshot-inline-document-guided-job",
+            "evidence": {
+              "requirements": "December4 official CreateJob, CFN Job, AbortCriteria, RetryCriteria, TimeoutConfig and CancelJob docs checked against actual botocore1.44.12 shapes. Bounded two-commercial-region recipe,1–100 unique same-owner explicit Thing ARNs, inline reviewed JSON only; no groups/continuous jobs/templates/schedules/S3 downloads/package versions.",
+              "implementation": "src/cloud/aws-iot-job-service.ts; aws-iot-job-files.ts; Job-only factory wrapper. Default RAW unchanged. Guided real retained Job has SNAPSHOT, explicit rollout rate, mandatory CANCEL abort threshold/minimum, retry type/count, timeout and account/region condition. Condition is not IAM binding; manual applying template can immediately initiate device operations.",
+              "input-validation": "Four focused IoT tests pass, nine combined IoT/Cases/routing regression tests pass. Strict unique finite JSON/UTF8 size, integer and ARN/count/account/region/approval bounds fail without files. Lazy schema trigger/native fields and one guided region preserved. Final completed .work/tmp/iot-job-typecheck-final.log has no changed IoT/factory diagnostics; older unrelated project diagnostics remain.",
+              "code-export": "tools/check-iot-job-flow.mjs tkzMmr/report.json: three source-exact ZIPs guided Management, guided Core and RAW retaining stale guided values; exact template/config/INSPECT.py/guide, IMPLEMENTATION.md and manifest. Build1064/16 used; later optional TS assertions are type-only.",
+              "provider-validation": "tools/check-iot-job-sdk.mjs Mm7wGZ/report.json:23 actual SDK-model/Stubber and invalid-before-client scenarios, real CreateJob input-model validation and offline cfn-lint zero findings. Dummy credentials/sockets blocked. Pinned endpoints, total_max_attempts1,5/10second timeouts, no FIPS/dualstack/config endpoint overrides; bounded256KiB config and duplicate/nonfinite/overflow guards. Synthetic concrete SDK/GUI scenario uses us-east-1; no live deployment or device acceptance.",
+              "browser-flow": "tkzMmr verifies empty/freeform header actual owner derivation, numeric owner conflict blocks export, RAW ignores retained guided placement, edit invalidation and zero page errors. Local Chrome routes only; no AWS/device calls.",
+              "procedures": "Exported guide covers target/document/artifact/IAM/agent/recovery ownership; python INSPECT.py preflight checks STS, exact existing Things and absent JobId. status reads exact Job identity/config and bounded execution pages, aggregate counts only; no telemetry/body ingestion or execution commands. Cancel/abort/timeout/stack deletion do not undo device commands; separate owner-tested recovery required. Status metadata does not verify document contents, effective artifact permissions or device health.",
+              "cost-inputs": "Actual Jobs/device messaging/retries/artifact traffic/storage/logging/support rates and device volumes required in separate TCO; no assumed savings or costs.",
+              "data-boundary": "All qualification synthetic/local/offline. No AWS/customer credentials, live job creation/cancellation, device commands, telemetry, artifacts, IAM changes or deployment. Owner attestation/region condition are not ATO/FIPS/product authorization; classification/residency/retention/receiving-boundary approval required."
+            }
+          }
+        ]
+      },
+      "amazonconnectcases": {
+        "disposition": "workflow",
+        "reviewedWiring": "fa758ff38165fc370b28ff95acff69a9aad68c5db7ee340e9e53b6ff6533f00f",
+        "variantCoverage": "",
+        "rationale": "Guided new-domain/existing-instance subset and native routing locally qualified. Existing-domain adoption, case/history/attachment migration, other templates/fields/layouts/rules and live acceptance remain open.",
+        "variants": [
+          {
+            "id": "new-cases-domain-existing-connect-instance-and-native-routing",
+            "evidence": {
+              "requirements": "New Cases domain linked to an approved existing Connect instance. Ten commercial Cases regions supported by the guided selector; no GovCloud or FIPS endpoint claim. Customer Profiles and agent permissions remain prerequisites.",
+              "implementation": "src/cloud/aws-connect-cases-service.ts and aws-connect-cases-files.ts: opt-in real Domain wrapper, retained Domain, CASES_DOMAIN association and initial ACTIVE template; explicit raw mode preserved. add-service-catalog.ts exposes seven actual Cases native types.",
+              "input-validation": "Five focused Cases/routing tests passed. Lazy-load regression preserves native Name plus exactly one conditional region select. Eleven placement tests passed for owner derivation, numeric conflict and RAW hidden-value isolation.",
+              "code-export": "tools/check-connect-cases-flow.mjs; YYeLp0/report.json: guided and RAW source-exact ZIPs, exact IMPLEMENTATION.md and manifest; guided graph has Service, CasesAssociation and InitialTemplate. H0EayF also contains original native Domain export.",
+              "provider-validation": "L5xxll/report.json: 18 actual botocore 1.44.12 input/Stubber contracts and offline cfn-lint zero findings; network disabled. winZS1/report.json: raw Domain offline cfn-lint 1.61.0 zero findings. No deployment.",
+              "browser-flow": "YYeLp0: empty/freeform header derives actual recipe owner, numeric mismatch blocks export, RAW retained guided account/region ignored, zero page errors. Guided account/region conditions are not IAM authorization.",
+              "procedures": "Exported SERVICE-SETUP.md, CASES-SETUP.json and read-only PREFLIGHT.py cover existing instance ownership/ACTIVE state, existing association and name conflicts, prerequisites, reviewed deployment and rollback. Template creates no case records or migration.",
+              "cost-inputs": "Real regional usage, licenses, storage/retention and support rates required. No calculated savings or live pricing qualification; separate TCO module preserved.",
+              "data-boundary": "Synthetic local GUI exports and offline SDK/lint only. No AWS credentials, customer records, recordings, API operations, IAM changes, deployments or migrations. Full service variants remain open."
+            }
+          }
+        ]
+      },
+      "amazon-connect-contact-lens": {
+        "disposition": "workflow",
+        "reviewedWiring": "824b5ce2287b958155445c10d84c4e401475412f3ac520663a2f7dfeb6090de0",
+        "variantCoverage": "",
+        "rationale": "Native Rule/EvaluationForm routing with a DRAFT form export locally qualified. Complete analytics/recording setup and other Contact Lens workflows remain open.",
+        "variants": [
+          {
+            "id": "native-rule-and-draft-evaluation-form-routing",
+            "evidence": {
+              "requirements": "Existing Connect instance prerequisite. Rule and EvaluationForm are configuration primitives; recording, analytics activation, consent, redaction, retention and regional eligibility remain separate.",
+              "implementation": "src/cloud/add-service-catalog.ts routes only existing AWS::Connect::Rule and AWS::Connect::EvaluationForm under both Contact Lens labels; Connect Customer remains intact.",
+              "input-validation": "Two focused native-routing tests passed for all seven Cases and two Contact Lens native schemas and unchanged parent routes.",
+              "code-export": "tools/check-connect-native-routing.mjs; H0EayF: source-exact DRAFT EvaluationForm ZIPs through both labels; resource choices and edit invalidation verified. Rule routing checked, but no Rule export or analytics workflow qualification claimed.",
+              "provider-validation": "native-export-lint-winZS1/report.json: cfn-lint 1.61.0, November19 vendor schemas; two actual distinct template runs total (Domain and EvaluationForm), one explicitly identical EvaluationForm byte reuse, zero findings. No live AWS validation.",
+              "browser-flow": "H0EayF: three local Chrome exports total across Cases and both Lens labels, correct resource sets and export invalidation; no live APIs.",
+              "procedures": "Existing native resource guide/export only. Complete contact-center setup, analytics enablement, conversation clients, recording/storage/key access and migration procedures remain open.",
+              "cost-inputs": "Real regional usage, licenses, storage/retention and support rates required. No calculated savings or live pricing qualification; separate TCO module preserved.",
+              "data-boundary": "Synthetic local GUI exports and offline SDK/lint only. No AWS credentials, customer records, recordings, API operations, IAM changes, deployments or migrations. Full service variants remain open."
+            }
+          }
+        ]
+      },
+      "contact-lens-for-amazon-connect": {
+        "disposition": "workflow",
+        "reviewedWiring": "1a33c602e7c79b32a64a0f871d5a74868898a84c317da55ce152e8bb58ef4909",
+        "variantCoverage": "",
+        "rationale": "Native Rule/EvaluationForm routing with a DRAFT form export locally qualified. Complete analytics/recording setup and other Contact Lens workflows remain open.",
+        "variants": [
+          {
+            "id": "native-rule-and-draft-evaluation-form-routing",
+            "evidence": {
+              "requirements": "Existing Connect instance prerequisite. Rule and EvaluationForm are configuration primitives; recording, analytics activation, consent, redaction, retention and regional eligibility remain separate.",
+              "implementation": "src/cloud/add-service-catalog.ts routes only existing AWS::Connect::Rule and AWS::Connect::EvaluationForm under both Contact Lens labels; Connect Customer remains intact.",
+              "input-validation": "Two focused native-routing tests passed for all seven Cases and two Contact Lens native schemas and unchanged parent routes.",
+              "code-export": "tools/check-connect-native-routing.mjs; H0EayF: source-exact DRAFT EvaluationForm ZIPs through both labels; resource choices and edit invalidation verified. Rule routing checked, but no Rule export or analytics workflow qualification claimed.",
+              "provider-validation": "native-export-lint-winZS1/report.json: cfn-lint 1.61.0, November19 vendor schemas; two actual distinct template runs total (Domain and EvaluationForm), one explicitly identical EvaluationForm byte reuse, zero findings. No live AWS validation.",
+              "browser-flow": "H0EayF: three local Chrome exports total across Cases and both Lens labels, correct resource sets and export invalidation; no live APIs.",
+              "procedures": "Existing native resource guide/export only. Complete contact-center setup, analytics enablement, conversation clients, recording/storage/key access and migration procedures remain open.",
+              "cost-inputs": "Real regional usage, licenses, storage/retention and support rates required. No calculated savings or live pricing qualification; separate TCO module preserved.",
+              "data-boundary": "Synthetic local GUI exports and offline SDK/lint only. No AWS credentials, customer records, recordings, API operations, IAM changes, deployments or migrations. Full service variants remain open."
+            }
+          }
+        ]
+      },
+      "aws-systems-manager-for-sap": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "5da89194a874019602370dc2e42f1adf94eb82155ec87705768e74a9537faadf",
+        "rationale": "Partial exact native routing and representative local semantic/export qualification only; broader implementation and operational/migration coverage remains open.",
+        "remainingWork": [
+          "Qualify SAP application types, existing EC2/credential/role ownership, regional support and registration lifecycle procedures.",
+          "Complete approved infrastructure, software installation, backup/restore, database replication/cutover, rollback, cost and migration workflows; registration-only evidence does not complete SAP migration."
+        ],
+        "variants": [
+          {
+            "id": "existing-native-sap-application-registration-routing",
+            "evidence": {
+              "requirements": "One existing AWS::SystemsManagerSAP::Application registration form; HANA/SAP_ABAP vendor schema retained. Actual representative export preserves existing EC2 instance, SID and instance number. This provisions no SAP server, installs no SAP and migrates no database.",
+              "implementation": "Existing native forms reused through add-service-catalog.ts; exact Refactor CFN/TF resource guards added in aws-service-availability.ts. No whole-product alias or new native resource implementation. SAP unaffected by unrelated Systems Manager restrictions; other Migration Hub features retain their existing policies.",
+              "input-validation": "Three focused source tests pass: exact product routing, SAP existing-instance preservation, all four Refactor resources reject missing/false eligibility and representative approved Environment generation.",
+              "code-export": "Two original GUI ZIPs .work/tmp/sap-refactor-browser-ZYKCrP match every generated source artifact and manifest account/region/resource; Retain policies preserved. Final checker rerun Xd5cS9 also passes with explicit existing SAP instance assertion.",
+              "browser-flow": "tools/check-sap-refactor-native-flow.mjs: one SAP registration export without eligibility flag, one Refactor Environment rejected at default false then exported after explicit existing-customer approval; zero page errors. Shared build1061modules16assets.",
+              "provider-validation": "Two distinct actual offline cfn-lint1.61.0 runs against original ZIPs, zero findings or tool errors. Cached schema_date2026-11-19T22:10:19Z; .work/tmp/native-export-lint-gWmjY3/report.json. Only SAP Application and Refactor Environment qualified; Application/Route/Service not inferred. No Terraform/provider runtime validation claimed.",
+              "procedures": "Existing native setup instructions reused and scoped product descriptions identify registration versus network/routing effects. Full service-specific operational, migration, rollback and ownership qualification remains open.",
+              "cost-inputs": "No prices, forced savings or TCO changes. Existing EC2/SAP licensing, secrets, network/transit/proxy/data processing and operations costs require separately approved inputs.",
+              "data-boundary": "Synthetic account123456789012/us-east-1 fixtures, offline local Chrome exports and socket-blocked cached lint only. No credentials fetched, AWS requests, server provisioning, live network changes, application transfer or deployment. Classification, ATO, APL and authorization not established by export."
+            }
+          }
+        ]
+      },
+      "aws-migration-hub-refactor-spaces": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "f217d0b059a9d8ae87a7deb8bae0945d461bc4cf0b2a1e8dee2b4107de6202b2",
+        "rationale": "Partial exact native routing and representative local semantic/export qualification only; broader implementation and operational/migration coverage remains open.",
+        "remainingWork": [
+          "Qualify Application, Route and Service actual exports and their proxy/routing/VPC ownership and operating procedures.",
+          "Qualify existing-project network permissions, transit gateway/topology, application dependencies, rollback, costs, regional support and cutover; Environment native export alone does not establish a complete migration."
+        ],
+        "variants": [
+          {
+            "id": "existing-native-four-resource-routing-environment-qualified",
+            "evidence": {
+              "requirements": "Four existing native forms exposed: Application, Environment, Route, Service. Official closure to new customers November7,2025 retained; only representative Environment export/semantic validation qualified, not all four forms or complete refactoring.",
+              "implementation": "Existing native forms reused through add-service-catalog.ts; exact Refactor CFN/TF resource guards added in aws-service-availability.ts. No whole-product alias or new native resource implementation. SAP unaffected by unrelated Systems Manager restrictions; other Migration Hub features retain their existing policies.",
+              "input-validation": "Three focused source tests pass: exact product routing, SAP existing-instance preservation, all four Refactor resources reject missing/false eligibility and representative approved Environment generation.",
+              "code-export": "Two original GUI ZIPs .work/tmp/sap-refactor-browser-ZYKCrP match every generated source artifact and manifest account/region/resource; Retain policies preserved. Final checker rerun Xd5cS9 also passes with explicit existing SAP instance assertion.",
+              "browser-flow": "tools/check-sap-refactor-native-flow.mjs: one SAP registration export without eligibility flag, one Refactor Environment rejected at default false then exported after explicit existing-customer approval; zero page errors. Shared build1061modules16assets.",
+              "provider-validation": "Two distinct actual offline cfn-lint1.61.0 runs against original ZIPs, zero findings or tool errors. Cached schema_date2026-11-19T22:10:19Z; .work/tmp/native-export-lint-gWmjY3/report.json. Only SAP Application and Refactor Environment qualified; Application/Route/Service not inferred. No Terraform/provider runtime validation claimed.",
+              "procedures": "Existing native setup instructions reused and scoped product descriptions identify registration versus network/routing effects. Full service-specific operational, migration, rollback and ownership qualification remains open.",
+              "cost-inputs": "No prices, forced savings or TCO changes. Existing EC2/SAP licensing, secrets, network/transit/proxy/data processing and operations costs require separately approved inputs.",
+              "data-boundary": "Synthetic account123456789012/us-east-1 fixtures, offline local Chrome exports and socket-blocked cached lint only. No credentials fetched, AWS requests, server provisioning, live network changes, application transfer or deployment. Classification, ATO, APL and authorization not established by export."
+            }
+          }
+        ]
+      },
+      "amazon-pinpoint-sms-voice-v2": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "371910859d69396cfd4fb0f04e77fe9eade44ac8507b31a646cdd35360565f5c",
+        "rationale": "Partial correct API/native namespace routing and two locally qualified configuration structures; remaining service and migration workflows open.",
+        "remainingWork": [
+          "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+          "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+        ],
+        "variants": [
+          {
+            "id": "current-end-user-messaging-v2-configuration-and-optout-structures",
+            "evidence": {
+              "requirements": "Official sms-voice user guide explicitly identifies pinpoint-sms-voice-v2 as current End User Messaging SMS. Legacy v1 stays available but is a distinct API. Pinpoint engagement endpoints/segments/campaigns/journeys/analytics ended2026-10-30; no false engagement retirement gate applied to EUM. Sources:https://docs.aws.amazon.com/sms-voice/latest/userguide/ and https://docs.aws.amazon.com/pinpoint/latest/userguide/migrate.html .",
+              "implementation": "All10 existing SMSVOICE native forms moved from incorrect legacy v1 product to correct current v2 product, original registry preserved. Legacy has explicit separate-API setup link, no whole-service alias. Product descriptions distinguish qualified structures from raw forms, including ProtectConfiguration default-ALLOW risk.",
+              "input-validation": "Two focused tests pass: all10 retained at v2/none legacy, no retirement/eligibility gate, two representative structure values and Retain policies preserved. Cached botocore1.44.12 metadata confirms v1 2018-09-05 REST sms-voice.pinpoint versus v2 2022-03-31 JSON PinpointSMSVoiceV2 sms-voice; common SigV4 name is not API compatibility.",
+              "code-export": "Exactly2 actual localChrome source-exact packages at .work/tmp/sms-v2-browser-eGYbnC: ConfigurationSet and OptOutList. Manifest account123456789012/us-east-1/resource checked; no extra resources.",
+              "browser-flow": "tools/check-sms-v2-native-flow.mjs:2representative current-v2 native forms generate/download without unrelated lifecycle attestation; all original generated artifact bytes match source. Build1062modules16assets.",
+              "provider-validation": "Exactly2distinct offline actual cfn-lint1.61.0 runs, zero findings/errors, schema_date2026-11-19T22:10:19Z, .work/tmp/native-export-lint-PS66Hg/report.json. Other8native resource semantics not qualified.",
+              "procedures": "Initial structures only. Existing suppressions/consent and application callers require separate preservation/migration. No country policy guard invented as lifecycle; default-ALLOW risk explicitly disclosed and detailed policy qualification remains open.",
+              "cost-inputs": "No pricing/TCO change or savings claim; message, origination identity, carrier, protection, logs/retention and operational charges require separate approved inputs.",
+              "data-boundary": "Synthetic local exports and socket-blocked cached lint. No AWS calls, recipient messages, verification codes, phone-number purchase, registrations or deployment. Classification, consent, ATO and data-handling authorization not established."
+            }
+          }
+        ]
+      },
+      "amazon-pinpoint-sms-and-voice-service": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "9ffb4105b9209c27ce55969750da6d45096cf0f8e68d06ac8f976a06979276dd",
+        "rationale": "Partial correct API/native namespace routing and two locally qualified configuration structures; remaining service and migration workflows open.",
+        "remainingWork": [
+          "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+          "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+        ],
+        "variants": [
+          {
+            "id": "legacy-v1-separated-from-current-native-v2-resources",
+            "evidence": {
+              "requirements": "Official sms-voice user guide explicitly identifies pinpoint-sms-voice-v2 as current End User Messaging SMS. Legacy v1 stays available but is a distinct API. Pinpoint engagement endpoints/segments/campaigns/journeys/analytics ended2026-10-30; no false engagement retirement gate applied to EUM. Sources:https://docs.aws.amazon.com/sms-voice/latest/userguide/ and https://docs.aws.amazon.com/pinpoint/latest/userguide/migrate.html .",
+              "implementation": "All10 existing SMSVOICE native forms moved from incorrect legacy v1 product to correct current v2 product, original registry preserved. Legacy has explicit separate-API setup link, no whole-service alias. Product descriptions distinguish qualified structures from raw forms, including ProtectConfiguration default-ALLOW risk.",
+              "input-validation": "Two focused tests pass: all10 retained at v2/none legacy, no retirement/eligibility gate, two representative structure values and Retain policies preserved. Cached botocore1.44.12 metadata confirms v1 2018-09-05 REST sms-voice.pinpoint versus v2 2022-03-31 JSON PinpointSMSVoiceV2 sms-voice; common SigV4 name is not API compatibility.",
+              "code-export": "Exactly2 actual localChrome source-exact packages at .work/tmp/sms-v2-browser-eGYbnC: ConfigurationSet and OptOutList. Manifest account123456789012/us-east-1/resource checked; no extra resources.",
+              "browser-flow": "tools/check-sms-v2-native-flow.mjs:2representative current-v2 native forms generate/download without unrelated lifecycle attestation; all original generated artifact bytes match source. Build1062modules16assets.",
+              "provider-validation": "Exactly2distinct offline actual cfn-lint1.61.0 runs, zero findings/errors, schema_date2026-11-19T22:10:19Z, .work/tmp/native-export-lint-PS66Hg/report.json. Other8native resource semantics not qualified.",
+              "procedures": "Initial structures only. Existing suppressions/consent and application callers require separate preservation/migration. No country policy guard invented as lifecycle; default-ALLOW risk explicitly disclosed and detailed policy qualification remains open.",
+              "cost-inputs": "No pricing/TCO change or savings claim; message, origination identity, carrier, protection, logs/retention and operational charges require separate approved inputs.",
+              "data-boundary": "Synthetic local exports and socket-blocked cached lint. No AWS calls, recipient messages, verification codes, phone-number purchase, registrations or deployment. Classification, consent, ATO and data-handling authorization not established."
+            }
+          }
+        ]
+      },
+      "aws-data-transfer": {
+        "disposition": "not-deployable",
+        "rationale": "Usage billing label for traffic through actual services, not an independent deployable resource. Region, direction, volume, tiers, shared allowances and separate network processing must be reconciled in TCO; no assumed rate or free-transfer entitlement inserted.",
+        "source": "https://aws.amazon.com/ec2/pricing/on-demand/",
+        "reviewedWiring": "88efe0b0af97c1bb13eb6d42aba42dcee8f991fa3618a9fe93b00729f44a002a",
+        "localEvidence": "December4 one focused billing-reference unit and actual Chrome tools/check-service-entry-guidance.mjs aws-data-transfer aws-snowball-extra-days passed: exact guidance/provider link, no resource selector, export disabled, no missing-build message/page errors. Build1063/16. No cloud calls, price changes, purchases or data transfers."
+      },
+      "aws-snowball-extra-days": {
+        "disposition": "not-deployable",
+        "rationale": "Additional onsite-duration billing label for an eligible existing device job, not a device purchase or migration resource. Actual device/job eligibility, included and billable days, return dates, fees and other charges require owner quote reconciliation; no availability of a new Snowball job inferred.",
+        "source": "https://aws.amazon.com/snowball/pricing/",
+        "reviewedWiring": "6b42ce875e2d54dc49fe48ac75302c30d683bf7efafc80b5f11e1807efd81985",
+        "localEvidence": "December4 one focused billing-reference unit and actual Chrome tools/check-service-entry-guidance.mjs aws-data-transfer aws-snowball-extra-days passed: exact guidance/provider link, no resource selector, export disabled, no missing-build message/page errors. Build1063/16. No cloud calls, price changes, purchases or data transfers."
+      },
+      "amazon-q-connect": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "8bec52a9a4ef94f2b3e310578ba1df5cfa33500cb09d7925808243bd70079f75",
+        "rationale": "Partial exact shared API/native routing and one locally qualified Assistant foundation; functional AI-agent and migration workflows remain open.",
+        "remainingWork": [
+          "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+          "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+        ],
+        "variants": [
+          {
+            "id": "shared-wisdom-api-native-routing-assistant-foundation",
+            "evidence": {
+              "requirements": "Official QConnect API Welcome describes evolution of Wisdom and now redirects to Connect Customer API. IAM q-in-connect uses service prefix wisdom and qconnect operations; CFN AIAgent explicitly Q in Connect. Sources:https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html ; https://docs.aws.amazon.com/service-authorization/latest/reference/list_q-in-connect.html ; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-wisdom-assistant.html .",
+              "implementation": "Exact12existing Wisdom native forms exposed in QConnect row and retained in q-in-connect; no whole-service alias, copied Terraform/Ansible, QBusiness restriction or change to other Q/Connect products. Cached botocore1.44.12 qconnect/wisdom both2020-10-19 REST JSON with endpoint/signing wisdom; qconnect adds AI-agent operations.",
+              "input-validation": "Two focused tests: exact12resource preservation, no eligibility restriction, independent other Q products, one AGENT foundation with literal name/description/synthetic key reference and Retain policies.",
+              "code-export": "One actualChrome source-exact exported ZIP .work/tmp/qconnect-browser-6Yed8j preserves all source artifacts, manifest account123456789012/us-east-1/resource and synthetic KMS ARN. Only one Assistant resource.",
+              "browser-flow": "tools/check-qconnect-native-flow.mjs: current QConnect dropdown/native Assistant generation and download passes without QBusiness lifecycle attestation; no page errors.",
+              "provider-validation": "One actual offline cfn-lint1.61.0 run with zero findings/errors; cached schema_date2026-11-19T22:10:19Z, .work/tmp/native-export-lint-NquIA4/report.json. Other11native forms not semantically qualified.",
+              "procedures": "Foundation-only description follows official initial setup separation: domain/assistant, approved encryption, knowledge integration, flow configuration and permissions. No knowledge import, instance association, model activation or functional contact readiness inferred.",
+              "cost-inputs": "No TCO/prices/savings change; model/inference, indexing/storage/sync, KMS, Connect contact and operations charges require separate approved inputs.",
+              "data-boundary": "Synthetic localChrome export and socket-blocked cached lint. No customer data, contact/session creation, model invocation, content upload, AWS request or deployment. ATO/classification/consent and cross-region inference approval not established."
+            }
+          }
+        ]
+      },
+      "q-in-connect": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "8519850d682068380935c6dc17ccf46260d19b294691c1c03f7192bed1929dad",
+        "rationale": "Partial exact shared API/native routing and one locally qualified Assistant foundation; functional AI-agent and migration workflows remain open.",
+        "remainingWork": [
+          "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+          "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+        ],
+        "variants": [
+          {
+            "id": "shared-wisdom-api-native-routing-assistant-foundation",
+            "evidence": {
+              "requirements": "Official QConnect API Welcome describes evolution of Wisdom and now redirects to Connect Customer API. IAM q-in-connect uses service prefix wisdom and qconnect operations; CFN AIAgent explicitly Q in Connect. Sources:https://docs.aws.amazon.com/connect/latest/APIReference/Welcome.html ; https://docs.aws.amazon.com/service-authorization/latest/reference/list_q-in-connect.html ; https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-wisdom-assistant.html .",
+              "implementation": "Exact12existing Wisdom native forms exposed in QConnect row and retained in q-in-connect; no whole-service alias, copied Terraform/Ansible, QBusiness restriction or change to other Q/Connect products. Cached botocore1.44.12 qconnect/wisdom both2020-10-19 REST JSON with endpoint/signing wisdom; qconnect adds AI-agent operations.",
+              "input-validation": "Two focused tests: exact12resource preservation, no eligibility restriction, independent other Q products, one AGENT foundation with literal name/description/synthetic key reference and Retain policies.",
+              "code-export": "One actualChrome source-exact exported ZIP .work/tmp/qconnect-browser-6Yed8j preserves all source artifacts, manifest account123456789012/us-east-1/resource and synthetic KMS ARN. Only one Assistant resource.",
+              "browser-flow": "tools/check-qconnect-native-flow.mjs: current QConnect dropdown/native Assistant generation and download passes without QBusiness lifecycle attestation; no page errors.",
+              "provider-validation": "One actual offline cfn-lint1.61.0 run with zero findings/errors; cached schema_date2026-11-19T22:10:19Z, .work/tmp/native-export-lint-NquIA4/report.json. Other11native forms not semantically qualified.",
+              "procedures": "Foundation-only description follows official initial setup separation: domain/assistant, approved encryption, knowledge integration, flow configuration and permissions. No knowledge import, instance association, model activation or functional contact readiness inferred.",
+              "cost-inputs": "No TCO/prices/savings change; model/inference, indexing/storage/sync, KMS, Connect contact and operations charges require separate approved inputs.",
+              "data-boundary": "Synthetic localChrome export and socket-blocked cached lint. No customer data, contact/session creation, model invocation, content upload, AWS request or deployment. ATO/classification/consent and cross-region inference approval not established."
+            }
+          }
+        ]
+      },
+      "aws-security-token-service": {
+        "disposition": "workflow",
+        "variantCoverage": "",
+        "reviewedWiring": "7f3001a204dad7f5588e34fa604ccceae5691c3894d6fcc53461d64e45075695",
+        "rationale": "Partial identity-only runtime read and explicit separate configuration prerequisites; credential issuance, authorization and broader integration workflows remain open.",
+        "remainingWork": [
+          "Qualify separately authorized credential acquisition/refresh, role trust, workforce federation, MFA/session controls and actual application permissions; GetCallerIdentity cannot prove authorization.",
+          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open."
+        ],
+        "variants": [
+          {
+            "id": "regional-existing-assumed-role-identity-only-read",
+            "evidence": {
+              "requirements": "Official GetCallerIdentity needs no IAM permission and can succeed despite explicit deny; identity is not permission proof. Regional STS endpoints recommended. IAM best practices prefer federation/IdentityCenter for people, role temporary credentials for workloads, MFA and least privilege. Sources:https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html ; https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html ; https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html .",
+              "implementation": "Dedicated aws_service_sts_identity exports one regional identity-only Python reader; no infrastructure or duplicate refactor of existing reader owner checks. Exact12digit account and assumed-role ARN/session name, four UScommercial regions, existing temporary credential token, pinned endpoint/SigV4/one total attempt/ignored configured URLs. Identity response exact-match before exclusive local report. Guide links exact IAM role/trust and IdentityCenter setup prerequisites; IAM page runtime route preserves generator.",
+              "input-validation": "Two focused units: exact routing/noHCL and valid four-region configs, invalid/coerced/wildcard/root/user/cross-account/approval/unsupported-region rejection. Python validates strict duplicate/unknown-key/bounded8192byte config before credentials.",
+              "code-export": "sdk-service-browser-XCgygH/report.json: one actualChrome SDK export matches every source artifact, exact account and actual aws_region distinct from page region; no-HCL implementation guide and approval-edit invalidation pass. Shared build1069modules16assets.",
+              "browser-flow": "Existing dedicated SDK dropdown/generator/export retained; runtime IAM prerequisite does not suppress form. No new module or shared UI contract.",
+              "provider-validation": "sts-identity-sdk-9cHDoA/report.json: botocore1.44.12 ten actual offline Stubber calls, four actual regional endpoint/SigV4 clients, account/session/role/malformed mismatch and denied cases; sanitized successful exclusive report/no overwrite; missing temporary token, seven malformed pre-session configs and duplicateJSON rejected. Socket/DNS blocked. No Terraform/provider run because no HCL. Procedures do not issue credentials or call AssumeRole.",
+              "procedures": "Guide explains independently approved exact session ARN changes, approved short-lived credential chain, regional activation/token validity, metadata retention/deletion, no raw errors/UserId/token output, identity-only versus permission/MFA/trust/expiry readiness, and separate IAM/IdentityCenter setup. No resource rollback needed; remove retained local identity metadata by approved records policy.",
+              "cost-inputs": "No TCO mutation/prices/savings; applicable identity, logging, network and operations costs separately reviewed.",
+              "data-boundary": "Synthetic account/principal/session/token fixtures only; no real credentials, account reads, token creation, role assumption, model/data operations or deployment. Plain commercial endpoint; no GovCloud/FIPS/validated crypto/ATO/APL/classification assurance. Existing credential provider acquisition remains separately approved environment, not verified by identity match."
+            }
+          }
+        ]
+      },
+      "aws-application-discovery-service": {
+        "disposition": "workflow",
+        "reviewedWiring": "3c3c22dbd658f7f33b6767f6a90d4dc74c06fd0d2960ac0741f1c46dafcb2da2",
+        "variantCoverage": "",
+        "rationale": "Existing-account aggregate summary reader locally qualified in twoUS home regions. Full discovery setup, collector/agent deployment, detailed inventory/dependency import/export, migration and other regional/operational variants remain open.",
+        "remainingWork": [
+          "Qualify detailed existing-project inventory/dependency export and stable-identity/unit reconciliation separately before any inventory/TCO integration.",
+          "Agentless Collector/Discovery Agent deployment, collection permissions/handling and all other service variants require separate owner-reviewed workflows; do not restore deprecated Discovery Connector or imply new-customer availability."
+        ],
+        "variants": [
+          {
+            "id": "existing-account-two-us-home-region-aggregate-summary-reader",
+            "evidence": {
+              "requirements": "December4 official ADS lifecycle/GetDiscoverySummary, MigrationHub GetHomeRegion/home-region/endpoints and doc-history primary references checked with actual botocore1.44.12 models. Existing customers only since Nov7,2025; old DiscoveryConnector stopped new data Nov17,2025. Discovery US endpoint coverage only us-east-1/us-west-2, not fourUS regions. GetHomeRegion required before ADS; never set/change home region.",
+              "implementation": "src/cloud/aws-discovery-summary-service.ts and aws-discovery-summary-files.ts; one catalog row exposes SDK-only reader with no Terraform/native resource invention. Existing eligibility gate preserved. STS caller check then exact selected GetHomeRegion match then GetDiscoverySummary; only allowlisted aggregate counts/collector-health counters, never IDs/network records/exportURLs or raw responses.",
+              "input-validation": "Two focused units passed for catalog/eligibility identity, no write APIs, account/region/owner/approval no-files rejection. Completed discovery-summary-typecheck.log has no ADS source/test diagnostics; older project diagnostics and concurrently added STS catalog type mismatch separately reported to owner.",
+              "code-export": "tools/check-discovery-summary-flow.mjs; vJVoWc/report.json one local Chrome source-exact export: DISCOVERY-CONFIG.json, SUMMARY.py, requirements.txt, SERVICE-SETUP.md plus exact IMPLEMENTATION.md/manifest. No HCL is emitted; no provider init/plan qualification claimed.",
+              "provider-validation": "tools/check-discovery-summary-sdk.mjs; MxPWxk/report.json actual botocore1.44.12 SDK Stubber contracts27scenarios across both supportedUSregions, exact STS/home/ADS order and endpoints, missing/wrong home or caller prevents ADS calls, denial/count/config failure cases; dummy credentials and blocked sockets. Bounded4KiB duplicate/finite JSON reader, strict counts, standard regional endpoints/no configured overrides/FIPS/dualstack,5/10second timeouts and singleattempt. No provider module or live deployment.",
+              "browser-flow": "vJVoWc: existing-customer attestation initially blocks generation, then actual recipe approval permits one source-exact SDK package; account/home-region metadata, edit invalidation and zero page errors verified; local routes only/no AWS calls.",
+              "procedures": "Exported guide distinguishes existing projects/AWS Transform/newcollector vs deprecatedConnector, exact immutable-by-tool home-region check, temporary read credentials with mgh:GetHomeRegion/discovery:GetDiscoverySummary, protected aggregate output/retention and authorization. No collection/install/import/export/migration operation; no aliases to MGN or RVTools ingestion. Counts are point-in-time aggregates, not complete estate/CPU/RAM/storage inventory or duplicate-resolution proof.",
+              "cost-inputs": "Actual ongoing collector/network/storage/API/support costs remain separate TCO inputs; no quoted rates, hardware sizing, savings, or TCO overwrite.",
+              "data-boundary": "Synthetic local SDK doubles/GUI only, no live credentials/accounts/discovery records/agents/hostnames/IP/MAC/graphs, no collection or data transfer, no IAM/home-region/resource changes. Existing access/owner approval is not authorization evidence/ATO/FIPS claim; aggregate disclosure/classification/residency/retention approvals remain owner requirements."
             }
           }
         ]
@@ -3820,6 +4164,69 @@
         "remainingWork": [
           "Qualify approved targets/job-document permissions, rollout/abort/retry/timeouts and device execution/rollback/status procedures.",
           "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage."
+        ]
+      },
+      "aws-systems-manager-for-sap": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "3focused tests;2actual source-exact GUI exports;2actual cached cfn-lint runs zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify SAP application types, existing EC2/credential/role ownership, regional support and registration lifecycle procedures.",
+          "Complete approved infrastructure, software installation, backup/restore, database replication/cutover, rollback, cost and migration workflows; registration-only evidence does not complete SAP migration."
+        ]
+      },
+      "aws-migration-hub-refactor-spaces": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "3focused tests;2actual source-exact GUI exports;2actual cached cfn-lint runs zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify Application, Route and Service actual exports and their proxy/routing/VPC ownership and operating procedures.",
+          "Qualify existing-project network permissions, transit gateway/topology, application dependencies, rollback, costs, regional support and cutover; Environment native export alone does not establish a complete migration."
+        ]
+      },
+      "amazon-pinpoint-sms-voice-v2": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;2actual source-exact GUI exports;2actual offline cfn-lint runs zero findings; no sending/purchase/live calls.",
+        "remainingWork": [
+          "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+          "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+        ]
+      },
+      "amazon-pinpoint-sms-and-voice-service": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;2actual source-exact GUI exports;2actual offline cfn-lint runs zero findings; no sending/purchase/live calls.",
+        "remainingWork": [
+          "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+          "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+        ]
+      },
+      "amazon-q-connect": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;1actual source-exact foundation export;1actual offline cfn-lint run zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+          "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+        ]
+      },
+      "q-in-connect": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;1actual source-exact foundation export;1actual offline cfn-lint run zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+          "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+        ]
+      },
+      "aws-security-token-service": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused units;10actual synthetic SDK calls;1source-exact actual GUI export; no HCL/provider or live deployment.",
+        "remainingWork": [
+          "Qualify separately authorized credential acquisition/refresh, role trust, workforce federation, MFA/session controls and actual application permissions; GetCallerIdentity cannot prove authorization.",
+          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open."
         ]
       }
     }

@@ -4,6 +4,18 @@ import {SERVICE_ENTRY_GUIDANCE} from './service-entry-guidance.ts';
 import {addServicesFor} from './add-service-catalog.ts';
 import {defaultValues} from '../kit/blueprint.ts';
 
+test('transfer and extra-day billing labels preserve cost ownership without inventing deployments',()=>{
+ for(const id of ['aws-data-transfer','aws-snowball-extra-days']){
+  const entry=SERVICE_ENTRY_GUIDANCE.aws![id]!;
+  assert.equal(entry.kind,'reference');assert.match(entry.message,/TCO/);
+  const row=addServicesFor('aws').find(row=>row.id===id)!;
+  assert.equal(row.terraform.length,0);assert.equal(row.native.length,0);
+ }
+ assert.match(SERVICE_ENTRY_GUIDANCE.aws!['aws-data-transfer']!.message,/same bytes are not charged twice/);
+ assert.match(SERVICE_ENTRY_GUIDANCE.aws!['aws-snowball-extra-days']!.message,/included days twice/);
+ assert.equal(SERVICE_ENTRY_GUIDANCE.aws!['aws-data-transfer-terminal'],undefined,'A physical transfer terminal is a separate workflow, not a billing alias');
+});
+
 test('Composer names share tool guidance while console shutdown preserves Toolkit authoring',()=>{
  const entries=SERVICE_ENTRY_GUIDANCE.aws!,current=entries['aws-infrastructure-composer']!;
  assert.equal(entries['taxonomy:applicationcomposer'],current);

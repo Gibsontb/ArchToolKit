@@ -155,6 +155,11 @@ export const AWS_SERVICE_AVAILABILITY: Readonly<Record<string, ServiceAvailabili
     message:'Migration Hub is closed to new customers. Existing customers can finish ongoing projects; evaluate AWS Transform for new migration planning. Do not assume catalog/API presence grants new service access.',
     reference:'https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html',
   },
+  'aws-migration-hub-refactor-spaces': {
+    status:'existing-customers-only',effective:'2025-11-07',checked:'2026-12-04',
+    message:'Refactor Spaces closed to new customers November 7, 2025. Verify existing account access and the ongoing migration project before configuring resources. Existing customers can complete ongoing projects; evaluate AWS Transform for new projects.',
+    reference:'https://docs.aws.amazon.com/migrationhub-refactor-spaces/latest/userguide/migrationhub-availability-change.html',
+  },
   'aws-migration-hub-orchestrator': {
     status:'existing-customers-only',effective:'2025-11-07',checked:'2026-11-25',
     message:'Migration Hub, including Orchestrator, is closed to new customers. Verify the existing account project and service access; evaluate AWS Transform for new migration orchestration.',
@@ -221,6 +226,7 @@ const omicsAnalytics:ServiceAvailability={status:'existing-customers-only',effec
 const objectLambda:ServiceAvailability={status:'existing-customers-only',effective:'2025-11-07',checked:'2026-11-25',message:'S3 Object Lambda is restricted to existing users and eligible selected APN partner solutions. Verify actual account/partner access; an ordinary S3 or Lambda account is insufficient. S3 buckets, storage classes and ordinary Lambda invocation remain available.',reference:'https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html'};
 const snsProtection:ServiceAvailability={status:'existing-customers-only',effective:'2026-04-30',checked:'2026-11-25',message:'SNS message data protection is closed to new customers. Verify existing configured-policy eligibility in this account before adding a data protection policy. Ordinary SNS topics/subscriptions remain available; any alternative content-inspection path needs explicit data-handling authorization.',reference:'https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html'};
 export const AWS_RESOURCE_AVAILABILITY:Readonly<Record<string,ServiceAvailability>>={
+  ...Object.fromEntries(['AWS::RefactorSpaces::Application','AWS::RefactorSpaces::Environment','AWS::RefactorSpaces::Route','AWS::RefactorSpaces::Service','aws_migrationhub_refactor_spaces_application','aws_migrationhub_refactor_spaces_environment','aws_migrationhub_refactor_spaces_route','aws_migrationhub_refactor_spaces_service'].map(type=>[type,AWS_SERVICE_AVAILABILITY['aws-migration-hub-refactor-spaces']!])),
   ...Object.fromEntries(['aws_chimesdkvoice_sip_media_application','aws_chimesdkvoice_sip_rule','AWS::Chime::SipMediaApplication'].map(type=>[type,pstnAudio])),
   ...Object.fromEntries(['aws_kinesis_analytics_application','AWS::KinesisAnalytics::Application','AWS::KinesisAnalytics::ApplicationOutput','AWS::KinesisAnalytics::ApplicationReferenceDataSource'].map(type=>[type,kinesisSql])),
   ...Object.fromEntries(['aws_sagemaker_flow_definition','aws_sagemaker_human_task_ui','aws_sagemaker_labeling_job','aws_sagemaker_workforce','aws_sagemaker_workteam','aws_sagemaker_data_quality_job_definition','aws_sagemaker_monitoring_schedule','AWS::SageMaker::HumanTaskUi','AWS::SageMaker::Workforce','AWS::SageMaker::Workteam','AWS::SageMaker::DataQualityJobDefinition','AWS::SageMaker::ModelQualityJobDefinition','AWS::SageMaker::ModelBiasJobDefinition','AWS::SageMaker::ModelExplainabilityJobDefinition','AWS::SageMaker::MonitoringSchedule'].map(type=>[type,sagemakerRestricted])),

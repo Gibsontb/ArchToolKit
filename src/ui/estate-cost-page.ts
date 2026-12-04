@@ -46,6 +46,7 @@ function mount(root: HTMLElement): void {
     if (replaceBaseline) tco.applyInventory({ hosts: baseline.hosts, cores: baseline.unknownCores ? null : baseline.cores,
       tib: baseline.complete ? baseline.tib : null, ...sizing });
     else tco.applyDestinationSizing(sizing);
+    tco.setInventoryScope(inventory, selectedScope());
   };
   destinationScope.addEventListener('change', () => applyInventorySizing(false));
   const importedRows = estateCostInventory(()=>inventory,()=>rates,()=>tco.unitCosts(),currency,selectedScope,()=> 'provisioned');
@@ -153,7 +154,10 @@ function mount(root: HTMLElement): void {
       inventory=entry?.inventory;inventoryOrigin=entry?.origin??'';
       if(entry){
         applyInventorySizing();
-      } else tco.clearInventorySizing();
+      } else {
+        tco.clearInventorySizing();
+        tco.setInventoryScope(undefined, selectedScope());
+      }
     },
   });
 }

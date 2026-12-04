@@ -10,9 +10,13 @@ import { HOSTED_VMWARE_COST_SOURCES, PROXMOX_EUR_PER_SOCKET_YEAR, VENDOR_COST_DR
 import { cloudReferenceCost } from '../vmware/cloud-reference-cost.js';
 import { formatCapacityGib, formatDecimalCapacity } from '../core/units.js';
 import { parseAwsEbsRateObservation, parseAwsEc2RateObservation, provisionedPerformanceMonthly,                                                  } from '../vmware/aws-price-observation.js';
-import{calculateAwsComputePortfolio,EC2_PORTFOLIO_SCOPE,                        }from'../vmware/aws-compute-portfolio.js';
+import{calculateAwsComputePortfolio,isEc2PortfolioScope,                        }from'../vmware/aws-compute-portfolio.js';
 import{parseUniqueJson}from'../core/strict-json.js';
 import{calculateAwsGp3Layout,GP3_LAYOUT_SCOPE,              }from'../vmware/aws-gp3-layout.js';
+import{estateComputeGroupEditor}from'./estate-compute-group-editor.js';
+import{estateInventoryTargetEditor}from'./estate-inventory-target-editor.js';
+                                                   
+                                                            
 
 const key = 'archtoolkit.estate-cost.tco.v1';
                                                                                                                                        
@@ -166,7 +170,22 @@ export function estateTcoPanel(estimate                       , lifeYears       
   const computeQuoteFile=el('input',{attrs:{type:'file',accept:'.json,application/json',id:'tco-aws-compute-quote-file'}})                    ;
   const computeQuoteStatus=el('div',{attrs:{role:'status',id:'tco-aws-compute-quote-status'}});
   const computeQuoteProvenance=el('div');
-  const computeQuoteImport=el('div',{class:'stack'},field('Import AWS bundled EC2 compute report or reviewed Linux group portfolio',computeQuoteFile),computeQuoteStatus,computeQuoteProvenance);
+  const computeQuoteImport=el('div',{class:'stack'},field('Import AWS bundled EC2 compute report or reviewed Linux / Windows LI group portfolio',computeQuoteFile),computeQuoteStatus,computeQuoteProvenance);
+  const applyComputePortfolio=(portfolio                    )=>{
+    if(selected.input.value!=='aws'||basis.value!=='monthly'||termInput.value!=='on-demand')throw Error('Select AWS, Monthly compute quote and On-demand before applying reviewed instance groups.');
+    if(region.value.trim()&&region.value.trim()!==portfolio.region)throw Error('The portfolio is for '+portfolio.region+'. Match the selected region first.');
+    if(!Number.isFinite(Number(portfolio.monthlyComputeUsd)))throw Error('The portfolio total exceeds the calculator numeric range.');
+    for(const[id,value]of[['compute',portfolio.monthlyComputeUsd],['region',portfolio.region],['ec2-portfolio-observation',JSON.stringify(portfolio)]]         )save(providerKey('aws',id),value);
+    if(settings('aws-inventory-target-evidence'))save('aws-inventory-target-stale','true');
+    loadQuote();render();
+  };
+  const computeGroupEditor=estateComputeGroupEditor((_mapping,result)=>applyComputePortfolio(result));
+  // Persisted arithmetic is retained; identity coverage must be re-established in this session.
+  if(settings('aws-inventory-target-evidence'))save('aws-inventory-target-stale','true');
+  const inventoryTargetEditor=estateInventoryTargetEditor(value=>{
+    applyComputePortfolio(value.result);
+    save('aws-inventory-target-evidence',JSON.stringify(value.evidence));save('aws-inventory-target-stale','false');render();
+  },()=>{if(settings('aws-inventory-target-evidence')){save('aws-inventory-target-stale','true');render();}});
   let computeQuoteRevision=0;
   computeQuoteFile.addEventListener('change',async()=>{
     const file=computeQuoteFile.files?.[0];if(!file)return;
@@ -175,13 +194,9 @@ export function estateTcoPanel(estimate                       , lifeYears       
       if(file.size>16*1024*1024)throw Error('The quote file exceeds the 16 MiB limit.');
       let data        ;try{data=parseUniqueJson(await file.text());}catch{throw Error('Choose a valid JSON compute report with unique object keys.');}
       if(revision!==computeQuoteRevision)return;
-      if(data&&typeof data==='object'&&!Array.isArray(data)&&(data                          ).scope===EC2_PORTFOLIO_SCOPE){
+      if(data&&typeof data==='object'&&!Array.isArray(data)&&isEc2PortfolioScope((data                          ).scope)){
         const portfolio=calculateAwsComputePortfolio(data);
-        if(selected.input.value!=='aws'||basis.value!=='monthly'||termInput.value!=='on-demand')throw Error('Select AWS, Monthly compute quote and On-demand before importing a reviewed instance-group portfolio.');
-        if(region.value.trim()&&region.value.trim()!==portfolio.region)throw Error('The portfolio is for '+portfolio.region+'. Match the selected region before importing.');
-        if(!Number.isFinite(Number(portfolio.monthlyComputeUsd)))throw Error('The portfolio total exceeds the calculator numeric range.');
-        for(const[id,value]of[['compute',portfolio.monthlyComputeUsd],['region',portfolio.region],['ec2-portfolio-observation',JSON.stringify(portfolio)]]         )save(providerKey('aws',id),value);
-        loadQuote();render();computeQuoteStatus.textContent='Imported monthly compute for '+portfolio.instanceCount+' explicitly mapped instances across '+portfolio.groups.length+' groups. Inventory, storage and single-type count/hour fields were preserved.';return;
+        applyComputePortfolio(portfolio);computeQuoteStatus.textContent='Imported monthly compute for '+portfolio.instanceCount+' explicitly mapped instances across '+portfolio.groups.length+' groups. Inventory, storage and single-type count/hour fields were preserved.';return;
       }
       const quote=parseAwsEc2RateObservation(data);
       if(selected.input.value!=='aws'||basis.value!=='hourly'||termInput.value!=='on-demand')throw Error('Select AWS, Hourly instance rate and On-demand before importing this bundled rate.');
@@ -340,6 +355,8 @@ export function estateTcoPanel(estimate                       , lifeYears       
     const computeObservation=importedComputeObservation();
     const computePortfolio=importedComputePortfolio();
     computeQuoteImport.hidden=provider!=='aws'||!['hourly','monthly'].includes(basis.value)||reservation;
+    computeGroupEditor.hidden=provider!=='aws'||basis.value!=='monthly'||reservation;
+    inventoryTargetEditor.element.hidden=provider!=='aws'||basis.value!=='monthly'||reservation;
     if(provider==='aws'&&hourlyBasis&&computeObservation){
       fill(computeQuoteProvenance,
         note('Imported '+computeObservation.instanceType+' · '+(computeObservation.operatingSystem==='Windows'?'Windows Server (license included)':'Linux')+' / shared / On-Demand · '+computeObservation.instanceVcpus+' vCPUs / '+computeObservation.instanceMemoryGiB+' GiB per instance.'),
@@ -350,10 +367,12 @@ export function estateTcoPanel(estimate                       , lifeYears       
         el('details',{},el('summary',{text:'Imported compute provenance'}),rowsTable(['SKU','Version','Effective time','Dimension'],[[computeObservation.sku,computeObservation.version,computeObservation.effectiveAt,computeObservation.dimension]])));
     }else if(provider==='aws'&&basis.value==='monthly'&&computePortfolio){
       fill(computeQuoteProvenance,note('Imported regional compute portfolio: '+computePortfolio.region+' · '+computePortfolio.instanceCount+' explicitly mapped instances.'),
+        settings('aws-inventory-target-evidence')&&settings('aws-inventory-target-stale')==='true'?note('RVTools target coverage is stale after source or decision changes. Retained monthly compute is a prior assumption; review and apply current identities again.'):null,
         get('aws','compute')!==computePortfolio.monthlyComputeUsd?note('Monthly compute has been edited; the portfolio remains source evidence.'):null,
         region.value.trim()!==computePortfolio.region?note('The current region differs from this portfolio; retained compute is a manual assumption.'):null,
         note('Each group includes CPU and RAM. Counts and billable hours come from the reviewed target mapping, not RVTools vCPU totals. Stored single-type count/hour fields do not multiply this monthly total. These observations are not an atomic price snapshot or complete estate sizing proof.'),
-        el('details',{},el('summary',{text:'Imported instance groups and source rates'}),rowsTable(['Group','Type','Instances','Hours','USD / instance-hour','Monthly compute'],computePortfolio.groups.map(row=>[row.id,row.observation.instanceType,String(row.instances),row.hours,row.observation.usdPerInstanceHour,currency.format(Number(row.monthlyComputeUsd))]))));
+        computePortfolio.groups.some(row=>row.observation.windowsServerLicenseIncluded)?note('Windows Server licensing is included in Windows group rates; do not add it again. SQL Server, BYOL and custom CPU configurations are not covered.'):null,
+        el('details',{},el('summary',{text:'Imported instance groups and source rates'}),rowsTable(['Group','OS / license','Type','Instances','Hours','USD / instance-hour','Monthly compute'],computePortfolio.groups.map(row=>[row.id,row.observation.operatingSystem==='Windows'?'Windows Server license included':'Linux',row.observation.instanceType,String(row.instances),row.hours,row.observation.usdPerInstanceHour,currency.format(Number(row.monthlyComputeUsd))]))));
     }else fill(computeQuoteProvenance);
     const purchaseNow = initial.input.value === 'purchase';
     cores.control.hidden = sizing.input.value !== 'custom';
@@ -545,7 +564,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
     el('div', { class: 'field-grid' }, years.control, initial.control, refresh.control,
       sourceGrowth.control, hardwareGrowth.control, discountRate.control),
     selected.control,
-    output, pricingSource, computeQuoteImport,quoteImport,cloudFields,
+    output, pricingSource, computeQuoteImport,computeGroupEditor,inventoryTargetEditor.element,quoteImport,cloudFields,
     note('Cash-flow TCO counts hardware purchases and refreshes as CapEx. Existing hardware is assumed already paid for. The monthly baseline separately shows hardware amortization. During dual-run the cloud scenario also carries source OpEx.'),
     );
   const applyDestinationSizing = (quantities                                                                     ) => {
@@ -554,6 +573,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
     loadQuote();render();
   };
   return { inputs, forecast, render, manualQuantities, applyDestinationSizing,
+    setInventoryScope:(inventory                    ,scope                 )=>{inventoryTargetEditor.setInventoryScope(inventory,scope);render();},
     clearInventorySizing: () => {
       inventoryDefaults = {}; inventoryScope = '';
       loadQuote(); render();

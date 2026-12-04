@@ -3,10 +3,10 @@
   "softwareComplete": false,
   "policy": "Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.",
   "counts": {
-    "openServices": 588,
-    "unresolvedEntries": 153,
+    "openServices": 586,
+    "unresolvedEntries": 142,
     "canonicalDependencies": 29,
-    "requirementsReviews": 106
+    "requirementsReviews": 117
   },
   "integration": [
     {
@@ -2180,22 +2180,30 @@
       "id": "amazon-connect-contact-lens",
       "name": "Amazon Connect Contact Lens",
       "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
         "ansible": [],
-        "native": [],
+        "native": [
+          "AWS::Connect::EvaluationForm",
+          "AWS::Connect::Rule"
+        ],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
       "requirements": [],
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
-      "evidenceAlreadyRecorded": []
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "native-rule-and-draft-evaluation-form-routing",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "amazon-connect-customer",
@@ -5648,7 +5656,49 @@
       "id": "amazon-pinpoint-sms-and-voice-service",
       "name": "Amazon Pinpoint SMS and Voice Service",
       "domain": "other-catalog-services",
-      "work": "complete-open-evidence",
+      "work": "finish-explicit-variant-requirements",
+      "dependsOn": [],
+      "existing": {
+        "terraform": [],
+        "ansible": [],
+        "native": [],
+        "runtime": {
+          "setupService": "amazon-pinpoint-sms-voice-v2",
+          "setupEngine": "cloudformation",
+          "message": "Choose AWS End User Messaging SMS and Voice v2 for explicit native configuration setup. Legacy v1 and v2 are distinct APIs; changing setup does not migrate callers, consent, opt-outs or delivery behavior. No sending, number purchase or automatic migration is performed.",
+          "reference": "https://docs.aws.amazon.com/sms-voice/latest/userguide/"
+        },
+        "featureRoutes": []
+      },
+      "acceptance": [
+        "variant-coverage-review"
+      ],
+      "requirements": [
+        "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+        "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;2actual source-exact GUI exports;2actual offline cfn-lint runs zero findings; no sending/purchase/live calls.",
+        "remainingWork": [
+          "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+          "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "legacy-v1-separated-from-current-native-v2-resources",
+          "missingEvidence": []
+        }
+      ]
+    },
+    {
+      "id": "amazon-pinpoint-sms-voice-v2",
+      "name": "Amazon Pinpoint SMS Voice V2",
+      "domain": "other-catalog-services",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -5669,33 +5719,28 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "amazon-pinpoint-sms-voice-v2",
-      "name": "Amazon Pinpoint SMS Voice V2",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
+      "requirements": [
+        "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+        "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;2actual source-exact GUI exports;2actual offline cfn-lint runs zero findings; no sending/purchase/live calls.",
+        "remainingWork": [
+          "Qualify actual event destinations, protection/country rules, consent/suppression continuity, existing identities, IAM and regional ownership, operating procedures and rollback.",
+          "Other eight native forms remain raw and unqualified, including purchase/registration/pool effects and ProtectConfiguration default-ALLOW policy. No message sending, purchase, migration or live readiness established."
+        ]
       },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "current-end-user-messaging-v2-configuration-and-optout-structures",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "amazon-polly",
@@ -5784,22 +5829,51 @@
       "id": "amazon-q-connect",
       "name": "Amazon Q Connect",
       "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
         "ansible": [],
-        "native": [],
+        "native": [
+          "AWS::Wisdom::AIAgent",
+          "AWS::Wisdom::AIAgentVersion",
+          "AWS::Wisdom::AIGuardrail",
+          "AWS::Wisdom::AIGuardrailVersion",
+          "AWS::Wisdom::AIPrompt",
+          "AWS::Wisdom::AIPromptVersion",
+          "AWS::Wisdom::Assistant",
+          "AWS::Wisdom::AssistantAssociation",
+          "AWS::Wisdom::KnowledgeBase",
+          "AWS::Wisdom::MessageTemplate",
+          "AWS::Wisdom::MessageTemplateVersion",
+          "AWS::Wisdom::QuickResponse"
+        ],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "requirements": [
+        "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+        "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;1actual source-exact foundation export;1actual offline cfn-lint run zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+          "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "shared-wisdom-api-native-routing-assistant-foundation",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "amazon-q-developer-in-chat-applications",
@@ -7890,22 +7964,35 @@
       "id": "amazonconnectcases",
       "name": "AmazonConnectCases",
       "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
         "ansible": [],
-        "native": [],
+        "native": [
+          "AWS::Cases::Case",
+          "AWS::Cases::CaseRule",
+          "AWS::Cases::Domain",
+          "AWS::Cases::Field",
+          "AWS::Cases::Layout",
+          "AWS::Cases::RelatedItem",
+          "AWS::Cases::Template"
+        ],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
       "requirements": [],
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
-      "evidenceAlreadyRecorded": []
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "new-cases-domain-existing-connect-instance-and-native-routing",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "amazonmwaaserverless",
@@ -8428,22 +8515,32 @@
       "id": "aws-application-discovery-service",
       "name": "AWS Application Discovery Service",
       "domain": "migration-operations",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
-        "terraform": [],
+        "terraform": [
+          "aws_service_discovery_summary"
+        ],
         "ansible": [],
         "native": [],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirements": [
+        "Qualify detailed existing-project inventory/dependency export and stable-identity/unit reconciliation separately before any inventory/TCO integration.",
+        "Agentless Collector/Discovery Agent deployment, collection permissions/handling and all other service variants require separate owner-reviewed workflows; do not restore deprecated Discovery Connector or imply new-customer availability."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
       "progress": null,
-      "evidenceAlreadyRecorded": []
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "existing-account-two-us-home-region-aggregate-summary-reader",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "aws-application-migration-service",
@@ -9985,27 +10082,6 @@
         "native": [
           "AWS::DataPipeline::Pipeline"
         ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-data-transfer",
-      "name": "AWS Data Transfer",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
         "runtime": null,
         "featureRoutes": []
       },
@@ -11755,13 +11831,11 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "variant-coverage-review",
-        "existing-native-audit-three-and-eligible-detect-three-resource-routing:provider-validation"
+        "variant-coverage-review"
       ],
       "requirements": [
         "Qualify audit setting/notification/role ownership and required audit/mitigation scenarios; native routing alone is not full audit deployment or mitigation readiness.",
-        "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants.",
-        "Complete applicable local native-template/provider semantic qualification beyond registry schema/source-exact export; no live validation or deployment is recorded."
+        "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants."
       ],
       "requirementsStatus": "explicit-open-requirements",
       "progress": {
@@ -11777,9 +11851,7 @@
       "evidenceAlreadyRecorded": [
         {
           "id": "existing-native-audit-three-and-eligible-detect-three-resource-routing",
-          "missingEvidence": [
-            "provider-validation"
-          ]
+          "missingEvidence": []
         }
       ]
     },
@@ -11800,12 +11872,12 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "variant-coverage-review",
-        "existing-native-job-and-jobtemplate-routing:provider-validation"
+        "variant-coverage-review"
       ],
       "requirements": [
-        "Qualify approved targets/job-document permissions, rollout/abort/retry/timeouts and device execution/rollback/status procedures.",
-        "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage."
+        "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage.",
+        "Qualify real effective device/artifact permissions and owner-controlled live pilot execution/recovery; no device-side acceptance is recorded.",
+        "Groups, continuous jobs, templates, schedules, S3/presigned documents, package-version and other regional/operational variants remain open."
       ],
       "requirementsStatus": "explicit-open-requirements",
       "progress": {
@@ -11820,9 +11892,11 @@
       "evidenceAlreadyRecorded": [
         {
           "id": "existing-native-job-and-jobtemplate-routing",
-          "missingEvidence": [
-            "provider-validation"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "explicit-things-bounded-snapshot-inline-document-guided-job",
+          "missingEvidence": []
         }
       ]
     },
@@ -12681,22 +12755,43 @@
       "id": "aws-migration-hub-refactor-spaces",
       "name": "AWS Migration Hub Refactor Spaces",
       "domain": "migration-operations",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
         "ansible": [],
-        "native": [],
+        "native": [
+          "AWS::RefactorSpaces::Application",
+          "AWS::RefactorSpaces::Environment",
+          "AWS::RefactorSpaces::Route",
+          "AWS::RefactorSpaces::Service"
+        ],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "requirements": [
+        "Qualify Application, Route and Service actual exports and their proxy/routing/VPC ownership and operating procedures.",
+        "Qualify existing-project network permissions, transit gateway/topology, application dependencies, rollback, costs, regional support and cutover; Environment native export alone does not establish a complete migration."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "3focused tests;2actual source-exact GUI exports;2actual cached cfn-lint runs zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify Application, Route and Service actual exports and their proxy/routing/VPC ownership and operating procedures.",
+          "Qualify existing-project network permissions, transit gateway/topology, application dependencies, rollback, costs, regional support and cutover; Environment native export alone does not establish a complete migration."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "existing-native-four-resource-routing-environment-qualified",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "aws-modular-data-center",
@@ -13095,6 +13190,18 @@
         },
         {
           "id": "reviewed-regional-full-month-gp3-volume-layout",
+          "missingEvidence": []
+        },
+        {
+          "id": "windows-server-license-included-default-cpu-bundled-ondemand",
+          "missingEvidence": []
+        },
+        {
+          "id": "reviewed-linux-windows-li-same-type-regional-portfolio",
+          "missingEvidence": []
+        },
+        {
+          "id": "manual-reviewed-os-instance-group-ui-editor",
           "missingEvidence": []
         }
       ]
@@ -13785,22 +13892,46 @@
       "id": "aws-security-token-service",
       "name": "AWS Security Token Service",
       "domain": "identity-security",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
-        "terraform": [],
+        "terraform": [
+          "aws_service_sts_identity"
+        ],
         "ansible": [],
         "native": [],
-        "runtime": null,
+        "runtime": {
+          "setupService": "aws-identity-and-access-management",
+          "setupEngine": "terraform",
+          "setupBlueprint": "aws_service_iam",
+          "message": "IAM role/trust configuration is a separate prerequisite. For workforce federation use IAM Identity Center (aws-iam-identity-center / aws_service_identity_center), documented in the exported guide. Reuse approved existing temporary credentials; no token, role session or permission is created by this reader.",
+          "reference": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+        },
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "requirements": [
+        "Qualify separately authorized credential acquisition/refresh, role trust, workforce federation, MFA/session controls and actual application permissions; GetCallerIdentity cannot prove authorization.",
+        "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused units;10actual synthetic SDK calls;1source-exact actual GUI export; no HCL/provider or live deployment.",
+        "remainingWork": [
+          "Qualify separately authorized credential acquisition/refresh, role trust, workforce federation, MFA/session controls and actual application permissions; GetCallerIdentity cannot prove authorization.",
+          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "regional-existing-assumed-role-identity-only-read",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "aws-serverless-application-repository",
@@ -14100,27 +14231,6 @@
     {
       "id": "aws-snow-device-management",
       "name": "AWS Snow Device Management",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-snowball-extra-days",
-      "name": "AWS Snowball Extra Days",
       "domain": "other-catalog-services",
       "work": "resolve-applicability-and-implementation",
       "dependsOn": [],
@@ -14473,22 +14583,40 @@
       "id": "aws-systems-manager-for-sap",
       "name": "AWS Systems Manager for SAP",
       "domain": "migration-operations",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
         "ansible": [],
-        "native": [],
+        "native": [
+          "AWS::SystemsManagerSAP::Application"
+        ],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "requirements": [
+        "Qualify SAP application types, existing EC2/credential/role ownership, regional support and registration lifecycle procedures.",
+        "Complete approved infrastructure, software installation, backup/restore, database replication/cutover, rollback, cost and migration workflows; registration-only evidence does not complete SAP migration."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "3focused tests;2actual source-exact GUI exports;2actual cached cfn-lint runs zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify SAP application types, existing EC2/credential/role ownership, regional support and registration lifecycle procedures.",
+          "Complete approved infrastructure, software installation, backup/restore, database replication/cutover, rollback, cost and migration workflows; registration-only evidence does not complete SAP migration."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "existing-native-sap-application-registration-routing",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "aws-systems-manager-incident-manager",
@@ -15500,22 +15628,30 @@
       "id": "contact-lens-for-amazon-connect",
       "name": "Contact Lens for Amazon Connect",
       "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
         "ansible": [],
-        "native": [],
+        "native": [
+          "AWS::Connect::EvaluationForm",
+          "AWS::Connect::Rule"
+        ],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
       "requirements": [],
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
-      "evidenceAlreadyRecorded": []
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "native-rule-and-draft-evaluation-form-routing",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "cost-and-usage-report",
@@ -16572,7 +16708,7 @@
       "id": "q-in-connect",
       "name": "Q in Connect",
       "domain": "other-catalog-services",
-      "work": "complete-open-evidence",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -16595,12 +16731,28 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "requirements": [
+        "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+        "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focused tests;1actual source-exact foundation export;1actual offline cfn-lint run zero findings; no AWS calls.",
+        "remainingWork": [
+          "Qualify knowledge sources, Connect instance association, permissions/key ownership, prompts/models, AI-agent versions/default selection, contact flows and operational rollback.",
+          "Other11native forms remain raw/unqualified. Complete regional, data residency/cross-region inference, consent, cost and migration requirements; Assistant foundation alone is not functional AI-agent readiness."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "shared-wisdom-api-native-routing-assistant-foundation",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "qapps",
@@ -18930,6 +19082,7 @@
     "aws-console-mobile-application",
     "aws-countdown",
     "aws-crypto-tools",
+    "aws-data-transfer",
     "aws-deep-learning-amis",
     "aws-deep-learning-containers",
     "aws-elemental-mediastore",
@@ -18960,6 +19113,7 @@
     "aws-sign-in",
     "aws-simspace-weaver",
     "aws-snowball-edge",
+    "aws-snowball-extra-days",
     "aws-support-business",
     "aws-support-developer",
     "aws-support-enterprise",

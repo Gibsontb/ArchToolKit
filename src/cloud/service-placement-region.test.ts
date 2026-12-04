@@ -21,3 +21,8 @@ test('guided Cases uses its approved region while raw mode ignores stale hidden 
  assert.equal(resolve('aws',{cases_setup:'NEW_DOMAIN_EXISTING_INSTANCE',aws_region:'us-east-1'},'us-west-2','cfn:AWS::Cases::Domain',['aws_region']),'us-east-1');
  assert.equal(resolve('aws',{cases_setup:'RAW',aws_region:'us-east-1'},'us-west-2','cfn:AWS::Cases::Domain',['aws_region']),'us-west-2');
 });
+
+test('guided IoT Job region follows its actual input while RAW ignores retained guided region',()=>{
+ assert.equal(resolve('aws',{iot_job_setup:'SNAPSHOT_THINGS',aws_region:'us-east-1'},'us-west-2','cfn:AWS::IoT::Job',['aws_region']),'us-east-1');
+ assert.equal(resolve('aws',{iot_job_setup:'RAW',aws_region:'us-east-1'},'us-west-2','cfn:AWS::IoT::Job',['aws_region']),'us-west-2');
+});

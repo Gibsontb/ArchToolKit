@@ -1,0 +1,1 @@
+[{"id":"sts-existing-role-identity","service":"aws-security-token-service","blueprint":"aws_service_sts_identity","pageRegion":"us-west-2","values":{"aws_region":"us-east-1","account":"123456789012","principal":"arn:aws:sts::123456789012:assumed-role/ReviewedRole/ExactSession","approved":"true"},"invalid":{"field":"approved","value":"false"}}]
