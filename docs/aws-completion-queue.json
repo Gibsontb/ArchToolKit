@@ -3,22 +3,28 @@
   "softwareComplete": false,
   "policy": "Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.",
   "counts": {
-    "openServices": 586,
-    "unresolvedEntries": 142,
+    "openServices": 584,
+    "unresolvedEntries": 140,
     "canonicalDependencies": 29,
-    "requirementsReviews": 117
+    "requirementsReviews": 49,
+    "coverageReconciliations": 68
   },
   "integration": [
     {
       "id": "inventory-to-sizing",
       "state": "open",
       "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ],
       "progress": {
         "state": "partial-open",
-        "updated": "2026-12-02",
-        "evidence": "Stable scoped VM UUID, falling back to managed-object ID, now flows through planner workloads, inferred databases, affinity links and tracker reconciliation. Reordered same-name VMs and renames retain row IDs/edited cells, duplicate UUIDs merge once, distinct sources do not bind by name. Legacy unique identities upgrade; ambiguous old identities block refresh visibly and persist in saved plans; unrelated imports do not clear conflicts. Executable migration package parts and quota script are withheld on identity errors, while plan/report exports remain reviewable.143focused intake/UI/tracker checks pass;11identity checks rerun with persistence/unrelated-intake assertions pass, including3000-row same-name refresh. ActualChromeQmzeXv waves/execution/Reports ZIP/index flow passes; build1051modules/16assets. Completed full typecheck retains older unrelated errors; changed production paths have no diagnostics. Original workbook/parser/TCO/VCF unchanged except pure inventory identity helper; no cloud operation. Additional synthetic XLSX-to-AWS checks December2: independently known running totals6vCPU/24GiB/300GiB versus all14/56/700, templates excluded, repeated import unchanged, actual AWS design m7i.large/xlarge and generated compute HCL retain correct instance/disks. Shared1024GiB raw LUN across2VMs costs capacity once(1324GiB total) and remains an explicit migration exception rather than duplicate EBS.2flow checks pass. ActualChrome complete cost-page import/scope/reimport/reset check passes; actualChromeRDGwJZ AWS gp3/EC2/portfolio exact costing/import/persistence/CSV checks pass. All observations synthetic/local; no current vendor quote or AWS provisioning. Cluster scope defect fixed: duplicate cluster names now have vCenter-qualified dropdown values; saved aggregate names remain explicitly labelled, missing saved scope cannot silently become the whole estate, folder host/cluster scoping uses vCenter identity.146focused checks/32suites and build1051/16 pass. Actual Sources browser check-inventory-scope-flow.mjs passes both vCenter-specific Replace imports, saved aggregate labelling and vanished-scope reselection. Initial completed scoped TS check no changed scope production diagnostics; latest UI missing-scope patch built/browser-tested, no newer TS claim. Final Replace-mode correction: duplicate modern sourceUid entries deduplicate once in Replace as in Merge, with inferred DB host relinked. Existing unresolved identity errors survive additional conflict batches.146focused checks pass; final build1051/16 and completed full TypeScript check no changed production diagnostics (older unrelated diagnostics remain).",
+        "updated": "2026-12-05",
+        "evidence": "Stable scoped VM UUID, falling back to managed-object ID, now flows through planner workloads, inferred databases, affinity links and tracker reconciliation. Reordered same-name VMs and renames retain row IDs/edited cells, duplicate UUIDs merge once, distinct sources do not bind by name. Legacy unique identities upgrade; ambiguous old identities block refresh visibly and persist in saved plans; unrelated imports do not clear conflicts. Executable migration package parts and quota script are withheld on identity errors, while plan/report exports remain reviewable.143focused intake/UI/tracker checks pass;11identity checks rerun with persistence/unrelated-intake assertions pass, including3000-row same-name refresh. ActualChromeQmzeXv waves/execution/Reports ZIP/index flow passes; build1051modules/16assets. Completed full typecheck retains older unrelated errors; changed production paths have no diagnostics. Original workbook/parser/TCO/VCF unchanged except pure inventory identity helper; no cloud operation. Additional synthetic XLSX-to-AWS checks December2: independently known running totals6vCPU/24GiB/300GiB versus all14/56/700, templates excluded, repeated import unchanged, actual AWS design m7i.large/xlarge and generated compute HCL retain correct instance/disks. Shared1024GiB raw LUN across2VMs costs capacity once(1324GiB total) and remains an explicit migration exception rather than duplicate EBS.2flow checks pass. ActualChrome complete cost-page import/scope/reimport/reset check passes; actualChromeRDGwJZ AWS gp3/EC2/portfolio exact costing/import/persistence/CSV checks pass. All observations synthetic/local; no current vendor quote or AWS provisioning. Cluster scope defect fixed: duplicate cluster names now have vCenter-qualified dropdown values; saved aggregate names remain explicitly labelled, missing saved scope cannot silently become the whole estate, folder host/cluster scoping uses vCenter identity.146focused checks/32suites and build1051/16 pass. Actual Sources browser check-inventory-scope-flow.mjs passes both vCenter-specific Replace imports, saved aggregate labelling and vanished-scope reselection. Initial completed scoped TS check no changed scope production diagnostics; latest UI missing-scope patch built/browser-tested, no newer TS claim. Final Replace-mode correction: duplicate modern sourceUid entries deduplicate once in Replace as in Merge, with inferred DB host relinked. Existing unresolved identity errors survive additional conflict batches.146focused checks pass; final build1051/16 and completed full TypeScript check no changed production diagnostics (older unrelated diagnostics remain). December4 bounded AWS identity assignment: stable scoped UUID/MoRef only, no name fallback; existing isDestinationVm scope excludes templates/SRM and running includes unknown power. One source VM maps to one explicit OS/quote/hours target or reasoned exclusion; full canonical UID/capacity/guestOS/scope signature and per-row provenance bind coverage. Same names across vCenters price separately once; UID rename retains decisions, source capacity/OS/new/missing/duplicate identity changes require explicit review. Removed/out-of-scope decisions remain historical and never add counts. Actual Chrome inventory-assignment-ui-dLEuxm passes: three source VMs, two assigned and one explicit retirement exclusion; Linux1x100x.12345+Windows1x100x.25=USD37.345 compute. Exact portable export independently recalculates; counts are VMs rather than vCPUs. Refresh/rename/capacity/running-scope/new/duplicate rejection, reduced-capacity fit warning, paging25/search pass. Four essential model tests pass. Inventory/shared-RDM storage/baseline and other-vendor state unchanged; all rates synthetic, no AWS calls. Initial source build1070/16; root scoped TypeScript no changed assignment production diagnostics. Session restore and standalone TCO report coverage context remain separate required continuation, not claimed complete. Earlier December4 mixed-OS exact portfolio GUI wi6IeI and manual dropdown editor Ro1GIn also passed: Linux24.69+Windows558=582.69compute, separate250storage=832.69total, review/edit/remove/quote replacement/invalidation and no double licensing. Existing reader pricing and module boundaries preserved. Final actual Chrome inventory-assignment-ui-OM67Oo under build1075/16 validates explicit Select all matching VMs across60 guest-OS-filtered records while rendering25rows only; OS remainsblank until manual selection, no OS/licensing inference. Bulk changes leave TCO unchanged while any source remains unresolved. Standard downloaded current-coverage.csv includes selected3/assigned2/excluded1/unresolved0/stalefalse, independent editable whole-estate onprem baseline/subset and separate shared-RDM storage disclosure. stale-coverage.csv sets stale=true after sourcecapacity change. Reload with no currentinventory forces retained assignment evidence stale while keeping prior arithmetic. Original same-name/rename/scope/new/duplicate/exclusion/portableexport checks also pass. Source manualgroup and other providers preserved; no AWS requests. Runtime upgraded to26.1204.10027; earlier oldruntime resolution attempt failed before browser and is not counted as a test run. December4 strict assignment restore locally verified: restoreInventoryAssignment checks exact full canonical current selected UID/capacity/guestOS/scope signature, exhaustive unique source rows/fingerprints, supported explicit decisions/exclusion reasons, original strict quotes and recomputed per-identity one-VM target groups/counts/OS/hours/coverage. No names fallback or automatic OS. Changes in current capacities/OS/scope/missing/duplicate identities reject before state mutation. Renames/reorder with same stable identities accepted; out-of-scope historical report rows never restored into current counts. Four essential pure validation tests pass including tampered counts/OS/quotes/rates/fingerprints/scope/name-only/duplicate records. Actual Chrome assignment-restore-ui-1of82y under build1076/16 exports current reviewed3row coverage, reloads, restores against sameUID renamedsource, leaves reviewunchecked/TCOunchanged, requires ownerreviewagain then applies2instances=37.3450000monthly (oneexcluded). Tampered count/OS/scope/fingerprint/duplicateJSON and changedcapacity restore reject without changing decisions, review state or TCO. Storage1000GiB/otherprovider preserved. Initial checker expected a persisted fallback storage value incorrectly; corrected to compare original saved state and actual1000GiB DOM, no product mutation. No AWS requests, all rates synthetic. December5 actual local browser assignment-scale-browser-vvNY06:16,794 synthetic VMs,2explicit8397OS cohorts,25DOMrows,46,864,406-byte actual portableexport→strictrestore→ownerre-review→samecost;browser settings2256characters instead of fullperVM evidence. No originalworkbook/APIcalls. Dedicated assignment limits128MiB/1MJSONnodes;rateobservationsremain16MiB,ordinaryJSONdefaults16MiB/100knodesunchanged.10focusedparser/summary/restorechecks passed. Syntheticfixtureprices only; no realestatecost/savings/fit inferred. Pure fullscopeparse+restore632ms,actualbrowser1528ms onthishost; not an ETA or performanceguarantee.",
         "remainingWork": [
-          "Confirm multi-platform/large-estate scope and target sizing approval workflow, including unresolved shared-RDM destination design. AWS synthetic quantity propagation and unchanged source importer evidence are recorded; do not repeat those matrices."
+          "Confirm multi-platform/large-estate scope and target sizing approval workflow, including unresolved shared-RDM destination design. AWS synthetic quantity propagation and unchanged source importer evidence are recorded; do not repeat those matrices.",
+          "Qualify larger multi-platform estate coverage, target suitability/licensing and additional pricing models without automatic OS inference. Strict portable assignment restore and standard TCO scope/stale disclosure now locally verified."
         ]
       }
     },
@@ -26,6 +32,9 @@
       "id": "region-and-platform-routing",
       "state": "open",
       "evidence": null,
+      "open": [
+        "integration-evidence"
+      ],
       "progress": {
         "state": "partial-open",
         "updated": "2026-12-02",
@@ -36,38 +45,79 @@
       "id": "onprem-destination-tco",
       "state": "open",
       "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ],
       "progress": {
         "state": "partial-open",
-        "updated": "2026-11-30",
-        "evidence": "AWS gp3 monthly-rate JSON import in separate TCO module: exact decimal reconciliation of capacity/extra IOPS/throughput vendor units, region/product/term/date/provenance validation, editable rates, preserved RVTools/manual quantities and other provider profiles, explicit billable performance mode, no hourly multiplier and no double performance over monthly storage quote. Actual Chrome tco-aws-quote-BGhBIM verifies228.80monthly/2745.60annual synthetic comparison, repeated imports, CSV, hours, malformed input, region/provider changes, last-file-wins and persistence. Existing complete cost-page sizing browser check passes. 116 inventory/core-unit/estate-bar tests24suites all pass. Fresh realSDK botocore1.44.12 Stubber CbTaNr133cases writes48reports: actual production TCO parser accepts22complete and rejects26unpriced/ambiguous reports across4UScommercial regions, with network disabled and all rates synthetic. No live AWS/account/invoice/quote/deployment or inventory upload. Broader all-vendor/full-cost-model and compute quote integration remain open; this partial evidence does not close the gate. Bundled Linux/shared EC2 On-Demand hourly import additionally validated November30: parseAwsEc2RateObservation validates exact rate×hours, product/platform/specs/dates/provenance; applies rate/region only under explicit AWS/hourly/On-demand selection, preserves destination instance count/current hours/storage/inventory/other providers and never derives instances from vCPUs. Actual Chrome uKEONw combined storage/compute checks PASS with stale reads/provider changes, repeated imports, CSV, manual edit/reload and basis/term/region guards. RealSDK Stubber bJuGGZ125cases/72configs writes92reports:79accepted/13rejected by actual production TCO importer across4UScommercialregions; no network/cloud calls, all rates synthetic. 118inventory/coreunits/estate-bar tests24suites allPASS; eight focused pricing/delivery testsPASS; shared Chrome GMccD7 fifteen exact-source exports with updated import guides PASS. Full heterogeneous estate sizing, other rates/purchase models and all-vendor/full-TCO gate remain open. Regional multi-type EC2portfolio implemented and locallyverifiedNovember30: explicit reviewed counts/hours, exactdecimal bundledsums and strictduplicateJSON rejection; realCLI and actualChromeJh8gpI portfolio import/CSV/edit/persistence/no doublebilling checksPASS.124inventory/core/CLItestsPASS; actualSDK nkEG8F3readerreports feed6instances/540.7407358200syntheticmonthly. Fullmulti-vendor/rightsizing/completeTCOgate remainsopen. Reviewed full-month gp3volume layouts locallyverified: pervolumeincludedbaselines/limits/exactdecimalcalc; explicittargetstoragecounts/rates update while sourceinventory/compute/vendors preserved; realCLI128tests/browserTl7okpCSV/edit/reset/rate-only/inclusivestorage guardsPASS. ActualSDK2ovwnJfourregionalreaderreports feedproductionlayout. Fullintegrationgate remainsopen."
+        "updated": "2026-12-05",
+        "evidence": "AWS gp3 monthly-rate JSON import in separate TCO module: exact decimal reconciliation of capacity/extra IOPS/throughput vendor units, region/product/term/date/provenance validation, editable rates, preserved RVTools/manual quantities and other provider profiles, explicit billable performance mode, no hourly multiplier and no double performance over monthly storage quote. Actual Chrome tco-aws-quote-BGhBIM verifies228.80monthly/2745.60annual synthetic comparison, repeated imports, CSV, hours, malformed input, region/provider changes, last-file-wins and persistence. Existing complete cost-page sizing browser check passes. 116 inventory/core-unit/estate-bar tests24suites all pass. Fresh realSDK botocore1.44.12 Stubber CbTaNr133cases writes48reports: actual production TCO parser accepts22complete and rejects26unpriced/ambiguous reports across4UScommercial regions, with network disabled and all rates synthetic. No live AWS/account/invoice/quote/deployment or inventory upload. Broader all-vendor/full-cost-model and compute quote integration remain open; this partial evidence does not close the gate. Bundled Linux/shared EC2 On-Demand hourly import additionally validated November30: parseAwsEc2RateObservation validates exact rate×hours, product/platform/specs/dates/provenance; applies rate/region only under explicit AWS/hourly/On-demand selection, preserves destination instance count/current hours/storage/inventory/other providers and never derives instances from vCPUs. Actual Chrome uKEONw combined storage/compute checks PASS with stale reads/provider changes, repeated imports, CSV, manual edit/reload and basis/term/region guards. RealSDK Stubber bJuGGZ125cases/72configs writes92reports:79accepted/13rejected by actual production TCO importer across4UScommercialregions; no network/cloud calls, all rates synthetic. 118inventory/coreunits/estate-bar tests24suites allPASS; eight focused pricing/delivery testsPASS; shared Chrome GMccD7 fifteen exact-source exports with updated import guides PASS. Full heterogeneous estate sizing, other rates/purchase models and all-vendor/full-TCO gate remain open. Regional multi-type EC2portfolio implemented and locallyverifiedNovember30: explicit reviewed counts/hours, exactdecimal bundledsums and strictduplicateJSON rejection; realCLI and actualChromeJh8gpI portfolio import/CSV/edit/persistence/no doublebilling checksPASS.124inventory/core/CLItestsPASS; actualSDK nkEG8F3readerreports feed6instances/540.7407358200syntheticmonthly. Fullmulti-vendor/rightsizing/completeTCOgate remainsopen. Reviewed full-month gp3volume layouts locallyverified: pervolumeincludedbaselines/limits/exactdecimalcalc; explicittargetstoragecounts/rates update while sourceinventory/compute/vendors preserved; realCLI128tests/browserTl7okpCSV/edit/reset/rate-only/inclusivestorage guardsPASS. ActualSDK2ovwnJfourregionalreaderreports feedproductionlayout. Fullintegrationgate remainsopen. December4 bounded AWS identity assignment: stable scoped UUID/MoRef only, no name fallback; existing isDestinationVm scope excludes templates/SRM and running includes unknown power. One source VM maps to one explicit OS/quote/hours target or reasoned exclusion; full canonical UID/capacity/guestOS/scope signature and per-row provenance bind coverage. Same names across vCenters price separately once; UID rename retains decisions, source capacity/OS/new/missing/duplicate identity changes require explicit review. Removed/out-of-scope decisions remain historical and never add counts. Actual Chrome inventory-assignment-ui-dLEuxm passes: three source VMs, two assigned and one explicit retirement exclusion; Linux1x100x.12345+Windows1x100x.25=USD37.345 compute. Exact portable export independently recalculates; counts are VMs rather than vCPUs. Refresh/rename/capacity/running-scope/new/duplicate rejection, reduced-capacity fit warning, paging25/search pass. Four essential model tests pass. Inventory/shared-RDM storage/baseline and other-vendor state unchanged; all rates synthetic, no AWS calls. Initial source build1070/16; root scoped TypeScript no changed assignment production diagnostics. Session restore and standalone TCO report coverage context remain separate required continuation, not claimed complete. Earlier December4 mixed-OS exact portfolio GUI wi6IeI and manual dropdown editor Ro1GIn also passed: Linux24.69+Windows558=582.69compute, separate250storage=832.69total, review/edit/remove/quote replacement/invalidation and no double licensing. Existing reader pricing and module boundaries preserved. Final actual Chrome inventory-assignment-ui-OM67Oo under build1075/16 validates explicit Select all matching VMs across60 guest-OS-filtered records while rendering25rows only; OS remainsblank until manual selection, no OS/licensing inference. Bulk changes leave TCO unchanged while any source remains unresolved. Standard downloaded current-coverage.csv includes selected3/assigned2/excluded1/unresolved0/stalefalse, independent editable whole-estate onprem baseline/subset and separate shared-RDM storage disclosure. stale-coverage.csv sets stale=true after sourcecapacity change. Reload with no currentinventory forces retained assignment evidence stale while keeping prior arithmetic. Original same-name/rename/scope/new/duplicate/exclusion/portableexport checks also pass. Source manualgroup and other providers preserved; no AWS requests. Runtime upgraded to26.1204.10027; earlier oldruntime resolution attempt failed before browser and is not counted as a test run. December4 strict assignment restore locally verified: restoreInventoryAssignment checks exact full canonical current selected UID/capacity/guestOS/scope signature, exhaustive unique source rows/fingerprints, supported explicit decisions/exclusion reasons, original strict quotes and recomputed per-identity one-VM target groups/counts/OS/hours/coverage. No names fallback or automatic OS. Changes in current capacities/OS/scope/missing/duplicate identities reject before state mutation. Renames/reorder with same stable identities accepted; out-of-scope historical report rows never restored into current counts. Four essential pure validation tests pass including tampered counts/OS/quotes/rates/fingerprints/scope/name-only/duplicate records. Actual Chrome assignment-restore-ui-1of82y under build1076/16 exports current reviewed3row coverage, reloads, restores against sameUID renamedsource, leaves reviewunchecked/TCOunchanged, requires ownerreviewagain then applies2instances=37.3450000monthly (oneexcluded). Tampered count/OS/scope/fingerprint/duplicateJSON and changedcapacity restore reject without changing decisions, review state or TCO. Storage1000GiB/otherprovider preserved. Initial checker expected a persisted fallback storage value incorrectly; corrected to compare original saved state and actual1000GiB DOM, no product mutation. No AWS requests, all rates synthetic. December5 actual local browser assignment-scale-browser-vvNY06:16,794 synthetic VMs,2explicit8397OS cohorts,25DOMrows,46,864,406-byte actual portableexport→strictrestore→ownerre-review→samecost;browser settings2256characters instead of fullperVM evidence. No originalworkbook/APIcalls. Dedicated assignment limits128MiB/1MJSONnodes;rateobservationsremain16MiB,ordinaryJSONdefaults16MiB/100knodesunchanged.10focusedparser/summary/restorechecks passed. Syntheticfixtureprices only; no realestatecost/savings/fit inferred. Pure fullscopeparse+restore632ms,actualbrowser1528ms onthishost; not an ETA or performanceguarantee.",
+        "remainingWork": [
+          "Qualify larger multi-platform estate coverage, target suitability/licensing and additional pricing models without automatic OS inference. Strict portable assignment restore and standard TCO scope/stale disclosure now locally verified."
+        ]
       }
     },
     {
       "id": "waves-and-dependencies",
       "state": "open",
       "evidence": null,
-      "progress": null
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ],
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-05",
+        "evidence": " December 5 focused local GUI .work/tmp/report-pricing-ui-IS97t5/report.json: two same-name/different scoped-UID VMs join to explicit AWS workload decisions and separate waves, with a database item not charged again. Recurring mapped compute is USD 37.3450000/month using synthetic Linux and Windows LI rates. Real IndexedDB persistence is read afresh at attachment and each download; direct persisted source changes while the page cache remains old withhold output. Source exclusion of a VM still scheduled as an AWS target withholds all wave totals. Plan/wave changes before click or during a pending read clear review and require current validation/re-review. Actual CSV and evidence ZIP contain four constant pricing/ paths, exact original assignment bytes and source/plan reconciliation. No AWS/network request, deployment, collection, source baseline/ratecard or wave execution change. Scope: pricing sidecard and actual evidencePack function; full Reports navigation not rerun. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim. December 5 current AWS target design binding: seven focused pure join tests pass. Actual local Chrome report-pricing-ui-JT6hcM on build1083/16 uses two scoped same-name VM identities, explicit Ubuntu/Windows Server LI selections and replicated target declarations. Current target region, exact instance type, vCPU/RAM, default CPU/shared-host scope and OS/licensing match the strict quotes; resulting recurring planned compute is synthetic USD37.3450000/month. Editing the target region clears owner review; validation yields targetDesignUnresolved=2 and all wave totals WITHHELD. Actual target-mismatch.csv retains quote/design regions and reasons. Existing current-estate, source-exclusion conflict, plan/wave race, original-file preservation and four-file evidence pack checks still pass. JSON explicitly declares DECLARED_PLANNING_CONSISTENCY and actualBillingVerified=false. No AWS/provider/SDK/deployment call or old navigation matrix repeated.",
+        "remainingWork": [
+          "Include current declared-design-matched pricing evidence in the combined migration project archive and preserve exact scoped source/runtime target identities; current recurring-compute checks do not establish deployed billing, fit, entitlement or full TCO.",
+          "Finish exact MGN runtime binding consumption and current project/evidence-pack linkage; retain pending-wave, source-change, government/shared-storage and independent operational acceptance gates."
+        ]
+      }
     },
     {
       "id": "plan-procedures-code-report",
       "state": "open",
       "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ],
       "progress": {
         "state": "partial-open",
-        "updated": "2026-12-02",
-        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion. EKS owner propagation now follows the cluster-role account, which its Terraform caller precondition enforces; STANDARD admin may be cross-account. Eight focused EKS/placement tests and pzIo4w34GUI/4project checks pass, RYEBqx34provider modules and EyCajO16mock plans pass. This remains partial; complete cross-service estate/report integration is not closed. December2 user-facing delivery: combined project plan Markdown/HTML with workload routing/method/wave, selected target sizing/regions, per-wave reports, upstream decision/design/wave/part findings and exact included procedure/code index. Direct Reports HTML and ZIP downloads reuse same assembly; README removes unqualified apply claim. nlsybd actual Chrome HTML/ZIP download and every indexed code/procedure/report link pass, with existing synthetic RVTools-to-waves/execution flow. Focused19 UI tests/build1045-16 pass. No cloud operations. This fixes report delivery, not all AWS service/authorization/TCO integration gates. December2 shared AWS IMPLEMENTATION.md now links every actual included setup guide/procedure/build-config artifact before generic deployment steps; names/path URLs escaped and no execution claim. Five focused wiring/placement tests and actual Chrome vYCdBO account canonical+alias packages verify exported setup/preflight/main links, generated Region and project download. Build1049/16. No Terraform change or extra provider run. Full integration remains open. December2 ECS export owner now derives only from cluster ARN whose account the generated Terraform caller precondition enforces. Header conflict rejected via shared placement guard; freeform reference retained. Twelve focused ECS/placement tests and ak538k11 actual Chrome source-exact exports verify owner123456789012 including GovCloud/default/LB/zero/autoscaling fixtures. Build1049/16. Project/implementation use the same resolver; no separate new project/conflict browser case claimed, no HCL change or extra native/provider run. Integration still partial-open."
+        "updated": "2026-12-05",
+        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion. EKS owner propagation now follows the cluster-role account, which its Terraform caller precondition enforces; STANDARD admin may be cross-account. Eight focused EKS/placement tests and pzIo4w34GUI/4project checks pass, RYEBqx34provider modules and EyCajO16mock plans pass. This remains partial; complete cross-service estate/report integration is not closed. December2 user-facing delivery: combined project plan Markdown/HTML with workload routing/method/wave, selected target sizing/regions, per-wave reports, upstream decision/design/wave/part findings and exact included procedure/code index. Direct Reports HTML and ZIP downloads reuse same assembly; README removes unqualified apply claim. nlsybd actual Chrome HTML/ZIP download and every indexed code/procedure/report link pass, with existing synthetic RVTools-to-waves/execution flow. Focused19 UI tests/build1045-16 pass. No cloud operations. This fixes report delivery, not all AWS service/authorization/TCO integration gates. December2 shared AWS IMPLEMENTATION.md now links every actual included setup guide/procedure/build-config artifact before generic deployment steps; names/path URLs escaped and no execution claim. Five focused wiring/placement tests and actual Chrome vYCdBO account canonical+alias packages verify exported setup/preflight/main links, generated Region and project download. Build1049/16. No Terraform change or extra provider run. Full integration remains open. December2 ECS export owner now derives only from cluster ARN whose account the generated Terraform caller precondition enforces. Header conflict rejected via shared placement guard; freeform reference retained. Twelve focused ECS/placement tests and ak538k11 actual Chrome source-exact exports verify owner123456789012 including GovCloud/default/LB/zero/autoscaling fixtures. Build1049/16. Project/implementation use the same resolver; no separate new project/conflict browser case claimed, no HCL change or extra native/provider run. Integration still partial-open. December 5 focused local GUI .work/tmp/report-pricing-ui-IS97t5/report.json: two same-name/different scoped-UID VMs join to explicit AWS workload decisions and separate waves, with a database item not charged again. Recurring mapped compute is USD 37.3450000/month using synthetic Linux and Windows LI rates. Real IndexedDB persistence is read afresh at attachment and each download; direct persisted source changes while the page cache remains old withhold output. Source exclusion of a VM still scheduled as an AWS target withholds all wave totals. Plan/wave changes before click or during a pending read clear review and require current validation/re-review. Actual CSV and evidence ZIP contain four constant pricing/ paths, exact original assignment bytes and source/plan reconciliation. No AWS/network request, deployment, collection, source baseline/ratecard or wave execution change. Scope: pricing sidecard and actual evidencePack function; full Reports navigation not rerun. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim. December 5 current AWS target design binding: seven focused pure join tests pass. Actual local Chrome report-pricing-ui-JT6hcM on build1083/16 uses two scoped same-name VM identities, explicit Ubuntu/Windows Server LI selections and replicated target declarations. Current target region, exact instance type, vCPU/RAM, default CPU/shared-host scope and OS/licensing match the strict quotes; resulting recurring planned compute is synthetic USD37.3450000/month. Editing the target region clears owner review; validation yields targetDesignUnresolved=2 and all wave totals WITHHELD. Actual target-mismatch.csv retains quote/design regions and reasons. Existing current-estate, source-exclusion conflict, plan/wave race, original-file preservation and four-file evidence pack checks still pass. JSON explicitly declares DECLARED_PLANNING_CONSISTENCY and actualBillingVerified=false. No AWS/provider/SDK/deployment call or old navigation matrix repeated.",
+        "remainingWork": [
+          "Include current declared-design-matched pricing evidence in the combined migration project archive and preserve exact scoped source/runtime target identities; current recurring-compute checks do not establish deployed billing, fit, entitlement or full TCO.",
+          "Finish exact MGN runtime binding consumption and current project/evidence-pack linkage; retain pending-wave, source-change, government/shared-storage and independent operational acceptance gates."
+        ]
       }
     },
     {
       "id": "classification-and-authorization",
       "state": "open",
       "evidence": null,
-      "progress": null
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ],
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-05",
+        "evidence": "Reader output flags and guides explicitly separate server-endpoint selection from client cryptographic validation and agency authorization.",
+        "remainingWork": [
+          "Implement and qualify end-to-end representation and rejection of missing client cryptographic-module/mode, applicable approved-product/architecture, data-owner, transfer and retention decisions for Directory Data and Control Catalog outputs; server endpoint selection must never count as approval. This is a software integration requirement, not a claim of a production ATO."
+        ]
+      }
     },
     {
       "id": "module-isolation-and-navigation",
       "state": "open",
       "evidence": null,
+      "open": [
+        "integration-evidence"
+      ],
       "progress": null
     }
   ],
@@ -292,7 +342,7 @@
       "id": "amazon-api-gateway",
       "name": "Amazon API Gateway",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -374,7 +424,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -391,7 +441,7 @@
       "id": "amazon-appflow",
       "name": "Amazon AppFlow",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -412,7 +462,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -533,7 +583,7 @@
       "id": "amazon-athena",
       "name": "Amazon Athena",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -560,7 +610,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -667,7 +717,7 @@
       "id": "amazon-aurora",
       "name": "Amazon Aurora",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -689,7 +739,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -702,7 +752,7 @@
       "id": "amazon-aurora-dsql",
       "name": "Amazon Aurora DSQL",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -723,7 +773,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -736,7 +786,7 @@
       "id": "amazon-bedrock",
       "name": "Amazon Bedrock",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -784,7 +834,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1255,7 +1305,7 @@
       "id": "amazon-chime-sdk-meetings",
       "name": "Amazon Chime SDK Meetings",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1270,7 +1320,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1380,7 +1430,7 @@
       "id": "amazon-cloud-directory",
       "name": "Amazon Cloud Directory",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1396,7 +1446,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1413,7 +1463,7 @@
       "id": "amazon-cloudfront",
       "name": "Amazon CloudFront",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1480,7 +1530,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1493,7 +1543,7 @@
       "id": "amazon-cloudfront-keyvaluestore",
       "name": "Amazon CloudFront KeyValueStore",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1510,7 +1560,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1572,7 +1622,7 @@
       "id": "amazon-cloudwatch",
       "name": "Amazon CloudWatch",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1615,7 +1665,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1628,7 +1678,7 @@
       "id": "amazon-cloudwatch-application-insights",
       "name": "Amazon CloudWatch Application Insights",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1646,7 +1696,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1684,7 +1734,7 @@
       "id": "amazon-cloudwatch-internet-monitor",
       "name": "Amazon CloudWatch Internet Monitor",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1702,7 +1752,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1715,7 +1765,7 @@
       "id": "amazon-cloudwatch-logs",
       "name": "Amazon CloudWatch Logs",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1771,7 +1821,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1784,7 +1834,7 @@
       "id": "amazon-cloudwatch-network-monitor",
       "name": "Amazon CloudWatch Network Monitor",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1803,7 +1853,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1885,7 +1935,7 @@
       "id": "amazon-codeguru-profiler",
       "name": "Amazon CodeGuru Profiler",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1903,7 +1953,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1941,7 +1991,7 @@
       "id": "amazon-cognito",
       "name": "Amazon Cognito",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -1976,7 +2026,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -1993,7 +2043,7 @@
       "id": "amazon-cognito-identity",
       "name": "Amazon Cognito Identity",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2011,7 +2061,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2152,7 +2202,7 @@
       "id": "amazon-comprehend-medical",
       "name": "Amazon Comprehend Medical",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2167,7 +2217,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2180,7 +2230,7 @@
       "id": "amazon-connect-contact-lens",
       "name": "Amazon Connect Contact Lens",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -2196,7 +2246,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2410,7 +2460,7 @@
       "id": "amazon-data-firehose",
       "name": "Amazon Data Firehose",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2426,7 +2476,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2439,7 +2489,7 @@
       "id": "amazon-data-lifecycle-manager",
       "name": "Amazon Data Lifecycle Manager",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2457,7 +2507,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2542,7 +2592,7 @@
       "id": "amazon-detective",
       "name": "Amazon Detective",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2566,7 +2616,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2633,7 +2683,7 @@
       "id": "amazon-documentdb-with-mongodb-compatibility",
       "name": "Amazon DocumentDB (with MongoDB compatibility)",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2663,7 +2713,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2676,7 +2726,7 @@
       "id": "amazon-dynamodb",
       "name": "Amazon DynamoDB",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2709,7 +2759,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2747,7 +2797,7 @@
       "id": "amazon-ec2-auto-scaling",
       "name": "Amazon EC2 Auto Scaling",
       "domain": "compute",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2792,7 +2842,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2851,7 +2901,7 @@
       "id": "amazon-elastic-block-store",
       "name": "Amazon Elastic Block Store",
       "domain": "storage",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -2880,7 +2930,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -2897,7 +2947,7 @@
       "id": "amazon-elastic-compute-cloud",
       "name": "Amazon EC2 — Elastic Compute Cloud",
       "domain": "compute",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3137,7 +3187,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3158,7 +3208,7 @@
       "id": "amazon-elastic-container-registry",
       "name": "Amazon Elastic Container Registry",
       "domain": "compute",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3194,7 +3244,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3231,7 +3281,7 @@
       "id": "amazon-elastic-container-service",
       "name": "Amazon Elastic Container Service",
       "domain": "compute",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3280,7 +3330,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3305,7 +3355,7 @@
       "id": "amazon-elastic-file-system",
       "name": "Amazon Elastic File System",
       "domain": "storage",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3334,7 +3384,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3347,7 +3397,7 @@
       "id": "amazon-elastic-kubernetes-service",
       "name": "Amazon Elastic Kubernetes Service",
       "domain": "compute",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3387,7 +3437,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3465,7 +3515,7 @@
       "id": "amazon-elasticache",
       "name": "Amazon ElastiCache",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3511,7 +3561,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3524,7 +3574,7 @@
       "id": "amazon-emr",
       "name": "Amazon EMR",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3556,7 +3606,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3598,7 +3648,7 @@
       "id": "amazon-eventbridge",
       "name": "Amazon EventBridge",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3622,7 +3672,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3635,7 +3685,7 @@
       "id": "amazon-eventbridge-pipes",
       "name": "Amazon EventBridge Pipes",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3653,7 +3703,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -3666,7 +3716,7 @@
       "id": "amazon-eventbridge-scheduler",
       "name": "Amazon EventBridge Scheduler",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -3686,7 +3736,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -4039,7 +4089,7 @@
       "id": "amazon-guardduty",
       "name": "Amazon GuardDuty",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -4079,7 +4129,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -4347,7 +4397,7 @@
       "id": "amazon-keyspaces-streams",
       "name": "Amazon Keyspaces Streams",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -4366,7 +4416,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -4870,7 +4920,7 @@
       "id": "amazon-machine-learning",
       "name": "Amazon Machine Learning",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -4885,7 +4935,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -5671,6 +5721,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -5719,6 +5770,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -5746,7 +5798,7 @@
       "id": "amazon-polly",
       "name": "Amazon Polly",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -5761,7 +5813,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -5852,6 +5904,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -6144,7 +6197,7 @@
       "id": "amazon-relational-database-service",
       "name": "Amazon RDS — Relational Database Service",
       "domain": "database",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -6229,7 +6282,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -6246,7 +6299,7 @@
       "id": "amazon-route-53",
       "name": "Amazon Route 53",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -6297,7 +6350,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -6444,7 +6497,7 @@
       "id": "amazon-s3-glacier-deep-archive",
       "name": "Amazon S3 Glacier Deep Archive",
       "domain": "storage",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -6466,7 +6519,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -6947,7 +7000,7 @@
       "id": "amazon-simple-notification-service",
       "name": "Amazon Simple Notification Service",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -6979,7 +7032,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -6992,7 +7045,7 @@
       "id": "amazon-simple-queue-service",
       "name": "Amazon Simple Queue Service",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -7018,7 +7071,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -7031,7 +7084,7 @@
       "id": "amazon-simple-storage-service",
       "name": "Amazon S3 — Simple Storage Service",
       "domain": "storage",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -7099,7 +7152,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -7419,7 +7472,7 @@
       "id": "amazon-virtual-private-cloud",
       "name": "Amazon VPC — Virtual Private Cloud",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -7538,7 +7591,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -7964,7 +8017,7 @@
       "id": "amazonconnectcases",
       "name": "AmazonConnectCases",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -7985,7 +8038,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -8102,7 +8155,7 @@
       "id": "arc-region-switch",
       "name": "ARC - Region switch",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -8120,7 +8173,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -8161,7 +8214,7 @@
       "id": "aws-account-management",
       "name": "AWS Account Management",
       "domain": "cost-governance",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -8179,7 +8232,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -8336,7 +8389,7 @@
       "id": "aws-app-runner",
       "name": "AWS App Runner",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -8366,7 +8419,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -8527,6 +8580,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -8551,7 +8605,8 @@
       "existing": {
         "terraform": [
           "aws_service_mgn_pilot",
-          "aws_service_mgn_cutover"
+          "aws_service_mgn_cutover",
+          "aws_service_mgn_bootstrap"
         ],
         "ansible": [],
         "native": [
@@ -8563,14 +8618,42 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
+      "requirements": [
+        "Include the current validated MGN binding batch, pending coverage and exact bootstrap/pilot/cutover code references in the complete project/report/evidence-pack flow; Execute exports alone are not full plan delivery.",
+        "Wire the recorded sourceUid/SMBIOS/userID/MGN ARN binding into actual execution-kit runtime source resolution with current source/account/region/BIOS checks before mutation. The new Execute linkage pack does not yet replace legacy tag-only lookup.",
+        "Reconcile and qualify currently exposed MGN native Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition forms separately; one-source SDK/bootstrap proof does not qualify their setup branches.",
+        "Resolve applicable government/partition/region and source OS/boot/storage requirements outside the bootstrap commercial US1/US2 nonlegacy x86-64 scope before enabling those targets; retain existing qualified pilot/cutover scope evidence.",
+        "Obtain separately approved operational validation of actual vendor installer credential/disk behavior, Linux shell execution and source/network/key readiness. Local AST/model proofs do not establish live installation or production authorization; perform no live action without separate owner authorization.",
+        "Resolve RDM/shared-LUN/multiwriter/cluster/quorum source consistency, single-copy ownership, target design and recovery before migration of those workloads; direct bootstrap intentionally blocks them."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-05",
+        "evidence": "Guarded bootstrap42SDKscenarios/235modeledcalls1cbk9R;2source-exact Linux/Windows ZIPsn8EJXw, current-source hash reconciliation December5 without reruns. No installer/AWS/replication/live operations. Existing654/9 qualification reused. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim.",
+        "remainingWork": [
+          "Include the current validated MGN binding batch, pending coverage and exact bootstrap/pilot/cutover code references in the complete project/report/evidence-pack flow; Execute exports alone are not full plan delivery.",
+          "Wire the recorded sourceUid/SMBIOS/userID/MGN ARN binding into actual execution-kit runtime source resolution with current source/account/region/BIOS checks before mutation. The new Execute linkage pack does not yet replace legacy tag-only lookup.",
+          "Reconcile and qualify currently exposed MGN native Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition forms separately; one-source SDK/bootstrap proof does not qualify their setup branches.",
+          "Resolve applicable government/partition/region and source OS/boot/storage requirements outside the bootstrap commercial US1/US2 nonlegacy x86-64 scope before enabling those targets; retain existing qualified pilot/cutover scope evidence.",
+          "Obtain separately approved operational validation of actual vendor installer credential/disk behavior, Linux shell execution and source/network/key readiness. Local AST/model proofs do not establish live installation or production authorization; perform no live action without separate owner authorization.",
+          "Resolve RDM/shared-LUN/multiwriter/cluster/quorum source consistency, single-copy ownership, target design and recovery before migration of those workloads; direct bootstrap intentionally blocks them."
+        ]
+      },
       "evidenceAlreadyRecorded": [
         {
           "id": "existing-agent-based-private-single-source-pilot-cutover-and-explicit-decision",
+          "missingEvidence": []
+        },
+        {
+          "id": "owner-run-vmware-windows-linux-enrollment-private-replication-bootstrap",
+          "missingEvidence": []
+        },
+        {
+          "id": "recorded-bootstrap-handoff-current-smbios-sourceuid-plan-wave-linkage",
           "missingEvidence": []
         }
       ]
@@ -8627,7 +8710,7 @@
       "id": "aws-arc-zonal-shift",
       "name": "AWS ARC - Zonal Shift",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -8647,7 +8730,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -8673,6 +8756,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -8790,7 +8874,7 @@
       "id": "aws-backup",
       "name": "AWS Backup",
       "domain": "storage",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -8840,7 +8924,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -9122,7 +9206,7 @@
       "id": "aws-certificate-manager",
       "name": "AWS Certificate Manager",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -9148,7 +9232,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -9917,43 +10001,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "aws-control-catalog",
-      "name": "AWS Control Catalog",
-      "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_controlcatalog_read"
-        ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review"
-      ],
-      "requirements": [
-        "Qualify additional API regions/partitions/FIPS where supported; current reviewed execution is commercial us-east-1."
-      ],
-      "requirementsStatus": "explicit-open-requirements",
-      "progress": {
-        "state": "partial-open",
-        "updated": "2026-12-03",
-        "evidence": "Actual read-only Control Catalog discovery, filters, mappings and exact details implemented for six public SDK operations. No control enablement, workload assessment or authorization. Regional/partition qualification remains separate.",
-        "remainingWork": [
-          "Qualify additional API regions/partitions/FIPS where supported; current reviewed execution is commercial us-east-1."
-        ]
-      },
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "commercial-us-east-1-six-catalog-read-operations-and-supported-filters",
-          "missingEvidence": []
-        }
-      ]
-    },
-    {
       "id": "aws-control-tower",
       "name": "AWS Control Tower",
       "domain": "identity-security",
@@ -10417,43 +10464,6 @@
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
       "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-directory-service-data",
-      "name": "AWS Directory Service Data",
-      "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_directory_data_read"
-        ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review"
-      ],
-      "requirements": [
-        "Reconcile separately supported shared/trusted-realm/hybrid directory and other partition/FIPS variants; current read workflow deliberately requires owned Active MicrosoftAD, primary region and Enabled data access."
-      ],
-      "requirementsStatus": "explicit-open-requirements",
-      "progress": {
-        "state": "partial-open",
-        "updated": "2026-12-03",
-        "evidence": "Actual read-only inventory of existing eligible owned Managed Microsoft AD users, groups and local-realm membership implemented. It does not create/enable/modify directory identities or perform identity migration. Other directory/realm/partition variants remain separate.",
-        "remainingWork": [
-          "Reconcile separately supported shared/trusted-realm/hybrid directory and other partition/FIPS variants; current read workflow deliberately requires owned Active MicrosoftAD, primary region and Enabled data access."
-        ]
-      },
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "four-us-commercial-regions-owned-primary-enabled-microsoftad-four-local-realm-reads",
-          "missingEvidence": []
-        }
-      ]
     },
     {
       "id": "aws-ec2-instance-connect",
@@ -10963,7 +10973,7 @@
       "id": "aws-fargate",
       "name": "AWS Fargate",
       "domain": "compute",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -10995,7 +11005,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -11448,7 +11458,7 @@
       "id": "aws-identity-and-access-management",
       "name": "AWS Identity and Access Management",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -11540,7 +11550,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -11831,11 +11841,13 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
         "Qualify audit setting/notification/role ownership and required audit/mitigation scenarios; native routing alone is not full audit deployment or mitigation readiness.",
-        "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants."
+        "Qualify existing Detect rule/ML behavior, metrics/telemetry/data boundaries, service-region and operational/cost variants.",
+        "Complete applicable local native-template/provider semantic qualification beyond registry schema/source-exact export; no live validation or deployment is recorded."
       ],
       "requirementsStatus": "explicit-open-requirements",
       "progress": {
@@ -11872,12 +11884,14 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
         "Complete other required DeviceManagement workflows and relevant regional/data/cost/native-template qualification; two routed native forms are partial service coverage.",
         "Qualify real effective device/artifact permissions and owner-controlled live pilot execution/recovery; no device-side acceptance is recorded.",
-        "Groups, continuous jobs, templates, schedules, S3/presigned documents, package-version and other regional/operational variants remain open."
+        "Groups, continuous jobs, templates, schedules, S3/presigned documents, package-version and other regional/operational variants remain open.",
+        "Qualify approved targets/job-document permissions, rollout/abort/retry/timeouts and device execution/rollback/status procedures."
       ],
       "requirementsStatus": "explicit-open-requirements",
       "progress": {
@@ -12155,7 +12169,7 @@
       "id": "aws-key-management-service",
       "name": "AWS Key Management Service",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -12188,7 +12202,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -12241,7 +12255,7 @@
       "id": "aws-lambda",
       "name": "AWS Lambda",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -12298,7 +12312,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -12390,22 +12404,41 @@
       "id": "aws-license-manager-linux-subscriptions",
       "name": "AWS License Manager Linux Subscriptions",
       "domain": "cost-governance",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
-        "terraform": [],
+        "terraform": [
+          "aws_service_linux_subscriptions_read"
+        ],
         "ansible": [],
         "native": [],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
+      "requirements": [
+        "Qualify actual live discovery freshness, subscription/vendor contracts and billing provenance, missing-instance resolution, entitlement/BYOL/license-mobility and destination rights separately; report is not a rate or licensing determination.",
+        "Organization-integrated discovery, provider registration/secrets, discovery/settings changes, other regions/partitions/FIPS, traditional LicenseManager configurations, WindowsAD user subscriptions and full migration/operating workflows remain open."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-04",
+        "evidence": "2focusedunits;54actualofflineSDKcalls;1source-exactactualGUIexport;noHCL/provider/livecalls.",
+        "remainingWork": [
+          "Qualify actual live discovery freshness, subscription/vendor contracts and billing provenance, missing-instance resolution, entitlement/BYOL/license-mobility and destination rights separately; report is not a rate or licensing determination.",
+          "Organization-integrated discovery, provider registration/secrets, discovery/settings changes, other regions/partitions/FIPS, traditional LicenseManager configurations, WindowsAD user subscriptions and full migration/operating workflows remain open."
+        ]
+      },
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "existing-single-account-selected-instance-discovery-read",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "aws-license-manager-user-subscriptions",
@@ -12734,22 +12767,33 @@
       "id": "aws-migration-hub-orchestrator",
       "name": "AWS Migration Hub Orchestrator",
       "domain": "migration-operations",
-      "work": "resolve-applicability-and-implementation",
+      "work": "finish-explicit-variant-requirements",
       "dependsOn": [],
       "existing": {
-        "terraform": [],
+        "terraform": [
+          "aws_service_orchestrator_inspect"
+        ],
         "ansible": [],
         "native": [],
         "runtime": null,
         "featureRoutes": []
       },
       "acceptance": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirements": [
+        "Qualify required template-specific orchestration execution and environment/plugin/prerequisite handling separately before adding any mutation capability.",
+        "Owner-controlled real migration acceptance, data integrity and recovery remain external evidence; read-only workflow statuses do not establish them."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
       "progress": null,
-      "evidenceAlreadyRecorded": []
+      "evidenceAlreadyRecorded": [
+        {
+          "id": "existing-exact-workflow-template-bounded-read-only-two-us-regions",
+          "missingEvidence": []
+        }
+      ]
     },
     {
       "id": "aws-migration-hub-refactor-spaces",
@@ -12770,6 +12814,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -13167,12 +13212,28 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "variant-coverage-review",
-        "regional-gp3-three-monthly-components-four-us-regions:code-export"
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
       ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
+      "requirements": [
+        "Include current declared-design-matched pricing evidence in the combined migration project archive and preserve exact scoped source/runtime target identities; current recurring-compute checks do not establish deployed billing, fit, entitlement or full TCO."
+      ],
+      "requirementsStatus": "explicit-open-requirements",
+      "progress": {
+        "state": "partial-open",
+        "updated": "2026-12-05",
+        "evidence": "Existing pricing variants retain their individual recorded proof. December5 actual local browser assignment-scale-browser-vvNY06:16,794 synthetic VMs,2explicit8397OS cohorts,25DOMrows,46,864,406-byte actual portableexport→strictrestore→ownerre-review→samecost;browser settings2256characters instead of fullperVM evidence. No originalworkbook/APIcalls. Dedicated assignment limits128MiB/1MJSONnodes;rateobservationsremain16MiB,ordinaryJSONdefaults16MiB/100knodesunchanged.10focusedparser/summary/restorechecks passed. Syntheticfixtureprices only; no realestatecost/savings/fit inferred. Pure fullscopeparse+restore632ms,actualbrowser1528ms onthishost; not an ETA or performanceguarantee. December 5 current AWS target design binding: seven focused pure join tests pass. Actual local Chrome report-pricing-ui-JT6hcM on build1083/16 uses two scoped same-name VM identities, explicit Ubuntu/Windows Server LI selections and replicated target declarations. Current target region, exact instance type, vCPU/RAM, default CPU/shared-host scope and OS/licensing match the strict quotes; resulting recurring planned compute is synthetic USD37.3450000/month. Editing the target region clears owner review; validation yields targetDesignUnresolved=2 and all wave totals WITHHELD. Actual target-mismatch.csv retains quote/design regions and reasons. Existing current-estate, source-exclusion conflict, plan/wave race, original-file preservation and four-file evidence pack checks still pass. JSON explicitly declares DECLARED_PLANNING_CONSISTENCY and actualBillingVerified=false. No AWS/provider/SDK/deployment call or old navigation matrix repeated.",
+        "remainingWork": [
+          "Include current declared-design-matched pricing evidence in the combined migration project archive and preserve exact scoped source/runtime target identities; current recurring-compute checks do not establish deployed billing, fit, entitlement or full TCO."
+        ],
+        "scaleQualification": {
+          "report": "assignment-scale-browser-vvNY06",
+          "vmCount": 16794,
+          "portableBytes": 46864406,
+          "settingsCharacters": 2256,
+          "synthetic": true
+        }
+      },
       "evidenceAlreadyRecorded": [
         {
           "id": "four-commercial-region-default-linux-bundled-ec2-usd-ondemand-quote",
@@ -13180,9 +13241,7 @@
         },
         {
           "id": "regional-gp3-three-monthly-components-four-us-regions",
-          "missingEvidence": [
-            "code-export"
-          ]
+          "missingEvidence": []
         },
         {
           "id": "reviewed-regional-multi-type-linux-ondemand-compute-portfolio",
@@ -13202,6 +13261,22 @@
         },
         {
           "id": "manual-reviewed-os-instance-group-ui-editor",
+          "missingEvidence": []
+        },
+        {
+          "id": "scoped-rvtools-identity-one-vm-one-ec2-reviewed-assignment",
+          "missingEvidence": []
+        },
+        {
+          "id": "exact-current-scope-portable-assignment-restore",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-inventory-uid-to-wave-compute-evidence",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-aws-target-design-matched-wave-pricing",
           "missingEvidence": []
         }
       ]
@@ -13735,7 +13810,7 @@
       "id": "aws-secrets-manager",
       "name": "AWS Secrets Manager",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -13763,7 +13838,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -13864,7 +13939,7 @@
       "id": "aws-security-incident-response",
       "name": "AWS Security Incident Response",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -13879,7 +13954,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -13910,6 +13985,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -14326,7 +14402,7 @@
       "id": "aws-step-functions",
       "name": "AWS Step Functions",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -14349,7 +14425,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -14510,7 +14586,7 @@
       "id": "aws-sustainability",
       "name": "AWS Sustainability",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -14525,7 +14601,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -14538,7 +14614,7 @@
       "id": "aws-systems-manager",
       "name": "AWS Systems Manager",
       "domain": "migration-operations",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -14566,7 +14642,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -14595,6 +14671,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -14820,7 +14897,8 @@
       "existing": {
         "terraform": [
           "aws_service_mgn_pilot",
-          "aws_service_mgn_cutover"
+          "aws_service_mgn_cutover",
+          "aws_service_mgn_bootstrap"
         ],
         "ansible": [],
         "native": [
@@ -14832,6 +14910,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "catalog-wiring-changed-review-required",
         "canonical-service-open-or-alias-cycle"
       ],
       "requirements": [],
@@ -15104,7 +15183,7 @@
       "id": "aws-wafv2",
       "name": "AWS WAFV2",
       "domain": "identity-security",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -15126,7 +15205,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -15628,7 +15707,7 @@
       "id": "contact-lens-for-amazon-connect",
       "name": "Contact Lens for Amazon Connect",
       "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [],
@@ -15644,7 +15723,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -15849,7 +15928,7 @@
       "id": "elastic-load-balancing",
       "name": "Elastic Load Balancing",
       "domain": "network",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -15894,7 +15973,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -16731,6 +16810,7 @@
         "featureRoutes": []
       },
       "acceptance": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "requirements": [
@@ -17815,7 +17895,7 @@
       "id": "taxonomy:fsxforwindowsfileserver",
       "name": "Amazon FSx for Windows File Server",
       "domain": "storage",
-      "work": "finish-explicit-variant-requirements",
+      "work": "reconcile-recorded-variant-coverage",
       "dependsOn": [],
       "existing": {
         "terraform": [
@@ -17831,7 +17911,7 @@
         "variant-coverage-review"
       ],
       "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "requirementsStatus": "reconcile-current-coverage-contract",
       "progress": null,
       "evidenceAlreadyRecorded": [
         {
@@ -19080,11 +19160,13 @@
     "aws-cloudshell",
     "aws-command-line-interface",
     "aws-console-mobile-application",
+    "aws-control-catalog",
     "aws-countdown",
     "aws-crypto-tools",
     "aws-data-transfer",
     "aws-deep-learning-amis",
     "aws-deep-learning-containers",
+    "aws-directory-service-data",
     "aws-elemental-mediastore",
     "aws-elemental-mediastore-data-plane",
     "aws-govcloud-us",

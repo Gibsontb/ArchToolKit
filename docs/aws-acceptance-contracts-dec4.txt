@@ -1,0 +1,19 @@
+Five finite AWS acceptance contracts — proposed, not platform completion
+
+The JSON companion enumerates current blueprint IDs, complete input choices and conditional fields, enforced regions, operation branches, required rejection cases, source hashes and existing recorded evidence. Frozen scope remains 702. No service review, completion criterion or status was narrowed by creating these contracts.
+
+Directory Data: one offered SDK builder, four local-realm operations and four commercial primary regions. Four existing ZIPs match every current source file, including IMPLEMENTATION, and their manifests. Previously exercised 35-case SDK program matches by hash. Shared/trusted/hybrid/other-partition reader expansion is not offered; no new test matrix is needed to establish that boundary.
+
+Control Catalog: one offered SDK builder, six operations, conditional ARN/filter/mapping/resume branches and enforced us-east-1 endpoint. All six existing ZIPs match current artifacts and manifests. Previously exercised 31-case SDK program matches by hash. Control activation and workload compliance assessment are separate capabilities.
+
+Artifact: two offered builders covering report metadata, customer agreement visibility and staged authorized PDF retrieval. Five existing ZIPs match all current source files/manifests. Previously exercised metadata/agreement 31-case and document 29-case programs match by hash. Four document-region choices and their rejection/transport guards retain existing proof. This is not legal agreement acceptance or actual customer entitlement/production authorization.
+
+Application Insights remains open for a concrete reason: the strict EC2 group workflow has qualified proof, but the same service also exposes a raw Terraform resource form with configuration/OpsCenter/provider choices and a raw native Application form. The strict workflow's evidence must not silently qualify those exposed branches.
+
+Pricing: the four original regional gp3 ZIPs preserve unchanged HCL/config/QUOTE.py/requirements/README by hashes; only their old guide differed. Exactly one current representative source-exact export tVyXiW now verifies the current guide and IMPLEMENTATION, with explicit reuse of four original provider validations. The missing gp3 code-export evidence was recorded accurately; overall coverage was not closed. The pricing owner has corrected the separate stale mixed-OS compute-portfolio guide; its current Windows export qualification is separate pending work.
+
+Evidence reconciliation: aws-three-reader-evidence-reconciliation-dec4.json contains 15 existing ZIP comparisons and previously tested executable/test hashes. These are read-only comparisons, not 15 new browser runs or new SDK/provider runs. The contracts contain proposed individual reader coverage declarations awaiting root review; no reader review was marked complete here.
+
+Government and project requirements remain mandatory: classification/data-owner/receiving-boundary approval; civilian/DoD/State policy and APL/CDM applicability; exact offering/region authorization; validated-module and actual encryption evidence where required; retention/disposal and staging/log/key/support boundaries. A FIPS endpoint or local export establishes none of these by itself.
+
+Full project acceptance also retains inventory-once/units, scoped target sizing, reviewed all-cost TCO, dependencies/waves, pilot/replication/test/cutover/rollback/hypercare/decommission and complete procedures/code/report outputs. Finite service contracts do not erase these integration requirements or other-platform work.

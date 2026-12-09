@@ -15,6 +15,7 @@ import{parseUniqueJson}from'../core/strict-json.js';
 import{calculateAwsGp3Layout,GP3_LAYOUT_SCOPE,              }from'../vmware/aws-gp3-layout.js';
 import{estateComputeGroupEditor}from'./estate-compute-group-editor.js';
 import{estateInventoryTargetEditor}from'./estate-inventory-target-editor.js';
+import{inventoryAssignmentReportMetadata,inventoryAssignmentStorageSummary}from'../vmware/aws-inventory-assignment-report.js';
                                                    
                                                             
 
@@ -184,7 +185,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
   if(settings('aws-inventory-target-evidence'))save('aws-inventory-target-stale','true');
   const inventoryTargetEditor=estateInventoryTargetEditor(value=>{
     applyComputePortfolio(value.result);
-    save('aws-inventory-target-evidence',JSON.stringify(value.evidence));save('aws-inventory-target-stale','false');render();
+    save('aws-inventory-target-evidence',JSON.stringify(inventoryAssignmentStorageSummary(value.evidence)));save('aws-inventory-target-stale','false');render();
   },()=>{if(settings('aws-inventory-target-evidence')){save('aws-inventory-target-stale','true');render();}});
   let computeQuoteRevision=0;
   computeQuoteFile.addEventListener('change',async()=>{
@@ -555,6 +556,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
         ...(scenario&&showPerformance&&observation?{storageImportedUSDPerGiBMonth:observation.rates.capacityGiBMonth,storageRateFieldsEdited:get('aws','disk-rate')!==observation.rates.capacityGiBMonth||get('aws','storage-iops-rate')!==observation.rates.extraIopsMonth||get('aws','storage-mibps-rate')!==observation.rates.extraMiBpsMonth,storageRegionMatchesObservation:region.value.trim()===observation.region,storageImportedRateProvenance:'Provenance: '+JSON.stringify(observation.sources)}:{}),
         ...(scenario&&provider==='aws'&&hourlyBasis&&computeObservation?{computeImportedUSDPerInstanceHour:computeObservation.usdPerInstanceHour,computeRateEdited:get('aws','hourly')!==computeObservation.usdPerInstanceHour,computeRegionMatchesObservation:region.value.trim()===computeObservation.region,computePriceEffectiveAt:'Effective: '+computeObservation.effectiveAt,computePriceListVersion:'Version: '+computeObservation.version,computePricingTerm:termInput.value}:{}),
         ...(scenario&&provider==='aws'&&basis.value==='monthly'&&computePortfolio?{computePortfolioImportedMonthlyUsd:computePortfolio.monthlyComputeUsd,computePortfolioEnteredMonthlyUsd:get('aws','compute'),computePortfolioMonthlyEdited:get('aws','compute')!==computePortfolio.monthlyComputeUsd,computePortfolioRegionMatches:region.value.trim()===computePortfolio.region,computePortfolioInstances:computePortfolio.instanceCount,computePortfolioGroups:'Portfolio: '+JSON.stringify(computePortfolio.groups)}:{}),
+        ...(scenario&&provider==='aws'&&basis.value==='monthly'&&computePortfolio?inventoryAssignmentReportMetadata(settings('aws-inventory-target-evidence'),settings('aws-inventory-target-stale')==='true'):{}),
         ...(scenario&&showPerformance&&volumeLayout?{targetGp3LayoutVolumeCount:volumeLayout.volumeCount,targetGp3LayoutCapacityGiB:volumeLayout.capacityGiB,targetGp3LayoutExtraIops:volumeLayout.billableExtraIops,targetGp3LayoutExtraMiBps:volumeLayout.billableExtraMiBps,targetGp3LayoutImportedMonthlyUsd:volumeLayout.monthlyStorageUsd,targetGp3LayoutQuantitiesEdited:layoutQuantitiesEdited(volumeLayout),targetGp3LayoutRegionMatches:region.value.trim()===volumeLayout.region,targetGp3LayoutGroups:'Target layout: '+JSON.stringify(volumeLayout.groups)}:{}),
       }))), 'text/csv'), { disabled: !currency.ready() }));
   }

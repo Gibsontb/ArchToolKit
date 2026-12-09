@@ -31,6 +31,7 @@ import { burnDownChart, cumulativeFlowChart, renderSvg } from './charts.ts';
 import { BURN_TARGETS } from './timeline.ts';
 import { otherPlanNode, todayIso, watchTrack, type TrackView } from './track-kit.ts';
 import { PROJECT_PARTS, archiveProject, assembleMigrationProject } from '../multicloud/project.ts';
+import{pricingEvidencePanel}from'./pricing-evidence.ts';
 
 export interface StoredExtras {
   readonly ratecard?: RateCard;
@@ -71,6 +72,7 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
   const flowBox = el('div', { attrs: { 'data-control': 'report-cumulative-flow' } });
   const downloads = el('div', { class: 'stack', attrs: { 'data-control': 'report-downloads' } });
   const status = el('div', { class: 'small', attrs: { role: 'status', 'data-control': 'report-message' } });
+  const pricing=pricingEvidencePanel(()=>current&&!current.failure&&current.plan===ctx.session.plan()?{plan:current.plan,decision:current.decision,design:current.design,waves:waveViews(current.plan,current.waves)}:null);
   const targetSel = el('select', { attrs: { 'aria-label': 'Burn-down target', 'data-control': 'report-burn-target' } }) as HTMLSelectElement;
   for (const t of BURN_TARGETS) append(targetSel, el('option', { text: t.label, attrs: { value: t.value } }));
   targetSel.addEventListener('change', () => {
@@ -84,6 +86,7 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
     card('Progress', tilesBox, wavesBox),
     card('Burn-down', el('div', { class: 'field' }, el('label', { text: 'Items not yet at' }), targetSel), burnBox),
     card('Cumulative flow', flowBox),
+    card('Pricing evidence',pricing.element),
     card('Downloads', downloads, status),
   ));
 
@@ -184,7 +187,9 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
         el('strong', { class: 'small', text: 'Evidence pack' }),
         button('Evidence pack (.zip)', 'report-evidence', async () => {
           const c = rctx();
-          const pack = await evidencePack(c);
+          const pricingEvidence=pricing.attached()?await pricing.evidence():undefined;
+          const pack = await evidencePack(c,pricingEvidence?.files);
+          if(pricingEvidence)await pricingEvidence.assertCurrent();
           downloadFile(reportFileName(c, 'evidence-pack', 'zip'), pack.bytes, 'application/zip');
           status.textContent = `Evidence pack: ${Object.keys(pack.files).length} files.`;
         })),

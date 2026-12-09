@@ -22,6 +22,7 @@
  */
 
 import { error, info, warning, type Finding } from '../../../core/findings.ts';
+import { instanceSpec } from '../../../kit/instance-specs.ts';
 import { overlapsAny as overlaps } from '../../../core/ip.ts';
 import { DEFAULT_REGIONS, overrideKey, PLATFORM_VALUES } from '../options.ts';
 import type {
@@ -119,7 +120,11 @@ export const overridesMapper: DesignMapper = {
           findings.push(warning('design.override.unknown-size', `${c.workload}: ${size} is not in the ${ctx.platform} catalog.`, { path: overrideKey('compute', c.workload, 'size') }));
         }
         const { coreCount: _c, ...rest } = t;
-        t = { ...rest, size };
+        const spec = ctx.platform === 'aws' ? instanceSpec('aws', size) : undefined;
+        if (ctx.platform === 'aws' && !spec && sizeInCatalog('aws', size)) {
+          findings.push(warning('design.override.unverified-capacity', `${c.workload}: CPU and memory for ${size} are not described in the sizing catalog. Prior sizing estimates remain; verify the exact target dimensions.`, { path: overrideKey('compute', c.workload, 'size') }));
+        }
+        t = { ...rest, size, ...(spec ? { vcpu: spec.vcpu, ramGib: spec.ramGib } : {}) };
       }
       const cores = get('compute', c.workload, 'cores');
       if (cores !== undefined && Number.isInteger(Number(cores)) && Number(cores) > 0) t = { ...t, coreCount: Number(cores) };

@@ -8,9 +8,9 @@
       "liveDeployment": "not-run-or-not-recorded",
       "counts": {
         "catalogEntries": 702,
-        "reviewed": 262,
-        "locallyVerified": 116,
-        "open": 586,
+        "reviewed": 264,
+        "locallyVerified": 118,
+        "open": 584,
         "integrationOpen": 7
       },
       "scopeErrors": [],
@@ -2350,6 +2350,7 @@
           "currentWiring": "9ffb4105b9209c27ce55969750da6d45096cf0f8e68d06ac8f976a06979276dd",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -2363,6 +2364,7 @@
           "currentWiring": "371910859d69396cfd4fb0f04e77fe9eade44ac8507b31a646cdd35360565f5c",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -2416,6 +2418,7 @@
           "currentWiring": "8bec52a9a4ef94f2b3e310578ba1df5cfa33500cb09d7925808243bd70079f75",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -3521,6 +3524,7 @@
           "currentWiring": "3c3c22dbd658f7f33b6767f6a90d4dc74c06fd0d2960ac0741f1c46dafcb2da2",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -3531,9 +3535,10 @@
           "name": "AWS Application Migration Service",
           "category": "Migration and Transfer",
           "disposition": "workflow",
-          "currentWiring": "e12be40ef9ee355dd571a91d5b4240f85823c9224e9eadeba06c3aa6a08a0f0f",
-          "variants": 1,
+          "currentWiring": "ed6e9027221a7b499e31681a48923e449b315b04f5457e76bcdea3951e78fc54",
+          "variants": 3,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -3573,6 +3578,7 @@
           "currentWiring": "237bda7adecdebb520ff9ab57265555b8c55e91e44b12f2205986d3d2dc6f8e6",
           "variants": 3,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -4159,11 +4165,9 @@
           "category": "other",
           "disposition": "workflow",
           "currentWiring": "b4f7730b91d6ecae725373b84483f42c3282c890979af7ffbf0594d716141cf8",
-          "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "variants": 3,
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -4409,11 +4413,9 @@
           "category": "other",
           "disposition": "workflow",
           "currentWiring": "550a6feb45a572197386b003f8ed5a7a46fc77d5d12329e571730f304e26d6a9",
-          "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "variants": 2,
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -5065,6 +5067,7 @@
           "currentWiring": "f0bff4d531377b76701bc663e82df250518e1bde4b97f47a5721cbd7eef88b69",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -5078,6 +5081,7 @@
           "currentWiring": "13698c75ab3c8e5307ede9accd183418726fa3f4ded6a10ba4f0a1df12bf6531",
           "variants": 2,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -5304,11 +5308,12 @@
           "id": "aws-license-manager-linux-subscriptions",
           "name": "AWS License Manager Linux Subscriptions",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "55c5c178a47c9e53350fdceb6177495087dbca489baf75e4eafe68d13483fd36",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "0b64cd7a5cf53c071a626c0ec9dd4a5ddcfee4bca0a489f52ade01d15e1e3c0a",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5523,11 +5528,12 @@
           "id": "aws-migration-hub-orchestrator",
           "name": "AWS Migration Hub Orchestrator",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "c73d849d465ef74ecf98c07a16b9522bbfc6283390c63878ea0617ac7c0ab54a",
-          "variants": 0,
+          "disposition": "workflow",
+          "currentWiring": "a043febb169ba6221383f72809c6aae8777749b2255668f6c2efbd44a5013f84",
+          "variants": 1,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5540,6 +5546,7 @@
           "currentWiring": "f217d0b059a9d8ae87a7deb8bae0945d461bc4cf0b2a1e8dee2b4107de6202b2",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -5740,10 +5747,10 @@
           "category": "other",
           "disposition": "workflow",
           "currentWiring": "36fdb438f14663506919990b2a84a57a874d295d6ab803a28c1d36d91a828416",
-          "variants": 7,
+          "variants": 11,
           "open": [
-            "variant-coverage-review",
-            "regional-gp3-three-monthly-components-four-us-regions:code-export"
+            "explicit-remaining-requirements",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -6171,6 +6178,7 @@
           "currentWiring": "7f3001a204dad7f5588e34fa604ccceae5691c3894d6fcc53461d64e45075695",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -6561,6 +6569,7 @@
           "currentWiring": "5da89194a874019602370dc2e42f1adf94eb82155ec87705768e74a9537faadf",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -6707,9 +6716,10 @@
           "category": "migration",
           "disposition": "alias",
           "aliasOf": "aws-application-migration-service",
-          "currentWiring": "0a861bcd3df0f9f3149c5d21904804fc763eeb3712abb210f33bb113c53207b4",
+          "currentWiring": "656d78a188f01f91dba48a27f910e27122486d85831cf0a27a2aa04239d3a341",
           "variants": 0,
           "open": [
+            "catalog-wiring-changed-review-required",
             "canonical-service-open-or-alias-cycle"
           ],
           "state": "open",
@@ -7677,6 +7687,7 @@
           "currentWiring": "8519850d682068380935c6dc17ccf46260d19b294691c1c03f7192bed1929dad",
           "variants": 1,
           "open": [
+            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -9083,42 +9094,69 @@
         {
           "id": "inventory-once-and-units",
           "state": "locally-verified",
-          "evidence": "Locally verified November29,2026: docs/inventory-tco-reconciliation.md; production importer and independent openpyxl source extraction agree on 12 exact aggregate comparisons for supplied workbook SHA256 2a28dd7df0335bb4a614526e1b9f7590b4c6c9ca9a7780634787efbb3296b9c4. 172 tests/38 suites pass including scoped VM identity/RDM once/MiB-GiB/decimal-binary units; complete cost-page actual Chrome test tools/check-estate-tco-sizing.mjs passes two-snapshot rejection before reading, repeated single import replacement, scope changes and preserved rates/vendor overrides. No cloud calls/source workbook edits/uploads. Other seven integration gates remain separate and open."
+          "evidence": "Locally verified November29,2026: docs/inventory-tco-reconciliation.md; production importer and independent openpyxl source extraction agree on 12 exact aggregate comparisons for supplied workbook SHA256 2a28dd7df0335bb4a614526e1b9f7590b4c6c9ca9a7780634787efbb3296b9c4. 172 tests/38 suites pass including scoped VM identity/RDM once/MiB-GiB/decimal-binary units; complete cost-page actual Chrome test tools/check-estate-tco-sizing.mjs passes two-snapshot rejection before reading, repeated single import replacement, scope changes and preserved rates/vendor overrides. No cloud calls/source workbook edits/uploads. Other seven integration gates remain separate and open.",
+          "open": []
         },
         {
           "id": "inventory-to-sizing",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence",
+            "explicit-remaining-requirements"
+          ]
         },
         {
           "id": "region-and-platform-routing",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "onprem-destination-tco",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence",
+            "explicit-remaining-requirements"
+          ]
         },
         {
           "id": "waves-and-dependencies",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence",
+            "explicit-remaining-requirements"
+          ]
         },
         {
           "id": "plan-procedures-code-report",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence",
+            "explicit-remaining-requirements"
+          ]
         },
         {
           "id": "classification-and-authorization",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence",
+            "explicit-remaining-requirements"
+          ]
         },
         {
           "id": "module-isolation-and-navigation",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         }
       ]
     },
@@ -14302,42 +14340,66 @@
         {
           "id": "inventory-once-and-units",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "inventory-to-sizing",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "region-and-platform-routing",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "onprem-destination-tco",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "waves-and-dependencies",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "plan-procedures-code-report",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "classification-and-authorization",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         },
         {
           "id": "module-isolation-and-navigation",
           "state": "open",
-          "evidence": null
+          "evidence": null,
+          "open": [
+            "integration-evidence"
+          ]
         }
       ]
     }

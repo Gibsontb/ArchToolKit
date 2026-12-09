@@ -35,3 +35,19 @@ test('retirement and nondeployable dispositions require source and applicable ex
  }
  assert.equal(deliveryStatus(scope,scope,{services:{compute:{disposition:'retired',rationale:'closed product',source:'primary reference',blockedExportEvidence:'negative export regression'}}}).counts.locallyVerified,1);
 });
+
+test('explicit unfinished requirements block completion even when evidence and coverage text are filled',()=>{
+ for(const entry of [{remainingWork:['Implement the required Windows enrollment path']},{remainingWork:'unstructured gap'},{remainingWork:[' ']}]){
+  const status=deliveryStatus(scope,scope,{...review,services:{compute:{...review.services.compute,...entry}}});
+  assert.equal(status.softwareComplete,false);assert.equal(status.services[0].state,'open');
+ }
+ const status=deliveryStatus(scope,scope,{...review,services:{compute:{...review.services.compute,remainingWork:[]}},serviceProgress:{compute:{remainingWork:['Restore reviewed source identities']}}});
+ assert.ok(status.services[0].open.includes('explicit-remaining-requirements'));
+});
+
+test('recorded integration evidence cannot close a gate with an explicit required remainder',()=>{
+ const status=deliveryStatus(scope,scope,{...review,integrationProgress:{'inventory-to-sizing':{remainingWork:['Verify the changed-inventory rejection flow']}}});
+ assert.equal(status.softwareComplete,false);
+ assert.equal(status.integration.find(item=>item.id==='inventory-to-sizing').state,'open');
+ assert.equal(status.counts.locallyVerified,1,'A service disposition remains distinct from its open integration');
+});

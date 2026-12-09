@@ -465,6 +465,8 @@ describe('design/index: the mapper pipeline', () => {
     const plan = planWith({ designOverrides: { [`compute:${itemId('workload', 'app01')}:size`]: 'm7i.2xlarge', 'aws:lz:subnet-size': '/24' } });
     const { pd, design } = designOn('aws', plan);
     expect(targetOf(pd, 'app01')!.size).toBe('m7i.2xlarge');
+    expect(targetOf(pd, 'app01')!.vcpu).toBe(8);
+    expect(targetOf(pd, 'app01')!.ramGib).toBe(32);
     expect(pd.networks[0]!.subnets[1]!.cidr).toBe('10.10.1.0/24');
     expect(pd.overrides[`compute:${itemId('workload', 'app01')}:size`]).toBe('m7i.2xlarge');
     expect(design.findings.some((f) => f.code.startsWith('design.override'))).toBe(false);

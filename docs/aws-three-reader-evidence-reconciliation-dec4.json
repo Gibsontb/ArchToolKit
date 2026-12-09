@@ -1,0 +1,712 @@
+{
+  "kind": "read-only-existing-qualified-ZIP-current-source-hash-reconciliation-not-new-runs",
+  "date": "2026-12-04",
+  "browserRuns": 0,
+  "sdkRuns": 0,
+  "providerRuns": 0,
+  "results": [
+    {
+      "service": "aws-directory-service-data",
+      "zip": ".work\\tmp\\sdk-service-browser-qUaEhv\\directory-groups-for-member-us-west-2-3.zip",
+      "zipSha256": "97d5e241f05beebb00830647379d3f71a8f265ffbee12865628a1b61f391e3f3",
+      "blueprint": "aws_service_directory_data_read",
+      "operation": "GROUPS_FOR_MEMBER",
+      "region": "us-west-2",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "DIRECTORY-DATA-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "a2e48404800f493a9383845502069b11fe9f73c6e6b4fe88724cc55802fbfbff",
+          "existingZipEntrySha256": "a2e48404800f493a9383845502069b11fe9f73c6e6b4fe88724cc55802fbfbff"
+        },
+        {
+          "file": "READ-DIRECTORY.py",
+          "sourceExact": true,
+          "currentSourceSha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89",
+          "existingZipEntrySha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525",
+          "existingZipEntrySha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "3ea6898bfda7c92177105032aa1936eee2ab02472c9b0d34f50f4f06bea5ab7b",
+          "existingZipEntrySha256": "3ea6898bfda7c92177105032aa1936eee2ab02472c9b0d34f50f4f06bea5ab7b"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-directory-service-data",
+      "zip": ".work\\tmp\\sdk-service-browser-qUaEhv\\directory-groups-us-east-2-1.zip",
+      "zipSha256": "d711ede0055a390136fa29ac3dcf88c7db00920e7e63fdd945f6dfc70e3317d6",
+      "blueprint": "aws_service_directory_data_read",
+      "operation": "GROUPS",
+      "region": "us-east-2",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "DIRECTORY-DATA-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "40bf248d4e6ae2e78e9d885aabf6c91b899ad4586111167594656ddef9a85703",
+          "existingZipEntrySha256": "40bf248d4e6ae2e78e9d885aabf6c91b899ad4586111167594656ddef9a85703"
+        },
+        {
+          "file": "READ-DIRECTORY.py",
+          "sourceExact": true,
+          "currentSourceSha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89",
+          "existingZipEntrySha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525",
+          "existingZipEntrySha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "77f956c1c0dd131c3adf8ce221c52f491c9aa0a3d7a2804331ba6485e37ba03a",
+          "existingZipEntrySha256": "77f956c1c0dd131c3adf8ce221c52f491c9aa0a3d7a2804331ba6485e37ba03a"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-directory-service-data",
+      "zip": ".work\\tmp\\sdk-service-browser-qUaEhv\\directory-members-us-west-1-2.zip",
+      "zipSha256": "feb9d3a77443ff3aae49d4617e4fcbe991089cad03b9ba75974d2b927ce40c44",
+      "blueprint": "aws_service_directory_data_read",
+      "operation": "MEMBERS",
+      "region": "us-west-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "DIRECTORY-DATA-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "01c41658e1eb10b01c9b3a3167611872d33f81e5b223dc9c6a0f0147127d2f5a",
+          "existingZipEntrySha256": "01c41658e1eb10b01c9b3a3167611872d33f81e5b223dc9c6a0f0147127d2f5a"
+        },
+        {
+          "file": "READ-DIRECTORY.py",
+          "sourceExact": true,
+          "currentSourceSha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89",
+          "existingZipEntrySha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525",
+          "existingZipEntrySha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "895fd8ccc2c46c7f22e1802ddf0eb4ceee20ee94b937031b34f9fe281d448749",
+          "existingZipEntrySha256": "895fd8ccc2c46c7f22e1802ddf0eb4ceee20ee94b937031b34f9fe281d448749"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-directory-service-data",
+      "zip": ".work\\tmp\\sdk-service-browser-qUaEhv\\directory-users-us-east-1-0.zip",
+      "zipSha256": "9717f7b311a8f10415ca588476fa42f892561f8b07144eda02c805e98a98e3ff",
+      "blueprint": "aws_service_directory_data_read",
+      "operation": "USERS",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "DIRECTORY-DATA-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "1eeea6585d0fdc5aceba5b2b727cd8b140f5aa51cfd13173fc41f3174aaf0e3e",
+          "existingZipEntrySha256": "1eeea6585d0fdc5aceba5b2b727cd8b140f5aa51cfd13173fc41f3174aaf0e3e"
+        },
+        {
+          "file": "READ-DIRECTORY.py",
+          "sourceExact": true,
+          "currentSourceSha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89",
+          "existingZipEntrySha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525",
+          "existingZipEntrySha256": "aa8ce09c53f592f70f0e1bda30949699cef4eea6a945ea030fd7145bef726525"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "bcbf87019e48a0b4d5737ffc2c8e0122be5e6c6f8b253466d20d9af92e1a977e",
+          "existingZipEntrySha256": "bcbf87019e48a0b4d5737ffc2c8e0122be5e6c6f8b253466d20d9af92e1a977e"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-control-catalog",
+      "zip": ".work\\tmp\\controlcatalog-browser-u3e0sK\\COMMON.zip",
+      "zipSha256": "c93e4ff2dfcc63729a4f8ec0485caefd7cd04f573e7b6f8a47342e6e017b96f0",
+      "blueprint": "aws_service_controlcatalog_read",
+      "operation": "COMMON",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "CATALOG-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "0e92838c2499b92a36c9492efd707b834c998488d9232df0e7c827d76cdd4fb6",
+          "existingZipEntrySha256": "0e92838c2499b92a36c9492efd707b834c998488d9232df0e7c827d76cdd4fb6"
+        },
+        {
+          "file": "READ-CATALOG.py",
+          "sourceExact": true,
+          "currentSourceSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+          "existingZipEntrySha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a",
+          "existingZipEntrySha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645",
+          "existingZipEntrySha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-control-catalog",
+      "zip": ".work\\tmp\\controlcatalog-browser-u3e0sK\\CONTROLS.zip",
+      "zipSha256": "5729fa99c1af369c2ea576d59027b3ba637ed924da810d70cb91b6777aaf79b4",
+      "blueprint": "aws_service_controlcatalog_read",
+      "operation": "CONTROLS",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "CATALOG-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "0c180b25af9c367a6d09da60715534ef70ff6e33f8e4ff5ef0a2f1b9c87c8583",
+          "existingZipEntrySha256": "0c180b25af9c367a6d09da60715534ef70ff6e33f8e4ff5ef0a2f1b9c87c8583"
+        },
+        {
+          "file": "READ-CATALOG.py",
+          "sourceExact": true,
+          "currentSourceSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+          "existingZipEntrySha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a",
+          "existingZipEntrySha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645",
+          "existingZipEntrySha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-control-catalog",
+      "zip": ".work\\tmp\\controlcatalog-browser-u3e0sK\\DOMAINS.zip",
+      "zipSha256": "33b0ae4d05ec38d7b64f34c9347cec61fc3e529465a7c1f1a169c818ab42d929",
+      "blueprint": "aws_service_controlcatalog_read",
+      "operation": "DOMAINS",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "CATALOG-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "a7286714e6d036cd6cbfc9de5c02249cc8563f33fed58c195c655dd8a9cf05e2",
+          "existingZipEntrySha256": "a7286714e6d036cd6cbfc9de5c02249cc8563f33fed58c195c655dd8a9cf05e2"
+        },
+        {
+          "file": "READ-CATALOG.py",
+          "sourceExact": true,
+          "currentSourceSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+          "existingZipEntrySha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a",
+          "existingZipEntrySha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645",
+          "existingZipEntrySha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-control-catalog",
+      "zip": ".work\\tmp\\controlcatalog-browser-u3e0sK\\GET.zip",
+      "zipSha256": "34d64f5e495ff572705a850bdf75e715bec3d056f95bd67ed7470a6fd914a559",
+      "blueprint": "aws_service_controlcatalog_read",
+      "operation": "GET",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "CATALOG-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "1761cbdd85b59d606d25b2138d8d4f2be3e84110362d5170f5462af237c5740a",
+          "existingZipEntrySha256": "1761cbdd85b59d606d25b2138d8d4f2be3e84110362d5170f5462af237c5740a"
+        },
+        {
+          "file": "READ-CATALOG.py",
+          "sourceExact": true,
+          "currentSourceSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+          "existingZipEntrySha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a",
+          "existingZipEntrySha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645",
+          "existingZipEntrySha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-control-catalog",
+      "zip": ".work\\tmp\\controlcatalog-browser-u3e0sK\\MAPPINGS.zip",
+      "zipSha256": "bf4e7ee7522f1bbe6bcdb385d9d27ec4134670e76acc3fd29290bd90730a2a15",
+      "blueprint": "aws_service_controlcatalog_read",
+      "operation": "MAPPINGS",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "CATALOG-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "8d5050a0538f4a13da8829561c758396676da13ec7c6ecc3e103e9715c8fdf3d",
+          "existingZipEntrySha256": "8d5050a0538f4a13da8829561c758396676da13ec7c6ecc3e103e9715c8fdf3d"
+        },
+        {
+          "file": "READ-CATALOG.py",
+          "sourceExact": true,
+          "currentSourceSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+          "existingZipEntrySha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a",
+          "existingZipEntrySha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645",
+          "existingZipEntrySha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-control-catalog",
+      "zip": ".work\\tmp\\controlcatalog-browser-u3e0sK\\OBJECTIVES.zip",
+      "zipSha256": "12472ffdff4e1a59bb5dccbbb98b4d85dda99255c0573f8bfe9a6628ccc29944",
+      "blueprint": "aws_service_controlcatalog_read",
+      "operation": "OBJECTIVES",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "CATALOG-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "f1fdf57686578d3fb275d11225484c36c989aa53877441b7ab68bd31466ee860",
+          "existingZipEntrySha256": "f1fdf57686578d3fb275d11225484c36c989aa53877441b7ab68bd31466ee860"
+        },
+        {
+          "file": "READ-CATALOG.py",
+          "sourceExact": true,
+          "currentSourceSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+          "existingZipEntrySha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a",
+          "existingZipEntrySha256": "e7071ec0d71f45e027e785cb79f62fb9cc4d6d02e07f16f8e2e1ae180c3b5b7a"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645",
+          "existingZipEntrySha256": "b489b9365a1bf1b1d008c9f670d0aab1032afa967a610aa2da9aca3da7b1b645"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-artifact",
+      "zip": ".work\\tmp\\artifact-browser-jBQWHD\\AGREEMENTS-us-east-1.zip",
+      "zipSha256": "8bd56d7f43d269b292085d1ca4dfc11ab8fdc6389d8f922dab9cc06166f805b5",
+      "blueprint": "aws_service_artifact_reports",
+      "operation": "AGREEMENTS",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "ARTIFACT-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "a9e323706c069e13dbfc36ba3b83029aaae20cbc36284c31b049da8c630991b9",
+          "existingZipEntrySha256": "a9e323706c069e13dbfc36ba3b83029aaae20cbc36284c31b049da8c630991b9"
+        },
+        {
+          "file": "READ-REPORTS.py",
+          "sourceExact": true,
+          "currentSourceSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+          "existingZipEntrySha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "cd76101927051a1bf0b5e1e3ac8a4afc21691676ce132d21d0cab95b2981b981",
+          "existingZipEntrySha256": "cd76101927051a1bf0b5e1e3ac8a4afc21691676ce132d21d0cab95b2981b981"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "114cdaf57fe6ec069af777a2e4881a928468ac1ea00e82ce6cdcd10d50d233b5",
+          "existingZipEntrySha256": "114cdaf57fe6ec069af777a2e4881a928468ac1ea00e82ce6cdcd10d50d233b5"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-artifact",
+      "zip": ".work\\tmp\\artifact-browser-jBQWHD\\DOWNLOAD-us-east-1.zip",
+      "zipSha256": "4f01cea8ed11e73ca2c07afd6ec5eca977bb3256a9e6b5f09e46187b8333808d",
+      "blueprint": "aws_service_artifact_report_download",
+      "operation": "DOWNLOAD",
+      "region": "us-east-1",
+      "documentRegion": "us-east-1",
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "ARTIFACT-DOWNLOAD-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "18772c7e1742d8393a6905b8fe8ca92b915d1f4e8df7d58df935d5ce43e65965",
+          "existingZipEntrySha256": "18772c7e1742d8393a6905b8fe8ca92b915d1f4e8df7d58df935d5ce43e65965"
+        },
+        {
+          "file": "RETRIEVE-REPORT.py",
+          "sourceExact": true,
+          "currentSourceSha256": "4c3e5d504f4e423a19357f84cdc366573a8c0133f6f402f109c11697548e06ea",
+          "existingZipEntrySha256": "4c3e5d504f4e423a19357f84cdc366573a8c0133f6f402f109c11697548e06ea"
+        },
+        {
+          "file": "READ-REPORTS.py",
+          "sourceExact": true,
+          "currentSourceSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+          "existingZipEntrySha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "1a0e71152d4c3487fe1852dc7730aaf91264e1c6592a58fa5fb83a40e40e126d",
+          "existingZipEntrySha256": "1a0e71152d4c3487fe1852dc7730aaf91264e1c6592a58fa5fb83a40e40e126d"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "5453f3ebf85c3d11f06d922fd536702c70bff38a726dd4b88afef34bc584f7ac",
+          "existingZipEntrySha256": "5453f3ebf85c3d11f06d922fd536702c70bff38a726dd4b88afef34bc584f7ac"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-artifact",
+      "zip": ".work\\tmp\\artifact-browser-jBQWHD\\DOWNLOAD-us-west-2.zip",
+      "zipSha256": "689ccda801dd6950646e645b36dbc1636883a43c304d9677a7bd55a8cccbce35",
+      "blueprint": "aws_service_artifact_report_download",
+      "operation": "DOWNLOAD",
+      "region": "us-east-1",
+      "documentRegion": "us-west-2",
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "ARTIFACT-DOWNLOAD-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "020b456c3c90f4f00a50d73fcea983706f0fd40f6e4df1ebbec7b965fc31f266",
+          "existingZipEntrySha256": "020b456c3c90f4f00a50d73fcea983706f0fd40f6e4df1ebbec7b965fc31f266"
+        },
+        {
+          "file": "RETRIEVE-REPORT.py",
+          "sourceExact": true,
+          "currentSourceSha256": "4c3e5d504f4e423a19357f84cdc366573a8c0133f6f402f109c11697548e06ea",
+          "existingZipEntrySha256": "4c3e5d504f4e423a19357f84cdc366573a8c0133f6f402f109c11697548e06ea"
+        },
+        {
+          "file": "READ-REPORTS.py",
+          "sourceExact": true,
+          "currentSourceSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+          "existingZipEntrySha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "1a0e71152d4c3487fe1852dc7730aaf91264e1c6592a58fa5fb83a40e40e126d",
+          "existingZipEntrySha256": "1a0e71152d4c3487fe1852dc7730aaf91264e1c6592a58fa5fb83a40e40e126d"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "5453f3ebf85c3d11f06d922fd536702c70bff38a726dd4b88afef34bc584f7ac",
+          "existingZipEntrySha256": "5453f3ebf85c3d11f06d922fd536702c70bff38a726dd4b88afef34bc584f7ac"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-artifact",
+      "zip": ".work\\tmp\\artifact-browser-jBQWHD\\LIST-us-east-1.zip",
+      "zipSha256": "f5fba7c0ab38da5713ffa5db6211c6b016896bcf657134dce0f16c301b176c20",
+      "blueprint": "aws_service_artifact_reports",
+      "operation": "LIST",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "ARTIFACT-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "818cd2cfc385c953918aff4c66488ece59f0b279b2bfb0470fc25343a187ad25",
+          "existingZipEntrySha256": "818cd2cfc385c953918aff4c66488ece59f0b279b2bfb0470fc25343a187ad25"
+        },
+        {
+          "file": "READ-REPORTS.py",
+          "sourceExact": true,
+          "currentSourceSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+          "existingZipEntrySha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "cd76101927051a1bf0b5e1e3ac8a4afc21691676ce132d21d0cab95b2981b981",
+          "existingZipEntrySha256": "cd76101927051a1bf0b5e1e3ac8a4afc21691676ce132d21d0cab95b2981b981"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "114cdaf57fe6ec069af777a2e4881a928468ac1ea00e82ce6cdcd10d50d233b5",
+          "existingZipEntrySha256": "114cdaf57fe6ec069af777a2e4881a928468ac1ea00e82ce6cdcd10d50d233b5"
+        }
+      ],
+      "allCurrentSourceExact": true
+    },
+    {
+      "service": "aws-artifact",
+      "zip": ".work\\tmp\\artifact-browser-jBQWHD\\METADATA-us-east-1.zip",
+      "zipSha256": "8c15e1d9d64546d10b2e656f4ed31935e1d40cbf7a1342b00acb6d53ccf590ab",
+      "blueprint": "aws_service_artifact_reports",
+      "operation": "METADATA",
+      "region": "us-east-1",
+      "documentRegion": null,
+      "manifestMatches": true,
+      "comparisons": [
+        {
+          "file": "ARTIFACT-CONFIG.json",
+          "sourceExact": true,
+          "currentSourceSha256": "3ca63082b65e3358aa7699a60514e46e9006dbb90c81e9a7f53ea5861e15556d",
+          "existingZipEntrySha256": "3ca63082b65e3358aa7699a60514e46e9006dbb90c81e9a7f53ea5861e15556d"
+        },
+        {
+          "file": "READ-REPORTS.py",
+          "sourceExact": true,
+          "currentSourceSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+          "existingZipEntrySha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344"
+        },
+        {
+          "file": "SERVICE-SETUP.md",
+          "sourceExact": true,
+          "currentSourceSha256": "cd76101927051a1bf0b5e1e3ac8a4afc21691676ce132d21d0cab95b2981b981",
+          "existingZipEntrySha256": "cd76101927051a1bf0b5e1e3ac8a4afc21691676ce132d21d0cab95b2981b981"
+        },
+        {
+          "file": "requirements.txt",
+          "sourceExact": true,
+          "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+          "existingZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+        },
+        {
+          "file": "IMPLEMENTATION.md",
+          "sourceExact": true,
+          "currentSourceSha256": "114cdaf57fe6ec069af777a2e4881a928468ac1ea00e82ce6cdcd10d50d233b5",
+          "existingZipEntrySha256": "114cdaf57fe6ec069af777a2e4881a928468ac1ea00e82ce6cdcd10d50d233b5"
+        }
+      ],
+      "allCurrentSourceExact": true
+    }
+  ],
+  "reusedSdkProgramEvidence": [
+    {
+      "service": "aws-directory-service-data",
+      "path": ".work/tmp/directory-data-sdk-3suVHt/READ-DIRECTORY.py",
+      "recordedCases": 35,
+      "currentProgramSha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89",
+      "previouslyExercisedProgramSha256": "78f4ccb71684c5e3c2f79f8a6c4dee116b86de1c9aaa851421c6d1f13e249d89",
+      "sourceExact": true,
+      "testScript": ".work/tmp/directory-data-sdk-3suVHt/test.py",
+      "testScriptSha256": "35c95c6d90eca57bdc2a2f216ed757657db818529b558a6fc0f78d6cb5134dd2",
+      "meaning": "Read-only program/test hash reconciliation of previously recorded synthetic SDK cases, not a rerun."
+    },
+    {
+      "service": "aws-control-catalog",
+      "path": ".work/tmp/controlcatalog-sdk-M2QVo7/READ-CATALOG.py",
+      "recordedCases": 31,
+      "currentProgramSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+      "previouslyExercisedProgramSha256": "8c910fab5d8675df9e2f0c93ef061af5e9eb950968d278b71ebb071ab91dd52d",
+      "sourceExact": true,
+      "testScript": ".work/tmp/controlcatalog-sdk-M2QVo7/test.py",
+      "testScriptSha256": "45bcc056145f6455bae9e8a8170bf27138c301517fc2dd64c6110b327d6ecf24",
+      "meaning": "Read-only program/test hash reconciliation of previously recorded synthetic SDK cases, not a rerun."
+    },
+    {
+      "service": "aws-artifact",
+      "path": ".work/tmp/artifact-sdk-znEnjD/READ-REPORTS.py",
+      "recordedCases": 31,
+      "currentProgramSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+      "previouslyExercisedProgramSha256": "be7f05b3eab2a78b438eb2961485ccaa3ddd319af72a02a6d0bea1972f527344",
+      "sourceExact": true,
+      "testScript": ".work/tmp/artifact-sdk-znEnjD/test.py",
+      "testScriptSha256": "18a00651146a0be2c527e70bed56b7de23fb86404d6a52c58d1cefd9bd8af770",
+      "meaning": "Read-only program/test hash reconciliation of previously recorded synthetic SDK cases, not a rerun."
+    },
+    {
+      "service": "aws-artifact",
+      "path": ".work/tmp/artifact-download-sdk-ym0asN/RETRIEVE-REPORT.py",
+      "recordedCases": 29,
+      "currentProgramSha256": "4c3e5d504f4e423a19357f84cdc366573a8c0133f6f402f109c11697548e06ea",
+      "previouslyExercisedProgramSha256": "4c3e5d504f4e423a19357f84cdc366573a8c0133f6f402f109c11697548e06ea",
+      "sourceExact": true,
+      "testScript": ".work/tmp/artifact-download-sdk-ym0asN/test.py",
+      "testScriptSha256": "8ab48cc508a11536834cb22444d01ac72c1332062b067bc75ff12fc0cd896f59",
+      "meaning": "Read-only program/test hash reconciliation of previously recorded synthetic SDK cases, not a rerun."
+    }
+  ]
+}

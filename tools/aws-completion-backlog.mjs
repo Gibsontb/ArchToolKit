@@ -6,7 +6,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import assert from 'node:assert/strict';
 import {addServicesFor} from '../src/cloud/add-service-catalog.ts';
-import {snapshot,deliveryStatus} from './platform-delivery.mjs';
+import {snapshot,deliveryStatus,remainingRequirements} from './platform-delivery.mjs';
 import {ROOT} from './work.mjs';
 
 const read=path=>JSON.parse(readFileSync(resolve(ROOT,path),'utf8'));
@@ -29,6 +29,7 @@ function wiring(row){
 function action(item,row){
  if(item.state==='locally-verified')return'closed-local-review';
  if(row.setupAliasOf)return'follow-canonical-service';
+ if(item.open.length===1&&item.open[0]==='variant-coverage-review')return'reconcile-recorded-variant-coverage';
  const kind=wiring(row);
  if(kind==='dedicated-workflow')return item.disposition==='unreviewed'?'qualify-existing-workflow':'finish-reviewed-workflow-variants';
  if(kind==='existing-resource-forms'||kind==='native-resource-forms')return'qualify-and-complete-existing-resource-forms';
@@ -81,20 +82,22 @@ for(const file of readdirSync(resolve(ROOT,'src/cloud')).filter(name=>/^aws-.*-s
 const orphaned=[...new Map(sourceCandidates.map(item=>[item.id,item])).values()];
 const report={schemaVersion:1,meaning:'Fixed-scope AWS work queue. Open review does not mean absent implementation; wiring does not mean feature completion. Counts cannot support a calendar ETA. No scope removal, new availability determination, live deployment or authorization is performed.',
  scopeEntries:scope.services.length,counts:status.counts,actionGroups:groups,sourceImplementationsToReview:orphaned,integrationGates:status.integration,
- completionCriteria:['Every frozen catalog entry has a reviewed applicable disposition.','Every deployable/runtime service has an explicit relevant variant list and all required local evidence.','Aliases inherit only their actual canonical implementation and remain open while it is open.','All eight integration gates have specific evidence.','The platform-delivery check passes without narrowing the frozen scope.'],
+ completionCriteria:['Every frozen catalog entry has a reviewed applicable disposition.','Every deployable/runtime service has an explicit relevant variant list and all required local evidence.','Explicit remaining requirements in either review or progress records must be resolved; coverage prose cannot override them.','Aliases inherit only their actual canonical implementation and remain open while it is open.','All eight integration gates have specific evidence and no explicit unfinished requirements.','The platform-delivery check passes without narrowing the frozen scope.'],
  sourceImplementationsConsumedByWrappers:consumedImplementations,records};
 writeFileSync(resolve(ROOT,'docs/aws-completion-backlog.json'),JSON.stringify(report,null,2)+'\n');
 // A bounded execution list: already-wired code is not a new implementation job,
 // and aliases must not trigger duplicate implementations or repeated validation.
 const queue=records.filter(row=>row.state!=='locally-verified').map(row=>{
  const service=byId.get(row.id),review=reviews.services?.[row.id],progress=reviews.serviceProgress?.[row.id];
- const primary=!!service.setupAliasOf?'canonical-dependency':row.wiring==='unwired'?'resolve-applicability-and-implementation':row.openGates.includes('variant-coverage-review')?'finish-explicit-variant-requirements':'complete-open-evidence';
+ const remaining=remainingRequirements(review?.remainingWork,progress?.remainingWork);
+ const coverageOnly=row.openGates.length===1&&row.openGates[0]==='variant-coverage-review';
+ const primary=!!service.setupAliasOf?'canonical-dependency':coverageOnly?'reconcile-recorded-variant-coverage':row.wiring==='unwired'?'resolve-applicability-and-implementation':row.openGates.includes('variant-coverage-review')?'finish-explicit-variant-requirements':'complete-open-evidence';
  return {id:row.id,name:row.name,domain:row.domain,work:primary,
   dependsOn:service.setupAliasOf?[service.setupAliasOf]:[],
   existing:{terraform:service.terraform.map(b=>b.id),ansible:service.ansible.map(b=>b.id),native:[...service.native],runtime:service.runtimeApi??null,featureRoutes:service.entryGuidance?.setups??(service.entryGuidance?.setup?[service.entryGuidance.setup]:[])},
   acceptance:row.openGates,
-  requirements:review?.remainingWork??progress?.remainingWork??[],
-  requirementsStatus:(review?.remainingWork??progress?.remainingWork)?.length?'explicit-open-requirements':primary==='canonical-dependency'?'follow-canonical-requirements':'requirements-must-be-reconciled-before-more-variants',
+  requirements:remaining.items,
+  requirementsStatus:remaining.invalid?'invalid-requirements-record':remaining.items.length?'explicit-open-requirements':primary==='canonical-dependency'?'follow-canonical-requirements':coverageOnly?'reconcile-current-coverage-contract':'requirements-must-be-reconciled-before-more-variants',
   progress:progress??null,
   evidenceAlreadyRecorded:row.reviewedVariants,
  };
@@ -103,7 +106,7 @@ assert.equal(queue.length,status.counts.open);
 assert.ok(queue.every(item=>item.dependsOn.every(id=>records.some(row=>row.id===id))));
 const execution={scopeEntries:scope.services.length,softwareComplete:status.softwareComplete,
  policy:'Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.',
- counts:{openServices:queue.length,unresolvedEntries:queue.filter(t=>t.work==='resolve-applicability-and-implementation').length,canonicalDependencies:queue.filter(t=>t.work==='canonical-dependency').length,requirementsReviews:queue.filter(t=>t.work==='finish-explicit-variant-requirements').length},
+ counts:{openServices:queue.length,unresolvedEntries:queue.filter(t=>t.work==='resolve-applicability-and-implementation').length,canonicalDependencies:queue.filter(t=>t.work==='canonical-dependency').length,requirementsReviews:queue.filter(t=>t.work==='finish-explicit-variant-requirements').length,coverageReconciliations:queue.filter(t=>t.work==='reconcile-recorded-variant-coverage').length},
  integration:status.integration.filter(gate=>gate.state==='open').map(gate=>({...gate,progress:reviews.integrationProgress?.[gate.id]??null})),
  tasks:queue,
  closedScopeEntries:records.filter(row=>row.state==='locally-verified').map(row=>row.id),

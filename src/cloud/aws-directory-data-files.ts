@@ -7,13 +7,17 @@ This recipe lists users, groups, direct members of one group, or groups for one 
 3. The directory's own Name supplies the Realm. Membership calls also pin MemberRealm to that same directory domain. Inspect returned DirectoryId/Realm/MemberRealm and exact SID/SAM associations; a foreign or mismatched response stops output. MEMBERS requests direct group members only: this is not recursive transitive membership or an effective-entitlement/access assessment. GROUPS_FOR_MEMBER returns the API's group membership view, not a complete identity migration or permission proof. Separate trusted-domain/cross-account/shared-directory workflows require explicit scope and qualification.
 4. DIRECTORY-DATA.json retains the selected operation, requested local principal, directory eligibility summary, local realm, exact returned rows, request IDs, query/config hash, observation time and completeness. The reader requests100records per page, caps reads at1..50pages, counts exact duplicate SIDs once and rejects conflicting repeated SID metadata or repeated pagination tokens. If a token remains, complete is false; missing rows are not absent users/groups. The report is a sequence of observations, not an atomic AD snapshot, backup, restore package or complete security audit. Reconcile a larger authorized export through an approved directory administration workflow rather than treating the bounded prefix as complete.
 5. Use the output to plan identity/application dependencies and owner-approved reconciliation. Preserve SID/name provenance and membership semantics; do not recreate users or copy memberships solely by display name. Test login/application authorization and rollback through the separately approved target identity workflow. No passwords or secrets are exported by these list APIs and this recipe performs no directory writes to roll back. Review API errors, permissions, status and data access with the directory owner before retrying; existing output directories are never overwritten. A failure implies no complete successful report.
-6. Clients use matching regional TLS/SigV4 endpoints, ignore configured endpoint URL overrides, disable automatic retries and bound timeouts/response sizes. No data is uploaded to another service. Protect local output under agency/data classification, least privilege, retention, evidence-sharing and disposal rules. No FIPS/GovCloud/China/trusted-domain/ATO claim is made. Confirm actual IAM/service availability and required architecture/product approvals before governed use. Existing directory, operator environment, network and retained-evidence costs remain separate TCO inputs; no new directory pricing or savings is invented.
+6. Clients use one consistent regional TLS/SigV4 endpoint profile, ignore configured endpoint URL overrides, disable automatic retries and bound timeouts/response sizes. STANDARD preserves existing regional endpoints. FIPS_ENDPOINTS pins the published sts-fips, ds-fips and ds-data-fips hostnames in the same selected US commercial region, with no mixed-profile fallback. The SDK FIPS flag stays false because the exact approved URLs are supplied explicitly. Published server endpoints do not establish that the operator's Python/OpenSSL cryptographic module or operating mode is validated. Verify that environment, IAM/service availability and applicable architecture/product approvals independently. No data is uploaded to another service. Protect retained directory metadata under agency classification, privacy, retention and disposal rules. Existing directory, operator environment, network and retained-evidence costs remain separate TCO inputs; no price or savings is invented.
+7. AWS explicitly documents that Directory Service Data API is unavailable in GovCloud. This restriction applies to this reader API; ordinary GovCloud Directory Service and approved Active Directory administration are separate capabilities. GovCloud, China and trusted-realm queries are rejected by this recipe. No endpoint choice establishes an ATO, internal product approval, effective access or completed identity migration.
 
 https://docs.aws.amazon.com/directoryservice/latest/admin-guide/regions.html
 https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_getting_started_directory_service_data.html
 https://docs.aws.amazon.com/directoryservice/latest/devguide/API_DescribeDirectoryDataAccess.html
 https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/API_ListUsers.html
 https://docs.aws.amazon.com/directoryservicedata/latest/DirectoryServiceDataAPIReference/API_ListGroupsForMember.html
+https://docs.aws.amazon.com/general/latest/gr/ds_region.html
+https://docs.aws.amazon.com/general/latest/gr/sts.html
+https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-ds.html
 `;
 
 export const directoryDataProgram=String.raw`import argparse,datetime,hashlib,json,re
@@ -34,9 +38,10 @@ def unique(pairs):
 def sam(value,limit):return isinstance(value,str) and 1<=len(value)<=limit and value==value.strip() and re.search(r'[\x00-\x1f\x7f:;|=+"*?<>/\\,\[\]@]',value) is None
 def validate(c):
     if not isinstance(c,dict) or not isinstance(c.get('operation'),str) or c['operation'] not in OPS:raise ValueError('Invalid directory operation')
-    membership=c['operation'] in ('MEMBERS','GROUPS_FOR_MEMBER');keys={'region','account','directory','operation','pages','approved'}|({'principal'} if membership else set())
+    membership=c['operation'] in ('MEMBERS','GROUPS_FOR_MEMBER');keys={'region','account','directory','operation','pages','approved'}|({'principal'} if membership else set())|({'endpointProfile'} if 'endpointProfile' in c else set())
     if set(c)!=keys or c.get('region') not in REGIONS or not isinstance(c.get('account'),str) or not re.fullmatch(r'[0-9]{12}',c['account']) or not isinstance(c.get('directory'),str) or not re.fullmatch(r'd-[0-9a-f]{10}',c['directory']) or c.get('approved') is not True:raise ValueError('Invalid account/directory/region/approval')
     if type(c['pages']) is not int or not 1<=c['pages']<=50:raise ValueError('Use1..50whole pages')
+    if c.get('endpointProfile','STANDARD') not in ('STANDARD','FIPS_ENDPOINTS'):raise ValueError('Unknown service endpoint profile')
     if membership and not sam(c['principal'],64 if c['operation']=='MEMBERS' else 63):raise ValueError('Use the exact local SAM account name')
     return dict(c)
 def load(raw):
@@ -50,13 +55,15 @@ def collect(config,approved,session_factory=None):
     import boto3
     from botocore.config import Config
     session=(session_factory or boto3.Session)();region=c['region'];cfg=Config(region_name=region,signature_version='v4',use_fips_endpoint=False,use_dualstack_endpoint=False,ignore_configured_endpoint_urls=True,connect_timeout=3,read_timeout=10,retries={'total_max_attempts':1,'mode':'standard'})
-    def client(name):return session.client(name,region_name=region,endpoint_url='https://'+name+'.'+region+'.amazonaws.com',config=cfg)
+    profile=c.get('endpointProfile','STANDARD');suffix='-fips' if profile=='FIPS_ENDPOINTS' else ''
+    endpoints={name:'https://'+name+suffix+'.'+region+'.amazonaws.com' for name in ('sts','ds','ds-data')}
+    def client(name):return session.client(name,region_name=region,endpoint_url=endpoints[name],config=cfg)
     caller=client('sts').get_caller_identity()
     if caller.get('Account')!=c['account'] or not isinstance(caller.get('Arn'),str) or not re.fullmatch(r'arn:aws:(?:iam|sts)::'+c['account']+r':[^\s]+',caller['Arn']):raise ValueError('Unexpected querying account/partition')
     ds=client('ds');description=ds.describe_directories(DirectoryIds=[c['directory']]);items=description.get('DirectoryDescriptions')
     if not isinstance(items,list) or len(items)!=1 or description.get('NextToken'):raise ValueError('Directory metadata is absent or ambiguous')
     directory=items[0]
-    if directory.get('DirectoryId')!=c['directory'] or directory.get('Type')!='MicrosoftAD' or directory.get('Stage')!='Active' or directory.get('OwnerDirectoryDescription'):raise ValueError('Expected an owned Active AWS Managed Microsoft AD directory')
+    if directory.get('DirectoryId')!=c['directory'] or directory.get('Type')!='MicrosoftAD' or directory.get('Stage')!='Active' or directory.get('OwnerDirectoryDescription') or 'HybridSettings' in directory:raise ValueError('Expected an owned Active non-hybrid AWS Managed Microsoft AD directory')
     regions=directory.get('RegionsInfo')
     if regions is not None and (not isinstance(regions,dict) or regions.get('PrimaryRegion')!=region):raise ValueError('Directory Service Data requires the primary region')
     realm=directory.get('Name')
@@ -93,7 +100,7 @@ def collect(config,approved,session_factory=None):
         if token is None or token=='':break
         if not isinstance(token,str) or len(token)>6144 or token in seen:raise ValueError('Malformed or repeated directory page token')
         seen.add(token)
-    result={'scope':'managed-ad-directory-data-read-v1','observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'account':c['account'],'region':region,'directory':c['directory'],'realm':realm,'operation':c['operation'],'requestedPrincipal':c.get('principal'),'directoryEligibility':{'type':directory['Type'],'stage':directory['Stage'],'edition':directory.get('Edition'),'primaryRegion':regions['PrimaryRegion'] if regions is not None else region,'multiRegionMetadataPresent':regions is not None,'dataAccessStatus':'Enabled'},'configSha256':hashlib.sha256(encoded(c)).hexdigest(),'complete':not bool(token),'recordCount':len(rows),'records':list(rows.values()),'requestIds':requests,'directoryChanged':False,'identityMigrated':False}
+    result={'scope':'managed-ad-directory-data-read-v1','observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'account':c['account'],'region':region,'endpointProfile':profile,'serviceEndpoints':endpoints,'operatorCryptoValidationProven':False,'directory':c['directory'],'realm':realm,'operation':c['operation'],'requestedPrincipal':c.get('principal'),'directoryEligibility':{'type':directory['Type'],'stage':directory['Stage'],'edition':directory.get('Edition'),'primaryRegion':regions['PrimaryRegion'] if regions is not None else region,'multiRegionMetadataPresent':regions is not None,'dataAccessStatus':'Enabled'},'configSha256':hashlib.sha256(encoded(c)).hexdigest(),'complete':not bool(token),'recordCount':len(rows),'records':list(rows.values()),'requestIds':requests,'directoryChanged':False,'identityMigrated':False}
     if len(encoded(result))>16777216:raise ValueError('Directory data output exceeds16MiB')
     return result
 

@@ -27,6 +27,7 @@ import { code, shScript } from '../lib-sh.js';
                                                    
                                                                            
 import { csvText, jsonText, placementOf, sgKey, subnetKey, TF_OUTPUT_FN,                } from './cloud-shared.js';
+import {MGN_BINDING_RUNTIME} from './mgn-binding-runtime.js';
 
 const DIR = 'paths/aws-mgn';
 export const MGN_SCRIPT = `${DIR}/mgn.sh`;
@@ -143,21 +144,43 @@ mgn_load() {
 }
 mgn_lz() { jq -c '{subnet_ids, security_group_ids, network_ids, instance_profile}' <<< "$MGN_OUT"; }
 
-# The source server tagged atk_item=ID (not archived); agentless servers are matched by host name once and tagged.
+# Legacy tag selection is not BIOS identity verification. Never select the first
+# duplicate, cross-plan source or hostname-only agentless discovery result.
 mgn_server_json() {
-  local id="$1" r="$2" all s arn
-  all="$(aws mgn describe-source-servers --region "$r" --filters '{"isArchived":false}' --output json)"
-  s="$(jq -c --arg id "$id" '[.items[] | select(.tags.atk_item == $id)] | .[0] // empty' <<< "$all")"
-  if [[ -z "$s" && "$MGN_REPLICATION" == agentless ]]; then
-    s="$(jq -c --arg n "$\{ATK_NAME[$id],,}" '[.items[] | select(((.sourceProperties.identificationHints.hostname // "") | ascii_downcase | split(".")[0]) == $n)] | .[0] // empty' <<< "$all")"
-    if [[ -n "$s" ]]; then
-      arn="$(jq -r .arn <<< "$s")"
-      atk_run aws mgn tag-resource --region "$r" --resource-arn "$arn" --tags "atk_item=$id" "atk_plan=$ATK_PLAN8"
-    fi
+  local id="$1" r="$2" all matches count s
+  if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]]; then
+    [[ -f "$MGN_DIR/source-bindings.json" && -r "$MGN_DIR/source-bindings.json" && ! -L "$MGN_DIR/source-bindings.json" ]] || { atk_log 'The present MGN binding file must be a readable regular file, not a symlink; legacy fallback is disabled'; return 3; }
+    command -v python3 > /dev/null || { atk_log 'Python3 is required for the present recorded MGN binding file; legacy fallback is disabled'; return 3; }
+    local binding_args=(--binding "$MGN_DIR/source-bindings.json" --manifest "$ATK_HOME/manifest/items.json" --plan "$ATK_PLAN_ID" --item "$id" --region "$r")
+    if [[ "$ATK_VERB" != status ]]; then binding_args+=(--require-complete-wave); fi
+    python3 "$MGN_DIR/verify-source-binding.py" "$\{binding_args[@]}" || { atk_log 'Present MGN source binding failed verification; no legacy fallback or operation is allowed'; return 3; }
+    return 0
   fi
+  all="$(aws mgn describe-source-servers --region "$r" --filters '{"isArchived":false}' --output json)" || { atk_log 'MGN source read failed; no source selection was made'; return 3; }
+  jq -e '.items | type == "array" and all(.[]; type == "object" and (.sourceServerID | type == "string"))' > /dev/null <<< "$all" || { atk_log 'Malformed MGN source list; no source selection was made'; return 3; }
+  matches="$(jq -c --arg id "$id" '[.items[] | select(.tags.atk_item == $id)]' <<< "$all")" || { atk_log 'MGN source selection failed'; return 3; }
+  count="$(jq -er 'length' <<< "$matches")" || { atk_log 'MGN source selection count failed'; return 3; }
+  if (( count > 1 )); then
+    atk_log "Multiple MGN sources carry atk_item=$id; resolve the exact source/account/region/BIOS binding before any operation"
+    return 3
+  fi
+  if (( count == 0 )); then
+    if [[ "$MGN_REPLICATION" == agentless ]]; then
+      atk_log "Agentless source $id requires an independently verified exact source/account/region/BIOS binding and unique current-plan item tags; hostname matching and automatic tagging are disabled"
+      return 3
+    fi
+    return 0
+  fi
+  s="$(jq -c '.[0]' <<< "$matches")" || return 3
+  [[ "$(jq -r '.tags.atk_plan // ""' <<< "$s")" == "$ATK_PLAN8" ]] || { atk_log "MGN source $id belongs to another or unrecorded plan; verify an explicit binding instead of reusing its item tag"; return 3; }
+  [[ "$(jq -r '.isArchived // false' <<< "$s")" == false ]] || { atk_log 'Archived MGN source cannot be selected'; return 3; }
   printf '%s' "$s"
 }
-mgn_has_server() { [[ -n "$(mgn_server_json "$1" "$2")" ]]; }
+mgn_has_server() {
+  local s
+  s="$(mgn_server_json "$1" "$2")" || atk_fail "$1" 'MGN source identity selection failed; no operation was authorized'
+  [[ -n "$s" ]]
+}
 
 # ISO 8601 duration (PT1M30S) to seconds; unknown is very large.
 mgn_seconds() {
@@ -337,14 +360,14 @@ mgn_report() {
 }
 mgn_synced() {
   local s
-  s="$(mgn_server_json "$1" "$2")"
+  s="$(mgn_server_json "$1" "$2")" || atk_fail "$1" 'MGN source identity selection failed; no operation was authorized'
   [[ -n "$s" ]] || return 1
   case "$(jq -r '.dataReplicationInfo.dataReplicationState // ""' <<< "$s")" in STALLED|DISCONNECTED) return 0 ;; esac
   mgn_report "$s"
 }
 mgn_synced_final() {
   local s
-  s="$(mgn_server_json "$1" "$2")"
+  s="$(mgn_server_json "$1" "$2")" || atk_fail "$1" 'MGN source identity selection failed; no operation was authorized'
   [[ -n "$s" ]] || return 1
   mgn_report "$s" && [[ "$(jq -r '[.dataReplicationInfo.replicatedDisks[]?.backloggedStorageBytes // 0] | add // 0' <<< "$s")" == 0 ]]
 }
@@ -355,8 +378,8 @@ const V = {
 local r s sid
 r="$(mgn_region "$id")"
 mgn_load
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 mgn_template "$r"
-s="$(mgn_server_json "$id" "$r")"
 if [[ -z "$s" ]]; then
   if [[ "$MGN_REPLICATION" == agentless ]]; then
     atk_fail "$id" "agentless replication: the source server is not discovered; deploy the AWS MGN vCenter Client (README, step 2) and run prepare again"
@@ -364,7 +387,7 @@ if [[ -z "$s" ]]; then
   mgn_install_agent "$id" "$r"
   if (( ATK_DRY_RUN )); then atk_done "$id" "" "dry run: the agent install and the launch settings were printed"; fi
   atk_wait_until 30 30 mgn_has_server "$id" "$r" || atk_fail "$id" "the agent was installed but the server did not register with AWS Transform MGN within 30 minutes"
-  s="$(mgn_server_json "$id" "$r")"
+  s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 fi
 sid="$(jq -r .sourceServerID <<< "$s")"
 if [[ "$MGN_REPLICATION" == agentless && "$(jq -r '.dataReplicationInfo.dataReplicationState // "NONE"' <<< "$s")" == NONE ]]; then
@@ -378,11 +401,11 @@ atk_done "$id" prepared "" sourceServerId="$sid"
   replicate: code`
 local r s sid
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: run prepare"
 sid="$(jq -r .sourceServerID <<< "$s")"
 atk_wait_until 1440 60 mgn_synced "$id" "$r" || true
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 case "$(jq -r '.dataReplicationInfo.dataReplicationState // ""' <<< "$s")" in
   STALLED|DISCONNECTED)
     mgn_report "$s" || true
@@ -398,7 +421,7 @@ atk_done "$id" replicating "" "$\{MGN_REPORT[@]}"
   test: code`
 local r s sid lc job ip data=() passed=failed
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: run prepare"
 sid="$(jq -r .sourceServerID <<< "$s")"
 lc="$(jq -r .lifeCycle.state <<< "$s")"
@@ -411,7 +434,7 @@ mgn_use_version "$r" "$sid" test
 job="$(atk_run aws mgn start-test --region "$r" --source-server-ids "$sid" --query job.jobID --output text)"
 if (( ATK_DRY_RUN )); then atk_done "$id" testing "dry run: the test launch was printed"; fi
 mgn_wait_job "$r" "$job" test
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 mapfile -t data < <(mgn_instance_data "$r" "$s")
 ip="$(printf '%s\n' "$\{data[@]}" | sed -n 's/^targetIpv4=//p')"
 if [[ -f "$ATK_HOME/ansible/validate.yml" ]]; then
@@ -426,7 +449,7 @@ atk_done "$id" testing "" "$\{data[@]}" validated="$passed"
   'test-cleanup': code`
 local r s sid lc job passed
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: run prepare"
 sid="$(jq -r .sourceServerID <<< "$s")"
 lc="$(jq -r .lifeCycle.state <<< "$s")"
@@ -447,7 +470,7 @@ atk_done "$id" "" "" passed=true
   cutover: code`
 local r s sid lc job data=()
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: run prepare"
 sid="$(jq -r .sourceServerID <<< "$s")"
 lc="$(jq -r .lifeCycle.state <<< "$s")"
@@ -465,7 +488,7 @@ mgn_use_version "$r" "$sid" cutover
 job="$(atk_run aws mgn start-cutover --region "$r" --source-server-ids "$sid" --query job.jobID --output text)"
 if (( ATK_DRY_RUN )); then atk_done "$id" cut-over "dry run: the cutover launch was printed"; fi
 mgn_wait_job "$r" "$job" cutover
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 mapfile -t data < <(mgn_instance_data "$r" "$s")
 atk_ids_put aws-mgn "instance:$\{ATK_NAME[$id]}" "$(printf '%s\n' "$\{data[@]}" | sed -n 's/^instanceId=//p')"
 atk_done "$id" cut-over "" "$\{data[@]}"
@@ -473,7 +496,7 @@ atk_done "$id" cut-over "" "$\{data[@]}"
   commit: code`
 local r s sid lc
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_skip "$id" "not registered (already finalized and archived)"
 sid="$(jq -r .sourceServerID <<< "$s")"
 lc="$(jq -r .lifeCycle.state <<< "$s")"
@@ -487,7 +510,7 @@ atk_done "$id" "" "cutover finalized: replication stopped and the staging resour
   rollback: code`
 local r s sid lc iid kept=true
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: nothing to roll back here; restart the source through its adapter"
 sid="$(jq -r .sourceServerID <<< "$s")"
 lc="$(jq -r .lifeCycle.state <<< "$s")"
@@ -512,7 +535,7 @@ atk_done "$id" "" "the AWS instance is stopped and kept for analysis; replicatio
   finalize: code`
 local r s sid
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_skip "$id" "not registered, or already archived"
 sid="$(jq -r .sourceServerID <<< "$s")"
 if [[ "$(jq -r '.dataReplicationInfo.dataReplicationState // ""' <<< "$s")" != DISCONNECTED ]]; then
@@ -524,7 +547,7 @@ atk_done "$id" "" "disconnected and archived in AWS Transform MGN"
   status: code`
 local r s
 r="$(mgn_region "$id")"
-s="$(mgn_server_json "$id" "$r")"
+s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_skip "$id" "not registered with AWS Transform MGN yet"
 if mgn_report "$s"; then atk_done "$id" in-sync "" inSync=true lifeCycle="$(jq -r .lifeCycle.state <<< "$s")" "$\{MGN_REPORT[@]}"; fi
 atk_done "$id" "" "" inSync=false lifeCycle="$(jq -r .lifeCycle.state <<< "$s")" "$\{MGN_REPORT[@]}"
@@ -661,7 +684,7 @@ Replication mode: **${replication}**${replication === 'agentless' ? ' (vCenter s
 ## Order of operations
 
 1. Apply the AWS stack (\`terraform -chdir=terraform/aws apply\`), with the replication item in it.
-2. ${replication === 'agent' ? 'The controller must reach every source server over SSH or WinRM (the Ansible inventory), and the sources must reach AWS on TCP 443 and the replication servers on TCP 1500.' : 'Agentless: install the AWS MGN vCenter Client on a machine that reaches vCenter (https://docs.aws.amazon.com/mgn/latest/ug/agentless-mgn.html); its servers appear in MGN, and `prepare` tags them and starts replication.'}
+2. ${replication === 'agent' ? 'The controller must reach every source server over SSH or WinRM (the Ansible inventory), and the sources must reach AWS on TCP 443 and the replication servers on TCP 1500.' : 'Agentless: use the approved AWS MGN vCenter Client (https://docs.aws.amazon.com/mgn/latest/ug/agentless-mgn.html). Independently verify the exact source account, region, BIOS identity and source ID, then use an owner-approved process to record unique current-plan atk_item/atk_plan tags. This kit never matches a hostname or automatically tags a discovered source. Missing, duplicate or foreign-plan tags block prepare before shared settings are changed. Tags alone are not BIOS identity verification; retain the reviewed source binding.'}
 3. \`mgn.sh prepare --wave N\`: initializes the service when needed, writes the replication template, ${replication === 'agent' ? 'installs the agent (\`ansible/mgn-agent.yml\`, with 1-hour credentials of the agent-install role in its environment), ' : ''}sets the launch settings, creates the test and cutover launch template versions, and groups the servers into MGN applications and waves.
 4. \`mgn.sh replicate --wave N\` until every server is in sync (\`CONTINUOUS\`, lag within the setting).
 5. \`mgn.sh test\`: makes the test version the launch template's default (MGN launches the default version, not the latest), launches test instances on the test network and validates them.
@@ -690,6 +713,7 @@ Both name landing-zone keys (\`@subnet prod/app/a\`, \`@sg prod/app\`) and \`@ac
 function files(items                         , ctx             )                         {
   const replication = ctx.settings.mgn?.replication ?? 'agent';
   const out                         = {};
+  out[`${DIR}/verify-source-binding.py`]=MGN_BINDING_RUNTIME;
   const servers                              = {};
   const importRows             = [];
   const cmfRows             = [];

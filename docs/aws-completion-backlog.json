@@ -4,9 +4,9 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 262,
-    "locallyVerified": 116,
-    "open": 586,
+    "reviewed": 264,
+    "locallyVerified": 118,
+    "open": 584,
     "integrationOpen": 7
   },
   "actionGroups": {
@@ -45,7 +45,7 @@
       ]
     },
     "qualify-and-complete-existing-resource-forms": {
-      "count": 233,
+      "count": 230,
       "ids": [
         "account-access",
         "agents-for-amazon-bedrock",
@@ -62,7 +62,6 @@
         "amazon-codecatalyst",
         "amazon-codeguru-reviewer",
         "amazon-comprehend",
-        "amazon-connect-contact-lens",
         "amazon-connect-customer",
         "amazon-connect-customer-profiles",
         "amazon-datazone",
@@ -119,7 +118,6 @@
         "amazonapigatewayv2",
         "amazonconnectcampaignservice",
         "amazonconnectcampaignservicev2",
-        "amazonconnectcases",
         "amazonmwaaserverless",
         "appstream-2-0",
         "aws-agent-registry",
@@ -233,7 +231,6 @@
         "cloudwatch-observability-admin-service",
         "cloudwatch-rum",
         "cloudwatch-synthetics",
-        "contact-lens-for-amazon-connect",
         "cost-and-usage-report",
         "documentdb-elastic",
         "dynamodb-accelerator-dax",
@@ -283,7 +280,7 @@
       ]
     },
     "closed-local-review": {
-      "count": 116,
+      "count": 118,
       "ids": [
         "agent-toolkit-for-aws",
         "alexa-for-business",
@@ -336,11 +333,13 @@
         "aws-cloudshell",
         "aws-command-line-interface",
         "aws-console-mobile-application",
+        "aws-control-catalog",
         "aws-countdown",
         "aws-crypto-tools",
         "aws-data-transfer",
         "aws-deep-learning-amis",
         "aws-deep-learning-containers",
+        "aws-directory-service-data",
         "aws-elemental-mediastore",
         "aws-elemental-mediastore-data-plane",
         "aws-govcloud-us",
@@ -404,7 +403,7 @@
       ]
     },
     "qualify-runtime-workflow": {
-      "count": 31,
+      "count": 30,
       "ids": [
         "agents-for-amazon-bedrock-runtime",
         "amazon-augmented-ai-runtime",
@@ -415,7 +414,6 @@
         "amazon-dynamodb-streams",
         "amazon-eks-auth",
         "amazon-forecast-query-service",
-        "amazon-keyspaces-streams",
         "amazon-kinesis-video-signaling-channels",
         "amazon-kinesis-video-streams-archived-media",
         "amazon-kinesis-video-streams-media",
@@ -440,7 +438,7 @@
       ]
     },
     "review-and-implement-unwired-entry": {
-      "count": 142,
+      "count": 140,
       "ids": [
         "alexa-top-sites",
         "alexa-web-information-service",
@@ -484,7 +482,6 @@
         "aws-incident-detection-and-response",
         "aws-iot-expresslink",
         "aws-iot-jobs-data-plane",
-        "aws-license-manager-linux-subscriptions",
         "aws-license-manager-user-subscriptions",
         "aws-local-zones",
         "aws-managed-services",
@@ -499,7 +496,6 @@
         "aws-microservice-extractor-for-net",
         "aws-migration-hub",
         "aws-migration-hub-config",
-        "aws-migration-hub-orchestrator",
         "aws-modular-data-center",
         "aws-network-security-manager",
         "aws-parallelcluster",
@@ -586,18 +582,15 @@
         "vmware-cloud-on-aws"
       ]
     },
-    "finish-reviewed-workflow-variants": {
-      "count": 86,
+    "reconcile-recorded-variant-coverage": {
+      "count": 68,
       "ids": [
         "amazon-api-gateway",
         "amazon-appflow",
-        "amazon-application-recovery-controller-arc",
         "amazon-athena",
-        "amazon-augmented-ai",
         "amazon-aurora",
         "amazon-aurora-dsql",
         "amazon-bedrock",
-        "amazon-chime-sdk",
         "amazon-chime-sdk-meetings",
         "amazon-cloud-directory",
         "amazon-cloudfront",
@@ -607,11 +600,11 @@
         "amazon-cloudwatch-internet-monitor",
         "amazon-cloudwatch-logs",
         "amazon-cloudwatch-network-monitor",
-        "amazon-codeguru",
         "amazon-codeguru-profiler",
         "amazon-cognito",
         "amazon-cognito-identity",
         "amazon-comprehend-medical",
+        "amazon-connect-contact-lens",
         "amazon-data-firehose",
         "amazon-data-lifecycle-manager",
         "amazon-detective",
@@ -629,51 +622,65 @@
         "amazon-eventbridge",
         "amazon-eventbridge-pipes",
         "amazon-eventbridge-scheduler",
-        "amazon-gamelift",
         "amazon-guardduty",
-        "amazon-keyspaces-for-apache-cassandra",
+        "amazon-keyspaces-streams",
         "amazon-machine-learning",
-        "amazon-managed-blockchain-query",
         "amazon-polly",
         "amazon-relational-database-service",
         "amazon-route-53",
+        "amazon-s3-glacier-deep-archive",
         "amazon-simple-notification-service",
         "amazon-simple-queue-service",
         "amazon-simple-storage-service",
         "amazon-virtual-private-cloud",
+        "amazonconnectcases",
         "arc-region-switch",
         "aws-account-management",
         "aws-app-runner",
-        "aws-application-discovery-service",
-        "aws-application-migration-service",
         "aws-arc-zonal-shift",
-        "aws-artifact",
         "aws-backup",
         "aws-certificate-manager",
-        "aws-cloudtrail",
-        "aws-control-catalog",
-        "aws-directory-service-data",
-        "aws-health",
+        "aws-fargate",
         "aws-identity-and-access-management",
         "aws-key-management-service",
         "aws-lambda",
-        "aws-price-list-service",
-        "aws-resource-access-manager",
-        "aws-resource-groups-tagging-api",
-        "aws-route53-recovery-control-config",
         "aws-secrets-manager",
         "aws-security-incident-response",
-        "aws-security-token-service",
-        "aws-service-catalog",
         "aws-step-functions",
         "aws-sustainability",
         "aws-systems-manager",
         "aws-wafv2",
-        "cost-optimization-hub",
+        "contact-lens-for-amazon-connect",
         "elastic-load-balancing",
+        "taxonomy:fsxforwindowsfileserver"
+      ]
+    },
+    "finish-reviewed-workflow-variants": {
+      "count": 24,
+      "ids": [
+        "amazon-application-recovery-controller-arc",
+        "amazon-augmented-ai",
+        "amazon-chime-sdk",
+        "amazon-codeguru",
+        "amazon-gamelift",
+        "amazon-keyspaces-for-apache-cassandra",
+        "amazon-managed-blockchain-query",
+        "aws-application-discovery-service",
+        "aws-application-migration-service",
+        "aws-artifact",
+        "aws-cloudtrail",
+        "aws-health",
+        "aws-license-manager-linux-subscriptions",
+        "aws-migration-hub-orchestrator",
+        "aws-price-list-service",
+        "aws-resource-access-manager",
+        "aws-resource-groups-tagging-api",
+        "aws-route53-recovery-control-config",
+        "aws-security-token-service",
+        "aws-service-catalog",
+        "cost-optimization-hub",
         "service-quotas",
         "tag-editor",
-        "taxonomy:fsxforwindowsfileserver",
         "taxonomy:resourcegroupstageditor"
       ]
     },
@@ -744,13 +751,6 @@
         "taxonomy:systemsmanagerparameterstore",
         "taxonomy:systemsmanagersessionmanager"
       ]
-    },
-    "qualify-reference-route": {
-      "count": 2,
-      "ids": [
-        "amazon-s3-glacier-deep-archive",
-        "aws-fargate"
-      ]
     }
   },
   "sourceImplementationsToReview": [],
@@ -758,49 +758,77 @@
     {
       "id": "inventory-once-and-units",
       "state": "locally-verified",
-      "evidence": "Locally verified November29,2026: docs/inventory-tco-reconciliation.md; production importer and independent openpyxl source extraction agree on 12 exact aggregate comparisons for supplied workbook SHA256 2a28dd7df0335bb4a614526e1b9f7590b4c6c9ca9a7780634787efbb3296b9c4. 172 tests/38 suites pass including scoped VM identity/RDM once/MiB-GiB/decimal-binary units; complete cost-page actual Chrome test tools/check-estate-tco-sizing.mjs passes two-snapshot rejection before reading, repeated single import replacement, scope changes and preserved rates/vendor overrides. No cloud calls/source workbook edits/uploads. Other seven integration gates remain separate and open."
+      "evidence": "Locally verified November29,2026: docs/inventory-tco-reconciliation.md; production importer and independent openpyxl source extraction agree on 12 exact aggregate comparisons for supplied workbook SHA256 2a28dd7df0335bb4a614526e1b9f7590b4c6c9ca9a7780634787efbb3296b9c4. 172 tests/38 suites pass including scoped VM identity/RDM once/MiB-GiB/decimal-binary units; complete cost-page actual Chrome test tools/check-estate-tco-sizing.mjs passes two-snapshot rejection before reading, repeated single import replacement, scope changes and preserved rates/vendor overrides. No cloud calls/source workbook edits/uploads. Other seven integration gates remain separate and open.",
+      "open": []
     },
     {
       "id": "inventory-to-sizing",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ]
     },
     {
       "id": "region-and-platform-routing",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence"
+      ]
     },
     {
       "id": "onprem-destination-tco",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ]
     },
     {
       "id": "waves-and-dependencies",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ]
     },
     {
       "id": "plan-procedures-code-report",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ]
     },
     {
       "id": "classification-and-authorization",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence",
+        "explicit-remaining-requirements"
+      ]
     },
     {
       "id": "module-isolation-and-navigation",
       "state": "open",
-      "evidence": null
+      "evidence": null,
+      "open": [
+        "integration-evidence"
+      ]
     }
   ],
   "completionCriteria": [
     "Every frozen catalog entry has a reviewed applicable disposition.",
     "Every deployable/runtime service has an explicit relevant variant list and all required local evidence.",
+    "Explicit remaining requirements in either review or progress records must be resolved; coverage prose cannot override them.",
     "Aliases inherit only their actual canonical implementation and remain open while it is open.",
-    "All eight integration gates have specific evidence.",
+    "All eight integration gates have specific evidence and no explicit unfinished requirements.",
     "The platform-delivery check passes without narrowing the frozen scope."
   ],
   "sourceImplementationsConsumedByWrappers": [
@@ -1042,7 +1070,7 @@
       "id": "amazon-api-gateway",
       "name": "Amazon API Gateway",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1076,7 +1104,7 @@
       "id": "amazon-appflow",
       "name": "Amazon AppFlow",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1185,7 +1213,7 @@
       "id": "amazon-athena",
       "name": "Amazon Athena",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1300,7 +1328,7 @@
       "id": "amazon-aurora",
       "name": "Amazon Aurora",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1329,7 +1357,7 @@
       "id": "amazon-aurora-dsql",
       "name": "Amazon Aurora DSQL",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1359,7 +1387,7 @@
       "id": "amazon-bedrock",
       "name": "Amazon Bedrock",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1821,7 +1849,7 @@
       "id": "amazon-chime-sdk-meetings",
       "name": "Amazon Chime SDK Meetings",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -1971,7 +1999,7 @@
       "id": "amazon-cloud-directory",
       "name": "Amazon Cloud Directory",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2005,7 +2033,7 @@
       "id": "amazon-cloudfront",
       "name": "Amazon CloudFront",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2035,7 +2063,7 @@
       "id": "amazon-cloudfront-keyvaluestore",
       "name": "Amazon CloudFront KeyValueStore",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2108,7 +2136,7 @@
       "id": "amazon-cloudwatch",
       "name": "Amazon CloudWatch",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2138,7 +2166,7 @@
       "id": "amazon-cloudwatch-application-insights",
       "name": "Amazon CloudWatch Application Insights",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2189,7 +2217,7 @@
       "id": "amazon-cloudwatch-internet-monitor",
       "name": "Amazon CloudWatch Internet Monitor",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2218,7 +2246,7 @@
       "id": "amazon-cloudwatch-logs",
       "name": "Amazon CloudWatch Logs",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2247,7 +2275,7 @@
       "id": "amazon-cloudwatch-network-monitor",
       "name": "Amazon CloudWatch Network Monitor",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2338,7 +2366,7 @@
       "id": "amazon-codeguru-profiler",
       "name": "Amazon CodeGuru Profiler",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2429,7 +2457,7 @@
       "id": "amazon-cognito",
       "name": "Amazon Cognito",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2463,7 +2491,7 @@
       "id": "amazon-cognito-identity",
       "name": "Amazon Cognito Identity",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2575,7 +2603,7 @@
       "id": "amazon-comprehend-medical",
       "name": "Amazon Comprehend Medical",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2604,7 +2632,7 @@
       "id": "amazon-connect-contact-lens",
       "name": "Amazon Connect Contact Lens",
       "domain": "other-catalog-services",
-      "action": "qualify-and-complete-existing-resource-forms",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "native-resource-forms",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2803,7 +2831,7 @@
       "id": "amazon-data-firehose",
       "name": "Amazon Data Firehose",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2832,7 +2860,7 @@
       "id": "amazon-data-lifecycle-manager",
       "name": "Amazon Data Lifecycle Manager",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2905,7 +2933,7 @@
       "id": "amazon-detective",
       "name": "Amazon Detective",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -2978,7 +3006,7 @@
       "id": "amazon-documentdb-with-mongodb-compatibility",
       "name": "Amazon DocumentDB (with MongoDB compatibility)",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3007,7 +3035,7 @@
       "id": "amazon-dynamodb",
       "name": "Amazon DynamoDB",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3058,7 +3086,7 @@
       "id": "amazon-ec2-auto-scaling",
       "name": "Amazon EC2 Auto Scaling",
       "domain": "compute",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3151,7 +3179,7 @@
       "id": "amazon-elastic-block-store",
       "name": "Amazon Elastic Block Store",
       "domain": "storage",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3184,7 +3212,7 @@
       "id": "amazon-elastic-compute-cloud",
       "name": "Amazon EC2 — Elastic Compute Cloud",
       "domain": "compute",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3221,7 +3249,7 @@
       "id": "amazon-elastic-container-registry",
       "name": "Amazon Elastic Container Registry",
       "domain": "compute",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3272,7 +3300,7 @@
       "id": "amazon-elastic-container-service",
       "name": "Amazon Elastic Container Service",
       "domain": "compute",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3315,7 +3343,7 @@
       "id": "amazon-elastic-file-system",
       "name": "Amazon Elastic File System",
       "domain": "storage",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3364,7 +3392,7 @@
       "id": "amazon-elastic-kubernetes-service",
       "name": "Amazon Elastic Kubernetes Service",
       "domain": "compute",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3460,7 +3488,7 @@
       "id": "amazon-elasticache",
       "name": "Amazon ElastiCache",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3491,7 +3519,7 @@
       "id": "amazon-emr",
       "name": "Amazon EMR",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3542,7 +3570,7 @@
       "id": "amazon-eventbridge",
       "name": "Amazon EventBridge",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3571,7 +3599,7 @@
       "id": "amazon-eventbridge-pipes",
       "name": "Amazon EventBridge Pipes",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3600,7 +3628,7 @@
       "id": "amazon-eventbridge-scheduler",
       "name": "Amazon EventBridge Scheduler",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3930,7 +3958,7 @@
       "id": "amazon-guardduty",
       "name": "Amazon GuardDuty",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -4184,7 +4212,7 @@
       "id": "amazon-keyspaces-streams",
       "name": "Amazon Keyspaces Streams",
       "domain": "database",
-      "action": "qualify-runtime-workflow",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "runtime-route",
       "reviewDisposition": "runtime-api",
       "state": "open",
@@ -4711,7 +4739,7 @@
       "id": "amazon-machine-learning",
       "name": "Amazon Machine Learning",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -5395,6 +5423,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial correct API/native namespace routing and two locally qualified configuration structures; remaining service and migration workflows open.",
@@ -5422,6 +5451,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial correct API/native namespace routing and two locally qualified configuration structures; remaining service and migration workflows open.",
@@ -5432,7 +5462,7 @@
       "id": "amazon-polly",
       "name": "Amazon Polly",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -5524,6 +5554,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial exact shared API/native routing and one locally qualified Assistant foundation; functional AI-agent and migration workflows remain open.",
@@ -5732,7 +5763,7 @@
       "id": "amazon-relational-database-service",
       "name": "Amazon RDS — Relational Database Service",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -5767,7 +5798,7 @@
       "id": "amazon-route-53",
       "name": "Amazon Route 53",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -5886,7 +5917,7 @@
       "id": "amazon-s3-glacier-deep-archive",
       "name": "Amazon S3 Glacier Deep Archive",
       "domain": "storage",
-      "action": "qualify-reference-route",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "reference-route",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -6201,7 +6232,7 @@
       "id": "amazon-simple-notification-service",
       "name": "Amazon Simple Notification Service",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -6230,7 +6261,7 @@
       "id": "amazon-simple-queue-service",
       "name": "Amazon Simple Queue Service",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -6259,7 +6290,7 @@
       "id": "amazon-simple-storage-service",
       "name": "Amazon S3 — Simple Storage Service",
       "domain": "storage",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -6555,7 +6586,7 @@
       "id": "amazon-virtual-private-cloud",
       "name": "Amazon VPC — Virtual Private Cloud",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -6967,7 +6998,7 @@
       "id": "amazonconnectcases",
       "name": "AmazonConnectCases",
       "domain": "other-catalog-services",
-      "action": "qualify-and-complete-existing-resource-forms",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "native-resource-forms",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -7104,7 +7135,7 @@
       "id": "arc-region-switch",
       "name": "ARC - Region switch",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -7157,7 +7188,7 @@
       "id": "aws-account-management",
       "name": "AWS Account Management",
       "domain": "cost-governance",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -7371,7 +7402,7 @@
       "id": "aws-app-runner",
       "name": "AWS App Runner",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -7551,6 +7582,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Existing-account aggregate summary reader locally qualified in twoUS home regions. Full discovery setup, collector/agent deployment, detailed inventory/dependency import/export, migration and other regional/operational variants remain open.",
@@ -7569,7 +7601,8 @@
       "availability": null,
       "dedicatedBuilds": [
         "aws_service_mgn_pilot",
-        "aws_service_mgn_cutover"
+        "aws_service_mgn_cutover",
+        "aws_service_mgn_bootstrap"
       ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
@@ -7578,12 +7611,21 @@
         {
           "id": "existing-agent-based-private-single-source-pilot-cutover-and-explicit-decision",
           "missingEvidence": []
+        },
+        {
+          "id": "owner-run-vmware-windows-linux-enrollment-private-replication-bootstrap",
+          "missingEvidence": []
+        },
+        {
+          "id": "recorded-bootstrap-handoff-current-smbios-sourceuid-plan-wave-linkage",
+          "missingEvidence": []
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
-      "rationale": "Existing agent-based one-source stopped pilot and separate production cutover/target/explicit decision helpers implemented and locally qualified. Full enrollment/replication bootstrap, additional network/key/OS/agentless/bulk/post-launch/operational variants and live verification remain open.",
+      "rationale": "Existing one-source pilot/cutover/target/decision workflow and separate guarded Windows/Linux VMware enrollment/private-replication bootstrap are locally qualified within their explicit scopes. Full service, source-to-plan/wave integration, other offered native forms and operational/government/shared-storage acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7613,7 +7655,7 @@
       "id": "aws-arc-zonal-shift",
       "name": "AWS ARC - Zonal Shift",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -7670,6 +7712,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial Artifact metadata/catalog, exact-version terms and reviewed PDF retrieval, plus bounded read-only customer-agreement visibility implemented. Remaining partition/regional requirements require separate qualification; no automatic account/org agreement mutation.",
@@ -7746,7 +7789,7 @@
       "id": "aws-backup",
       "name": "AWS Backup",
       "domain": "storage",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -8041,7 +8084,7 @@
       "id": "aws-certificate-manager",
       "name": "AWS Certificate Manager",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -8727,10 +8770,10 @@
       "id": "aws-control-catalog",
       "name": "AWS Control Catalog",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -8743,12 +8786,18 @@
         {
           "id": "commercial-us-east-1-six-catalog-read-operations-and-supported-filters",
           "missingEvidence": []
+        },
+        {
+          "id": "govcloud-two-region-six-read-operations-partition-bound-published-service-endpoints",
+          "missingEvidence": []
+        },
+        {
+          "id": "commercial-us-east-1-published-fips-server-endpoint-profile",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Actual read-only Control Catalog discovery, filters, mappings and exact details implemented for six public SDK operations. No control enablement, workload assessment or authorization. Regional/partition qualification remains separate.",
+      "openGates": [],
+      "rationale": "Six read-only catalog operations support standard or published FIPS server endpoints in commercial us-east-1, and the two published GovCloud service endpoint paths. Finite coverage and broader government/project acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9178,10 +9227,10 @@
       "id": "aws-directory-service-data",
       "name": "AWS Directory Service Data",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -9194,12 +9243,14 @@
         {
           "id": "four-us-commercial-regions-owned-primary-enabled-microsoftad-four-local-realm-reads",
           "missingEvidence": []
+        },
+        {
+          "id": "four-us-commercial-published-fips-server-endpoint-profile",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Actual read-only inventory of existing eligible owned Managed Microsoft AD users, groups and local-realm membership implemented. It does not create/enable/modify directory identities or perform identity migration. Other directory/realm/partition variants remain separate.",
+      "openGates": [],
+      "rationale": "Owned Active non-hybrid Microsoft AD local-realm reads now support standard or published FIPS server endpoints in four US commercial regions. GovCloud Data API is vendor-unavailable. Finite coverage and separate government/project acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9669,7 +9720,7 @@
       "id": "aws-fargate",
       "name": "AWS Fargate",
       "domain": "compute",
-      "action": "qualify-reference-route",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "reference-route",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -10041,7 +10092,7 @@
       "id": "aws-identity-and-access-management",
       "name": "AWS Identity and Access Management",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -10347,6 +10398,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial native product routing and focused export qualification; broader implementation/semantic/native-service coverage remains open.",
@@ -10378,6 +10430,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial guided explicit-Thing snapshot Job plus native Job/JobTemplate routing locally qualified. Broader Device Management, device-agent/artifact permissions, real device execution/recovery and other job variants remain open.",
@@ -10626,7 +10679,7 @@
       "id": "aws-key-management-service",
       "name": "AWS Key Management Service",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -10677,7 +10730,7 @@
       "id": "aws-lambda",
       "name": "AWS Lambda",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -10775,21 +10828,29 @@
       "id": "aws-license-manager-linux-subscriptions",
       "name": "AWS License Manager Linux Subscriptions",
       "domain": "cost-governance",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_linux_subscriptions_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "existing-single-account-selected-instance-discovery-read",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
+      ],
+      "rationale": "Partial existing single-account selected-instance discovery report locally qualified; licensing, operational and full migration workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11147,21 +11208,29 @@
       "id": "aws-migration-hub-orchestrator",
       "name": "AWS Migration Hub Orchestrator",
       "domain": "migration-operations",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": "existing-customers-only",
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_orchestrator_inspect"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "existing-exact-workflow-template-bounded-read-only-two-us-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
+      ],
+      "rationale": "Existing exact workflow/template read-only review subset locally qualified. Workflow creation, plugin/environment setup and template-specific migration execution/recovery remain separate unqualified operations; no whole-service closure.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11186,6 +11255,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial exact native routing and representative local semantic/export qualification only; broader implementation and operational/migration coverage remains open.",
@@ -11540,9 +11610,7 @@
         },
         {
           "id": "regional-gp3-three-monthly-components-four-us-regions",
-          "missingEvidence": [
-            "code-export"
-          ]
+          "missingEvidence": []
         },
         {
           "id": "reviewed-regional-multi-type-linux-ondemand-compute-portfolio",
@@ -11563,11 +11631,27 @@
         {
           "id": "manual-reviewed-os-instance-group-ui-editor",
           "missingEvidence": []
+        },
+        {
+          "id": "scoped-rvtools-identity-one-vm-one-ec2-reviewed-assignment",
+          "missingEvidence": []
+        },
+        {
+          "id": "exact-current-scope-portable-assignment-restore",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-inventory-uid-to-wave-compute-evidence",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-aws-target-design-matched-wave-pricing",
+          "missingEvidence": []
         }
       ],
       "openGates": [
-        "variant-coverage-review",
-        "regional-gp3-three-monthly-components-four-us-regions:code-export"
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
       ],
       "rationale": "Bundled Linux and Windows Server license-included EC2 On-Demand readers, explicit reviewed mixed-OS regional groups, and single-AZ gp3 readers support local imports into the independent TCO calculator. Automatic full-estate OS/licensing qualification, other distributions/purchase models and live invoice validation remain open; no guaranteed savings.",
       "effortEstimate": null,
@@ -12249,7 +12333,7 @@
       "id": "aws-secrets-manager",
       "name": "AWS Secrets Manager",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -12324,7 +12408,7 @@
       "id": "aws-security-incident-response",
       "name": "AWS Security Incident Response",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -12372,6 +12456,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial identity-only runtime read and explicit separate configuration prerequisites; credential issuance, authorization and broader integration workflows remain open.",
@@ -12782,7 +12867,7 @@
       "id": "aws-step-functions",
       "name": "AWS Step Functions",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -13005,7 +13090,7 @@
       "id": "aws-sustainability",
       "name": "AWS Sustainability",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -13034,7 +13119,7 @@
       "id": "aws-systems-manager",
       "name": "AWS Systems Manager",
       "domain": "migration-operations",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -13085,6 +13170,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial exact native routing and representative local semantic/export qualification only; broader implementation and operational/migration coverage remains open.",
@@ -13340,13 +13426,15 @@
       "availability": null,
       "dedicatedBuilds": [
         "aws_service_mgn_pilot",
-        "aws_service_mgn_cutover"
+        "aws_service_mgn_cutover",
+        "aws_service_mgn_bootstrap"
       ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 3,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "canonical-service-open-or-alias-cycle"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
@@ -13555,7 +13643,7 @@
       "id": "aws-wafv2",
       "name": "AWS WAFV2",
       "domain": "identity-security",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -14044,7 +14132,7 @@
       "id": "contact-lens-for-amazon-connect",
       "name": "Contact Lens for Amazon Connect",
       "domain": "other-catalog-services",
-      "action": "qualify-and-complete-existing-resource-forms",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "native-resource-forms",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -14235,7 +14323,7 @@
       "id": "elastic-load-balancing",
       "name": "Elastic Load Balancing",
       "domain": "network",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -15046,6 +15134,7 @@
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Partial exact shared API/native routing and one locally qualified Assistant foundation; functional AI-agent and migration workflows remain open.",
@@ -16187,7 +16276,7 @@
       "id": "taxonomy:fsxforwindowsfileserver",
       "name": "Amazon FSx for Windows File Server",
       "domain": "storage",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "reconcile-recorded-variant-coverage",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",

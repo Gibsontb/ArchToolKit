@@ -41,6 +41,7 @@ import { defaultRaci, raciCsv, raciMarkdown, raciRoleLabel } from './raci.ts';
 import { estimateLabel, exitedRunRate, rateCardCsv } from './ratecard.ts';
 import { fileSlug, signOffFiles } from './signoffs.ts';
 import { DR_PATTERNS } from '../controls.ts';
+import{reportPricingEvidenceFiles,type ReportPricingEvidence}from'./pricing-evidence-files.ts';
 
 export const DOC_MIME = 'application/msword';
 export const DOC_NOTE = 'Word opens this file: it is HTML saved as .doc, not a true .docx.';
@@ -577,7 +578,7 @@ function controlsMap(plan: Plan): string {
  * trail, the asset register with sanitisation certificate ids — plus the RACI,
  * the licence ledger and the controls map. Zipped at the plan's savedAt.
  */
-export async function evidencePack(ctx: ReportContext): Promise<{ bytes: Uint8Array; files: Record<string, string> }> {
+export async function evidencePack(ctx: ReportContext,pricing?:ReportPricingEvidence): Promise<{ bytes: Uint8Array; files: Record<string, string> }> {
   const { plan } = ctx;
   const t = ctx.tracker;
   const raci = raciOf(ctx);
@@ -607,6 +608,7 @@ export async function evidencePack(ctx: ReportContext): Promise<{ bytes: Uint8Ar
   put('governance/raci.csv', raciCsv(raci));
   if (ctx.ratecard) put('governance/ratecard.csv', rateCardCsv(ctx.ratecard));
   put('controls.md', controlsMap(plan));
+  for(const[path,text]of Object.entries(reportPricingEvidenceFiles(pricing,Object.keys(files))))put(path,text);
   const index = [
     `# Evidence pack: ${plan.name}`, '', `Plan saved ${plan.savedAt.slice(0, 10)}. Report date ${reportDate(ctx)}.`, '',
     ...Object.keys(files).sort().map((p) => `- ${p}`), '',

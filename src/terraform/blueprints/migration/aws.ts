@@ -59,6 +59,8 @@ import {
   parseLandingZone,
   parseSites,
   parseVms,
+  parseGrid,
+  VM_COLUMN_NAMES,
   q,
   res,
   reworkFoundation,
@@ -759,7 +761,16 @@ function awsCompute(): Blueprint {
     build: (values: BlueprintValues) => {
       const findings: Finding[] = [];
       const lz = lzRef(values);
-      const vms = parseVms(valueOf(values, 'vms'), 'gp3', findings, valueOf(values, 'plan_id'));
+      const vmText = valueOf(values, 'vms'), names = new Set<string>();
+      for (const row of parseGrid(vmText, VM_COLUMN_NAMES)) {
+        const name = row.Name ?? '';
+        if (name && names.has(name)) {
+          findings.push(error('tf.mig.aws-duplicate-vm-name', `Multiple AWS targets are named ${name}. VM export is blocked to prevent omitting a source. Assign distinct target names or reconcile stable deployment keys before exporting.`, { path: 'vms' }));
+        }
+        names.add(name);
+      }
+      if (findings.some(finding => finding.severity === 'error')) return { files: {} as Record<string, string>, findings };
+      const vms = parseVms(vmText, 'gp3', findings, valueOf(values, 'plan_id'));
       const sshVar = ident(valueOf(values, 'ssh_public_key_var', 'ssh_public_key'));
       const { blocks: imageBlocks, exprFor } = awsImageData(vms);
       const hostKey = (vm: VmSpec) => (vm.licence === 'dedicated-host' && vm.method === 'rebuild' ? `${familyOfSize(vm.size)}-${vm.zone}` : '');

@@ -1,0 +1,69 @@
+{
+  "asOf": "2026-12-05",
+  "purpose": "Primary-source applicability assessment. This does not close reviews, prove live access, establish authorization, or expand approved data boundaries.",
+  "qualificationAlreadyReused": "Fifteen commercial reader ZIPs matched source at the December 4 reconciliation. Subsequent Control Catalog GovCloud and Directory Data FIPS/hybrid-guard deltas intentionally change their programs and guides; historical hash proof is not relabeled current byte identity. Artifact remains unchanged. No old SDK/browser matrices were rerun for these deltas.",
+  "services": [
+    {
+      "id": "aws-directory-service-data",
+      "govCloud": {
+        "status": "VENDOR_DOCUMENTED_UNAVAILABLE",
+        "regions": ["us-gov-east-1", "us-gov-west-1"],
+        "finding": "The GovCloud Directory Service guide explicitly excludes the Directory Service Data API. Directory Service endpoints and supported Managed Microsoft AD are separate capabilities; they do not establish ds-data availability.",
+        "source": "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-ds.html",
+        "requiredAction": "Keep GovCloud rejected by this ds-data reader. Explain the service-specific restriction without disabling ordinary GovCloud Directory Service provisioning or approved AD administration."
+      },
+      "commercialFips": {
+        "status": "VENDOR_DOCUMENTED_ENDPOINT_PROFILE_LOCALLY_QUALIFIED",
+        "regions": ["us-east-1", "us-east-2", "us-west-1", "us-west-2"],
+        "finding": "The Directory Service Data endpoint table lists ds-data-fips endpoints in the four US commercial regions. The reader now offers an explicit FIPS_ENDPOINTS profile while preserving the legacy STANDARD default.",
+        "source": "https://docs.aws.amazon.com/general/latest/gr/ds_region.html",
+        "requiredAction": "Retain exact owner, primary-region, Enabled data-access and local-realm guards. Validate operator cryptographic-module and authorization requirements independently; local endpoint-profile proof does not grant either.",
+        "localImplementation": {"focusedUnits": 3, "sdkScenarios": 35, "actualModeledCalls": 89, "sdkVersion": "1.44.12", "sdkEvidence": ".work/tmp/directory-data-fips-sdk-zGExRJ/report.json", "sourceExactExport": ".work/tmp/sdk-service-browser-qQeejZ/report.json", "buildModules": 1083, "legacyStandardConfigPreserved": true, "hybridSettingsRejectedBeforeDataAccess": true, "old35ScenarioMatrixRerun": false, "sdkFipsFlag": false, "operatorCryptoValidationProven": false, "liveAccessProven": false}
+      }
+    },
+    {
+      "id": "aws-control-catalog",
+      "govCloud": {
+        "status": "VENDOR_DOCUMENTED_SUPPORTED_PATH_LOCALLY_QUALIFIED",
+        "regions": ["us-gov-east-1", "us-gov-west-1"],
+        "endpoints": ["https://controlcatalog.us-gov-east-1.amazonaws.com", "https://controlcatalog.us-gov-west-1.amazonaws.com"],
+        "finding": "The service endpoint reference lists both GovCloud endpoints. AWS also announces catalog mappings and programmatic discovery in GovCloud. The formerly commercial-only reader now includes the locally qualified GovCloud delta recorded below.",
+        "sources": ["https://docs.aws.amazon.com/general/latest/gr/controlcatalog.html", "https://aws.amazon.com/about-aws/whats-new/2025/06/aws-control-tower-new-compliance-frameworks/", "https://aws.amazon.com/about-aws/whats-new/2025/11/aws-control-tower-new-compliance-frameworks-additional-aws-config-rules/"],
+        "requiredAction": "Qualify both GovCloud API regions with exact aws-us-gov caller/catalog/Control Tower ARN validation, matching regional STS, unchanged read-only operations, bounded pagination and retention controls. Reject cross-partition requests and returned catalog identities.",
+        "localImplementation": {"sourceReady": true, "focusedUnits": 3, "sdkScenarios": 36, "actualModeledCalls": 52, "sdkVersion": "1.44.12", "evidence": ".work/tmp/controlcatalog-gov-sdk-i6jCz6/report.json", "browserExport": ".work/tmp/sdk-service-browser-aCZ2wm/report.json", "sourceExactExports": 1, "buildModules": 1081, "liveAccessProven": false}
+      },
+      "fips": {
+        "status": "GOV_AND_US1_PUBLISHED_SERVER_ENDPOINT_PROFILES_LOCALLY_QUALIFIED",
+        "finding": "AWS's FIPS endpoint table lists the ordinary controlcatalog GovCloud hostnames, under the current AWS Central Governance Controls Platform service label. Do not invent a -fips GovCloud hostname. The four US commercial regions instead have explicitly listed controlcatalog-fips endpoints.",
+        "source": "https://aws.amazon.com/compliance/fips/",
+        "requiredAction": "Pin the exact published endpoint and label endpoint qualification separately from client-side validated crypto, workload authorization or control enforcement. Do not infer validation from a flag or hostname suffix alone.",
+        "commercialProfileScope": "Only the currently offered commercial us-east-1 API region, using sts-fips.us-east-1.amazonaws.com and controlcatalog-fips.us-east-1.amazonaws.com. No additional Control Catalog API regions are added by this profile.",
+        "commercialProfileImplementation": {"focusedUnits": 4, "sdkScenarios": 20, "actualModeledCalls": 21, "sdkEvidence": ".work/tmp/controlcatalog-fips-sdk-absJmQ/report.json", "legacyStandardConfigPreserved": true, "govNormalEndpointsPreserved": true, "sourceExactExport": ".work/tmp/sdk-service-browser-ETpMFg/report.json", "buildModules": 1084, "oldCommercialAndGovMatricesRerun": false, "operatorCryptoValidationProven": false, "liveAccessProven": false}
+      },
+      "arnSource": "https://docs.aws.amazon.com/service-authorization/latest/reference/list_controlcatalog.html"
+    },
+    {
+      "id": "aws-artifact",
+      "govCloud": {
+        "status": "SERVICE_AND_REPORT_API_SUPPORTED_EXACT_ENDPOINT_QUALIFICATION_UNRESOLVED",
+        "finding": "AWS explicitly offers Artifact in GovCloud, and its GovCloud IAM examples include ListReports, GetReportMetadata, GetTermForReport, GetReport and ListReportVersions. Current commercial-only code cannot be declared complete for this offering.",
+        "sources": ["https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-artifact.html", "https://docs.aws.amazon.com/artifact/latest/ug/example-govcloud-iam-policies.html", "https://docs.aws.amazon.com/artifact/latest/ug/doc-history.html"],
+        "unresolved": "An independently service-owned exact API endpoint/signing-region and FIPS endpoint statement was not established by the inspected primary pages. The GovCloud Artifact page contains unrelated function/runtime/DLQ export-field text, so that list is not reliable Artifact-specific handling guidance.",
+        "requiredAction": "Resolve the actual report API endpoint/signing-region and supported GovCloud operation/term/download path before implementing it. Keep the pending GovCloud requirement open; do not mark the service unavailable or redirect GovCloud credentials/data to commercial us-east-1."
+      },
+      "separateEvidence": {
+        "source": "https://docs.aws.amazon.com/artifact/latest/ug/using-service-linked-roles.html",
+        "meaning": "The service-linked-role table describes organization agreement integration. It is not an API endpoint or FIPS availability table. Likewise, permitted S3 presigned-document host/signing regions do not determine the Artifact control-plane endpoint."
+      },
+      "fips": {
+        "status": "UNRESOLVED_NO_SERVICE_SPECIFIC_TABLE_ENTRY_FOUND",
+        "source": "https://aws.amazon.com/compliance/fips/",
+        "requiredAction": "Do not label an Artifact path FIPS-qualified from generic partition defaults or endpoint-rule synthesis. Preserve separate control-plane, downloaded-document TLS and local crypto/retention requirements."
+      }
+    }
+  ],
+  "boundary": "FIPS endpoint publication is not a client cryptographic-module certificate, FedRAMP/DoD authorization, internal State APL decision, ATO, classified-data approval or migration readiness. Existing agency/data-owner/transfer/retention gates remain required.",
+  "noLiveCalls": true,
+  "reviewsChanged": true,
+  "reviewUpdateScope": "One partial Control Catalog GovCloud variant, one partial Directory Data FIPS variant and one partial commercial US1 Control Catalog FIPS variant recorded; no reader, platform or project closure."
+}

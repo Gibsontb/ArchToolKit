@@ -1,0 +1,1 @@
+[{"id":"directory-fips-read","service":"aws-directory-service-data","blueprint":"aws_service_directory_data_read","pageRegion":"us-west-2","values":{"aws_region":"us-east-1","endpoint_profile":"FIPS_ENDPOINTS","account":"123456789012","directory":"d-0123456789","operation":"USERS","pages":2,"approved":"true"},"invalid":{"field":"approved","value":"false"}}]

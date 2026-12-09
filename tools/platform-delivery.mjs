@@ -15,6 +15,16 @@ export const INTEGRATIONS=['inventory-once-and-units','inventory-to-sizing','reg
 const dispositions=['workflow','runtime-api','alias','retired','not-deployable'];
 const readJson=path=>JSON.parse(readFileSync(path,'utf8'));
 const unique=values=>[...new Set(values)].sort();
+/** Merge both records; an empty review list cannot hide unfinished progress work. */
+export function remainingRequirements(...values){
+ const items=[];let invalid=false;
+ for(const value of values){
+  if(value===undefined)continue;
+  if(!Array.isArray(value)){invalid=true;continue;}
+  for(const item of value){if(typeof item!=='string'||!item.trim()){invalid=true;continue;}items.push(item.trim());}
+ }
+ return {items:[...new Set(items)],invalid};
+}
 export const wiringDigest=row=>createHash('sha256').update(JSON.stringify(row)).digest('hex');
 export function snapshot(platform,rows){
  return {platform,services:rows.map(row=>({id:row.id,name:row.name,category:row.category,
@@ -39,6 +49,9 @@ export function deliveryStatus(scope,current,reviews={}){
   if(!observed)open.push('catalog-entry-missing');
   else if(JSON.stringify(row)!==JSON.stringify(observed)&&review?.reviewedWiring!==wiringDigest(observed))open.push('catalog-wiring-changed-review-required');
   if(!review||!dispositions.includes(review.disposition)||!evidence(review.rationale))open.push('disposition-review');
+  const requirements=remainingRequirements(review?.remainingWork,reviews.serviceProgress?.[row.id]?.remainingWork);
+  if(requirements.invalid)open.push('invalid-remaining-requirements');
+  if(requirements.items.length)open.push('explicit-remaining-requirements');
   const variants=review?.variants??[];
   if(review?.disposition==='alias'){
    if(review.aliasOf===row.id||!scopeById.has(review.aliasOf))open.push('valid-canonical-service');
@@ -70,7 +83,13 @@ export function deliveryStatus(scope,current,reviews={}){
  for(const item of items)if(item.disposition==='alias'&&!canonicalClosed(item)){
   item.open.push('canonical-service-open-or-alias-cycle');item.state='open';
  }
- const integration=INTEGRATIONS.map(id=>({id,state:evidence(reviews.integrations?.[id])?'locally-verified':'open',evidence:reviews.integrations?.[id]??null}));
+ const integration=INTEGRATIONS.map(id=>{
+  const requirements=remainingRequirements(reviews.integrationProgress?.[id]?.remainingWork),open=[];
+  if(!evidence(reviews.integrations?.[id]))open.push('integration-evidence');
+  if(requirements.invalid)open.push('invalid-remaining-requirements');
+  if(requirements.items.length)open.push('explicit-remaining-requirements');
+  return {id,state:open.length?'open':'locally-verified',evidence:reviews.integrations?.[id]??null,open};
+ });
  const counts={catalogEntries:items.length,reviewed:items.filter(i=>i.disposition!=='unreviewed').length,locallyVerified:items.filter(i=>i.state==='locally-verified').length,open:items.filter(i=>i.state==='open').length,integrationOpen:integration.filter(i=>i.state==='open').length};
  return {platform:scope.platform,meaning:'Explicit review evidence, not a live deployment or authorization claim. Wiring and passing unrelated tests cannot close service or variant gates.',softwareComplete:!errors.length&&!counts.open&&!counts.integrationOpen,liveDeployment:'not-run-or-not-recorded',counts,scopeErrors:errors,services:items,integration};
 }

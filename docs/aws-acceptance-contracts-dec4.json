@@ -1,0 +1,3184 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-04",
+  "purpose": "Finite acceptance proposal for five existing AWS entries; does not alter frozen702scope, service reviews, criteria or status.",
+  "frozenScopeEntries": 702,
+  "source": "Current local source and recorded reviews. No live calls, deployments or new test matrices.",
+  "requiredPlatformAndProjectGaps": {
+    "integrationGates": [
+      {
+        "id": "inventory-once-and-units",
+        "state": "locally-verified"
+      },
+      {
+        "id": "inventory-to-sizing",
+        "state": "open"
+      },
+      {
+        "id": "region-and-platform-routing",
+        "state": "open"
+      },
+      {
+        "id": "onprem-destination-tco",
+        "state": "open"
+      },
+      {
+        "id": "waves-and-dependencies",
+        "state": "open"
+      },
+      {
+        "id": "plan-procedures-code-report",
+        "state": "open"
+      },
+      {
+        "id": "classification-and-authorization",
+        "state": "open"
+      },
+      {
+        "id": "module-isolation-and-navigation",
+        "state": "open"
+      }
+    ],
+    "government": [
+      "Preserve applicable civilian/DoD/State classification/data-owner destination and transfer boundaries, FIPS199/RMF/SSP scope, AO/ATO, exactserviceoffering/region and FedRAMP/DoD authorization where applicable.",
+      "Preserve internalStateDT architecture/APL or approvedexception, acquisition/CCB decisions, CISA-CDM applicability/integration and DoDINAPL where applicable; do not treat productbrand or endpoint/FIPS flag as certification/blanket authorization.",
+      "Evidence must include stagedexports/backups/logs/keys/controlplanes/support/subprocessors, residency and crossregion inference, retention/disposal and approved operational boundary. No local artifact establishes production authorization."
+    ],
+    "migration": [
+      "Inventory-once/units and scoped identity preservation -> explicit target sizing/assignments -> reviewed vendor/region/currency and all-cost TCO -> dependency/wave/pilot/replication-test/cutover/rollback/hypercare/decommission procedures with code/report artifacts.",
+      "The five bounded service contracts do not complete full migration, real licensing/entitlement, infrastructure/software setup, application acceptance or other-platform work. These remain explicit platform/project acceptance work, not optional service API expansion."
+    ]
+  },
+  "gp3ExistingExportReconciliation": {
+    "kind": "read-only-existing-artifact-source-comparison-not-new-browser-or-provider-run",
+    "reports": [
+      {
+        "zip": ".work\\tmp\\aws-service-forms-cWAqON\\aws_service_pricelist_ebs_gp3-0.zip",
+        "sha256": "c651dd89c60e5d8d0d939239a9affb94d70c451ed58763c44896d5c55d010b9d",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "manifestResource": "aws_service_pricelist_ebs_gp3",
+        "comparisons": [
+          {
+            "name": "versions.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a",
+            "originalZipEntrySha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+          },
+          {
+            "name": "providers.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "8fda380547452f656115eb5c976637ec6663d1356da286b5b306a13d5a65b984",
+            "originalZipEntrySha256": "8fda380547452f656115eb5c976637ec6663d1356da286b5b306a13d5a65b984"
+          },
+          {
+            "name": "main.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c",
+            "originalZipEntrySha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c"
+          },
+          {
+            "name": "outputs.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75",
+            "originalZipEntrySha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75"
+          },
+          {
+            "name": "SERVICE-SETUP.md",
+            "sourceExact": false,
+            "currentSourceSha256": "2ffe5d8457b618d8115e38da9c6afb0a37fb8da86bc69d71bc92a158def08a52",
+            "originalZipEntrySha256": "d072003633b090e5db67548a23de45fbf34056edc28e17e56426d7e51f2d9003"
+          },
+          {
+            "name": "README.md",
+            "sourceExact": true,
+            "currentSourceSha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d",
+            "originalZipEntrySha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d"
+          },
+          {
+            "name": "PRICE-CONFIG.json",
+            "sourceExact": true,
+            "currentSourceSha256": "d54d5b7664822a773bae63c076481dfa0f9d7f07873e4a89561c0bfbcf17311c",
+            "originalZipEntrySha256": "d54d5b7664822a773bae63c076481dfa0f9d7f07873e4a89561c0bfbcf17311c"
+          },
+          {
+            "name": "QUOTE.py",
+            "sourceExact": true,
+            "currentSourceSha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21",
+            "originalZipEntrySha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21"
+          },
+          {
+            "name": "requirements.txt",
+            "sourceExact": true,
+            "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+            "originalZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+          }
+        ],
+        "allSourceExact": false,
+        "names": [
+          "IMPLEMENTATION.md",
+          "main.tf",
+          "outputs.tf",
+          "PRICE-CONFIG.json",
+          "providers.tf",
+          "QUOTE.py",
+          "README.md",
+          "requirements.txt",
+          "service-deployment.json",
+          "SERVICE-SETUP.md",
+          "versions.tf"
+        ]
+      },
+      {
+        "zip": ".work\\tmp\\aws-service-forms-cWAqON\\aws_service_pricelist_ebs_gp3-1.zip",
+        "sha256": "a339a29b506143a466074a097c8b4cca9f68e532d9c91f4161c6cb0e566fe875",
+        "region": "us-east-2",
+        "account": "123456789012",
+        "manifestResource": "aws_service_pricelist_ebs_gp3",
+        "comparisons": [
+          {
+            "name": "versions.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a",
+            "originalZipEntrySha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+          },
+          {
+            "name": "providers.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "e3ffa71532b9b66a21c98a3560f750b03bc1d72078d71c5c73f23cec18f31b5d",
+            "originalZipEntrySha256": "e3ffa71532b9b66a21c98a3560f750b03bc1d72078d71c5c73f23cec18f31b5d"
+          },
+          {
+            "name": "main.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c",
+            "originalZipEntrySha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c"
+          },
+          {
+            "name": "outputs.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75",
+            "originalZipEntrySha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75"
+          },
+          {
+            "name": "SERVICE-SETUP.md",
+            "sourceExact": false,
+            "currentSourceSha256": "2ffe5d8457b618d8115e38da9c6afb0a37fb8da86bc69d71bc92a158def08a52",
+            "originalZipEntrySha256": "d072003633b090e5db67548a23de45fbf34056edc28e17e56426d7e51f2d9003"
+          },
+          {
+            "name": "README.md",
+            "sourceExact": true,
+            "currentSourceSha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d",
+            "originalZipEntrySha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d"
+          },
+          {
+            "name": "PRICE-CONFIG.json",
+            "sourceExact": true,
+            "currentSourceSha256": "bb7cce66b6d636add61400c06965b313ef5bd004cf73e9e0794db8d267de90fa",
+            "originalZipEntrySha256": "bb7cce66b6d636add61400c06965b313ef5bd004cf73e9e0794db8d267de90fa"
+          },
+          {
+            "name": "QUOTE.py",
+            "sourceExact": true,
+            "currentSourceSha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21",
+            "originalZipEntrySha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21"
+          },
+          {
+            "name": "requirements.txt",
+            "sourceExact": true,
+            "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+            "originalZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+          }
+        ],
+        "allSourceExact": false,
+        "names": [
+          "IMPLEMENTATION.md",
+          "main.tf",
+          "outputs.tf",
+          "PRICE-CONFIG.json",
+          "providers.tf",
+          "QUOTE.py",
+          "README.md",
+          "requirements.txt",
+          "service-deployment.json",
+          "SERVICE-SETUP.md",
+          "versions.tf"
+        ]
+      },
+      {
+        "zip": ".work\\tmp\\aws-service-forms-cWAqON\\aws_service_pricelist_ebs_gp3-2.zip",
+        "sha256": "9d9f8c7e2b07f7b1e8a826366ccf6ca2b301d80f525c6f508ae976a33cc990c7",
+        "region": "us-west-1",
+        "account": "123456789012",
+        "manifestResource": "aws_service_pricelist_ebs_gp3",
+        "comparisons": [
+          {
+            "name": "versions.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a",
+            "originalZipEntrySha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+          },
+          {
+            "name": "providers.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "2ee6b661c6689c01ae1a367f59c4a8fee7f15cde66e00dc4c6bfe3548e798875",
+            "originalZipEntrySha256": "2ee6b661c6689c01ae1a367f59c4a8fee7f15cde66e00dc4c6bfe3548e798875"
+          },
+          {
+            "name": "main.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c",
+            "originalZipEntrySha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c"
+          },
+          {
+            "name": "outputs.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75",
+            "originalZipEntrySha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75"
+          },
+          {
+            "name": "SERVICE-SETUP.md",
+            "sourceExact": false,
+            "currentSourceSha256": "2ffe5d8457b618d8115e38da9c6afb0a37fb8da86bc69d71bc92a158def08a52",
+            "originalZipEntrySha256": "d072003633b090e5db67548a23de45fbf34056edc28e17e56426d7e51f2d9003"
+          },
+          {
+            "name": "README.md",
+            "sourceExact": true,
+            "currentSourceSha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d",
+            "originalZipEntrySha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d"
+          },
+          {
+            "name": "PRICE-CONFIG.json",
+            "sourceExact": true,
+            "currentSourceSha256": "3e06e0e02223b72d9ee480a827d3b76b2ea6cf6a5806fb098d7eb83a0001b7f7",
+            "originalZipEntrySha256": "3e06e0e02223b72d9ee480a827d3b76b2ea6cf6a5806fb098d7eb83a0001b7f7"
+          },
+          {
+            "name": "QUOTE.py",
+            "sourceExact": true,
+            "currentSourceSha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21",
+            "originalZipEntrySha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21"
+          },
+          {
+            "name": "requirements.txt",
+            "sourceExact": true,
+            "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+            "originalZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+          }
+        ],
+        "allSourceExact": false,
+        "names": [
+          "IMPLEMENTATION.md",
+          "main.tf",
+          "outputs.tf",
+          "PRICE-CONFIG.json",
+          "providers.tf",
+          "QUOTE.py",
+          "README.md",
+          "requirements.txt",
+          "service-deployment.json",
+          "SERVICE-SETUP.md",
+          "versions.tf"
+        ]
+      },
+      {
+        "zip": ".work\\tmp\\aws-service-forms-cWAqON\\aws_service_pricelist_ebs_gp3-3.zip",
+        "sha256": "16e707c2532397eaddcdb62d33a2cd9c0a90313af3cd7dbea9d4327314be4e9e",
+        "region": "us-west-2",
+        "account": "123456789012",
+        "manifestResource": "aws_service_pricelist_ebs_gp3",
+        "comparisons": [
+          {
+            "name": "versions.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a",
+            "originalZipEntrySha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+          },
+          {
+            "name": "providers.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "205514f43f782a7a7b4c93cea4ad5eb4e0f9c3cc00d1a26baf5520ee85d1291a",
+            "originalZipEntrySha256": "205514f43f782a7a7b4c93cea4ad5eb4e0f9c3cc00d1a26baf5520ee85d1291a"
+          },
+          {
+            "name": "main.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c",
+            "originalZipEntrySha256": "3e819381de8fe0d9389d4d2e1799e013e4387c55e4b1222ddf47e25e2049e84c"
+          },
+          {
+            "name": "outputs.tf",
+            "sourceExact": true,
+            "currentSourceSha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75",
+            "originalZipEntrySha256": "367b14e627b881278001b7a5b62c1c555a4ae6a8fb43cc456afd1988e7b15b75"
+          },
+          {
+            "name": "SERVICE-SETUP.md",
+            "sourceExact": false,
+            "currentSourceSha256": "2ffe5d8457b618d8115e38da9c6afb0a37fb8da86bc69d71bc92a158def08a52",
+            "originalZipEntrySha256": "d072003633b090e5db67548a23de45fbf34056edc28e17e56426d7e51f2d9003"
+          },
+          {
+            "name": "README.md",
+            "sourceExact": true,
+            "currentSourceSha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d",
+            "originalZipEntrySha256": "6f0e6886a9d610d9f49c9a9bf98282499d70574374ed237073955edc84c0ac5d"
+          },
+          {
+            "name": "PRICE-CONFIG.json",
+            "sourceExact": true,
+            "currentSourceSha256": "eaa0c29bb1bff9ecc33c0aeb7c087a542bd782ec000742892366ff5d25579153",
+            "originalZipEntrySha256": "eaa0c29bb1bff9ecc33c0aeb7c087a542bd782ec000742892366ff5d25579153"
+          },
+          {
+            "name": "QUOTE.py",
+            "sourceExact": true,
+            "currentSourceSha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21",
+            "originalZipEntrySha256": "7b9bb72ea503d2525c71beb3650e82ae5a8566c2567d7130bac17177e21b2d21"
+          },
+          {
+            "name": "requirements.txt",
+            "sourceExact": true,
+            "currentSourceSha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a",
+            "originalZipEntrySha256": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+          }
+        ],
+        "allSourceExact": false,
+        "names": [
+          "IMPLEMENTATION.md",
+          "main.tf",
+          "outputs.tf",
+          "PRICE-CONFIG.json",
+          "providers.tf",
+          "QUOTE.py",
+          "README.md",
+          "requirements.txt",
+          "service-deployment.json",
+          "SERVICE-SETUP.md",
+          "versions.tf"
+        ]
+      }
+    ],
+    "unchangedProviderEvidence": {
+      "path": ".work/tmp/service-package-validation-HmMfp0/report.json",
+      "sha256": "fc95a30247f5f6cd83bbe1fb76afc93b4f1f4c06d8dc372a5cec1e7bd2bbc40e",
+      "actualDistinctValidations": 4,
+      "reusedAs": "Previously recorded actual4regional HCL validations; currentHCL byte-identical by per-file hash. No new provider run."
+    },
+    "currentGuideDeltaExport": {
+      "path": ".work/tmp/sdk-service-browser-tVyXiW/report.json",
+      "sha256": "c356469dbfba6a4385398469e09b6537963ca67f79ee41909d371de22a775396",
+      "actualExports": 1,
+      "meaning": "One new actual current-source-exact representative regional export, including SERVICE-SETUP.md and IMPLEMENTATION.md; all source artifact/placement/approval-invalidation checks passed. No SDK request/provider run."
+    }
+  },
+  "contracts": [
+    {
+      "id": "amazon-cloudwatch-application-insights",
+      "acceptedRegions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-1",
+        "us-west-2",
+        "us-gov-east-1",
+        "us-gov-west-1"
+      ],
+      "operations": [
+        "Initial EC2-only tag resource-group instrumentation with AutoCreate=true, future AutoConfigEnabled=false, event monitoring on, OpsCenter off"
+      ],
+      "mandatoryBranches": [
+        "Existing resource-group name3–64characters and1–20unique exact EC2IDs",
+        "Exact approved target tag key/value; all selected instances belong to approved owner/group, running and SSM online",
+        "ResourceGroups modern/legacy field variants, dynamic membership remains explicit owner responsibility",
+        "Initial instrumentation changes guest/SSM/agent/CloudFormation/alarm/log state; separate existing component/application state checks"
+      ],
+      "requiredNegativeCases": [
+        "Missing/coerced approval and malformed saved account/region/group/IDs/tag input",
+        "Foreign owner, missing/changed tag, empty group, unexpected/non-EC2 resource, ASG member, duplicate IDs",
+        "Stopped instance, missing/null instance profile, offline/unmanaged SSM metadata",
+        "Malformed/duplicate/ambiguous group-query JSON, conflicting/paginated/repeated/oversized tokens",
+        "Unsupported region and no implicit IAM permission repair; do not claim FIPS validated crypto or monitoring health"
+      ],
+      "concreteUnverifiedExposedBranches": [
+        {
+          "id": "raw-tf-applicationinsights",
+          "blueprint": "res_aws_applicationinsights_application",
+          "requirement": "Existing raw Terraform form remains exposed with AutoCreate/AutoConfigEnabled/grouping/OpsCenter/SNS/provider overrides; map each offered behavior to qualified proof or explicitly identified unqualified raw scope. Dedicated strict-form proof does not qualify these branches."
+        },
+        {
+          "id": "raw-native-applicationinsights",
+          "resource": "AWS::ApplicationInsights::Application",
+          "requirement": "Existing native form remains exposed. Its schema/property branches, current native export and semantic qualification are not established by the dedicated EC2 Terraform variant."
+        }
+      ],
+      "notOfferedByDedicatedWorkflow": [
+        "ASG/non-EC2 application tiers",
+        "Future automatic configuration/OpsCenter enablement",
+        "Unreviewed regions; shared region dropdown may list them but builder rejects them"
+      ],
+      "sourceFiles": [
+        "src/cloud/aws-appinsights-service.ts",
+        "src/cloud/aws-appinsights-files.ts",
+        "src/cloud/aws-appinsights-service.test.ts"
+      ],
+      "offeredSourceSnapshot": {
+        "terraform": [
+          {
+            "id": "aws_service_appinsights_ec2",
+            "label": "Configure initial Application Insights monitoring for an approved EC2 resource group",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Region / site",
+                "control": "select",
+                "blankLabel": "Select a region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "us-east-1"
+                  },
+                  {
+                    "value": "us-east-2",
+                    "label": "us-east-2"
+                  },
+                  {
+                    "value": "us-west-1",
+                    "label": "us-west-1"
+                  },
+                  {
+                    "value": "us-west-2",
+                    "label": "us-west-2"
+                  },
+                  {
+                    "value": "ca-central-1",
+                    "label": "ca-central-1"
+                  },
+                  {
+                    "value": "ca-west-1",
+                    "label": "ca-west-1"
+                  },
+                  {
+                    "value": "mx-central-1",
+                    "label": "mx-central-1"
+                  },
+                  {
+                    "value": "sa-east-1",
+                    "label": "sa-east-1"
+                  },
+                  {
+                    "value": "eu-west-1",
+                    "label": "eu-west-1"
+                  },
+                  {
+                    "value": "eu-west-2",
+                    "label": "eu-west-2"
+                  },
+                  {
+                    "value": "eu-west-3",
+                    "label": "eu-west-3"
+                  },
+                  {
+                    "value": "eu-central-1",
+                    "label": "eu-central-1"
+                  },
+                  {
+                    "value": "eu-central-2",
+                    "label": "eu-central-2"
+                  },
+                  {
+                    "value": "eu-north-1",
+                    "label": "eu-north-1"
+                  },
+                  {
+                    "value": "eu-south-1",
+                    "label": "eu-south-1"
+                  },
+                  {
+                    "value": "eu-south-2",
+                    "label": "eu-south-2"
+                  },
+                  {
+                    "value": "af-south-1",
+                    "label": "af-south-1"
+                  },
+                  {
+                    "value": "il-central-1",
+                    "label": "il-central-1"
+                  },
+                  {
+                    "value": "me-south-1",
+                    "label": "me-south-1"
+                  },
+                  {
+                    "value": "me-central-1",
+                    "label": "me-central-1"
+                  },
+                  {
+                    "value": "ap-east-1",
+                    "label": "ap-east-1"
+                  },
+                  {
+                    "value": "ap-east-2",
+                    "label": "ap-east-2"
+                  },
+                  {
+                    "value": "ap-south-1",
+                    "label": "ap-south-1"
+                  },
+                  {
+                    "value": "ap-south-2",
+                    "label": "ap-south-2"
+                  },
+                  {
+                    "value": "ap-northeast-1",
+                    "label": "ap-northeast-1"
+                  },
+                  {
+                    "value": "ap-northeast-2",
+                    "label": "ap-northeast-2"
+                  },
+                  {
+                    "value": "ap-northeast-3",
+                    "label": "ap-northeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-1",
+                    "label": "ap-southeast-1"
+                  },
+                  {
+                    "value": "ap-southeast-2",
+                    "label": "ap-southeast-2"
+                  },
+                  {
+                    "value": "ap-southeast-3",
+                    "label": "ap-southeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-4",
+                    "label": "ap-southeast-4"
+                  },
+                  {
+                    "value": "ap-southeast-5",
+                    "label": "ap-southeast-5"
+                  },
+                  {
+                    "value": "ap-southeast-6",
+                    "label": "ap-southeast-6"
+                  },
+                  {
+                    "value": "ap-southeast-7",
+                    "label": "ap-southeast-7"
+                  },
+                  {
+                    "value": "us-gov-east-1",
+                    "label": "AWS GovCloud (US-East) — us-gov-east-1"
+                  },
+                  {
+                    "value": "us-gov-west-1",
+                    "label": "AWS GovCloud (US-West) — us-gov-west-1"
+                  },
+                  {
+                    "value": "cn-north-1",
+                    "label": "cn-north-1"
+                  },
+                  {
+                    "value": "cn-northwest-1",
+                    "label": "cn-northwest-1"
+                  },
+                  {
+                    "value": "eusc-de-east-1",
+                    "label": "AWS European Sovereign Cloud (Germany) — eusc-de-east-1"
+                  }
+                ]
+              },
+              {
+                "id": "account",
+                "label": "Expected resource group / EC2 owner account ID",
+                "control": "text"
+              },
+              {
+                "id": "group",
+                "label": "Existing EC2-only resource group name",
+                "control": "text"
+              },
+              {
+                "id": "instances",
+                "label": "Expected existing managed EC2 instance IDs",
+                "control": "text",
+                "hint": "1–20 exact unique IDs. This baseline does not lock future tag-group membership."
+              },
+              {
+                "id": "tag_key",
+                "label": "Expected resource-group target tag key",
+                "control": "text"
+              },
+              {
+                "id": "tag_value",
+                "label": "Expected resource-group target tag value",
+                "control": "text"
+              },
+              {
+                "id": "approved",
+                "label": "Owner approved initial agent/configuration changes, telemetry and charges",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved exact EC2 group initial instrumentation"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "res_aws_applicationinsights_application",
+            "label": "Applicationinsights application (aws_applicationinsights_application)",
+            "lazyResourceForm": true,
+            "inputs": [
+              {
+                "id": "r.resource_group_name",
+                "label": "resource_group_name",
+                "control": "text",
+                "default": "",
+                "hint": "required"
+              },
+              {
+                "id": "r.auto_config_enabled",
+                "label": "auto_config_enabled",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "r.auto_create",
+                "label": "auto_create",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "r.cwe_monitor_enabled",
+                "label": "cwe_monitor_enabled",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "r.grouping_type",
+                "label": "grouping_type",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "r.ops_center_enabled",
+                "label": "ops_center_enabled",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "r.ops_item_sns_topic_arn",
+                "label": "ops_item_sns_topic_arn",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "r.region",
+                "label": "region",
+                "control": "text",
+                "default": "",
+                "hint": "optional — provider picks a default"
+              },
+              {
+                "id": "r.tags",
+                "label": "tags",
+                "control": "textarea",
+                "default": "",
+                "hint": "one key=value per line · optional"
+              },
+              {
+                "id": "r.tags_all",
+                "label": "tags_all",
+                "control": "textarea",
+                "default": "",
+                "hint": "one key=value per line · optional — provider picks a default"
+              },
+              {
+                "id": "p.region",
+                "label": "region",
+                "control": "text",
+                "default": "us-east-1",
+                "hint": "optional"
+              },
+              {
+                "id": "p.allowed_account_ids",
+                "label": "allowed_account_ids",
+                "control": "text",
+                "default": "",
+                "hint": "comma-separated set · optional"
+              },
+              {
+                "id": "p.custom_ca_bundle",
+                "label": "custom_ca_bundle",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.ec2_metadata_service_endpoint",
+                "label": "ec2_metadata_service_endpoint",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.ec2_metadata_service_endpoint_mode",
+                "label": "ec2_metadata_service_endpoint_mode",
+                "control": "combo",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "IPv4",
+                    "label": "IPv4"
+                  },
+                  {
+                    "value": "IPv6",
+                    "label": "IPv6"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.forbidden_account_ids",
+                "label": "forbidden_account_ids",
+                "control": "text",
+                "default": "",
+                "hint": "comma-separated set · optional"
+              },
+              {
+                "id": "p.http_proxy",
+                "label": "http_proxy",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.https_proxy",
+                "label": "https_proxy",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.insecure",
+                "label": "insecure",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.max_retries",
+                "label": "max_retries",
+                "control": "number",
+                "default": "",
+                "hint": "number · optional"
+              },
+              {
+                "id": "p.no_proxy",
+                "label": "no_proxy",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.profile",
+                "label": "profile",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.retry_mode",
+                "label": "retry_mode",
+                "control": "combo",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "standard",
+                    "label": "standard"
+                  },
+                  {
+                    "value": "adaptive",
+                    "label": "adaptive"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.s3_us_east_1_regional_endpoint",
+                "label": "s3_us_east_1_regional_endpoint",
+                "control": "combo",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "legacy",
+                    "label": "legacy"
+                  },
+                  {
+                    "value": "regional",
+                    "label": "regional"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.s3_use_path_style",
+                "label": "s3_use_path_style",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.shared_config_files",
+                "label": "shared_config_files",
+                "control": "text",
+                "default": "",
+                "hint": "comma-separated list · optional"
+              },
+              {
+                "id": "p.shared_credentials_files",
+                "label": "shared_credentials_files",
+                "control": "text",
+                "default": "",
+                "hint": "comma-separated list · optional"
+              },
+              {
+                "id": "p.skip_credentials_validation",
+                "label": "skip_credentials_validation",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.skip_metadata_api_check",
+                "label": "skip_metadata_api_check",
+                "control": "text",
+                "default": "",
+                "hint": "optional"
+              },
+              {
+                "id": "p.skip_region_validation",
+                "label": "skip_region_validation",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.skip_requesting_account_id",
+                "label": "skip_requesting_account_id",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.sts_region",
+                "label": "sts_region",
+                "control": "select",
+                "default": "",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "us-east-1"
+                  },
+                  {
+                    "value": "us-east-2",
+                    "label": "us-east-2"
+                  },
+                  {
+                    "value": "us-west-1",
+                    "label": "us-west-1"
+                  },
+                  {
+                    "value": "us-west-2",
+                    "label": "us-west-2"
+                  },
+                  {
+                    "value": "ca-central-1",
+                    "label": "ca-central-1"
+                  },
+                  {
+                    "value": "ca-west-1",
+                    "label": "ca-west-1"
+                  },
+                  {
+                    "value": "mx-central-1",
+                    "label": "mx-central-1"
+                  },
+                  {
+                    "value": "sa-east-1",
+                    "label": "sa-east-1"
+                  },
+                  {
+                    "value": "eu-west-1",
+                    "label": "eu-west-1"
+                  },
+                  {
+                    "value": "eu-west-2",
+                    "label": "eu-west-2"
+                  },
+                  {
+                    "value": "eu-west-3",
+                    "label": "eu-west-3"
+                  },
+                  {
+                    "value": "eu-central-1",
+                    "label": "eu-central-1"
+                  },
+                  {
+                    "value": "eu-central-2",
+                    "label": "eu-central-2"
+                  },
+                  {
+                    "value": "eu-north-1",
+                    "label": "eu-north-1"
+                  },
+                  {
+                    "value": "eu-south-1",
+                    "label": "eu-south-1"
+                  },
+                  {
+                    "value": "eu-south-2",
+                    "label": "eu-south-2"
+                  },
+                  {
+                    "value": "af-south-1",
+                    "label": "af-south-1"
+                  },
+                  {
+                    "value": "il-central-1",
+                    "label": "il-central-1"
+                  },
+                  {
+                    "value": "me-south-1",
+                    "label": "me-south-1"
+                  },
+                  {
+                    "value": "me-central-1",
+                    "label": "me-central-1"
+                  },
+                  {
+                    "value": "ap-east-1",
+                    "label": "ap-east-1"
+                  },
+                  {
+                    "value": "ap-east-2",
+                    "label": "ap-east-2"
+                  },
+                  {
+                    "value": "ap-south-1",
+                    "label": "ap-south-1"
+                  },
+                  {
+                    "value": "ap-south-2",
+                    "label": "ap-south-2"
+                  },
+                  {
+                    "value": "ap-northeast-1",
+                    "label": "ap-northeast-1"
+                  },
+                  {
+                    "value": "ap-northeast-2",
+                    "label": "ap-northeast-2"
+                  },
+                  {
+                    "value": "ap-northeast-3",
+                    "label": "ap-northeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-1",
+                    "label": "ap-southeast-1"
+                  },
+                  {
+                    "value": "ap-southeast-2",
+                    "label": "ap-southeast-2"
+                  },
+                  {
+                    "value": "ap-southeast-3",
+                    "label": "ap-southeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-4",
+                    "label": "ap-southeast-4"
+                  },
+                  {
+                    "value": "ap-southeast-5",
+                    "label": "ap-southeast-5"
+                  },
+                  {
+                    "value": "ap-southeast-6",
+                    "label": "ap-southeast-6"
+                  },
+                  {
+                    "value": "ap-southeast-7",
+                    "label": "ap-southeast-7"
+                  },
+                  {
+                    "value": "us-gov-east-1",
+                    "label": "us-gov-east-1"
+                  },
+                  {
+                    "value": "us-gov-west-1",
+                    "label": "us-gov-west-1"
+                  },
+                  {
+                    "value": "cn-north-1",
+                    "label": "cn-north-1"
+                  },
+                  {
+                    "value": "cn-northwest-1",
+                    "label": "cn-northwest-1"
+                  },
+                  {
+                    "value": "us-iso-east-1",
+                    "label": "us-iso-east-1"
+                  },
+                  {
+                    "value": "us-iso-west-1",
+                    "label": "us-iso-west-1"
+                  },
+                  {
+                    "value": "us-isob-east-1",
+                    "label": "us-isob-east-1"
+                  },
+                  {
+                    "value": "us-isob-west-1",
+                    "label": "us-isob-west-1"
+                  },
+                  {
+                    "value": "us-isof-south-1",
+                    "label": "us-isof-south-1"
+                  },
+                  {
+                    "value": "us-isof-east-1",
+                    "label": "us-isof-east-1"
+                  },
+                  {
+                    "value": "eu-isoe-west-1",
+                    "label": "eu-isoe-west-1"
+                  },
+                  {
+                    "value": "eusc-de-east-1",
+                    "label": "eusc-de-east-1"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.tag_policy_compliance",
+                "label": "tag_policy_compliance",
+                "control": "combo",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "error",
+                    "label": "error"
+                  },
+                  {
+                    "value": "warning",
+                    "label": "warning"
+                  },
+                  {
+                    "value": "disabled",
+                    "label": "disabled"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.use_dualstack_endpoint",
+                "label": "use_dualstack_endpoint",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.use_fips_endpoint",
+                "label": "use_fips_endpoint",
+                "control": "select",
+                "blankLabel": "(provider default)",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "Yes"
+                  },
+                  {
+                    "value": "false",
+                    "label": "No"
+                  }
+                ],
+                "hint": "optional"
+              },
+              {
+                "id": "p.user_agent",
+                "label": "user_agent",
+                "control": "text",
+                "default": "",
+                "hint": "comma-separated list · optional"
+              }
+            ]
+          }
+        ],
+        "ansible": [],
+        "native": [
+          {
+            "type": "AWS::ApplicationInsights::Application",
+            "blueprint": "cfn:AWS::ApplicationInsights::Application",
+            "inputs": [
+              {
+                "id": "ResourceGroupName",
+                "label": "ResourceGroupName *",
+                "control": "text",
+                "hint": "Required by the CloudFormation resource schema"
+              },
+              {
+                "id": "CWEMonitorEnabled",
+                "label": "CWEMonitorEnabled",
+                "control": "select",
+                "blankLabel": "Leave unset",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "True"
+                  },
+                  {
+                    "value": "false",
+                    "label": "False"
+                  }
+                ],
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "OpsCenterEnabled",
+                "label": "OpsCenterEnabled",
+                "control": "select",
+                "blankLabel": "Leave unset",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "True"
+                  },
+                  {
+                    "value": "false",
+                    "label": "False"
+                  }
+                ],
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "OpsItemSNSTopicArn",
+                "label": "OpsItemSNSTopicArn",
+                "control": "text",
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "SNSNotificationArn",
+                "label": "SNSNotificationArn",
+                "control": "text",
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "Tags",
+                "label": "Tags",
+                "control": "textarea",
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "CustomComponents",
+                "label": "CustomComponents",
+                "control": "textarea",
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "LogPatternSets",
+                "label": "LogPatternSets",
+                "control": "textarea",
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "AutoConfigurationEnabled",
+                "label": "AutoConfigurationEnabled",
+                "control": "select",
+                "blankLabel": "Leave unset",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "True"
+                  },
+                  {
+                    "value": "false",
+                    "label": "False"
+                  }
+                ],
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "ComponentMonitoringSettings",
+                "label": "ComponentMonitoringSettings",
+                "control": "textarea",
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "GroupingType",
+                "label": "GroupingType",
+                "control": "select",
+                "blankLabel": "Choose a value",
+                "options": [
+                  {
+                    "value": "ACCOUNT_BASED",
+                    "label": "ACCOUNT_BASED"
+                  }
+                ],
+                "hint": "Optional; blank omits this property"
+              },
+              {
+                "id": "AttachMissingPermission",
+                "label": "AttachMissingPermission",
+                "control": "select",
+                "blankLabel": "Leave unset",
+                "options": [
+                  {
+                    "value": "true",
+                    "label": "True"
+                  },
+                  {
+                    "value": "false",
+                    "label": "False"
+                  }
+                ],
+                "hint": "Optional; blank omits this property"
+              }
+            ],
+            "qualification": "raw exposed native form; dedicated-workflow proof does not automatically qualify it"
+          }
+        ]
+      },
+      "sourceHashes": {
+        "src/cloud/aws-appinsights-service.ts": "bf9bdb0b85f77f3d4e73bc3472e34811c93bdcba559d125842f3793c9d1df820",
+        "src/cloud/aws-appinsights-files.ts": "7c77bf64facb0e2b5d4e524c24ca041daa53dfecf2234d36b924ccefb1874d10",
+        "src/cloud/aws-appinsights-service.test.ts": "7295ddbc04c703be99a2a4018152c115984fc91330f1501241fd2693bd8e41a1"
+      },
+      "currentReview": {
+        "path": "docs/platform-delivery-reviews.json",
+        "jsonPointer": "/aws/services/amazon-cloudwatch-application-insights",
+        "variantCoverage": "",
+        "remainingWork": [],
+        "openGates": [
+          "variant-coverage-review"
+        ],
+        "variants": [
+          {
+            "id": "approved-ec2-group-initial-instrumentation-strict-scope",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "December1 primary CreateApplication semantics and Application Insights/Resource Groups/EC2/SSM/AutoScaling/STS endpoint tables reviewed. AutoCreate starts recommended initial instrumentation, distinct from future AutoConfigEnabled=false. Both provider5.100 and6.74 schemas lack AttachMissingPermission; no invented native setting or silent permission repair. Six reviewed US commercial/GovCloud FIPS boundaries retained; other regions and actual workload/agent authorization remain additional qualification.",
+              "implementation": "Typed saved text and literal true approval block coercion and emit zero files on findings. Config bounds64KiB, unique finite exact shape, region/partition/owner/group/instance ARN derivations, exact1–20 IDs and tag selector before sessions. Actual group-query JSON also bounds/rejects duplicates/nonfinite input. Paginated APIs reject malformed/repeated/oversized tokens and stop at100 pages. Every SDK client pins region/SigV4/FIPS, ignores configured URLs, disables dual-stack, bounds reads to3 total. Terraform caller/EC2 reads and native application share account-restricted FIPS monitoring alias; plan repeats exact tag/no-ASG/nonempty null-safe instance-profile checks. Existing initial monitoring/future-autoconfig-off/event-monitoring-on/OpsCenter-off/no implicit IAM attachment protections retained.",
+              "input-validation": "Three focused tests pass, including malformed saved scope/approval and no-artifact guards. 9Su6JF:46 actual exported metadata cases,12 valid/68 invalid pre-session configs and6 pagination guards pass. Tests cover modern+legacy Resource Groups field precedence, distinct paginated sources, exact membership, SSM online/Linux-Windows metadata, ASG rejection, application/component state/coverage, ambiguous group query and token bounds. No logs or command output read.",
+              "code-export": "YyEPFY:18 actual Chrome setup/download/invalidation packages match every current exported source file, across six regions, count1/2/20, group3/64, special/max tag key/value and two synthetic owner accounts. Build1039modules16assets passes.",
+              "browser-flow": "Existing resource-group/instance/tag/initial-instrumentation approval form retained; no unreviewed account-wide/ASG/SAP/SQL auto-configuration fields or new module substitution. Standalone inventory/TCO/migration/VCF preserved.",
+              "provider-validation": "18 distinct actual Terraform1.17.2/AWS5.100 init/validate packages pass, full report asserted18valid/zero result reuse. QAXiqi:five original actual mock plans pass. cGvt71:12 generated six-region/count1+20 modules/54 actual mocked plans pass, including foreign owner/stopped/empty+null profile/missing+changed tag/ASG rejection. Combined616tests9suites pass, no touched AppInsights typecheck diagnostics; older unrelated errors remain.",
+              "procedures": "Guide describes initial guest agent/SSM/service-managed CloudFormation/alarm/log effects and charges, approved prior-config backup, bounded exact dynamic tag-group scope/no ASGs, read-only preflight and repeated metadata checks, effective permission/SSM/guest telemetry evidence, no false application readiness, civilian/DoD/State classification/ATO/APL/CDM/DoDIN/CMVP/records boundaries, migration pilot/transactions and separately authorized rollback/service cleanup. Deleting application record is not restoration of prior guest settings or erasure of retained logs.",
+              "cost-inputs": "Actual metrics/alarms/log ingestion/storage/queries, SSM/packages/transfer and host overhead require measured scope/rates; no VM-price proxy, assumed migration savings or hidden TCO modification. Dynamic membership and initial collection costs need owner control.",
+              "data-boundary": "Z8LhJn:36 exported inspector runs/408 actual botocore1.44.12 Stubber read calls across six regions/six services pass, modern+legacy resources counted once, paginated metadata and actual FIPS client selection with ignored hostile configured URL. Explicit dummy credentials and sockets/DNS blocked. No real agents, IAM attachments, guest commands, logs/event bodies, application instrumentation or telemetry operations; effective crypto/authorization/agent health/live deployment unproven."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          }
+        ]
+      },
+      "acceptanceDecision": "PROPOSED_FOR_REVIEW_NOT_CLOSED",
+      "finiteAcceptanceRule": "For every currently offered form/branch, match unchanged existing proof or record an exact missing verification. Do not replace unverified exposed forms with the dedicated workflow scope, remove dropdowns, claim unsupported variants, or silently convert government/migration integration gaps into exclusions."
+    },
+    {
+      "id": "aws-directory-service-data",
+      "acceptedRegions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-1",
+        "us-west-2"
+      ],
+      "operations": [
+        "USERS",
+        "GROUPS",
+        "MEMBERS",
+        "GROUPS_FOR_MEMBER"
+      ],
+      "mandatoryBranches": [
+        "Owned Active MicrosoftAD primary-region directory with Enabled data access; local realm only",
+        "Principal exact SAM name required only for MEMBERS/GROUPS_FOR_MEMBER",
+        "1–50pages,100records/page; incomplete output distinctly labelled",
+        "Users/groups/direct memberships/member groups, missing optional metadata and duplicate/conflicting rows",
+        "All four US commercial regions offer STANDARD or explicit published FIPS server endpoints consistently across STS, DS eligibility and ds-data; omitted/default STANDARD preserves legacy config.",
+        "Reject returned HybridSettings before data-access/data-client creation even when directory Type is MicrosoftAD."
+      ],
+      "requiredNegativeCases": [
+        "Malformed/coerced region/account/directory/operation/principal/pages/approval; unapproved outputs empty",
+        "Wrong caller, shared owner/type, inactive directory, wrong primary region, Connector/SimpleAD/hybrid directory",
+        "Disabled/enabling data access; no automatic enablement",
+        "Foreign realm/member realm, duplicate/conflicting rows, repeated/malformed/bounded pagination tokens",
+        "Service denial; no password/user/group/membership mutations or credential output",
+        "Unknown/coerced endpoint profile or custom endpoint field, GovCloud region under FIPS profile, wrong caller/partition and hybrid metadata before data access; no mixed-profile fallback."
+      ],
+      "concreteUnverifiedExposedBranches": [],
+      "notOfferedByDedicatedWorkflow": [
+        "GovCloud Directory Service Data API is vendor-documented unavailable; ordinary GovCloud Directory Service is separate.",
+        "Shared directories, trusted-realm enumeration and hybrid directory configurations are not supported by this local-realm reader.",
+        "Other unqualified regions/partitions and directory/principal mutation or identity migration are not offered by this reader."
+      ],
+      "sourceFiles": [
+        "src/cloud/aws-directory-data-service.ts",
+        "src/cloud/aws-directory-data-files.ts",
+        "src/cloud/aws-directory-data-service.test.ts"
+      ],
+      "offeredSourceSnapshot": {
+        "terraform": [
+          {
+            "id": "aws_service_directory_data_read",
+            "label": "Read existing Managed Microsoft AD users, groups and membership (SDK)",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Directory primary AWS region",
+                "control": "select",
+                "blankLabel": "Choose the existing directory primary region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "us-east-1"
+                  },
+                  {
+                    "value": "us-east-2",
+                    "label": "us-east-2"
+                  },
+                  {
+                    "value": "us-west-1",
+                    "label": "us-west-1"
+                  },
+                  {
+                    "value": "us-west-2",
+                    "label": "us-west-2"
+                  }
+                ]
+              },
+              {
+                "id": "endpoint_profile",
+                "label": "Service endpoint profile",
+                "control": "select",
+                "default": "STANDARD",
+                "options": [
+                  {
+                    "value": "STANDARD",
+                    "label": "Standard regional endpoints"
+                  },
+                  {
+                    "value": "FIPS_ENDPOINTS",
+                    "label": "Published FIPS server endpoints"
+                  }
+                ],
+                "hint": "FIPS endpoints apply to STS, Directory Service and Directory Service Data together. Review the operator runtime cryptographic module separately. Directory Service Data is unavailable in GovCloud."
+              },
+              {
+                "id": "account",
+                "label": "Expected querying AWS account ID",
+                "control": "text"
+              },
+              {
+                "id": "directory",
+                "label": "Existing owned directory ID",
+                "control": "text",
+                "hint": "AWS Managed Microsoft AD only, d- followed by10hexadecimal characters. Shared, Connector, Simple AD and hybrid variants are separate."
+              },
+              {
+                "id": "operation",
+                "label": "Directory inventory operation",
+                "control": "select",
+                "default": "USERS",
+                "options": [
+                  {
+                    "value": "USERS",
+                    "label": "List directory users"
+                  },
+                  {
+                    "value": "GROUPS",
+                    "label": "List directory groups"
+                  },
+                  {
+                    "value": "MEMBERS",
+                    "label": "List direct members of one group"
+                  },
+                  {
+                    "value": "GROUPS_FOR_MEMBER",
+                    "label": "List groups for one member"
+                  }
+                ]
+              },
+              {
+                "id": "principal",
+                "label": "Exact SAM account name",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "MEMBERS",
+                    "GROUPS_FOR_MEMBER"
+                  ]
+                },
+                "hint": "Group name for direct members; user, group or computer name for its group memberships. No trusted-realm enumeration."
+              },
+              {
+                "id": "pages",
+                "label": "Maximum pages",
+                "control": "number",
+                "default": 10,
+                "min": 1,
+                "max": 50,
+                "hint": "100records per page; incomplete output is marked and is not a directory backup."
+              },
+              {
+                "id": "approved",
+                "label": "Directory data read and local retention approved",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved directory data and identity boundary"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "ansible": [],
+        "native": []
+      },
+      "sourceHashes": {
+        "src/cloud/aws-directory-data-service.ts": "6717ef3f0d8bf2d2dc13d12659826a938d52a0aaab62afa5f7eae8c82996116f",
+        "src/cloud/aws-directory-data-files.ts": "e642940b60630a7ff04caf01111a11935adc128bab4af7ffbac990faf53c5682",
+        "src/cloud/aws-directory-data-service.test.ts": "e77aeefab9fba1bd16ee21546e500095ec83a44d1d8c0287aac473f47c25beee"
+      },
+      "currentReview": {
+        "path": "docs/platform-delivery-reviews.json",
+        "jsonPointer": "/aws/services/aws-directory-service-data",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Complete the finite offered-reader coverage decision for four operations, four commercial regions and STANDARD/FIPS_ENDPOINTS using current delta evidence. Do not equate published server endpoints with operator cryptographic-module validation, agency approval or complete identity migration."
+        ],
+        "openGates": [
+          "explicit-remaining-requirements",
+          "variant-coverage-review"
+        ],
+        "variants": [
+          {
+            "id": "four-us-commercial-regions-owned-primary-enabled-microsoftad-four-local-realm-reads",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Primary DirectoryService region/admin/DataAccess and DirectoryServiceData APIs verifiedDec3. USERS/GROUPS/MEMBERS/GROUPS_FOR_MEMBER; actual DS DescribeDirectories +DescribeDirectoryDataAccess eligibility, own ActiveMicrosoftAD, primary-if-multiregion and Enabled dataaccess, localRealm/MemberRealm, no fakeeligibilityproperties.",
+              "implementation": "src/cloud/aws-directory-data-service.ts/files.ts; aws_service_directory_data_read catalogwiring; boundedread-onlySDKconfig/package, noTerraformresource or directoryenablement.",
+              "input-validation": "2focused units and35real boto3/botocore1.44.12 Stubber cases3suVHt pass acrossactual4reads/regions/owner/foreignDirectory/realm/primary/dataaccess/status/pagination/SIDdedup/conflict/approval/JSONguards. Exact SAM names reject whitespace ratherthan changing identity.",
+              "code-export": "Reusable targeted SDKharness qUaEhv FOUR preservedsourceexact ZIPs, fourops/4USregions; everyartifact+exactIMPLEMENTATION/account/APIregion overridesdifferentpageSeed. ONEprojectpreservessourcefiles and SDKguide; ONEapprovalinvalidation, no broadmatrixrepeat. December5 explicit FIPS profile and HybridSettings rejection change current program/guide bytes; old four commercial exports remain historical proof, not new current byte identity. New delta zGExRJ and current FIPS export qQeejZ qualify the changed code; old35 commercial matrix was not rerun.",
+              "provider-validation": "NoTerraform/CFNresources; providerinit/validate notapplicable. ActualSDKmodel/Stubber35cases3suVHt with networkblocked/dummyidentity verifies DS+DSData method/parameter/response models and pinnedregionalclients. No livedirectorydataread.",
+              "browser-flow": "tools/check-sdk-service-flow.mjs --cases tools/fixtures/directory-data-sdk-flows.json qUaEhv4exports+1project+1approval; build1059-16, rootcombinedreaderunits4pass and completedscopedTS no changedDirectoryData/catalog/UIpaths.",
+              "procedures": "SERVICE-SETUP.md givesexistingIAMpermissions, explicitretentioncommand, eligibility/status/realmboundary checks, resultcompleteness/notbackup, localSID/name/membership provenance and separateowner-approved migration/login/rollback verification. No userpasswords or membershipwrites.",
+              "cost-inputs": "Existing directory/operator/network/evidencestorage actualcosts remain separateTCO; no newdirectoryprice/savings assumption.",
+              "data-boundary": "Directorynames/SIDs/grouprelations treatedassensitivedata underowner/agency/classification/retentionapproval beforeSDK; exactaccount/directory/localrealm checks, HTTPS/SigV4/ignoredURLoverrides/oneattempt/caps/exclusiveoutputs. No trustedrealm enumeration, identitywrites, datauploadotherService, Gov/FIPS/classified/ATO claim."
+            },
+            "verification": "Historical and new delta proof distinguished individually; no old commercial matrix rerun."
+          },
+          {
+            "id": "four-us-commercial-published-fips-server-endpoint-profile",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Official General Reference Directory Service/Directory Service Data and STS endpoint tables explicitly publish sts-fips, ds-fips and ds-data-fips hostnames in us-east-1/us-east-2/us-west-1/us-west-2. GovCloud DS guide explicitly says Directory Service Data API unavailable; ordinary GovCloud Directory Service is separate. docs/aws-reader-government-applicability-dec5.json preserves applicability and unresolved Artifact requirements.",
+              "implementation": "src/cloud/aws-directory-data-service.ts/files.ts adds STANDARD default and explicit FIPS_ENDPOINTS profile. Omitted/default STANDARD generated config remains legacy-identical. All three regional clients share one pinned endpoint profile, no fallback. Existing owner/primary-region/Enabled/local-realm and bounded read guards remain; returned HybridSettings now rejects hybrid directories before data-access/data clients even when Type is MicrosoftAD.",
+              "input-validation": "Three focused builder units pass: all four operations in four FIPS regions, legacy/default config identity, malformed/coerced/unknown profile rejection, GovCloud rejection. New delta checker validates config/approval before sessions, exact caller before DS, and eligibility/data-access before ds-data client.",
+              "code-export": "One current exact FIPS GUI package .work/tmp/sdk-service-browser-qQeejZ/report.json on build1083/16 compares every source file, IMPLEMENTATION and manifest/API region; retention approval edit blocks export. Supersedes earlier1xXBFe before the new hybrid guard. New program/guide bytes intentionally differ from historical commercial ZIPs; old proof is not relabeled current byte identity.",
+              "provider-validation": "SDK-only reader emits no infrastructure/provider module. New tools/check-directory-data-fips-sdk.mjs .work/tmp/directory-data-fips-sdk-zGExRJ/report.json:35 NEW delta scenarios/89 actual boto3-botocore1.44.12 modeled calls, four operations in all four FIPS regions, one omitted-profile STANDARD baseline and caller/eligibility/hybrid/access/realm/denial/config/override failures, sockets/DNS blocked/dummy credentials. This is not a rerun of the old35-case commercial matrix; unchanged identity/membership/pagination behavior evidence is reused explicitly.",
+              "browser-flow": "tools/check-sdk-service-flow.mjs --cases tools/fixtures/directory-data-fips-sdk-flows.json; exactly one current FIPS USERS export qQeejZ with differing page region and approval invalidation. No live AWS/directory calls; no previous four-operation browser matrix rerun.",
+              "procedures": "Current SERVICE-SETUP.md explains STANDARD versus published FIPS server profiles, same-profile STS/DS/ds-data endpoints, explicit false SDK FIPS flag with literal URLs, local retention/eligibility/membership/partial-output semantics and operational recovery. It precisely states GovCloud Data API unavailable, without disabling ordinary GovCloud Directory Service.",
+              "cost-inputs": "No directory created/enabled, price or savings inferred. Existing directory/operator/network/evidence-storage and later migration costs remain separate TCO inputs.",
+              "data-boundary": "Server endpoint publication does not validate the operator Python/OpenSSL module or approved mode. operatorCryptoValidationProven=false, directoryChanged=false and identityMigrated=false. Config+operator retention approval, account/commercial partition, primary-region/Enabled/local-realm checks and exclusive bounded output remain. No principal/password/membership writes, data-access enablement, GovCloud credential redirection or ATO/APL/DoD/FedRAMP claim."
+            },
+            "verification": "Historical and new delta proof distinguished individually; no old commercial matrix rerun."
+          }
+        ]
+      },
+      "acceptanceDecision": "ACCEPTED_CURRENT_OFFERED_READER_LOCAL_COVERAGE",
+      "finiteAcceptanceRule": "For every currently offered form/branch, match unchanged existing proof or record an exact missing verification. Do not replace unverified exposed forms with the dedicated workflow scope, remove dropdowns, claim unsupported variants, or silently convert government/migration integration gaps into exclusions.",
+      "proposedLocalCoverageDeclaration": "Current offered four-operation/four-region STANDARD and FIPS server profiles have historical unchanged-behavior and new delta evidence. Finite coverage decision remains open; operator crypto, government authorization and project identity migration are not established by local proof. GovCloud Data API is explicitly unavailable.",
+      "proposedUnsupportedScope": {
+        "items": [
+          "GovCloud Directory Service Data API is vendor-documented unavailable; ordinary GovCloud Directory Service is separate.",
+          "Shared directories, trusted-realm enumeration and hybrid directory configurations are not supported by this local-realm reader.",
+          "Other unqualified regions/partitions and directory/principal mutation or identity migration are not offered by this reader."
+        ],
+        "historyPreserved": [
+          {
+            "asOf": "2026-12-05",
+            "previous": [
+              "Reconcile separately supported shared/trusted-realm/hybrid directory and other partition/FIPS variants; current read workflow deliberately requires owned Active MicrosoftAD, primary region and Enabled data access."
+            ],
+            "resolution": "Published four-US FIPS server profile locally qualified. GovCloud Directory Service Data is vendor-unavailable; shared/trusted/hybrid scopes remain explicitly unsupported by this reader rather than silently advertised. Government operator/authorization requirements remain operational/project gates."
+          }
+        ],
+        "actualRequiredProjectGapsPreserved": true
+      },
+      "localDecision": "ALL_EXPOSED_READER_BRANCHES_RECONCILED_PROJECT_AND_OPERATIONAL_GATES_SEPARATE",
+      "sourceHashHistory": [
+        {
+          "asOf": "2026-12-04",
+          "hashes": {
+            "src/cloud/aws-directory-data-service.ts": "52f963cff8be538d6e5f454728e51b7855c59150f6eb3d9820a2b58a584f0295",
+            "src/cloud/aws-directory-data-files.ts": "627bf98464411cbc0956717558c1cb331e5715eeb63c22f9c0e42b45ef9c2139",
+            "src/cloud/aws-directory-data-service.test.ts": "7918c317af9f18ee8fc3ae8264eaa6a17886b7611b578740f00a381914c4a4b4"
+          },
+          "meaning": "Historical pre-FIPS/hybrid-guard source hashes; program/guide changed in the explicitly qualified delta."
+        }
+      ],
+      "endpointProfiles": [
+        "STANDARD",
+        "FIPS_ENDPOINTS"
+      ],
+      "operationalPrerequisites": [
+        "Supply approved operator cryptographic-module/version/mode evidence where the applicable boundary requires it; server endpoint qualification is not client CMVP proof.",
+        "Retain data-owner read/retention authority and applicable agency/State product/architecture/AO/ATO/transfer-boundary decisions in the shared classification-and-authorization acceptance work."
+      ],
+      "previousProposedLocalCoverageDeclaration": "Proposed local coverage: the sole offered aws_service_directory_data_read builder, four owned Active MicrosoftAD local-realm read operations, four enforced commercial primary regions, exact account/directory/principal and bounded pagination branches plus required rejection cases in this contract. Four historical GUI packages remain all-current-source-exact by hash; the previously exercised35-case SDK executable is unchanged. No raw TF/CFN/Ansible sibling forms are exposed. Shared/trusted/hybrid/other-partition APIs are not offered by this reader; government/project migration acceptance remains separately open.",
+      "acceptedLocalCoverage": "Finite local coverage reconciled for the sole offered read builder: USERS/GROUPS/MEMBERS/GROUPS_FOR_MEMBER; four enforced US commercial primary regions; STANDARD/omitted legacy and explicit published FIPS_ENDPOINTS profiles across STS, Directory Service eligibility and data reads; exact owner/Active MicrosoftAD/non-hybrid/Enabled/local-realm and bounded pagination guards. Existing35-case standard behavior proof and four exports are reused for unchanged branches; current FIPS/hybrid delta35 scenarios89calls zGExRJ and current exact package qQeejZ qualify changed program/guide. Seven combined current builder tests passed. GovCloud Directory Service Data API is explicitly vendor-unavailable, not an unimplemented promised endpoint. Shared/trusted/hybrid/writes are explicitly not offered by this read builder. This is local offered-workflow coverage, not client CMVP, production authorization, identity migration or platform completion."
+    },
+    {
+      "id": "aws-control-catalog",
+      "acceptedRegions": [
+        "us-east-1",
+        "us-gov-east-1",
+        "us-gov-west-1"
+      ],
+      "operations": [
+        "CONTROLS",
+        "GET",
+        "MAPPINGS",
+        "DOMAINS",
+        "OBJECTIVES",
+        "COMMON"
+      ],
+      "mandatoryBranches": [
+        "GET exact control ARN; commercial global catalog or regional ControlTower alias",
+        "MAPPINGS optional exact control/common-control filters and ALL/FRAMEWORK/COMMON_CONTROL/RELATED_CONTROL selection",
+        "OBJECTIVES optional domain and COMMON optional objective filter",
+        "1–50pages and optional resume token for all listing operations; GET bypasses pagination",
+        "Both published GovCloud service endpoints, matching STS and aws-us-gov caller/requested/returned identities; endpoint publication is separate from operator cryptographic module validation.",
+        "Commercial us-east-1 STANDARD or published FIPS server endpoint profile consistently covers STS and Control Catalog; legacy omitted/default config unchanged, GovCloud hidden fields ignored by builder and mixed imported profile rejected."
+      ],
+      "requiredNegativeCases": [
+        "Malformed/coerced account/operation/region/approval, malformed/wrong-kind/foreign-partition ARN",
+        "GET without exact control; invalid mapping selector or incompatible filters",
+        "Invalid pages/resume token, repeated/malformed/service-sized pagination token, duplicate/conflicting records",
+        "Wrong caller account and SDK denied/error responses",
+        "No enable/control deployment, workload assessment, compliance or authorization pass inferred",
+        "Cross-partition caller, control/parent/common filters, aliases and nested returned catalog identities; exact caller rejection before catalog client creation.",
+        "Coerced/unknown commercial profile, imported GovCloud commercial-profile fields, custom endpoint field, wrong partition and retention approval; no profile fallback."
+      ],
+      "concreteUnverifiedExposedBranches": [],
+      "notOfferedByDedicatedWorkflow": [
+        "China and additional unqualified API regions are not offered by this reader.",
+        "Control activation, policy enforcement and workload assessment require their separate implementation and authorization workflows."
+      ],
+      "sourceFiles": [
+        "src/cloud/aws-controlcatalog-service.ts",
+        "src/cloud/aws-controlcatalog-files.ts",
+        "src/cloud/aws-controlcatalog-service.test.ts"
+      ],
+      "offeredSourceSnapshot": {
+        "terraform": [
+          {
+            "id": "aws_service_controlcatalog_read",
+            "label": "Read control catalog, regional details and framework mappings (SDK)",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Catalog API region",
+                "control": "select",
+                "blankLabel": "Select the reviewed API region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "US East (N. Virginia) — commercial catalog API"
+                  },
+                  {
+                    "value": "us-gov-east-1",
+                    "label": "us-gov-east-1 — published GovCloud service endpoint"
+                  },
+                  {
+                    "value": "us-gov-west-1",
+                    "label": "us-gov-west-1 — published GovCloud service endpoint"
+                  }
+                ]
+              },
+              {
+                "id": "endpoint_profile",
+                "label": "Commercial service endpoint profile",
+                "control": "select",
+                "default": "STANDARD",
+                "showWhen": {
+                  "input": "aws_region",
+                  "equals": [
+                    "us-east-1"
+                  ]
+                },
+                "options": [
+                  {
+                    "value": "STANDARD",
+                    "label": "Standard regional endpoints"
+                  },
+                  {
+                    "value": "FIPS_ENDPOINTS",
+                    "label": "Published FIPS server endpoints"
+                  }
+                ],
+                "hint": "Applies to STS and Control Catalog together. GovCloud uses its published service endpoints independently. Review operator cryptographic-module requirements separately."
+              },
+              {
+                "id": "account",
+                "label": "Expected querying account ID",
+                "control": "text"
+              },
+              {
+                "id": "operation",
+                "label": "Catalog operation",
+                "control": "select",
+                "default": "CONTROLS",
+                "options": [
+                  {
+                    "value": "CONTROLS",
+                    "label": "List available controls"
+                  },
+                  {
+                    "value": "GET",
+                    "label": "Read exact control details and regional scope"
+                  },
+                  {
+                    "value": "MAPPINGS",
+                    "label": "List framework, common or related-control mappings"
+                  },
+                  {
+                    "value": "DOMAINS",
+                    "label": "List domains"
+                  },
+                  {
+                    "value": "OBJECTIVES",
+                    "label": "List objectives"
+                  },
+                  {
+                    "value": "COMMON",
+                    "label": "List common controls"
+                  }
+                ]
+              },
+              {
+                "id": "pages",
+                "label": "Maximum pages",
+                "control": "number",
+                "default": 10,
+                "min": 1,
+                "max": 50,
+                "showWhen": {
+                  "input": "operation",
+                  "notEquals": [
+                    "GET"
+                  ]
+                },
+                "hint": "100 records per page; incomplete output is explicitly marked."
+              },
+              {
+                "id": "token",
+                "label": "Resume token",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "notEquals": [
+                    "GET"
+                  ]
+                },
+                "hint": "Optional exact token from a prior incomplete result with the same operation and filters."
+              },
+              {
+                "id": "control",
+                "label": "Control ARN",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "GET",
+                    "MAPPINGS"
+                  ]
+                },
+                "hint": "Required for exact details; optional mapping filter. Use the selected partition’s global catalog ARN or regional Control Tower control alias."
+              },
+              {
+                "id": "domain",
+                "label": "Domain ARN filter",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "OBJECTIVES"
+                  ]
+                },
+                "hint": "Optional single domain ARN returned by the catalog."
+              },
+              {
+                "id": "objective",
+                "label": "Objective ARN filter",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "COMMON"
+                  ]
+                },
+                "hint": "Optional single objective ARN returned by the catalog."
+              },
+              {
+                "id": "common",
+                "label": "Common control ARN filter",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "MAPPINGS"
+                  ]
+                },
+                "hint": "Optional single common-control ARN."
+              },
+              {
+                "id": "mapping",
+                "label": "Mapping type",
+                "control": "select",
+                "default": "ALL",
+                "options": [
+                  {
+                    "value": "ALL",
+                    "label": "All mapping types"
+                  },
+                  {
+                    "value": "FRAMEWORK",
+                    "label": "Framework mappings"
+                  },
+                  {
+                    "value": "COMMON_CONTROL",
+                    "label": "Common controls"
+                  },
+                  {
+                    "value": "RELATED_CONTROL",
+                    "label": "Related controls"
+                  }
+                ],
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "MAPPINGS"
+                  ]
+                }
+              },
+              {
+                "id": "approved",
+                "label": "Catalog query and local evidence retention approved",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved for this identity and metadata boundary"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "ansible": [],
+        "native": []
+      },
+      "sourceHashes": {
+        "src/cloud/aws-controlcatalog-service.ts": "12facdc7a121ff07e86732ba1ccada61c549663bf4df1b5387bd55c07645b94d",
+        "src/cloud/aws-controlcatalog-files.ts": "2ed9ceed63829b643aad7998c2ee7cd1a9faa3b19110a6296011aa1c8172b478",
+        "src/cloud/aws-controlcatalog-service.test.ts": "d92101476a6ecdff6bd1c0be340a45b9c1fae9043024067daeb374d14d9ac21c"
+      },
+      "currentReview": {
+        "path": "docs/platform-delivery-reviews.json",
+        "jsonPointer": "/aws/services/aws-control-catalog",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Complete finite offered-reader coverage reconciliation across six operations, STANDARD/FIPS_ENDPOINTS in commercial us-east-1 and the two published GovCloud service endpoint paths. Local reads do not establish operator cryptographic-module/mode, agency authorization or control effectiveness."
+        ],
+        "openGates": [
+          "explicit-remaining-requirements",
+          "variant-coverage-review"
+        ],
+        "variants": [
+          {
+            "id": "commercial-us-east-1-six-catalog-read-operations-and-supported-filters",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Official Control Catalog API/GetControl/ListControlMappings/parent-filter docs and actual SDK1.44.12 shape reviewedDec2-3:6read operations, exact parent/control/common/mapping-type filters, GLOBAL/REGIONAL scope and alias semantics; not ControlTower governedRegions or workloadcompliance.",
+              "implementation": "src/cloud/aws-controlcatalog-service.ts/files.ts; actual catalog builder aws_service_controlcatalog_read. Strict active inputs/config, explicit retained evidence, exact owner/partition, pinnedTLS-SigV4, bounded reads/response/output, canonicalmetadata, pagination/resume and no writes.",
+              "input-validation": "2focused units plus31actual SDK model/Stubber cases M2QVo7 pass:all6operations, exact filters/mappingtypes, aliases/scopes, pagination/resume/full-prefix markers, dedup/conflict and identity/approval/JSON guards. Hidden stale fields ignored.",
+              "code-export": "ActualChrome u3e0sK SIX distinct source-exact ZIPs, one peroperation; every sourcefile/account/APIregion (overrides other page seed)/conditionalfields/invalidactive+approval guards. Separate project-onlyZ2C3Vb preserves allsource+exactIMPLEMENTATION/manifest under001-aws with correct SDK-aware rootREADME. December5 GovCloud delta intentionally changes program/guide bytes; prior source-exact packages remain historical proof. Current delta export aCZ2wm and SDK i6jCz6 qualify the changed partition/endpoint behavior; unchanged commercial filters/pagination/retention logic is reused, not a new commercial six-export run. December5 commercial US1 FIPS delta changes current program/guide bytes. These earlier packages remain historical proof; new current export ETpMFg and delta absJmQ cover the profile change, with one current standard and one GovCloud baseline. No old commercial/GovCloud matrices were rerun.",
+              "provider-validation": "No Terraform/CFN resources; provider init/validate not applicable. Actual boto3/botocore1.44.12 SDK model/Stubber M2QVo7 validates live-model request/response shapes and pinned constructors with sockets/DNSblocked/dummyidentity. No live API or enabledcontrol.",
+              "browser-flow": "tools/check-controlcatalog-flow.mjs6exportsu3e0sK +1separateprojectZ2C3Vb; reusablecheck-sdk-service-flow.mjs singlecase+project+invalidpages veJsWI qualified once (not relabelled6rerun). Latestbuild1059-16 and completed parallel-aws-typecheck.log no changedpathdiagnostics, older unrelatedremain.",
+              "procedures": "SERVICE-SETUP.md covers selected IAMaction, installation/explicitretentionflag/newoutput command, actualquery/record IDs, exactduplicates vs differentmappings, partial/resumedcatalog distinction, alias confirmation, GLOBAL/REGIONAL limitations, manualagencybaseline/authority/evidence review, retry/recovery/retention. SDK-onlydelivery and projectrootREADME now identify actualexecution.",
+              "cost-inputs": "No infrastructure provisioned or inventedprice/savings; operator/network/evidencestorage and actualcontrol-enforcement costs remain separateTCO inputs.",
+              "data-boundary": "Account/commercialpartition checked before catalogreads, config+operator retentionapproval beforeSDKsession, pinnedregionalTLS/SigV4/no configuredURLs/onereadattempt/caps/exclusiveoutput. No inventory/classification payload upload, controlenforcement/ATO/FIPS/DoDIN/CDM/DoS approval claims or internalpolicy invention."
+            },
+            "verification": "Historical and new delta proof distinguished individually; no old SDK/browser matrices rerun."
+          },
+          {
+            "id": "govcloud-two-region-six-read-operations-partition-bound-published-service-endpoints",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "docs/aws-reader-government-applicability-dec5.json: official Control Catalog endpoint reference lists both GovCloud regions; AWS FIPS table lists their ordinary service hostnames; official GovCloud launch/mapping and partition ARN references reviewed. Six read operations only, no control enablement or authorization.",
+              "implementation": "src/cloud/aws-controlcatalog-service.ts/files.ts now offer us-gov-east-1/us-gov-west-1 beside existing commercial us-east-1. Exact regional clients and derived aws-us-gov partition, caller/requested/returned catalog identity validation, unchanged bounded query/pagination/retention workflow.",
+              "input-validation": "Three focused current builder tests pass: both GovCloud choices/all six operations, valid same-partition aliases and filters; commercial/China/mixed-partition active inputs rejected and hidden fields ignored. tools/check-controlcatalog-gov-sdk.mjs validates config before sessions and exact caller before catalog client creation.",
+              "code-export": "One actual current-source-exact SDK GUI ZIP .work/tmp/sdk-service-browser-aCZ2wm/report.json on build1081/16 compares every source file, IMPLEMENTATION and manifest account/GovCloud API region. The new program/guide intentionally supersede historical Control Catalog executable/guide byte identity; historical commercial six-export proof is not relabeled a new run. December5 commercial US1 FIPS delta changes current program/guide bytes. These earlier packages remain historical proof; new current export ETpMFg and delta absJmQ cover the profile change, with one current standard and one GovCloud baseline. No old commercial/GovCloud matrices were rerun.",
+              "provider-validation": "SDK-only workflow emits no Terraform/CloudFormation, so provider init/validate is not applicable. Actual boto3/botocore1.44.12 delta proof .work/tmp/controlcatalog-gov-sdk-i6jCz6/report.json:36 scenarios/52 modeled calls, six operations and three mapping types across both GovCloud regions, two-page reads, caller/config/response/nested-ARN/alias/denial rejection plus one commercial baseline; sockets/DNS blocked, synthetic metadata. Unchanged commercial operation/bounds proof reused, old31-case matrix not rerun.",
+              "browser-flow": "tools/check-sdk-service-flow.mjs --cases tools/fixtures/controlcatalog-gov-sdk-flows.json passes one current OBJECTIVES export with differing commercial page seed, GovCloud actual placement and commercial-domain rejection after editing. Evidence sdk-service-browser-aCZ2wm; no AWS calls.",
+              "procedures": "Current SERVICE-SETUP.md covers separate intended GovCloud credentials, exact published normal service endpoint spellings, matching regional STS, same-partition identifiers, read-only report procedure, incomplete/resumed catalog semantics, local retention, recovery and separate control/workload/agency decisions.",
+              "cost-inputs": "No infrastructure, subscription, price or savings created. Operator/network/evidence-storage and actual control-enforcement costs remain separate TCO inputs.",
+              "data-boundary": "Caller account+aws-us-gov ARN checked before catalog client, cross-partition requested and nested returned catalog/Tower identities rejected. Pins HTTPS/SigV4 endpoints, ignores configured endpoint URLs, bounded response/output and one attempt. Published service TLS endpoint classification is not operator cryptographic-module validation, ATO/APL/FedRAMP/DoD authorization or workload assessment; operatorCryptoValidationProven=false and authorizationGranted=false."
+            },
+            "verification": "Historical and new delta proof distinguished individually; no old SDK/browser matrices rerun."
+          },
+          {
+            "id": "commercial-us-east-1-published-fips-server-endpoint-profile",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Published Control Catalog General Reference and STS endpoint tables identify controlcatalog-fips.us-east-1.amazonaws.com and sts-fips.us-east-1.amazonaws.com. This delta covers only the already offered commercial us-east-1 API region; it adds no other Control Catalog regions.",
+              "implementation": "src/cloud/aws-controlcatalog-service.ts/files.ts adds a commercial-only STANDARD/FIPS_ENDPOINTS selector. Omitted/default STANDARD config remains legacy-identical. Both STS and catalog use the selected exact endpoint profile without fallback. GovCloud hides/ignores retained commercial form fields, emits no commercial profile in config, and keeps its published normal service hostnames.",
+              "input-validation": "Four current focused builder units pass: all six commercial FIPS operations, legacy config identity, malformed/coerced/unknown profiles, cross-partition filters and ignored stale hidden GovCloud fields. Direct imported GovCloud configs with a commercial-only profile field fail before clients.",
+              "code-export": "One actual current-source-exact US1 FIPS package .work/tmp/sdk-service-browser-ETpMFg/report.json on build1084/16 compares all four generated files, IMPLEMENTATION and manifest/API region, with approval invalidation. New program/guide bytes intentionally supersede historical standard/GovCloud package byte identity; those older packages are not relabeled current exports.",
+              "provider-validation": "SDK-only workflow has no Terraform/CloudFormation/provider module. New tools/check-controlcatalog-fips-sdk.mjs .work/tmp/controlcatalog-fips-sdk-absJmQ/report.json:20 scenarios/21 actual botocore1.44.12 modeled calls, all six US1 FIPS reads, one omitted-profile standard baseline, one unchanged GovCloud normal-endpoint baseline and profile/config/caller/response/denial/approval failures. Sockets/DNS blocked, dummy identities/synthetic metadata. No old31 commercial or36 GovCloud matrix rerun.",
+              "browser-flow": "tools/check-sdk-service-flow.mjs --cases tools/fixtures/controlcatalog-fips-sdk-flows.json passes exactly one current FIPS CONTROLS export ETpMFg with a differing page-region seed and retention approval rejection. No live AWS calls or control changes.",
+              "procedures": "Current guide identifies literal approved commercial FIPS URLs, same-profile STS/catalog routing, preserved GovCloud endpoint behavior, legacy/default config, unsupported mixed imported profiles, SDK FIPS flag false with pinned URLs, metadata-retention procedure and independent operator cryptographic-module/government authorization review.",
+              "cost-inputs": "No resources, subscriptions, rates or savings created. Operator/network/evidence storage and actual control-enforcement service costs remain separate TCO inputs.",
+              "data-boundary": "Exact account/partition and catalog ARN guards remain before/query and during metadata validation. Pins HTTPS/SigV4, ignores configured endpoint URLs, bounded pages/responses/output and one attempt. Published FIPS server endpoints are not proof of operator CMVP/module/mode, ATO/APL/FedRAMP/DoD authorization or workload control effectiveness; output operatorCryptoValidationProven=false, controlsEnabled=false and authorizationGranted=false."
+            },
+            "verification": "Historical and new delta proof distinguished individually; no old SDK/browser matrices rerun."
+          }
+        ]
+      },
+      "acceptanceDecision": "ACCEPTED_CURRENT_OFFERED_READER_LOCAL_COVERAGE",
+      "finiteAcceptanceRule": "For every currently offered form/branch, match unchanged existing proof or record an exact missing verification. Do not replace unverified exposed forms with the dedicated workflow scope, remove dropdowns, claim unsupported variants, or silently convert government/migration integration gaps into exclusions.",
+      "proposedLocalCoverageDeclaration": "Current six-operation reader paths have recorded standard/GovCloud behavior proof and explicitly qualified current endpoint-profile deltas. Finite coverage decision remains open; no government production, operator CMVP, control effectiveness or full migration claim. Historical package/program hashes are not relabeled current.",
+      "proposedUnsupportedScope": {
+        "items": [
+          "China and additional unqualified API regions are not offered by this reader.",
+          "Control activation, policy enforcement and workload assessment require their separate implementation and authorization workflows."
+        ],
+        "historyPreserved": [
+          {
+            "asOf": "2026-12-05",
+            "previous": [
+              "Qualify additional API regions/partitions/FIPS where supported; current reviewed execution is commercial us-east-1."
+            ],
+            "resolution": "GovCloud endpoint/partition path locally qualified; commercial FIPS qualification remains a concrete required gap. Broader government/project integration remains open."
+          },
+          {
+            "asOf": "2026-12-05",
+            "previous": [
+              "Qualify the published commercial FIPS endpoint profile for the currently offered Control Catalog API region us-east-1 and its matching STS endpoint; retain the separately qualified two GovCloud paths. Other published commercial API regions are not silently added to the current offered-form contract."
+            ],
+            "resolution": "Published FIPS server endpoint profile qualified for the existing commercial us-east-1 reader; no additional commercial API regions added. Finite offered-reader coverage decision and separate government/project authorization remain open."
+          }
+        ],
+        "actualRequiredProjectGapsPreserved": true
+      },
+      "localDecision": "ALL_EXPOSED_READER_BRANCHES_RECONCILED_PROJECT_AND_OPERATIONAL_GATES_SEPARATE",
+      "sourceHashHistory": [
+        {
+          "asOf": "2026-12-04",
+          "hashes": {
+            "src/cloud/aws-controlcatalog-service.ts": "a5b63b52a312c12a680fde6769eb5f62661b7932c3660f4dae88de72e90fe412",
+            "src/cloud/aws-controlcatalog-files.ts": "edad948131d9a42cd731f921a5a00b5e5bdecdbebaaeaa8cd64bdaa124e60592",
+            "src/cloud/aws-controlcatalog-service.test.ts": "61214879b91e28f0968cffd726b954ace2209480bd46fafb04d284a0694a1731"
+          },
+          "meaning": "Historical pre-GovCloud source hashes; not current program/guide byte identity after the qualified delta."
+        },
+        {
+          "asOf": "2026-12-05",
+          "hashes": {
+            "src/cloud/aws-controlcatalog-service.ts": "40ef41f276e11771c7586bb0b25d77c51996f7fe7b6fecff982eb7a44b21bfe9",
+            "src/cloud/aws-controlcatalog-files.ts": "df764675f534fbb540a78f34c5a8366ea8342f003f20d260471c8ddbc5860fce",
+            "src/cloud/aws-controlcatalog-service.test.ts": "3c1aa514f334072f3fc518e8cea9c1bf088931a5ea579a9e5c796c9455635104"
+          },
+          "meaning": "Historical GovCloud-delta source hashes before the commercial US1 profile. No claim of unchanged whole-program bytes after this delta."
+        }
+      ],
+      "previousProposedLocalCoverageDeclaration": "Proposed local coverage: the sole offered aws_service_controlcatalog_read builder, all six catalog operations and supported optional/conditional filters, mappingtypes, exact control aliases, bounded pages/resume and account/metadata-boundary guards through the enforced us-east-1 API endpoint. Six historical GUI packages including IMPLEMENTATION remain all-current-source-exact; the previously exercised31-case SDK executable is unchanged. Other API regions/partitions are not offered. Control activation, workload assessment, ATO and full migration integration are not inferred and remain separate project requirements.",
+      "endpointProfiles": {
+        "commercialUsEast1": [
+          "STANDARD",
+          "FIPS_ENDPOINTS"
+        ],
+        "govCloud": "Published normal service endpoints; commercial profile field omitted/rejected in imported config"
+      },
+      "operationalPrerequisites": [
+        "Provide applicable approved operator cryptographic-module/version/mode evidence independently of server endpoint publication.",
+        "Retain agency/data-owner metadata read, retention, transfer and product/architecture/AO/ATO decisions in shared government/classification acceptance work."
+      ],
+      "acceptedLocalCoverage": "Finite local coverage reconciled for the sole offered read builder: all six operations and supported mapping/filter/alias/pagination/resume branches; commercial us-east-1 STANDARD/omitted legacy and explicit published FIPS_ENDPOINTS; both enforced GovCloud regions with published normal service hosts, exact partition/caller/requested and returned identity guards. Existing31-case standard behavior proof is reused for unchanged branches; Gov delta36 scenarios52calls i6jCz6/aCZ2wm and current US1 FIPS delta20 scenarios21calls absJmQ/ETpMFg qualify changed program/guide with legacy and Gov baselines. Seven combined current builder tests passed. No other commercial API regions were silently added to the offered contract. This is read-only local metadata coverage, not control activation/effectiveness, client CMVP, agency authorization or platform completion."
+    },
+    {
+      "id": "aws-artifact",
+      "acceptedRegions": [
+        "us-east-1"
+      ],
+      "documentSigningRegions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-1",
+        "us-west-2"
+      ],
+      "operations": [
+        "LIST",
+        "METADATA",
+        "AGREEMENTS",
+        "two-stage exact-version report PDF retrieval"
+      ],
+      "mandatoryBranches": [
+        "LIST/AGREEMENTS1–20pages and explicitly incomplete results",
+        "METADATA exact report-16characterID and version1..2147483647",
+        "Exact report version/term review staged separately before document retrieval",
+        "Document-region allowlist4USregions and maximum1–100MiB PDF, response-derived URL/host/region/method/content verification",
+        "Calling identity customer agreement visibility is not organization-wide agreement enumeration or acceptance"
+      ],
+      "requiredNegativeCases": [
+        "Missing/coerced approval, malformed report/version/page/size/region/account",
+        "Wrong owner identity, denied/no entitlement and inconsistent report metadata/version",
+        "Unapproved/redirected/foreign/mismatched-region URL, expired signature, unexpected HTTP method or host",
+        "Wrong content type/non-PDF, oversized/short/malformed transfer, no overwrite and no secret/URL persistence",
+        "Duplicate/conflicting rows and bounded/repeated pagination; no agreement acceptance/termination or organizational discovery"
+      ],
+      "concreteUnverifiedExposedBranches": [],
+      "notOfferedByDedicatedWorkflow": [
+        "Artifact agreement acceptance/termination or organization-wide account inventory",
+        "Other API/document partitions or regions rejected by current builders",
+        "Real customer entitlement is operational authorization, not proof that local access/denial guards are absent"
+      ],
+      "sourceFiles": [
+        "src/cloud/aws-artifact-service.ts",
+        "src/cloud/aws-artifact-files.ts",
+        "src/cloud/aws-artifact-download-service.ts",
+        "src/cloud/aws-artifact-download-files.ts"
+      ],
+      "offeredSourceSnapshot": {
+        "terraform": [
+          {
+            "id": "aws_service_artifact_reports",
+            "label": "Read Artifact report or agreement metadata (SDK)",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Artifact API region",
+                "control": "select",
+                "blankLabel": "Choose the reviewed API region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "US East (N. Virginia) — commercial Artifact API"
+                  }
+                ]
+              },
+              {
+                "id": "account",
+                "label": "Expected querying AWS account ID",
+                "control": "text"
+              },
+              {
+                "id": "operation",
+                "label": "Metadata operation",
+                "control": "select",
+                "default": "LIST",
+                "options": [
+                  {
+                    "value": "LIST",
+                    "label": "List available report metadata"
+                  },
+                  {
+                    "value": "METADATA",
+                    "label": "Read one exact report version"
+                  },
+                  {
+                    "value": "AGREEMENTS",
+                    "label": "List customer agreements applicable to this identity"
+                  }
+                ]
+              },
+              {
+                "id": "pages",
+                "label": "Maximum catalog pages",
+                "control": "number",
+                "default": 10,
+                "min": 1,
+                "max": 20,
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "LIST",
+                    "AGREEMENTS"
+                  ]
+                },
+                "hint": "100 records per page. An unfinished catalog is labelled incomplete."
+              },
+              {
+                "id": "report",
+                "label": "Artifact report ID",
+                "control": "text",
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "METADATA"
+                  ]
+                },
+                "hint": "report- followed by the exact16-character ID from the catalog."
+              },
+              {
+                "id": "version",
+                "label": "Exact report version",
+                "control": "number",
+                "default": 1,
+                "min": 1,
+                "max": 2147483647,
+                "showWhen": {
+                  "input": "operation",
+                  "equals": [
+                    "METADATA"
+                  ]
+                }
+              },
+              {
+                "id": "approved",
+                "label": "Artifact metadata access and local retention approved",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved for this account and boundary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aws_service_artifact_report_download",
+            "label": "Retrieve report terms, then an explicitly reviewed report (SDK)",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Artifact API region",
+                "control": "select",
+                "blankLabel": "Select the reviewed API region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "US East (N. Virginia) — commercial Artifact API"
+                  }
+                ]
+              },
+              {
+                "id": "account",
+                "label": "Expected querying AWS account ID",
+                "control": "text"
+              },
+              {
+                "id": "report",
+                "label": "Artifact report ID",
+                "control": "text"
+              },
+              {
+                "id": "version",
+                "label": "Exact report version",
+                "control": "number",
+                "default": 1,
+                "min": 1,
+                "max": 2147483647
+              },
+              {
+                "id": "document_region",
+                "label": "Approved document S3 signing region",
+                "control": "select",
+                "blankLabel": "Choose the approved document region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "us-east-1"
+                  },
+                  {
+                    "value": "us-east-2",
+                    "label": "us-east-2"
+                  },
+                  {
+                    "value": "us-west-1",
+                    "label": "us-west-1"
+                  },
+                  {
+                    "value": "us-west-2",
+                    "label": "us-west-2"
+                  }
+                ],
+                "hint": "Must match the region in the service-returned presigned S3 URL. API region alone does not approve document transfer."
+              },
+              {
+                "id": "max_mib",
+                "label": "Maximum PDF size (MiB)",
+                "control": "number",
+                "default": 50,
+                "min": 1,
+                "max": 100
+              },
+              {
+                "id": "approved",
+                "label": "Document access, S3 region and local retention approved",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved document boundary and authorized reviewer"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "ansible": [],
+        "native": []
+      },
+      "sourceHashes": {
+        "src/cloud/aws-artifact-service.ts": "7efb0485e2776df9e13b9b127f563ef8ebe4f16214be9d7e27cc43f5a890a9dd",
+        "src/cloud/aws-artifact-files.ts": "ef36bc631a4c5eb8fcf9345c0912d3c3b85597ce59c998ef210a8cb304229c12",
+        "src/cloud/aws-artifact-download-service.ts": "172c2d3375ce125fe7393db9cf0f2afd392992b707ef7b00bdcdd432eb57c971",
+        "src/cloud/aws-artifact-download-files.ts": "6e3cf6d9431b21ca01b645d99949ecf378907c8ded79dffc1c716e20555fd630"
+      },
+      "currentReview": {
+        "path": "docs/platform-delivery-reviews.json",
+        "jsonPointer": "/aws/services/aws-artifact",
+        "variantCoverage": "",
+        "remainingWork": [
+          "Qualify other supported partitions/regions and operational entitlement separately; current metadata recipe is commercial us-east-1 only."
+        ],
+        "openGates": [
+          "explicit-remaining-requirements",
+          "variant-coverage-review"
+        ],
+        "variants": [
+          {
+            "id": "commercial-us-east-1-report-catalog-or-exact-version-metadata",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Official Artifact ListReports/GetReportMetadata and Service Authorization Reference reviewed December2. Catalog100perpage/max20pages with incomplete marker, exact report ID/version, owner identity and metadata retention scope; document/terms/agreement operations excluded explicitly.",
+              "implementation": "src/cloud/aws-artifact-service.ts; src/cloud/aws-artifact-files.ts; catalog wiring. AWS SDK reader only, no fake Terraform module.",
+              "input-validation": "2focused builder tests reject malformed owner/region/approval/operation/numerics/non-scalars with no files; inactive fields ignored. ActualSDK23cases A1arB5 test strict configuration, duplicate/nonfinite JSON, no-session-before-approval, exact report response, ownership, bounded/repeated-token pagination and conflict handling.",
+              "code-export": "ActualChrome y8kji4:2catalog/metadata ZIPs compare EVERY source artifact, manifest account/region, conditional fields, approval rejection and SDK-only implementation procedure. Earlier AtwM1B superseded only by added cost-guide paragraph; executable reader unchanged.",
+              "provider-validation": "Not applicable: this variant emits no Terraform/CloudFormation infrastructure. Actual boto3/botocore1.44.12 SDK model/Stubber A1arB5 validates real method/parameter/response shapes and pinned constructor configuration with DNS/sockets blocked/dummy credentials. No provider init/validate or live API run claimed.",
+              "browser-flow": "tools/check-artifact-flow.mjs y8kji4;2exact-source exports pass. tools/check-service-entry-guidance.mjs aws-cloudshell passes. Build1053modules/16assets.",
+              "procedures": "SERVICE-SETUP.md: reviewed temporary identity/permissions, dependency installation, explicit --approve-metadata-retention/new-directory command, incomplete catalog/observation reconciliation, retention and separate approved document terms/download steps. SDK-only IMPLEMENTATION.md no longer issues nonexistent Terraform commands.",
+              "cost-inputs": "Setup explicitly states no infrastructure provisioned or price/savings inferred. Actual operator/network/evidence storage costs and supplier terms belong in separate TCO; no invented price.",
+              "data-boundary": "Metadata-only retention approval/config and operator flag before SDK session; account/partition verified before Artifact reads, explicit us-east-1 TLS/SigV4 endpoints ignore configured URLs, one-attempt bounded reads/exclusive local report. No inventory upload/report PDF/download token/agreement action; no GovCloud/FIPS/classified/ATO claim."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "commercial-us-east-1-two-stage-reviewed-report-pdf-four-approved-us-s3-signing-regions",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Official GetTermForReport/GetReport/downloading reports primary sources reviewed December2. Separate terms capture then explicit reviewed hash/account/retention confirmation for one exact report version, PDF-only, approved S3 signing region and configured1..100MiB size cap.",
+              "implementation": "src/cloud/aws-artifact-download-service.ts; src/cloud/aws-artifact-download-files.ts; shared READ-REPORTS.py exact-version identity reader; catalog has separate metadata and document workflows.",
+              "input-validation": "2download builder tests pass across4document regions, malformed inputs nofiles.29SDK/transport cases RYiAW6 pass: changed fresh terms reference/unpublished report/accessdenied, receipt config/age/hash/localbytes/version guards before sessions, URL scheme/host/credentials/region/duplicatekey/fragment rejection, no redirects, PDF/size/Content-Length guards and inactive CLI flag rejection.",
+              "code-export": "ActualChrome vgAD68 FOUR source-exact ZIP exports (catalog, exactversion metadata, documentUS1/documentWest2), each distinct preserved filename, every source file compared. HDjTft earlier4comparison run retained2DOWNLOADs under one tempfilename; vgAD68 supersedes that evidence storage issue.",
+              "provider-validation": "No Terraform/CFN resources: provider init/validate not applicable. Real boto3/botocore1.44.12 Stubber RYiAW6 validates actual GetReportMetadata/GetTermForReport/GetReport request and response shapes, TLS/SigV4/pinned-client construction; synthetic HTTP transport and networkblocked/dummyidentity. No vendor report or terms acceptance performed.",
+              "browser-flow": "tools/check-artifact-flow.mjs vgAD68 FOUR exports pass conditionalcontrols/separate documentRegion/account/APIregion/approval rejection/no fakeTerraform guide.17focused tests pass; build1055modules/16assets; completed full scoped TS no changed production/test diagnostics, older unrelated remain.",
+              "procedures": "Exported SERVICE-SETUP.md gives two explicit commands, authorized manual review, reviewed SHA256/account confirmation,1hour localreceipt freshness (not AWS lifetime claim), shared-RDM-independent evidence retention, PDF attachments, protected tokenreceipt and failure/partialdirectory recovery. SDK-only delivery guidance links real procedures.",
+              "cost-inputs": "No cloud resources or fabricated charges/savings. Guide requires actual operator/network/evidence storage and supplier terms as separateTCO inputs.",
+              "data-boundary": "Separate explicit document-region approval, config-bound localreceipt, localPDF hash+operatorconfirmedhash+account before SDK; fresh servermetadata termsreference check beforeGetReport. HTTPS commercial S3 SigV4 signing-region/host bound, no redirects/environmentproxy, cappedPDF transport, presigned URLs absentfromreceipts/console, tokens onlyprotectedlocaltermsreceipt. No account/orgagreement API; no Gov/FIPS/classified/ATO claim."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "commercial-us-east-1-calling-identity-customer-agreement-visibility",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Official ListCustomerAgreements/CustomerAgreementSummary and managing-agreements primary sources reviewedDecember2; SDK1.44.12 includes actual ListCustomerAgreements. Read agreements applicable to calling identity, preserve inherited orgowner/state/terms references, no cross-account or all-member coverage inference.",
+              "implementation": "Existing aws_service_artifact_reports Metadata operation dropdown adds AGREEMENTS; shared READ-REPORTS.py uses bounded ListCustomerAgreements and separate AGREEMENT-METADATA.json output. No invented acceptance API, permissions grant or Terraform resource.",
+              "input-validation": "Builder active/inactive field guards and report/metadata predicates retained;31realSDKmodel cases znEnjD pass including account/inherited-org/empty/duplicate/partial/conflicting/missing-ID/unknown-state agreement results, approval/config/pagination/report/error guards. Foreign management owner is preserved rather than falsely rejected or relabelled.",
+              "code-export": "ActualChrome jBQWHD FIVE distinct preserved ZIPs compare every source file: reportcatalog/exactmetadata/agreements and2documentregion packages. Manifest/conditionalfields/approval rejection/no fakeTerraform instructions pass.",
+              "provider-validation": "No infrastructure resources, Terraform/CFN provider validation not applicable. Real boto3/botocore1.44.12 SDK model/Stubber31metadata+agreements znEnjD and29document transport ym0asN pass with networkblocked/dummy credentials; no live API or legal action.",
+              "browser-flow": "tools/check-artifact-flow.mjs jBQWHD5source-exactexports;17focusedtests/build1055-16; completedfullTS no changed artifact/delivery/catalog/guidance production or newtest diagnostics (older unrelated catalogtest/ArchPad/VCF diagnostics remain).",
+              "procedures": "Metadata guide documents calling-identity scope, completeness, activecount, inherited management ownership, no offline/historical/fullmembership coverage; separately authorized account/org console decisions, owner evidence, offline agreements and membership reconciliation. Reportterms remain separate.",
+              "cost-inputs": "No provisioned infra or synthetic production rate; retain actual operator/network/metadata-storage costs and supplier terms in separateTCO.",
+              "data-boundary": "Same exact owner/partition-before-Artifact-read/config+operator metadata approval/pinnedTLS-SigV4/endpoints/oneattempt/size+pagecaps/exclusive output controls. Agreement metadata may be governed; retained only under approved boundary; no accept/terminate/reactivate/Organizations trust calls."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          }
+        ]
+      },
+      "acceptanceDecision": "PROPOSED_FOR_REVIEW_NOT_CLOSED",
+      "finiteAcceptanceRule": "For every currently offered form/branch, match unchanged existing proof or record an exact missing verification. Do not replace unverified exposed forms with the dedicated workflow scope, remove dropdowns, claim unsupported variants, or silently convert government/migration integration gaps into exclusions.",
+      "proposedLocalCoverageDeclaration": "Proposed local coverage: both offered Artifact metadata/agreement and staged PDF builders; LIST/METADATA/AGREEMENTS, exact report version, per-operation pagination, four enforced document-region choices and bounded staged authorized retrieval/URL/content/nooverwrite guards. Five historical GUI packages including IMPLEMENTATION remain all-current-source-exact; previously exercised31-case metadata/agreement and29-case download programs are unchanged. Other API/document partitions/regions and legal agreement mutation are not offered. Real customer entitlement and production/government authorization remain operational/project gates, not claims of local entitlement.",
+      "proposedUnsupportedScope": {
+        "reason": "Only vague expansion beyond enforced offered reader branches; proposal requires root review before any review/progress reclassification.",
+        "historyPreserved": [
+          "Qualify other supported partitions/regions and operational entitlement separately; current metadata recipe is commercial us-east-1 only."
+        ],
+        "items": [
+          "Artifact agreement acceptance/termination or organization-wide account inventory",
+          "Other API/document partitions or regions rejected by current builders",
+          "Real customer entitlement is operational authorization, not proof that local access/denial guards are absent"
+        ],
+        "actualRequiredProjectGapsPreserved": true
+      },
+      "localDecision": "PROPOSED_ONLY_AWAITING_ROOT_HASH_REVIEW"
+    },
+    {
+      "id": "aws-price-list-service",
+      "acceptedRegions": [
+        "us-east-1",
+        "us-east-2",
+        "us-west-1",
+        "us-west-2"
+      ],
+      "apiRegions": [
+        "us-east-1"
+      ],
+      "operations": [
+        "Bundled EC2 OnDemand USD one-type LINUX/WINDOWS_LI quote",
+        "Regional single-AZ gp3 capacity/extraIOPS/extraThroughput rates"
+      ],
+      "mandatoryBranches": [
+        "Compute platform LINUX or WINDOWS_LI, shared/defaultCPU/noSQL, actual instance type,1–744usagehours; CPU/RAM bundled",
+        "gp3 monthly capacity/vendorGB-Mo and IOPS-Mo, GiB/s-month normalized to MiB/s-month using1024, no730hour multiplier",
+        "Unpriced/multiple/conditional/tiered/future/nonUSD/invalid-unit products explicitly rejected or unpriced; not cheapest silent pick",
+        "Separate TCO input integration: single-type hourly quote, Linux+Windows reviewed groups/portfolio, per-volume gp3 layout, current manual instance assignment identity links and invalidation"
+      ],
+      "requiredNegativeCases": [
+        "Wrong querying owner/partition/region/approval and hostile endpoint overrides",
+        "Malformed/conflicting/duplicate/paginated JSON, invalid/effective-date metadata and ambiguous terms",
+        "Mismatch operating system/BYOL/SQL/OptimizeCPU/tenancy/purchase term, unsupported region or currency",
+        "Do not infer instance count from RVTools vCPU, duplicate CPU/RAM/license charge, estatewide one-time performance baseline, aggregate duplicate/sharedRDM storage",
+        "Crossquote region/platform/currenthours/account mismatch, assignment duplicate/missing/stale identity and approval invalidation; no auto savings/rates/FX overwrite"
+      ],
+      "concreteUnverifiedExposedBranches": [
+        {
+          "id": "downstream-integration-open",
+          "requirement": "Full project sizing, all-cost TCO, migration waves/report/government gates remain open; priced compute+gp3 subset is not all AWS products or full estate migration readiness."
+        },
+        {
+          "id": "compute-portfolio-guide-stale",
+          "requirement": "Current aws-pricelist-files.ts priceListGuide step8 still describes Linux-only portfolio/Windows single-type-only despite recorded newer mixed-OS manual/group UI evidence. Reconcile exported procedure with actual currently offered UI; do not reopen pricing algorithms/provider proof solely for this guide delta.",
+          "state": "pricing-owner-source-correction-applied-current-Windows-export-pending"
+        }
+      ],
+      "notOfferedByDedicatedWorkflow": [
+        "Reservations/SavingsPlans/Spot, SQL/BYOL/customCPU, dedicated tenancy, othercurrencies or otherEC2/EBS storage classes",
+        "Every AWS service price and real contract invoices; these are not silently mandatory API variants of the two offered readers"
+      ],
+      "sourceFiles": [
+        "src/cloud/aws-pricelist-service.ts",
+        "src/cloud/aws-pricelist-files.ts",
+        "src/cloud/aws-pricelist-ebs-service.ts",
+        "src/cloud/aws-pricelist-ebs-files.ts"
+      ],
+      "offeredSourceSnapshot": {
+        "terraform": [
+          {
+            "id": "aws_service_pricelist_ec2",
+            "label": "Read a regional EC2 bundled Linux or Windows LI quote (SDK)",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Region / site",
+                "control": "select",
+                "blankLabel": "Select a region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "us-east-1"
+                  },
+                  {
+                    "value": "us-east-2",
+                    "label": "us-east-2"
+                  },
+                  {
+                    "value": "us-west-1",
+                    "label": "us-west-1"
+                  },
+                  {
+                    "value": "us-west-2",
+                    "label": "us-west-2"
+                  },
+                  {
+                    "value": "ca-central-1",
+                    "label": "ca-central-1"
+                  },
+                  {
+                    "value": "ca-west-1",
+                    "label": "ca-west-1"
+                  },
+                  {
+                    "value": "mx-central-1",
+                    "label": "mx-central-1"
+                  },
+                  {
+                    "value": "sa-east-1",
+                    "label": "sa-east-1"
+                  },
+                  {
+                    "value": "eu-west-1",
+                    "label": "eu-west-1"
+                  },
+                  {
+                    "value": "eu-west-2",
+                    "label": "eu-west-2"
+                  },
+                  {
+                    "value": "eu-west-3",
+                    "label": "eu-west-3"
+                  },
+                  {
+                    "value": "eu-central-1",
+                    "label": "eu-central-1"
+                  },
+                  {
+                    "value": "eu-central-2",
+                    "label": "eu-central-2"
+                  },
+                  {
+                    "value": "eu-north-1",
+                    "label": "eu-north-1"
+                  },
+                  {
+                    "value": "eu-south-1",
+                    "label": "eu-south-1"
+                  },
+                  {
+                    "value": "eu-south-2",
+                    "label": "eu-south-2"
+                  },
+                  {
+                    "value": "af-south-1",
+                    "label": "af-south-1"
+                  },
+                  {
+                    "value": "il-central-1",
+                    "label": "il-central-1"
+                  },
+                  {
+                    "value": "me-south-1",
+                    "label": "me-south-1"
+                  },
+                  {
+                    "value": "me-central-1",
+                    "label": "me-central-1"
+                  },
+                  {
+                    "value": "ap-east-1",
+                    "label": "ap-east-1"
+                  },
+                  {
+                    "value": "ap-east-2",
+                    "label": "ap-east-2"
+                  },
+                  {
+                    "value": "ap-south-1",
+                    "label": "ap-south-1"
+                  },
+                  {
+                    "value": "ap-south-2",
+                    "label": "ap-south-2"
+                  },
+                  {
+                    "value": "ap-northeast-1",
+                    "label": "ap-northeast-1"
+                  },
+                  {
+                    "value": "ap-northeast-2",
+                    "label": "ap-northeast-2"
+                  },
+                  {
+                    "value": "ap-northeast-3",
+                    "label": "ap-northeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-1",
+                    "label": "ap-southeast-1"
+                  },
+                  {
+                    "value": "ap-southeast-2",
+                    "label": "ap-southeast-2"
+                  },
+                  {
+                    "value": "ap-southeast-3",
+                    "label": "ap-southeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-4",
+                    "label": "ap-southeast-4"
+                  },
+                  {
+                    "value": "ap-southeast-5",
+                    "label": "ap-southeast-5"
+                  },
+                  {
+                    "value": "ap-southeast-6",
+                    "label": "ap-southeast-6"
+                  },
+                  {
+                    "value": "ap-southeast-7",
+                    "label": "ap-southeast-7"
+                  },
+                  {
+                    "value": "us-gov-east-1",
+                    "label": "AWS GovCloud (US-East) — us-gov-east-1"
+                  },
+                  {
+                    "value": "us-gov-west-1",
+                    "label": "AWS GovCloud (US-West) — us-gov-west-1"
+                  },
+                  {
+                    "value": "cn-north-1",
+                    "label": "cn-north-1"
+                  },
+                  {
+                    "value": "cn-northwest-1",
+                    "label": "cn-northwest-1"
+                  },
+                  {
+                    "value": "eusc-de-east-1",
+                    "label": "AWS European Sovereign Cloud (Germany) — eusc-de-east-1"
+                  }
+                ]
+              },
+              {
+                "id": "account",
+                "label": "Expected querying account ID",
+                "control": "text"
+              },
+              {
+                "id": "instance",
+                "label": "EC2 instance type to price",
+                "control": "text",
+                "default": "m6i.large"
+              },
+              {
+                "id": "platform",
+                "label": "Operating system and licensing",
+                "control": "select",
+                "default": "LINUX",
+                "options": [
+                  {
+                    "value": "LINUX",
+                    "label": "Linux / shared / no paid preinstalled software"
+                  },
+                  {
+                    "value": "WINDOWS_LI",
+                    "label": "Windows Server license included / shared / no SQL Server"
+                  }
+                ],
+                "hint": "Default CPU configuration only. SQL Server, BYOL, dedicated tenancy and Optimize CPUs need separately qualified quotes."
+              },
+              {
+                "id": "hours",
+                "label": "Hours for one-instance compute estimate",
+                "control": "number",
+                "default": 730,
+                "min": 1,
+                "max": 744,
+                "hint": "A chosen usage assumption, not a calendar bill. EBS, network and other charges are separate."
+              },
+              {
+                "id": "approved",
+                "label": "Owner approved US-East1 pricing access, workload-region query and retained quote metadata",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved metadata-only price lookup"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "aws_service_pricelist_ebs_gp3",
+            "label": "Read regional EBS gp3 storage/IOPS/throughput rates (SDK)",
+            "lazyResourceForm": false,
+            "inputs": [
+              {
+                "id": "aws_region",
+                "label": "Region / site",
+                "control": "select",
+                "blankLabel": "Select a region",
+                "options": [
+                  {
+                    "value": "us-east-1",
+                    "label": "us-east-1"
+                  },
+                  {
+                    "value": "us-east-2",
+                    "label": "us-east-2"
+                  },
+                  {
+                    "value": "us-west-1",
+                    "label": "us-west-1"
+                  },
+                  {
+                    "value": "us-west-2",
+                    "label": "us-west-2"
+                  },
+                  {
+                    "value": "ca-central-1",
+                    "label": "ca-central-1"
+                  },
+                  {
+                    "value": "ca-west-1",
+                    "label": "ca-west-1"
+                  },
+                  {
+                    "value": "mx-central-1",
+                    "label": "mx-central-1"
+                  },
+                  {
+                    "value": "sa-east-1",
+                    "label": "sa-east-1"
+                  },
+                  {
+                    "value": "eu-west-1",
+                    "label": "eu-west-1"
+                  },
+                  {
+                    "value": "eu-west-2",
+                    "label": "eu-west-2"
+                  },
+                  {
+                    "value": "eu-west-3",
+                    "label": "eu-west-3"
+                  },
+                  {
+                    "value": "eu-central-1",
+                    "label": "eu-central-1"
+                  },
+                  {
+                    "value": "eu-central-2",
+                    "label": "eu-central-2"
+                  },
+                  {
+                    "value": "eu-north-1",
+                    "label": "eu-north-1"
+                  },
+                  {
+                    "value": "eu-south-1",
+                    "label": "eu-south-1"
+                  },
+                  {
+                    "value": "eu-south-2",
+                    "label": "eu-south-2"
+                  },
+                  {
+                    "value": "af-south-1",
+                    "label": "af-south-1"
+                  },
+                  {
+                    "value": "il-central-1",
+                    "label": "il-central-1"
+                  },
+                  {
+                    "value": "me-south-1",
+                    "label": "me-south-1"
+                  },
+                  {
+                    "value": "me-central-1",
+                    "label": "me-central-1"
+                  },
+                  {
+                    "value": "ap-east-1",
+                    "label": "ap-east-1"
+                  },
+                  {
+                    "value": "ap-east-2",
+                    "label": "ap-east-2"
+                  },
+                  {
+                    "value": "ap-south-1",
+                    "label": "ap-south-1"
+                  },
+                  {
+                    "value": "ap-south-2",
+                    "label": "ap-south-2"
+                  },
+                  {
+                    "value": "ap-northeast-1",
+                    "label": "ap-northeast-1"
+                  },
+                  {
+                    "value": "ap-northeast-2",
+                    "label": "ap-northeast-2"
+                  },
+                  {
+                    "value": "ap-northeast-3",
+                    "label": "ap-northeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-1",
+                    "label": "ap-southeast-1"
+                  },
+                  {
+                    "value": "ap-southeast-2",
+                    "label": "ap-southeast-2"
+                  },
+                  {
+                    "value": "ap-southeast-3",
+                    "label": "ap-southeast-3"
+                  },
+                  {
+                    "value": "ap-southeast-4",
+                    "label": "ap-southeast-4"
+                  },
+                  {
+                    "value": "ap-southeast-5",
+                    "label": "ap-southeast-5"
+                  },
+                  {
+                    "value": "ap-southeast-6",
+                    "label": "ap-southeast-6"
+                  },
+                  {
+                    "value": "ap-southeast-7",
+                    "label": "ap-southeast-7"
+                  },
+                  {
+                    "value": "us-gov-east-1",
+                    "label": "AWS GovCloud (US-East) — us-gov-east-1"
+                  },
+                  {
+                    "value": "us-gov-west-1",
+                    "label": "AWS GovCloud (US-West) — us-gov-west-1"
+                  },
+                  {
+                    "value": "cn-north-1",
+                    "label": "cn-north-1"
+                  },
+                  {
+                    "value": "cn-northwest-1",
+                    "label": "cn-northwest-1"
+                  },
+                  {
+                    "value": "eusc-de-east-1",
+                    "label": "AWS European Sovereign Cloud (Germany) — eusc-de-east-1"
+                  }
+                ]
+              },
+              {
+                "id": "account",
+                "label": "Expected querying account ID",
+                "control": "text"
+              },
+              {
+                "id": "approved",
+                "label": "Owner approved pricing metadata lookup through US-East1 and retained storage quote",
+                "control": "select",
+                "default": "false",
+                "options": [
+                  {
+                    "value": "false",
+                    "label": "Approval not recorded"
+                  },
+                  {
+                    "value": "true",
+                    "label": "Approved metadata-only storage quote"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "ansible": [],
+        "native": []
+      },
+      "sourceHashes": {
+        "src/cloud/aws-pricelist-service.ts": "72f43822f77a5db4e22ec015882ae083803e7f3fbd53d7b52f1229a53f36b30c",
+        "src/cloud/aws-pricelist-files.ts": "c4310eaa1988a5477ccddec56f3ed81e7e0c62bcad967e69356de468aa4887d2",
+        "src/cloud/aws-pricelist-ebs-service.ts": "27d4c4d826587b38d73b08b93f0d18950f36d2b2d8fb1719be158642dbd5145b",
+        "src/cloud/aws-pricelist-ebs-files.ts": "98edb300f44a7f98d4e2e7d623bd2ce89a00ae1d33834cab1f32251a9b8454b0"
+      },
+      "currentReview": {
+        "path": "docs/platform-delivery-reviews.json",
+        "jsonPointer": "/aws/services/aws-price-list-service",
+        "variantCoverage": "",
+        "remainingWork": [],
+        "openGates": [
+          "variant-coverage-review"
+        ],
+        "variants": [
+          {
+            "id": "four-commercial-region-default-linux-bundled-ec2-usd-ondemand-quote",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Primary GetProducts/Query API/official CLI product example verified November29,2026: AND filters, pricing endpoint independentlyUS-East1, EC2 ComputeInstance shared Linux/no preinstalledsoftware/Used/no-license-required exact attributes, OnDemand Hrs dimensions. Actual SDK1.44.12 pricing endpoint is api.pricing.us-east-1.amazonaws.com.",
+              "implementation": "aws-pricelist-service.ts/files.ts; aws_service_pricelist_ec2 in actual Price List Service dropdown, separate from Pricing Calculator/TCO. Explicit querying owner/metadata approval, four workload regions/instance type/usagehours. Identity-only Terraform; separate read-only SDK quote emits selected SKU/version/term/dimension/time/unit metadata and Decimal amounts, no purchase or TCO change.",
+              "input-validation": "2unit tests24builder region/hour combos/negativeowner/type/hours/approval. Actual botocore1.44.12 SDK125cases/72configs/92reports hnQsQH PASS: four regions/three instance types/sixhour assumptions with DISTINCT synthetic regional rates; exact Decimal amounts/bundled CPU-RAM, truezero vsunknown, missing/multiple/future/tiered/conditional/nonUSD/rate/schema/foreign/duplicate/conflicting/pagination/denied/CLI/overwrite/markup cases. ALL testprices synthetic, no AWS query or live quote.",
+              "code-export": "iHvgnn ELEVEN exact GUIZIPs full QUOTE.py/config/requirements/guide/main/outputs/providers compared to current source.",
+              "provider-validation": "Elj7hj/report.json FOUR actual distinct regional provider5.100 identity validations +SEVEN explicit identical-module reuses +THREE provider-lock reuses. No pricing API call/resource deployment performed by Terraform.",
+              "browser-flow": "iHvgnn11cases all4regions/threeinstances/sixusagehour choices, owner/approval/export/invalidation and all shared runtime/lifecycle/alias/guidance tests PASS. Combined478tests/3suites PASS85466, tsc10431complete no changed source/test diagnostics (older unrelated elsewhere remain); build1015modules/16assets.",
+              "procedures": "Six-step guide defines defaultLinux shared instance compute-only published USD quote, independentUS1pricing endpoint/workload filter, metadata boundary and retention, fresh reports, explicit unpriced/ambiguous rather thanzero/cheapest, effective dates, actual billing/contract differences and separate TCO matching. No CPU/RAM duplicate charge; no capacity/ATO/price guarantee.",
+              "cost-inputs": "Only one currently effective unconditional infinite-range USD Hrs dimension selects a quote. Decimal rate×chosen usagehours forONEinstance; vCPU andRAM alreadybundled. GB-Mo/tiered/conditional/future/nonUSD excluded; missing/multiple staysunpriced/ambiguous. Vendor GiB memory plus decimalGB shown when parseable, not estate totals. EBS/network/IP/backup/support/taxes/discounts/marketplace/software/reservations/SP/Spot separate; no price or savings invented, all modeltestprices explicitly synthetic.",
+              "data-boundary": "PinnedUS1STS/pricing endpoints+signing/FIPSfalse andexpectedowner; approved workload-region/instance metadata only, no inventory upload or workload payload/resource calls. Strict bounded duplicate/nonfinite JSON/SKU/conflict/pagination checks, free vendor text literal fencedJSON. No TCO overwrite/exchange conversion/purchase/deployment or live AWS data call."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "regional-gp3-three-monthly-components-four-us-regions",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Primary AWS EBS pricing/general-purpose docs and Pricing GetProducts/Query API verified November30. Public EC2 bulk metadata for all4US regions confirms gp3/single-az/AWS Region and Storage/EBS Storage, System Operation/EBS IOPS, Provisioned Throughput/EBS Throughput products. Immutable file20261124231417 provides GB-Mo, IOPS-Mo and GiBps-mo units. tools/fixtures/aws-ebs-gp3-products.json captures12 public products with source/version dates and no rates or workload inventory.",
+              "implementation": "aws-pricelist-ebs-service.ts/files.ts; actual Price List dropdown gets separate aws_service_pricelist_ebs_gp3 after existing compute option, no Pricing Calculator alias/module merge. Identity-only Terraform and fixed US1 STS/Pricing SDK read three exact product groups, strict owner/partition/product/region/date/term/currency/unit/pagination/duplicate bounds, Decimal rates, retained provenance, unpriced/ambiguous states and fresh output files. No account invoice, inventory sizing, resource purchase or TCO mutation.",
+              "input-validation": "Four focused new/existing pricing tests pass, four supported workload regions/approval/account guards and original bundled compute preserved. Real botocore1.44.12 Stubber9nqI37133cases/48reports pass including CLI, exact public captured attributes, allthree components, monthly-vs-hourly units,1024 normalization/precision, missing/ambiguous/future/conditional/nonUSD/tiered rates, owner/partition/API errors, duplicates/conflicts/pagination, malformed metadata/JSON/config and output no-overwrite; network disabled and all model rates synthetic.",
+              "browser-flow": "Actual Chrome cWAqON FOUR source-exact regional ZIP exports pass; script/config/requirements/HCL/guide verified. Approval revocation invalidates export. Shared runtime/alias/lifecycle checks pass including current Chime/AgentRegistry routes. Original compute option remains first and separate.",
+              "provider-validation": "HmMfp0/report.json four actual distinct Terraform1.17.2/AWS5.100.0 init/validate successes, no diagnostics or identity-module result reuse (provider lock reused after first only). Exported TF verifies querying account only, no plan/apply/data-source evaluation/quote query; no cloud resources created.",
+              "procedures": "Exported seven-step guide covers approved metadata/query boundary and retention, pinned US1 endpoints, scoped GetProducts, full product/term provenance and non-atomic requests, vendor/normalized monthly units, included baseline per actual volume, explicit storage/performance/layout/proration assumptions and separate TCO/currency/backup/network/compute/support/migration costs. No automatic rates/quantities/FX insertion or forced savings.",
+              "cost-inputs": "Capacity vendor GB-Mo label retained with EBS provisionedGiB sizing; IOPS-Mo for extra provisioned IOPS; throughput GiBps-mo rate divides by1024 for USD/MiB/s-month. No730-hour multiplication. Included3000IOPS/125MiB/s apply per actual volume, not once per estate; RVTools capacity does not measure performance needs. Separate offline replay of actual public US1 snapshot proves .08/GiB-month/.005extraIOPS-month/40.96GiB/s-month→.04MiB/s-month in .work/tmp/public-ebs-normalization-proof.json, no live customer quote or defaults inserted.",
+              "data-boundary": "No private inventory or workload identifiers sent anywhere. Only public AWS files and temporary developer parser downloaded for independent audit. All SDK runs use dummy credentials/Stubber with network/DNS blocked; no actual STS/Pricing query, resource operation, purchase, state update or TCO/FX change. Public list prices do not prove a customer invoice, effective discounts, capacity or workload authorization. Full service/TCO integration remains open.",
+              "code-export": "December4 one actual current representative gp3 export sdk-service-browser-tVyXiW/report.json matches every current source artifact including updated SERVICE-SETUP.md and IMPLEMENTATION.md, placement/account and approval invalidation. Read-only reconciliation .work/tmp/gp3-existing-export-reconciliation-dec4.json hashes old four regional cWAqON ZIPs: HCL/config/QUOTE.py/requirements/README unchanged; only old guide differed. Reuses four actual HmMfp0 provider validations by unchanged HCL hashes; no new SDK/provider run or claim of four new exports."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "reviewed-regional-multi-type-linux-ondemand-compute-portfolio",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Existing PriceList bundled Linux/shared/OnDemand USD report contract, exact individual product/spec/unit/term/date validation and independently reviewed target instance-group counts/hours. Regional scope only, no inferred RVTools sizing, contract/Spot/Windows prices, live capacity or atomic price snapshot. New local scope explicitly requires mappingReviewedtrue.",
+              "implementation": "aws-compute-portfolio.ts computes multiple types/groups with BigInt decimal math, decimal-string0–744hours, explicit whole instance counts, unique IDs/type/SKU observations and exact one-region source reports. strict-json.ts rejects duplicate/escaped-alias keys, malformed/nonfinite/deep/oversized documents. Local Node24 build-aws-compute-portfolio.mjs reads reviewed embedded/contained relative quotes with bounds/realpath checks before local exact calculation; fresh portablePORTFOLIO.json+CALCULATIONJSON/Markdown/mappinghash. Example unready untilreview/counts. No SDK/credentials/network. Separate TCO AWSmonthlyOnDemand importer independently recalculates and changes monthlycompute/provenance only; keeps inventory/storage/otherproviders/single-type fields. UI/CSV manual-edit and region/source audit.",
+              "input-validation": "124inventory/core/CLItests24suites allPASS. Covers exactmulti-type/fractionalhours/zero/instancecounts/no input mutation, missing/unreviewed/mixedregion/duplicate/ambiguous/invalid mappings, strictJSON duplicate/escapedkey/prototype/null/nonfinite/grammar/depth, realCLI quotedpaths/relativefiles/no-overwrite/outside-root/nooutput/sourcepreservation. SDK nkEG8F125cases/72configs/92reportsPASS; actualproduction singleparser79accept/13reject; THREE actualgeneratedregionalreaderreports feed portfolio6explicitinstances/540.7407358200monthly, allrates synthetic/networkblocked.",
+              "code-export": "Actual shared Chrome xluYAE11source-exact compute-reader packagesPASS including guide with exact toolkitportfolio command. Sourcequote executable/config/HCL unchanged apart from guide; localCLI actual command tested and produces reviewedportableinput. Build1033/16PASS. npmportfolio:aws:build and test:aws-compute-portfolio registered.",
+              "browser-flow": "Actual Chrome Jh8gpI combined gp3/singletype/portfolio importsPASS:395.9805000syntheticmulti-type subtotal and651.33completeexamplemonth; repeatedimports/duplicateJSON/unreviewed/mismatchedregion/basis rejection, separatehourly-monthly mode switching/no doublebilling, unchangedinventory/storage/othervendor/singletypefields, manualedit/reload and per-yearCSV source/audit evidence. Existing asynclast-file/provider/rate/unit checksPASS; noAWSrequests/pageerrors.",
+              "provider-validation": "Latest xluYAE11actualZIP Terraform identity digests exactly reconciled to previously validated Elj7hj11packages in .work/tmp/compute-portfolio-provider-reconciliation.json. Prior proof4actualdistinctregionAWS5.100identity init/validate+7explicitidenticalreuses remains applicable to unchangedHCL. No redundant provider runs, plans/applies, actualidentity/quote requests or live resources.",
+              "procedures": "docs/aws-compute-portfolio.md and examples/aws-compute-portfolio.json explain scopedapprovedindividualquotes, explicitgroupassignment/count/hour and overlap review, toolkitNode24command/containedfiles/freshoutputs, exactsourcecalculation/provenance, actualAWSmonthlyOnDemand/matchingregion TCO import, preservedfields/manualedits/horizonassumptions and allothercharges. ExportedPriceList guide has exact groupworkflow step and explicitly says toolkitcommandrequires toolkitfiles, notjustextractedPythonpackage. Fullheterogeneousrightsizing, multi-region/purchase-model/paid-software/targetworkload/live qualifications remainopen.",
+              "cost-inputs": "Monthlygroupcost=explicitinstances×billablehours×bundledhourlyrate, summedexactly asdecimalstrings. CPU/RAM notchargedagain, report-assumedhours not substituted for targetmapping. Monthlytotal not multiplied again by singletype counts/hours; gp3capacity/performance remainsseparate, monthlynot×730. No forcedsavings, inferredinstancecount/rightsizing or fullestatecost claim; manualcurrency/othercharges/discountassumptions remainreviewedinputs.",
+              "data-boundary": "Syntheticlocaltests/readers only, no actualAWS/API/identity/quote, privateinventoryupload, sourceworkbookedits, resourcepurchases/provisioning or migrationexecution. Localreporthash/provenance doesnotauthenticateinvoice or prove mapping suitability. FullAWS/service/integration gates remainopen."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "reviewed-regional-full-month-gp3-volume-layout",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Primary EBS general-purpose performance/size, EBSpricing and MultiAttach docs checked November30,2026: regionalgp3baselines3000IOPS/125MiBps pervolume;1–65536GiB/80000IOPS/2000MiBps with500IOPSperGiBand0.25MiBpsperIOPS constraints. Outposts different limits excluded. MultiAttach onlyio1/io2, notgp3; no RDM/shared-disk compatibility inference. Existing actual EBS report monthly unit/provenance contract reused.",
+              "implementation": "aws-gp3-layout.ts exact decimal full-month reviewedvolume groups, uniqueIDs/boundedwholecount/size/IOPS/throughput/ratio validation, extra performance computed pervolume and summed. Unsupported/unknown/prorated/type fields rejected. Localbuild-aws-gp3-layout.mjs produces portableSTORAGE-LAYOUT.json+exactCALCULATIONJSON/Markdown/hash using sharedboundedcontainedlocalquoteinput, nooverwrite/network/SDK/credentials/provisioning. Example false/missing quantities. Separate TCO import underAWS/unitstorage/matchingregion intentionally applies targetdiskcapacity/extras/rates only, preserves sourceinventory/baseline/compute/othervendors. Editablefields/source-layout/CSV quantity/rate/region audit; rawrate-only import still preserves quantities. EBSparser now also requires explicit false invoice/availability/atomicproof flags, matching actual reader.",
+              "input-validation": "128inventory/core/CLItests24suites allPASS including baseline-per-volume exact174.0600000syntheticstorage, baseline-only volumes, maximum regionalratio/size/performance boundaries, unreviewed/duplicate/incomplete/unknown/prorated/invaliddesign rejection; both CLI path/quote/nooverwrite/sourcepreservation regressions pass after sharedlocalreader extraction. ActualSDK2ovwnJ133cases/48reportsPASS:22completeaccepted/26incomplete-rejected; FOUR realgeneratedreaderreports feedproductionlayout5volumes/800GiB/9000extraIOPS/375extraMiBps/92.7854480000syntheticmonthly each. NetworkDNSdisabled, dummycredentials/allrates synthetic.",
+              "code-export": "Actual Chrome PyCgIg4source-exact EBSreader regionalpackagesPASS with exported target-layout instructions, no changes to sourcequote executable/HCL/config. Build1034/16PASS. LocalactualNodeCLI tested. npm layout:aws:gp3/test:aws-gp3-layout registered; docs/aws-gp3-layout.md/examples provided with explicit toolkit-file requirement.",
+              "browser-flow": "ActualChrome Tl7okp combinedrates/layout/singletype/groupedcomputePASS:5volumes174.06storage+400compute=574.06monthly, exactcapacity/extras, repeatimports/noaddedcopies, invaliddesign/inclusivemonthlystorage rejection, sourcebaseline/compute/vendor preservation, intentionaltargetquantityoverride, manualedits/reload/CSV original-vs-currentcapacity audit, Useimportedsizing preservesrates/performance, rate-onlyreimportpreservestargetcounts, nohourlymultiplier/doublebilling. No AWSrequests/pageerrors.",
+              "provider-validation": "LatestPyCgIg4ZIP exactTerraformidentitydigests match priorHmMfp0fourdistinctactualTerraform1.17.2/AWS5.100.0init/validations in .work/tmp/gp3-layout-provider-reconciliation.json. No repeat provider run for guide-only edits; localprice/designmath does not deploy or validate actual volume provisioning/EC2attachment/accountquota/IAM. tsc96933complete no changed implementation diagnostics, olderunrelated remain. Scoped diffcheckPASS.",
+              "procedures": "Eight-step local layout guide covers approved regionalEBSrate report and explicittarget design/counts/measurements/disjoint assignments, sourceRDM/shared semantics/MultiAttach limitation, actual instance/attachment/performance/encryption/AZ/resilience/backup/retention/classification/agency authorization qualification, regionalbounds/fullmonthscope, reviewedtemplate/localcommand/freshoutputs/exactpervolumebaselines, exactTCOunitbasis/region/import/intendedtargetcounts vs unchangedsourceinventory, manualedits/reset/audit/forecast assumptions and separateproration/replica/backup/other-volume design. No automatic data rightsizing/VMdisk transformation/provisioning/migration claim.",
+              "cost-inputs": "capacity=sumcount×GiB; extraIOPS=sumcount×(perVolumeIOPS−3000); extraMiBps=sumcount×(perVolumeMiBps−125). Each monthly normalizedUSD rate applied once with exactdecimal output. No sharedbaseline once perestate, baseline surcharge or730multiplier. CurrentTCOCSV includes enteredcapacity plus original-layoutcapacity/extras/monthlycost/editflag/groups; computeenteredmonthly also explicit. No guaranteed savings or invoice/capacity/authorization evidence inferred.",
+              "data-boundary": "Syntheticlocaldesign/quote fixtures only, no actualAWSidentity/quote/volume API, privateRVToolsupload/edit, diskcreation, data copy or cloudchange. Sourceinventory unchanged; targetquantities change only with explicitly reviewed layout. FullAWS/service/all-vendor/sizing/ATO/migration gates remainopen."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "windows-server-license-included-default-cpu-bundled-ondemand",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Primary EC2 billing-info-fields and AWS migration Microsoft licensing guidance distinguish Windows Server license-included RunInstances:0002 from BYOL/SQL; exact Windows/Shared/NA/No License required/Used filters, OnDemand USD Hrs and default CPU layout only. Four commercial US workload regions; independent US-East-1 pricing control plane.",
+              "implementation": "Existing aws_service_pricelist_ec2 platform dropdown adds WINDOWS_LI while LINUX remains the backward-compatible default. Strict Windows quote scope and OS/license provenance flow through the production parser into the separate TCO importer. Existing compute portfolios explicitly remain Linux-only; no silent mixed-OS estate pricing.",
+              "input-validation": "Twelve focused units passed (.work/tmp/windows-price-unit-tests.log). Actual boto3/botocore1.44.12 Stubber eleven scenarios in windows-pricelist-sdk-SMGlP4 cover two distinct synthetic regional prices and BYOL/SQL/dedicated/license-label/no-match/ambiguous/platform/approval rejection. Production parser accepts two valid Windows reports and rejects both unpriced/ambiguous reports.",
+              "code-export": "sdk-service-browser-0OYtSp/report.json: one actual Windows LI browser ZIP has every source artifact compared exactly, account 123456789012, actual API region us-east-1, and approval invalidation. Windows identity HCL unchanged from Linux, asserted by focused unit; no redundant provider run.",
+              "provider-validation": "Reuses unchanged identity-only Terraform provider evidence from the existing compute variant; focused unit asserts byte-identical Windows/Linux HCL for equal placement. Eleven actual SDK-model cases exercise exported Windows reader offline; no live Pricing/STS request or deployment.",
+              "browser-flow": "Source-exact Windows export sdk-service-browser-0OYtSp passes. windows-tco-browser-xrIfzB/report.json imports the actual synthetic SDK-produced quote: 3 instances x current 744 hours x USD0.25 + 1000GiB storage x USD0.25 = USD808/month. Ignores source730hours/stale CPU-RAM rates; preserves inventory/storage/other-vendor state; repeated import does not duplicate; BYOL mismatch rejected without state mutation; no page errors.",
+              "procedures": "Reader and TCO guides identify Windows Server license included, default CPU configuration, bundled CPU/RAM, quote provenance and independent current-hours assumptions. SQL, BYOL, OptimizeCPU, reservations, Savings Plans and Spot are excluded; manual owner licensing verification and actual rates are required.",
+              "cost-inputs": "Bundled per-instance hourly rate includes Windows Server license; no additional Windows surcharge or separate vCPU/RAM charge. Distinct synthetic East/West rates0.25/0.30 verify provider-sensitive rates, not vendor quotes. Storage/network/support/tax and other services remain separate. No forced savings or claim cloud must be cheaper.",
+              "data-boundary": "All SDK prices and account fixtures synthetic, offline Stubber and local Chrome only. No inventory uploaded, AWS queries/resources/purchases, live invoice validation, or deployment. Full mixed Linux/Windows portfolios and broader service/TCO qualification remain open."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "reviewed-linux-windows-li-same-type-regional-portfolio",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Owner-reviewed target OS/license mapping is required; RVTools guest labels do not establish Windows licensing or Linux paid-distribution entitlements. Separate mixed-OS scope preserves original Linux-only scope and strict existing Windows Server LI quote contract; default CPU/shared/OnDemand only.",
+              "implementation": "aws-compute-portfolio.ts supports reviewed mixed Linux/Windows LI groups with explicit matched LINUX or WINDOWS_LI per group, OS+instanceType quote identity, exact bigint decimal totals and platform subtotals. Local build-aws-compute-portfolio command emits portable quotes, calculation and OS-LICENSING.md. Separate TCO importer accepts both scopes and displays OS/license provenance. No catalog changes or automated OS guessing.",
+              "input-validation": "Seven focused calculator/local-command tests passed, including same m5.large type on both OSes, exact subtotals, legacy Linux compatibility, no-overwrite/contained quote handling and unknown/missing/mismatched platform rejection. Command-only three tests rerun after adding OS-LICENSING.md output; no old SDK/browser/provider matrix repeated.",
+              "code-export": "mixed-os-tco-browser-wi6IeI local command creates PORTFOLIO.json and CALCULATION.json consumed by the actual TCO importer; embedded original quote artifacts remain available, no inventory sizing inferred or source mapping modified. Subsequent OS-LICENSING.md addition passed command-only tests.",
+              "provider-validation": "No infrastructure/HCL or quote SDK reader changes; previous Linux/Windows reader and identity-provider evidence reused explicitly. This lane is pure local reviewed-group arithmetic and importer state handling, not a new deployment/provider execution.",
+              "browser-flow": "Actual Chrome mixed-os-tco-browser-wi6IeI/report.json passes: two Linux instances x100hours xUSD.12345 +three Windows LI instances x744hours xUSD.25 =USD582.69 compute; separate1000GiB xUSD.25 storage=USD250; totalUSD832.69. Reimport does not duplicate. Missing/unknown/mismatched platform inputs reject without state mutation. Inventory/storage/current single-type counts-hours/other-provider state preserved; no page errors. Completed scoped TS no changed-path diagnostics, older unrelated global errors remain.",
+              "procedures": "OS-LICENSING.md documents exact legacy/new scopes and reviewed group platform fields; quotes must match each group. Same type may have distinct OS quotes; platform totals and per-group source provenance retained. Windows Server licensing is already bundled; SQL/BYOL/custom CPU/paid Linux distributions require separate qualified treatment. No automatic RVTools OS inference.",
+              "cost-inputs": "Exact per-group instance count x group hours x OS-specific bundled instance rate; Linux24.69 +Windows558 =582.69/month for the synthetic example. CPU/RAM are not charged again; Windows Server license not charged twice. Storage and other costs remain independent. Unsupported/unknown OS never defaults to a Linux quote. All rates synthetic; no assumed savings.",
+              "data-boundary": "Offline local command/unit/browser artifacts only; no AWS queries, account changes, inventory uploads, purchases, resource deployment or live invoice verification. Reviewed mapping does not prove complete estate coverage, target suitability or a full migration/TCO. Additional OS/licensing/purchase/region qualifications remain open."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "manual-reviewed-os-instance-group-ui-editor",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "User-facing dropdown/manual target-group construction replaces hand-authored JSON for this slice. Explicit OS/license and reviewed counts/hours; no source guest label inference or claim of complete RVTools coverage. Existing strict Linux/Windows LI quote contracts and supported regions unchanged.",
+              "implementation": "New estate-compute-group-editor.ts is visible only in separate TCO AWS/monthly/On-demand flow. Strict bounded quote library, blank OS dropdown, matching quote/type dropdown, editable group count/hours, add/remove groups and individual quotes, review checkbox invalidated by every edit, exact preview/apply/portable export. Shared existing portfolio calculator and panel apply guard preserve existing quote/import flow.",
+              "input-validation": "Actual focused browser compute-group-editor-Ro1GIn verifies absent OS and unreviewed actions blocked, OS-compatible quote choices only, duplicate quote and wrong-region rejection. Removing referenced rate clears only quote selections, preserves OS/counts/hours and invalidates approval; replacement import never silently substitutes a quote. Missing replacement selection rejects without TCO write.",
+              "code-export": "Actual Chrome portable reviewed-ec2-portfolio.json export independently recalculates with production portfolio calculator to582.6900000. Original reports and explicit group mapping retained. No deployment code or pricing SDK changes; source scope limited to new editor and narrow TCO hook.",
+              "provider-validation": "Pure local UI/arithmetic lane; unchanged strict quote reader, identity HCL and provider evidence reused. No new provider execution required or claimed. No live metadata or price requests.",
+              "browser-flow": "Final build1064/16 focused actual GUI compute-group-editor-Ro1GIn supersedes initial GtCHdy after rate-removal improvement. Linux2x100x.12345 +Windows3x744x.25 =582.69compute;1000GiB storage250; total832.69. Editing Windows count4 gives768.69compute; deleting Windows group gives24.69. Add/edit/remove/review/preview/apply/export, referenced-rate removal/replacement, clear, wrong-region and duplicate guards pass. Inventory/storage/single-type counts-hours/other-vendor fields remain unchanged; no page errors.",
+              "procedures": "Inline editor identifies manual target mapping, explicit OS/licensing review and unsupported unknown/paid Linux/SQL/BYOL scopes. Preview does not mutate TCO. Apply uses matching provider/basis/term/region; export is portable reviewed mapping. Clear preserves applied TCO. No RVTools assignment/coverage claim.",
+              "cost-inputs": "Only owner-reviewed instances x group hours x strict OS-specific bundled instance rate. Exact platform subtotals previewed. CPU/RAM and Windows Server license are not charged again. Inventory storage and all unrelated pricing inputs remain independent; all scenario rates synthetic.",
+              "data-boundary": "Local file reads/browser state/download only, no AWS calls, credentials, inventory upload, purchases or deployment. New manual editor does not establish VM identity assignment, full inventory reconciliation, target suitability or full TCO; these remain required integration work."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          },
+          {
+            "id": "scoped-rvtools-identity-one-vm-one-ec2-reviewed-assignment",
+            "gatePresence": {
+              "requirements": true,
+              "implementation": true,
+              "input-validation": true,
+              "code-export": true,
+              "provider-validation": true,
+              "browser-flow": true,
+              "procedures": true,
+              "cost-inputs": true,
+              "data-boundary": true
+            },
+            "recordedEvidence": {
+              "requirements": "Explicit reviewed identity-to-target coverage, not guest-OS price inference or consolidation. Unknown OS/licensing stays blank; current selected source scope must be covered exactly once with target or exclusion.",
+              "implementation": "New aws-inventory-assignment.ts pure model and paged estate-inventory-target-editor.ts, narrow TCO setInventoryScope setter, root-owned estate-cost-page callback integration. Full signature binds UID/capacity/OS/scope; cached parsed quote per ID; target quote/source vCPU/RAM shown and reduced capacity warns review. Separate manual editor and source baseline/storage remain. Explicit all-matching bulk selection, reported guestOS/Tools search and standard TCO comparison coverage metadata now implemented. Reload always requires current identity coverage to be re-established.",
+              "input-validation": "December4 bounded AWS identity assignment: stable scoped UUID/MoRef only, no name fallback; existing isDestinationVm scope excludes templates/SRM and running includes unknown power. One source VM maps to one explicit OS/quote/hours target or reasoned exclusion; full canonical UID/capacity/guestOS/scope signature and per-row provenance bind coverage. Same names across vCenters price separately once; UID rename retains decisions, source capacity/OS/new/missing/duplicate identity changes require explicit review. Removed/out-of-scope decisions remain historical and never add counts. Actual Chrome inventory-assignment-ui-dLEuxm passes: three source VMs, two assigned and one explicit retirement exclusion; Linux1x100x.12345+Windows1x100x.25=USD37.345 compute. Exact portable export independently recalculates; counts are VMs rather than vCPUs. Refresh/rename/capacity/running-scope/new/duplicate rejection, reduced-capacity fit warning, paging25/search pass. Four essential model tests pass. Inventory/shared-RDM storage/baseline and other-vendor state unchanged; all rates synthetic, no AWS calls. Initial source build1070/16; root scoped TypeScript no changed assignment production diagnostics. Session restore and standalone TCO report coverage context remain separate required continuation, not claimed complete.",
+              "code-export": "Actual current-scope rvtools-reviewed-ec2-assignment.json export retains original strict reports, grouped exact arithmetic, canonical snapshot signature, UID decisions and exclusions; independently recalculates37.3450000. No deployment resources generated or authorization implied.",
+              "provider-validation": "Pure local identity/grouping/UI lane; existing reader SDK/provider evidence reused, no new HCL or live provider execution.",
+              "browser-flow": "inventory-assignment-ui-dLEuxm/report.json exact local Chrome proof: scoped same-name assignment, explicit exclusion, blank OS, incomplete/changed/new/duplicate block, rename retention, running scope historical decisions, reduced capacity warning,25row paging/search and export. Reload-stale initialization safeguard added afterward; its dedicated assertion pending rebuilt GUI, not claimed by this initial report. Final actual Chrome inventory-assignment-ui-OM67Oo under build1075/16 validates explicit Select all matching VMs across60 guest-OS-filtered records while rendering25rows only; OS remainsblank until manual selection, no OS/licensing inference. Bulk changes leave TCO unchanged while any source remains unresolved. Standard downloaded current-coverage.csv includes selected3/assigned2/excluded1/unresolved0/stalefalse, independent editable whole-estate onprem baseline/subset and separate shared-RDM storage disclosure. stale-coverage.csv sets stale=true after sourcecapacity change. Reload with no currentinventory forces retained assignment evidence stale while keeping prior arithmetic. Original same-name/rename/scope/new/duplicate/exclusion/portableexport checks also pass. Source manualgroup and other providers preserved; no AWS requests. Runtime upgraded to26.1204.10027; earlier oldruntime resolution attempt failed before browser and is not counted as a test run.",
+              "procedures": "Current selected-scope proof and historical exclusions disclosed separately from independent editable onprem baseline. One-VM/one-instance only; target fit/licensing explicitly reviewed, no automatic resizing. Standard TCO CSV carries selected/assigned/excluded/unresolved and stale status, so subset costs cannot silently represent the entire estate. Portable exact coverage export available; strict durable assignment restore remains the next required continuation.",
+              "cost-inputs": "Per identity target count1, explicit OS-specific bundled hourly rate times reviewed hours. No vCPU-as-instance count, CPU/RAM/license duplicate, storage mutation or cloud-cheaper assumption. Coverage count3=assigned2+excluded1, not a complete migration/suitability assertion.",
+              "data-boundary": "Local inventory metadata, browser state and downloads only; no upload/AWS API/purchases/deployments. Full estate OS/license/rightsizing, durable restore, broader platforms and shared-RDM target designs remain open."
+            },
+            "verification": "Existing recorded evidence copied, not a new test/SDK/provider/browser run."
+          }
+        ]
+      },
+      "acceptanceDecision": "PROPOSED_FOR_REVIEW_NOT_CLOSED",
+      "finiteAcceptanceRule": "For every currently offered form/branch, match unchanged existing proof or record an exact missing verification. Do not replace unverified exposed forms with the dedicated workflow scope, remove dropdowns, claim unsupported variants, or silently convert government/migration integration gaps into exclusions.",
+      "resolvedAcceptanceDeltas": [
+        {
+          "id": "gp3-current-guide-export",
+          "requirement": "Old4regional gp3ZIPs exist and current HCL/config/QUOTE.py/requirements/README match; current SERVICE-SETUP.md differs. Reconcile guide delta in one current actual export before recording all-current-artifact code-export evidence; reuse unchanged4regional SDK/provider proof, no need repeat all4.",
+          "state": "resolved-one-current-export-with-explicit-historical-HCL-reuse",
+          "proof": ".work/tmp/sdk-service-browser-tVyXiW/report.json"
+        }
+      ]
+    }
+  ],
+  "readerEvidenceReconciliation": {
+    "path": "docs/aws-three-reader-evidence-reconciliation-dec4.json",
+    "sha256": "c8bf579aa392f9c8153c0443cd3a861f0f2edf3e8c08ef04793ddc5ee2c2aa43",
+    "newBrowserRuns": 0,
+    "newSdkRuns": 0,
+    "newProviderRuns": 0
+  }
+}

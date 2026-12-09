@@ -1,0 +1,1 @@
+[{"id":"controlcatalog-commercial-fips","service":"aws-control-catalog","blueprint":"aws_service_controlcatalog_read","pageRegion":"us-west-2","values":{"aws_region":"us-east-1","endpoint_profile":"FIPS_ENDPOINTS","account":"123456789012","operation":"CONTROLS","pages":2,"approved":"true"},"invalid":{"field":"approved","value":"false"}}]

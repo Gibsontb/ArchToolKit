@@ -282,6 +282,25 @@ describe('WP-11c: AWS Transform MGN', () => {
     expect(mgn).toContain('aws sts assume-role --role-arn "$role"');
   });
 
+  it('emits no hostname-only MGN binding and propagates selector failures before prepare mutations', () => {
+    const selector = mgn.slice(mgn.indexOf('mgn_server_json()'), mgn.indexOf('\nmgn_has_server()'));
+    expect(selector.includes('identificationHints.hostname')).toBe(false);
+    expect(selector.includes('tag-resource')).toBe(false);
+    expect(selector).toContain('if (( count > 1 ))');
+    expect(selector.indexOf('if (( count > 1 ))') < selector.indexOf("jq -c '.[0]'")).toBe(true);
+    expect(selector).toContain('.tags.atk_plan');
+    expect(selector).toContain('unique current-plan item tags');
+    const selections = mgn.split('\n').filter(line => /s="\$\(mgn_server_json /.test(line));
+    expect(selections.length).toBe(16);
+    expect(selections.every(line => line.includes('|| atk_fail'))).toBe(true);
+    const firstSharedSettings = mgn.indexOf('mgn_template "$r"');
+    expect(firstSharedSettings > 0).toBe(true);
+    expect(mgn.lastIndexOf('mgn_server_json "$id" "$r"', firstSharedSettings) > mgn.lastIndexOf('mgn_load', firstSharedSettings)).toBe(true);
+    const agentless = kitOf(SERVERS, { mgn: { replication: 'agentless', serverType: 'm5.large', bandwidthMbps: 200, ip: 'IPV4' } });
+    expect(file(agentless, 'paths/aws-mgn/README.md')).toContain('This kit never matches a hostname or automatically tags a discovered source');
+    expect(agentless.files['ansible/mgn-agent.yml']).toBeUndefined();
+  });
+
   it('exports the MGN import file and the Cloud Migration Factory intake form, one row per server', () => {
     const imp = file(KIT, 'paths/aws-mgn/mgn-import.csv').trim().split('\n');
     expect(imp[0]).toBe(MGN_IMPORT_COLUMNS.join(','));

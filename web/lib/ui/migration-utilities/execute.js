@@ -55,6 +55,7 @@ import { recordSignOff, whoCanSign } from '../../multicloud/plan/governance/sign
 import { COMMS_TEMPLATES, renderNotice, waveViews,                      } from '../../multicloud/plan/governance/comms.js';
 import { fill, note, rowsTable, subhead } from '../multicloud/pane-kit.js';
 import { CLOUD_NAMES, cloudPicker, cloudUsage, onCloudChange, resolveCloud, viewerCloud } from '../multicloud/cloud-choice.js';
+import {mgnBindingPanel} from './mgn-bindings.js';
 import {
   commitTracker, decideGate, gateCriteria, gateDownloadName, importStatusControl, nowIso, otherPlanNode, todayIso, watchTrack,
   waveEvent, withEvent,                
@@ -522,6 +523,7 @@ export function mount(root             , ctx             )       {
   const banner = el('div');
   const nav = el('div', { class: 'stack' });
   const body = el('div', { class: 'stack', style: { overflowWrap: 'anywhere', minWidth: '0' } });
+  const mgnBindings=mgnBindingPanel(()=>current?{plan:current.plan,decision:current.decision,design:current.design,waves:waveViews(current.plan,current.waves)}:undefined);
   append(root, el('div', { class: 'stack', style: { minWidth: '0' } }, banner,
     el('div', { class: 'btn-row' },
       el('a', { class: 'btn btn-small', text: 'Choose VMware exit destinations', attrs: { href: '#vmware-exit' } })),
@@ -529,6 +531,7 @@ export function mount(root             , ctx             )       {
 
   const draw = (v           )       => {
     current = v;
+    mgnBindings.refresh();
     fill(banner, otherPlanNode(v, ctx));
     if (route.settings) drawSettings(v);
     else drawConsole(v);
@@ -575,6 +578,7 @@ export function mount(root             , ctx             )       {
 
     // Paths and overrides.
     append(body, pathsCard(v));
+    if(v.decision.platforms.includes('aws')||v.design.platforms.some(p=>p.platform==='aws'))append(body,card('Recorded MGN source identity',mgnBindings.element));
 
     // The kit.
     const kitBox = el('div', { class: 'stack', attrs: { 'data-control': 'execution-kit' } });

@@ -8,3 +8,15 @@ test('Directory Data rejects malformed scope and active fields while ignoring hi
  for(const bad of [{account:123456789012},{approved:true},{approved:'false'},{aws_region:'us-gov-west-1'},{directory:'d-wrong'},{directory:'d-01234567890'},{operation:'CREATE_USER'},{pages:true},{pages:0},{pages:51},{operation:'MEMBERS',principal:'name@other.example'},{operation:'MEMBERS',principal:'bad/name'},{operation:'MEMBERS',principal:' InventedGroup'},{operation:'MEMBERS',principal:'InventedGroup '},{operation:'GROUPS_FOR_MEMBER',principal:'x'.repeat(64)}]){const r=b.build({...values,...bad} as never);assert.ok(r.findings.length,JSON.stringify(bad));assert.deepEqual(r.files,{});}
  assert.deepEqual(b.build({...values,operation:'USERS',principal:{stale:true}} as never).findings,[]);
 });
+
+test('published FIPS endpoints are explicit while omitted or standard profiles preserve legacy config',()=>{
+ const legacy=b.build({...values,endpoint_profile:undefined}),standard=b.build({...values,endpoint_profile:'STANDARD'});
+ assert.equal(legacy.files['DIRECTORY-DATA-CONFIG.json'],standard.files['DIRECTORY-DATA-CONFIG.json']);
+ assert.equal(JSON.parse(legacy.files['DIRECTORY-DATA-CONFIG.json']!).endpointProfile,undefined);
+ for(const aws_region of DIRECTORY_DATA_REGIONS)for(const[operation]of DIRECTORY_DATA_OPERATIONS){
+  const result=b.build({...values,aws_region,operation,principal:'TestGroup',endpoint_profile:'FIPS_ENDPOINTS'});
+  assert.deepEqual(result.findings,[]);assert.equal(JSON.parse(result.files['DIRECTORY-DATA-CONFIG.json']!).endpointProfile,'FIPS_ENDPOINTS');
+ }
+ for(const endpoint_profile of ['',true,'AUTO','https://override.invalid',{}])assert.deepEqual(b.build({...values,endpoint_profile}as never).files,{});
+ assert.deepEqual(b.build({...values,aws_region:'us-gov-west-1',endpoint_profile:'FIPS_ENDPOINTS'}).files,{});
+});

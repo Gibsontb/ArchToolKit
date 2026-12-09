@@ -22,6 +22,8 @@ import { MANIFEST_KIND } from './schema.ts';
 
 export interface ManifestSource {
   readonly platform: SourcePlatform;
+  /** Stable scoped inventory identity; never a hostname or MGN source identifier. */
+  readonly sourceUid?: string;
   readonly manager?: string;
   readonly id?: string;
   readonly host?: string;
@@ -181,7 +183,7 @@ export function buildManifest(
       path: r.path, method: r.method!, resource: resourceName(plan.id, wave, w.name),
       criticality: w.criticality, os: w.os,
       source: clean({
-        platform: r.source ?? 'vsphere', manager: ref?.manager, id: ref?.id, host: ref?.host, cluster: ref?.cluster, region: ref?.region,
+        platform: r.source ?? 'vsphere', sourceUid:w.sourceUid, manager: ref?.manager, id: ref?.id, host: ref?.host, cluster: ref?.cluster, region: ref?.region,
         bmc: ref?.bmc, ips: w.facts?.ipAddresses, powerState: w.facts?.powerState,
       }),
       target: clean({

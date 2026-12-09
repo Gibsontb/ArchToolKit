@@ -1,6 +1,8 @@
 /** Bounded JSON with duplicate-key rejection, including escaped spellings of a key. */
-export function parseUniqueJson(source:string):unknown{
- if(source.length>16*1024*1024)throw Error('JSON exceeds the16MiB character limit.');
+export function parseUniqueJson(source:string,limits:{maxCharacters?:number;maxNodes?:number}={}):unknown{
+ const maxCharacters=limits.maxCharacters??16*1024*1024,maxNodes=limits.maxNodes??100000;
+ if(!Number.isSafeInteger(maxCharacters)||maxCharacters<1||maxCharacters>128*1024*1024||!Number.isSafeInteger(maxNodes)||maxNodes<1||maxNodes>1000000)throw Error('Invalid bounded JSON limits.');
+ if(source.length>maxCharacters)throw Error('JSON exceeds the supported character limit.');
  let at=0,nodes=0;
  const whitespace=()=>{while(at<source.length&&/[ \t\r\n]/.test(source[at]!))at++;};
  const fail=():never=>{throw Error('Invalid JSON.');};
@@ -10,7 +12,7 @@ export function parseUniqueJson(source:string):unknown{
   return fail();
  }
  function value(depth:number):unknown{
-  if(depth>64||++nodes>100000)throw Error('JSON nesting or value count exceeds the supported limit.');
+  if(depth>64||++nodes>maxNodes)throw Error('JSON nesting or value count exceeds the supported limit.');
   whitespace();const char=source[at];
   if(char==='"')return string();
   if(char==='{'){

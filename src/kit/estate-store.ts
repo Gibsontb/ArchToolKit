@@ -88,6 +88,12 @@ export async function loadInventory(): Promise<StoredEstate | null> {
   return pendingRead;
 }
 
+/** Fresh persisted evidence read. Does not mutate the per-page cache or import anything. */
+export async function readStoredInventoryFresh():Promise<StoredEstate|null>{
+ const entry=await run<StoredEstate>('readonly',store=>store.get(KEY) as IDBRequest<StoredEstate>);
+ return entry&&entry.version===VERSION?entry:null;
+}
+
 export async function forgetInventory(): Promise<void> {
   cached = null;
   clearEstate();
