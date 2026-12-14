@@ -1,4 +1,5 @@
 import type{Blueprint}from'../kit/blueprint.ts';import{error,type Finding}from'../core/findings.ts';import{controlCatalogProgram,controlCatalogGuide}from'./aws-controlcatalog-files.ts';
+import {metadataAuthorizationInput,readMetadataAuthorization,authorizationTemplate} from './aws-metadata-authorization.ts';
 export const CONTROL_CATALOG_OPERATIONS=[['CONTROLS','List available controls'],['GET','Read exact control details and regional scope'],['MAPPINGS','List framework, common or related-control mappings'],['DOMAINS','List domains'],['OBJECTIVES','List objectives'],['COMMON','List common controls']]as const;
 export const CONTROL_CATALOG_REGIONS=['us-east-1','us-gov-east-1','us-gov-west-1']as const;
 const arn=(value:string,kind:string,partition:string)=>new RegExp('^arn:'+partition+':controlcatalog:::'+kind+'/[a-z0-9]+$').test(value)&&value.length<=2048;
@@ -16,6 +17,7 @@ export const AWS_CONTROL_CATALOG_SERVICE={id:'aws_service_controlcatalog_read',l
  {id:'common',label:'Common control ARN filter',control:'text',showWhen:{input:'operation',equals:['MAPPINGS']},hint:'Optional single common-control ARN.'},
  {id:'mapping',label:'Mapping type',control:'select',default:'ALL',options:[{value:'ALL',label:'All mapping types'},{value:'FRAMEWORK',label:'Framework mappings'},{value:'COMMON_CONTROL',label:'Common controls'},{value:'RELATED_CONTROL',label:'Related controls'}],showWhen:{input:'operation',equals:['MAPPINGS']}},
  {id:'approved',label:'Catalog query and local evidence retention approved',control:'select',default:'false',options:[{value:'false',label:'Approval not recorded'},{value:'true',label:'Approved for this identity and metadata boundary'}]},
+ metadataAuthorizationInput('control-catalog'),
 ],build(values):{files:Record<string,string>;findings:Finding[]}{
  const findings:Finding[]=[],reject=(path:string,message:string)=>findings.push(error('aws.controlcatalog.'+path,message,{path}));const text=(key:string)=>{const value=values[key];if(value!==undefined&&typeof value!=='string')reject(key,'Use a text selection.');return typeof value==='string'?value.trim():'';};
  const region=text('aws_region'),partition=region.startsWith('us-gov-')?'aws-us-gov':'aws',account=text('account'),operation=text('operation'),approved=text('approved');
@@ -28,6 +30,7 @@ export const AWS_CONTROL_CATALOG_SERVICE={id:'aws_service_controlcatalog_read',l
  if(operation==='GET'||operation==='MAPPINGS'){const value=text('control');if(operation==='GET'&&!value||value&&!controlArn(value,partition))reject('control','Use an exact catalog or regional Control Tower control ARN in the selected partition.');if(value)filters.control=value;}
  for(const[key,op,kind]of [['domain','OBJECTIVES','domain'],['objective','COMMON','objective'],['common','MAPPINGS','common-control']]as const)if(operation===op){const value=text(key);if(value&&!arn(value,kind,partition))reject(key,'Use the exact matching catalog ARN in the selected partition.');if(value)filters[key]=value;}
  if(operation==='MAPPINGS'){const value=text('mapping');if(!['ALL','FRAMEWORK','COMMON_CONTROL','RELATED_CONTROL'].includes(value))reject('mapping','Choose a listed mapping type.');filters.mapping=value;}
+ let authorization:Record<string,unknown>|undefined;try{authorization=readMetadataAuthorization(values.authorization_record,'control-catalog',account,region);}catch{reject('authorization_record','Complete the scope-bound metadata decision record; server endpoints do not establish approval.');}
  if(findings.length)return{files:{},findings};
- return{files:{'CATALOG-CONFIG.json':JSON.stringify({region,account,operation,approved:true,...(region==='us-east-1'&&endpointProfile==='FIPS_ENDPOINTS'?{endpointProfile}:{}),...(pages!==undefined?{pages}:{}),...filters},null,2)+'\n','READ-CATALOG.py':controlCatalogProgram,'SERVICE-SETUP.md':controlCatalogGuide,'requirements.txt':'boto3>=1.44.12,<2\n'},findings};
+ return{files:{'CATALOG-CONFIG.json':JSON.stringify({region,account,operation,approved:true,authorization,...(region==='us-east-1'&&endpointProfile==='FIPS_ENDPOINTS'?{endpointProfile}:{}),...(pages!==undefined?{pages}:{}),...filters},null,2)+'\n','READ-CATALOG.py':controlCatalogProgram,'AUTHORIZATION-RECORD.template.json':JSON.stringify(authorizationTemplate('control-catalog'),null,2)+'\n','SERVICE-SETUP.md':controlCatalogGuide,'requirements.txt':'boto3>=1.44.12,<2\n'},findings};
 }}as const satisfies Blueprint;

@@ -15,7 +15,7 @@ import { itemId } from '../options.js';
                                                                                                                                   
                      
                      
-import { planId8, resourceName,               } from './contract.js';
+import { planId8, resourceName, itemResourceName,               } from './contract.js';
                                               
                                                  
 import { MANIFEST_KIND } from './schema.js';
@@ -34,6 +34,10 @@ import { MANIFEST_KIND } from './schema.js';
                                    
                                
  
+                                 
+                                                                           
+                                 
+                                                                                    
                                  
                                
                              
@@ -64,7 +68,7 @@ import { MANIFEST_KIND } from './schema.js';
                                    
                                                                                                                  
                            
-                                                                          
+                                                                                            
                             
                                      
                      
@@ -180,14 +184,14 @@ export function buildManifest(
     ];
     items.push(clean({
       id: w.id, name: w.name, kind: 'workload'         , app: w.app, wave, moveGroup: group ?? w.moveGroup,
-      path: r.path, method: r.method , resource: resourceName(plan.id, wave, w.name),
+      path: r.path, method: r.method , resource: platform === 'aws' ? itemResourceName(plan.id, w.id) : resourceName(plan.id, wave, w.name),
       criticality: w.criticality, os: w.os,
       source: clean({
         platform: r.source ?? 'vsphere', sourceUid:w.sourceUid, manager: ref?.manager, id: ref?.id, host: ref?.host, cluster: ref?.cluster, region: ref?.region,
         bmc: ref?.bmc, ips: w.facts?.ipAddresses, powerState: w.facts?.powerState,
       }),
       target: clean({
-        platform, exec: r.target, region: pd?.region, size: c?.size, vcpu: c?.vcpu, ramGib: c?.ramGib, disks: c?.disks, network: c?.network,
+        platform, ...(platform === 'aws' ? { terraformKey: w.id } : {}), exec: r.target, region: pd?.region, size: c?.size, vcpu: c?.vcpu, ramGib: c?.ramGib, disks: c?.disks, network: c?.network,
         tier: c?.tier, zone: c?.zone, image: c ? imageText(c.image) : undefined,
       }),
       dns: fqdn ? [clean({ fqdn, zone: zone?.zone, provider: zone?.provider, private: zone?.private })] : [],
@@ -208,7 +212,7 @@ export function buildManifest(
     const hostRef = hosts[0]?.sourceRef;
     items.push(clean({
       id: db.id, name: db.name, kind: 'database'         , app: db.app, wave, moveGroup: group ?? db.moveGroup,
-      path: r.path, method: r.method , resource: resourceName(plan.id, wave, db.name),
+      path: r.path, method: r.method , resource: platform === 'aws' ? itemResourceName(plan.id, db.id) : resourceName(plan.id, wave, db.name),
       engine: db.engine, version: db.version, hosts: hosts.map((h) => h.id),
       source: clean({ platform: hosts[0] ? (hosts[0].origin ?? hostRef?.platform ?? 'vsphere') : 'vsphere', host: hosts[0]?.name, cluster: hostRef?.cluster }),
       target: clean({ platform, region: pd?.region, service: t?.service ?? r.service, classOrShape: t?.classOrShape, engineVersion: t?.engineVersion }),
@@ -252,7 +256,7 @@ export function renderWavesJson(m          )         {
 }
 
 /** The TSV columns `lib/atk.sh` reads (a `-` stands for an empty value). */
-export const TSV_COLUMNS = Object.freeze(['id', 'name', 'kind', 'app', 'wave', 'path', 'script', 'resource', 'source', 'target']         );
+export const TSV_COLUMNS = Object.freeze(['id', 'name', 'kind', 'app', 'wave', 'path', 'script', 'resource', 'source', 'target', 'terraformDir']         );
 
 const cell = (v                                    )         => {
   const s = v === null || v === undefined ? '' : String(v);
@@ -267,6 +271,7 @@ export function renderItemsTsv(m          )         {
     ...m.items.map((i) => [
       i.id, i.name, i.kind, i.app, i.wave, i.path, i.script, i.resource, i.source.platform,
       [i.target.platform, i.target.region].filter(Boolean).join(':'),
+      i.target.terraformDir,
     ].map(cell).join('\t')),
   ];
   return `${lines.join('\n')}\n`;

@@ -46,6 +46,7 @@ import type {
   ArchiveFormat, Cicd, Env, GeneratedProject, NonprodPct, Plan, PlanDecision, StateBackend, TargetDesign, WavePlan,
 } from '../../multicloud/plan/types.ts';
 import { exitPlanOf } from './wave-model.ts';
+import { awsProjectTerraformDirs } from './project-execution-targets.ts';
 
 /** The parts a migration project can hold, in the order the checklist shows them. */
 export type ProjectPart =
@@ -177,7 +178,13 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
   });
 
   run('execution', () => {
-    const kit = executionKit(planB, decision, design, waves);
+    // environmentStacks treats the designed estate as prod. Test/dev are altered
+    // copies, regardless of the imported source workload's environment label.
+    const terraformDirs = want.has('app-stacks') ? awsProjectTerraformDirs(
+      plan.workloads.filter(w=>decision.items[w.id]?.chosen?.platform==='aws'&&!['retain','retire'].includes(decision.items[w.id]?.disposition??'')&&design.platforms.some(p=>p.platform==='aws'&&p.compute.some(c=>c.workload===w.id))).map(w=>w.id),
+      appDeploy,out,
+    ) : undefined;
+    const kit = executionKit(planB, decision, design, waves, undefined, terraformDirs ? { terraformDirs, requireTerraformDirs: true } : {});
     return { files: prefix(EXECUTE_DIR, kit.files), findings: kit.findings };
   });
 
@@ -252,14 +259,14 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
       `# Migration project plan: ${plan.name}`,'',`Plan saved: ${plan.savedAt}. Destination platforms: ${decision.platforms.join(', ')||'not selected'}.`,'',
       `Generated package; deployment and migration have not run. ${findings.filter(f=>f.severity==='error').length} generation error(s), ${findings.filter(f=>f.severity==='warning').length} warning(s).`,'',
       '## Workload migration decisions','',
-      table(['Item','Kind','Source','Destination','Method','Disposition','Wave'],[...plan.workloads.map(w=>({...w,kind:'workload'})),...plan.databases.map(d=>({...d,kind:'database'}))].map(item=>{
+      table(['Item ID','Item','Kind','Source','Destination','Method','Disposition','Wave'],[...plan.workloads.map(w=>({...w,kind:'workload'})),...plan.databases.map(d=>({...d,kind:'database'}))].map(item=>{
         const choice=decision.items[item.id];const wave=views.find(w=>w.items.some(i=>i.id===item.id));
-        return [item.name,item.kind,'origin' in item?item.origin:'—',choice?.chosen?.platform??(['retain','retire'].includes(choice?.disposition??'')?'N/A':'Unresolved'),choice?.method??'Unresolved',choice?.disposition??'Unresolved',wave?.n??'Unassigned'];
+        return [item.id,item.name,item.kind,'origin' in item?item.origin:'—',choice?.chosen?.platform??(['retain','retire'].includes(choice?.disposition??'')?'N/A':'Unresolved'),choice?.method??'Unresolved',choice?.disposition??'Unresolved',wave?.n??'Unassigned'];
       })),'',
       '## Target infrastructure','',
       table(['Platform','Region','Recovery region','Networks','Log retention days'],design.platforms.map(p=>[p.platform,p.region,p.drRegion??'Not selected',p.networks.length,p.logRetentionDays])),'',
       '### Servers','',
-      table(['Workload','Platform','Size','vCPU','RAM (GiB)','Storage (GiB)','Network','Zone','Arrival method'],design.platforms.flatMap(p=>p.compute.map(c=>[plan.workloads.find(w=>w.id===c.workload)?.name??c.workload,p.platform,c.size,c.vcpu,c.ramGib,c.disks.reduce((sum,disk)=>sum+disk.gib,0),c.network,c.zone,c.method??decision.items[c.workload]?.method??'Unresolved']))),'',
+      table(['Item ID','Workload','Platform','Size','vCPU','RAM (GiB)','Storage (GiB)','Network','Zone','Arrival method'],design.platforms.flatMap(p=>p.compute.map(c=>[c.workload,plan.workloads.find(w=>w.id===c.workload)?.name??c.workload,p.platform,c.size,c.vcpu,c.ramGib,c.disks.reduce((sum,disk)=>sum+disk.gib,0),c.network,c.zone,c.method??decision.items[c.workload]?.method??'Unresolved']))),'',
       '### Databases','',
       table(['Database','Platform','Service','Class','Storage (GiB)','Engine version','Availability'],design.platforms.flatMap(p=>p.databases.map(d=>[plan.databases.find(db=>db.id===d.database)?.name??d.database,p.platform,d.service,d.classOrShape,d.storageGib,d.engineVersion,d.ha]))),'',
       '## Selected security and data requirements','',

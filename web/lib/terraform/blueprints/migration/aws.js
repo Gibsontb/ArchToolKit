@@ -43,7 +43,6 @@ import {
   hcl,
   hlist,
   ident,
-  ignoreChanges,
   jsonencode,
   landingZoneInputs,
   landingZoneLocal,
@@ -59,6 +58,8 @@ import {
   parseLandingZone,
   parseSites,
   parseVms,
+  parseGrid,
+  VM_COLUMN_NAMES,
   q,
   res,
   reworkFoundation,
@@ -749,7 +750,7 @@ function awsCompute()            {
     group: MIGRATION_GROUP,
     description: 'An EC2 instance per rebuild row (IMDSv2, encrypted gp3/io2, Session Manager role, bootstrap without secrets), data volumes, dedicated hosts for BYOL, and the replicated rows adopted after cutover with import blocks. Writes local.mig_vms.',
     inputs: [
-      gridInput('vms', 'VMs', vmColumns(SIZES, ['gp3', 'io2']), DEFAULT_VMS, 'One row per VM. Disks: type:GiB, the first is the boot disk. Method replicate: the replication tool builds it; list it in cutover_instance_ids after cutover to adopt it.'),
+      gridInput('vms', 'VMs', [...vmColumns(SIZES, ['gp3', 'io2']), { name: 'ResourceKey' }], DEFAULT_VMS, 'One row per VM. ResourceKey is an optional immutable workload ID; planner exports always supply it. Disks: type:GiB, the first is the boot disk. Method replicate: the replication tool builds it; list its ResourceKey in cutover_instance_ids after cutover to adopt it.'),
       { id: 'ssh_public_key_var', label: 'SSH key variable', control: 'text', default: 'ssh_public_key', hint: 'The variable holding the ansible user\'s public key.' },
       { id: 'imdsv2', label: 'Instance metadata', control: 'select', default: 'required', options: [{ value: 'required', label: 'IMDSv2 only (tokens required)' }] },
       PLAN_ID_INPUT,
@@ -759,7 +760,21 @@ function awsCompute()            {
     build: (values                 ) => {
       const findings            = [];
       const lz = lzRef(values);
-      const vms = parseVms(valueOf(values, 'vms'), 'gp3', findings, valueOf(values, 'plan_id'));
+      const vmText = valueOf(values, 'vms'), keys = new Set        ();
+      for (const row of parseGrid(vmText, [...VM_COLUMN_NAMES, 'ResourceKey'])) {
+        const name = row.Name ?? '', key = row.ResourceKey || name;
+        if (key && keys.has(key)) {
+          findings.push(error(row.ResourceKey ? 'tf.mig.aws-duplicate-resource-key' : 'tf.mig.aws-duplicate-vm-name', `Duplicate AWS resource identity ${key}. Export is blocked; provide a distinct immutable ResourceKey for each source.`, { path: 'vms' }));
+        }
+        keys.add(key);
+      }
+      if (findings.some(finding => finding.severity === 'error')) return { files: {}                          , findings };
+      const vms = parseVms(vmText, 'gp3', findings, valueOf(values, 'plan_id'), true);
+      const keyed = vms.some(vm => !!vm.resourceKey);
+      const lifecycle = (names                    = [])           => blk('lifecycle', {
+        ...(names.length ? { ignore_changes: x(`[${names.join(', ')}]`) } : {}),
+        ...(keyed ? { prevent_destroy: true } : {}),
+      });
       const sshVar = ident(valueOf(values, 'ssh_public_key_var', 'ssh_public_key'));
       const { blocks: imageBlocks, exprFor } = awsImageData(vms);
       const hostKey = (vm        ) => (vm.licence === 'dedicated-host' && vm.method === 'rebuild' ? `${familyOfSize(vm.size)}-${vm.zone}` : '');
@@ -788,11 +803,11 @@ function awsCompute()            {
         TF(),
         ...consumerPreamble('aws', values),
         sshKeyVariable(sshVar),
-        cutoverVariable('the EC2 instance id (i-…) it was launched as'),
+        cutoverVariable('the EC2 instance id (i-…) it was launched as', 'ResourceKey (immutable workload ID; legacy blank-key grids use Name)'),
         ...imageBlocks,
         {
           type: 'locals',
-          comment: 'Every VM in the grid, by name: the compute contract (local.mig_vms) the backup and monitoring blueprints read.',
+          comment: 'Every VM by immutable ResourceKey (legacy rows use Name); name remains the guest/display name.',
           attributes: [
             { name: 'mig_vms', value: x(hcl(Object.fromEntries(Object.entries(entries).map(([k, v]) => [k, e(v)])), 1)) },
             { name: 'mig_rebuild', value: x('{ for k, v in local.mig_vms : k => v if v.method == "rebuild" }') },
@@ -832,15 +847,15 @@ function awsCompute()            {
           subnet_id: x('each.value.subnet'),
           vpc_security_group_ids: x('[each.value.security_group]'),
           iam_instance_profile: x(`${lz}.instance_profile`),
-          user_data: x(`each.value.kind == "windows" ? ${withHost('local.mig_bootstrap_windows', 'substr(each.key, 0, 15)')} : ${withHost('local.mig_bootstrap_linux')}`),
+          user_data: x(`each.value.kind == "windows" ? ${withHost('local.mig_bootstrap_windows', 'substr(each.value.name, 0, 15)')} : ${withHost('local.mig_bootstrap_linux', 'each.value.name')}`),
           ...(hosts.size > 0 ? { tenancy: x('each.value.host_key == "" ? null : "host"'), host_id: x('try(aws_ec2_host.mig[each.value.host_key].id, null)') } : {}),
-          tags: x('merge(each.value.tags, { Name = each.key })'),
+          tags: x('merge(each.value.tags, { Name = each.value.name })'),
         }, [
           cpu,
           metadata,
           blk('root_block_device', { volume_type: x('each.value.boot_type'), volume_size: x('each.value.boot_gib'), encrypted: true, kms_key_id: x(`${lz}.kms_key_id`), delete_on_termination: true, tags: x('merge(each.value.tags, { Name = "${each.key}-boot" })') }),
           // A newer image or a changed bootstrap must not replace a running server.
-          ignoreChanges(['ami', 'user_data']),
+          lifecycle(['ami', 'user_data']),
         ]),
         res('aws_ebs_volume', 'data', {
           for_each: x('local.mig_data_disks'),
@@ -851,13 +866,13 @@ function awsCompute()            {
           encrypted: true,
           kms_key_id: x(`${lz}.kms_key_id`),
           tags: x('merge(local.mig_vms[each.value.vm].tags, { Name = each.key })'),
-        }),
+        }, keyed ? [lifecycle()] : []),
         res('aws_volume_attachment', 'data', {
           for_each: x('local.mig_data_disks'),
           device_name: x('each.value.device'),
           volume_id: x('aws_ebs_volume.data[each.key].id'),
           instance_id: x('aws_instance.vm[each.value.vm].id'),
-        }),
+        }, keyed ? [lifecycle()] : []),
         // Adopting what the replication tool launched: the empty map adopts nothing and applies cleanly.
         dat('aws_instance', 'replicated', { for_each: x('var.cutover_instance_ids'), instance_id: x('each.value') }),
         { type: 'import', comment: 'Replicated VMs, adopted after cutover (Terraform 1.7 or later).', attributes: attrs({ for_each: x('var.cutover_instance_ids'), to: x('aws_instance.replicated[each.key]'), id: x('each.value') }) },
@@ -868,8 +883,8 @@ function awsCompute()            {
           subnet_id: x('data.aws_instance.replicated[each.key].subnet_id'),
           vpc_security_group_ids: x('[local.mig_replicated[each.key].security_group]'),
           iam_instance_profile: x(`${lz}.instance_profile`),
-          tags: x('merge(local.mig_replicated[each.key].tags, { Name = each.key })'),
-        }, [metadata, ignoreChanges(['ami', 'user_data', 'user_data_base64', 'subnet_id', 'availability_zone', 'key_name', 'private_ip', 'root_block_device', 'ebs_block_device'])]),
+          tags: x('merge(local.mig_replicated[each.key].tags, { Name = local.mig_replicated[each.key].name })'),
+        }, [metadata, lifecycle(['ami', 'user_data', 'user_data_base64', 'subnet_id', 'availability_zone', 'key_name', 'private_ip', 'root_block_device', 'ebs_block_device'])]),
         output('vms', '{ for k, v in aws_instance.vm : k => { id = v.id, private_ip = v.private_ip, ipv6 = v.ipv6_addresses, os = local.mig_vms[k].os } }', 'Each built VM: id and addresses, for the Ansible inventory.'),
         output('replicated', '{ for k, v in aws_instance.replicated : k => { id = v.id, private_ip = v.private_ip, ipv6 = v.ipv6_addresses, os = local.mig_vms[k].os } }', 'Each adopted VM.'),
         ...ansibleInventoryOutput('aws', 'merge({ for k, v in aws_instance.vm : k => { ansible_host = v.private_ip, ansible_aws_ssm_instance_id = v.id } }, { for k, v in aws_instance.replicated : k => { ansible_host = v.private_ip, ansible_aws_ssm_instance_id = v.id } })'),
@@ -882,7 +897,19 @@ function awsCompute()            {
           findings.push(info('tf.mig.replicated-disks', `${vm.name}: its data disks come with the replication and are not created here.`, { path: 'vms' }));
         }
       }
-      return { files: { 'main.tf': mainTf(blocks, `AWS compute: ${vms.length} VM(s)`) }, findings };
+      return { files: {
+        'main.tf': mainTf(blocks, `AWS compute: ${vms.length} VM(s)`),
+        ...(keyed ? { 'AWS-RESOURCE-IDENTITY.md': [
+          '# AWS immutable resource identity — existing state review required',
+          'ResourceKey is the exact workload ID; Name is only the guest/display name. Do not edit ResourceKey when renaming or moving a workload between waves.',
+          'Before using an existing Terraform state, back it up securely, run terraform state list and terraform state show for each affected address, and match the actual source identity and cloud resource ID against the reviewed inventory and manifest. Duplicate names alone cannot establish that mapping.',
+          'Review aws_instance.vm, aws_instance.replicated, aws_ebs_volume.data and aws_volume_attachment.data. Disk keys append /<disk ordinal> to the workload ID. Dedicated hosts and their licence associations retain their family/zone keys.',
+          'For every verified old-to-new address, write an explicit moved block (or an operator-reviewed terraform state mv command). Example only:\n```hcl\nmoved {\n  from = aws_instance.vm["VERIFIED_OLD_NAME"]\n  to   = aws_instance.vm["VERIFIED_WORKLOAD_ID"]\n}\n```\nNever generate mappings by name, ordering, or guessing.',
+          'Run terraform plan and review every action before any apply. A destroy/replace proposal is a stop condition. Generated keyed compute/volume/attachment resources use literal prevent_destroy together with existing ignore_changes; do not remove this protection to bypass a failed plan.',
+          'prevent_destroy only protects resources while their managed resource block remains in the configuration. Removing the entire block/configuration removes that protection; it is not a replacement for state inventory, reviewed moved mappings and plan review.',
+          'Adoption cutover_instance_ids keys and manifest.target.terraformKey must use the same exact workload ID. Legacy manual grids with blank ResourceKey continue using unique Name keys. No state migration or cloud apply is performed by this export.',
+        ].join('\n\n') + '\n' } : {}),
+      }, findings };
     },
   };
 }

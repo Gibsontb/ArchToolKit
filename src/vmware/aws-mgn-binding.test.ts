@@ -1,9 +1,17 @@
 import{test}from'node:test';import assert from'node:assert/strict';
 import{mgnBindingFixture}from'../testing/mgn-binding-fixture.ts';
-import{mgnBindingFiles,mgnBindingSha256,reconcileMgnBindingBatch}from'./aws-mgn-binding.ts';
+import{mgnBindingFiles,mgnBindingSha256,mgnBindingContextSignature,reconcileMgnBindingBatch}from'./aws-mgn-binding.ts';
 import{buildManifest}from'../multicloud/plan/execute/manifest.ts';import{resolvePlanPaths}from'../multicloud/plan/execute/paths.ts';
 import type{WavePlan}from'../multicloud/plan/types.ts';
 type Fixture=Awaited<ReturnType<typeof mgnBindingFixture>>;
+test('owner review context includes full AWS design and execution settings',async()=>{
+ const f=await mgnBindingFixture(),original=mgnBindingContextSignature(f.context);
+ f.context={...f.context,design:{...f.context.design,platforms:f.context.design.platforms.map(p=>({...p,logRetentionDays:180}))}};
+ assert.notEqual(mgnBindingContextSignature(f.context),original);
+ const designChanged=mgnBindingContextSignature(f.context);
+ f.context={...f.context,plan:{...f.context.plan,execution:{...f.context.plan.execution!,mgn:{...f.context.plan.execution!.mgn!,bandwidthMbps:50}}}};
+ assert.notEqual(mgnBindingContextSignature(f.context),designChanged);
+});
 function workloadPatch(f:Fixture,index:number,patch:Partial<Fixture['context']['plan']['workloads'][number]>){f.context={...f.context,plan:{...f.context.plan,workloads:f.context.plan.workloads.map((w,i)=>i===index?{...w,...patch}:w)}};}
 
 test('same display names bind distinct explicit SMBIOS identities and preserve stable manifest UID',async()=>{

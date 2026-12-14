@@ -22,7 +22,7 @@ export function mgnBiosUuid(value:unknown):string|undefined{
 /** SHA256 binds local context, not a signature, authorization or validated crypto claim. */
 export async function mgnBindingSha256(text:string):Promise<string>{const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(bytes)].map(n=>n.toString(16).padStart(2,'0')).join('');}
 export function mgnBindingContextSignature(ctx:MgnBindingContext):string{
- return canonical({planId:ctx.plan.id,workloads:ctx.plan.workloads.map(w=>({id:w.id,name:w.name,sourceUid:w.sourceUid,origin:w.origin,os:w.os,chosen:ctx.decision.items[w.id]?.chosen?.platform,path:movePathFor(w,ctx.plan,ctx.decision)})),replication:ctx.plan.execution?.mgn?.replication??'agent',aws:ctx.design.platforms.filter(p=>p.platform==='aws').map(p=>({region:p.region,scope:p.scope})),waves:ctx.waves.map(w=>({n:w.n,items:w.items.map(i=>({id:i.id,kind:i.kind}))}))});
+ return canonical({planId:ctx.plan.id,workloads:ctx.plan.workloads.map(w=>({id:w.id,name:w.name,sourceUid:w.sourceUid,origin:w.origin,os:w.os,chosen:ctx.decision.items[w.id]?.chosen?.platform,path:movePathFor(w,ctx.plan,ctx.decision)})),execution:ctx.plan.execution??null,aws:ctx.design.platforms.filter(p=>p.platform==='aws'),waves:ctx.waves.map(w=>({n:w.n,items:w.items.map(i=>({id:i.id,kind:i.kind}))}))});
 }
 export function mgnBindingInventorySignature(inventory:Inventory):string{
  return canonical(inventory.vms.filter(isWorkload).map(vm=>({uid:inventoryVmSourceUid(vm)??'',smbios:mgnBiosUuid(vm.smbiosUuid)??'',vcpu:vm.vcpu,memoryGib:vm.memoryGib,guestOs:vm.guestOs,rdmGib:vm.rdmGib,disks:vm.disks??[]})).sort((a,b)=>a.uid.localeCompare(b.uid)||a.smbios.localeCompare(b.smbios)));

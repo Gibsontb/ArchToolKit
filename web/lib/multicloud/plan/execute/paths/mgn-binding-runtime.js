@@ -51,6 +51,7 @@ def validate(binding,manifest,plan_id,item_id,region,complete):
         identity=bios(row['biosUuid']);require(row['itemId'] not in ids and row['sourceUid'] not in uids and identity not in bi and row['userProvidedID'] not in users and row['sourceArn'] not in arns)
         ids.add(row['itemId']);uids.add(row['sourceUid']);bi.add(identity);users.add(row['userProvidedID']);arns.add(row['sourceArn'])
         current=by_id.get(row['itemId']);require(current is not None and current.get('kind')=='workload' and current.get('path')=='aws-mgn' and current.get('wave')==wave and type(current.get('source')) is dict and current['source'].get('sourceUid')==row['sourceUid'] and type(current.get('target')) is dict and current['target'].get('platform')=='aws' and current['target'].get('region')==region)
+        require(current['source'].get('platform')=='vsphere' and sum(i.get('kind')=='workload' and type(i.get('source')) is dict and i['source'].get('sourceUid')==row['sourceUid'] for i in items)==1)
     matches=[r for r in rows if r['itemId']==item_id];require(len(matches)==1);record=matches[0];require(record['sourceUid']==uid)
     if complete:
         expected={i['id'] for i in items if i.get('kind')=='workload' and i.get('path')=='aws-mgn' and i.get('wave')==wave}
@@ -62,7 +63,7 @@ def validate(binding,manifest,plan_id,item_id,region,complete):
     require(set(originals_by_sha)=={r['configSha256'] for r in rows})
     for row in rows:
         pair=originals_by_sha[row['configSha256']];c=parse(pair['config']);h=parse(pair['handoff']);require(type(c) is dict and type(h) is dict)
-        require(c.get('version')==1 and c.get('approved') is True and c.get('diskScope')=='NONE_CONFIRMED' and c.get('account')==account and c.get('region')==region and bios(c.get('biosUuid'))==bios(row['biosUuid']) and c.get('userId')==row['userProvidedID'] and c.get('os') in ('WINDOWS','LINUX') and text(c.get('hostname'),63))
+        require(type(c.get('version')) is int and c['version']==1 and c.get('approved') is True and c.get('diskScope')=='NONE_CONFIRMED' and c.get('account')==account and c.get('region')==region and bios(c.get('biosUuid'))==bios(row['biosUuid']) and c.get('userId')==row['userProvidedID'] and c.get('os') in ('WINDOWS','LINUX') and text(c.get('hostname'),63))
         require(h.get('stage')=='handoff' and h.get('readOnly') is True and h.get('readyForPilot') is False and h.get('nextBuilder')=='aws_service_mgn_pilot' and h.get('configSha256')==row['configSha256'] and h.get('account')==account and h.get('region')==region and h.get('sourceArn')==row['sourceArn'] and h.get('sourceServerID')==row['sourceServerID'] and bios(h.get('biosUuid'))==bios(row['biosUuid']) and h.get('userProvidedID')==row['userProvidedID'] and h.get('ec2LaunchTemplateID')==row['ec2LaunchTemplateID'])
     config=parse(originals_by_sha[record['configSha256']]['config']);return record,config
 

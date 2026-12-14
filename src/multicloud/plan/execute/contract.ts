@@ -125,6 +125,11 @@ export function shortHash(text: string): string {
 /** The longest name every target accepts (Google Cloud (GCP) and DNS labels: 63). */
 export const RESOURCE_NAME_MAX = 63;
 
+/** AWS execution filenames/resources are bound to immutable item identity, not name or wave. */
+export function itemResourceName(planId: string, itemId: string): string {
+  return resourceName(planId, null, `${itemId}-${shortHash(itemId)}`);
+}
+
 /**
  * The name of anything the kit creates for an item: `atk-<plan8>-<wave>-<item-slug>`.
  * Lower case, digits and hyphens, starting with a letter, at most 63

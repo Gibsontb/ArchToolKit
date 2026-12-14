@@ -217,48 +217,61 @@ adopt_value() {
   if [[ -n "$tid" ]]; then jq -nc --arg v "$tid" '$v'; fi
 }
 step_adopt() {
-  local p id dir file add val cur next rc
+  local p id dir file add val cur next rc key rel route
   local -A per=()
   wave_live
   for id in "\${WAVE_LIVE[@]}"; do
     if [[ "\${ATK_KIND[$id]}" == database ]]; then item_event "$id" adopt skipped "a database: adopted by its own blueprint"; continue; fi
     case "\${ATK_ITEM_PATH[$id]}" in ${casePattern(NO_NEW_TARGET)}) item_event "$id" adopt skipped "no new VM on the \${ATK_ITEM_PATH[$id]} path"; continue ;; esac
     p="$(wave_platform "$id")"
-    case "$p" in aws|azure|google|oci) per[$p]+="$id " ;; *) item_event "$id" adopt skipped "nothing to adopt on $\{p:-an unknown platform}" ;; esac
+    case "$p" in
+      aws|azure|google|oci)
+        rel="\${ATK_TERRAFORM_DIR[$id]:--}"
+        [[ "$rel" != - && -n "$rel" ]] || rel="terraform/$p"
+        if [[ ! "$rel" =~ ^(apps|terraform)/[A-Za-z0-9_-]+(/[A-Za-z0-9._-]+)*$ || "/$rel/" == *"/../"* || "/$rel/" == *"/./"* ]]; then
+          item_event "$id" adopt failed "unsafe project-relative Terraform root"; WAVE_FAILED[$id]=adopt; continue
+        fi
+        per["$p|$rel"]+="$id " ;;
+      *) item_event "$id" adopt skipped "nothing to adopt on $\{p:-an unknown platform}" ;;
+    esac
   done
-  for p in "\${!per[@]}"; do
-    dir="$ATK_ROOT/terraform/$p"
+  for route in "\${!per[@]}"; do
+    p="\${route%%|*}"; rel="\${route#*|}"
+    dir="$ATK_ROOT/$rel"
     file="$dir/cutover.auto.tfvars.json"
     add='{}'
-    for id in \${per[$p]}; do
+    for id in \${per[$route]}; do
       val="$(adopt_value "$id" "$p")"
       if [[ -z "$val" ]]; then item_event "$id" adopt skipped "the cutover reported no target id to adopt"; continue; fi
-      add="$(jq -c --arg k "\${ATK_NAME[$id]}" --argjson v "$val" '.[$k] = $v' <<< "$add")"
+      key="\${ATK_NAME[$id]}"
+      # AWS planner ResourceKey and Manifest.target.terraformKey are the immutable item ID.
+      [[ "$p" != aws ]] || key="$id"
+      add="$(jq -c --arg k "$key" --argjson v "$val" '.[$k] = $v' <<< "$add")"
     done
     [[ "$add" != '{}' ]] || continue
     if [[ ! -d "$dir" ]]; then
-      for id in \${per[$p]}; do item_event "$id" adopt failed "no terraform/$p in the project"; WAVE_FAILED[$id]=adopt; done
+      for id in \${per[$route]}; do item_event "$id" adopt failed "no $rel in the project"; WAVE_FAILED[$id]=adopt; done
       continue
     fi
     cur='{}'
     if [[ -f "$file" ]]; then cur="$(< "$file")"; fi
     next="$(jq --argjson add "$add" '.cutover_instance_ids = ((.cutover_instance_ids // {}) + $add)' <<< "$cur")"
     if [[ "$(jq -S . <<< "$cur")" == "$(jq -S . <<< "$next")" ]]; then
-      for id in \${per[$p]}; do item_event "$id" adopt skipped "already in terraform/$p/cutover.auto.tfvars.json"; done
+      for id in \${per[$route]}; do item_event "$id" adopt skipped "already in $rel/cutover.auto.tfvars.json"; done
       continue
     fi
     if (( ATK_DRY_RUN )); then
-      atk_log "dry-run: would merge $(jq -c 'keys' <<< "$add") into terraform/$p/cutover.auto.tfvars.json"
+      atk_log "dry-run: would merge $(jq -c 'keys' <<< "$add") into $rel/cutover.auto.tfvars.json"
     else
       printf '%s\\n' "$next" > "$file"
       atk_need terraform
     fi
     rc=0
     atk_run terraform -chdir="$dir" apply -auto-approve -input=false || rc=$?
-    for id in \${per[$p]}; do
+    for id in \${per[$route]}; do
       if [[ -z "$(adopt_value "$id" "$p")" ]]; then continue; fi
-      if (( rc == 0 )); then item_event "$id" adopt succeeded "adopted into terraform/$p" platform="$p"
-      else item_event "$id" adopt failed "the Terraform apply of terraform/$p exited $rc"; WAVE_FAILED[$id]=adopt; fi
+      if (( rc == 0 )); then item_event "$id" adopt succeeded "adopted into $rel" platform="$p"
+      else item_event "$id" adopt failed "the Terraform apply of $rel exited $rc"; WAVE_FAILED[$id]=adopt; fi
     done
   done
 }

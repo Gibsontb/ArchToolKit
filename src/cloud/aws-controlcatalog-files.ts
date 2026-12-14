@@ -1,4 +1,7 @@
+import {metadataAuthorizationGuide,metadataAuthorizationPython} from './aws-metadata-authorization.ts';
 export const controlCatalogGuide=`# Control Catalog discovery
+
+${metadataAuthorizationGuide}
 
 This is a read-only metadata workflow in commercial us-east-1 or AWS GovCloud us-gov-east-1/us-gov-west-1. It discovers controls, domains, objectives, common controls and framework/common/related-control mappings, or reads one exact control. It creates no infrastructure, enables no Control Tower/Config/Organizations control, assesses no workload and grants no compliance or authorization status.
 
@@ -25,6 +28,7 @@ https://docs.aws.amazon.com/service-authorization/latest/reference/list_controlc
 
 export const controlCatalogProgram=String.raw`import argparse,datetime,hashlib,json,re
 from pathlib import Path
+${metadataAuthorizationPython}
 OPS={'CONTROLS':('list_controls','Controls'),'GET':('get_control',None),'MAPPINGS':('list_control_mappings','ControlMappings'),'DOMAINS':('list_domains','Domains'),'OBJECTIVES':('list_objectives','Objectives'),'COMMON':('list_common_controls','CommonControls')}
 def encoded(value):
     def date(item):
@@ -47,7 +51,7 @@ def control(value,part='aws'):
     return isinstance(value,str) and len(value)<=2048 and re.fullmatch(r'arn:'+part+r':(?:controlcatalog:::|controltower:'+region+r'::)control/[A-Za-z0-9_-]+',value) is not None
 def validate(c):
     if not isinstance(c,dict) or c.get('operation') not in OPS:raise ValueError('Invalid catalog operation')
-    op=c['operation'];allowed={'region','account','operation','approved','endpointProfile'}|({'control'} if op=='GET' else {'pages','startToken'})
+    op=c['operation'];allowed={'region','account','operation','approved','endpointProfile','authorization'}|({'control'} if op=='GET' else {'pages','startToken'})
     allowed|={'OBJECTIVES':{'domain'},'COMMON':{'objective'},'MAPPINGS':{'control','common','mapping'}}.get(op,set())
     if set(c)-allowed or c.get('region') not in ('us-east-1','us-gov-east-1','us-gov-west-1') or not isinstance(c.get('account'),str) or not re.fullmatch(r'[0-9]{12}',c['account']) or c.get('approved') is not True:raise ValueError('Invalid owner/region/approval/configuration')
     part=partition(c['region'])
@@ -59,6 +63,7 @@ def validate(c):
     for key,kind in [('domain','domain'),('objective','objective'),('common','common-control')]:
         if key in c and not resource(c[key],kind,part):raise ValueError('Invalid parent/common-control ARN')
     if op=='MAPPINGS' and c.get('mapping') not in ('ALL','FRAMEWORK','COMMON_CONTROL','RELATED_CONTROL'):raise ValueError('Invalid mapping type')
+    validate_authorization(c.get('authorization'),'control-catalog',c['account'],c['region'])
     return dict(c)
 def params(c):
     op=c['operation'];out={'ControlArn':c['control']} if op=='GET' else {'MaxResults':100}
@@ -134,6 +139,7 @@ def collect(config,approved,session_factory=None):
         if not isinstance(token,str) or len(token)>1024 or token in seen_tokens:raise ValueError('Malformed or repeated page token')
         seen_tokens.add(token)
     result={'scope':'control-catalog-metadata-v1','observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'account':c['account'],'region':c['region'],'partition':part,'apiEndpoint':'https://controlcatalog'+suffix+'.'+region+'.amazonaws.com','serviceEndpointProfile':'AWS_PUBLISHED_GOVCLOUD_FIPS_SERVICE_ENDPOINT' if part=='aws-us-gov' else 'AWS_PUBLISHED_COMMERCIAL_FIPS_SERVER_ENDPOINTS' if profile=='FIPS_ENDPOINTS' else 'COMMERCIAL_STANDARD','operatorCryptoValidationProven':False,'operation':c['operation'],'configSha256':hashlib.sha256(encoded(c)).hexdigest(),'startedFromBeginning':not bool(c.get('startToken')),'pageTraversalComplete':not bool(token),'catalogComplete':not bool(token) and not bool(c.get('startToken')),'resumeToken':token or None,'recordCount':len(rows),'records':list(rows.values()),'requestIds':requests,'controlsEnabled':False,'workloadAssessed':False,'authorizationGranted':False}
+    result['authorizationEvidence']=authorization_evidence(c)
     if len(encoded(result))>16777216:raise ValueError('Catalog output exceeds16MiB')
     return result
 

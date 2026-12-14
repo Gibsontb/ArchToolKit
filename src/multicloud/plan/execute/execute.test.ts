@@ -11,7 +11,7 @@ import {
 import type {
   App, Database, DbServiceId, ExecutionSettings, ItemDecision, Method, Plan, PlanDecision, Platform, ServiceStatusEntry, Site, Workload, WavePlan,
 } from '../types.ts';
-import { contractViolations, planId8, resourceName, type ExecPath } from './contract.ts';
+import { contractViolations, planId8, resourceName, itemResourceName, type ExecPath } from './contract.ts';
 import { executionKit } from './kit.ts';
 import { shScript } from './lib-sh.ts';
 import { psScript } from './lib-ps.ts';
@@ -417,6 +417,41 @@ function kitFixture(): { plan: Plan; decision: PlanDecision; waves: WavePlan } {
 const EMPTY_DESIGN = { platforms: [], findings: [] };
 
 describe('executionKit', () => {
+  it('binds per-item app Terraform roots across environments without shifting legacy TSV fields', () => {
+    const { plan, decision, waves } = kitFixture();
+    const first = plan.workloads[0]!.id, second = plan.workloads[1]!.id;
+    const kit = executionKit(plan, decision, EMPTY_DESIGN, waves, undefined, {
+      registry: createRegistry(), terraformDirs: { [first]: 'apps/aws/prod', [second]: 'apps/aws/dev' },
+    });
+    expect(kit.manifest.items.find(i => i.id === first)!.target.terraformDir).toBe('apps/aws/prod');
+    expect(kit.manifest.items.find(i => i.id === second)!.target.terraformDir).toBe('apps/aws/dev');
+    const rows = kit.files['manifest/items.tsv']!.trim().split('\n').slice(2).map(l => l.split('\t'));
+    expect(rows.find(r => r[0] === first)![10]).toBe('apps/aws/prod');
+    expect(rows.find(r => r[0] === first)![9]).toBe('aws');
+    expect(kit.files['lib/atk.sh']).toContain('ATK_TERRAFORM_DIR[$id]="${ATK_F[10]:--}"');
+    expect(() => executionKit(plan, decision, EMPTY_DESIGN, waves, undefined, { terraformDirs: { [first]: 'apps/aws/../escape' } })).toThrow(/Unsafe Terraform root/);
+    for (const dir of ['C:/escape', '/apps/aws/prod', 'apps/aws/./prod', 'apps/aws/prod\tforged', 'apps/aws/prod\nforged']) {
+      expect(() => executionKit(plan, decision, EMPTY_DESIGN, waves, undefined, { terraformDirs: { [first]: dir } })).toThrow(/Unsafe Terraform root/);
+    }
+    expect(() => executionKit(plan, decision, EMPTY_DESIGN, waves, undefined, { requireTerraformDirs: true })).toThrow(/Missing project Terraform root/);
+  });
+  it('keeps same-name cross-vCenter AWS sources distinct and preserves keys after rename/reorder/wave changes', () => {
+    const { plan, decision, waves } = kitFixture();
+    const ws = plan.workloads.map((w, i): Workload => i < 2 ? { ...w, name: 'same-name', sourceUid: `vc-${i}/vm-1`, sourceRef: { platform: 'vsphere', manager: `vc-${i}`, id: 'vm-1' } } : w);
+    const first = executionKit({ ...plan, workloads: ws }, decision, EMPTY_DESIGN, waves, undefined, { registry: createRegistry() });
+    const second = executionKit({ ...plan, workloads: [...ws].reverse().map(w => ({ ...w, name: `renamed-${w.name}` })) }, decision, EMPTY_DESIGN,
+      { ...waves, groups: waves.groups.map(g => ({ ...g, wave: 2 })) }, undefined, { registry: createRegistry() });
+    const pair = first.manifest.items.filter(i => ws.slice(0, 2).some(w => w.id === i.id));
+    expect(pair.length).toBe(2);
+    expect(pair[0]!.resource === pair[1]!.resource).toBe(false);
+    for (const item of pair) {
+      expect(item.target.terraformKey).toBe(item.id);
+      expect(item.source.sourceUid).toBe(ws.find(w => w.id === item.id)!.sourceUid);
+      const after = second.manifest.items.find(i => i.id === item.id)!;
+      expect(after.resource).toBe(item.resource);
+      expect(after.target.terraformKey).toBe(item.target.terraformKey);
+    }
+  });
   it('assembles the core files, the manifest and a script per path, delegating to the registered generators', () => {
     const { plan, decision, waves } = kitFixture();
     const registry = createRegistry([stub('mgn', 'WP-11c', ['aws-mgn']), stub('hcx', 'WP-11b', ['hcx-bulk', 'hcx-rav', 'hcx-vmotion'], 'ps'), stub('rebuild', 'WP-11b', ['rebuild'])]);
@@ -433,7 +468,7 @@ describe('executionKit', () => {
     expect(byName.get('old01')?.script).toBe('paths/core/core.sh');
     expect(byName.get('pgvm')?.path).toBe('with-db');
     expect(byName.get('PG')?.path).toBe('aws-dms');
-    expect(byName.get('web01')?.resource).toBe(resourceName(plan.id, 1, 'web01'));
+    expect(byName.get('web01')?.resource).toBe(itemResourceName(plan.id, itemId('workload', 'web01')));
     expect(byName.get('web01')?.dns[0]).toEqual({ fqdn: 'web01.corp.example', zone: 'corp.example', provider: 'route53', private: true });
     expect(byName.get('web01')?.lb[0]).toEqual({ kind: 'aws-elbv2', pool: 'tg-shop', port: 443 });
     // pending paths: sap-hsr (WP-17) and aws-dms (WP-11d)
@@ -453,7 +488,7 @@ describe('executionKit', () => {
     const kit = executionKit(plan, decision, EMPTY_DESIGN, waves, undefined, { registry: createRegistry() });
     const tsv = kit.files['manifest/items.tsv']!.trim().split('\n');
     expect(tsv[0]).toBe(`#plan\t${plan.id}\t${planId8(plan.id)}`);
-    expect(tsv.slice(2).every((l) => l.split('\t').length === 10)).toBe(true);
+    expect(tsv.slice(2).every((l) => l.split('\t').length === 11)).toBe(true);
     const items = JSON.parse(kit.files['manifest/items.json']!) as { kind: string; planId8: string; items: unknown[] };
     expect(items.kind).toBe('archtoolkit.migration-manifest');
     expect(items.items.length).toBe(tsv.length - 2);

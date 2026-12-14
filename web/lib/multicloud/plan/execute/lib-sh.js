@@ -111,7 +111,7 @@ ATK_REDACT_OWNER=""
 ATK_EVENT_PATH=""
 ATK_LOG=""
 ATK_F=()
-declare -A ATK_NAME=() ATK_KIND=() ATK_APP=() ATK_ITEM_WAVE=() ATK_ITEM_PATH=() ATK_SCRIPT=() ATK_RESOURCE=() ATK_SOURCE=() ATK_TARGET=()
+declare -A ATK_NAME=() ATK_KIND=() ATK_APP=() ATK_ITEM_WAVE=() ATK_ITEM_PATH=() ATK_SCRIPT=() ATK_RESOURCE=() ATK_SOURCE=() ATK_TARGET=() ATK_TERRAFORM_DIR=()
 
 # ---------------------------------------------------------------- logging
 
@@ -290,6 +290,7 @@ _atk_manifest_load() {
     ATK_NAME[$id]="$\{ATK_F[1]}"; ATK_KIND[$id]="$\{ATK_F[2]}"; ATK_APP[$id]="$\{ATK_F[3]}"; ATK_ITEM_WAVE[$id]="$\{ATK_F[4]}"
     ATK_ITEM_PATH[$id]="$\{ATK_F[5]}"; ATK_SCRIPT[$id]="$\{ATK_F[6]}"; ATK_RESOURCE[$id]="$\{ATK_F[7]}"
     ATK_SOURCE[$id]="$\{ATK_F[8]}"; ATK_TARGET[$id]="$\{ATK_F[9]}"
+    ATK_TERRAFORM_DIR[$id]="$\{ATK_F[10]:--}"
   done
   [[ -n "$ATK_PLAN_ID" ]] || atk_die 1 "the manifest has no plan id: regenerate the kit"
 }

@@ -530,6 +530,7 @@ function computeRows(ctx: Ctx, rows: readonly ComputeTarget[]): string {
       w?.env ?? '',
       waveOf(ctx, w),
       (w && ctx.componentOf.get(w.name)) ?? '',
+      ...(ctx.platform === 'aws' ? [t.workload] : []),
     ];
   }));
 }
@@ -1245,9 +1246,9 @@ function cutoverExample(stack: PlatformStack): string {
     .split('\n')
     .map((l) => l.split(' | '))
     .filter((c) => (c[11] ?? '').trim() === 'replicate')
-    .map((c) => (c[0] ?? '').trim());
+    .map((c) => ((stack.platform === 'aws' ? c[17] || c[0] : c[0]) ?? '').trim());
   return [
-    '# Replicated VMs to adopt after cutover: the name in the compute grid = the id the replication tool launched it as.',
+    `# Replicated VMs to adopt after cutover: ${stack.platform === 'aws' ? 'ResourceKey (immutable workload ID; legacy blank-key rows use Name)' : 'Name in the compute grid'} = the launched instance id.`,
     '# Copy to cutover.auto.tfvars (or let the cutover orchestrator write cutover.auto.tfvars.json), then terraform apply.',
     'cutover_instance_ids = {',
     ...(replicated.length > 0 ? replicated.map((n) => `  # "${n}" = ""`) : ['  # none: every VM in this stack is rebuilt']),

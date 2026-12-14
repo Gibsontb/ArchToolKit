@@ -29,6 +29,10 @@ import { waveKit } from './waves/index.ts';
 import { renderSourceAdapters } from '../sources/adapters.ts';
 
 export interface ExecutionKitOptions {
+  /** Exact project-relative compute roots keyed by immutable item ID. Standalone kits retain terraform/<platform>. */
+  readonly terraformDirs?: Readonly<Record<ItemId, string>>;
+  /** Combined AWS projects require a root for every actual AWS compute target. */
+  readonly requireTerraformDirs?: boolean;
   /** The generators to use; default `PATH_REGISTRY`. */
   readonly registry?: PathRegistry;
   /** Check every generated script against the contract and report violations as errors (default true). */
@@ -107,7 +111,16 @@ export function executionKit(
   for (const p of missing) {
     findings.push(warning('exec.path.no-generator', `No generator for the ${p} path is installed (it comes from ${PATH_OWNERS[p]}); its items get a script that fails every verb and says so.`, { remediation: 'Move those items by hand and record them in the tracker, or regenerate the kit once the generator is installed.' }));
   }
-  const items: ManifestItem[] = base.items.map((i) => ({ ...i, script: generatorOf(i.path).entry(i.path) }));
+  const items: ManifestItem[] = base.items.map((i) => {
+    const dir = options.terraformDirs?.[i.id];
+    if (options.requireTerraformDirs && i.kind === 'workload' && i.target.platform === 'aws' && (i.target.size || i.path === 'aws-mgn' || i.path === 'rebuild') && !dir) {
+      throw new Error(`Missing project Terraform root for AWS compute item ${i.id}`);
+    }
+    if (dir !== undefined && (!/^(?:apps|terraform)\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9._-]+)*$/.test(dir) || dir.split('/').some(part => part === '.' || part === '..'))) {
+      throw new Error(`Unsafe Terraform root for item ${i.id}: expected a project-relative apps/ or terraform/ directory`);
+    }
+    return { ...i, script: generatorOf(i.path).entry(i.path), ...(dir ? { target: { ...i.target, terraformDir: dir } } : {}) };
+  });
   const manifest: Manifest = { ...base, items };
   const settings = plan.execution ?? defaultExecution();
   const ctx: PathContext = { plan, decision, design, waves, settings, manifest, resolutions, ...(tracker ? { tracker } : {}) };

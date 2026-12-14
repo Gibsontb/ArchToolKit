@@ -218,6 +218,20 @@ describe('generate/terraform: the file tree', () => {
 // ---------------------------------------------------------------------------
 
 describe('generate/terraform: compute rows', () => {
+  it('always appends immutable AWS workload IDs while preserving duplicate display names and other platform columns', () => {
+    const workloads = MIXED.plan.workloads.map((w): Workload => ['web01', 'web02'].includes(w.name) ? { ...w, name: 'same-name', sourceUid: w.id, sourceRef: { platform: 'vsphere', manager: w.name, id: 'vm-1' } } : w);
+    const f = fixture({}, { workloads });
+    const stacks = planToStacks(f.plan, f.decision, f.design);
+    const aws = rows(itemOf(stacks.perPlatform.aws, '_mig_compute')?.values.vms);
+    const same = aws.filter(row => row[0] === 'same-name');
+    expect(same.length).toBe(2);
+    expect(same.map(row => row[17]).sort()).toEqual([itemId('workload', 'web01'), itemId('workload', 'web02')].sort());
+    expect(aws.every(row => row.length === 18)).toBe(true);
+    expect(rows(itemOf(stacks.perPlatform.azure, '_mig_compute')?.values.vms).every(row => row.length === 17)).toBe(true);
+    const text = Object.values(terraformFiles(f.plan, f.decision, f.design).files).join('\n');
+    expect(text.includes('tf.mig.aws-duplicate-vm-name')).toBe(false);
+    expect(text.includes('w:')).toBe(true);
+  });
   it('equal the design\'s compute targets, count and names', () => {
     const workloads = designWorkloads(MIXED.plan, MIXED.design);
     for (const pd of MIXED.design.platforms) {
@@ -399,7 +413,7 @@ describe('generate/terraform: README and cutover', () => {
   it('lists the replicated VMs in cutover.auto.tfvars.example', () => {
     const ex = FILES.files['terraform/aws/cutover.auto.tfvars.example']!;
     expect(ex).toContain('cutover_instance_ids = {');
-    expect(ex).toContain('# "web01" = ""');
+    expect(ex).toContain(`# "${itemId('workload', 'web01')}" = ""`);
     expect(ex).not.toContain('"app01"');
   });
 });

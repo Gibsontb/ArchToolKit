@@ -148,6 +148,15 @@ describe('wave kit: files and the contract', () => {
 });
 
 describe('cutover.sh', () => {
+  it('uses immutable AWS item IDs for Terraform adoption and retains display-name keys on other clouds', () => {
+    const t = F('waves/wave-1/cutover.sh');
+    expect(t).toContain('key="${ATK_NAME[$id]}"');
+    expect(t).toContain('[[ "$p" != aws ]] || key="$id"');
+    expect(t).toContain('--arg k "$key"');
+    expect(t).toContain('per["$p|$rel"]+="$id "');
+    expect(t).toContain('dir="$ATK_ROOT/$rel"');
+    expect(t).toContain('[[ "$rel" != - && -n "$rel" ]] || rel="terraform/$p"');
+  });
   const text = F('waves/wave-1/cutover.sh');
   it('runs the 14 steps in order, each through wave_step (events), after the lock and G2', () => {
     const steps = [...text.matchAll(/^wave_step (\d+) ([a-z-]+) /gm)].map((m) => Number(m[1]));

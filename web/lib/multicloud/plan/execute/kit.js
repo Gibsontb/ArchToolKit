@@ -29,6 +29,10 @@ import { waveKit } from './waves/index.js';
 import { renderSourceAdapters } from '../sources/adapters.js';
 
                                       
+                                                                                                                      
+                                                            
+                                                                                  
+                                          
                                                         
                                    
                                                                                                           
@@ -107,7 +111,16 @@ export function executionKit(
   for (const p of missing) {
     findings.push(warning('exec.path.no-generator', `No generator for the ${p} path is installed (it comes from ${PATH_OWNERS[p]}); its items get a script that fails every verb and says so.`, { remediation: 'Move those items by hand and record them in the tracker, or regenerate the kit once the generator is installed.' }));
   }
-  const items                 = base.items.map((i) => ({ ...i, script: generatorOf(i.path).entry(i.path) }));
+  const items                 = base.items.map((i) => {
+    const dir = options.terraformDirs?.[i.id];
+    if (options.requireTerraformDirs && i.kind === 'workload' && i.target.platform === 'aws' && (i.target.size || i.path === 'aws-mgn' || i.path === 'rebuild') && !dir) {
+      throw new Error(`Missing project Terraform root for AWS compute item ${i.id}`);
+    }
+    if (dir !== undefined && (!/^(?:apps|terraform)\/[A-Za-z0-9_-]+(?:\/[A-Za-z0-9._-]+)*$/.test(dir) || dir.split('/').some(part => part === '.' || part === '..'))) {
+      throw new Error(`Unsafe Terraform root for item ${i.id}: expected a project-relative apps/ or terraform/ directory`);
+    }
+    return { ...i, script: generatorOf(i.path).entry(i.path), ...(dir ? { target: { ...i.target, terraformDir: dir } } : {}) };
+  });
   const manifest           = { ...base, items };
   const settings = plan.execution ?? defaultExecution();
   const ctx              = { plan, decision, design, waves, settings, manifest, resolutions, ...(tracker ? { tracker } : {}) };

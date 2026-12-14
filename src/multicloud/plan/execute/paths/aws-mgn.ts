@@ -127,6 +127,7 @@ MGN_INVENTORY="$\{ATK_INVENTORY:-$ATK_ROOT/ansible/inventory}"
 MGN_REPLICATION="$\{ATK_MGN_REPLICATION:-${replication}}"
 MGN_LAG_MAX=${lagMax}
 MGN_OUT=""
+MGN_OUT_DIR=""
 ${TF_OUTPUT_FN}
 MGN_BINDING_MODE=0
 if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]]; then
@@ -164,7 +165,20 @@ mgn_region() {
 
 # The replication stack's mgn output (staging subnet, security group, key, agent role, landing-zone ids).
 mgn_load() {
-  if [[ -z "$MGN_OUT" ]]; then MGN_OUT="$(atk_tf_output "$MGN_TF" mgn)"; fi
+  local id="$1" relative="$\{ATK_TERRAFORM_DIR[$1]:--}" dir
+  if [[ -n "$\{ATK_TF_AWS_DIR:-}" ]]; then
+    dir="$ATK_TF_AWS_DIR"
+  elif [[ "$relative" != - && -n "$relative" ]]; then
+    [[ "$relative" =~ ^[A-Za-z0-9_./-]+$ && "$relative" != /* && "$relative" != */ && "$relative" != *//* && "/$relative/" != */../* && "/$relative/" != */./* ]] || atk_die 3 "invalid manifest Terraform directory for $id; regenerate the kit"
+    dir="$ATK_ROOT/$relative"
+  else
+    dir="$ATK_ROOT/terraform/aws"
+  fi
+  MGN_TF="$dir"
+  if [[ -z "$MGN_OUT" || "$MGN_OUT_DIR" != "$dir" ]]; then
+    MGN_OUT="$(atk_tf_output "$dir" mgn)" || return 1
+    MGN_OUT_DIR="$dir"
+  fi
   return 0
 }
 mgn_lz() { jq -c '{subnet_ids, security_group_ids, network_ids, instance_profile}' <<< "$MGN_OUT"; }
@@ -182,6 +196,13 @@ mgn_server_json() {
     return 0
   fi
   if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]]; then atk_log 'A binding file appeared after startup; restart this command to enable the pinned binding path'; return 3; fi
+  if [[ "$ATK_VERB" != status ]]; then
+    jq -e --arg plan "$ATK_PLAN_ID" --arg id "$id" '
+      .kind == "archtoolkit.migration-manifest" and .v == 1 and .planId == $plan and
+      ([.items[] | select(.id == $id)] | length) == 1 and
+      ([.items[] | select(.id == $id)] | .[0].source | type == "object" and ((.sourceUid == null) or (.sourceUid == "")))
+    ' "$ATK_HOME/manifest/items.json" > /dev/null || { atk_log 'Inventory-linked MGN mutations require a reviewed complete source binding file; legacy tags cannot authorize this operation'; return 3; }
+  fi
   all="$(aws mgn describe-source-servers --region "$r" --filters '{"isArchived":false}' --output json)" || { atk_log 'MGN source read failed; no source selection was made'; return 3; }
   jq -e '.items | type == "array" and all(.[]; type == "object" and (.sourceServerID | type == "string"))' > /dev/null <<< "$all" || { atk_log 'Malformed MGN source list; no source selection was made'; return 3; }
   matches="$(jq -c --arg id "$id" '[.items[] | select(.tags.atk_item == $id)]' <<< "$all")" || { atk_log 'MGN source selection failed'; return 3; }
@@ -403,7 +424,7 @@ const V = {
   prepare: code`
 local r s sid
 r="$(mgn_region "$id")"
-mgn_load
+mgn_load "$id" || atk_fail "$id" 'MGN replication Terraform output could not be loaded for this item'
 s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 if (( MGN_BINDING_MODE )); then
   atk_log 'Recorded existing-source binding: shared MGN initialization/default-template changes are skipped'
@@ -740,11 +761,11 @@ The Execute source-linkage card can export reviewed agent-based VMware bootstrap
 
 A present file enables \`verify-source-binding.py\` before source selection. It checks full plan/item/source UID/wave/account/region and recorded hashes, then uses read-only regional STS, exact MGN source metadata and launch-template pointer checks. Invalid files, missing records, duplicate identities, current identity drift or CLI errors block the verb; there is no legacy fallback. It never assumes a display name, tags a source or grants permissions. The controller cannot reread browser IndexedDB: revalidate/review the original binding in the toolkit when the estate or plan changes. Recorded metadata is unsigned, and metadata reads do not establish authorization, application readiness, current replication health or atomic protection from concurrent changes.
 
-Every verb except read-only \`status\` requires recomputed complete coverage of all current MGN items in the selected manifest wave, at most200 sources. This is a software safety bound, not an AWS limit; split/replan larger waves. Partial incremental batches can inspect a bound source with \`status\`, but cannot mutate part of a wave. Existing state, launch, gate and operator-review requirements still apply. Without a binding file the legacy unique current-plan tag path remains available and is explicitly less assured; tags alone are not BIOS identity verification. Agentless registration needs its separate reviewed source-binding evidence and never uses hostname discovery here.
+Every verb except read-only \`status\` requires recomputed complete coverage of all current MGN items in the selected manifest wave, at most200 sources. This is a software safety bound, not an AWS limit; split/replan larger waves. Partial incremental batches can inspect a bound source with \`status\`, but cannot mutate part of a wave. Existing state, launch, gate and operator-review requirements still apply. Inventory-linked items with a stable source UID require the binding file for every mutating verb; removing it cannot enable tag-only authorization or bypass the qualified two-region profile. Without a binding file, only manually defined items without a source UID may mutate through the legacy unique current-plan tag path, which is explicitly less assured; tags alone are not BIOS identity verification. Read-only legacy status does not authorize migration. Agentless inventory registration needs a separately qualified exact source-binding integration and never uses hostname discovery here. Bound existing-source prepare skips shared service initialization and replication-default-template updates. Its controller process pins subsequent STS, MGN and EC2 calls to the approved regional HTTPS endpoints and one CLI attempt without changing shared profiles.
 
 ## Environment
 
-\`AWS_REGION\` (when the manifest has none), the AWS CLI's own credentials (profile or instance role), \`ATK_INVENTORY\` (default \`ansible/inventory\`), \`ATK_TF_AWS_DIR\` (default \`terraform/aws\`), \`MGN_AGENT_ROLE_ARN\` (overrides the stack's), \`ATK_MGN_REPLICATION\` (\`agent\` or \`agentless\`).
+\`AWS_REGION\` (when the manifest has none), the AWS CLI's own credentials (profile or instance role), \`ATK_INVENTORY\` (default \`ansible/inventory\`), \`ATK_TF_AWS_DIR\` (explicit controller override), \`MGN_AGENT_ROLE_ARN\` (overrides the stack's), \`ATK_MGN_REPLICATION\` (\`agent\` or \`agentless\`). By default each item's optional manifest \`target.terraformDir\` selects its actual emitted compute/replication stack relative to the project root (for example \`apps/aws/prod\` in a combined project). Its \`mgn\` output already includes the referenced landing-zone IDs. Output caching is keyed to that selected directory so another app/environment cannot reuse its IDs. Standalone kits without the mapping retain \`terraform/aws\`. Invalid relative mappings stop execution; \`ATK_TF_AWS_DIR\` explicitly overrides the mapping and fallback.
 `;
 }
 

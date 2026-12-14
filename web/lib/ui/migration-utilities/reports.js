@@ -32,6 +32,7 @@ import { BURN_TARGETS } from './timeline.js';
 import { otherPlanNode, todayIso, watchTrack,                } from './track-kit.js';
 import { PROJECT_PARTS, archiveProject, assembleMigrationProject } from '../multicloud/project.js';
 import{pricingEvidencePanel}from'./pricing-evidence.js';
+import { currentProjectDownload, projectWithPricing } from './project-pricing.js';
 
                                
                                
@@ -146,19 +147,31 @@ export function mount(root             , ctx             )       {
       if(v.failure)throw new Error(v.failure);
       return migrationProject??=assembleMigrationProject({plan:v.plan,decision:v.decision,design:v.design,waves:v.waves},{parts:PROJECT_PARTS.filter(part=>part.id!=='app-slices').map(part=>part.id)});
     };
+    const assertProjectView=()=>{
+      if(current!==v||ctx.session.plan()!==v.plan||v.failure)throw Error('The current plan or tracker changed during project generation; download again from the current view.');
+    };
+    const reviewedProject=async()=>{
+      assertProjectView();
+      const evidence=pricing.attached()?await pricing.evidence():undefined;
+      assertProjectView();
+      return {project:projectWithPricing(projectOf(),evidence?.files),evidence};
+    };
     fill(downloads,
       v.stored ? null : note('Nothing is recorded in the tracker yet, so the reports show the plan only.'),
       el('div', { class: 'btn-row' },
         el('strong', { class: 'small', text: 'Migration plan and implementation' }),
-        button('Migration plan (.html)', 'report-migration-plan', () => {
-          const project=projectOf();
-          downloadFile(reportFileName(rctx(),'migration-project-plan','html'),project.files[project.root+'/reports/migration-project-plan.html'] ,'text/html');
+        button('Migration plan (.html)', 'report-migration-plan', async () => {
+          const c=rctx();
+          const {project,evidence}=await reviewedProject();
+          const html=await currentProjectDownload(()=>project.files[project.root+'/reports/migration-project-plan.html'] ,assertProjectView,evidence?.assertCurrent);
+          downloadFile(reportFileName(c,'migration-project-plan','html'),html,'text/html');
           status.textContent='The ZIP contains the procedures and code linked from the plan. Read generation findings before deployment.';
         }),
         button('Migration plan + code (.zip)', 'report-migration-project', async () => {
-          const project=projectOf();
-          const bytes=await archiveProject(v.plan,project.files);
-          downloadFile(reportFileName(rctx(),'migration-project','zip'),bytes,'application/zip');
+          const c=rctx();
+          const {project,evidence}=await reviewedProject();
+          const bytes=await currentProjectDownload(()=>archiveProject(v.plan,project.files),assertProjectView,evidence?.assertCurrent);
+          downloadFile(reportFileName(c,'migration-project','zip'),bytes,'application/zip');
           const errors=project.findings.filter(f=>f.severity==='error').length;
           status.textContent=`Migration project: ${Object.keys(project.files).length} files. ${errors?`${errors} generation errors; read the project plan before deployment.`:'Read reports/migration-project-plan.md inside the project folder for decisions, sizing, waves and code.'}`;
         })),

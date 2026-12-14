@@ -1,4 +1,5 @@
 import type{Blueprint}from'../kit/blueprint.ts';import{error,type Finding}from'../core/findings.ts';import{directoryDataProgram,directoryDataGuide}from'./aws-directory-data-files.ts';
+import {metadataAuthorizationInput,readMetadataAuthorization,authorizationTemplate} from './aws-metadata-authorization.ts';
 export const DIRECTORY_DATA_REGIONS=['us-east-1','us-east-2','us-west-1','us-west-2']as const;
 export const DIRECTORY_DATA_OPERATIONS=[['USERS','List directory users'],['GROUPS','List directory groups'],['MEMBERS','List direct members of one group'],['GROUPS_FOR_MEMBER','List groups for one member']]as const;
 export const AWS_DIRECTORY_DATA_SERVICE={id:'aws_service_directory_data_read',label:'Read existing Managed Microsoft AD users, groups and membership (SDK)',description:'Read-only directory-data inventory after caller, owned Active Microsoft AD, primary-region and Enabled data-access checks. Local directory realm only; no enablement or principal/password/membership changes.',emits:[],inputs:[
@@ -10,6 +11,7 @@ export const AWS_DIRECTORY_DATA_SERVICE={id:'aws_service_directory_data_read',la
  {id:'principal',label:'Exact SAM account name',control:'text',showWhen:{input:'operation',equals:['MEMBERS','GROUPS_FOR_MEMBER']},hint:'Group name for direct members; user, group or computer name for its group memberships. No trusted-realm enumeration.'},
  {id:'pages',label:'Maximum pages',control:'number',default:10,min:1,max:50,hint:'100records per page; incomplete output is marked and is not a directory backup.'},
  {id:'approved',label:'Directory data read and local retention approved',control:'select',default:'false',options:[{value:'false',label:'Approval not recorded'},{value:'true',label:'Approved directory data and identity boundary'}]},
+ metadataAuthorizationInput('directory-data'),
 ],build(values):{files:Record<string,string>;findings:Finding[]}{
  const findings:Finding[]=[],reject=(path:string,message:string)=>findings.push(error('aws.directory-data.'+path,message,{path}));const text=(key:string)=>{const value=values[key];if(value!==undefined&&typeof value!=='string')reject(key,'Use a text selection.');return typeof value==='string'?value.trim():'';};
  const region=text('aws_region'),endpointProfile=values.endpoint_profile===undefined?'STANDARD':text('endpoint_profile'),account=text('account'),directory=text('directory'),operation=text('operation'),approved=text('approved');
@@ -19,6 +21,7 @@ export const AWS_DIRECTORY_DATA_SERVICE={id:'aws_service_directory_data_read',la
  let principal:string|undefined;
  if(['MEMBERS','GROUPS_FOR_MEMBER'].includes(operation)){const value=values.principal;if(typeof value!=='string')reject('principal','Use an exact text SAM account name.');principal=typeof value==='string'?value:'';}
  if(principal!==undefined&&(!principal||principal!==principal.trim()||principal.length>(operation==='MEMBERS'?64:63)||/[\x00-\x1f\x7f:;|=+"*?<>/\\,\[\]@]/.test(principal)))reject('principal','Use an exact local SAM account name within the selected API length bound, without leading/trailing space, reserved or control characters.');
+ let authorization:Record<string,unknown>|undefined;try{authorization=readMetadataAuthorization(values.authorization_record,'directory-data',account,region);}catch{reject('authorization_record','Complete the scope-bound metadata decision record; server endpoints do not establish approval.');}
  if(findings.length)return{files:{},findings};
- return{files:{'DIRECTORY-DATA-CONFIG.json':JSON.stringify({region,account,directory,operation,pages,approved:true,...(endpointProfile==='FIPS_ENDPOINTS'?{endpointProfile}:{}),...(principal!==undefined?{principal}:{})},null,2)+'\n','READ-DIRECTORY.py':directoryDataProgram,'SERVICE-SETUP.md':directoryDataGuide,'requirements.txt':'boto3>=1.44.12,<2\n'},findings};
+ return{files:{'DIRECTORY-DATA-CONFIG.json':JSON.stringify({region,account,directory,operation,pages,approved:true,authorization,...(endpointProfile==='FIPS_ENDPOINTS'?{endpointProfile}:{}),...(principal!==undefined?{principal}:{})},null,2)+'\n','READ-DIRECTORY.py':directoryDataProgram,'AUTHORIZATION-RECORD.template.json':JSON.stringify(authorizationTemplate('directory-data'),null,2)+'\n','SERVICE-SETUP.md':directoryDataGuide,'requirements.txt':'boto3>=1.44.12,<2\n'},findings};
 }}as const satisfies Blueprint;

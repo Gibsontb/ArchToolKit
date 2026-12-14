@@ -945,6 +945,7 @@ export interface VmDisk {
 export interface VmSpec {
   readonly name: string;
   readonly key: string;
+  readonly resourceKey?: string;
   readonly os: string;
   readonly kind: OsKind;
   readonly family: string;
@@ -1018,9 +1019,10 @@ const zoneIndex = (z: string): number => {
   return Number.isFinite(n) && n >= 1 && n <= 3 ? n - 1 : 0;
 };
 
-export function parseVms(text: string, fallbackDisk: string, findings: Finding[], planId = ''): VmSpec[] {
+export function parseVms(text: string, fallbackDisk: string, findings: Finding[], planId = '', resourceKeys = false): VmSpec[] {
   const plan = planTagValue(planId);
-  const rows = uniqueNames(parseGrid(text, VM_COLUMN_NAMES), 'Name', 'vms', findings);
+  const parsed = parseGrid(text, resourceKeys ? [...VM_COLUMN_NAMES, 'ResourceKey'] : VM_COLUMN_NAMES);
+  const rows = resourceKeys ? parsed.filter(r => !!r.Name) : uniqueNames(parsed, 'Name', 'vms', findings);
   return rows.map((r) => {
     const os = r['OS'] || 'unknown';
     const disks = parseDisks(r['Disks'] ?? '', fallbackDisk);
@@ -1040,7 +1042,8 @@ export function parseVms(text: string, fallbackDisk: string, findings: Finding[]
     const cores = Number(r['Cores']);
     return {
       name: r['Name'] as string,
-      key: r['Name'] as string,
+      key: (resourceKeys && r.ResourceKey) || r['Name'] as string,
+      ...(resourceKeys && r.ResourceKey ? { resourceKey: r.ResourceKey } : {}),
       os,
       kind: osKind(os),
       family: osFamily(os),
@@ -1078,6 +1081,7 @@ export function parseVms(text: string, fallbackDisk: string, findings: Finding[]
 export function migTags(vm: VmSpec): Record<string, string> {
   return {
     atk_plan: vm.plan,
+    ...(vm.resourceKey ? { atk_item: vm.resourceKey } : {}),
     atk_method: vm.method,
     atk_component: vm.component,
     atk_app: vm.app,
@@ -1589,11 +1593,11 @@ export function sshKeyVariable(name: string): HclBlock {
 }
 
 /** `var.cutover_instance_ids`: the replicated VMs to adopt, filled after cutover. Empty applies cleanly. */
-export function cutoverVariable(what: string): HclBlock {
+export function cutoverVariable(what: string, key = 'name (as in the grid)'): HclBlock {
   return variable(
     'cutover_instance_ids',
     'map(string)',
-    `Replicated VMs to adopt after cutover: name (as in the grid) to ${what}. Fill cutover.auto.tfvars once the replication tool has launched them, and apply again. Empty adopts nothing.`,
+    `Replicated VMs to adopt after cutover: ${key} to ${what}. Fill cutover.auto.tfvars once the replication tool has launched them, and apply again. Empty adopts nothing.`,
     { default: '{}' },
   );
 }
