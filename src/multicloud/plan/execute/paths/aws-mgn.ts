@@ -151,6 +151,7 @@ if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]
     (( expecting == 0 )) || return 3
     if [[ -z "$bound_region" ]]; then bound_region="$\{r:-}"; fi
     ${govRegion?'[[ "$bound_region" == '+govRegion+' ]]':'[[ "$bound_region" == us-east-1 || "$bound_region" == us-west-2 ]]'} || { atk_log 'Missing or unsupported explicit region in bound MGN CLI path'; return 3; }
+${govRegion?'    local endpoint_service="$service"; if [[ "$service" == mgn ]]; then endpoint_service=mgn-fips; fi\n':''}\
     if (( explicit )); then
       command aws "$service" "$@" --endpoint-url "https://${govRegion?'$endpoint_service':'$service'}.$bound_region.amazonaws.com"
     else
@@ -162,8 +163,7 @@ fi
 mgn_region() {
   local t="$\{ATK_TARGET[$1]:-}" r=""
   if [[ "$t" == *:* ]]; then r="$\{t#*:}"; fi
-  if [[ -z "$r" || "$r" == "-" ]]; then r="$\{AWS_REGION:-$\{AWS_DEFAULT_REGION:-}}"; fi
-  ${govRegion?'[[ "$r" == '+govRegion+' ]] || atk_die 3 "GovCloud MGN requires the exact reviewed manifest region"':''}
+${govRegion?'  [[ "$r" == '+govRegion+' ]] || atk_die 3 "GovCloud MGN requires the exact reviewed manifest region"':'  if [[ -z "$r" || "$r" == "-" ]]; then r="$\\{AWS_REGION:-$\\{AWS_DEFAULT_REGION:-}}"; fi'}
   [[ -n "$r" ]] || atk_die 3 "no AWS region for $1: set AWS_REGION"
   printf '%s' "$r"
 }
