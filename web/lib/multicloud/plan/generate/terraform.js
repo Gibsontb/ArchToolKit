@@ -55,6 +55,9 @@ import {
   consumerProvider, landingZoneVariable, planTagValue, renderImageRef, terraformBlock,                                              
 } from '../../../terraform/blueprints/migration/common.js';
 import { findTerraformBlueprint } from '../../../terraform/blueprints/index.js';
+import{GOV_BINDING_INPUT,GOV_BLUEPRINT_PREFIX,resolveGovBoundBlueprint}from'../../../terraform/aws-gov-binding.js';
+import{isGovMgnRegion}from'../../../cloud/aws-gov-endpoints.js';
+import{parseAwsMigrationBoundary}from'../aws-migration-boundary.js';
 import { renderFile } from '../../../terraform/hcl.js';
                                                                    
                                                                   
@@ -299,7 +302,8 @@ const LZ_VARIABLE_BLUEPRINTS                                 = new Map(
 
 /** A lookup that also knows the planner's own landing-zone contract items. */
 export function withPlanBlueprints(lookup                  = findTerraformBlueprint)                  {
-  return (id) => LZ_VARIABLE_BLUEPRINTS.get(id) ?? lookup(id);
+  const base=(id       )=>LZ_VARIABLE_BLUEPRINTS.get(id)??lookup(id);
+  return (id) => resolveGovBoundBlueprint(id,base)??base(id);
 }
 
 /** `local.landing_zone` → `var.landing_zone`, for a resource component's values in a shared stack. */
@@ -1156,6 +1160,12 @@ export function planToStacks(plan      , decision              , design         
     if (items.length === 0) {
       findings.push(info('plan.tf.empty-platform', `${PLATFORM_LABELS[platform]}: nothing in this plan is built by Terraform there, so there is no stack for it.`));
       continue;
+    }
+    if(platform==='aws'&&isGovMgnRegion(pd.region)){
+      const boundary=parseAwsMigrationBoundary(plan.awsMigrationBoundary);
+      if(!boundary.review||boundary.region!==pd.region||(pd.scope&&pd.scope!==boundary.account))throw Error('Current GovCloud provider scope contradicts the reviewed migration boundary.');
+      const binding=JSON.stringify({v:1,partition:'aws-us-gov',region:pd.region,account:boundary.account,useFipsEndpoint:true,snapshot:boundary.review.snapshot});
+      for(let n=0;n<items.length;n++){const original=items[n] ;items[n]={...original,blueprintId:GOV_BLUEPRINT_PREFIX+original.blueprintId,values:{...original.values,[GOV_BINDING_INPUT]:binding,...(original.blueprintId==='aws_mig_landing_zone'?{scope:boundary.account}:{})}};}
     }
     const backend = backendFor(platform, plan.generate?.backend);
     if (ctx.shared) {

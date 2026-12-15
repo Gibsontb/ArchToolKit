@@ -5,17 +5,18 @@
   "counts": {
     "catalogEntries": 702,
     "reviewed": 278,
-    "locallyVerified": 163,
-    "open": 539,
+    "locallyVerified": 164,
+    "open": 538,
     "integrationOpen": 4
   },
   "actionGroups": {
     "closed-local-review": {
-      "count": 163,
+      "count": 164,
       "ids": [
         "access-analyzer",
         "agent-toolkit-for-aws",
         "alexa-for-business",
+        "amazon-appflow",
         "amazon-aurora-dsql",
         "amazon-bedrock-runtime",
         "amazon-chime",
@@ -44,6 +45,7 @@
         "amazon-data-firehose",
         "amazon-data-lifecycle-manager",
         "amazon-ec2-optimize-cpu-license-included-third-party-fees",
+        "amazon-elastic-block-store",
         "amazon-elastic-inference",
         "amazon-elastic-transcoder",
         "amazon-eventbridge-pipes",
@@ -54,7 +56,6 @@
         "amazon-honeycode",
         "amazon-keyspaces-for-apache-cassandra",
         "amazon-keyspaces-streams",
-        "amazon-kinesis-firehose",
         "amazon-lex-model-building-service",
         "amazon-lex-runtime-service",
         "amazon-linux",
@@ -411,28 +412,21 @@
       ]
     },
     "follow-canonical-service": {
-      "count": 23,
+      "count": 16,
       "ids": [
         "agent-registry-control",
         "amazon-a2i",
         "amazon-bedrock-agentcore-control",
         "amazon-bedrock-service",
-        "amazon-cognito-identity-provider",
         "amazon-elastic-mapreduce",
         "amazon-gamelift-servers",
-        "amazon-kinesis",
         "amazon-macie-2",
         "amazon-managed-service-for-apache-flink",
         "amazon-prometheus-service",
-        "amazon-sagemaker",
-        "amazon-simple-systems-manager-ssm",
-        "aws-certificate-manager-private-certificate-authority",
-        "aws-codestar-connections",
         "aws-route-53-application-recovery-controller",
         "aws-single-sign-on-admin",
         "aws-transform-mgn",
         "inspector2",
-        "opensearch-service-serverless",
         "schemas",
         "taxonomy:chatbot",
         "timestream-influxdb"
@@ -617,10 +611,9 @@
       ]
     },
     "reconcile-recorded-variant-coverage": {
-      "count": 40,
+      "count": 38,
       "ids": [
         "amazon-api-gateway",
-        "amazon-appflow",
         "amazon-athena",
         "amazon-aurora",
         "amazon-bedrock",
@@ -632,7 +625,6 @@
         "amazon-documentdb-with-mongodb-compatibility",
         "amazon-dynamodb",
         "amazon-ec2-auto-scaling",
-        "amazon-elastic-block-store",
         "amazon-elastic-compute-cloud",
         "amazon-elastic-container-registry",
         "amazon-elastic-container-service",
@@ -685,6 +677,19 @@
         "aws-service-catalog",
         "service-quotas",
         "tag-editor"
+      ]
+    },
+    "qualify-uncovered-alias-interfaces": {
+      "count": 8,
+      "ids": [
+        "amazon-cognito-identity-provider",
+        "amazon-kinesis",
+        "amazon-kinesis-firehose",
+        "amazon-sagemaker",
+        "amazon-simple-systems-manager-ssm",
+        "aws-certificate-manager-private-certificate-authority",
+        "aws-codestar-connections",
+        "opensearch-service-serverless"
       ]
     },
     "qualify-existing-workflow": {
@@ -838,7 +843,7 @@
       "domain": "other-catalog-services",
       "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "alias",
+      "reviewDisposition": "workflow",
       "state": "locally-verified",
       "canonical": "taxonomy:iamaccessanalyzer",
       "availability": null,
@@ -848,9 +853,26 @@
       "otherTerraformForms": 2,
       "ansibleForms": 1,
       "nativeForms": 2,
-      "reviewedVariants": [],
+      "reviewedVariants": [
+        {
+          "id": "current-guided-workflow",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "extra-native-analyzer-and-archive-rule",
+          "missingEvidence": []
+        },
+        {
+          "id": "extra-ansible-policy-validation",
+          "missingEvidence": []
+        }
+      ],
       "openGates": [],
-      "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
+      "rationale": "Shares the exact canonical qualified Terraform/guided forms and independently qualifies its additional two native and one Ansible offered interface. This is a finite local resource/policy-validation contract, not a live security or authorization claim.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -897,7 +919,7 @@
         }
       ],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Published current AgentRegistry Control API configures actual Agent Registry resources. Reuses canonical Terraform/native forms, not AgentCore Runtime/Gateway or data-plane invocation. Preview registry namespace migration and canonical complete variants remain open.",
       "effortEstimate": null,
@@ -1049,7 +1071,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Primary Augmented AI Runtime Welcome explicitly identifies Amazon Augmented AI as Amazon A2I; shares scoped human-review control setup, not all SageMaker resources.",
       "effortEstimate": null,
@@ -1093,10 +1115,10 @@
       "id": "amazon-appflow",
       "name": "Amazon AppFlow",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -1109,12 +1131,18 @@
         {
           "id": "private-salesforce-s3-two-regions-projection-real-sdk-models",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-connector-profile-and-flow",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-connector-profile-and-flow",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Private Salesforce/S3 new OnDemand export subset locally qualified with real SDK models. Otherconnectors/regions/fields/triggers/CDC/transformations/operations/migration/live variants remain open.",
+      "openGates": [],
+      "rationale": "Current offered workflows locally qualified with explicit protected credential and operational intent limits. Other product operations, actual OAuth/data-plane permissions, record integrity, billing and agency/live acceptance remain independent.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1445,7 +1473,7 @@
       "nativeForms": 26,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Verified AgentCore Control API configures AgentCore resources. Reuses actual canonical Terraform/native setup, not base Bedrock model invocation. Canonical full implementation remains open.",
       "effortEstimate": null,
@@ -1523,7 +1551,7 @@
         }
       ],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Published AmazonBedrockService product/service-code label reuses actual Bedrock setup. This does not merge pricing codes, token types, models, service tiers, Runtime or AgentCore. Canonical complete service variant qualification remains open.",
       "effortEstimate": null,
@@ -2540,7 +2568,7 @@
       "id": "amazon-cognito-identity-provider",
       "name": "Amazon Cognito Identity Provider",
       "domain": "identity-security",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -2555,7 +2583,7 @@
       "nativeForms": 18,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -3209,10 +3237,10 @@
       "id": "amazon-elastic-block-store",
       "name": "Amazon Elastic Block Store",
       "domain": "storage",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -3229,12 +3257,26 @@
         {
           "id": "owned-standard-regional-snapshot-to-separate-gp3-volume",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-ebs-eleven-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "offered-pattern-aws_app_sap_certified",
+          "missingEvidence": []
+        },
+        {
+          "id": "offered-pattern-aws_mig_compute",
+          "missingEvidence": []
+        },
+        {
+          "id": "offered-pattern-aws_estate_rehost",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Regional empty encrypted gp3 creation and restoration from one completed owned Standard-tier regional snapshot, with optional same-AZ attachment, are locally qualified. Full snapshot creation/copy/archive/cross-account/resize/io2/otherdisk/Outposts/MultiAttach/operational/migration/live variants remain open.",
+      "openGates": [],
+      "rationale": "Finite complete currently offered EBS software seams locally qualified: guided volume/restore, eleven expert resources and SAP/estate/migration-compute patterns with explicit procedures and boundaries. No whole-product, SAP certification, source-copy, live migration, effective permissions, authorization or recovery claim.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3466,7 +3508,7 @@
       "nativeForms": 8,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -3926,7 +3968,7 @@
         }
       ],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Location-restricted existing-fleet queue creation/verification is locally implemented alongside raw server forms and verified Servers rename. Full build/fleet/Anywhere/container/FleetIQ/matchmaking/placement/scaling/operational variants remain open; Streams is separate.",
       "effortEstimate": null,
@@ -4266,7 +4308,7 @@
       "id": "amazon-kinesis",
       "name": "Amazon Kinesis",
       "domain": "other-catalog-services",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -4280,7 +4322,7 @@
       "nativeForms": 4,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -4312,10 +4354,10 @@
       "id": "amazon-kinesis-firehose",
       "name": "Amazon Kinesis Firehose",
       "domain": "other-catalog-services",
-      "action": "closed-local-review",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
-      "state": "locally-verified",
+      "state": "open",
       "canonical": "amazon-data-firehose",
       "availability": null,
       "dedicatedBuilds": [
@@ -4325,7 +4367,9 @@
       "ansibleForms": 0,
       "nativeForms": 1,
       "reviewedVariants": [],
-      "openGates": [],
+      "openGates": [
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
+      ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -4831,7 +4875,7 @@
       "nativeForms": 5,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -4949,7 +4993,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -5532,7 +5576,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -6046,7 +6090,7 @@
       "id": "amazon-sagemaker",
       "name": "Amazon SageMaker",
       "domain": "other-catalog-services",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -6060,7 +6104,7 @@
       "nativeForms": 47,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -6358,7 +6402,7 @@
       "id": "amazon-simple-systems-manager-ssm",
       "name": "Amazon Simple Systems Manager (SSM)",
       "domain": "migration-operations",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -6373,7 +6417,7 @@
       "nativeForms": 12,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -8172,7 +8216,7 @@
       "id": "aws-certificate-manager-private-certificate-authority",
       "name": "AWS Certificate Manager Private Certificate Authority",
       "domain": "identity-security",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -8186,7 +8230,7 @@
       "nativeForms": 4,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -8690,7 +8734,7 @@
       "id": "aws-codestar-connections",
       "name": "AWS CodeStar connections",
       "domain": "other-catalog-services",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -8704,7 +8748,7 @@
       "nativeForms": 5,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -12063,7 +12107,7 @@
       "nativeForms": 11,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Historical Route53 ARC umbrella shares the current ARC capability setup. This does not alias ARC to ordinary Route53 DNS or close the incomplete canonical implementation.",
       "effortEstimate": null,
@@ -12783,7 +12827,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -13493,7 +13537,7 @@
       "reviewedVariants": [],
       "openGates": [
         "catalog-wiring-changed-review-required",
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -14672,7 +14716,7 @@
       "nativeForms": 5,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Primary AWS SDK client reference confirms this is the same control-plane service; reuse existing canonical definitions rather than a duplicate empty setup. Canonical full-feature gates remain open. Inspector2 native resources are restricted to AWS::InspectorV2, excluding Classic assessment resources.",
       "effortEstimate": null,
@@ -14900,7 +14944,7 @@
       "id": "opensearch-service-serverless",
       "name": "OpenSearch Service Serverless",
       "domain": "other-catalog-services",
-      "action": "follow-canonical-service",
+      "action": "qualify-uncovered-alias-interfaces",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
       "state": "open",
@@ -14914,7 +14958,7 @@
       "nativeForms": 9,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
@@ -15515,7 +15559,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Primary AWS SDK client reference confirms this is the same control-plane service; reuse existing canonical definitions rather than a duplicate empty setup. Canonical full-feature gates remain open.",
       "effortEstimate": null,
@@ -15882,7 +15926,7 @@
       "nativeForms": 3,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "AWS rename preserves Chatbot API/setup; existing Slack/Teams forms are the same definitions. Broader Q Developer remains separate.",
       "effortEstimate": null,
@@ -17412,7 +17456,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Primary AWS SDK client reference confirms this is the same control-plane service; reuse existing canonical definitions rather than a duplicate empty setup. Canonical full-feature gates remain open.",
       "effortEstimate": null,

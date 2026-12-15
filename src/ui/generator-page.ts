@@ -41,6 +41,8 @@ import { isRecord, type Json } from '../editor/doc.ts';
 import type { StackBuild, StackItem, StackReference } from '../terraform/stack.ts';
 
 export interface GeneratorOptions {
+  /** Resolve durable imported IDs without adding normal dropdown catalog rows. */
+  readonly resolveImportedBlueprint?: (id:string,target:string)=>Blueprint|undefined;
   readonly valuesFor?: (blueprint:Blueprint) => BlueprintValues;
   readonly onGenerated?: (result: {readonly files:Readonly<Record<string,string>>;readonly findings:readonly Finding[];readonly blueprint:string;readonly values:BlueprintValues}) => void;
   readonly groups: readonly BlueprintGroup[];
@@ -306,7 +308,7 @@ export function mountGeneratorPage(root: HTMLElement, options: GeneratorOptions)
         if (!group) throw new Error(`the platform ${String(file.target)} is not one this page builds for.`);
         target = group.target as TargetId;
         rememberPlatform(target, `loaded from ${name}`);
-        const next = available().find((b) => b.id === file.blueprint);
+        const next = available().find((b) => b.id === file.blueprint)??options.resolveImportedBlueprint?.(String(file.blueprint),target);
         if (!next) throw new Error(`there is no ${options.noun} called ${String(file.blueprint)} for ${group.label}.`);
         selectBlueprint(next);
         const loaded = isRecord(file.values) ? file.values : {};
@@ -357,7 +359,8 @@ export function mountGeneratorPage(root: HTMLElement, options: GeneratorOptions)
   if (shared ? getTarget() === null : recallOwn() === null) rememberPlatform(target, 'chosen on this page');
 
   function available(): readonly Blueprint[] {
-    return blueprintsFor(options.groups, target);
+    const rows=blueprintsFor(options.groups,target);
+    return blueprint&&options.resolveImportedBlueprint?.(blueprint.id,target)&&!rows.some(b=>b.id===blueprint!.id)?[...rows,blueprint]:rows;
   }
 
   function first(): Blueprint | undefined {
@@ -430,7 +433,7 @@ export function mountGeneratorPage(root: HTMLElement, options: GeneratorOptions)
 
   // --- the build list ------------------------------------------------------
   const blueprintById = (id: string): Blueprint | undefined =>
-    options.groups.flatMap((g) => g.blueprints).find((b) => b.id === id);
+    options.groups.flatMap((g) => g.blueprints).find((b) => b.id === id)??options.resolveImportedBlueprint?.(id,target);
 
   /** What the items expose, recalculated whenever the list changes. */
   function refreshStack(): void {

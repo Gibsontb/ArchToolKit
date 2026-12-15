@@ -1226,7 +1226,7 @@ function awsBackup()            {
         blocks.push({ type: 'provider', labels: ['aws'], comment: 'The DR region, for the copy vault.', attributes: attrs({ alias: 'dr', region: dr }) });
       }
       blocks.push(
-        res('aws_backup_vault', 'primary', { name: x(`"\${${lz}.prefix}-backup"`), kms_key_arn: x(`${lz}.kms_key_id`) }),
+        res('aws_backup_vault', 'primary', { name: x(`length("\${${lz}.prefix}-backup") <= 50 ? "\${${lz}.prefix}-backup" : format("%s-%s", substr("\${${lz}.prefix}-backup", 0, 41), substr(sha256("\${${lz}.prefix}-backup"), 0, 8))`), kms_key_arn: x(`${lz}.kms_key_id`) }),
       );
       if (tiers.some((t) => t.immutable)) {
         const longest = Math.max(...tiers.filter((t) => t.immutable).map((t) => t.retention));
@@ -1234,7 +1234,7 @@ function awsBackup()            {
           res('aws_backup_vault_lock_configuration', 'primary', { backup_vault_name: x('aws_backup_vault.primary.name'), min_retention_days: 1, max_retention_days: Math.max(longest, 1), changeable_for_days: 3 }, [], 'Vault Lock: after the three-day grace period the lock cannot be removed, by anyone.'),
         );
       }
-      if (dr) blocks.push(res('aws_backup_vault', 'dr', { provider: x('aws.dr'), name: x(`"\${${lz}.prefix}-backup-dr"`) }));
+      if (dr) blocks.push(res('aws_backup_vault', 'dr', { provider: x('aws.dr'), name: x(`length("\${${lz}.prefix}-backup-dr") <= 50 ? "\${${lz}.prefix}-backup-dr" : format("%s-%s", substr("\${${lz}.prefix}-backup-dr", 0, 41), substr(sha256("\${${lz}.prefix}-backup-dr"), 0, 8))`) }));
       blocks.push(
         res('aws_backup_plan', 'tiers', { name: x(`"\${${lz}.prefix}-tiers"`) }, tiers.map((t) =>
           blk('rule', { rule_name: t.tier, target_vault_name: x('aws_backup_vault.primary.name'), schedule: awsCron(t.hours), start_window: 60, completion_window: 360 }, [

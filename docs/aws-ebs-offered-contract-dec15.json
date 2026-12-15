@@ -1,0 +1,466 @@
+{
+  "kind": "archtoolkit.ebs-expert-offered-resource-contract",
+  "version": 1,
+  "date": "2026-12-15",
+  "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "service": "amazon-elastic-block-store",
+  "exactOfferedSurface": {
+    "terraform": [
+      "aws_service_ebs",
+      "aws_app_sap_certified",
+      "res_aws_ebs_default_kms_key",
+      "res_aws_ebs_encryption_by_default",
+      "res_aws_ebs_fast_snapshot_restore",
+      "res_aws_ebs_snapshot",
+      "res_aws_ebs_snapshot_block_public_access",
+      "res_aws_ebs_snapshot_copy",
+      "res_aws_ebs_snapshot_import",
+      "res_aws_ebs_volume",
+      "res_aws_ebs_volume_copy",
+      "res_aws_snapshot_create_volume_permission",
+      "res_aws_volume_attachment",
+      "aws_estate_rehost",
+      "aws_mig_compute"
+    ],
+    "native": [],
+    "ansible": []
+  },
+  "pendingBeforeFullEntryClosure": [],
+  "implementation": [
+    "src/terraform/aws-ebs-expert-contracts.ts",
+    "src/terraform/aws-raw-contracts.ts",
+    "src/terraform/schema-blueprints.ts: exact imported URL variable sensitive marker"
+  ],
+  "tests": "src/terraform/aws-ebs-expert-contracts.test.ts: five focused cases pass.",
+  "sourceBaseline": ".work/tmp/ebs-expert-source-AOPwdP/report.json",
+  "actualReports": [
+    ".work/tmp/ebs-expert-browser-4dSDfC/report.json",
+    ".work/tmp/ebs-expert-browser-mmyvAx/report.json"
+  ],
+  "actualResources": 11,
+  "actualPackages": 12,
+  "actualPackageRows": [
+    {
+      "id": "default-key",
+      "resource": "res_aws_ebs_default_kms_key",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\default-key.zip",
+      "sha256": "39364df9788d5e26567eb5cb682a36f1f54b60bd2611e40535b7d5799df9653b",
+      "values": {
+        "r.key_arn": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-4234-8234-123456789012",
+        "ebs_account_effects_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_account_effects_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "default-encryption",
+      "resource": "res_aws_ebs_encryption_by_default",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\default-encryption.zip",
+      "sha256": "12766f7814772bb318103dfec0250dd5c8ef883fdafc6e95fffd987593bd1c63",
+      "values": {
+        "r.enabled": "true",
+        "ebs_account_effects_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_account_effects_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "fast-restore",
+      "resource": "res_aws_ebs_fast_snapshot_restore",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\fast-restore.zip",
+      "sha256": "ef5da6ff1fbeb4dcf4213fdb840b229f87c44ca423ab22f64ac4e8d220e6199e",
+      "values": {
+        "r.availability_zone": "us-east-1a",
+        "r.snapshot_id": "snap-0123456789abcdef0",
+        "ebs_fast_restore_cost_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_fast_restore_cost_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot",
+      "resource": "res_aws_ebs_snapshot",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot.zip",
+      "sha256": "576fee8e2649ae92d288f5921e1f5458978298980708614057787eed143ec356",
+      "values": {
+        "r.volume_id": "vol-0123456789abcdef0",
+        "r.storage_tier": "standard",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed archive restore effects blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "block-public",
+      "resource": "res_aws_ebs_snapshot_block_public_access",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\block-public.zip",
+      "sha256": "fa9aba2bd51cd5e6459766559381149b03d3dea02de38758a787dc74759c346c",
+      "values": {
+        "r.state": "block-all-sharing",
+        "ebs_account_effects_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_account_effects_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-copy",
+      "resource": "res_aws_ebs_snapshot_copy",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot-copy.zip",
+      "sha256": "866c1f2d22e70b42b14a83daa73719a08c06707f833074feef0a4018ae0bc934",
+      "values": {
+        "r.source_region": "us-west-2",
+        "r.source_snapshot_id": "snap-0123456789abcdef0",
+        "r.encrypted": "true",
+        "r.storage_tier": "standard",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-import",
+      "resource": "res_aws_ebs_snapshot_import",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot-import.zip",
+      "sha256": "2792fe3bd822674ac21c10b3e30669a09f771d12be961e7dfcaa73a8f555ce8c",
+      "values": {
+        "r.disk_container.format": "VMDK",
+        "r.disk_container.url": "s3://reviewed-synthetic-bucket/reviewed-image.vmdk",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "literal credential-bearing URL blocked without echo"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "volume",
+      "resource": "res_aws_ebs_volume",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\volume.zip",
+      "sha256": "9b6d70483a429004dfdc61dccad37dfa4d35942547e7612df37c68f212e8aa8c",
+      "values": {
+        "r.availability_zone": "us-east-1a",
+        "r.size": "100",
+        "r.type": "gp3",
+        "r.encrypted": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed shared block device blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "volume-copy",
+      "resource": "res_aws_ebs_volume_copy",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\volume-copy.zip",
+      "sha256": "4af0d7f2f36087047669fed90431fa1cdd6910732b8482b898e78bb92060b965",
+      "values": {
+        "r.source_volume_id": "vol-0123456789abcdef0",
+        "r.size": "100",
+        "r.volume_type": "gp3",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-permission",
+      "resource": "res_aws_snapshot_create_volume_permission",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot-permission.zip",
+      "sha256": "12434cc79d904ec5076f60e5936b5d8c530118ba7333cfda04e4eea92a2556da",
+      "values": {
+        "r.account_id": "210987654321",
+        "r.snapshot_id": "snap-0123456789abcdef0",
+        "ebs_snapshot_sharing_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_snapshot_sharing_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "attachment",
+      "resource": "res_aws_volume_attachment",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\attachment.zip",
+      "sha256": "1458387a3d11e91c6b6b2555c4b6f0fc2827eb25d74a54b6fb1258c4238e84a5",
+      "values": {
+        "r.device_name": "/dev/sdf",
+        "r.instance_id": "i-0123456789abcdef0",
+        "r.volume_id": "vol-0123456789abcdef0",
+        "r.force_detach": "false",
+        "r.stop_instance_before_detaching": "false",
+        "ebs_attachment_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_attachment_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-import-variable",
+      "resource": "res_aws_ebs_snapshot_import",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-mmyvAx\\snapshot-import-variable.zip",
+      "sha256": "d6921e35164fb7724c9087853eb3208bde94dbc6b1fa0b75eb7ff933f6d2d403",
+      "values": {
+        "r.disk_container.format": "VMDK",
+        "r.disk_container.url": "var.signed_image_url",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    }
+  ],
+  "actualNegativeGuards": 9,
+  "protectedVariable": {
+    "resource": "aws_ebs_snapshot_import",
+    "field": "disk_container.url",
+    "input": "var.signed_image_url",
+    "emitted": "variables.tf declaration sensitive=true; no Default",
+    "ordinaryPublicOrS3UrlsAllowed": true,
+    "credentialBearingLiteralUrlRejectedWithoutEcho": true
+  },
+  "providerValidation": "All12 actual downloaded ZIPs validate with cached Terraform/AWS6.74, zero diagnostics; no plan/apply or registry download.",
+  "guidedReuse": {
+    "proof": ".work/tmp/ebs-guided-reuse-lmEeev/report.json",
+    "packages": 24,
+    "currentBuilderFilesExact": true,
+    "sharedImplementationDelta": "Included file index only; nonindex body exact",
+    "previousProviderEvidence": "Jhq9fy16 distinct current empty-volume modules; CH849Q8 snapshot modules and explicit digest reconciliation in existing review. No old provider/SDK/mock matrix rerun."
+  },
+  "qualificationBoundary": [
+    "No Snapshot Lock resource is offered here; archive/protection/final snapshot are not immutable Snapshot Lock.",
+    "Declarations and intent do not prove effective IAM/KMS/guest filesystem, source consistency, live recovery, classified authorization or application migration.",
+    "No AWS calls, data transfer, live snapshots/volumes/attachments or guaranteed savings.",
+    "Credential-bearing URL variable masking does not encrypt Terraform state or make arbitrary deployment/logging paths safe."
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/block-public-access-snapshots.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/manage-fsr-enable.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html",
+    "https://docs.aws.amazon.com/vm-import/latest/userguide/vmimport-import-snapshot.html"
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "liveOperations": false,
+  "reviewRecordsChanged": true,
+  "newVariants": [
+    {
+      "id": "expert-ebs-eleven-resource-forms",
+      "resources": [
+        "aws_ebs_default_kms_key",
+        "aws_ebs_encryption_by_default",
+        "aws_ebs_fast_snapshot_restore",
+        "aws_ebs_snapshot",
+        "aws_ebs_snapshot_block_public_access",
+        "aws_ebs_snapshot_copy",
+        "aws_ebs_snapshot_import",
+        "aws_ebs_volume",
+        "aws_ebs_volume_copy",
+        "aws_snapshot_create_volume_permission",
+        "aws_volume_attachment"
+      ],
+      "evidence": {
+        "requirements": "Exact11 exposed raw resources; primary EBS encryption/default-key/public-access, attachment, fastrestore, sharing, snapshot/copy/import/archive docs recorded in docs/aws-ebs-expert-contract-dec15.json. No invented SnapshotLock or data-transfer capability.",
+        "implementation": "Resource-specific aws-ebs-expert-contracts.ts and exact rawhelper delegation; import URL preserves publicliteral/reference path, known credential-query/userinfo literal blocked; simpleURLvar sensitive/noDefault postpass. Existing fields/dropdownflow preserved.",
+        "input-validation": "Six scoped EBS tests plus one pattern procedure/readiness integration group; accountsettings/attachment/sharing/FSR/archive/MultiAttach effects explicit; credentialURL errors noecho. ActualGUI9negativebranches pass.",
+        "code-export": "12 actual downloaded archives (11types plus protectedURLvar), exact source resource/procedure bytes in 4dSDfC/mmyvAx reports and AOPwdP baseline.",
+        "provider-validation": "All12 exact downloaded modules Terraform/AWS6.74 cached init/validate success with zero diagnostics; no plan/apply or provider download.",
+        "browser-flow": "Fresh actual AddService selections, actual values/negativebranches/ZIPs, correct region/links and zero pageerrors/external requests. NormalSaveSettings drops only known credential-bearing importURL while publicURL/ref survive and editing values are unchanged in XgoTOJ.",
+        "procedures": "RESOURCE-REVIEW.md identifies actual owner/Region/AZ, consistency/KMS, state/plan review, live verification and independent recovery/cost/authorization limits per resource; no local AWS operation.",
+        "cost-inputs": "Explicit source/destination capacity/performance, snapshot/archive/restore/FSR-by-snapshot/AZ/transfer/KMS/instance/overlap/operations drivers require actual rates and owner usage. No invented price or guaranteed savings.",
+        "data-boundary": "Recorded intent is not independently verified IAM/KMS, data-owner/APL/ATO/classification approval or live acceptance. No source payload, credentials or cloud action; protected variable/state boundary remains owner-reviewed."
+      }
+    },
+    {
+      "id": "offered-pattern-aws_app_sap_certified",
+      "blueprint": "aws_app_sap_certified",
+      "evidence": {
+        "requirements": "Finite EC2/SAP-layout infrastructure only; owner must verify current SAP hardware/OS/release certification. No SAP installer or data migration.",
+        "implementation": "Existing builder/resource HCL preserved; PATTERN-PROCEDURE.md added and misleading AWS estate header/public description corrected. Estate readiness uses existing persisted load, public API emits nofiles/error for missing/empty scope; only AddService estate exports/project ZIPs have before/after savedrevision check.",
+        "input-validation": "Focused procedure/readiness tests pass; empty/no-source scope fails closed and stale cross-tab source/review boundaries block normal estate package/project downloads. Existing main-core immutable identity and MGN source guard evidence retained.",
+        "code-export": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json: actual normal GUI package, all current builder files source-exact including pattern procedure.",
+        "provider-validation": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json: exact downloaded module cached AWS6.74 validates with zero diagnostics; no plan/apply.",
+        "browser-flow": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json: actual fresh form/default representative generation/download and exact source file comparison; no hidden plan writes.",
+        "procedures": "PATTERN-PROCEDURE.md distinguishes infrastructure/layout from application/data migration, existing Application Migration/MGN workflow, target adoption, source preservation, guest filesystem/backup and owner acceptance. No SAP certification or source copying inferred from AMI/labels.",
+        "cost-inputs": "Actual instance/image/licence, block capacity/performance, snapshot/backup, transfer/keys/logs, retained source overlap and operational rates remain explicit owner inputs; no migration savings inferred.",
+        "data-boundary": "Local synthetic source/target fixtures and cached schema validation only. No SAP install, source copy, database/file read/write, MGN job, live AWS deployment, crypto/ATO or operational acceptance."
+      }
+    },
+    {
+      "id": "offered-pattern-aws_mig_compute",
+      "blueprint": "aws_mig_compute",
+      "evidence": {
+        "requirements": "Rebuild creates target capacity; replicate is adopted only through separately reviewed exact cutover mapping. SourceResourceKey/identity and RDM support remain explicit.",
+        "implementation": "Existing builder/resource HCL preserved; PATTERN-PROCEDURE.md added and misleading AWS estate header/public description corrected. Estate readiness uses existing persisted load, public API emits nofiles/error for missing/empty scope; only AddService estate exports/project ZIPs have before/after savedrevision check.",
+        "input-validation": "Focused procedure/readiness tests pass; empty/no-source scope fails closed and stale cross-tab source/review boundaries block normal estate package/project downloads. Existing main-core immutable identity and MGN source guard evidence retained.",
+        "code-export": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json: actual normal GUI package, all current builder files source-exact including pattern procedure.",
+        "provider-validation": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json: exact downloaded module cached AWS6.74 validates with zero diagnostics; no plan/apply.",
+        "browser-flow": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json: actual fresh form/default representative generation/download and exact source file comparison; no hidden plan writes.",
+        "procedures": "PATTERN-PROCEDURE.md distinguishes infrastructure/layout from application/data migration, existing Application Migration/MGN workflow, target adoption, source preservation, guest filesystem/backup and owner acceptance. No SAP certification or source copying inferred from AMI/labels.",
+        "cost-inputs": "Actual instance/image/licence, block capacity/performance, snapshot/backup, transfer/keys/logs, retained source overlap and operational rates remain explicit owner inputs; no migration savings inferred.",
+        "data-boundary": "Local synthetic source/target fixtures and cached schema validation only. No SAP install, source copy, database/file read/write, MGN job, live AWS deployment, crypto/ATO or operational acceptance."
+      }
+    },
+    {
+      "id": "offered-pattern-aws_estate_rehost",
+      "blueprint": "aws_estate_rehost",
+      "evidence": {
+        "requirements": "Finite legacy estate target/rebuild skeleton from existing inventory; generic images/emptydisks, no MGN launch/adoption or copied-data claim.",
+        "implementation": "Existing builder/resource HCL preserved; PATTERN-PROCEDURE.md added and misleading AWS estate header/public description corrected. Estate readiness uses existing persisted load, public API emits nofiles/error for missing/empty scope; only AddService estate exports/project ZIPs have before/after savedrevision check.",
+        "input-validation": "Focused procedure/readiness tests pass; empty/no-source scope fails closed and stale cross-tab source/review boundaries block normal estate package/project downloads. Existing main-core immutable identity and MGN source guard evidence retained.",
+        "code-export": ".work/tmp/ebs-pattern-browser-XgoTOJ/report.json: actual normal GUI package, all current builder files source-exact including pattern procedure.",
+        "provider-validation": ".work/tmp/ebs-pattern-browser-XgoTOJ/report.json: exact downloaded module cached AWS6.74 validates with zero diagnostics; no plan/apply.",
+        "browser-flow": "XgoTOJ: actual RVTools file input then new AddService entry emits2VM targets, sourceexact CSV/HCL, cross-tab import blocks old package/project0downloads, committedForget then freshentry no0targettemplate.",
+        "procedures": "PATTERN-PROCEDURE.md distinguishes infrastructure/layout from application/data migration, existing Application Migration/MGN workflow, target adoption, source preservation, guest filesystem/backup and owner acceptance. No SAP certification or source copying inferred from AMI/labels.",
+        "cost-inputs": "Actual instance/image/licence, block capacity/performance, snapshot/backup, transfer/keys/logs, retained source overlap and operational rates remain explicit owner inputs; no migration savings inferred.",
+        "data-boundary": "Local synthetic source/target fixtures and cached schema validation only. No SAP install, source copy, database/file read/write, MGN job, live AWS deployment, crypto/ATO or operational acceptance."
+      }
+    }
+  ],
+  "retainedVariants": [
+    "regional-gp3-default-and-maximum-empty-volume-optional-attachment-four-regions",
+    "owned-standard-regional-snapshot-to-separate-gp3-volume"
+  ],
+  "patternProofs": {
+    "aws_app_sap_certified": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json",
+    "aws_mig_compute": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json",
+    "aws_estate_rehost": ".work/tmp/ebs-pattern-browser-XgoTOJ/report.json"
+  },
+  "settingsAndSourceFreshnessProof": ".work/tmp/ebs-pattern-browser-XgoTOJ/report.json",
+  "coreComputeReuse": {
+    "proof": ".work/tmp/aws-real-journey-ogArCG/report.json",
+    "meaning": "Prior actual main workflow source-UID-keyed replication/adoption/wave/report evidence retained; no repeated full journey. New default mixed rebuild/replicate pattern package separately validated."
+  },
+  "finiteLimits": [
+    "All15 currently offered builder seams enumerated; arbitrary owner inputs retain provider/API and live review.",
+    "No claim that whole EBS product operations, SAP software/certification, source data migration or real recovery is complete.",
+    "Legacy estate skeleton is explicitly generic blank target infrastructure; actual moves use qualified Application Migration/MGN workflow.",
+    "Current account/partition/classification/region profile requirements and broader integration gates remain independently enforced."
+  ]
+}

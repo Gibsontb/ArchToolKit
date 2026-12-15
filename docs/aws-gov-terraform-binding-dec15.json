@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-15",
+  "scope": "Durable provider binding and real Terraform-page settings reopen for existing-source MGN GovCloud profile, two regions, landing-zone and shared app roots",
+  "source": [
+    "src/terraform/aws-gov-binding.ts",
+    "src/terraform/stack.ts",
+    "src/multicloud/plan/generate/terraform.ts",
+    "src/ui/generator-page.ts",
+    "src/ui/terraform-page.ts"
+  ],
+  "contract": {
+    "blueprintPrefix": "gov-mgn-bound:",
+    "declaredInput": "__atk_gov_mgn_binding",
+    "requiredScope": [
+      "exact12digitaccount",
+      "us-gov-east-1 or us-gov-west-1",
+      "aws-us-gov",
+      "useFipsEndpoint:true",
+      "sourceplanreview sha256 snapshot"
+    ],
+    "missingContradictoryOrMixedScope": "No files",
+    "accountFromBlankDesignScope": "Reviewed boundary account",
+    "sharedLandingZoneRegion": "Terraform variable validation requires exact bound Gov region",
+    "importResolver": "Only known original aws_ blueprint IDs; absent callback behavior unchanged",
+    "catalogChanges": false
+  },
+  "browserProof": ".work/tmp/gov-terraform-settings-browser-b9mheU/report.json",
+  "browser": {
+    "results": [
+      {
+        "region": "us-gov-east-1",
+        "scope": "landing-zone",
+        "originalFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-east-1-landing-zone-original-settings.json",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-east-1-landing-zone-saved-settings.json",
+        "providerStableThroughImportEditSaveReopen": true,
+        "allWrapperIdsAndBindingsRetained": true,
+        "negativeNoFiles": [
+          "missing",
+          "contradictory"
+        ]
+      },
+      {
+        "region": "us-gov-east-1",
+        "scope": "apps",
+        "originalFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-east-1-apps-original-settings.json",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-east-1-apps-saved-settings.json",
+        "providerStableThroughImportEditSaveReopen": true,
+        "allWrapperIdsAndBindingsRetained": true,
+        "negativeNoFiles": [
+          "missing",
+          "contradictory"
+        ]
+      },
+      {
+        "region": "us-gov-west-1",
+        "scope": "landing-zone",
+        "originalFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-west-1-landing-zone-original-settings.json",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-west-1-landing-zone-saved-settings.json",
+        "providerStableThroughImportEditSaveReopen": true,
+        "allWrapperIdsAndBindingsRetained": true,
+        "negativeNoFiles": [
+          "missing",
+          "contradictory"
+        ]
+      },
+      {
+        "region": "us-gov-west-1",
+        "scope": "apps",
+        "originalFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-west-1-apps-original-settings.json",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-west-1-apps-saved-settings.json",
+        "providerStableThroughImportEditSaveReopen": true,
+        "allWrapperIdsAndBindingsRetained": true,
+        "negativeNoFiles": [
+          "missing",
+          "contradictory"
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "externalRequests": [],
+    "providerCalls": 0,
+    "liveAwsCalls": false,
+    "sourcePlanSnapshotIsAuthorization": false
+  },
+  "providerProof": ".work/tmp/gov-terraform-settings-browser-b9mheU/provider-validation/report.json",
+  "provider": {
+    "results": [
+      {
+        "region": "us-gov-east-1",
+        "scope": "landing-zone",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-east-1-landing-zone-reopened.zip",
+        "sha256": "f09c524704ca1642293d47959a0aa7d6b21a08e1b108a3b50b9bc1d3da9df89b",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      {
+        "region": "us-gov-east-1",
+        "scope": "apps",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-east-1-apps-reopened.zip",
+        "sha256": "1222b32d4ca3e5d1ad6d9335008983efdd82c6b235fe04351f5852971a7a55b8",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      {
+        "region": "us-gov-west-1",
+        "scope": "landing-zone",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-west-1-landing-zone-reopened.zip",
+        "sha256": "c83691d7d98d505266f6ff488fff914a4ccfa19cf08e8b8e962317a55a62093e",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      {
+        "region": "us-gov-west-1",
+        "scope": "apps",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-terraform-settings-browser-b9mheU\\us-gov-west-1-apps-reopened.zip",
+        "sha256": "7e01cbb597aa16fd350a7587cc2c883aa9ffebbf53ecdfdd04d88377728a57b4",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    ],
+    "registryDownloads": false,
+    "planOrApply": false,
+    "liveAwsCalls": false,
+    "serialCache": true
+  },
+  "commercialProof": ".work/tmp/gov-terraform-commercial-reuse-eRhvS8/report.json",
+  "focusedTests": 2,
+  "limitations": [
+    "Source plan snapshot and provider scope are retained declarations, not authorization or current plan acceptance after manual settings edits",
+    "No cloud calls, plan/apply, live Gov deployment, licensing, workload acceptance or pricing qualification",
+    "Preserves other authentication attributes; unsupported endpoint/TLS/accountvalidation/alias provider overrides fail closed",
+    "No catalog or permanent dropdown rows added; wrappers resolve only imported IDs"
+  ],
+  "liveDeployment": false
+}

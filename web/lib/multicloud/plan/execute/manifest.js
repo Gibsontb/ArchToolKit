@@ -19,6 +19,8 @@ import { planId8, resourceName, itemResourceName,               } from './contra
                                               
                                                  
 import { MANIFEST_KIND } from './schema.js';
+import {isGovMgnRegion} from '../../../cloud/aws-gov-endpoints.js';
+import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,                         } from '../aws-migration-boundary.js';
 
                                  
                                     
@@ -104,6 +106,8 @@ import { MANIFEST_KIND } from './schema.js';
                            
                                           
                                           
+                                                       
+                                                                             
  
 
 const DEFAULT_GATES                    = ['G1', 'G2', 'G3', 'G4'];
@@ -243,7 +247,10 @@ export function buildManifest(
       freeze,
     };
   });
-  return { kind: MANIFEST_KIND, v: 1, planId: plan.id, planId8: planId8(plan.id), items, waves: manifestWaves };
+  const boundary=design.platforms.some(p=>p.platform==='aws'&&isGovMgnRegion(p.region))&&plan.awsMigrationBoundary
+    ?parseAwsMigrationBoundary(plan.awsMigrationBoundary):undefined;
+  return { kind: MANIFEST_KIND, v: 1, planId: plan.id, planId8: planId8(plan.id), items, waves: manifestWaves,
+    ...(boundary?{awsMigrationBoundary:boundary,awsMigrationBoundaryStatus:AWS_MIGRATION_BOUNDARY_STATUS}:{}) };
 }
 
 export function renderItemsJson(m          )         {

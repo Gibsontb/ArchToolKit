@@ -24,6 +24,8 @@ import type {Json} from '../editor/doc.ts';
 import {withGameLiftStreamsSetup} from './aws-gameliftstreams-native.ts';
 import {withEventsV2Setup} from './aws-eventsv2-native.ts';
 import {withConnectCasesSetup} from './aws-connect-cases-service.ts';
+import{withCasesExpert,CASES_EXPERT_TYPES}from'./aws-cases-expert.ts';
+import{withDetectiveExpert,DETECTIVE_NATIVE_TYPES}from'./aws-detective-expert.ts';
 import {withIotJobSetup} from './aws-iot-job-service.ts';
 import {withMgnNativeSetup,MGN_NATIVE_TYPES} from './aws-mgn-native.ts';
 import {withRefactorSpacesSetup,REFACTOR_NATIVE_TYPES} from './aws-refactor-spaces-native.ts';
@@ -63,6 +65,8 @@ export function awsCloudFormationBuild(type:string):Blueprint|undefined{
  if(type==='AWS::RDS::DBInstance'&&properties.TdeCredentialPassword!==undefined&&secretGuide['SECRET-PARAMETERS.md'])secretGuide['SECRET-PARAMETERS.md']+='\nTdeCredentialPassword is a legacy/deprecated property in the cached registry schema. Confirm current engine, resource-provider and deployment compatibility before using it; this secret-reference guard does not establish a new TDE setup workflow. AWS Managed Services has its own stricter Secrets Manager-only ingest requirements.\n\nReferences:\n- https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstance.html\n- https://docs.aws.amazon.com/managedservices/latest/appguide/cfn-author-templates.html\n';
  return {files:{'template.json':JSON.stringify(template,null,2)+'\n',...secretGuide},findings};}
  };
+ if(CASES_EXPERT_TYPES.includes(type)){const cases=withCasesExpert(blueprint,type);return type==='AWS::Cases::Domain'?withConnectCasesSetup(cases):cases;}
+ if(DETECTIVE_NATIVE_TYPES.includes(type))return withDetectiveExpert(blueprint,type);
  if(RESOURCEGROUPS_NATIVE_TYPES.includes(type))return withResourceGroupsNative(blueprint,type);
  if(ACCESS_ANALYZER_NATIVE_TYPES.includes(type))return withAccessAnalyzerNative(blueprint,type);
  if(APPFLOW_NATIVE_TYPES.includes(type))return withAppflowNative(blueprint,type);

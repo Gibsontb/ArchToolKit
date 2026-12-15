@@ -23,6 +23,8 @@ import { TERRAFORM_BLUEPRINTS } from '../terraform/blueprints/index.ts';
 import { catalogFindings } from '../terraform/catalog.ts';
 import { moduleFindings } from '../terraform/modules.ts';
 import { buildStack } from '../terraform/stack.ts';
+import{withPlanBlueprints}from'../multicloud/plan/generate/terraform.ts';
+import{GOV_BLUEPRINT_PREFIX}from'../terraform/aws-gov-binding.ts';
 import { referencePanel } from './terraform-reference.ts';
 import { mountTerraformMapPage } from './terraform-map-page.ts';
 
@@ -41,6 +43,7 @@ function mountBuild(container: HTMLElement): void {
       mounted = true;
       mountGeneratorPage(container, {
         groups: withAwsGroupEligibility(TERRAFORM_BLUEPRINTS),
+        resolveImportedBlueprint:(id,target)=>target==='aws'&&id.startsWith(GOV_BLUEPRINT_PREFIX)?withPlanBlueprints()(id):undefined,
         kindLabel: 'Terraform (HCL)',
         noun: 'blueprint',
         idleHint:

@@ -16,7 +16,7 @@ test('guided Cases produces only the retained domain, exact existing-instance as
  for(const r of Object.values(t.Resources) as any[]){assert.equal(r.Condition,'ApprovedBoundary');assert.equal(r.DeletionPolicy,'Retain');assert.equal(r.UpdateReplacePolicy,'Retain');}
  assert.deepEqual(t.Conditions.ApprovedBoundary,{'Fn::And':[{'Fn::Equals':[{Ref:'AWS::AccountId'},'123456789012']},{'Fn::Equals':[{Ref:'AWS::Region'},'us-east-1']},{'Fn::Equals':[{Ref:'AWS::Partition'},'aws']}]});
  assert.match(result.files['SERVICE-SETUP.md']!,/empty successful stack is not setup success/);assert.match(result.files['SERVICE-SETUP.md']!,/Customer Profiles/);assert.match(result.files['PREFLIGHT.py']!,/list_integration_associations/);
- const raw=b.build({Name:'RawDomain'},'raw');assert.deepEqual(raw.findings,[]);assert.deepEqual(Object.keys(raw.files),['template.json']);assert.deepEqual(Object.keys(JSON.parse(raw.files['template.json']!).Resources),['Service']);assert.ok(!raw.files['template.json']!.includes('ApprovedBoundary'));
+ const raw=b.build({Name:'RawDomain'},'raw');assert.deepEqual(raw.findings,[]);assert.deepEqual(Object.keys(raw.files),['template.json','RESOURCE-REVIEW.md']);assert.deepEqual(Object.keys(JSON.parse(raw.files['template.json']!).Resources),['Service']);assert.ok(!raw.files['template.json']!.includes('ApprovedBoundary'));
  assert.equal(CONNECT_CASES_REGIONS.length,10);assert.ok(!CONNECT_CASES_REGIONS.includes('us-east-2' as any));
 });
 test('guided Cases rejects missing approvals, foreign boundary, invalid metadata and unsupported region without files',async()=>{

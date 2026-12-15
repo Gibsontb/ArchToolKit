@@ -25,7 +25,10 @@
  * environment chain, and the storage account refuses shared keys.
  */
 
-import { info, warning, type Finding } from '../../../core/findings.ts';
+import { error,info, warning, type Finding } from '../../../core/findings.ts';
+import{isGovMgnRegion}from'../../../cloud/aws-gov-endpoints.ts';
+import{awsMigrationBoundaryFindings,parseAwsMigrationBoundary}from'../aws-migration-boundary.ts';
+import type{GovTerraformBinding}from'../../../terraform/aws-gov-provider-scope.ts';
 import { bool, num, raw, renderFile, str, strings, type HclAttribute, type HclBlock, type HclValue } from '../../../terraform/hcl.ts';
 import type { BackendKind } from '../../../terraform/scaffold.ts';
 import { PLATFORM_LABELS, PLATFORM_VALUES } from '../options.ts';
@@ -77,11 +80,12 @@ export function backendConfig(stack: DeployStack, planId: string, ref: (name: st
       return {
         bucket: ref('TF_STATE_BUCKET_AWS'),
         key,
-        region: ref('AWS_REGION'),
+        region: stack.awsGovProviderBinding?.region??ref('AWS_REGION'),
         encrypt: 'true',
         kms_key_id: ref('TF_STATE_KMS_KEY_AWS'),
         use_lockfile: 'true',
-        use_dualstack_endpoint: 'true',
+        use_dualstack_endpoint: stack.awsGovProviderBinding?'false':'true',
+        ...(stack.awsGovProviderBinding?{allowed_account_ids:JSON.stringify([stack.awsGovProviderBinding.account]),use_fips_endpoint:'true'}:{}),
       };
     case 'azurerm':
       return {
@@ -169,6 +173,7 @@ interface Bootstrap {
 }
 
 interface BootstrapInput {
+  readonly govAccount?:string;
   readonly plan: string;
   readonly prefix: string;
   readonly region: string;
@@ -187,7 +192,7 @@ function aws(i: BootstrapInput): Bootstrap {
   return {
     versions: [terraformBlock('>= 1.10.0', { aws: { source: 'hashicorp/aws', version: '>= 5.70.0' } })],
     main: [
-      b('provider', ['aws'], { region: x('var.region') }, [b('default_tags', [], { tags })], 'Signs in from the AWS credential chain: a profile, SSO, or the CI\'s OIDC role.'),
+      b('provider', ['aws'], { region: i.govAccount?i.region:x('var.region'),...(i.govAccount?{allowed_account_ids:[i.govAccount],use_fips_endpoint:true}:{}) }, [b('default_tags', [], { tags })], 'Signs in from the AWS credential chain: a profile, SSO, or the CI\'s OIDC role.'),
       b('data', ['aws_caller_identity', 'current']),
       b('data', ['aws_partition', 'current']),
       b('locals', [], { bucket: x('substr("${var.name_prefix}-tfstate-${data.aws_caller_identity.current.account_id}-${var.region}", 0, 63)') }),
@@ -220,7 +225,7 @@ function aws(i: BootstrapInput): Bootstrap {
     variables: [
       variable('plan', 'string', 'The plan this state belongs to (the atk_plan tag).', i.plan),
       variable('name_prefix', 'string', 'Prefix of the bucket and key alias names.', i.prefix),
-      variable('region', 'string', 'The region of the state bucket.', i.region),
+      {...variable('region', 'string', 'The region of the state bucket.', i.region),...(i.govAccount?{blocks:[b('validation',[],{condition:x('var.region == '+JSON.stringify(i.region)),error_message:'The state store region must match the reviewed GovCloud boundary.'})]}:{})},
       variable('noncurrent_days', 'number', 'Days an old state version is kept.', 90),
     ],
     outputs: [
@@ -231,7 +236,7 @@ function aws(i: BootstrapInput): Bootstrap {
     tfvarsExample: '',
     notes: [
       'Locking is S3 native (`use_lockfile = true`, Terraform 1.10 or later): no DynamoDB table.',
-      'The pipeline reaches S3 over its dual-stack endpoint (`use_dualstack_endpoint = true`).',
+      i.govAccount?'The reviewed GovCloud state store uses exact account/region and FIPS endpoint intent; no commercial/default region or dual-stack override is qualified. State metadata and client crypto still require independent owner validation.':'The pipeline reaches S3 over its dual-stack endpoint (`use_dualstack_endpoint = true`).',
     ],
   };
 }
@@ -362,9 +367,9 @@ const BUILDERS: Readonly<Partial<Record<Platform, (i: BootstrapInput) => Bootstr
 /** The backend kind each bootstrap creates. */
 export const BOOTSTRAP_BACKEND: Readonly<Partial<Record<Platform, Exclude<BackendKind, 'none' | 'local'>>>> = { aws: 's3', azure: 'azurerm', google: 'gcs', oci: 'oci' };
 
-function readme(platform: Platform, bs: Bootstrap, backend: Exclude<BackendKind, 'none' | 'local'>): string {
+function readme(platform: Platform, bs: Bootstrap, backend: Exclude<BackendKind, 'none' | 'local'>,govBinding?:GovTerraformBinding): string {
   const vars = STATE_VARIABLES[backend];
-  const cfg = backendConfig({ platform, env: 'prod', dir: 'backend-bootstrap', name: 'backend-bootstrap', backend }, '<plan>', (n) => `<${n}>`);
+  const cfg = backendConfig({ platform, env: 'prod', dir: 'backend-bootstrap', name: 'backend-bootstrap', backend,...(govBinding?{awsGovProviderBinding:govBinding}:{}) }, '<plan>', (n) => `<${n}>`);
   return [
     `# State store: ${PLATFORM_LABELS[platform]}`,
     '',
@@ -391,7 +396,7 @@ function readme(platform: Platform, bs: Bootstrap, backend: Exclude<BackendKind,
     `\`backend "${backend}" {}\` block to versions.tf and run:`,
     '',
     '```sh',
-    `terraform init -migrate-state ${Object.entries(cfg).map(([k, v]) => `-backend-config="${k}=${v}"`).join(' ')}`,
+    `terraform init -migrate-state ${Object.entries(cfg).map(([k, v]) => `-backend-config="${k}=${govBinding?v.replaceAll('"','\\"'):v}"`).join(' ')}`,
     '```',
     '',
   ].join('\n');
@@ -405,6 +410,7 @@ export function backendBootstrapFiles(
 ): { files: Record<string, string>; findings: Finding[] } {
   const files: Record<string, string> = {};
   const findings: Finding[] = [];
+  if(design.platforms.some(p=>p.platform==='aws'&&isGovMgnRegion(p.region))&&stacks.some(s=>s.platform!=='aws'||!['s3','local'].includes(s.backend)))return{files:{},findings:[error('plan.build.gov-state-boundary','GovCloud state bootstrap supports only the reviewed same-account AWS S3 or owner-controlled local state; other stores are withheld.',{})]};
   const header = 'State store bootstrap: apply once, before the stacks.';
   for (const platform of PLATFORM_VALUES) {
     const mine = stacks.filter((s) => s.platform === platform);
@@ -431,18 +437,19 @@ export function backendBootstrapFiles(
     if (!backend || !build || !used.has(backend)) continue;
     const pd = design.platforms.find((p) => p.platform === platform);
     const region = pd?.region?.trim() || plan.requirements.regions[platform]?.primary?.trim() || '';
+    let govBinding:GovTerraformBinding|undefined;let govAccount:string|undefined;if(platform==='aws'&&isGovMgnRegion(region)){if(awsMigrationBoundaryFindings(plan,design).some(f=>f.severity==='error')){findings.push(error('plan.build.gov-state-boundary','GovCloud state bootstrap withheld: review the exact current migration account/region/boundaries.',{}));continue;}const record=parseAwsMigrationBoundary(plan.awsMigrationBoundary);govAccount=record.account;govBinding={v:1,partition:'aws-us-gov',region,account:record.account,useFipsEndpoint:true,snapshot:record.review!.snapshot};}
     if (!region) {
       findings.push(warning('plan.build.state-region', `${PLATFORM_LABELS[platform]}: no region is set, so the state store's region is left for terraform.tfvars.`));
     }
     const prefix = (pd?.prefix?.trim() || planSlug(plan.id)).toLowerCase().replace(/[^a-z0-9-]+/g, '-').slice(0, 20).replace(/-+$/, '');
-    const bs = build({ plan: planSlug(plan.id), prefix, region });
+    const bs = build({ plan: planSlug(plan.id), prefix, region,...(govAccount?{govAccount}:{}) });
     const dir = `backend-bootstrap/${platform}`;
     files[`${dir}/versions.tf`] = fmtAlign(renderFile(bs.versions));
     files[`${dir}/main.tf`] = fmtAlign(renderFile(bs.main, header));
     files[`${dir}/variables.tf`] = fmtAlign(renderFile(region ? bs.variables : bs.variables.map(dropEmptyDefault)));
     files[`${dir}/outputs.tf`] = fmtAlign(renderFile(bs.outputs));
     if (bs.tfvarsExample || !region) files[`${dir}/terraform.tfvars.example`] = `${bs.tfvarsExample}${region ? '' : `${platform === 'azure' ? 'location' : platform === 'google' ? 'location' : 'region'} = ""\n`}`;
-    files[`${dir}/README.md`] = readme(platform, bs, backend);
+    files[`${dir}/README.md`] = readme(platform, bs, backend,govBinding);
   }
   return { files, findings };
 }

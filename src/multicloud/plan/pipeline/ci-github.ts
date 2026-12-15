@@ -1,3 +1,4 @@
+import type{GovTerraformBinding}from'../../../terraform/aws-gov-provider-scope.ts';
 /**
  * GitHub Actions (addendum A.10.11): `.github/workflows/infra.yml` and, when
  * there are golden images, `.github/workflows/images.yml`.
@@ -40,18 +41,21 @@ function runnerFor(platform: Platform): string {
 }
 
 /** The sign-in steps for the platforms a job's matrix can hold. */
-function signIn(platforms: readonly Platform[], ind: string, cond: (p: Platform) => string): string[] {
+function signIn(platforms: readonly Platform[], ind: string, cond: (p: Platform) => string,gov?:GovTerraformBinding): string[] {
   const out: string[] = [];
   if (platforms.includes('aws')) {
+    if(gov)out.push(`${ind}- name: Check reviewed GovCloud role boundary before authentication`,`${ind}  if: ${cond('aws')}`,`${ind}  shell: bash`,`${ind}  env:`,`${ind}    ATK_GOV_ROLE_ARN: ${e('vars.AWS_ROLE_ARN')}`,`${ind}  run: |`,`${ind}    [[ "$ATK_GOV_ROLE_ARN" =~ ^arn:aws-us-gov:iam::${gov.account}:role/[A-Za-z0-9+=,.@_/-]+$ ]] || { echo 'Role account/partition contradicts the reviewed GovCloud boundary' >&2; exit 3; }`);
     out.push(
       `${ind}- name: Sign in to AWS (OIDC)`,
       `${ind}  if: ${cond('aws')}`,
       `${ind}  uses: ${GITHUB_ACTIONS.aws}`,
       `${ind}  with:`,
       `${ind}    role-to-assume: ${e('vars.AWS_ROLE_ARN')}`,
-      `${ind}    aws-region: ${e('vars.AWS_REGION')}`,
+      `${ind}    aws-region: ${gov?gov.region:e('vars.AWS_REGION')}`,
+      ...(gov?[`${ind}  env:`,`${ind}    AWS_USE_FIPS_ENDPOINT: 'true'`,`${ind}    AWS_USE_DUALSTACK_ENDPOINT: 'false'`,`${ind}    AWS_IGNORE_CONFIGURED_ENDPOINT_URLS: 'true'`]:[]),
     );
   }
+  if(gov&&platforms.includes('aws'))out.push(`${ind}- name: Verify reviewed GovCloud caller before resource operations`,`${ind}  if: ${cond('aws')}`,`${ind}  shell: bash`,`${ind}  env:`,`${ind}    AWS_USE_FIPS_ENDPOINT: 'true'`,`${ind}    AWS_IGNORE_CONFIGURED_ENDPOINT_URLS: 'true'`,`${ind}  run: |`,`${ind}    read -r account arn <<< "$(aws sts get-caller-identity --region ${gov.region} --endpoint-url https://sts.${gov.region}.amazonaws.com --query '[Account,Arn]' --output text)"`,`${ind}    [[ "$account" == ${gov.account} && "$arn" =~ ^arn:aws-us-gov:(iam|sts)::${gov.account}: ]] || { echo 'Caller account/partition contradicts the reviewed GovCloud boundary' >&2; exit 3; }`);
   if (platforms.includes('azure')) {
     out.push(
       `${ind}- name: Sign in to Azure (OIDC)`,
@@ -111,7 +115,7 @@ function terraformSteps(model: CiModel, platforms: readonly Platform[], actions:
     `${ind}  with:`,
     `${ind}    terraform_version: ${model.terraformVersion}`,
     `${ind}    terraform_wrapper: false`,
-    ...signIn(platforms, ind, (p) => `matrix.platform == '${p}'`),
+    ...signIn(platforms, ind, (p) => `matrix.platform == '${p}'`,model.stacks.find(s=>s.awsGovProviderBinding)?.awsGovProviderBinding),
     `${ind}- name: Terraform ${actions.join(' and ')}`,
     `${ind}  env:`,
     `${ind}    BACKEND: ${e('matrix.backend')}`,
@@ -204,7 +208,7 @@ function infraWorkflow(model: CiModel): string {
         ...jobEnv(model, '    '),
         '    steps:',
         `      - uses: ${GITHUB_ACTIONS.checkout}`,
-        ...signIn(platforms, '      ', (p) => `matrix.platform == '${p}'`),
+        ...signIn(platforms, '      ', (p) => `matrix.platform == '${p}'`,model.stacks.find(s=>s.awsGovProviderBinding)?.awsGovProviderBinding),
         '      - name: Ansible site',
         '        env:',
         `          PLATFORM: ${e('matrix.platform')}`,
@@ -229,7 +233,7 @@ function imagesWorkflow(model: CiModel): string {
     `      - uses: ${GITHUB_ACTIONS.packer}`,
     '        with:',
     `          version: ${q(model.packerVersion)}`,
-    ...(action === 'build' ? signIn(platforms, '      ', (p) => `matrix.platform == '${p}'`) : []),
+    ...(action === 'build' ? signIn(platforms, '      ', (p) => `matrix.platform == '${p}'`,model.stacks.find(s=>s.awsGovProviderBinding)?.awsGovProviderBinding) : []),
     ...(action === 'build' ? ['      - name: Ansible for the provisioner', '        run: python3 -m pip install --user ansible-core pywinrm'] : []),
     `      - name: Packer ${action}`,
     '        env:',

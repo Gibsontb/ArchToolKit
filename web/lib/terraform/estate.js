@@ -21,7 +21,7 @@ import{awsEbsPatternProcedure}from'./aws-ebs-pattern-procedures.js';
  * and VSPHERE_PASSWORD, the clouds their usual credential chains.
  */
 
-import { info, warning,              } from '../core/findings.js';
+import { error, info, warning,              } from '../core/findings.js';
 import {
   isWorkload,
   scopedKey,
@@ -151,16 +151,7 @@ function keyFor(cloud             , name        , used             )         {
 export function rehostFiles(inventory                              , options               )              {
   const findings            = [];
   const { vms, skipped } = vmsInScope(inventory, options);
-  if (!inventory) {
-    findings.push(
-      warning('estate.terraform.no-estate', 'No estate is loaded, so there are no VMs to write.', {
-        remediation: 'Import an RVTools export with the strip at the top of the page.',
-      }),
-    );
-  } else if (!options.cluster) {
-    findings.push(warning('estate.terraform.no-cluster', 'Choose a source cluster to rehost.'));
-  }
-
+  if(!inventory||!options.cluster||vms.length===0)return{files:{},findings:[error(!inventory?'estate.terraform.no-estate':'estate.terraform.empty-scope',!inventory?'Import and load the saved RVTools inventory before generating target infrastructure.':!options.cluster?'Choose a source cluster before generating target infrastructure.':'No eligible VMs remain in this cluster/folder and power/blocker scope. Review the selected inventory and exclusions; no target resources were generated.',{path:'source_cluster'})]};
   const used = new Set        ();
   const rows        = [];
   const unfit           = [];
@@ -215,6 +206,7 @@ export function rehostFiles(inventory                              , options    
 
   const source = (r     )         => `${(r.vm.vcenter ?? '').split('.')[0]}/${r.vm.cluster ?? ''}`;
   const keyWidth = Math.max(0, ...rows.map((r) => q(r.key).length));
+  if(rows.length===0)return{files:{},findings:[...findings,error('estate.terraform.no-targets','No selected source VM has a supported target size; review the workload and placement instead of generating an empty target template.',{path:'source_cluster'})]};
   const vmLines = rows.map((r) => {
     const parts = [
       `type = ${q(r.type)}`,

@@ -1,4 +1,5 @@
 import{ebsRawInputs,ebsRawFindings,ebsRawProcedure}from'./aws-ebs-expert-contracts.ts';
+import{detectiveRawInputs,detectiveExpertFindings,detectiveExpertProcedure}from'../cloud/aws-detective-expert.ts';
 import{infraFieldInputs,infraFieldFindings}from'./aws-infra-field-corrections.ts';
 /** Resource-specific corrections around the provider-derived expert forms. */
 import type { BlueprintInput, BlueprintValues } from '../kit/blueprint.ts';
@@ -23,6 +24,7 @@ const KVS_TYPES=new Set(['aws_cloudfrontkeyvaluestore_key','aws_cloudfrontkeyval
 const TYPES = new Set(['aws_kinesis_firehose_delivery_stream', 'aws_fsx_windows_file_system','aws_codeguruprofiler_profiling_group',...KVS_TYPES]);
 const DROPDOWN_TYPES=new Set(['aws_cognito_user_pool','aws_cloudfront_cache_policy','aws_bedrockagent_agent_action_group','aws_appsync_source_api_association','aws_dx_bgp_peer','aws_scheduler_schedule','aws_networkmonitor_probe','aws_pipes_pipe','aws_account_primary_contact']);
 export function rawAwsInputs(type: string, inputs: BlueprintInput[]): BlueprintInput[] {
+  inputs=detectiveRawInputs(type,inputs);
   inputs=ebsRawInputs(type,inputs);
   inputs=appflowRawInputs(type,inputs);
   inputs=infraFieldInputs(type,inputs);
@@ -67,6 +69,7 @@ export function rawAwsFindings(type: string, values: BlueprintValues, inputs: re
   if (!type.startsWith('aws_')) return [];
   const appflow=appflowRawFindings(type,values);if(appflow.length)return appflow;
   const hsmFindings=cloudhsmRawFindings(type,values);if(hsmFindings.length)return hsmFindings;
+  const detective=detectiveExpertFindings(type,values);if(detective.length)return detective;
   const findings: Finding[] = [...ebsRawFindings(type,values),...infraFieldFindings(type,values),...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values),...infraRetentionFindings(type,values)];
   const value = (path: string) => String(values[`r.${path}`] ?? '').trim();
   const enabled = (path: string) => values[`b.${path}`] === true || values[`b.${path}`] === 'true';
@@ -113,6 +116,7 @@ export function rawAwsFindings(type: string, values: BlueprintValues, inputs: re
 }
 
 export function rawAwsProcedure(type: string): string | undefined {
+  const detective=detectiveExpertProcedure(type);if(detective)return detective;
   const ebs=ebsRawProcedure(type);if(ebs)return ebs;
   const appflow=appflowProcedure(type);if(appflow)return appflow;
   const infra=infraRetentionProcedure(type);if(infra)return infra;

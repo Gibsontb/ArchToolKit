@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-15",
+  "status": "PROPOSED_FINITE_BASELINE_ENTRY_REMAINS_OPEN",
+  "service": "amazonconnectcases",
+  "build": "1142/16",
+  "sourceProof": ".work/tmp/cases-expert-source-kbC755/report.json",
+  "browserProof": ".work/tmp/cases-expert-browser-SquP0D/report.json",
+  "guidedReuse": ".work/tmp/cases-guided-reuse-W5qs0c/report.json",
+  "actualPackages": [
+    {
+      "id": "cases-domain-raw",
+      "type": "AWS::Cases::Domain",
+      "values": {
+        "cases_setup": "RAW",
+        "Name": "ReviewedCaseDomain"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-domain-raw.zip",
+      "sha256": "8ffdc51b2aee9afae403ff3e0e18832396fc98188e80d368d1255363ac70223b",
+      "negativeChecks": [],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "cases-field",
+      "type": "AWS::Cases::Field",
+      "values": {
+        "DomainId": "11111111-2222-3333-4444-555555555555",
+        "Name": "ReviewedField",
+        "Type": "Text",
+        "Attributes": "{\"Text\":{\"IsMultiline\":false}}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-field.zip",
+      "sha256": "1d1a32c90574b4ea9d98bc4bd9edd254382210c2d8a63f10e2bd26478770886c",
+      "negativeChecks": [],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "cases-layout",
+      "type": "AWS::Cases::Layout",
+      "values": {
+        "DomainId": "11111111-2222-3333-4444-555555555555",
+        "Name": "ReviewedLayout",
+        "Content": "{\"Basic\":{\"TopPanel\":{\"Sections\":[{\"FieldGroup\":{\"Name\":\"Overview\",\"Fields\":[{\"Id\":\"title\"}]}}]}}}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-layout.zip",
+      "sha256": "bbde320e44f57f2cd3208c62d0048ebceea1851eff8c214370b3d4549b6eb3cd",
+      "negativeChecks": [
+        "Duplicate structured-property keys blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "cases-rule",
+      "type": "AWS::Cases::CaseRule",
+      "values": {
+        "DomainId": "11111111-2222-3333-4444-555555555555",
+        "Name": "ReviewedRule",
+        "Rule": "{\"Required\":{\"DefaultValue\":false,\"Conditions\":[]}}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-rule.zip",
+      "sha256": "27818e775932f6028b1fae4cfc9ca105467bdf955dbc7184830cff5460e6ad19",
+      "negativeChecks": [
+        "Multiple rule union branches blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "cases-template",
+      "type": "AWS::Cases::Template",
+      "values": {
+        "DomainId": "11111111-2222-3333-4444-555555555555",
+        "Name": "ReviewedTemplate",
+        "Status": "Active",
+        "RequiredFields": "[{\"FieldId\":\"title\"}]",
+        "cases_template_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-template.zip",
+      "sha256": "5c9570d6661eaa7ca67517aba4818ea964ba70a0ff34c6693bc886b296a19a3c",
+      "negativeChecks": [
+        "Active template effects without review blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "cases-record",
+      "type": "AWS::Cases::Case",
+      "values": {
+        "DomainId": "11111111-2222-3333-4444-555555555555",
+        "TemplateId": "33333333-4444-5555-6666-777777777777",
+        "Title": "Synthetic reviewed fixture",
+        "CustomerId": "arn:aws:profile:us-east-1:123456789012:domains/ReviewedProfiles/profiles/44444444-5555-6666-7777-888888888888",
+        "cases_record_effects_reviewed": "true",
+        "cases_data_handling_reference": "SYNTHETIC-DATA-DECISION"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-record.zip",
+      "sha256": "5e3f365eec93ab64eaffd60b2dc1d0dd8e83f954c90559a874f810b8d794997f",
+      "negativeChecks": [
+        "Unreviewed customer-record write blocked",
+        "Missing data-handling reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "cases-comment",
+      "type": "AWS::Cases::RelatedItem",
+      "values": {
+        "DomainId": "11111111-2222-3333-4444-555555555555",
+        "CaseId": "22222222-3333-4444-5555-666666666666",
+        "Type": "Comment",
+        "Content": "{\"Comment\":{\"Body\":\"Synthetic review fixture only\",\"ContentType\":\"Text/Plain\"}}",
+        "cases_record_effects_reviewed": "true",
+        "cases_data_handling_reference": "SYNTHETIC-DATA-DECISION"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cases-expert-browser-SquP0D\\cases-comment.zip",
+      "sha256": "299c356463a085f84ca4d5e71e81632e325f94f7565f4ae4960924d61c024265",
+      "negativeChecks": [
+        "Unreviewed customer-record write blocked",
+        "Missing data-handling reference blocked",
+        "Unsupported native Contact withheld",
+        "Unsupported native File withheld",
+        "Unsupported native Sla withheld",
+        "Unsupported native ConnectCase withheld",
+        "Unsupported native Custom withheld"
+      ],
+      "allResourceAndProcedureFilesExact": true
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "offlineValidation": {
+    "results": [
+      {
+        "type": "AWS::Cases::Domain",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::Cases::Field",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::Cases::Layout",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::Cases::CaseRule",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::Cases::Template",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::Cases::Case",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::Cases::RelatedItem",
+        "version": "1.61.0",
+        "findings": 0
+      }
+    ],
+    "network": false,
+    "liveOperations": false
+  },
+  "focusedTests": 6,
+  "offeredContract": "Existing guided Domain recipe plus seven current single-resource native baselines, not complete relevant-option coverage. RelatedItem exports Comment only; the other five retained Type suggestions explicitly fail closed because current native Content cannot represent them. No broader API related-item client is implemented.",
+  "guidedDelta": "All four guided files and RAW template byte-identical to YYeLp0; only new RESOURCE-REVIEW.md and IMPLEMENTATION file-index delta. Old guided model/lint evidence reused, not repeated.",
+  "limits": [
+    "No customer records, cases, comments, attachments, domains or AWS resources created/queried/changed",
+    "No migration of existing cases/history/files, existing-domain adoption, Connect/Profiles permission initialization or complete workflow acceptance",
+    "No live region availability, quota, effective permissions, customer identity or production behavior verified",
+    "API FieldOptions/compound rule features and five non-Comment native Type options are not implemented by this form",
+    "Arbitrary expert semantic combinations require independent change-set/API/owner validation",
+    "Operational intent/reference is not independent ATO, product/APL, crypto or classification authorization"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_Cases.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cases-case.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-cases-relateditem.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-cases-relateditem-relateditemcontent.html",
+    "https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_GetCaseRuleResponse.html"
+  ],
+  "liveDeployment": false,
+  "remainingWork": [
+    "Implement and qualify Contact, File, Sla, ConnectCase and Custom RelatedItem content through a correct supported schema/workflow; current Comment-only fail-closed behavior does not complete these five offered choices."
+  ],
+  "rootAcceptance": {
+    "state": "QUALIFIED_BASELINES_WITH_EXPLICIT_REMAINING_OPTIONS",
+    "recordScriptExecutedOnce": true,
+    "script": "tools/record-aws-connect-cases-expert-dec15.mjs",
+    "entryClosed": false,
+    "remainingRelatedItemTypes": [
+      "Contact",
+      "File",
+      "Sla",
+      "ConnectCase",
+      "Custom"
+    ],
+    "reason": "Explicit refusal of unsupported choices is protective behavior, not implementation of those workflows."
+  }
+}

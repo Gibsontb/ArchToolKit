@@ -40,18 +40,27 @@ backup_attested() {
   return 1
 }
 backup_aws() {
-  local tid region arn account n
+  local tid region arn account n partition identity caller fips=false
   tid="$(wave_data "$1" cutover targetId)"
   [[ -n "$tid" ]] || { BK_WHY="the cutover reported no targetId"; return 1; }
   atk_need aws
   region="$(wave_region "$1")"
+  [[ -n "$region" ]] || { BK_WHY="the manifest has no explicit AWS region"; return 1; }
+  case "$region" in
+    us-gov-east-1|us-gov-west-1) partition=aws-us-gov; fips=true ;;
+    cn-*|us-iso*|us-gov-*) BK_WHY="unsupported exact AWS region/partition"; return 1 ;;
+    *) [[ "$region" =~ ^[a-z]{2}-[a-z]+(-[a-z]+)?-[0-9]+$ ]] || { BK_WHY="invalid explicit AWS region"; return 1; }; partition=aws ;;
+  esac
+  identity="$(AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_USE_FIPS_ENDPOINT="$fips" aws sts get-caller-identity --region "$region" --output json)" || { BK_WHY="aws sts get-caller-identity failed"; return 1; }
+  account="$(jq -r '.Account // empty' <<< "$identity")"; caller="$(jq -r '.Arn // empty' <<< "$identity")"
+  [[ "$account" =~ ^[0-9]{12}$ && "$caller" =~ ^arn:$partition:(iam|sts)::$account: ]] || { BK_WHY="AWS caller account/partition does not match the explicit region"; return 1; }
   if [[ "$tid" == arn:* ]]; then
     arn="$tid"
   else
-    account="$(aws sts get-caller-identity --query Account --output text)" || { BK_WHY="aws sts get-caller-identity failed"; return 1; }
-    arn="arn:\${AWS_PARTITION:-aws}:ec2:\${region:-\${AWS_REGION:-}}:$account:instance/$tid"
+    arn="arn:$partition:ec2:$region:$account:instance/$tid"
   fi
-  n="$(aws backup list-recovery-points-by-resource --resource-arn "$arn" \${region:+--region "$region"} --query "length(RecoveryPoints[?Status=='COMPLETED'])" --output text)" || { BK_WHY="aws backup list-recovery-points-by-resource failed"; return 1; }
+  [[ "$arn" =~ ^arn:$partition:ec2:$region:$account:instance/i-([0-9a-f]{8}|[0-9a-f]{17})$ ]] || { BK_WHY="target instance ARN account/partition/region mismatch"; return 1; }
+  n="$(AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_USE_FIPS_ENDPOINT="$fips" aws backup list-recovery-points-by-resource --resource-arn "$arn" --region "$region" --query "length(RecoveryPoints[?Status=='COMPLETED'])" --output text)" || { BK_WHY="aws backup list-recovery-points-by-resource failed"; return 1; }
   if [[ ! "$n" =~ ^[0-9]+$ ]] || (( n == 0 )); then BK_WHY="no COMPLETED recovery point for $arn"; return 1; fi
   BK_WHY="$n completed recovery point(s)"
 }

@@ -25,7 +25,7 @@
  * (`<plan>/<platform>/<env>/<stack>.tfstate`).
  */
 
-import { info, warning,              } from '../../../core/findings.js';
+import { error,info, warning,              } from '../../../core/findings.js';
                                                    
 import { AWS_DB_INSTANCE_CLASS_GROUPS, AWS_INSTANCE_TYPE_GROUPS, AZURE_VM_SIZE_GROUPS, GCP_MACHINE_TYPE_GROUPS } from '../../../kit/sizes-data.js';
 import { writeSettings } from '../../../kit/settings-file.js';
@@ -36,7 +36,8 @@ import { buildStack } from '../../../terraform/stack.js';
 
 import { PLATFORM_LABELS, PLATFORM_VALUES, slugName } from '../options.js';
                                                                                  
-import { stackEnvelope,                                     } from '../generate/terraform.js';
+import { stackEnvelope,withPlanBlueprints,                                     } from '../generate/terraform.js';
+import{GOV_BLUEPRINT_PREFIX,GOV_BINDING_INPUT,parseGovTerraformBinding,                        }from'../../../terraform/aws-gov-binding.js';
 
 // ---------------------------------------------------------------------------
 // Public types
@@ -61,6 +62,7 @@ import { stackEnvelope,                                     } from '../generate/
  * belongs to, and the name its state key carries.
  */
                               
+                                                      
                               
                     
                                                                            
@@ -403,7 +405,7 @@ export function environmentStacks(
     const stack = stacks.perPlatform[platform];
     if (!stack) continue;
     let perPlatform = options;
-    if (shared && design && platform !== 'vmware' && envs.some(isNonprod)) {
+    if (shared && design && platform !== 'vmware' && envs.some(isNonprod)&&!stack.items.some(i=>i.blueprintId.startsWith(GOV_BLUEPRINT_PREFIX))) {
       const pd = design.platforms.find((p) => p.platform === platform);
       // The user's non-production network (their name for it), unless one is named here.
       const own = pd?.networks.find((n) => n.env === 'nonprod' && !n.existingId)?.name;
@@ -413,7 +415,9 @@ export function environmentStacks(
       }
       perPlatform = { ...options, nonprodNetwork: net };
     }
-    for (const env of envs) out.push(environmentStack(stack, env, perPlatform, findings));
+    if(stack.items.some(i=>i.blueprintId.startsWith(GOV_BLUEPRINT_PREFIX))){
+      for(const env of envs){if(env!=='prod'){findings.push(error('plan.build.gov-environment-unqualified',`GovCloud ${env}: scaled/renamed environment copies are not covered by the exact reviewed existing-source migration profile. Only the unchanged reviewed prod design is emitted.`,{path:`apps/aws/${env}`}));continue;}out.push({...stack,env,folder:`${stack.platform}/${env}`,stackName:`${stack.stackName} (${env})`});}
+    }else for (const env of envs) out.push(environmentStack(stack, env, perPlatform, findings));
   }
   return { stacks: out, findings: dedupe(findings) };
 }
@@ -430,15 +434,16 @@ function dedupe(findings                    )            {
 
 /** What the pipeline deploys for the environment stacks. */
 export function environmentDeployStacks(stacks                             )                {
-  return stacks.map((s) => ({ platform: s.platform, env: s.env, dir: `apps/${s.folder}`, name: 'apps', backend: s.backend ?? 'local' }));
+  return stacks.map((s) => ({ platform: s.platform, env: s.env, dir: `apps/${s.folder}`, name: 'apps', backend: s.backend ?? 'local',...govDeployBinding(s) }));
 }
+function govDeployBinding(s              )                                             {const values=s.items.filter(i=>i.blueprintId.startsWith(GOV_BLUEPRINT_PREFIX)).map(i=>i.values[GOV_BINDING_INPUT]);if(!values.length)return{};if(values.length!==s.items.length||new Set(values).size!==1)throw Error('GovCloud deployment items have inconsistent provider bindings.');return{awsGovProviderBinding:parseGovTerraformBinding(values[0])};}
 
 /** What the pipeline deploys for the estate stacks (`terraform/<p>/` as prod, `terraform/<p>-dr/` as dr). */
 export function estateDeployStacks(stacks            , name = 'estate')                {
   const out                = [];
   for (const platform of PLATFORM_VALUES) {
     const s = stacks.perPlatform[platform];
-    if (s) out.push({ platform, env: 'prod', dir: `terraform/${s.folder}`, name, backend: s.backend ?? 'local' });
+    if (s) out.push({ platform, env: 'prod', dir: `terraform/${s.folder}`, name, backend: s.backend ?? 'local',...govDeployBinding(s) });
     const d = stacks.dr[platform];
     if (d) out.push({ platform, env: 'dr', dir: `terraform/${d.folder}`, name: `${name}-dr`, backend: d.backend ?? 'local' });
   }
@@ -475,7 +480,7 @@ export function environmentFiles(
   plan      ,
   stacks                             ,
   options                    ,
-  lookup                  = findTerraformBlueprint,
+  lookup                  = withPlanBlueprints(findTerraformBlueprint),
 )                                                         {
   const files                         = {};
   const findings            = [];

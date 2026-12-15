@@ -1,3 +1,4 @@
+import{mountAwsMigrationBoundary}from'./aws-migration-boundary.js';
 /**
  * Constraints (`#constraints`, also `#requirements`) on Application
  * Migration: base Screen 5's cards (addendum A.1.2) — Platforms (allowed
@@ -319,6 +320,8 @@ export function mount(root             , ctx             )       {
       el('p', { class: 'small muted', text: `Tier by criticality: ${CRITICALITY_OPTIONS.map((c) => `${c.label} → ${BACKUP_TIER_BY_CRITICALITY[c.value               ]}`).join(' · ')}.` }),
       drRow));
   });
+
+  mountAwsMigrationBoundary(root,ctx);
 
   append(root,
     card('Connectivity and identity',

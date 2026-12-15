@@ -40,11 +40,82 @@
         ]
       },
       "access-analyzer": {
-        "disposition": "alias",
-        "aliasOf": "taxonomy:iamaccessanalyzer",
-        "rationale": "Guided/Terraform setup shares taxonomy:iamaccessanalyzer, but this entry also exposes two native and one Ansible form; those additional interfaces remain explicitly unqualified.",
-        "remainingWork": [
-          "Qualify this entry's additional native AWS::AccessAnalyzer::Analyzer and ArchiveRule forms and community.aws.accessanalyzer_validate_policy_info Ansible module beyond the shared taxonomy Terraform/guided surface. Canonical setup reuse alone does not cover these extra offered forms."
+        "disposition": "workflow",
+        "rationale": "Shares the exact canonical qualified Terraform/guided forms and independently qualifies its additional two native and one Ansible offered interface. This is a finite local resource/policy-validation contract, not a live security or authorization claim.",
+        "remainingWork": [],
+        "reviewedWiring": "5b20353a1fae31646cadee3473f9518e87340e78a514a871b317cca9a02ec4f3",
+        "variantCoverage": "Complete current offered Terraform/guided plus two native resources and one Ansible validation-only module per docs/aws-access-analyzer-extra-dec15.json. Retains exact canonical qualification; no actual Ansible CLI/live deployment or arbitrary semantic combination claim.",
+        "variants": [
+          {
+            "id": "current-guided-workflow",
+            "builders": [
+              "aws_service_access_analyzer"
+            ],
+            "evidence": {
+              "requirements": "Current three guided sources/guides define owned declared-region retention; four-type account/org external/unused access review; persistent/scratch Lustre with explicit capacity/throughput/key/network/client prerequisites. Full current row assertions prevent omission of expert or native paths. These are newly proposed canonical reviews where no prior service review existed, not invented prior closure.",
+              "implementation": "aws-rbin-service.ts/aws-rbin-files.ts; established aws-access-analyzer-service.ts delegates internally to aws-accessanalyzer-service.ts; aws-fsx-lustre-service.ts with shared strict FSx inputs/key helper. All12 original guided ZIPs match every current builder file. No new duplicate guided route was introduced.",
+              "input-validation": "Existing guided tests and recorded bounded SDK/plan checks are reused only for unchanged code: Rbin historical SDK/model checks and12 mocked plans; AccessAnalyzer84 SDK DOUBLE cases OPMLTo and12 mocked plans k4ocrR, explicitly not real botocore/live findings; FSx family12 strict/hidden-field/key checks. Current new helper adds four focused controls/retention/intent/native tests, not an old matrix rerun. December15 actual unchanged exported program model conformance: .work/tmp/accessanalyzer-sdk-model-L5rBXO/report.json, four actual retained export configs,12 finite valid account/org-management/org-delegate preflight/check/findings cases,59 real botocore1.44.12 Stubber calls/9 distinct APIs, all stubs consumed, dummy credentials and sockets/DNS blocked. Old84 negative doubles were not replayed and are not relabeled modeled SDK tests.",
+              "code-export": "P4aLcz compares six old Rbin plu3DJ ZIPs, four AccessAnalyzer HVJBjM ZIPs and two Lustre OOUVos ZIPs to every current file; complete file SHA256 recorded. IMPLEMENTATION nonindex body is exact; shared index-only delta is explicit. Historical manifests are not relabeled as new placement verification.",
+              "provider-validation": "P4aLcz matches ALL Terraform files in each guided package to an actual complete prior validated package: Rbin QgB360, AccessAnalyzer ljeZ9X, Lustre mByz6B. Each prior validation valid/zero diagnostics. Exact unchanged complete-module reuse, not new provider runs or substituted validation of Python/CQL/client mounts. December15 actual unchanged exported program model conformance: .work/tmp/accessanalyzer-sdk-model-L5rBXO/report.json, four actual retained export configs,12 finite valid account/org-management/org-delegate preflight/check/findings cases,59 real botocore1.44.12 Stubber calls/9 distinct APIs, all stubs consumed, dummy credentials and sockets/DNS blocked. Old84 negative doubles were not replayed and are not relabeled modeled SDK tests.",
+              "browser-flow": "Retained genuine guided setup/download/invalidation proofs remain source-exact: six Rbin plu3DJ, four AccessAnalyzer HVJBjM and two Lustre OOUVos. New expert actual GUI proof csjZVU is separate and does not pretend another guided run.",
+              "procedures": "Guided retention covers owner/account/locked regional scope, retained charges, independent deletion/restore and delayed unlock. Analyzer covers exact owner/org/SLR/trusted access, aggregate findings only, scan limits and separate owner remediation. Lustre covers supported client/ports/mount, persistent backup versus reproducible scratch, keys/network/capacity and independent data/restore acceptance. Source exactness preserves their actual limits.",
+              "cost-inputs": "Retention charges use actual retained snapshots/AMIs/storage/restore operations; analyzer unused/internal scope fees and duplicate regional/global coverage require actual pricing; Lustre uses capacity/storage class/throughput/backups/metadata/cache/repository/network/client operations. No fixed bill, VM-capacity proxy, automatic rightsizing or forced migration savings.",
+              "data-boundary": "All evidence is synthetic/local export, modeled or doubled metadata and offline schema validation. No real rule, lock, deletion, restore, findings read, archive suppression, role/policy change, file system, client mount or data transfer occurred. Neither source metadata flags nor endpoints grant civilian/DoD/State classification, approved product/architecture, crypto-module/mode or ATO evidence. Existing operator/receiving/retention decisions remain prerequisites."
+            }
+          },
+          {
+            "id": "expert-terraform-resource-forms",
+            "resources": [
+              "res_aws_accessanalyzer_analyzer",
+              "res_aws_accessanalyzer_archive_rule"
+            ],
+            "evidence": {
+              "requirements": "Primary Recycle Bin CreateRule/RetentionPeriod/UnlockDelay and native schema, AccessAnalyzer CreateAnalyzer/CreateArchiveRule, FSx storage and LustreLogConfiguration verified. Retention volume1–7, unlock7–30, scope/exclusion and raw/provider capability differences explicitly represented.",
+              "implementation": "New aws-infra-retention-contracts.ts and aws-infra-retention-native.ts with narrow raw/factory hooks, no metadata regeneration or serializer change. Existing guided builders untouched.",
+              "input-validation": "Four focused tests pass; raw/native retention scope and lock/reference review, literal date-unit ranges, incompatible tag/exclusion scope, analyzer/archive effects and Lustre recovery decisions enforced. Genuine references remain owner/provider-reviewed rather than evaluated locally.",
+              "code-export": "Five actual fresh1129 GUI downloads csjZVU match current source resource/native artifact and RESOURCE-REVIEW.md; exact actual ZIP hashes recorded. Existing current regional placement is checked independently.",
+              "provider-validation": "csjZVU:all four actual raw ZIP roots cached Terraform1.17.2/AWS6.74 valid with zero diagnostics; one actual native Rbin template cfn-lint1.61 clean. Additional bounded source EBS_VOLUME capability module validates against actual6.74 before adding its exact suggestion, report aws-next-infra-three-dec15/rbin-volume-capability/report.json. No live capability or regional availability inferred.",
+              "browser-flow": "Actual canonical service/resource selection, explicit controls, generate/download/source comparison, seven negative intent/scope/lock/backup checks and exact Lustre enums pass. Zero pageerrors/external requests. No approval checkbox is described as independent authorization.",
+              "procedures": "Each expert archive includes resource-specific RESOURCE-REVIEW.md covering retention/lock/restore; analyzer paid/trust/suppression/finding limits; Lustre durability/backup/repository/network/client/throughput choices. Arbitrary nested fields require owner/API/provider plan review; local validation does not qualify every semantic combination.",
+              "cost-inputs": "Guides enumerate retained storage/restore, analyzer paid scope, and Lustre storage/throughput/metadata/cache/backups/repositories/transfer/operations. Current vendor rates and actual workload observations remain owner inputs; no live prices or savings assumptions added.",
+              "data-boundary": "Synthetic values only; no AWS plan/apply, credentials or operational traffic. Source/target metadata, logs, state and reports require approved handling. No client cryptographic/FIPS, product/architecture/APL, government authorization or production readiness claim."
+            }
+          },
+          {
+            "id": "extra-native-analyzer-and-archive-rule",
+            "resources": [
+              "AWS::AccessAnalyzer::Analyzer",
+              "AWS::AccessAnalyzer::ArchiveRule"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-access-analyzer-extra-dec15.json explicitly supplements the canonical three Terraform/guided forms with two native AccessAnalyzer resource forms and one policy-validation Ansible module; exact current offered interface IDs are asserted.",
+              "implementation": "Current native resource wrapper guards automatic archive suppression; scoped Ansible contract preserves the established validation-only module, exact policy type, duplicate-key checks and quoted IAM Version/date strings. All pre-wrapper resource bytes match current factory output.",
+              "input-validation": "Recorded29 focused tests; actual browser guards reject unreviewed archive effects and duplicate IAM JSON keys. Current native filter/policy semantics remain owner reviewed; no IAM remediation implied.",
+              "code-export": "Actual native ZIPs LL3w6Z and corrected Ansible ZIP WKDAxd: exact hashes in docs/aws-access-analyzer-extra-dec15.json. Current templates, YAML, requirements and procedures reconciled to source.",
+              "provider-validation": "Two exact actual native templates pass cfn-lint1.61 with zero findings; actual Ansible YAML and arguments validate against official community.aws11.1 module data. No actual Ansible CLI run is claimed. Canonical qualified Terraform/model evidence is retained unchanged.",
+              "browser-flow": "Actual selector→input guards→download covers both native forms and corrected Ansible policy module; exact resource bytes retained with explicit shared wrapper/guide additions.",
+              "procedures": "Resource-specific guides distinguish analyzer/account/org scope, automatic archive suppression and policy syntax validation from effective access findings/remediation. Exported Ansible program is owner run with collection prerequisites; no live effect is inferred.",
+              "cost-inputs": "Canonical analyzer paid-scope/duplicate-region costs remain retained. Policy validation/native resource exports do not supply a bill, optimization savings or owner deployment approval.",
+              "data-boundary": "Synthetic/local-only export and offline schema/YAML checks; no AWS operation, policy deployment or effective authorization validation. Archive intent is not ATO. Metadata, policy documents, logs/state and reports need approved handling; no live Ansible claim."
+            }
+          },
+          {
+            "id": "extra-ansible-policy-validation",
+            "builders": [
+              "mod_community_aws_accessanalyzer_validate_policy_info"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-access-analyzer-extra-dec15.json explicitly supplements the canonical three Terraform/guided forms with two native AccessAnalyzer resource forms and one policy-validation Ansible module; exact current offered interface IDs are asserted.",
+              "implementation": "Current native resource wrapper guards automatic archive suppression; scoped Ansible contract preserves the established validation-only module, exact policy type, duplicate-key checks and quoted IAM Version/date strings. All pre-wrapper resource bytes match current factory output.",
+              "input-validation": "Recorded29 focused tests; actual browser guards reject unreviewed archive effects and duplicate IAM JSON keys. Current native filter/policy semantics remain owner reviewed; no IAM remediation implied.",
+              "code-export": "Actual native ZIPs LL3w6Z and corrected Ansible ZIP WKDAxd: exact hashes in docs/aws-access-analyzer-extra-dec15.json. Current templates, YAML, requirements and procedures reconciled to source.",
+              "provider-validation": "Two exact actual native templates pass cfn-lint1.61 with zero findings; actual Ansible YAML and arguments validate against official community.aws11.1 module data. No actual Ansible CLI run is claimed. Canonical qualified Terraform/model evidence is retained unchanged.",
+              "browser-flow": "Actual selector→input guards→download covers both native forms and corrected Ansible policy module; exact resource bytes retained with explicit shared wrapper/guide additions.",
+              "procedures": "Resource-specific guides distinguish analyzer/account/org scope, automatic archive suppression and policy syntax validation from effective access findings/remediation. Exported Ansible program is owner run with collection prerequisites; no live effect is inferred.",
+              "cost-inputs": "Canonical analyzer paid-scope/duplicate-region costs remain retained. Policy validation/native resource exports do not supply a bill, optimization savings or owner deployment approval.",
+              "data-boundary": "Synthetic/local-only export and offline schema/YAML checks; no AWS operation, policy deployment or effective authorization validation. Archive intent is not ATO. Metadata, policy documents, logs/state and reports need approved handling; no live Ansible claim."
+            }
+          }
         ]
       },
       "alexa-for-business": {
@@ -2718,9 +2789,9 @@
       },
       "amazon-elastic-block-store": {
         "disposition": "workflow",
-        "variantCoverage": "",
+        "variantCoverage": "December15 finite complete current offered surface: all15 Terraform builders enumerated in docs/aws-ebs-offered-contract-dec15.json; no native or Ansible forms. Twelve actual raw ZIPs for11resources plus protectedURLvar and three actualpattern packages validate against cached AWS6.74;24 unchanged guided archive files source-exact. Explicit known credentialURL SaveSettings sanitization, loaded estate readiness, missing/empty failclosed and scoped package/project source-revision guards qualified. Arbitrary owner input semantics and live operational acceptance remain separate.",
         "reviewedWiring": "aaa5bb65fe6b7801fe31aa22d9d34dc830eabfe402901a6621661625d749d1c0",
-        "rationale": "Regional empty encrypted gp3 creation and restoration from one completed owned Standard-tier regional snapshot, with optional same-AZ attachment, are locally qualified. Full snapshot creation/copy/archive/cross-account/resize/io2/otherdisk/Outposts/MultiAttach/operational/migration/live variants remain open.",
+        "rationale": "Finite complete currently offered EBS software seams locally qualified: guided volume/restore, eleven expert resources and SAP/estate/migration-compute patterns with explicit procedures and boundaries. No whole-product, SAP certification, source-copy, live migration, effective permissions, authorization or recovery claim.",
         "variants": [
           {
             "id": "regional-gp3-default-and-maximum-empty-volume-optional-attachment-four-regions",
@@ -2748,6 +2819,78 @@
               "procedures": "Guide requires source age, application-consistent capture, owner/boundary authorization, key access and recovery point review. Cross-region/cross-account/archive/Outposts preparation remains separate. Never format restored data; use an isolated read-only recovery procedure, handle duplicate filesystem/LVM identifiers, independently initialize and expand guest filesystems as needed, preserve source/backup until acceptance. No root-device replacement, traffic cutover or automatic source cleanup.",
               "cost-inputs": "Snapshot storage, restore initialization, target gp3 capacity/performance, attachment instance and transfer require actual rates/usage; no snapshot size to application consistency or guaranteed savings inference. No TCO import/rate/estate quantity change.",
               "data-boundary": "Only synthetic local snapshot metadata, browser ZIPs and mock/provider checks. No actual AWS identity, snapshots, keys, data, volumes, attachment, formatting, initialization, source mutation or live deployment. Full variantCoverage remains empty/open."
+            }
+          },
+          {
+            "id": "expert-ebs-eleven-resource-forms",
+            "resources": [
+              "aws_ebs_default_kms_key",
+              "aws_ebs_encryption_by_default",
+              "aws_ebs_fast_snapshot_restore",
+              "aws_ebs_snapshot",
+              "aws_ebs_snapshot_block_public_access",
+              "aws_ebs_snapshot_copy",
+              "aws_ebs_snapshot_import",
+              "aws_ebs_volume",
+              "aws_ebs_volume_copy",
+              "aws_snapshot_create_volume_permission",
+              "aws_volume_attachment"
+            ],
+            "evidence": {
+              "requirements": "Exact11 exposed raw resources; primary EBS encryption/default-key/public-access, attachment, fastrestore, sharing, snapshot/copy/import/archive docs recorded in docs/aws-ebs-expert-contract-dec15.json. No invented SnapshotLock or data-transfer capability.",
+              "implementation": "Resource-specific aws-ebs-expert-contracts.ts and exact rawhelper delegation; import URL preserves publicliteral/reference path, known credential-query/userinfo literal blocked; simpleURLvar sensitive/noDefault postpass. Existing fields/dropdownflow preserved.",
+              "input-validation": "Six scoped EBS tests plus one pattern procedure/readiness integration group; accountsettings/attachment/sharing/FSR/archive/MultiAttach effects explicit; credentialURL errors noecho. ActualGUI9negativebranches pass.",
+              "code-export": "12 actual downloaded archives (11types plus protectedURLvar), exact source resource/procedure bytes in 4dSDfC/mmyvAx reports and AOPwdP baseline.",
+              "provider-validation": "All12 exact downloaded modules Terraform/AWS6.74 cached init/validate success with zero diagnostics; no plan/apply or provider download.",
+              "browser-flow": "Fresh actual AddService selections, actual values/negativebranches/ZIPs, correct region/links and zero pageerrors/external requests. NormalSaveSettings drops only known credential-bearing importURL while publicURL/ref survive and editing values are unchanged in XgoTOJ.",
+              "procedures": "RESOURCE-REVIEW.md identifies actual owner/Region/AZ, consistency/KMS, state/plan review, live verification and independent recovery/cost/authorization limits per resource; no local AWS operation.",
+              "cost-inputs": "Explicit source/destination capacity/performance, snapshot/archive/restore/FSR-by-snapshot/AZ/transfer/KMS/instance/overlap/operations drivers require actual rates and owner usage. No invented price or guaranteed savings.",
+              "data-boundary": "Recorded intent is not independently verified IAM/KMS, data-owner/APL/ATO/classification approval or live acceptance. No source payload, credentials or cloud action; protected variable/state boundary remains owner-reviewed."
+            }
+          },
+          {
+            "id": "offered-pattern-aws_app_sap_certified",
+            "blueprint": "aws_app_sap_certified",
+            "evidence": {
+              "requirements": "Finite EC2/SAP-layout infrastructure only; owner must verify current SAP hardware/OS/release certification. No SAP installer or data migration.",
+              "implementation": "Existing builder/resource HCL preserved; PATTERN-PROCEDURE.md added and misleading AWS estate header/public description corrected. Estate readiness uses existing persisted load, public API emits nofiles/error for missing/empty scope; only AddService estate exports/project ZIPs have before/after savedrevision check.",
+              "input-validation": "Focused procedure/readiness tests pass; empty/no-source scope fails closed and stale cross-tab source/review boundaries block normal estate package/project downloads. Existing main-core immutable identity and MGN source guard evidence retained.",
+              "code-export": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json: actual normal GUI package, all current builder files source-exact including pattern procedure.",
+              "provider-validation": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json: exact downloaded module cached AWS6.74 validates with zero diagnostics; no plan/apply.",
+              "browser-flow": ".work/tmp/ebs-pattern-browser-GmFOKG/report.json: actual fresh form/default representative generation/download and exact source file comparison; no hidden plan writes.",
+              "procedures": "PATTERN-PROCEDURE.md distinguishes infrastructure/layout from application/data migration, existing Application Migration/MGN workflow, target adoption, source preservation, guest filesystem/backup and owner acceptance. No SAP certification or source copying inferred from AMI/labels.",
+              "cost-inputs": "Actual instance/image/licence, block capacity/performance, snapshot/backup, transfer/keys/logs, retained source overlap and operational rates remain explicit owner inputs; no migration savings inferred.",
+              "data-boundary": "Local synthetic source/target fixtures and cached schema validation only. No SAP install, source copy, database/file read/write, MGN job, live AWS deployment, crypto/ATO or operational acceptance."
+            }
+          },
+          {
+            "id": "offered-pattern-aws_mig_compute",
+            "blueprint": "aws_mig_compute",
+            "evidence": {
+              "requirements": "Rebuild creates target capacity; replicate is adopted only through separately reviewed exact cutover mapping. SourceResourceKey/identity and RDM support remain explicit.",
+              "implementation": "Existing builder/resource HCL preserved; PATTERN-PROCEDURE.md added and misleading AWS estate header/public description corrected. Estate readiness uses existing persisted load, public API emits nofiles/error for missing/empty scope; only AddService estate exports/project ZIPs have before/after savedrevision check.",
+              "input-validation": "Focused procedure/readiness tests pass; empty/no-source scope fails closed and stale cross-tab source/review boundaries block normal estate package/project downloads. Existing main-core immutable identity and MGN source guard evidence retained.",
+              "code-export": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json: actual normal GUI package, all current builder files source-exact including pattern procedure.",
+              "provider-validation": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json: exact downloaded module cached AWS6.74 validates with zero diagnostics; no plan/apply.",
+              "browser-flow": ".work/tmp/ebs-pattern-browser-5DsA9C/report.json: actual fresh form/default representative generation/download and exact source file comparison; no hidden plan writes.",
+              "procedures": "PATTERN-PROCEDURE.md distinguishes infrastructure/layout from application/data migration, existing Application Migration/MGN workflow, target adoption, source preservation, guest filesystem/backup and owner acceptance. No SAP certification or source copying inferred from AMI/labels.",
+              "cost-inputs": "Actual instance/image/licence, block capacity/performance, snapshot/backup, transfer/keys/logs, retained source overlap and operational rates remain explicit owner inputs; no migration savings inferred.",
+              "data-boundary": "Local synthetic source/target fixtures and cached schema validation only. No SAP install, source copy, database/file read/write, MGN job, live AWS deployment, crypto/ATO or operational acceptance."
+            }
+          },
+          {
+            "id": "offered-pattern-aws_estate_rehost",
+            "blueprint": "aws_estate_rehost",
+            "evidence": {
+              "requirements": "Finite legacy estate target/rebuild skeleton from existing inventory; generic images/emptydisks, no MGN launch/adoption or copied-data claim.",
+              "implementation": "Existing builder/resource HCL preserved; PATTERN-PROCEDURE.md added and misleading AWS estate header/public description corrected. Estate readiness uses existing persisted load, public API emits nofiles/error for missing/empty scope; only AddService estate exports/project ZIPs have before/after savedrevision check.",
+              "input-validation": "Focused procedure/readiness tests pass; empty/no-source scope fails closed and stale cross-tab source/review boundaries block normal estate package/project downloads. Existing main-core immutable identity and MGN source guard evidence retained.",
+              "code-export": ".work/tmp/ebs-pattern-browser-XgoTOJ/report.json: actual normal GUI package, all current builder files source-exact including pattern procedure.",
+              "provider-validation": ".work/tmp/ebs-pattern-browser-XgoTOJ/report.json: exact downloaded module cached AWS6.74 validates with zero diagnostics; no plan/apply.",
+              "browser-flow": "XgoTOJ: actual RVTools file input then new AddService entry emits2VM targets, sourceexact CSV/HCL, cross-tab import blocks old package/project0downloads, committedForget then freshentry no0targettemplate.",
+              "procedures": "PATTERN-PROCEDURE.md distinguishes infrastructure/layout from application/data migration, existing Application Migration/MGN workflow, target adoption, source preservation, guest filesystem/backup and owner acceptance. No SAP certification or source copying inferred from AMI/labels.",
+              "cost-inputs": "Actual instance/image/licence, block capacity/performance, snapshot/backup, transfer/keys/logs, retained source overlap and operational rates remain explicit owner inputs; no migration savings inferred.",
+              "data-boundary": "Local synthetic source/target fixtures and cached schema validation only. No SAP install, source copy, database/file read/write, MGN job, live AWS deployment, crypto/ATO or operational acceptance."
             }
           }
         ]
@@ -4750,8 +4893,8 @@
       "amazonconnectcases": {
         "disposition": "workflow",
         "reviewedWiring": "fa758ff38165fc370b28ff95acff69a9aad68c5db7ee340e9e53b6ff6533f00f",
-        "variantCoverage": "",
-        "rationale": "Guided new-domain/existing-instance subset and native routing locally qualified. Existing-domain adoption, case/history/attachment migration, other templates/fields/layouts/rules and live acceptance remain open.",
+        "variantCoverage": "December15 qualified native authoring baseline and retained Domain guided recipe/RAW per docs/aws-connect-cases-expert-dec15.json. Seven actual GUI ZIPs/source-exact procedures and offline lint; unchanged guided files retain prior modeled SDK proof. This is incomplete option coverage: RelatedItem Comment only is implemented; Contact/File/Sla/ConnectCase/Custom remain explicit unfinished work. No whole API/service, history migration, live customer behavior or authorization completion claim.",
+        "rationale": "Current Domain setup and seven native authoring baselines are locally qualified within explicit bounds, with five offered RelatedItem Type choices still unimplemented. Records/configuration writes require owner-controlled effects/handling review; fail-closed options are not completed workflows.",
         "variants": [
           {
             "id": "new-cases-domain-existing-connect-instance-and-native-routing",
@@ -4766,7 +4909,33 @@
               "cost-inputs": "Real regional usage, licenses, storage/retention and support rates required. No calculated savings or live pricing qualification; separate TCO module preserved.",
               "data-boundary": "Synthetic local GUI exports and offline SDK/lint only. No AWS credentials, customer records, recordings, API operations, IAM changes, deployments or migrations. Full service variants remain open."
             }
+          },
+          {
+            "id": "current-seven-native-resource-authoring-baseline",
+            "resources": [
+              "AWS::Cases::Case",
+              "AWS::Cases::CaseRule",
+              "AWS::Cases::Domain",
+              "AWS::Cases::Field",
+              "AWS::Cases::Layout",
+              "AWS::Cases::RelatedItem",
+              "AWS::Cases::Template"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-connect-cases-expert-dec15.json enumerates exact existing seven native forms plus retained optional Domain guided recipe. Current RelatedItem Content supports Comment; five retained Type suggestions are explicitly withheld, not advertised as implemented API clients.",
+              "implementation": "New aws-cases-expert.ts resource-specific procedures and narrow factory delegation preserve Domain guided wrapper/lazy schema controls. Record-write handling references/intent, active template intent, unique bounded JSON and top-level rule union validation are explicit; current registry fields remain intact.",
+              "input-validation": "Six focused new+existing tests pass. Actual Cases GUI tests record-write intent/reference, active-template effects, duplicate JSON and ambiguous rule branches; all five unsupported non-Comment Type suggestions retain identity and fail closed.",
+              "code-export": "Seven actual current Build1142 native ZIP downloads SquP0D match every current template and resource procedure byte; hashes recorded. Current source artifacts kbC755. Retained guided/RAW Domain YYeLp0 files exactly match W5qs0c; only guide/file-index additions are new.",
+              "provider-validation": "All seven exact downloaded templates pass cached cfn-lint1.61 with zero findings and sockets/DNS blocked. Existing guided18 actual botocore contracts and prior Domain lint remain source-exact unchanged evidence, not new SDK/live runs.",
+              "browser-flow": "SquP0D actual service/resource selection, conditional inputs, negative guards, generation and ZIP export passed for seven native forms with zero page errors/external requests. No state seeding or deployed resources.",
+              "procedures": "RESOURCE-REVIEW distinguishes case/related-item record writes/replacements, template/required-field/rule effects, ordered rule semantics, field options/attributes, layout attachment and Domain prerequisites; owner change-set, independent permissions/data boundaries and behavioral/recovery acceptance remain required.",
+              "cost-inputs": "Actual regional usage, licenses, operations, customer storage/retention, logs and support rates are owner inputs; no quoted bill, migration savings or VM-based proxy calculation. Separate TCO module unchanged.",
+              "data-boundary": "All fixtures synthetic; no AWS call, case/customer/comment/file/history read/write, deployment or migration. Operational intent and references never independently verify classification, product/APL, cryptographic mode or ATO. Five wider related-item API types remain explicitly unimplemented by this CFN form."
+            }
           }
+        ],
+        "remainingWork": [
+          "Implement and qualify the five currently offered AWS::Cases::RelatedItem Type choices Contact, File, Sla, ConnectCase and Custom using their correct supported content schema or an explicitly integrated supported workflow. Current published/shipped native Content exposes Comment only; retain actionable fail-closed behavior until a correct implementation exists. Do not close the entry by hiding these choices or equating wider API documentation with implemented code."
         ]
       },
       "amazon-connect-contact-lens": {

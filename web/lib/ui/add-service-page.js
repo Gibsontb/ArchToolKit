@@ -1,3 +1,5 @@
+import{currentEstate}from'../kit/estate-store.js';
+import{withEstateInventoryReadiness,assertEstateInventoryRevision}from'./estate-inventory-readiness.js';
 import {awsCloudFormationBuild} from '../cloud/aws-cloudformation-builds.js';
 import {withAwsServiceEligibility} from '../cloud/aws-service-eligibility.js';
 import {awsServiceDelivery} from '../cloud/aws-service-delivery.js';
@@ -37,7 +39,7 @@ export function mountAddServicePage(root            )      {
   const details=el('div'),generator=el('div'),implementation=el('div');
   let initialPlacement=true;
   const projectRows=el('div',{class:'stack'});
-                                                                                                                                                                                
+                                                                                                                                                                                                                
   let lastBuild                ;
   let generation=0;
   let requestedSetup                                                                                  ;
@@ -48,22 +50,22 @@ export function mountAddServicePage(root            )      {
     const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:lastBuild.placementRegion,account:placement.account,placementReference:placement.reference,...(accountBinding?{accountBinding}:{}),...(lastBuild.regionBinding?{regionBinding:lastBuild.regionBinding,regionReference:lastBuild.regionReference}:{}),files:Object.keys(lastBuild.files)};
     const files={...lastBuild.files,'service-deployment.json':JSON.stringify(manifest,null,2)};
     const filename=(platform.value+'-'+chosen.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'-deployment.zip';
-    void zip(files,new Date()).then(bytes=>downloadFile(filename,bytes,'application/zip'));
+    if(lastBuild.estateInventoryRevision){const captured=lastBuild;void(async()=>{await assertEstateInventoryRevision(captured.estateInventoryRevision );if(lastBuild!==captured)return;const bytes=await zip(files,new Date());await assertEstateInventoryRevision(captured.estateInventoryRevision );if(lastBuild===captured)downloadFile(filename,bytes,'application/zip');})().catch(cause=>{if(lastBuild!==captured)return;invalidate();replace(implementation,card('Inventory review required',el('p',{text:cause instanceof Error?cause.message:String(cause)})));});}else void zip(files,new Date()).then(bytes=>downloadFile(filename,bytes,'application/zip'));
   }}});
-  const project                                                                                                                                                                                                                                                                                                                 =[];
+  const project                                                                                                                                                                                                                                                                                                                                                 =[];
   let sequence=0;
   const projectData=()=>({kind:'archtoolkit.service-project',version:1,services:project.map(({files,...item})=>({...item,files:Object.keys(files)}))});
   const archive=el('button',{class:'btn btn-primary',text:'Download service project',attrs:{type:'button',disabled:true},on:{click:()=>{
     const files                      ={'service-project.json':JSON.stringify(projectData(),null,2),'README.md':'# Service project\n\nEach numbered service directory contains its own workflow. Review its account, environment, region, IMPLEMENTATION.md and service-specific setup before running anything. Follow the procedure declared there: Terraform, Ansible or SDK/command-line packages have different execution steps. Resource deployments retain separate state boundaries; resolve shared resources and dependencies before deployment. Exporting this project executes none of its workflows.\n'};
     for(const item of project)for(const [name,body] of Object.entries(item.files))files[item.id+'-'+item.platform+'/'+name]=body;
-    void zip(files,new Date()).then(bytes=>downloadFile('service-project.zip',bytes,'application/zip'));
+    const revisions=project.flatMap(item=>item.estateInventoryRevision?[item.estateInventoryRevision]:[]);if(revisions.length){const stamp=JSON.stringify(projectData());void(async()=>{for(const revision of revisions)await assertEstateInventoryRevision(revision);const bytes=await zip(files,new Date());for(const revision of revisions)await assertEstateInventoryRevision(revision);if(JSON.stringify(projectData())!==stamp)return;downloadFile('service-project.zip',bytes,'application/zip');})().catch(cause=>{if(JSON.stringify(projectData())!==stamp)return;archive.disabled=true;replace(implementation,card('Inventory review required',el('p',{text:cause instanceof Error?cause.message:String(cause)})));});}else void zip(files,new Date()).then(bytes=>downloadFile('service-project.zip',bytes,'application/zip'));
   }}});
   const add=el('button',{class:'btn',text:'Add configured service to project',attrs:{type:'button',disabled:true},on:{click:()=>{
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
     const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
     const generatedRegion=lastBuild.placementRegion;
     const accountBinding=platform.value==='aws'?rawAwsAccountBinding(lastBuild.values,lastBuild.blueprint):undefined;
-    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:lastBuild.regionBinding&&lastBuild.regionBinding.status!=='literal'?lastBuild.regionBinding.status:regionEnvironment(platform.value,generatedRegion),region:generatedRegion,account:placement.account,placementReference:placement.reference,...(accountBinding?{accountBinding}:{}),...(lastBuild.regionBinding?{regionBinding:lastBuild.regionBinding,regionReference:lastBuild.regionReference}:{}),service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
+    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:lastBuild.regionBinding&&lastBuild.regionBinding.status!=='literal'?lastBuild.regionBinding.status:regionEnvironment(platform.value,generatedRegion),region:generatedRegion,account:placement.account,placementReference:placement.reference,...(accountBinding?{accountBinding}:{}),...(lastBuild.regionBinding?{regionBinding:lastBuild.regionBinding,regionReference:lastBuild.regionReference}:{}),service:chosen.name,engine:engine.value,...(lastBuild.estateInventoryRevision?{estateInventoryRevision:lastBuild.estateInventoryRevision}:{}),files:{...lastBuild.files}});
     drawProject();
   }}});
   const invalidate=()=>{lastBuild=undefined;add.disabled=true;exportService.disabled=true;replace(implementation);};
@@ -96,7 +98,8 @@ export function mountAddServicePage(root            )      {
       return;
     }
     const sourceBlueprints=engine.value==='cloudformation'?chosen.native.flatMap(type=>{const build=awsCloudFormationBuild(type);return build?[build]:[]}):engine.value==='ansible'?chosen.ansible:chosen.terraform;
-    const blueprints=platform.value==='aws'?sourceBlueprints.map(build=>withAwsServiceEligibility(build,chosen?.availability)):sourceBlueprints;
+    const readyBlueprints=sourceBlueprints.map(build=>build.id==='aws_estate_rehost'?withEstateInventoryReadiness(build):build);
+    const blueprints=platform.value==='aws'?readyBlueprints.map(build=>withAwsServiceEligibility(build,chosen?.availability)):readyBlueprints;
     if(!blueprints.length)return;
     if(requested&&(engine.value!==requested.engine||!blueprints.some(build=>build.id===requested.blueprint))){requestedSetup=undefined;generator.append(card('Setup unavailable',el('p',{text:'The related runtime setup resource is not loaded. Select a supported service resource explicitly; no unrelated form was substituted.'})));return;}
     const initialBlueprint=requested?blueprints.find(build=>build.id===requested.blueprint) :blueprints[0] ;
@@ -117,7 +120,7 @@ export function mountAddServicePage(root            )      {
         const regionBinding=platform.value==='aws'?rawAwsRegionBinding(result.values,result.blueprint,inputKeys):undefined;
         const accountBinding=platform.value==='aws'?rawAwsAccountBinding(result.values,result.blueprint):undefined;
         const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen .name,region:generatedRegion,account:placement.account,engine:engine.value,files:result.files,...(accountBinding?{accountBinding}:{}),...(regionBinding?{regionBinding}:{})})}:result.files;
-        lastBuild={...result,files,findings,placementRegion:generatedRegion,...(regionBinding?{regionBinding,regionReference:region.value}:{})};
+        lastBuild={...result,files,findings,...(result.blueprint==='aws_estate_rehost'&&currentEstate()?{estateInventoryRevision:currentEstate() .savedAt}:{}),placementRegion:generatedRegion,...(regionBinding?{regionBinding,regionReference:region.value}:{})};
         if(placement.conflict)replace(implementation,card('Account mismatch',el('p',{text:findings[findings.length-1] .message})));
         else if(platform.value==='aws'&&!findings.some(f=>f.severity==='error'))replace(implementation,card('Implementation',el('p',{text:'Export this deployment package with its build files and IMPLEMENTATION.md, or add it to a multi-service project.'}),el('details',{},el('summary',{text:'View deployment instructions'}),el('pre',{text:files['IMPLEMENTATION.md']}))));
         add.disabled=findings.some(f=>f.severity==='error');exportService.disabled=add.disabled;

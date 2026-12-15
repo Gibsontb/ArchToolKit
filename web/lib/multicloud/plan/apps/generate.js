@@ -1,5 +1,6 @@
 import {assertDependencyExportAllowed} from '../dependencies.js';
 import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.js';
+import{awsMigrationBoundaryFindings}from'../aws-migration-boundary.js';
 /**
  * Per-app and stacked generation (addendum A.2.5).
  *
@@ -214,10 +215,14 @@ function appRecord(plan      , slice      , options                 )         {
  */
 export function generateAppStack(plan      , appIds                   , options                  = {})                 {
   assertDependencyExportAllowed(plan);
-  assertWizardHandoffExportAllowed(plan);
   const findings            = [];
   const folder = sliceFolder(plan, appIds);
-  let slice = placedSlice(plan, appIds, options.engine);
+  // A Gov review binds the original full scope. Do not silently mutate app
+  // placement or re-sign a derived child plan while generating it.
+  const fullGovDesign=plan.awsMigrationBoundary?withoutServiceSynthetics(plan,designPlan(plan,decideApps(plan,options.engine),withPatternMappers())):undefined;
+  const gov=!!fullGovDesign?.platforms.some(p=>p.platform==='aws'&&['us-gov-east-1','us-gov-west-1'].includes(p.region));
+  if(gov&&fullGovDesign){const blocked=awsMigrationBoundaryFindings(plan,fullGovDesign,{appIds});if(blocked.length)throw Error(blocked.map(f=>f.message).join(' '));}
+  let slice = gov?plan:placedSlice(plan, appIds, options.engine);
   if (options.backend) slice = { ...slice, generate: { ...(slice.generate ?? DEFAULT_GENERATE), backend: options.backend } };
   const decision = decideApps(slice, options.engine);
   const design = withoutServiceSynthetics(slice, designPlan(slice, decision, withPatternMappers()));

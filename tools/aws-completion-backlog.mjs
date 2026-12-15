@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import {addServicesFor} from '../src/cloud/add-service-catalog.ts';
 import {snapshot,deliveryStatus,remainingRequirements} from './platform-delivery.mjs';
 import {ROOT} from './work.mjs';
+import{aliasNextAction}from'./aws-alias-next-action.mjs';
 
 const read=path=>JSON.parse(readFileSync(resolve(ROOT,path),'utf8'));
 const scope=read('docs/platform-delivery-scope.json').platforms.find(p=>p.platform==='aws');
@@ -15,6 +16,7 @@ const reviews=read('docs/platform-delivery-reviews.json').aws;
 const catalog=addServicesFor('aws'),current=snapshot('aws',catalog),status=deliveryStatus(scope,current,reviews);
 assert.deepEqual(status.scopeErrors,[],'Resolve scope errors without replacing the frozen scope');
 const byId=new Map(catalog.map(row=>[row.id,row]));
+const statusById=new Map(status.services.map(item=>[item.id,item]));
 const dedicatedIds=new Set(catalog.flatMap(row=>row.terraform.filter(b=>b.id.startsWith('aws_service_')).map(b=>b.id)));
 
 function wiring(row){
@@ -28,7 +30,7 @@ function wiring(row){
 }
 function action(item,row){
  if(item.state==='locally-verified')return'closed-local-review';
- if(row.setupAliasOf)return'follow-canonical-service';
+ const alias=aliasNextAction(row,byId.get(row.setupAliasOf),statusById.get(row.setupAliasOf)?.state==='locally-verified',item.disposition);if(alias)return alias.action;
  if(item.open.length===1&&item.open[0]==='variant-coverage-review')return'reconcile-recorded-variant-coverage';
  const kind=wiring(row);
  if(kind==='dedicated-workflow')return item.disposition==='unreviewed'?'qualify-existing-workflow':'finish-reviewed-workflow-variants';
@@ -91,13 +93,15 @@ const queue=records.filter(row=>row.state!=='locally-verified').map(row=>{
  const service=byId.get(row.id),review=reviews.services?.[row.id],progress=reviews.serviceProgress?.[row.id];
  const remaining=remainingRequirements(review?.remainingWork,progress?.remainingWork);
  const coverageOnly=row.openGates.length===1&&row.openGates[0]==='variant-coverage-review';
- const primary=!!service.setupAliasOf?'canonical-dependency':coverageOnly?'reconcile-recorded-variant-coverage':row.wiring==='unwired'?'resolve-applicability-and-implementation':row.openGates.includes('variant-coverage-review')?'finish-explicit-variant-requirements':'complete-open-evidence';
+ const alias=aliasNextAction(service,byId.get(service.setupAliasOf),statusById.get(service.setupAliasOf)?.state==='locally-verified',row.reviewDisposition);
+ const primary=alias?.work??(coverageOnly?'reconcile-recorded-variant-coverage':row.wiring==='unwired'?'resolve-applicability-and-implementation':row.openGates.includes('variant-coverage-review')?'finish-explicit-variant-requirements':'complete-open-evidence');
  return {id:row.id,name:row.name,domain:row.domain,work:primary,
-  dependsOn:service.setupAliasOf?[service.setupAliasOf]:[],
+  dependsOn:alias?.dependsOn??[],
+  ...(alias?{uncoveredInterfaces:alias.uncoveredInterfaces,nextAction:alias.nextAction}:{}),
   existing:{terraform:service.terraform.map(b=>b.id),ansible:service.ansible.map(b=>b.id),native:[...service.native],runtime:service.runtimeApi??null,featureRoutes:service.entryGuidance?.setups??(service.entryGuidance?.setup?[service.entryGuidance.setup]:[])},
   acceptance:row.openGates,
   requirements:remaining.items,
-  requirementsStatus:remaining.invalid?'invalid-requirements-record':remaining.items.length?'explicit-open-requirements':primary==='canonical-dependency'?'follow-canonical-requirements':coverageOnly?'reconcile-current-coverage-contract':'requirements-must-be-reconciled-before-more-variants',
+  requirementsStatus:remaining.invalid?'invalid-requirements-record':remaining.items.length?'explicit-open-requirements':alias?.requirementsStatus??(coverageOnly?'reconcile-current-coverage-contract':'requirements-must-be-reconciled-before-more-variants'),
   progress:progress??null,
   evidenceAlreadyRecorded:row.reviewedVariants,
  };
@@ -106,7 +110,7 @@ assert.equal(queue.length,status.counts.open);
 assert.ok(queue.every(item=>item.dependsOn.every(id=>records.some(row=>row.id===id))));
 const execution={scopeEntries:scope.services.length,softwareComplete:status.softwareComplete,
  policy:'Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.',
- counts:{openServices:queue.length,unresolvedEntries:queue.filter(t=>t.work==='resolve-applicability-and-implementation').length,canonicalDependencies:queue.filter(t=>t.work==='canonical-dependency').length,requirementsReviews:queue.filter(t=>t.work==='finish-explicit-variant-requirements').length,coverageReconciliations:queue.filter(t=>t.work==='reconcile-recorded-variant-coverage').length},
+ counts:{openServices:queue.length,unresolvedEntries:queue.filter(t=>t.work==='resolve-applicability-and-implementation').length,canonicalDependencies:queue.filter(t=>t.work==='canonical-dependency').length,uncoveredAliasInterfaces:queue.filter(t=>t.work==='qualify-uncovered-alias-interfaces').length,closedCanonicalAliasReconciliations:queue.filter(t=>t.work==='reconcile-alias-local-requirements').length,requirementsReviews:queue.filter(t=>t.work==='finish-explicit-variant-requirements').length,coverageReconciliations:queue.filter(t=>t.work==='reconcile-recorded-variant-coverage').length},
  integration:status.integration.filter(gate=>gate.state==='open').map(gate=>({...gate,progress:reviews.integrationProgress?.[gate.id]??null})),
  tasks:queue,
  closedScopeEntries:records.filter(row=>row.state==='locally-verified').map(row=>row.id),

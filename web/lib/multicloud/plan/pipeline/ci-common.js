@@ -1,3 +1,4 @@
+import{govTerraformCiScript,govCloudAuthScript}from'./aws-gov-ci.js';
 /**
  * What the three pipeline flavours share (addendum A.10.11): the stacks they
  * deploy, in promotion order; the CI variables and secrets they read; and the
@@ -544,11 +545,14 @@ export function ciReadme(flavour           , model         , file        , prote
 
 /** The scripts every flavour calls. */
 export function ciScripts(model         )                         {
+  const govRows=model.stacks.filter(s=>s.awsGovProviderBinding),gov=govRows[0]?.awsGovProviderBinding;
+  if(gov&&(model.stacks.some(s=>s.platform==='aws'&&!s.awsGovProviderBinding)||govRows.some(s=>JSON.stringify(s.awsGovProviderBinding)!==JSON.stringify(gov))))throw Error('GovCloud CI requires one exact reviewed account/region/profile for every AWS stack.');
   const files                         = {
     'ci/scripts/terraform.sh': terraformScript(model.plan),
     'ci/scripts/cloud-auth.sh': cloudAuthScript(),
     'ci/scripts/install-tools.sh': installScript(),
   };
+  if(gov){files['ci/scripts/terraform.sh']=govTerraformCiScript(files['ci/scripts/terraform.sh'] ,gov,govRows.map(s=>s.dir));files['ci/scripts/cloud-auth.sh']=govCloudAuthScript(files['ci/scripts/cloud-auth.sh'] ,gov);}
   if (model.ansible) files['ci/scripts/ansible.sh'] = ansibleScript();
   if (model.images.length > 0) files['ci/scripts/packer.sh'] = packerScript();
   return files;

@@ -3,11 +3,13 @@
   "softwareComplete": false,
   "policy": "Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.",
   "counts": {
-    "openServices": 539,
+    "openServices": 538,
     "unresolvedEntries": 140,
-    "canonicalDependencies": 23,
+    "canonicalDependencies": 16,
+    "uncoveredAliasInterfaces": 8,
+    "closedCanonicalAliasReconciliations": 0,
     "requirementsReviews": 52,
-    "coverageReconciliations": 40
+    "coverageReconciliations": 38
   },
   "integration": [
     {
@@ -171,6 +173,12 @@
       "dependsOn": [
         "aws-agent-registry"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "res_aws_agentregistry_registry"
@@ -185,7 +193,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -299,6 +307,12 @@
       "dependsOn": [
         "amazon-augmented-ai"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_a2i_private_loop",
@@ -313,7 +327,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -415,40 +429,6 @@
         },
         {
           "id": "private-rest-iam-explicit-role-endpoint-boundaries-four-regions",
-          "missingEvidence": []
-        }
-      ]
-    },
-    {
-      "id": "amazon-appflow",
-      "name": "Amazon AppFlow",
-      "domain": "other-catalog-services",
-      "work": "reconcile-recorded-variant-coverage",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_appflow_salesforce_s3",
-          "res_aws_appflow_connector_profile",
-          "res_aws_appflow_flow"
-        ],
-        "ansible": [],
-        "native": [
-          "AWS::AppFlow::Connector",
-          "AWS::AppFlow::ConnectorProfile",
-          "AWS::AppFlow::Flow"
-        ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "reconcile-current-coverage-contract",
-      "progress": null,
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "private-salesforce-s3-two-regions-projection-real-sdk-models",
           "missingEvidence": []
         }
       ]
@@ -869,6 +849,12 @@
       "dependsOn": [
         "amazon-bedrock-agentcore"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "res_aws_bedrockagentcore_agent_runtime",
@@ -926,7 +912,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -965,6 +951,12 @@
       "dependsOn": [
         "amazon-bedrock"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_bedrock_inference",
@@ -1008,7 +1000,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -1750,10 +1742,30 @@
       "id": "amazon-cognito-identity-provider",
       "name": "Amazon Cognito Identity Provider",
       "domain": "identity-security",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "amazon-cognito"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [
+          "res_aws_cognito_identity_provider",
+          "res_aws_cognito_log_delivery_configuration",
+          "res_aws_cognito_managed_login_branding",
+          "res_aws_cognito_managed_user_pool_client",
+          "res_aws_cognito_resource_server",
+          "res_aws_cognito_risk_configuration",
+          "res_aws_cognito_user",
+          "res_aws_cognito_user_group",
+          "res_aws_cognito_user_in_group",
+          "res_aws_cognito_user_pool",
+          "res_aws_cognito_user_pool_client",
+          "res_aws_cognito_user_pool_domain",
+          "res_aws_cognito_user_pool_ui_customization"
+        ],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_cognito",
@@ -1797,10 +1809,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -2505,52 +2517,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "amazon-elastic-block-store",
-      "name": "Amazon Elastic Block Store",
-      "domain": "storage",
-      "work": "reconcile-recorded-variant-coverage",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_ebs",
-          "aws_app_sap_certified",
-          "res_aws_ebs_default_kms_key",
-          "res_aws_ebs_encryption_by_default",
-          "res_aws_ebs_fast_snapshot_restore",
-          "res_aws_ebs_snapshot",
-          "res_aws_ebs_snapshot_block_public_access",
-          "res_aws_ebs_snapshot_copy",
-          "res_aws_ebs_snapshot_import",
-          "res_aws_ebs_volume",
-          "res_aws_ebs_volume_copy",
-          "res_aws_snapshot_create_volume_permission",
-          "res_aws_volume_attachment",
-          "aws_estate_rehost",
-          "aws_mig_compute"
-        ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "reconcile-current-coverage-contract",
-      "progress": null,
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "regional-gp3-default-and-maximum-empty-volume-optional-attachment-four-regions",
-          "missingEvidence": []
-        },
-        {
-          "id": "owned-standard-regional-snapshot-to-separate-gp3-volume",
-          "missingEvidence": []
-        }
-      ]
-    },
-    {
       "id": "amazon-elastic-compute-cloud",
       "name": "Amazon EC2 — Elastic Compute Cloud",
       "domain": "compute",
@@ -3061,6 +3027,12 @@
       "dependsOn": [
         "amazon-emr"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_emr_serverless",
@@ -3088,7 +3060,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -3514,6 +3486,12 @@
       "dependsOn": [
         "amazon-gamelift"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_gamelift_queue",
@@ -3542,7 +3520,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -3856,10 +3834,26 @@
       "id": "amazon-kinesis",
       "name": "Amazon Kinesis",
       "domain": "other-catalog-services",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "taxonomy:kinesisdatastreams"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [
+          "res_aws_kinesis_account_settings",
+          "res_aws_kinesis_resource_policy"
+        ],
+        "ansible": [
+          "mod_community_aws_kinesis_stream"
+        ],
+        "native": [
+          "AWS::Kinesis::Channel",
+          "AWS::Kinesis::ResourcePolicy",
+          "AWS::Kinesis::Stream",
+          "AWS::Kinesis::StreamConsumer"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_kinesis",
@@ -3881,10 +3875,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -3918,6 +3912,40 @@
       ],
       "requirements": [],
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
+      "progress": null,
+      "evidenceAlreadyRecorded": []
+    },
+    {
+      "id": "amazon-kinesis-firehose",
+      "name": "Amazon Kinesis Firehose",
+      "domain": "other-catalog-services",
+      "work": "qualify-uncovered-alias-interfaces",
+      "dependsOn": [],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": [
+          "AWS::KinesisFirehose::DeliveryStream"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
+      "existing": {
+        "terraform": [
+          "aws_service_firehose_s3",
+          "res_aws_kinesis_firehose_delivery_stream"
+        ],
+        "ansible": [],
+        "native": [
+          "AWS::KinesisFirehose::DeliveryStream"
+        ],
+        "runtime": null,
+        "featureRoutes": []
+      },
+      "acceptance": [
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
+      ],
+      "requirements": [],
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -4374,6 +4402,12 @@
       "dependsOn": [
         "amazon-macie"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_macie_job",
@@ -4399,7 +4433,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -4518,6 +4552,12 @@
       "dependsOn": [
         "taxonomy:kinesisdataanalytics"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_flink",
@@ -4530,7 +4570,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -5212,6 +5252,12 @@
       "dependsOn": [
         "amazon-managed-service-for-prometheus"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_prometheus",
@@ -5231,7 +5277,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -5945,10 +5991,64 @@
       "id": "amazon-sagemaker",
       "name": "Amazon SageMaker",
       "domain": "other-catalog-services",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "amazon-sagemaker-ai"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": [
+          "AWS::SageMaker::AIWorkloadConfig",
+          "AWS::SageMaker::Action",
+          "AWS::SageMaker::Algorithm",
+          "AWS::SageMaker::App",
+          "AWS::SageMaker::AppImageConfig",
+          "AWS::SageMaker::Artifact",
+          "AWS::SageMaker::Cluster",
+          "AWS::SageMaker::ClusterSchedulerConfig",
+          "AWS::SageMaker::CodeRepository",
+          "AWS::SageMaker::Context",
+          "AWS::SageMaker::DataQualityJobDefinition",
+          "AWS::SageMaker::Device",
+          "AWS::SageMaker::DeviceFleet",
+          "AWS::SageMaker::Domain",
+          "AWS::SageMaker::Endpoint",
+          "AWS::SageMaker::EndpointConfig",
+          "AWS::SageMaker::Experiment",
+          "AWS::SageMaker::ExperimentTrialComponent",
+          "AWS::SageMaker::FeatureGroup",
+          "AWS::SageMaker::Hub",
+          "AWS::SageMaker::HumanTaskUi",
+          "AWS::SageMaker::Image",
+          "AWS::SageMaker::ImageVersion",
+          "AWS::SageMaker::InferenceComponent",
+          "AWS::SageMaker::InferenceExperiment",
+          "AWS::SageMaker::MlflowApp",
+          "AWS::SageMaker::MlflowTrackingServer",
+          "AWS::SageMaker::Model",
+          "AWS::SageMaker::ModelBiasJobDefinition",
+          "AWS::SageMaker::ModelCard",
+          "AWS::SageMaker::ModelExplainabilityJobDefinition",
+          "AWS::SageMaker::ModelPackage",
+          "AWS::SageMaker::ModelPackageGroup",
+          "AWS::SageMaker::ModelQualityJobDefinition",
+          "AWS::SageMaker::MonitoringSchedule",
+          "AWS::SageMaker::NotebookInstance",
+          "AWS::SageMaker::NotebookInstanceLifecycleConfig",
+          "AWS::SageMaker::PartnerApp",
+          "AWS::SageMaker::Pipeline",
+          "AWS::SageMaker::ProcessingJob",
+          "AWS::SageMaker::Project",
+          "AWS::SageMaker::Space",
+          "AWS::SageMaker::StudioLifecycleConfig",
+          "AWS::SageMaker::TrialComponent",
+          "AWS::SageMaker::UserProfile",
+          "AWS::SageMaker::Workforce",
+          "AWS::SageMaker::Workteam"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_sagemaker_endpoint",
@@ -6045,10 +6145,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -6509,10 +6609,34 @@
       "id": "amazon-simple-systems-manager-ssm",
       "name": "Amazon Simple Systems Manager (SSM)",
       "domain": "migration-operations",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "aws-systems-manager"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [
+          "aws_mig_monitoring"
+        ],
+        "ansible": [
+          "mod_community_aws_ssm_inventory_info",
+          "mod_community_aws_ssm_parameter"
+        ],
+        "native": [
+          "AWS::SSM::Association",
+          "AWS::SSM::CloudConnector",
+          "AWS::SSM::Document",
+          "AWS::SSM::MaintenanceWindow",
+          "AWS::SSM::MaintenanceWindowTarget",
+          "AWS::SSM::MaintenanceWindowTask",
+          "AWS::SSM::OpsItem",
+          "AWS::SSM::Parameter",
+          "AWS::SSM::PatchBaseline",
+          "AWS::SSM::ResourceDataSync",
+          "AWS::SSM::ResourcePolicy",
+          "AWS::SSM::ServiceSetting"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_ssm_patching",
@@ -6553,10 +6677,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -8491,10 +8615,21 @@
       "id": "aws-certificate-manager-private-certificate-authority",
       "name": "AWS Certificate Manager Private Certificate Authority",
       "domain": "identity-security",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "aws-private-certificate-authority"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": [
+          "AWS::ACMPCA::Certificate",
+          "AWS::ACMPCA::CertificateAuthority",
+          "AWS::ACMPCA::CertificateAuthorityActivation",
+          "AWS::ACMPCA::Permission"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_privateca_subordinate",
@@ -8515,10 +8650,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -9031,10 +9166,23 @@
       "id": "aws-codestar-connections",
       "name": "AWS CodeStar connections",
       "domain": "other-catalog-services",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "aws-codeconnections"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [
+          "res_aws_codestarconnections_connection",
+          "res_aws_codestarconnections_host"
+        ],
+        "ansible": [],
+        "native": [
+          "AWS::CodeStarConnections::Connection",
+          "AWS::CodeStarConnections::RepositoryLink",
+          "AWS::CodeStarConnections::SyncConfiguration"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_codeconnections_pending",
@@ -9055,10 +9203,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -12586,6 +12734,12 @@
       "dependsOn": [
         "amazon-application-recovery-controller-arc"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_arc_region_asg_plan",
@@ -12621,7 +12775,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -13241,6 +13395,12 @@
       "dependsOn": [
         "aws-iam-identity-center"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_identity_center",
@@ -13266,7 +13426,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -13799,6 +13959,12 @@
       "dependsOn": [
         "aws-application-migration-service"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_mgn_pilot",
@@ -13816,7 +13982,7 @@
       },
       "acceptance": [
         "catalog-wiring-changed-review-required",
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -15058,6 +15224,12 @@
       "dependsOn": [
         "amazon-inspector"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "aws_service_inspector",
@@ -15079,7 +15251,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -15311,10 +15483,26 @@
       "id": "opensearch-service-serverless",
       "name": "OpenSearch Service Serverless",
       "domain": "other-catalog-services",
-      "work": "canonical-dependency",
+      "work": "qualify-uncovered-alias-interfaces",
       "dependsOn": [
         "taxonomy:opensearchserverless"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": [
+          "AWS::OpenSearchServerless::AccessPolicy",
+          "AWS::OpenSearchServerless::Collection",
+          "AWS::OpenSearchServerless::CollectionGroup",
+          "AWS::OpenSearchServerless::CollectionIndex",
+          "AWS::OpenSearchServerless::Index",
+          "AWS::OpenSearchServerless::LifecyclePolicy",
+          "AWS::OpenSearchServerless::SecurityConfig",
+          "AWS::OpenSearchServerless::SecurityPolicy",
+          "AWS::OpenSearchServerless::VpcEndpoint"
+        ]
+      },
+      "nextAction": "Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.",
       "existing": {
         "terraform": [
           "aws_service_opensearch_serverless",
@@ -15342,10 +15530,10 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
+      "requirementsStatus": "qualify-exact-extra-interfaces-preserve-canonical-evidence",
       "progress": null,
       "evidenceAlreadyRecorded": []
     },
@@ -15985,6 +16173,12 @@
       "dependsOn": [
         "eventbridge-schemas"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "res_aws_schemas_discoverer",
@@ -15998,7 +16192,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -16295,6 +16489,12 @@
       "dependsOn": [
         "amazon-q-developer-in-chat-applications"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "res_aws_chatbot_slack_channel_configuration",
@@ -16310,7 +16510,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -17535,6 +17735,12 @@
       "dependsOn": [
         "timestream-for-influxdb"
       ],
+      "uncoveredInterfaces": {
+        "terraform": [],
+        "ansible": [],
+        "native": []
+      },
+      "nextAction": "Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.",
       "existing": {
         "terraform": [
           "res_aws_timestreaminfluxdb_db_cluster",
@@ -17546,7 +17752,7 @@
         "featureRoutes": []
       },
       "acceptance": [
-        "canonical-service-open-or-alias-cycle"
+        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "requirements": [],
       "requirementsStatus": "follow-canonical-requirements",
@@ -17780,6 +17986,7 @@
     "access-analyzer",
     "agent-toolkit-for-aws",
     "alexa-for-business",
+    "amazon-appflow",
     "amazon-aurora-dsql",
     "amazon-bedrock-runtime",
     "amazon-chime",
@@ -17808,6 +18015,7 @@
     "amazon-data-firehose",
     "amazon-data-lifecycle-manager",
     "amazon-ec2-optimize-cpu-license-included-third-party-fees",
+    "amazon-elastic-block-store",
     "amazon-elastic-inference",
     "amazon-elastic-transcoder",
     "amazon-eventbridge-pipes",
@@ -17818,7 +18026,6 @@
     "amazon-honeycode",
     "amazon-keyspaces-for-apache-cassandra",
     "amazon-keyspaces-streams",
-    "amazon-kinesis-firehose",
     "amazon-lex-model-building-service",
     "amazon-lex-runtime-service",
     "amazon-linux",

@@ -41,6 +41,8 @@ import { isRecord,           } from '../editor/doc.js';
                                                                                    
 
                                    
+                                                                                  
+                                                                                     
                                                                 
                                                                                                                                                                                            
                                              
@@ -306,7 +308,7 @@ export function mountGeneratorPage(root             , options                  )
         if (!group) throw new Error(`the platform ${String(file.target)} is not one this page builds for.`);
         target = group.target            ;
         rememberPlatform(target, `loaded from ${name}`);
-        const next = available().find((b) => b.id === file.blueprint);
+        const next = available().find((b) => b.id === file.blueprint)??options.resolveImportedBlueprint?.(String(file.blueprint),target);
         if (!next) throw new Error(`there is no ${options.noun} called ${String(file.blueprint)} for ${group.label}.`);
         selectBlueprint(next);
         const loaded = isRecord(file.values) ? file.values : {};
@@ -357,7 +359,8 @@ export function mountGeneratorPage(root             , options                  )
   if (shared ? getTarget() === null : recallOwn() === null) rememberPlatform(target, 'chosen on this page');
 
   function available()                       {
-    return blueprintsFor(options.groups, target);
+    const rows=blueprintsFor(options.groups,target);
+    return blueprint&&options.resolveImportedBlueprint?.(blueprint.id,target)&&!rows.some(b=>b.id===blueprint .id)?[...rows,blueprint]:rows;
   }
 
   function first()                        {
@@ -430,7 +433,7 @@ export function mountGeneratorPage(root             , options                  )
 
   // --- the build list ------------------------------------------------------
   const blueprintById = (id        )                        =>
-    options.groups.flatMap((g) => g.blueprints).find((b) => b.id === id);
+    options.groups.flatMap((g) => g.blueprints).find((b) => b.id === id)??options.resolveImportedBlueprint?.(id,target);
 
   /** What the items expose, recalculated whenever the list changes. */
   function refreshStack()       {

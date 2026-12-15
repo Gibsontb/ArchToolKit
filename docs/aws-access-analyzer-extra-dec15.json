@@ -110,5 +110,12 @@
     "Two baseline native templates and current policy module contract; arbitrary expert semantic combinations need change-set/live owner validation",
     "Archive review is intent acknowledgement, never authorization or remediation"
   ],
-  "liveDeployment": false
+  "liveDeployment": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+    "recordScript": "tools/record-aws-access-analyzer-extra-dec15.mjs",
+    "scriptExecutedOnce": true,
+    "firstAttempt": "Failed before writes because the older native browser report omitted awsCalls. Corrected to assert liveOperations:false and awsCalls:0 where explicitly recorded.",
+    "scope": "Canonical qualified Terraform/guided evidence retained; two native and one Ansible validation-only offered interfaces independently recorded. No actual Ansible CLI or live AWS acceptance."
+  }
 }

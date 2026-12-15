@@ -35,7 +35,8 @@ import { moduleBySource } from './modules.js';
                                                   
 import { mergeProviderConstraints } from './provider-constraints.js';
 import { tfvarsExampleFor } from './layout.js';
-import { renderBlock } from './hcl.js';
+import { renderBlock,str,strings,bool } from './hcl.js';
+import{parseGovTerraformBinding,GOV_BINDING_INPUT}from'./aws-gov-provider-scope.js';
 import { backendBlock,                  } from './scaffold.js';
 
 export { slug } from '../kit/stack.js';
@@ -322,6 +323,10 @@ export function buildStack(
   const findings            = [];
   const files                         = {};
   const references                   = [];
+  const govBound=items.some(i=>i.blueprintId.startsWith('gov-mgn-bound:'));
+  let govScope                                                      ;
+  if(govBound)try{govScope=parseGovTerraformBinding(items[0]?.values[GOV_BINDING_INPUT]);}catch{return{files:{},findings:[error('tf.stack.aws-gov-binding','Missing or malformed GovCloud backend/provider scope.',{})],references:[]};}
+  if((govBound&&(items.some(i=>!i.blueprintId.startsWith('gov-mgn-bound:'))||new Set(items.map(i=>i.values.__atk_gov_mgn_binding)).size!==1))||(!govBound&&items.some(i=>i.values.__atk_gov_mgn_binding!==undefined||['region','p.region','aws_region'].some(k=>String(i.values[k]??'').startsWith('us-gov-')))))return{files:{},findings:[error('tf.stack.aws-gov-binding','A reviewed GovCloud stack must retain its bound blueprint IDs and account/region/FIPS settings on every item. Re-export the reviewed migration plan before combining other components.',{})],references:[]};
 
   const providers = new Map                          ();
   const providerBlocks = new Map                                        ();
@@ -340,7 +345,7 @@ export function buildStack(
   items.forEach((item, index) => {
     const blueprint = blueprintFor(item.blueprintId);
     if (!blueprint) {
-      findings.push(error('tf.stack.blueprint-gone', `${item.label}: there is no blueprint called ${item.blueprintId} on this platform any more.`, { remediation: 'Remove it from the list, or switch back to the platform it was added on.' }));
+      findings.push(error(govBound?'tf.stack.aws-gov-binding':'tf.stack.blueprint-gone', `${item.label}: there is no blueprint called ${item.blueprintId} on this platform any more.`, { remediation: 'Remove it from the list, or switch back to the platform it was added on.' }));
       return;
     }
 
@@ -503,7 +508,8 @@ export function buildStack(
 
   const stackName = options.stackName?.trim() || 'stack';
 
-  const backend = options.backend ? backendBlock(options.backend) : null;
+  let backend = options.backend ? backendBlock(options.backend) : null;
+  if(govScope&&backend){if(!['s3','local'].includes(options.backend ))return{files:{},findings:[error('tf.stack.aws-gov-binding','This GovCloud profile supports only the reviewed same-account S3 or owner-controlled local state backend.',{})],references:[]};if(options.backend==='s3')backend={...backend,attributes:[...(backend.attributes??[]).filter(a=>!['region','allowed_account_ids','use_fips_endpoint','use_dualstack_endpoint'].includes(a.name)),{name:'region',value:str(govScope.region)},{name:'allowed_account_ids',value:strings([govScope.account])},{name:'use_fips_endpoint',value:bool(true)},{name:'use_dualstack_endpoint',value:bool(false)}]};}
   files['versions.tf'] = `${[
     '# Providers for every item in this stack, merged.',
     'terraform {',
@@ -534,7 +540,7 @@ export function buildStack(
 
   files['README.md'] = readme(items, stackName, options.target, files);
 
-  if(findings.some(f=>f.severity==='error'&&(f.code==='tf.stack.provider-version'||f.code==='tf.stack.provider-source')))return{files:{},findings,references:[]};
+  if(findings.some(f=>f.severity==='error'&&(f.code==='tf.stack.provider-version'||f.code==='tf.stack.provider-source'||f.code==='tf.stack.aws-gov-binding')))return{files:{},findings,references:[]};
   return { files, findings, references };
 }
 

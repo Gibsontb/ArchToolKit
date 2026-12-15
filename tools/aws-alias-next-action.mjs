@@ -1,0 +1,8 @@
+/** Queue guidance only. Never closes a service or treats canonical evidence as extra-interface evidence. */
+export function aliasNextAction(offered,canonical,canonicalClosed,disposition){
+ if(!offered.setupAliasOf||!['alias','unreviewed'].includes(disposition))return null;
+ const extra={terraform:offered.terraform.map(b=>b.id).filter(id=>!canonical?.terraform.some(b=>b.id===id)),ansible:offered.ansible.map(b=>b.id).filter(id=>!canonical?.ansible.some(b=>b.id===id)),native:offered.native.filter(id=>!canonical?.native.includes(id))};
+ if(Object.values(extra).some(ids=>ids.length))return{action:'qualify-uncovered-alias-interfaces',work:'qualify-uncovered-alias-interfaces',dependsOn:canonicalClosed?[]:[offered.setupAliasOf],requirementsStatus:'qualify-exact-extra-interfaces-preserve-canonical-evidence',uncoveredInterfaces:extra,nextAction:'Reuse qualified shared canonical forms; qualify these exact additional offered interfaces and record an independent workflow contract. Do not wait for or rerun an already closed canonical service.'};
+ if(canonicalClosed)return{action:'reconcile-alias-local-requirements',work:'reconcile-alias-local-requirements',dependsOn:[],requirementsStatus:'reconcile-local-alias-gates',uncoveredInterfaces:extra,nextAction:'Canonical forms are already qualified and no extra interfaces are offered. Reconcile this alias’s own recorded gates/remaining work; do not reopen the canonical implementation.'};
+ return{action:'follow-canonical-service',work:'canonical-dependency',dependsOn:[offered.setupAliasOf],requirementsStatus:'follow-canonical-requirements',uncoveredInterfaces:extra,nextAction:'Finish the canonical offered contract, retaining this alias identity and any independently recorded local requirements.'};
+}

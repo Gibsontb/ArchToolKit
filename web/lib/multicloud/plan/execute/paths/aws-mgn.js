@@ -27,6 +27,7 @@ import { code, shScript } from '../lib-sh.js';
                                                    
                                                                            
 import { csvText, jsonText, placementOf, sgKey, subnetKey, TF_OUTPUT_FN,                } from './cloud-shared.js';
+import{isGovMgnRegion,govMgnGuide}from'../../../../cloud/aws-gov-endpoints.js';
 import {MGN_BINDING_RUNTIME} from './mgn-binding-runtime.js';
 import {planTagValue} from '../../../../terraform/blueprints/migration/common.js';
 
@@ -123,20 +124,21 @@ export function replicationTemplate(ctx             )                          {
   };
 }
 
-const FUNCTIONS = (replication                       , lagMax        )         => code`
+const FUNCTIONS = (replication                       , lagMax        ,govRegion='')         => code`
 MGN_DIR="$ATK_HOME/paths/aws-mgn"
 MGN_TF="$\{ATK_TF_AWS_DIR:-$ATK_ROOT/terraform/aws}"
 MGN_INVENTORY="$\{ATK_INVENTORY:-$ATK_ROOT/ansible/inventory}"
 MGN_REPLICATION="$\{ATK_MGN_REPLICATION:-${replication}}"
+${govRegion?'[[ "$MGN_REPLICATION" == agent ]] || atk_die 3 "This reviewed GovCloud profile requires existing agent-based sources"':''}
 MGN_LAG_MAX=${lagMax}
 MGN_OUT=""
 MGN_OUT_DIR=""
 ${TF_OUTPUT_FN}
 MGN_BINDING_MODE=0
-if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]]; then
+if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json"${govRegion?' || true':''} ]]; then
   MGN_BINDING_MODE=1
   # Process-local only: no shared CLI profile/configuration is edited.
-  export AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_MAX_ATTEMPTS=1 AWS_USE_FIPS_ENDPOINT=false AWS_USE_DUALSTACK_ENDPOINT=false AWS_CLI_AUTO_PROMPT=off AWS_PAGER=""
+  export AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_MAX_ATTEMPTS=1 AWS_USE_FIPS_ENDPOINT=${govRegion?'true':'false'} AWS_USE_DUALSTACK_ENDPOINT=false AWS_CLI_AUTO_PROMPT=off AWS_PAGER=""
   # Pin every subsequent CLI request too, not just the Python identity reads.
   aws() {
     local service="$\{1:-}" bound_region="" expecting=0 explicit=0 value
@@ -149,11 +151,12 @@ if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]
     done
     (( expecting == 0 )) || return 3
     if [[ -z "$bound_region" ]]; then bound_region="$\{r:-}"; fi
-    [[ "$bound_region" == us-east-1 || "$bound_region" == us-west-2 ]] || { atk_log 'Missing or unsupported explicit region in bound MGN CLI path'; return 3; }
+    ${govRegion?'[[ "$bound_region" == '+govRegion+' ]]':'[[ "$bound_region" == us-east-1 || "$bound_region" == us-west-2 ]]'} || { atk_log 'Missing or unsupported explicit region in bound MGN CLI path'; return 3; }
+${govRegion?'    local endpoint_service="$service"; if [[ "$service" == mgn ]]; then endpoint_service=mgn-fips; fi':''}
     if (( explicit )); then
-      command aws "$service" "$@" --endpoint-url "https://$service.$bound_region.amazonaws.com"
+      command aws "$service" "$@" --endpoint-url "https://${govRegion?'$endpoint_service':'$service'}.$bound_region.amazonaws.com"
     else
-      command aws "$service" "$@" --region "$bound_region" --endpoint-url "https://$service.$bound_region.amazonaws.com"
+      command aws "$service" "$@" --region "$bound_region" --endpoint-url "https://${govRegion?'$endpoint_service':'$service'}.$bound_region.amazonaws.com"
     fi
   }
 fi
@@ -161,7 +164,7 @@ fi
 mgn_region() {
   local t="$\{ATK_TARGET[$1]:-}" r=""
   if [[ "$t" == *:* ]]; then r="$\{t#*:}"; fi
-  if [[ -z "$r" || "$r" == "-" ]]; then r="$\{AWS_REGION:-$\{AWS_DEFAULT_REGION:-}}"; fi
+${govRegion?'  [[ "$r" == '+govRegion+' ]] || atk_die 3 "GovCloud MGN requires the exact reviewed manifest region"':'  if [[ -z "$r" || "$r" == "-" ]]; then r="$\\{AWS_REGION:-$\\{AWS_DEFAULT_REGION:-}}"; fi'}
   [[ -n "$r" ]] || atk_die 3 "no AWS region for $1: set AWS_REGION"
   printf '%s' "$r"
 }
@@ -806,6 +809,7 @@ Every verb except read-only \`status\` requires recomputed complete coverage of 
 }
 
 function files(items                         , ctx             )                         {
+  const govRegion=ctx.design.platforms.find(p=>p.platform==='aws'&&isGovMgnRegion(p.region))?.region;
   const replication = ctx.settings.mgn?.replication ?? 'agent';
   const out                         = {};
   out[`${DIR}/verify-source-binding.py`]=MGN_BINDING_RUNTIME;
@@ -841,15 +845,15 @@ function files(items                         , ctx             )                
     paths: PATHS,
     summary: 'AWS Transform MGN (formerly AWS Application Migration Service): agent, launch settings, test, cutover, finalize.',
     needs: ['aws', 'jq', 'terraform', 'sha256sum', ...(replication === 'agent' ? ['ansible-playbook'] : [])],
-    functions: FUNCTIONS(replication, ctx.settings.lagSeconds.server),
+    functions: FUNCTIONS(replication, ctx.settings.lagSeconds.server,ctx.design.platforms.find(p=>p.platform==='aws'&&isGovMgnRegion(p.region))?.region??''),
     verbs: V,
   });
   out[`${DIR}/replication-template.json`] = jsonText(replicationTemplate(ctx));
   out[`${DIR}/servers.json`] = jsonText(sortedServers);
   out[`${DIR}/mgn-import.csv`] = csvText(MGN_IMPORT_COLUMNS, importRows);
   out[`${DIR}/cmf-intake.csv`] = csvText(CMF_INTAKE_COLUMNS, cmfRows);
-  out[`${DIR}/README.md`] = readme(ctx, replication);
-  if (replication === 'agent') out['ansible/mgn-agent.yml'] = MGN_AGENT_PLAYBOOK;
+  out[`${DIR}/README.md`] = govRegion?govMgnGuide(govRegion):readme(ctx, replication);
+  if (replication === 'agent'&&!govRegion) out['ansible/mgn-agent.yml'] = MGN_AGENT_PLAYBOOK;
   return out;
 }
 
