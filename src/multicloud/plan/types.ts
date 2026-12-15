@@ -1384,6 +1384,8 @@ export const PLAN_KIND = 'archtoolkit.multicloud-plan';
 export type PlanKind = typeof PLAN_KIND;
 
 export interface Plan {
+  /** Scoped owner planning declaration; never independently verified authorization. */
+  readonly awsMigrationBoundary?: import('./aws-migration-boundary.ts').AwsMigrationBoundary;
   readonly kind: PlanKind;
   readonly version: 1;
   /** Random at creation; seeds the Azure ULA. */

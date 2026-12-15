@@ -3,9 +3,9 @@
   "softwareComplete": false,
   "policy": "Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.",
   "counts": {
-    "openServices": 544,
+    "openServices": 539,
     "unresolvedEntries": 140,
-    "canonicalDependencies": 25,
+    "canonicalDependencies": 23,
     "requirementsReviews": 52,
     "coverageReconciliations": 40
   },
@@ -136,38 +136,6 @@
     }
   ],
   "tasks": [
-    {
-      "id": "access-analyzer",
-      "name": "Access Analyzer",
-      "domain": "other-catalog-services",
-      "work": "canonical-dependency",
-      "dependsOn": [
-        "taxonomy:iamaccessanalyzer"
-      ],
-      "existing": {
-        "terraform": [
-          "aws_service_access_analyzer",
-          "res_aws_accessanalyzer_analyzer",
-          "res_aws_accessanalyzer_archive_rule"
-        ],
-        "ansible": [
-          "mod_community_aws_accessanalyzer_validate_policy_info"
-        ],
-        "native": [
-          "AWS::AccessAnalyzer::Analyzer",
-          "AWS::AccessAnalyzer::ArchiveRule"
-        ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "canonical-service-open-or-alias-cycle"
-      ],
-      "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
     {
       "id": "account-access",
       "name": "Account Access",
@@ -5483,32 +5451,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "amazon-recycle-bin",
-      "name": "Amazon Recycle Bin",
-      "domain": "other-catalog-services",
-      "work": "complete-open-evidence",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_rbin_retention",
-          "res_aws_rbin_rule"
-        ],
-        "ansible": [],
-        "native": [
-          "AWS::Rbin::Rule"
-        ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "amazon-redshift",
       "name": "Amazon Redshift",
       "domain": "other-catalog-services",
@@ -10740,33 +10682,6 @@
           "missingEvidence": []
         }
       ]
-    },
-    {
-      "id": "aws-identity-and-access-management-access-analyzer",
-      "name": "AWS Identity and Access Management Access Analyzer",
-      "domain": "identity-security",
-      "work": "canonical-dependency",
-      "dependsOn": [
-        "taxonomy:iamaccessanalyzer"
-      ],
-      "existing": {
-        "terraform": [
-          "aws_service_access_analyzer",
-          "res_aws_accessanalyzer_analyzer",
-          "res_aws_accessanalyzer_archive_rule"
-        ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "canonical-service-open-or-alias-cycle"
-      ],
-      "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
     },
     {
       "id": "aws-import-export",
@@ -16682,30 +16597,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "taxonomy:fsxforlustre",
-      "name": "Amazon FSx for Lustre",
-      "domain": "storage",
-      "work": "complete-open-evidence",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_fsx_lustre",
-          "res_aws_fsx_lustre_file_system"
-        ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "taxonomy:fsxfornetappontap",
       "name": "Amazon FSx for NetApp ONTAP",
       "domain": "storage",
@@ -16786,31 +16677,6 @@
       "dependsOn": [],
       "existing": {
         "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "taxonomy:iamaccessanalyzer",
-      "name": "AWS IAM Access Analyzer",
-      "domain": "identity-security",
-      "work": "complete-open-evidence",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_access_analyzer",
-          "res_aws_accessanalyzer_analyzer",
-          "res_aws_accessanalyzer_archive_rule"
-        ],
         "ansible": [],
         "native": [],
         "runtime": null,
@@ -17911,6 +17777,7 @@
     }
   ],
   "closedScopeEntries": [
+    "access-analyzer",
     "agent-toolkit-for-aws",
     "alexa-for-business",
     "amazon-aurora-dsql",
@@ -17966,6 +17833,7 @@
     "amazon-polly",
     "amazon-quantum-ledger-database",
     "amazon-rds-optimize-cpu-license-included-third-party-fees",
+    "amazon-recycle-bin",
     "amazon-s3-glacier-deep-archive",
     "amazon-sagemaker-edge-manager",
     "amazon-silk",
@@ -18002,6 +17870,7 @@
     "aws-elemental-mediastore-data-plane",
     "aws-fargate",
     "aws-govcloud-us",
+    "aws-identity-and-access-management-access-analyzer",
     "aws-infrastructure-composer",
     "aws-iot-1-click",
     "aws-iot-analytics",
@@ -18057,8 +17926,10 @@
     "taxonomy:codestar",
     "taxonomy:deepcomposer",
     "taxonomy:deeplens",
+    "taxonomy:fsxforlustre",
     "taxonomy:fsxforwindowsfileserver",
     "taxonomy:healthdashboard",
+    "taxonomy:iamaccessanalyzer",
     "taxonomy:iotroborunner",
     "taxonomy:personalhealthdashboard",
     "taxonomy:rdsonvmware",

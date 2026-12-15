@@ -28,7 +28,8 @@
  * AD password is generated into a secret and read by a dynamic reference.
  */
 
-import { info, warning,              } from '../../../../core/findings.js';
+import{assertWizardHandoffExportAllowed}from'../../intake/wizard-handoff-policy.js';
+import { error, info, warning,              } from '../../../../core/findings.js';
 import { renderYaml,                } from '../../../../ansible/yaml.js';
 import { isIaasService } from '../../design/index.js';
 import { noNetworkFinding } from '../../design/network.js';
@@ -1612,8 +1613,10 @@ function readme(built       )         {
  * a DR region) and a README with the exact deploy command.
  */
 export function cloudFormationFiles(plan      , decision              , design              , options                = {})              {
+  assertWizardHandoffExportAllowed(plan,design);
   const aws = design.platforms.find((p) => p.platform === 'aws');
   if (aws && builtIn(aws.networks, aws.region).length === 0) return { files: {}, findings: [noNetworkFinding('aws')] };
+  if(aws&&plan.requirements.keys==='hsm')return{files:{},findings:[error('plan.native.cfn-hsm-unqualified','AWS CloudFormation files are withheld: this design requires an HSM-backed custom key store, which AWS::KMS::Key cannot create. Use the Terraform custom-key-store path with the separately prepared existing store ID; do not substitute a standard KMS key. This does not initialize the store or establish authorization.',{path:'requirements.keys'})]};
   const built = build(plan, decision, design, options);
   if (!built) {
     return { files: {}, findings: [info('plan.native.cfn-nothing', 'Nothing in this plan (or the selected apps) is placed on AWS, so there is no CloudFormation template.')] };
@@ -1630,3 +1633,5 @@ export function cloudFormationFiles(plan      , decision              , design  
 
 /** Exposed for the tests: the stack name the files are written under. */
 export const cfnStackName = (plan      , decision              , design              , options                = {})                     => build(plan, decision, design, options)?.stack;
+
+

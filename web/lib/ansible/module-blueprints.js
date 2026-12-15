@@ -27,6 +27,7 @@
  */
 
                                                                                                                     
+import{withAccessAnalyzerPolicy}from'../cloud/aws-access-analyzer-expert.js';
 import { error, info,              } from '../core/findings.js';
 import { renderYaml,                } from './yaml.js';
 import { ANSIBLE_SCHEMA_INDEX } from './module-schema-index.js';
@@ -993,7 +994,7 @@ export function moduleBlueprint(fqcn        )            {
   };
   // Added, not spread in: a spread would read the getters once, while empty.
   Object.defineProperty(blueprint, 'load', { enumerable: true, value: () => loadModule(fqcn) });
-  return blueprint             ;
+  return fqcn==='community.aws.accessanalyzer_validate_policy_info'?withAccessAnalyzerPolicy(blueprint             ):blueprint             ;
 }
 
 /** Every module of every collection, grouped into the platforms they belong to. */

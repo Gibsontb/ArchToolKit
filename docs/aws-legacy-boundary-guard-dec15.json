@@ -1,0 +1,22 @@
+{
+  "date":"2026-12-15",
+  "scope":"AWS migration generation from legacy supported plan-file imports with explicit government/air-gap requirements or actual restricted AWS receiving regions",
+  "problem":"Legacy files may declare Requirements directly without a wizard receipt or modern application design answers. Existing wizard-only export gates skipped these declarations, allowing an actual GovCloud design to produce MGN execution and project code despite the full receiving-boundary workflow remaining unqualified.",
+  "beforeEvidence":".work/tmp/legacy-boundary-seam-browser-iWZC3H/report.json and actual-mgn-audit.json: genuine supported file input, actual Reports ZIP and Execute handler. The GovCloud input has consistent us-gov-west-1 network/subnet zones, explicit government-region sovereignty, no receipt/modern answers. Exact downloaded project contains two distinct source-UID aws-mgn targets in us-gov-west-1, MGN start-test script and literal GovCloud provider; standalone kit is available. Safe commercial control also generates.",
+  "sourceProbe":".work/tmp/legacy-boundary-seam-F3ub81/report.json",
+  "correctionToInitialAssessment":"Restricted-commercial and blank-region source probes without explicit AWS selection were engine-excluded from AWS. Their generic discovery/CI files are not evidence of a full AWS bypass. The accepted concrete reproduction is the actual GovCloud design and matching runnable AWS migration targets.",
+  "implementation":[
+    "wizardHandoffPolicyFindings checks actual AWS PlatformDesign entries, never the allowed-platform list or a recommendation alone.",
+    "Actual AWS designs with explicit government-region/air-gapped sovereignty or current/actual GovCloud/restricted receiving regions produce an actionable blocking finding without requiring a wizard receipt.",
+    "generateAppStack rechecks the actual selected slice design after computing it; direct Terraform/stacks, Ansible/site, execution kit and combined project already pass actual designs to the shared guard.",
+    "Combined project preserves reviewable plan/report intent and withholds executable parts. No approval checkbox, commercial fallback or alternate destination is introduced."
+  ],
+  "sourceFiles":["src/multicloud/plan/intake/wizard-handoff-policy.ts","src/multicloud/plan/apps/generate.ts","src/multicloud/plan/generate/native/cloudformation.ts"],
+  "tests":"14 focused existing wizard/current-region and new legacy tests pass. New supported envelope tests cover direct requirements, public export guards, project review-only behavior, commercial/HSM/sovereign-region/dedicated controls and an actual VMware-only model with restricted requirements. Direct migration CloudFormation files API additionally blocks actual restricted AWS designs, preserving commercial/HSM controls; standalone Add Service native components are separate and unaffected.",
+  "afterEvidence":".work/tmp/legacy-boundary-guard-browser-ySNrXi/report.json: same supported GovCloud plan import now produces review-only Reports ZIP retaining requirements, no cloud executable files, and no standalone kit download. Safe commercial plan still produces two AWS MGN targets; legacy HSM commercial plan retains two targets plus explicit var.kms_custom_key_store_id in its actual Terraform landing zone. Zero pageerrors/external requests.",
+  "preservedScope":["Legitimate legacy commercial plans","Actual non-AWS/on-premises designs","Legacy HSM custom-key-store references, without claiming the store is initialized or authorized","Sovereign-region/dedicated declarations without a demonstrated restricted AWS contradiction","Separately qualified individual government-region service components"],
+  "openRequirement":"Implement and qualify the complete government/restricted receiving-boundary migration workflow with actual owner data-handling, endpoint/client crypto/product/architecture, identity/replication/pilot/recovery and operational evidence. Withholding unqualified output is a software guard, not completion of that workflow or government authorization.",
+  "limits":["No live AWS, MGN execution, installer, credentials, transfer, data or policy changes","No whole-platform classification closure or government deployment claim","No global TypeScript pass is claimed"],
+  "authorizationGranted":false,
+  "governmentMigrationComplete":false
+}

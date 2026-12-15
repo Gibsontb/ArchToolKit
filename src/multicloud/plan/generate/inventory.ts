@@ -1198,7 +1198,7 @@ export function groupVars({ plan, design, model }: GroupVarsInput, findings: Fin
       header.push(
         'AWS: Linux hosts are reached through Session Manager, which needs no inbound',
         'port. The bucket is the landing zone\'s log bucket; export its name first:',
-        '  export ATK_AWS_SSM_BUCKET=$(terraform -chdir=../terraform/aws output -raw landing-zone_log_destination | sed \'s/^arn:aws:s3::://\')',
+        '  export ATK_AWS_SSM_BUCKET=$(terraform -chdir=../terraform/aws output -raw landing-zone_log_destination | sed \'s/^arn:[a-z0-9-]*:s3::://\')',
         'Windows hosts use WinRM (group_vars/windows.yml wins over this file).',
       );
       vars.ansible_connection = 'amazon.aws.aws_ssm';

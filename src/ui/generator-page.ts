@@ -290,11 +290,11 @@ export function mountGeneratorPage(root: HTMLElement, options: GeneratorOptions)
         envelope(options.settingsKind, {
           target,
           blueprint: blueprint?.id ?? null,
-          values: stripSecrets(values as unknown as Json),
+          values: stripSecrets((blueprint?.sanitizeSettings?.(values)??values) as unknown as Json),
           ...(options.stack
             ? {
                 stackName: stackName.value.trim(),
-                stack: stripSecrets(stackItems.map((i) => ({ id: i.id, blueprintId: i.blueprintId, label: i.label, values: i.values })) as unknown as Json),
+                stack: stripSecrets(stackItems.map((i) => ({ id: i.id, blueprintId: i.blueprintId, label: i.label, values: blueprintById(i.blueprintId)?.sanitizeSettings?.(i.values)??i.values })) as unknown as Json),
               }
             : {}),
         }) as unknown as Json,

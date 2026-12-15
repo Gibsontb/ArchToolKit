@@ -78,10 +78,16 @@ export function deliveryStatus(scope,current,reviews={}){
   if(item.open.length)return false;
   if(item.disposition!=='alias')return true;
   if(seen.has(item.id))return false;
-  seen.add(item.id);const target=byId.get(item.aliasOf);return !!target&&canonicalClosed(target,seen);
+  seen.add(item.id);const target=byId.get(item.aliasOf);
+  // A shared product name does not qualify interfaces absent from its canonical form.
+  // Use current offered IDs, not the historical scope or review coverage prose.
+  const offered=currentById.get(item.id),canonical=currentById.get(item.aliasOf);
+  if(!offered||!canonical)return false;
+  if(['terraform','native','ansible'].some(kind=>(offered[kind]??[]).some(id=>!(canonical[kind]??[]).includes(id))))return false;
+  return !!target&&canonicalClosed(target,seen);
  }
  for(const item of items)if(item.disposition==='alias'&&!canonicalClosed(item)){
-  item.open.push('canonical-service-open-or-alias-cycle');item.state='open';
+  item.open.push('canonical-service-open-or-alias-cycle-or-uncovered-interface');item.state='open';
  }
  const integration=INTEGRATIONS.map(id=>{
   const requirements=remainingRequirements(reviews.integrationProgress?.[id]?.remainingWork),open=[];

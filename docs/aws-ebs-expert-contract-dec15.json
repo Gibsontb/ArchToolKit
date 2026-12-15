@@ -1,0 +1,377 @@
+{
+  "kind": "archtoolkit.ebs-expert-offered-resource-contract",
+  "version": 1,
+  "date": "2026-12-15",
+  "state": "RAW_RESOURCE_CONTRACT_QUALIFIED_SERVICE_ENTRY_STILL_PARTIAL",
+  "service": "amazon-elastic-block-store",
+  "exactOfferedSurface": {
+    "terraform": [
+      "aws_service_ebs",
+      "aws_app_sap_certified",
+      "res_aws_ebs_default_kms_key",
+      "res_aws_ebs_encryption_by_default",
+      "res_aws_ebs_fast_snapshot_restore",
+      "res_aws_ebs_snapshot",
+      "res_aws_ebs_snapshot_block_public_access",
+      "res_aws_ebs_snapshot_copy",
+      "res_aws_ebs_snapshot_import",
+      "res_aws_ebs_volume",
+      "res_aws_ebs_volume_copy",
+      "res_aws_snapshot_create_volume_permission",
+      "res_aws_volume_attachment",
+      "aws_estate_rehost",
+      "aws_mig_compute"
+    ],
+    "native": [],
+    "ansible": []
+  },
+  "pendingBeforeFullEntryClosure": [
+    "aws_app_sap_certified exact offered pattern qualification/reuse",
+    "aws_estate_rehost exact offered pattern qualification/reuse",
+    "aws_mig_compute exact offered pattern qualification/reuse"
+  ],
+  "implementation": [
+    "src/terraform/aws-ebs-expert-contracts.ts",
+    "src/terraform/aws-raw-contracts.ts",
+    "src/terraform/schema-blueprints.ts: exact imported URL variable sensitive marker"
+  ],
+  "tests": "src/terraform/aws-ebs-expert-contracts.test.ts: five focused cases pass.",
+  "sourceBaseline": ".work/tmp/ebs-expert-source-AOPwdP/report.json",
+  "actualReports": [
+    ".work/tmp/ebs-expert-browser-4dSDfC/report.json",
+    ".work/tmp/ebs-expert-browser-mmyvAx/report.json"
+  ],
+  "actualResources": 11,
+  "actualPackages": 12,
+  "actualPackageRows": [
+    {
+      "id": "default-key",
+      "resource": "res_aws_ebs_default_kms_key",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\default-key.zip",
+      "sha256": "39364df9788d5e26567eb5cb682a36f1f54b60bd2611e40535b7d5799df9653b",
+      "values": {
+        "r.key_arn": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-4234-8234-123456789012",
+        "ebs_account_effects_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_account_effects_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "default-encryption",
+      "resource": "res_aws_ebs_encryption_by_default",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\default-encryption.zip",
+      "sha256": "12766f7814772bb318103dfec0250dd5c8ef883fdafc6e95fffd987593bd1c63",
+      "values": {
+        "r.enabled": "true",
+        "ebs_account_effects_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_account_effects_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "fast-restore",
+      "resource": "res_aws_ebs_fast_snapshot_restore",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\fast-restore.zip",
+      "sha256": "ef5da6ff1fbeb4dcf4213fdb840b229f87c44ca423ab22f64ac4e8d220e6199e",
+      "values": {
+        "r.availability_zone": "us-east-1a",
+        "r.snapshot_id": "snap-0123456789abcdef0",
+        "ebs_fast_restore_cost_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_fast_restore_cost_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot",
+      "resource": "res_aws_ebs_snapshot",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot.zip",
+      "sha256": "576fee8e2649ae92d288f5921e1f5458978298980708614057787eed143ec356",
+      "values": {
+        "r.volume_id": "vol-0123456789abcdef0",
+        "r.storage_tier": "standard",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed archive restore effects blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "block-public",
+      "resource": "res_aws_ebs_snapshot_block_public_access",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\block-public.zip",
+      "sha256": "fa9aba2bd51cd5e6459766559381149b03d3dea02de38758a787dc74759c346c",
+      "values": {
+        "r.state": "block-all-sharing",
+        "ebs_account_effects_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_account_effects_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-copy",
+      "resource": "res_aws_ebs_snapshot_copy",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot-copy.zip",
+      "sha256": "866c1f2d22e70b42b14a83daa73719a08c06707f833074feef0a4018ae0bc934",
+      "values": {
+        "r.source_region": "us-west-2",
+        "r.source_snapshot_id": "snap-0123456789abcdef0",
+        "r.encrypted": "true",
+        "r.storage_tier": "standard",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-import",
+      "resource": "res_aws_ebs_snapshot_import",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot-import.zip",
+      "sha256": "2792fe3bd822674ac21c10b3e30669a09f771d12be961e7dfcaa73a8f555ce8c",
+      "values": {
+        "r.disk_container.format": "VMDK",
+        "r.disk_container.url": "s3://reviewed-synthetic-bucket/reviewed-image.vmdk",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "literal credential-bearing URL blocked without echo"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "volume",
+      "resource": "res_aws_ebs_volume",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\volume.zip",
+      "sha256": "9b6d70483a429004dfdc61dccad37dfa4d35942547e7612df37c68f212e8aa8c",
+      "values": {
+        "r.availability_zone": "us-east-1a",
+        "r.size": "100",
+        "r.type": "gp3",
+        "r.encrypted": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed shared block device blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "volume-copy",
+      "resource": "res_aws_ebs_volume_copy",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\volume-copy.zip",
+      "sha256": "4af0d7f2f36087047669fed90431fa1cdd6910732b8482b898e78bb92060b965",
+      "values": {
+        "r.source_volume_id": "vol-0123456789abcdef0",
+        "r.size": "100",
+        "r.volume_type": "gp3",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-permission",
+      "resource": "res_aws_snapshot_create_volume_permission",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\snapshot-permission.zip",
+      "sha256": "12434cc79d904ec5076f60e5936b5d8c530118ba7333cfda04e4eea92a2556da",
+      "values": {
+        "r.account_id": "210987654321",
+        "r.snapshot_id": "snap-0123456789abcdef0",
+        "ebs_snapshot_sharing_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_snapshot_sharing_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "attachment",
+      "resource": "res_aws_volume_attachment",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-4dSDfC\\attachment.zip",
+      "sha256": "1458387a3d11e91c6b6b2555c4b6f0fc2827eb25d74a54b6fb1258c4238e84a5",
+      "values": {
+        "r.device_name": "/dev/sdf",
+        "r.instance_id": "i-0123456789abcdef0",
+        "r.volume_id": "vol-0123456789abcdef0",
+        "r.force_detach": "false",
+        "r.stop_instance_before_detaching": "false",
+        "ebs_attachment_reviewed": "true",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "unreviewed ebs_attachment_reviewed blocked"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    },
+    {
+      "id": "snapshot-import-variable",
+      "resource": "res_aws_ebs_snapshot_import",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ebs-expert-browser-mmyvAx\\snapshot-import-variable.zip",
+      "sha256": "d6921e35164fb7724c9087853eb3208bde94dbc6b1fa0b75eb7ff933f6d2d403",
+      "values": {
+        "r.disk_container.format": "VMDK",
+        "r.disk_container.url": "var.signed_image_url",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      },
+      "sourceProcedureExact": true,
+      "sourceResourceExact": true
+    }
+  ],
+  "actualNegativeGuards": 9,
+  "protectedVariable": {
+    "resource": "aws_ebs_snapshot_import",
+    "field": "disk_container.url",
+    "input": "var.signed_image_url",
+    "emitted": "variables.tf declaration sensitive=true; no Default",
+    "ordinaryPublicOrS3UrlsAllowed": true,
+    "credentialBearingLiteralUrlRejectedWithoutEcho": true
+  },
+  "providerValidation": "All12 actual downloaded ZIPs validate with cached Terraform/AWS6.74, zero diagnostics; no plan/apply or registry download.",
+  "guidedReuse": {
+    "proof": ".work/tmp/ebs-guided-reuse-lmEeev/report.json",
+    "packages": 24,
+    "currentBuilderFilesExact": true,
+    "sharedImplementationDelta": "Included file index only; nonindex body exact",
+    "previousProviderEvidence": "Jhq9fy16 distinct current empty-volume modules; CH849Q8 snapshot modules and explicit digest reconciliation in existing review. No old provider/SDK/mock matrix rerun."
+  },
+  "qualificationBoundary": [
+    "No Snapshot Lock resource is offered here; archive/protection/final snapshot are not immutable Snapshot Lock.",
+    "Declarations and intent do not prove effective IAM/KMS/guest filesystem, source consistency, live recovery, classified authorization or application migration.",
+    "No AWS calls, data transfer, live snapshots/volumes/attachments or guaranteed savings.",
+    "Credential-bearing URL variable masking does not encrypt Terraform state or make arbitrary deployment/logging paths safe.",
+    "Full catalog entry remains open until all three additional pattern builders have explicit evidence."
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/ebs/latest/userguide/encryption-by-default.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/block-public-access-snapshots.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/manage-fsr-enable.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modifying-snapshot-permissions.html",
+    "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-detaching-volume.html",
+    "https://docs.aws.amazon.com/vm-import/latest/userguide/vmimport-import-snapshot.html"
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "liveOperations": false,
+  "reviewRecordsChanged": false
+}

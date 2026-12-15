@@ -290,11 +290,11 @@ export function mountGeneratorPage(root             , options                  )
         envelope(options.settingsKind, {
           target,
           blueprint: blueprint?.id ?? null,
-          values: stripSecrets(values                   ),
+          values: stripSecrets((blueprint?.sanitizeSettings?.(values)??values)                   ),
           ...(options.stack
             ? {
                 stackName: stackName.value.trim(),
-                stack: stripSecrets(stackItems.map((i) => ({ id: i.id, blueprintId: i.blueprintId, label: i.label, values: i.values }))                   ),
+                stack: stripSecrets(stackItems.map((i) => ({ id: i.id, blueprintId: i.blueprintId, label: i.label, values: blueprintById(i.blueprintId)?.sanitizeSettings?.(i.values)??i.values }))                   ),
               }
             : {}),
         })                   ,

@@ -1,3 +1,4 @@
+import{awsEbsPatternProcedure}from'../../aws-ebs-pattern-procedures.ts';
 /**
  * `<p>_app_sap_certified` (tier pattern `sap-certified`, addendum A.4.2 SAP,
  * A.4.4) and `azure_app_sap_acss`: the SAP landscape's VMs on certified
@@ -468,14 +469,14 @@ function sap(platform: MigCloud): Blueprint {
     id: `${platform}_app_sap_certified`,
     label: 'App SAP landscape (certified VMs and volume layout)',
     group: PATTERN_GROUP,
-    description: `The SAP landscape's VMs on ${CLOUD[platform]}: HANA hosts on SAP-certified types with /hana/data, /hana/log, /hana/shared and /usr/sap volumes sized from the HANA memory, ASCS and application servers with /usr/sap (and /sapmnt), dual-stack where the network is, tagged for the SAP plays and paths.`,
+    description: (platform==='aws'?'Infrastructure layout only; no SAP installation, data migration or certification is established. ':'')+`The SAP landscape's VMs on ${CLOUD[platform]}: HANA hosts on SAP-certified types with /hana/data, /hana/log, /hana/shared and /usr/sap volumes sized from the HANA memory, ASCS and application servers with /usr/sap (and /sapmnt), dual-stack where the network is, tagged for the SAP plays and paths.`,
     inputs: sapInputs(platform),
     emits: EMITS[platform],
     build: (values: BlueprintValues) => {
       const findings: Finding[] = [];
       const blocks = platform === 'aws' ? awsSap(values, findings) : platform === 'azure' ? azureSap(values, findings) : platform === 'google' ? googleSap(values, findings) : ociSap(values, findings);
       findings.push(info('tf.app.sap-ratios', 'The HANA volume sizes use the common starting ratios (data 1.2 × memory, log 0.5 × memory up to 512 GiB, shared 1 × memory up to 1 TiB): check them against the cloud\'s SAP storage guide for the size (verify).', { source: SAP_STORAGE_SOURCES[platform] }));
-      return { files: { 'main.tf': patternMainTf(blocks, `${CLOUD[platform]} SAP landscape: ${appOf(values).name}`) }, findings };
+      return { files: { 'main.tf': patternMainTf(blocks, `${CLOUD[platform]} SAP landscape: ${appOf(values).name}`),...(platform==='aws'?{'PATTERN-PROCEDURE.md':awsEbsPatternProcedure('aws_app_sap_certified')}:{}) }, findings };
     },
   };
 }

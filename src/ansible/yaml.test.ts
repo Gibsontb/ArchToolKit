@@ -8,6 +8,13 @@ import { renderYaml, needsQuoting, quoteScalar } from './yaml.ts';
  * failing. These tests name the real-world value each rule protects.
  */
 describe('ansible/yaml: quoting', () => {
+  it('preserves date and timestamp strings including IAM policy versions',()=>{
+    for(const value of ['2012-10-17','2026-12-15T08:30:00Z','2026-12-15 08:30:00+00:00']){
+      expect(needsQuoting(value)).toBe(true);
+      expect(renderYaml({Version:value})).toContain("Version: '"+value+"'");
+    }
+    expect(needsQuoting('2012-10-17-policy')).toBe(false);
+  });
   it('quotes the YAML 1.1 booleans that look like words', () => {
     // Ansible still reads YAML 1.1, where these eleven scalars are booleans.
     for (const word of ['y', 'Y', 'yes', 'No', 'n', 'ON', 'off', 'TRUE', 'false']) {

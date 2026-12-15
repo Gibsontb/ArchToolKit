@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-15",
+  "scope": "Curated access-analyzer additional2native+1Ansible offered forms, supplementing separately qualified canonical guided/raw surfaces; no catalog or review changes",
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_AccessAnalyzer.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-accessanalyzer-archiverule.html",
+    "https://docs.ansible.com/projects/ansible/latest/collections/community/aws/accessanalyzer_validate_policy_info_module.html"
+  ],
+  "browserProof": ".work/tmp/access-analyzer-extra-browser-WKDAxd/report.json",
+  "results": [
+    {
+      "type": "AWS::AccessAnalyzer::ArchiveRule",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\access-analyzer-extra-browser-LL3w6Z\\cfn_AWS__AccessAnalyzer__ArchiveRule.zip",
+      "sha256": "1f630d17322a554788c9627dcad9ec71458001304958ef514efc1babdc0fc15c",
+      "negativeChecks": [
+        "Unreviewed archive effects blocked"
+      ],
+      "reusedExactNativeFrom": ".work/tmp/access-analyzer-extra-browser-LL3w6Z/report.json"
+    },
+    {
+      "type": "AWS::AccessAnalyzer::Analyzer",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\access-analyzer-extra-browser-LL3w6Z\\cfn_AWS__AccessAnalyzer__Analyzer.zip",
+      "sha256": "684128f68ee1575ba08689ad08f969fc3367d7e22b5ba9a2a8afe4425af6e3bb",
+      "negativeChecks": [
+        "Unreviewed archive effects blocked"
+      ],
+      "reusedExactNativeFrom": ".work/tmp/access-analyzer-extra-browser-LL3w6Z/report.json"
+    },
+    {
+      "type": "community.aws.accessanalyzer_validate_policy_info",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\access-analyzer-extra-browser-WKDAxd\\mod_community_aws_accessanalyzer_validate_policy_info.zip",
+      "sha256": "99fc3c79821529f7a1ac57a24e5a52ea24dd77018bd770292397f0d43d895268",
+      "negativeChecks": [
+        "Duplicate policy keys blocked"
+      ]
+    }
+  ],
+  "offlineValidation": {
+    "native": [
+      {
+        "type": "AWS::AccessAnalyzer::ArchiveRule",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::AccessAnalyzer::Analyzer",
+        "version": "1.61.0",
+        "findings": 0
+      }
+    ],
+    "ansible": [
+      {
+        "type": "community.aws.accessanalyzer_validate_policy_info",
+        "officialCollection": "11.1.0",
+        "yamlParsed": true,
+        "moduleArgumentsValidated": true,
+        "argumentKeys": [
+          "policy",
+          "policy_type",
+          "region",
+          "results_filter"
+        ]
+      }
+    ],
+    "ansibleCliRun": false,
+    "network": false
+  },
+  "exactResourceBytes": {
+    "method": "Current factories with ONLY new delegate removed in isolated scratch module; original source not edited",
+    "rows": [
+      {
+        "type": "AWS::AccessAnalyzer::Analyzer",
+        "files": {
+          "template.json": "bb92d0fa8be9faace0b091f8fe6a4ae2b0c1e58ca941883ce1e906284bf023a9"
+        },
+        "allPreWrapperBytesIdentical": true
+      },
+      {
+        "type": "AWS::AccessAnalyzer::ArchiveRule",
+        "files": {
+          "template.json": "7d207551909d62c6e86845af7448d4e18701f3672e87dddafe8d029ec60cea88"
+        },
+        "allPreWrapperBytesIdentical": true
+      },
+      {
+        "type": "community.aws.accessanalyzer_validate_policy_info",
+        "files": {
+          "this.yml": "fa60aa0e60c8a0712829018a53caf00556cc658da8a03049941a7d9d90bd8945",
+          "requirements.yml": "9868762eecc067cd8b1ed7660a41578bdacab600ba635310a1a879ee4b5d8b25"
+        },
+        "allPreWrapperBytesIdentical": true
+      }
+    ]
+  },
+  "yamlDateCorrection": {
+    "source": "src/ansible/yaml.ts",
+    "reason": "IAM policy Version/date/timestamp strings must not deserialize to dates",
+    "independentProof": ".work/tmp/yaml-date-roundtrip-rlZt2t/report.json",
+    "changedAnsibleGuiOnly": true
+  },
+  "focusedTests": {
+    "passed": 29
+  },
+  "runtimeAliasAudit": {
+    "awsAzureDifferences": 0
+  },
+  "limits": [
+    "No actual Ansible CLI run; official collection11.1 data/YAML argument validation only",
+    "No AWS API calls, analyzer creation, archive mutation, policy deployment or effective-authorization validation",
+    "Two baseline native templates and current policy module contract; arbitrary expert semantic combinations need change-set/live owner validation",
+    "Archive review is intent acknowledgement, never authorization or remediation"
+  ],
+  "liveDeployment": false
+}

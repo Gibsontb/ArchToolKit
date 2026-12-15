@@ -47,6 +47,8 @@ export function needsQuoting(value: string): boolean {
   if (value !== value.trim()) return true;
   if (RESERVED_WORDS.has(value.toLowerCase())) return true;
   if (NUMERIC.test(value)) return true;
+  // YAML 1.1 implicitly constructs dates/timestamps, including IAM policy versions.
+  if (/^\d{4}-\d{1,2}-\d{1,2}(?:$|[Tt \t])/.test(value)) return true;
   if (INDICATORS.has(value[0] as string)) return true;
   // A colon followed by space, or a trailing colon, starts a mapping.
   if (/:\s/.test(value) || value.endsWith(':')) return true;

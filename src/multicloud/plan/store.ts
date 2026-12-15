@@ -23,6 +23,7 @@
 
 import { open, run } from '../../kit/idb.ts';
 import {parseRdmLedger} from '../../vmware/aws-rdm-ledger.ts';
+import{parseAwsMigrationBoundary}from'./aws-migration-boundary.ts';
 import type {Finding} from '../../core/findings.ts';
 import { openEnvelope, stripSecrets, SETTINGS_KINDS, type SettingsEnvelope } from '../../kit/settings-file.ts';
 import { isRecord, type Json } from '../../editor/doc.ts';
@@ -151,7 +152,7 @@ export function onPlanSaved(listener: (message: PlanSavedMessage) => void): () =
 export async function loadPlan(): Promise<Plan | null> {
   const value = await run<unknown>(PLAN_STORE, 'readonly', (store) => store.get(PLAN_KEY));
   if (value === null || value === undefined) return null;
-  const read = planFromEnvelope(value as Json);
+  const read = planFromEnvelope(value as Json,{portableImport:false});
   return 'ok' in read ? read.ok : null;
 }
 
@@ -392,7 +393,7 @@ export function planEnvelope(plan: Plan): SettingsEnvelope {
  * filled from their defaults when present, and left out when absent (their
  * readers use `?? default…()`).
  */
-export function planFromEnvelope(value: Json): { ok: Plan } | { error: string } {
+export function planFromEnvelope(value: Json,options:{portableImport?:boolean}={}): { ok: Plan } | { error: string } {
   const opened = openEnvelope(value, PLAN_KIND, SETTINGS_KINDS);
   if ('error' in opened) return opened;
   const v = opened.ok;
@@ -415,6 +416,8 @@ export function planFromEnvelope(value: Json): { ok: Plan } | { error: string } 
   };
   const w = rec(v.waveSettings);
   let sharedStorage:Plan['sharedStorage'];
+  let awsMigrationBoundary:Plan['awsMigrationBoundary'];
+  if(v.awsMigrationBoundary!==undefined){try{awsMigrationBoundary=parseAwsMigrationBoundary(v.awsMigrationBoundary,{portableImport:options.portableImport!==false});}catch(cause){return{error:'Invalid AWS migration boundary: '+(cause instanceof Error?cause.message:String(cause))};}}
   if(v.sharedStorage!==undefined){try{sharedStorage=parseRdmLedger(v.sharedStorage);}catch(cause){return{error:'Invalid shared-storage ledger: '+(cause instanceof Error?cause.message:String(cause))};}}
   const mode: PlanMode = (PLAN_MODE_VALUES as readonly string[]).includes(v.mode as string) ? (v.mode as PlanMode) : 'migrate';
 
@@ -443,6 +446,7 @@ export function planFromEnvelope(value: Json): { ok: Plan } | { error: string } 
     ...(isRecord(v.dcExit) ? { dcExit: dcExitFrom(v.dcExit) } : {}),
     ...(isRecord(v.networks) ? { networks: networksFrom(v.networks) } : {}),
     ...(sharedStorage?{sharedStorage}:{}),
+    ...(awsMigrationBoundary?{awsMigrationBoundary}:{}),
   };
   if(plan.sharedStorage&&plan.sharedStorage.planId!==plan.id)return{error:'Shared-storage ledger belongs to another plan.'};
   return { ok: plan };

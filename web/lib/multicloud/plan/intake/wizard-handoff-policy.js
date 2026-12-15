@@ -69,6 +69,15 @@ export function applyWizardHandoffPolicy(plan     ,input                  )     
 /** Re-evaluate declarations for every export; stored finding arrays are never an authorization bypass. */
 export function wizardHandoffPolicyFindings(plan     ,design                                )          {
  const direct          =[];
+ // Legacy plan files can declare the boundary directly without wizard answers.
+ // Inspect only actual AWS targets, not an allowed-platform list or a recommendation.
+ if(design?.platforms.some(p=>p.platform==='aws')){
+  const required=plan.requirements.sovereignty;
+  const aws=design.platforms.filter(p=>p.platform==='aws');
+  const regions=[plan.requirements.regions.aws?.primary,plan.requirements.regions.aws?.dr,...aws.flatMap(p=>[p.region,p.drRegion])].filter((r)            =>!!r);
+  const restrictedAws=regions.some(r=>['govcloud','restricted','secret','top-secret'].includes(regionEnvironment('aws',r)));
+  if(required==='government-region'||required==='air-gapped'||restrictedAws)direct.push(error('wizard.handoff.legacy-aws-boundary','This actual AWS migration design declares a government or air-gapped receiving boundary. That full migration/execution path is not qualified here; preserve the declared requirements and review the destination rather than substituting commercial defaults. Individual separately qualified service workflows remain separate.',{path:required==='government-region'||required==='air-gapped'?'requirements.sovereignty':'requirements.regions.aws'}));
+ }
  const receipt=wizardHandoffReceipt(plan);
  const awsDeclaration=receipt?.target==='aws'||(plan.appPlans??[]).some(app=>(app.design?.cloud??app.platform)==='aws'&&Object.keys(app.design?.answers??{}).some(key=>['dataSensitivity','securityBaseline','secretsModel','complianceNotes','dataProtection'].includes(key)));
  if(design&&awsDeclaration){
@@ -108,7 +117,7 @@ export function wizardHandoffPolicyFindings(plan     ,design                    
 
 export function assertWizardHandoffExportAllowed(plan     ,design                                )     {
  const blocked=wizardHandoffPolicyFindings(plan,design).filter(f=>f.severity==='error');
- if(blocked.length)throw Error('Wizard declarations require reconciliation before executable export: '+blocked.map(f=>f.message).join(' '));
+ if(blocked.length)throw Error('Migration boundary and wizard declarations require reconciliation before executable export: '+blocked.map(f=>f.message).join(' '));
 }
 
 /** Presentation only; malformed receipts are separately blocked by the policy findings. */

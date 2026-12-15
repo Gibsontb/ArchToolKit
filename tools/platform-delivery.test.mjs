@@ -29,6 +29,29 @@ test('aliases inherit canonical gaps and cycles never count as completed service
  const pending=deliveryStatus(scoped,scoped,{services:{a:alias('b')}});
  assert.equal(pending.services.find(s=>s.id==='a').state,'open');
 });
+test('aliases inherit only current canonical offered interfaces, including through chains',()=>{
+ const alias=aliasOf=>({disposition:'alias',aliasOf,rationale:'same product'});
+ const canonical={...review.services.compute};
+ const run=(rows,services)=>{const s=snapshot('aws',rows);return deliveryStatus(s,s,{services});};
+ const offered={terraform:[{id:'tf'}],native:['Native'],ansible:[{id:'ansible'}]};
+ const rows=[{...row('a'),...offered},{...row('b'),...offered},{...row('c'),...offered}];
+ const services={a:alias('b'),b:alias('c'),c:canonical};
+ assert.equal(run(rows,services).counts.locallyVerified,3);
+ for(const kind of ['terraform','native','ansible']){
+  const extra=kind==='native'?'extra':{id:'extra'};
+  const changed=rows.map(r=>r.id==='b'?{...r,[kind]:[...r[kind],extra]}:r);
+  const result=run(changed,services);
+  assert.equal(result.services.find(s=>s.id==='b').state,'open',kind);
+  assert.equal(result.services.find(s=>s.id==='a').state,'open','chain must not bypass uncovered '+kind);
+  assert.equal(result.services.find(s=>s.id==='c').state,'locally-verified');
+ }
+ const subset=rows.map(r=>r.id==='a'?row('a'):r);
+ assert.equal(run(subset,services).counts.locallyVerified,3);
+ // A reviewed wiring update cannot make extra current interfaces inherit coverage.
+ const frozen=snapshot('aws',rows),current=snapshot('aws',rows.map(r=>r.id==='a'?{...r,native:['Native','NewNative']}:r));
+ const updated={...services,a:{...services.a,reviewedWiring:wiringDigest(current.services.find(r=>r.id==='a'))}};
+ assert.equal(deliveryStatus(frozen,current,{services:updated}).services.find(s=>s.id==='a').state,'open');
+});
 test('retirement and nondeployable dispositions require source and applicable export evidence',()=>{
  for(const disposition of ['retired','not-deployable']){
   assert.equal(deliveryStatus(scope,scope,{services:{compute:{disposition,rationale:'review'}}}).counts.locallyVerified,0);

@@ -1,3 +1,4 @@
+import{awsEbsPatternProcedure}from'./aws-ebs-pattern-procedures.ts';
 /**
  * Terraform from the imported estate.
  *
@@ -20,7 +21,7 @@
  * and VSPHERE_PASSWORD, the clouds their usual credential chains.
  */
 
-import { info, warning, type Finding } from '../core/findings.ts';
+import { error, info, warning, type Finding } from '../core/findings.ts';
 import {
   isWorkload,
   scopedKey,
@@ -150,16 +151,7 @@ interface Row {
 export function rehostFiles(inventory: Inventory | null | undefined, options: RehostOptions): EstateFiles {
   const findings: Finding[] = [];
   const { vms, skipped } = vmsInScope(inventory, options);
-  if (!inventory) {
-    findings.push(
-      warning('estate.terraform.no-estate', 'No estate is loaded, so there are no VMs to write.', {
-        remediation: 'Import an RVTools export with the strip at the top of the page.',
-      }),
-    );
-  } else if (!options.cluster) {
-    findings.push(warning('estate.terraform.no-cluster', 'Choose a source cluster to rehost.'));
-  }
-
+  if(!inventory||!options.cluster||vms.length===0)return{files:{},findings:[error(!inventory?'estate.terraform.no-estate':'estate.terraform.empty-scope',!inventory?'Import and load the saved RVTools inventory before generating target infrastructure.':!options.cluster?'Choose a source cluster before generating target infrastructure.':'No eligible VMs remain in this cluster/folder and power/blocker scope. Review the selected inventory and exclusions; no target resources were generated.',{path:'source_cluster'})]};
   const used = new Set<string>();
   const rows: Row[] = [];
   const unfit: string[] = [];
@@ -214,6 +206,7 @@ export function rehostFiles(inventory: Inventory | null | undefined, options: Re
 
   const source = (r: Row): string => `${(r.vm.vcenter ?? '').split('.')[0]}/${r.vm.cluster ?? ''}`;
   const keyWidth = Math.max(0, ...rows.map((r) => q(r.key).length));
+  if(rows.length===0)return{files:{},findings:[...findings,error('estate.terraform.no-targets','No selected source VM has a supported target size; review the workload and placement instead of generating an empty target template.',{path:'source_cluster'})]};
   const vmLines = rows.map((r) => {
     const parts = [
       `type = ${q(r.type)}`,
@@ -267,14 +260,14 @@ ${vmLines.join('\n')}
   const top = header([
     `Rehost ${rows.length} VM(s) from ${options.cluster || 'no cluster'} to ${providerFor(options.cloud === 'google' ? 'google' : options.cloud).label}`,
     '',
-    'The replication service copies the disks; this declares what each VM becomes:',
+    options.cloud==='aws'?'AWS infrastructure skeleton only: generic images and empty disks, no MGN replication/adoption.':'The replication service copies the disks; this declares what each VM becomes:',
     'the instance type sized from its vCPU and memory, and a disk per VMDK.',
     'Raw device mappings are not included — they move as storage, not as disks.',
     'rehost-plan.csv beside this file lists every VM, its target and what to check first.',
   ]);
 
   const main = [top, '', requiredProvider(options.cloud), '', PROVIDER_AND_VARS[options.cloud](options.region), '', locals, '', RESOURCES[options.cloud]].join('\n');
-  return { files: { 'main.tf': `${main.trimEnd()}\n`, 'rehost-plan.csv': `${csv}\n` }, findings };
+  return { files: { 'main.tf': `${main.trimEnd()}\n`, 'rehost-plan.csv': `${csv}\n`,...(options.cloud==='aws'?{'PATTERN-PROCEDURE.md':awsEbsPatternProcedure('aws_estate_rehost')}:{}) }, findings };
 }
 
 const IMAGE_VAR = `variable "image_ids" {

@@ -27,6 +27,7 @@ import { code, shScript } from '../lib-sh.ts';
 import type { ManifestItem } from '../manifest.ts';
 import type { PathContext, PathGenerator, ToolNeed } from '../registry.ts';
 import { csvText, jsonText, placementOf, sgKey, subnetKey, TF_OUTPUT_FN, type Placement } from './cloud-shared.ts';
+import{isGovMgnRegion}from'../../../../cloud/aws-gov-endpoints.ts';
 import {MGN_BINDING_RUNTIME} from './mgn-binding-runtime.ts';
 import {planTagValue} from '../../../../terraform/blueprints/migration/common.ts';
 
@@ -123,7 +124,7 @@ export function replicationTemplate(ctx: PathContext): Record<string, unknown> {
   };
 }
 
-const FUNCTIONS = (replication: 'agent' | 'agentless', lagMax: number): string => code`
+const FUNCTIONS = (replication: 'agent' | 'agentless', lagMax: number,govRegion=''): string => code`
 MGN_DIR="$ATK_HOME/paths/aws-mgn"
 MGN_TF="$\{ATK_TF_AWS_DIR:-$ATK_ROOT/terraform/aws}"
 MGN_INVENTORY="$\{ATK_INVENTORY:-$ATK_ROOT/ansible/inventory}"
@@ -136,7 +137,7 @@ MGN_BINDING_MODE=0
 if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]]; then
   MGN_BINDING_MODE=1
   # Process-local only: no shared CLI profile/configuration is edited.
-  export AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_MAX_ATTEMPTS=1 AWS_USE_FIPS_ENDPOINT=false AWS_USE_DUALSTACK_ENDPOINT=false AWS_CLI_AUTO_PROMPT=off AWS_PAGER=""
+  export AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_MAX_ATTEMPTS=1 AWS_USE_FIPS_ENDPOINT=${govRegion?'true':'false'} AWS_USE_DUALSTACK_ENDPOINT=false AWS_CLI_AUTO_PROMPT=off AWS_PAGER=""
   # Pin every subsequent CLI request too, not just the Python identity reads.
   aws() {
     local service="$\{1:-}" bound_region="" expecting=0 explicit=0 value
@@ -149,11 +150,11 @@ if [[ -e "$MGN_DIR/source-bindings.json" || -L "$MGN_DIR/source-bindings.json" ]
     done
     (( expecting == 0 )) || return 3
     if [[ -z "$bound_region" ]]; then bound_region="$\{r:-}"; fi
-    [[ "$bound_region" == us-east-1 || "$bound_region" == us-west-2 ]] || { atk_log 'Missing or unsupported explicit region in bound MGN CLI path'; return 3; }
+    ${govRegion?'[[ "$bound_region" == '+govRegion+' ]]':'[[ "$bound_region" == us-east-1 || "$bound_region" == us-west-2 ]]'} || { atk_log 'Missing or unsupported explicit region in bound MGN CLI path'; return 3; }
     if (( explicit )); then
-      command aws "$service" "$@" --endpoint-url "https://$service.$bound_region.amazonaws.com"
+      command aws "$service" "$@" --endpoint-url "https://${govRegion?'$endpoint_service':'$service'}.$bound_region.amazonaws.com"
     else
-      command aws "$service" "$@" --region "$bound_region" --endpoint-url "https://$service.$bound_region.amazonaws.com"
+      command aws "$service" "$@" --region "$bound_region" --endpoint-url "https://${govRegion?'$endpoint_service':'$service'}.$bound_region.amazonaws.com"
     fi
   }
 fi
@@ -162,6 +163,7 @@ mgn_region() {
   local t="$\{ATK_TARGET[$1]:-}" r=""
   if [[ "$t" == *:* ]]; then r="$\{t#*:}"; fi
   if [[ -z "$r" || "$r" == "-" ]]; then r="$\{AWS_REGION:-$\{AWS_DEFAULT_REGION:-}}"; fi
+  ${govRegion?'[[ "$r" == '+govRegion+' ]] || atk_die 3 "GovCloud MGN requires the exact reviewed manifest region"':''}
   [[ -n "$r" ]] || atk_die 3 "no AWS region for $1: set AWS_REGION"
   printf '%s' "$r"
 }
@@ -841,7 +843,7 @@ function files(items: readonly ManifestItem[], ctx: PathContext): Record<string,
     paths: PATHS,
     summary: 'AWS Transform MGN (formerly AWS Application Migration Service): agent, launch settings, test, cutover, finalize.',
     needs: ['aws', 'jq', 'terraform', 'sha256sum', ...(replication === 'agent' ? ['ansible-playbook'] : [])],
-    functions: FUNCTIONS(replication, ctx.settings.lagSeconds.server),
+    functions: FUNCTIONS(replication, ctx.settings.lagSeconds.server,ctx.design.platforms.find(p=>p.platform==='aws'&&isGovMgnRegion(p.region))?.region??''),
     verbs: V,
   });
   out[`${DIR}/replication-template.json`] = jsonText(replicationTemplate(ctx));

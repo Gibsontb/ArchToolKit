@@ -35,6 +35,7 @@ import { OS_SCHEMA_DATA } from './os-schema-data.ts';
 import { CLOUD_SCHEMA_INDEX } from './cloud-schema-index.ts';
 import { DISCOVERED_RULES } from './resource-rules-data.ts';
 import { rawAwsInputs, rawAwsFindings, rawAwsProcedure } from './aws-raw-contracts.ts';
+import{ebsImportSettings}from'./aws-ebs-expert-contracts.ts';
 
 // ------------------------------------------------------------------ data ---
 
@@ -1002,14 +1003,15 @@ function materialize(type: string, schema: ResourceSchema): Materialized {
   const optional = schema.a.length - required;
   const blocks = (schema.b ?? []).length;
   const { source, version } = info(provider);
+  const resourceInputs=rawAwsInputs(type,inputs);
   return {
-    inputs: rawAwsInputs(type, inputs),
+    inputs: resourceInputs,
     description:
       `One ${type} resource, with every argument the ${source} ${version} provider takes: ` +
       `${required} required up top, ${optional} optional${blocks > 0 ? `, and ${blocks} nested block${blocks === 1 ? '' : 's'}` : ''} in the sections below. ` +
       'Any field takes a reference — data.x.y.id, var.x — as well as a value.',
     build: (values: BlueprintValues, name: string) => {
-      const contractFindings = rawAwsFindings(type, values, inputs);
+      const contractFindings = rawAwsFindings(type, values, resourceInputs);
       if (contractFindings.length) return { files: {}, findings: contractFindings };
       const out: Emitted = { variables: new Map(), findings: [],resourceType:type };
       const filled: Record<string, BlueprintValues[string]> = { ...values };
@@ -1038,8 +1040,18 @@ function materialize(type: string, schema: ResourceSchema): Materialized {
         }
       }
       const body = renderBlockBody(schema, filled, [], '  ', out, rules);
+      if(type.startsWith('aws_'))for(const input of resourceInputs){
+        if(!input.id.startsWith('r.')||!/sensitive:/.test(input.hint??''))continue;
+        const raw=String(filled[input.id]??'').trim(),reference=/^var\.([A-Za-z_][\w-]*)$/.exec(raw);
+        const token=reference?.[1]??(!raw&&/\brequired\b/.test(input.hint??'')?variableName(input.id.slice(2).split('.')):undefined);
+        if(token&&out.variables.has(token))out.variables.set(token,{...out.variables.get(token)!,sensitive:true});
+      }
       if (type === 'aws_kinesis_firehose_delivery_stream') {
         const token = /^var\.([A-Za-z_][\w-]*)$/.exec(String(values['r.splunk_configuration.hec_token'] ?? '').trim());
+        if (token && out.variables.has(token[1]!)) out.variables.set(token[1]!, { ...out.variables.get(token[1]!)!, sensitive: true });
+      }
+      if (type === 'aws_ebs_snapshot_import') {
+        const token = /^var\.([A-Za-z_][\w-]*)$/.exec(String(values['r.disk_container.url'] ?? '').trim());
         if (token && out.variables.has(token[1]!)) out.variables.set(token[1]!, { ...out.variables.get(token[1]!)!, sensitive: true });
       }
       const resource = body.length > 0 ? `resource "${type}" "${localName(name)}" {\n${body.join('\n')}\n}` : `resource "${type}" "${localName(name)}" {}`;
@@ -1078,6 +1090,7 @@ export function resourceBlueprint(type: string, prefix = 'vmw'): Blueprint {
     label: `${human} (${type})`,
     group: sectionOf(provider, type),
     emits: [type],
+    ...(type==='aws_ebs_snapshot_import'?{sanitizeSettings:ebsImportSettings}:{}),
     get inputs(): readonly BlueprintInput[] {
       return ready()?.inputs ?? [];
     },

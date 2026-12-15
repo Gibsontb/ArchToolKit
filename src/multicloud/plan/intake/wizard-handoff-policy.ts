@@ -2,6 +2,7 @@ import {error,warning,type Finding} from '../../../core/findings.ts';
 import {parseUniqueJson} from '../../../core/strict-json.ts';
 import {PLACEMENT_REGIONS,regionEnvironment} from '../../../kit/placement-regions.ts';
 import type {Plan,Platform,SecurityBaseline,Sovereignty,TargetDesign} from '../types.ts';
+import{awsMigrationBoundaryFindings}from'../aws-migration-boundary.ts';
 
 export const WIZARD_RECEIPT_KEY='migration:setup:wizard-receipt';
 // Stored receipts include the selected estate IDs; the incoming handoff keeps its smaller limit.
@@ -69,6 +70,26 @@ export function applyWizardHandoffPolicy(plan:Plan,input:WizardPolicyInput):{pla
 /** Re-evaluate declarations for every export; stored finding arrays are never an authorization bypass. */
 export function wizardHandoffPolicyFindings(plan:Plan,design?:Pick<TargetDesign,'platforms'>):Finding[]{
  const direct:Finding[]=[];
+ const govActual=!!design?.platforms.some(p=>p.platform==='aws'&&['us-gov-east-1','us-gov-west-1'].includes(p.region));
+ const govFindings=govActual&&design?awsMigrationBoundaryFindings(plan,design):[];
+ const govReviewed=govActual&&govFindings.length===0;
+ const finish=(findings:Finding[])=>{
+  if(!govReviewed)return findings;
+  // A current owner declaration can qualify only this finite Gov VM route.
+  // Unsupported classifications, malformed answers, IL6 and other controls remain errors.
+  const qualified=new Set(['wizard.handoff.legacy-aws-boundary','wizard.handoff.design-region','wizard.handoff.current-boundary','wizard.handoff.boundary','wizard.handoff.sovereignty','wizard.handoff.hsm']);
+  return findings.filter(f=>!qualified.has(f.code));
+ };
+ if(govActual)direct.push(...govFindings);
+ // Legacy plan files can declare the boundary directly without wizard answers.
+ // Inspect only actual AWS targets, not an allowed-platform list or a recommendation.
+ if(design?.platforms.some(p=>p.platform==='aws')){
+  const required=plan.requirements.sovereignty;
+  const aws=design.platforms.filter(p=>p.platform==='aws');
+  const regions=[plan.requirements.regions.aws?.primary,plan.requirements.regions.aws?.dr,...aws.flatMap(p=>[p.region,p.drRegion])].filter((r):r is string=>!!r);
+  const restrictedAws=regions.some(r=>['govcloud','restricted','secret','top-secret'].includes(regionEnvironment('aws',r)));
+  if(required==='government-region'||required==='air-gapped'||restrictedAws)direct.push(error('wizard.handoff.legacy-aws-boundary','This actual AWS migration design declares a government or air-gapped receiving boundary. That full migration/execution path is not qualified here; preserve the declared requirements and review the destination rather than substituting commercial defaults. Individual separately qualified service workflows remain separate.',{path:required==='government-region'||required==='air-gapped'?'requirements.sovereignty':'requirements.regions.aws'}));
+ }
  const receipt=wizardHandoffReceipt(plan);
  const awsDeclaration=receipt?.target==='aws'||(plan.appPlans??[]).some(app=>(app.design?.cloud??app.platform)==='aws'&&Object.keys(app.design?.answers??{}).some(key=>['dataSensitivity','securityBaseline','secretsModel','complianceNotes','dataProtection'].includes(key)));
  if(design&&awsDeclaration){
@@ -88,7 +109,7 @@ export function wizardHandoffPolicyFindings(plan:Plan,design?:Pick<TargetDesign,
   direct.push(...applyWizardHandoffPolicy(plan,{answers:answers as WizardPolicyInput['answers'],target,offering,region}).findings.map(f=>({...f,path:'appPlans.'+app.app+'.design.answers'})));
  }
  const raw=plan.designOverrides[WIZARD_RECEIPT_KEY];
- if(raw===undefined)return direct;
+ if(raw===undefined)return finish(direct);
  try{
   if(typeof raw!=='string'||new TextEncoder().encode(raw).length>RECEIPT_LIMIT)throw Error('Invalid receipt');
   const receipt=parseUniqueJson(raw,{maxCharacters:RECEIPT_LIMIT,maxNodes:RECEIPT_NODES});
@@ -100,7 +121,7 @@ export function wizardHandoffPolicyFindings(plan:Plan,design?:Pick<TargetDesign,
    if(!current||!PLACEMENT_REGIONS.aws?.includes(current))direct.push(error('wizard.handoff.current-region','The current AWS primary region is missing or unrecognized. Restore an explicit selection; a design default cannot replace the declaration.',{path:'requirements.regions.aws.primary'}));
    if(current&&regionEnvironment('aws',current)!=='commercial')direct.push(error('wizard.handoff.current-boundary','The current AWS region requests a government/restricted receiving boundary. The retained commercial receipt does not qualify that execution path.',{path:'requirements.regions.aws.primary'}));
   }
-  return [...direct,...findings];
+  return finish([...direct,...findings]);
  }catch{
   return[...direct,error('wizard.handoff.receipt','The saved wizard declaration receipt is malformed. Reconcile the handoff before generating executable files.',{path:WIZARD_RECEIPT_KEY})];
  }
@@ -108,7 +129,7 @@ export function wizardHandoffPolicyFindings(plan:Plan,design?:Pick<TargetDesign,
 
 export function assertWizardHandoffExportAllowed(plan:Plan,design?:Pick<TargetDesign,'platforms'>):void{
  const blocked=wizardHandoffPolicyFindings(plan,design).filter(f=>f.severity==='error');
- if(blocked.length)throw Error('Wizard declarations require reconciliation before executable export: '+blocked.map(f=>f.message).join(' '));
+ if(blocked.length)throw Error('Migration boundary and wizard declarations require reconciliation before executable export: '+blocked.map(f=>f.message).join(' '));
 }
 
 /** Presentation only; malformed receipts are separately blocked by the policy findings. */

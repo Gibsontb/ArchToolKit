@@ -1,0 +1,121 @@
+{
+  "kind": "archtoolkit.aws-expert-field-corrections",
+  "version": 1,
+  "date": "2026-12-15",
+  "scope": "Three exact decorated expert form fields and one invalid parameter combination; not full EFS/EBS/SSM service closure.",
+  "source": [
+    "src/terraform/aws-infra-field-corrections.ts",
+    "src/terraform/aws-raw-contracts.ts"
+  ],
+  "tests": "src/terraform/aws-infra-field-corrections.test.ts: four focused cases pass, including final choice decoration and actual resource serialization.",
+  "sourceBaseline": ".work/tmp/infra-field-correction-source-1VXjts/report.json",
+  "actualGui": ".work/tmp/infra-field-correction-browser-Bkfk49/report.json",
+  "build": "1128 modules / 16 assets",
+  "changes": [
+    {
+      "resource": "aws_efs_file_system",
+      "field": "r.performance_mode",
+      "before": "Options retained embedded quote characters; selecting one emitted escaped quotes inside HCL enum content.",
+      "after": "Exact generalPurpose/maxIO options preserve reference-capable combo; actual HCL generalPurpose string validated."
+    },
+    {
+      "resource": "aws_ebs_snapshot_import",
+      "field": "r.disk_container.url",
+      "before": "Offered argument names url/user_bucket as enum values.",
+      "after": "Text control preserves actual reviewed s3:// URL or reference through final decorator; actual import HCL validates."
+    },
+    {
+      "resource": "aws_ssm_parameter",
+      "field": "r.insecure_value",
+      "before": "Offered argument names value/value_wo/insecure_value as enum values.",
+      "after": "Text control preserves nonsecret parameter content; only literal SecureString plus nonempty insecure_value blocks without echoing content. String/StringList/unknown-reference parameter types and supported protected value references are preserved."
+    }
+  ],
+  "results": [
+    {
+      "id": "efs-performance",
+      "resource": "res_aws_efs_file_system",
+      "service": "amazon-elastic-file-system",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\infra-field-correction-browser-Bkfk49\\res_aws_efs_file_system.zip",
+      "sha256": "94ae3d003ba553114d0aeec47b1e1185ec27021ca4f4e8676718e55832e9fb52",
+      "values": {
+        "r.creation_token": "reviewed-field-correction",
+        "r.performance_mode": "generalPurpose",
+        "r.encrypted": "true",
+        "r.throughput_mode": "bursting",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "ebs-import-url",
+      "resource": "res_aws_ebs_snapshot_import",
+      "service": "amazon-elastic-block-store",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\infra-field-correction-browser-Bkfk49\\res_aws_ebs_snapshot_import.zip",
+      "sha256": "cc3391419775f1f3b22bd5bafa889ec762f0c6761ccca09b4d9fc2668f674aa2",
+      "values": {
+        "r.disk_container.format": "VMDK",
+        "r.disk_container.url": "s3://reviewed-synthetic-bucket/reviewed-disk.vmdk",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "ssm-insecure-value",
+      "resource": "res_aws_ssm_parameter",
+      "service": "aws-systems-manager",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\infra-field-correction-browser-Bkfk49\\res_aws_ssm_parameter.zip",
+      "sha256": "57fc59048c296023344a3e55af6d391eb5324dae501519873233466f2eabf86e",
+      "values": {
+        "r.name": "/reviewed/nonsecret",
+        "r.type": "String",
+        "r.insecure_value": "reviewed-nonsecret-value",
+        "p.region": "us-east-1",
+        "r.region": "us-east-1"
+      },
+      "negativeChecks": [
+        "insecure_value plus SecureString blocks"
+      ],
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "liveOperations": false,
+  "planOrApply": false,
+  "registryDownloads": false,
+  "primaryReferences": [
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/efs_file_system",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_snapshot_import",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ssm_parameter"
+  ],
+  "limits": [
+    "Broader raw/native/Ansible resource procedures and variants remain separately tracked; no full service complete claim.",
+    "No generic dropdown inference changes; corrections apply only to exact resource/field paths and preserve final control decoration.",
+    "No actual EFS creation/mount, disk import, parameter write, secrets or AWS API operations.",
+    "Insecure parameter content remains explicitly nonsecret and appears in Terraform plan/state; this does not establish general secret handling or actual authorization."
+  ],
+  "rootAcceptance": {
+    "state": "ACCEPTED_SCOPED_ENGINE_CORRECTIONS",
+    "broaderServiceClosure": false
+  }
+}

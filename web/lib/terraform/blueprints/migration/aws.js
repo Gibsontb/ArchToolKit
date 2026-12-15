@@ -1,3 +1,4 @@
+import{awsEbsPatternProcedure}from'../../aws-ebs-pattern-procedures.js';
 /**
  * AWS blueprints for a migration plan: landing zone, identity, connectivity,
  * compute, databases, Oracle Database@AWS, backup and monitoring.
@@ -899,6 +900,7 @@ function awsCompute()            {
       }
       return { files: {
         'main.tf': mainTf(blocks, `AWS compute: ${vms.length} VM(s)`),
+        'PATTERN-PROCEDURE.md':awsEbsPatternProcedure('aws_mig_compute'),
         ...(keyed ? { 'AWS-RESOURCE-IDENTITY.md': [
           '# AWS immutable resource identity — existing state review required',
           'ResourceKey is the exact workload ID; Name is only the guest/display name. Do not edit ResourceKey when renaming or moving a workload between waves.',

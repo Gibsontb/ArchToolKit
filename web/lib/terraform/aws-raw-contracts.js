@@ -1,5 +1,8 @@
+import{ebsRawInputs,ebsRawFindings,ebsRawProcedure}from'./aws-ebs-expert-contracts.js';
+import{infraFieldInputs,infraFieldFindings}from'./aws-infra-field-corrections.js';
 /** Resource-specific corrections around the provider-derived expert forms. */
                                                                            
+import{appflowRawInputs,appflowRawFindings,appflowProcedure}from'../cloud/aws-appflow-expert.js';
 import{cloudhsmRawFindings,cloudhsmProcedure}from'../cloud/aws-cloudhsm-expert.js';
 import{pipesRegionRawInputs,pipesRegionRawFindings,pipesRegionProcedure}from'../cloud/aws-pipes-region-switch-expert.js';
 import { error,              } from '../core/findings.js';
@@ -8,6 +11,7 @@ import {dlmRawInputs,dlmRawFindings,dlmRawProcedure} from './aws-dlm-expert.js';
 import {coreExpertInputs,coreExpertFindings,coreExpertProcedure} from './aws-core-expert-contracts.js';
 import{governanceArchiveInputs,governanceArchiveFindings,governanceArchiveProcedure}from'./aws-governance-archive-contracts.js';
 import {databaseWorkflowInputs,databaseWorkflowFindings,databaseWorkflowProcedure} from './aws-database-workflow-contracts.js';
+import{infraRetentionInputs,infraRetentionFindings,infraRetentionProcedure}from'./aws-infra-retention-contracts.js';
 
 export const FIREHOSE_DESTINATIONS = ['extended_s3', 'redshift', 'elasticsearch', 'splunk', 'http_endpoint', 'opensearch', 'opensearchserverless', 'snowflake', 'iceberg']         ;
 export const FIREHOSE_BACKUP_MODES                                              = {
@@ -19,6 +23,10 @@ const KVS_TYPES=new Set(['aws_cloudfrontkeyvaluestore_key','aws_cloudfrontkeyval
 const TYPES = new Set(['aws_kinesis_firehose_delivery_stream', 'aws_fsx_windows_file_system','aws_codeguruprofiler_profiling_group',...KVS_TYPES]);
 const DROPDOWN_TYPES=new Set(['aws_cognito_user_pool','aws_cloudfront_cache_policy','aws_bedrockagent_agent_action_group','aws_appsync_source_api_association','aws_dx_bgp_peer','aws_scheduler_schedule','aws_networkmonitor_probe','aws_pipes_pipe','aws_account_primary_contact']);
 export function rawAwsInputs(type        , inputs                  )                   {
+  inputs=ebsRawInputs(type,inputs);
+  inputs=appflowRawInputs(type,inputs);
+  inputs=infraFieldInputs(type,inputs);
+  inputs=infraRetentionInputs(type,inputs);
   inputs=governanceArchiveInputs(type,inputs);
   inputs=databaseWorkflowInputs(type,inputs);
   inputs=pipesRegionRawInputs(type,inputs);
@@ -57,8 +65,9 @@ export function rawAwsInputs(type        , inputs                  )            
 
 export function rawAwsFindings(type        , values                 , inputs                           )            {
   if (!type.startsWith('aws_')) return [];
+  const appflow=appflowRawFindings(type,values);if(appflow.length)return appflow;
   const hsmFindings=cloudhsmRawFindings(type,values);if(hsmFindings.length)return hsmFindings;
-  const findings            = [...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values)];
+  const findings            = [...ebsRawFindings(type,values),...infraFieldFindings(type,values),...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values),...infraRetentionFindings(type,values)];
   const value = (path        ) => String(values[`r.${path}`] ?? '').trim();
   const enabled = (path        ) => values[`b.${path}`] === true || values[`b.${path}`] === 'true';
   const fail = (path        , message        ) => findings.push(error('terraform.raw.contract', message, { path: `r.${path}` }));
@@ -104,6 +113,9 @@ export function rawAwsFindings(type        , values                 , inputs    
 }
 
 export function rawAwsProcedure(type        )                     {
+  const ebs=ebsRawProcedure(type);if(ebs)return ebs;
+  const appflow=appflowProcedure(type);if(appflow)return appflow;
+  const infra=infraRetentionProcedure(type);if(infra)return infra;
   const hsm=cloudhsmProcedure(type);if(hsm)return hsm;
   const governance=governanceArchiveProcedure(type);if(governance)return governance;
   const workflow=databaseWorkflowProcedure(type);if(workflow)return workflow;

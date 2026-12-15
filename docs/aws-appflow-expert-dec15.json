@@ -1,0 +1,2491 @@
+{
+  "kind": "archtoolkit.aws-appflow-expert-offered-contract-proof",
+  "version": 1,
+  "date": "2026-12-15",
+  "service": "amazon-appflow",
+  "meaning": "Two raw and three native current expert-resource contracts plus retained guided artifact reuse, not whole-product/live SaaS acceptance",
+  "surfaces": [
+    {
+      "engine": "terraform",
+      "type": "aws_appflow_connector_profile",
+      "inputCount": 194,
+      "inputsSha256": "467823b7343ea86ff011c03babc03c219d7310e763953882bc0bbde7d3784637",
+      "explicitSensitiveInputs": [
+        "r.connector_profile_config.connector_profile_credentials.amplitude.api_key",
+        "r.connector_profile_config.connector_profile_credentials.amplitude.secret_key",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.api_key.api_key",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.api_key.api_secret_key",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.basic.password",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.custom.credentials_map",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.access_token",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.client_secret",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.refresh_token",
+        "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.datadog.api_key",
+        "r.connector_profile_config.connector_profile_credentials.datadog.application_key",
+        "r.connector_profile_config.connector_profile_credentials.dynatrace.api_token",
+        "r.connector_profile_config.connector_profile_credentials.google_analytics.client_secret",
+        "r.connector_profile_config.connector_profile_credentials.google_analytics.access_token",
+        "r.connector_profile_config.connector_profile_credentials.google_analytics.refresh_token",
+        "r.connector_profile_config.connector_profile_credentials.google_analytics.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.honeycode.access_token",
+        "r.connector_profile_config.connector_profile_credentials.honeycode.refresh_token",
+        "r.connector_profile_config.connector_profile_credentials.honeycode.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.infor_nexus.datakey",
+        "r.connector_profile_config.connector_profile_credentials.infor_nexus.secret_access_key",
+        "r.connector_profile_config.connector_profile_credentials.marketo.client_secret",
+        "r.connector_profile_config.connector_profile_credentials.marketo.access_token",
+        "r.connector_profile_config.connector_profile_credentials.marketo.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.redshift.password",
+        "r.connector_profile_config.connector_profile_credentials.salesforce.access_token",
+        "r.connector_profile_config.connector_profile_credentials.salesforce.jwt_token",
+        "r.connector_profile_config.connector_profile_credentials.salesforce.refresh_token",
+        "r.connector_profile_config.connector_profile_credentials.salesforce.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.sapo_data.basic_auth_credentials.password",
+        "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.client_secret",
+        "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.access_token",
+        "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.refresh_token",
+        "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.service_now.password",
+        "r.connector_profile_config.connector_profile_credentials.singular.api_key",
+        "r.connector_profile_config.connector_profile_credentials.slack.client_secret",
+        "r.connector_profile_config.connector_profile_credentials.slack.access_token",
+        "r.connector_profile_config.connector_profile_credentials.slack.oauth_request.auth_code",
+        "r.connector_profile_config.connector_profile_credentials.snowflake.password",
+        "r.connector_profile_config.connector_profile_credentials.trendmicro.api_secret_key",
+        "r.connector_profile_config.connector_profile_credentials.veeva.password",
+        "r.connector_profile_config.connector_profile_credentials.zendesk.client_secret",
+        "r.connector_profile_config.connector_profile_credentials.zendesk.access_token",
+        "r.connector_profile_config.connector_profile_credentials.zendesk.oauth_request.auth_code"
+      ],
+      "fields": [
+        {
+          "id": "r.connection_mode",
+          "control": "combo",
+          "choices": [
+            "Public",
+            "Private"
+          ]
+        },
+        {
+          "id": "r.connector_type",
+          "control": "combo",
+          "choices": [
+            "Amplitude",
+            "CustomConnector",
+            "CustomerProfiles",
+            "Datadog",
+            "Dynatrace",
+            "EventBridge",
+            "Googleanalytics",
+            "Honeycode",
+            "Infornexus",
+            "LookoutMetrics",
+            "Marketo",
+            "Redshift",
+            "S3",
+            "Salesforce",
+            "SAPOData",
+            "Servicenow",
+            "Singular",
+            "Slack",
+            "Snowflake",
+            "Trendmicro",
+            "Upsolver",
+            "Veeva",
+            "Zendesk"
+          ]
+        },
+        {
+          "id": "r.name",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_label",
+          "control": "text"
+        },
+        {
+          "id": "r.kms_arn",
+          "control": "text"
+        },
+        {
+          "id": "r.region",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.amplitude",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.amplitude.api_key",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.amplitude.secret_key",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.custom_connector",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.authentication_type",
+          "control": "combo",
+          "choices": [
+            "APIKEY",
+            "BASIC",
+            "CUSTOM",
+            "OAUTH2"
+          ]
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.custom_connector.api_key",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.api_key.api_key",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.api_key.api_secret_key",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.custom_connector.basic",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.basic.password",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.basic.username",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.custom_connector.custom",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.custom.custom_authentication_type",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.custom.credentials_map",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.custom_connector.oauth2",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.access_token",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.client_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.client_secret",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.refresh_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.custom_connector.oauth2.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.datadog",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.datadog.api_key",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.datadog.application_key",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.dynatrace",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.dynatrace.api_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.google_analytics",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.google_analytics.client_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.google_analytics.client_secret",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.google_analytics.access_token",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.google_analytics.refresh_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.google_analytics.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.google_analytics.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.google_analytics.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.honeycode",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.honeycode.access_token",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.honeycode.refresh_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.honeycode.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.honeycode.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.honeycode.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.infor_nexus",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.infor_nexus.access_key_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.infor_nexus.datakey",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.infor_nexus.secret_access_key",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.infor_nexus.user_id",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.marketo",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.marketo.client_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.marketo.client_secret",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.marketo.access_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.marketo.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.marketo.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.marketo.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.redshift",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.redshift.password",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.redshift.username",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.salesforce",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.access_token",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.client_credentials_arn",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.jwt_token",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.oauth2_grant_type",
+          "control": "combo",
+          "choices": [
+            "CLIENT_CREDENTIALS",
+            "AUTHORIZATION_CODE",
+            "JWT_BEARER"
+          ]
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.refresh_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.salesforce.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.salesforce.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.sapo_data",
+          "control": "toggle"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.sapo_data.basic_auth_credentials",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.basic_auth_credentials.password",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.basic_auth_credentials.username",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.client_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.client_secret",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.access_token",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.refresh_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.sapo_data.oauth_credentials.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.service_now",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.service_now.password",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.service_now.username",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.singular",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.singular.api_key",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.slack",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.slack.client_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.slack.client_secret",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.slack.access_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.slack.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.slack.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.slack.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.snowflake",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.snowflake.password",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.snowflake.username",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.trendmicro",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.trendmicro.api_secret_key",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.veeva",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.veeva.password",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.veeva.username",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.zendesk",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.zendesk.client_id",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.zendesk.client_secret",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.zendesk.access_token",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_credentials.zendesk.oauth_request",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.zendesk.oauth_request.auth_code",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_credentials.zendesk.oauth_request.redirect_uri",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.amplitude",
+          "control": "toggle"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.custom_connector",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.custom_connector.profile_properties",
+          "control": "textarea"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.custom_connector.oauth2_properties",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.custom_connector.oauth2_properties.oauth2_grant_type",
+          "control": "combo",
+          "choices": [
+            "CLIENT_CREDENTIALS",
+            "AUTHORIZATION_CODE",
+            "JWT_BEARER"
+          ]
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.custom_connector.oauth2_properties.token_url",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.custom_connector.oauth2_properties.token_url_custom_properties",
+          "control": "textarea"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.datadog",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.datadog.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.dynatrace",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.dynatrace.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.google_analytics",
+          "control": "toggle"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.honeycode",
+          "control": "toggle"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.infor_nexus",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.infor_nexus.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.marketo",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.marketo.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.redshift",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.role_arn",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.cluster_identifier",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.data_api_role_arn",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.database_name",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.redshift.database_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.salesforce",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.salesforce.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.salesforce.is_sandbox_environment",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.salesforce.use_privatelink_for_metadata_and_authorization",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.sapo_data",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.application_host_url",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.application_service_path",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.client_number",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.port_number",
+          "control": "number"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.logon_language",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.private_link_service_name",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.sapo_data.oauth_properties",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.oauth_properties.auth_code_url",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.oauth_properties.oauth_scopes",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.sapo_data.oauth_properties.token_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.service_now",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.service_now.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.singular",
+          "control": "toggle"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.slack",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.slack.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.snowflake",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.stage",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.warehouse",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.account_name",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.private_link_service_name",
+          "control": "text"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.snowflake.region",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.trendmicro",
+          "control": "toggle"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.veeva",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.veeva.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "b.connector_profile_config.connector_profile_properties.zendesk",
+          "control": "toggle"
+        },
+        {
+          "id": "r.connector_profile_config.connector_profile_properties.zendesk.instance_url",
+          "control": "text"
+        },
+        {
+          "id": "p.region",
+          "control": "text"
+        },
+        {
+          "id": "p.allowed_account_ids",
+          "control": "text"
+        },
+        {
+          "id": "p.custom_ca_bundle",
+          "control": "text"
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint",
+          "control": "text"
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint_mode",
+          "control": "combo",
+          "choices": [
+            "IPv4",
+            "IPv6"
+          ]
+        },
+        {
+          "id": "p.forbidden_account_ids",
+          "control": "text"
+        },
+        {
+          "id": "p.http_proxy",
+          "control": "text"
+        },
+        {
+          "id": "p.https_proxy",
+          "control": "text"
+        },
+        {
+          "id": "p.insecure",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.max_retries",
+          "control": "number"
+        },
+        {
+          "id": "p.no_proxy",
+          "control": "text"
+        },
+        {
+          "id": "p.profile",
+          "control": "text"
+        },
+        {
+          "id": "p.retry_mode",
+          "control": "combo",
+          "choices": [
+            "standard",
+            "adaptive"
+          ]
+        },
+        {
+          "id": "p.s3_us_east_1_regional_endpoint",
+          "control": "combo",
+          "choices": [
+            "legacy",
+            "regional"
+          ]
+        },
+        {
+          "id": "p.s3_use_path_style",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.shared_config_files",
+          "control": "text"
+        },
+        {
+          "id": "p.shared_credentials_files",
+          "control": "text"
+        },
+        {
+          "id": "p.skip_credentials_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_metadata_api_check",
+          "control": "text"
+        },
+        {
+          "id": "p.skip_region_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_requesting_account_id",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.sts_region",
+          "control": "text"
+        },
+        {
+          "id": "p.tag_policy_compliance",
+          "control": "combo",
+          "choices": [
+            "error",
+            "warning",
+            "disabled"
+          ]
+        },
+        {
+          "id": "p.use_dualstack_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.use_fips_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.user_agent",
+          "control": "text"
+        }
+      ]
+    },
+    {
+      "engine": "terraform",
+      "type": "aws_appflow_flow",
+      "inputCount": 222,
+      "inputsSha256": "8a844980235ceca99ad5d8fd6ced20bbd104dce57c685864a4626f756af02c91",
+      "explicitSensitiveInputs": [],
+      "fields": [
+        {
+          "id": "r.name",
+          "control": "text"
+        },
+        {
+          "id": "r.description",
+          "control": "text"
+        },
+        {
+          "id": "r.kms_arn",
+          "control": "text"
+        },
+        {
+          "id": "r.region",
+          "control": "text"
+        },
+        {
+          "id": "r.tags",
+          "control": "textarea"
+        },
+        {
+          "id": "r.tags_all",
+          "control": "textarea"
+        },
+        {
+          "id": "r.destination_flow_config.connector_type",
+          "control": "combo",
+          "choices": [
+            "Salesforce",
+            "Singular",
+            "Slack",
+            "Redshift",
+            "S3",
+            "Marketo",
+            "Googleanalytics",
+            "Zendesk",
+            "Servicenow",
+            "Datadog",
+            "Trendmicro",
+            "Snowflake",
+            "Dynatrace",
+            "Infornexus",
+            "Amplitude",
+            "Veeva",
+            "EventBridge",
+            "LookoutMetrics",
+            "Upsolver",
+            "Honeycode",
+            "CustomerProfiles",
+            "SAPOData",
+            "CustomConnector"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.api_version",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.connector_profile_name",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.custom_connector",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.entity_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.custom_properties",
+          "control": "textarea"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.id_field_names",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.write_operation_type",
+          "control": "combo",
+          "choices": [
+            "INSERT",
+            "UPSERT",
+            "UPDATE",
+            "DELETE"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.custom_connector.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.custom_connector.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.customer_profiles",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.customer_profiles.domain_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.customer_profiles.object_type_name",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.event_bridge",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.event_bridge.object",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.event_bridge.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.event_bridge.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.event_bridge.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.event_bridge.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.honeycode",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.honeycode.object",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.honeycode.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.honeycode.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.honeycode.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.honeycode.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.lookout_metrics",
+          "control": "toggle"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.marketo",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.marketo.object",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.marketo.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.marketo.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.marketo.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.marketo.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.redshift",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.redshift.intermediate_bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.redshift.object",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.redshift.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.redshift.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.redshift.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.redshift.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.redshift.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.s3",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.s3.s3_output_format_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.file_type",
+          "control": "combo",
+          "choices": [
+            "CSV",
+            "JSON",
+            "PARQUET"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.preserve_source_data_typing",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.aggregation_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.aggregation_config.aggregation_type",
+          "control": "combo",
+          "choices": [
+            "None",
+            "SingleFile"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.aggregation_config.target_file_size",
+          "control": "number"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.prefix_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.prefix_config.prefix_format",
+          "control": "combo",
+          "choices": [
+            "YEAR",
+            "MONTH",
+            "DAY",
+            "HOUR",
+            "MINUTE"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.prefix_config.prefix_hierarchy",
+          "control": "combo",
+          "choices": [
+            "EXECUTION_ID",
+            "SCHEMA_VERSION"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.s3.s3_output_format_config.prefix_config.prefix_type",
+          "control": "combo",
+          "choices": [
+            "FILENAME",
+            "PATH",
+            "PATH_AND_FILENAME"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.salesforce",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.object",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.data_transfer_api",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.id_field_names",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.write_operation_type",
+          "control": "combo",
+          "choices": [
+            "INSERT",
+            "UPSERT",
+            "UPDATE",
+            "DELETE"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.salesforce.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.salesforce.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.sapo_data",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.object_path",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.id_field_names",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.write_operation_type",
+          "control": "combo",
+          "choices": [
+            "INSERT",
+            "UPSERT",
+            "UPDATE",
+            "DELETE"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.sapo_data.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.sapo_data.success_response_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.success_response_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.sapo_data.success_response_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.snowflake",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.snowflake.intermediate_bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.snowflake.object",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.snowflake.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.snowflake.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.snowflake.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.snowflake.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.snowflake.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.upsolver",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.s3_output_format_config.file_type",
+          "control": "combo",
+          "choices": [
+            "CSV",
+            "JSON",
+            "PARQUET"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.s3_output_format_config.prefix_config.prefix_type",
+          "control": "combo",
+          "choices": [
+            "FILENAME",
+            "PATH",
+            "PATH_AND_FILENAME"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.s3_output_format_config.prefix_config.prefix_format",
+          "control": "combo",
+          "choices": [
+            "YEAR",
+            "MONTH",
+            "DAY",
+            "HOUR",
+            "MINUTE"
+          ]
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.s3_output_format_config.prefix_config.prefix_hierarchy",
+          "control": "combo",
+          "choices": [
+            "EXECUTION_ID",
+            "SCHEMA_VERSION"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.upsolver.s3_output_format_config.aggregation_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.upsolver.s3_output_format_config.aggregation_config.aggregation_type",
+          "control": "combo",
+          "choices": [
+            "None",
+            "SingleFile"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.zendesk",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.zendesk.object",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.zendesk.id_field_names",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.zendesk.write_operation_type",
+          "control": "combo",
+          "choices": [
+            "INSERT",
+            "UPSERT",
+            "UPDATE",
+            "DELETE"
+          ]
+        },
+        {
+          "id": "b.destination_flow_config.destination_connector_properties.zendesk.error_handling_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.zendesk.error_handling_config.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.zendesk.error_handling_config.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "r.destination_flow_config.destination_connector_properties.zendesk.error_handling_config.fail_on_first_destination_error",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.source_flow_config.connector_type",
+          "control": "combo",
+          "choices": [
+            "Salesforce",
+            "Singular",
+            "Slack",
+            "Redshift",
+            "S3",
+            "Marketo",
+            "Googleanalytics",
+            "Zendesk",
+            "Servicenow",
+            "Datadog",
+            "Trendmicro",
+            "Snowflake",
+            "Dynatrace",
+            "Infornexus",
+            "Amplitude",
+            "Veeva",
+            "EventBridge",
+            "LookoutMetrics",
+            "Upsolver",
+            "Honeycode",
+            "CustomerProfiles",
+            "SAPOData",
+            "CustomConnector"
+          ]
+        },
+        {
+          "id": "r.source_flow_config.api_version",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.connector_profile_name",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.amplitude",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.amplitude.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.custom_connector",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.custom_connector.entity_name",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.custom_connector.custom_properties",
+          "control": "textarea"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.datadog",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.datadog.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.dynatrace",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.dynatrace.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.google_analytics",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.google_analytics.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.infor_nexus",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.infor_nexus.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.marketo",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.marketo.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.s3",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.s3.bucket_name",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.s3.bucket_prefix",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.s3.s3_input_format_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.s3.s3_input_format_config.s3_input_file_type",
+          "control": "combo",
+          "choices": [
+            "CSV",
+            "JSON"
+          ]
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.salesforce",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.salesforce.object",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.salesforce.data_transfer_api",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.salesforce.enable_dynamic_field_update",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.salesforce.include_deleted_records",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.sapo_data",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.sapo_data.object_path",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.sapo_data.pagination_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.sapo_data.pagination_config.max_page_size",
+          "control": "number"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.sapo_data.parallelism_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.sapo_data.parallelism_config.max_page_size",
+          "control": "number"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.service_now",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.service_now.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.singular",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.singular.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.slack",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.slack.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.trendmicro",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.trendmicro.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.veeva",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.veeva.object",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.veeva.document_type",
+          "control": "text"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.veeva.include_all_versions",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.veeva.include_renditions",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.veeva.include_source_files",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.source_flow_config.source_connector_properties.zendesk",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.source_connector_properties.zendesk.object",
+          "control": "text"
+        },
+        {
+          "id": "b.source_flow_config.incremental_pull_config",
+          "control": "toggle"
+        },
+        {
+          "id": "r.source_flow_config.incremental_pull_config.datetime_type_field_name",
+          "control": "text"
+        },
+        {
+          "id": "r.task.task_type",
+          "control": "combo",
+          "choices": [
+            "Arithmetic",
+            "Filter",
+            "Map",
+            "Map_all",
+            "Mask",
+            "Merge",
+            "Passthrough",
+            "Truncate",
+            "Validate"
+          ]
+        },
+        {
+          "id": "r.task.destination_field",
+          "control": "text"
+        },
+        {
+          "id": "r.task.source_fields",
+          "control": "text"
+        },
+        {
+          "id": "r.task.task_properties",
+          "control": "textarea"
+        },
+        {
+          "id": "b.task.connector_operator",
+          "control": "toggle"
+        },
+        {
+          "id": "r.task.connector_operator.amplitude",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.custom_connector",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.datadog",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.dynatrace",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.google_analytics",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.infor_nexus",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.marketo",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.s3",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.salesforce",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.sapo_data",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.service_now",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.singular",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.slack",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.trendmicro",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.veeva",
+          "control": "text"
+        },
+        {
+          "id": "r.task.connector_operator.zendesk",
+          "control": "text"
+        },
+        {
+          "id": "r.trigger_config.trigger_type",
+          "control": "combo",
+          "choices": [
+            "Scheduled",
+            "Event",
+            "OnDemand"
+          ]
+        },
+        {
+          "id": "b.trigger_config.trigger_properties",
+          "control": "toggle"
+        },
+        {
+          "id": "b.trigger_config.trigger_properties.scheduled",
+          "control": "toggle"
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.schedule_expression",
+          "control": "text"
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.data_pull_mode",
+          "control": "combo",
+          "choices": [
+            "Incremental",
+            "Complete"
+          ]
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.first_execution_from",
+          "control": "text"
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.schedule_end_time",
+          "control": "text"
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.schedule_offset",
+          "control": "number"
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.schedule_start_time",
+          "control": "text"
+        },
+        {
+          "id": "r.trigger_config.trigger_properties.scheduled.timezone",
+          "control": "text"
+        },
+        {
+          "id": "b.metadata_catalog_config",
+          "control": "toggle"
+        },
+        {
+          "id": "b.metadata_catalog_config.glue_data_catalog",
+          "control": "toggle"
+        },
+        {
+          "id": "r.metadata_catalog_config.glue_data_catalog.database_name",
+          "control": "text"
+        },
+        {
+          "id": "r.metadata_catalog_config.glue_data_catalog.role_arn",
+          "control": "text"
+        },
+        {
+          "id": "r.metadata_catalog_config.glue_data_catalog.table_prefix",
+          "control": "text"
+        },
+        {
+          "id": "p.region",
+          "control": "text"
+        },
+        {
+          "id": "p.allowed_account_ids",
+          "control": "text"
+        },
+        {
+          "id": "p.custom_ca_bundle",
+          "control": "text"
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint",
+          "control": "text"
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint_mode",
+          "control": "combo",
+          "choices": [
+            "IPv4",
+            "IPv6"
+          ]
+        },
+        {
+          "id": "p.forbidden_account_ids",
+          "control": "text"
+        },
+        {
+          "id": "p.http_proxy",
+          "control": "text"
+        },
+        {
+          "id": "p.https_proxy",
+          "control": "text"
+        },
+        {
+          "id": "p.insecure",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.max_retries",
+          "control": "number"
+        },
+        {
+          "id": "p.no_proxy",
+          "control": "text"
+        },
+        {
+          "id": "p.profile",
+          "control": "text"
+        },
+        {
+          "id": "p.retry_mode",
+          "control": "combo",
+          "choices": [
+            "standard",
+            "adaptive"
+          ]
+        },
+        {
+          "id": "p.s3_us_east_1_regional_endpoint",
+          "control": "combo",
+          "choices": [
+            "legacy",
+            "regional"
+          ]
+        },
+        {
+          "id": "p.s3_use_path_style",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.shared_config_files",
+          "control": "text"
+        },
+        {
+          "id": "p.shared_credentials_files",
+          "control": "text"
+        },
+        {
+          "id": "p.skip_credentials_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_metadata_api_check",
+          "control": "text"
+        },
+        {
+          "id": "p.skip_region_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_requesting_account_id",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.sts_region",
+          "control": "text"
+        },
+        {
+          "id": "p.tag_policy_compliance",
+          "control": "combo",
+          "choices": [
+            "error",
+            "warning",
+            "disabled"
+          ]
+        },
+        {
+          "id": "p.use_dualstack_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.use_fips_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.user_agent",
+          "control": "text"
+        },
+        {
+          "id": "expert_transfer_reviewed",
+          "control": "select",
+          "choices": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "id": "expert_delete_reviewed",
+          "control": "select",
+          "choices": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "cloudformation",
+      "type": "AWS::AppFlow::Connector",
+      "inputsSha256": "47fdb7c86a95a39db41ab14dc69d10cae2b1181d2ef9a9b50a6e8cf15d922566",
+      "fields": [
+        {
+          "id": "ConnectorProvisioningType",
+          "control": "text"
+        },
+        {
+          "id": "ConnectorProvisioningConfig",
+          "control": "textarea"
+        },
+        {
+          "id": "ConnectorLabel",
+          "control": "text"
+        },
+        {
+          "id": "Description",
+          "control": "text"
+        }
+      ],
+      "hasPreloadSettingsSanitizer": false
+    },
+    {
+      "engine": "cloudformation",
+      "type": "AWS::AppFlow::ConnectorProfile",
+      "inputsSha256": "3e9e7b4d345db8efc02c84a9e7b9399bfe9b7e3735d41ef3755000f0f1325ba2",
+      "fields": [
+        {
+          "id": "ConnectorProfileName",
+          "control": "text"
+        },
+        {
+          "id": "ConnectorType",
+          "control": "select",
+          "choices": [
+            "Salesforce",
+            "Pardot",
+            "Singular",
+            "Slack",
+            "Redshift",
+            "Marketo",
+            "Googleanalytics",
+            "Zendesk",
+            "Servicenow",
+            "SAPOData",
+            "Datadog",
+            "Trendmicro",
+            "Snowflake",
+            "Dynatrace",
+            "Infornexus",
+            "Amplitude",
+            "Veeva",
+            "CustomConnector"
+          ]
+        },
+        {
+          "id": "ConnectionMode",
+          "control": "select",
+          "choices": [
+            "Public",
+            "Private"
+          ]
+        },
+        {
+          "id": "ConnectorLabel",
+          "control": "text"
+        },
+        {
+          "id": "KMSArn",
+          "control": "text"
+        },
+        {
+          "id": "ConnectorProfileConfig",
+          "control": "textarea"
+        }
+      ],
+      "hasPreloadSettingsSanitizer": true
+    },
+    {
+      "engine": "cloudformation",
+      "type": "AWS::AppFlow::Flow",
+      "inputsSha256": "5d47a7654390eafc2c596ff8fe8e96474fa0305aaa7d4b54fc6a025139da3a54",
+      "fields": [
+        {
+          "id": "FlowName",
+          "control": "text"
+        },
+        {
+          "id": "TriggerConfig",
+          "control": "textarea"
+        },
+        {
+          "id": "SourceFlowConfig",
+          "control": "textarea"
+        },
+        {
+          "id": "DestinationFlowConfigList",
+          "control": "textarea"
+        },
+        {
+          "id": "Tasks",
+          "control": "textarea"
+        },
+        {
+          "id": "Description",
+          "control": "text"
+        },
+        {
+          "id": "KMSArn",
+          "control": "text"
+        },
+        {
+          "id": "FlowStatus",
+          "control": "select",
+          "choices": [
+            "Active",
+            "Suspended",
+            "Draft"
+          ]
+        },
+        {
+          "id": "Tags",
+          "control": "textarea"
+        },
+        {
+          "id": "MetadataCatalogConfig",
+          "control": "textarea"
+        },
+        {
+          "id": "expert_transfer_reviewed",
+          "control": "select",
+          "choices": [
+            "false",
+            "true"
+          ]
+        },
+        {
+          "id": "expert_delete_reviewed",
+          "control": "select",
+          "choices": [
+            "false",
+            "true"
+          ]
+        }
+      ],
+      "hasPreloadSettingsSanitizer": false
+    }
+  ],
+  "sourceHashes": {
+    "src/cloud/aws-appflow-expert.ts": "a7b968ee04f0300452fe28dadfba2cf1b2824178944faa7d709e88dd9989c92d",
+    "src/cloud/aws-appflow-expert.test.ts": "7c8ec0c23ee95a8a012ca3519888843483c73457373cdbeb343f6eb437d85dd6",
+    "src/testing/aws-appflow-expert-fixtures.ts": "f0dcc664c2e46e62402fb10ef30642be7193b79fb505a4e06292a642ecfa7363",
+    "src/terraform/schema-blueprints.ts": "01153fd9e0d667cfd9f1672b0941c569e2f5a9eff54d3209dd7276054826a167",
+    "src/kit/blueprint.ts": "b139cc8efd051938e95d177ed7c35829da68ff498781190802f5ceb29d9703d2",
+    "src/ui/generator-page.ts": "e0ffe63b84371cd734805b5ffcbcfccd7b2308208b96793d754caa209a5ed20a"
+  },
+  "focusedUnitTests": {
+    "file": "src/cloud/aws-appflow-expert.test.ts",
+    "tests": 6,
+    "passed": 6,
+    "existingSecretRegressions": {
+      "tests": 7,
+      "passed": 7
+    }
+  },
+  "actualGuiProof": ".work/tmp/appflow-expert-browser-FXNTz5/report.json",
+  "actualGuiPackages": [
+    {
+      "type": "aws_appflow_connector_profile",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "r.name": "reviewed-salesforce",
+        "r.connector_type": "Salesforce",
+        "r.connection_mode": "Public",
+        "b.connector_profile_config.connector_profile_credentials.salesforce": true,
+        "r.connector_profile_config.connector_profile_credentials.salesforce.access_token": "var.reviewed_access_token",
+        "r.connector_profile_config.connector_profile_credentials.salesforce.refresh_token": "var.reviewed_refresh_token"
+      },
+      "resource": "res_aws_appflow_connector_profile",
+      "engine": "terraform",
+      "service": "amazon-appflow",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\res_aws_appflow_connector_profile.zip",
+      "sha256": "ab6c50827593cac8b72e944f3f99ed32de9ba1714793f047cc64ce82d0a07da1",
+      "negativeChecks": [
+        "Unflagged refresh literal blocked without diagnostic echo"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "providerValidation": {
+        "provider": "hashicorp/aws",
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "aws_appflow_flow",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "r.name": "reviewed-salesforce-export",
+        "r.source_flow_config.connector_type": "Salesforce",
+        "r.source_flow_config.connector_profile_name": "ApprovedSalesforce",
+        "b.source_flow_config.source_connector_properties.salesforce": true,
+        "r.source_flow_config.source_connector_properties.salesforce.object": "Account",
+        "r.destination_flow_config.connector_type": "S3",
+        "b.destination_flow_config.destination_connector_properties.s3": true,
+        "r.destination_flow_config.destination_connector_properties.s3.bucket_name": "approved-appflow-output",
+        "r.destination_flow_config.destination_connector_properties.s3.bucket_prefix": "reviewed/",
+        "r.task.task_type": "Filter",
+        "r.task.source_fields": "Id",
+        "b.task.connector_operator": true,
+        "r.task.connector_operator.salesforce": "PROJECTION",
+        "r.trigger_config.trigger_type": "OnDemand"
+      },
+      "resource": "res_aws_appflow_flow",
+      "engine": "terraform",
+      "service": "amazon-appflow",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\res_aws_appflow_flow.zip",
+      "sha256": "8c9ba4502847af8eeeb567491ee4db34248638f691096741abdcb6a119753265",
+      "negativeChecks": [
+        "Event trigger needs transfer review",
+        "DELETE needs distinct destructive intent"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "providerValidation": {
+        "provider": "hashicorp/aws",
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "AWS::AppFlow::Connector",
+      "values": {
+        "ConnectorLabel": "reviewed-custom",
+        "ConnectorProvisioningType": "LAMBDA",
+        "ConnectorProvisioningConfig": "{\"Lambda\":{\"LambdaArn\":\"arn:aws:lambda:us-east-1:123456789012:function:ApprovedConnector:3\"}}"
+      },
+      "resource": "cfn:AWS::AppFlow::Connector",
+      "engine": "cloudformation",
+      "service": "amazon-appflow",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\cfn_AWS__AppFlow__Connector.zip",
+      "sha256": "2afeb2798bf65f546708327de40434554d52f73b6d2f9e065a451c41364968e9",
+      "negativeChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "type": "AWS::AppFlow::Connector",
+        "template": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\offline-validation\\cfn_AWS__AppFlow__Connector\\template.json",
+        "sha256": "63de7759ed5dffa2adf75633a16700bb5f4b90a35733c3ed2824281c274d5f1c",
+        "findings": 0
+      }
+    },
+    {
+      "type": "AWS::AppFlow::ConnectorProfile",
+      "values": {
+        "ConnectorProfileName": "reviewed-salesforce",
+        "ConnectorType": "Salesforce",
+        "ConnectionMode": "Public",
+        "ConnectorProfileConfig": "{\"ConnectorProfileCredentials\":{\"Salesforce\":{\"AccessToken\":\"{{resolve:secretsmanager:ApprovedAppFlow:SecretString:accessToken}}\",\"RefreshToken\":{\"Fn::Sub\":\"{{resolve:secretsmanager:arn:${AWS::Partition}:secretsmanager:${AWS::Region}:${AWS::AccountId}:secret:ApprovedAppFlow:SecretString:refreshToken}}\"}}}}"
+      },
+      "resource": "cfn:AWS::AppFlow::ConnectorProfile",
+      "engine": "cloudformation",
+      "service": "amazon-appflow",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\cfn_AWS__AppFlow__ConnectorProfile.zip",
+      "sha256": "386fa6af6b8101c2b9d9c3daea23b8ccd43a80890289696ee8fcab9c1dd7eaa4",
+      "negativeChecks": [
+        "Native literal credential blocked without diagnostic echo",
+        "Actual normal Save removes credentials, preserves properties and editing input",
+        "Malformed encoded profile omitted from actual Save"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "type": "AWS::AppFlow::ConnectorProfile",
+        "template": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\offline-validation\\cfn_AWS__AppFlow__ConnectorProfile\\template.json",
+        "sha256": "9a5002c77a255bcef532e753844f6d99a669f8377f13bbc75b328eaf83169ff7",
+        "findings": 0
+      }
+    },
+    {
+      "type": "AWS::AppFlow::Flow",
+      "values": {
+        "FlowName": "reviewed-salesforce-export",
+        "FlowStatus": "Draft",
+        "TriggerConfig": "{\"TriggerType\":\"OnDemand\"}",
+        "SourceFlowConfig": "{\"ConnectorType\":\"Salesforce\",\"ConnectorProfileName\":\"ApprovedSalesforce\",\"SourceConnectorProperties\":{\"Salesforce\":{\"Object\":\"Account\"}}}",
+        "DestinationFlowConfigList": "[{\"ConnectorType\":\"S3\",\"DestinationConnectorProperties\":{\"S3\":{\"BucketName\":\"approved-appflow-output\",\"BucketPrefix\":\"reviewed/\"}}}]",
+        "Tasks": "[{\"TaskType\":\"Filter\",\"SourceFields\":[\"Id\"],\"ConnectorOperator\":{\"Salesforce\":\"PROJECTION\"}}]"
+      },
+      "resource": "cfn:AWS::AppFlow::Flow",
+      "engine": "cloudformation",
+      "service": "amazon-appflow",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\cfn_AWS__AppFlow__Flow.zip",
+      "sha256": "1d45619fc440ade7417174cb9ff7047152605f6cd9bd3fd54734d622e14f2a93",
+      "negativeChecks": [
+        "Native Active needs transfer review"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "type": "AWS::AppFlow::Flow",
+        "template": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-expert-browser-FXNTz5\\offline-validation\\cfn_AWS__AppFlow__Flow\\template.json",
+        "sha256": "5ff88f16c797979a2486b4bdb9113c04890fbd9f6f8221ed7c17ff34bb209bc3",
+        "findings": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "settingsExport": {
+    "normalCurrentSave": "Actual deployed Add Service native profile Save: credential subtree removed, public config preserved, malformed config omitted, editing value retained",
+    "componentIntegration": ".work/tmp/appflow-settings-component-UM8o5Y/report.json",
+    "componentResult": {
+      "scope": "Public mountGeneratorPage settings integration with real lazy AppFlow blueprint; not an exposed deployed native-stack feature",
+      "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-settings-component-UM8o5Y\\supported-input.json",
+      "currentAndKnownStackSanitizedBeforeSchemaLoad": true,
+      "malformedStackFieldOmitted": true,
+      "absentCallbackPreservesExactValues": true,
+      "editingValuesUnmutated": true,
+      "outputs": [
+        {
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-settings-component-UM8o5Y\\current-and-stack-before-schema.json",
+          "sha256": "af102134bb61d5c752732aa97bd8eac4c4f8d376960abe70303d0f6b3f4c5491"
+        },
+        {
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\appflow-settings-component-UM8o5Y\\malformed-stack-omitted.json",
+          "sha256": "e9f69d65fea9dd9c64dd9bfc479516c36b5f2edac4db9375c67cd49a12392046"
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "noInternalApplicationStateWrites": true,
+      "liveOperations": false
+    },
+    "qualification": "Public mountGeneratorPage current/known-stack Save integration with a real lazy profile blueprint; NOT an exposed deployed native-stack product feature"
+  },
+  "guidedReuse": {
+    "report": ".work/tmp/appflow-expert-guided-reuse-UJv0As/report.json",
+    "packages": 36,
+    "allBuilderFilesExact": true,
+    "implementationNonindexBodyExact": true,
+    "oldGuiProviderSdkMatricesRepeated": false
+  },
+  "unchangedRdsTemplateEvidence": [
+    {
+      "name": "NoEcho",
+      "sha256": "90110f020b6e102a194a4f969496da0bb812b376c423bf58cdc19d588a143c51",
+      "exactPreDocumentationTemplateBytes": true
+    },
+    {
+      "name": "SecretsManager dynamic",
+      "sha256": "60fa6b6fb0891892f522e6acc69c6526e5a6451ef0f23124650d4c4e04cca363",
+      "exactPreDocumentationTemplateBytes": true
+    }
+  ],
+  "protectedCredentialScope": {
+    "raw": "Exact known credential leaf inputs require var references; declared variables are sensitive with no default, including unflagged refresh/JWT and public-first reused variables",
+    "native": "Anchored Secrets Manager dynamic references, or entire Fn::Sub references with AWS::Partition/Region/AccountId only; no plaintext, opaque credential-container Ref/Fn::If, concatenation or invented NoEcho parameters",
+    "notBlanketWriteOnly": true,
+    "identifiersPreserved": [
+      "Usernames",
+      "Client IDs",
+      "Redirect URIs",
+      "ClientCredentialsArn",
+      "Authentication/grant type metadata"
+    ]
+  },
+  "flowEffects": {
+    "nativeDefault": "Draft",
+    "rawAuthoring": "Explicit OnDemand",
+    "reviewedTransferIntent": "Active native or scheduled/event/unresolved raw trigger",
+    "separateDestructiveIntent": "DELETE/unresolved destination write operation, including OnDemand/Draft authoring",
+    "createVsStart": "CreateFlow configures; StartFlow executes OnDemand immediately or activates scheduled/event flows"
+  },
+  "limits": [
+    "Five baseline resource packages and targeted credential/effect/settings branches, not every arbitrary connector, nested property, task, destination, schedule or permission combination.",
+    "No OAuth login/consent, secret retrieval/rotation, connector invocation, SaaS record read/write/delete, flow creation/start, private connection test or actual resource deployment performed.",
+    "Dynamic reference syntax and sensitive variable flags are not effective access, secret-state encryption, current credential validity, rotation propagation, receiving-boundary authorization or application acceptance.",
+    "Known public identifiers remain authorable; custom credential-map values are protected individually. Future/unknown credential schema changes require explicit review, not guessed secret flags.",
+    "Civilian/DoD/State classification, residency, APL/ATO, FIPS/CMVP, retention, data-owner scope, licensing/quotas, actual regional support and costs remain owner evidence.",
+    "Shared settings callback is absent by default; unrelated public values and exact JSON text remain unchanged. Native profile credentials, including safe references, must be re-entered after restoring sanitized settings."
+  ],
+  "registryDownloads": false,
+  "planOrApply": false,
+  "awsCalls": 0,
+  "sharedReviewRecordsEdited": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+    "postDispatchSourceReuse": ".work/tmp/appflow-post-dispatch-reuse-8r1y2G/report.json",
+    "liveOperations": false
+  }
+}

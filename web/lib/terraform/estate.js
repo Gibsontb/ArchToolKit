@@ -1,3 +1,4 @@
+import{awsEbsPatternProcedure}from'./aws-ebs-pattern-procedures.js';
 /**
  * Terraform from the imported estate.
  *
@@ -267,14 +268,14 @@ ${vmLines.join('\n')}
   const top = header([
     `Rehost ${rows.length} VM(s) from ${options.cluster || 'no cluster'} to ${providerFor(options.cloud === 'google' ? 'google' : options.cloud).label}`,
     '',
-    'The replication service copies the disks; this declares what each VM becomes:',
+    options.cloud==='aws'?'AWS infrastructure skeleton only: generic images and empty disks, no MGN replication/adoption.':'The replication service copies the disks; this declares what each VM becomes:',
     'the instance type sized from its vCPU and memory, and a disk per VMDK.',
     'Raw device mappings are not included — they move as storage, not as disks.',
     'rehost-plan.csv beside this file lists every VM, its target and what to check first.',
   ]);
 
   const main = [top, '', requiredProvider(options.cloud), '', PROVIDER_AND_VARS[options.cloud](options.region), '', locals, '', RESOURCES[options.cloud]].join('\n');
-  return { files: { 'main.tf': `${main.trimEnd()}\n`, 'rehost-plan.csv': `${csv}\n` }, findings };
+  return { files: { 'main.tf': `${main.trimEnd()}\n`, 'rehost-plan.csv': `${csv}\n`,...(options.cloud==='aws'?{'PATTERN-PROCEDURE.md':awsEbsPatternProcedure('aws_estate_rehost')}:{}) }, findings };
 }
 
 const IMAGE_VAR = `variable "image_ids" {

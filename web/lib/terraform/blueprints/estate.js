@@ -59,7 +59,7 @@ export function rehostBlueprint(cloud             )            {
     id: `${cloud}_estate_rehost`,
     label: 'Rehost a cluster’s VMs',
     group: ESTATE_GROUP,
-    description: `One target per VM in the chosen source cluster, sized from its vCPU and memory, with a disk per VMDK — the landing side of a ${SERVICE[cloud]} wave. Writes rehost-plan.csv beside it.`,
+    description: (cloud==='aws'?'Infrastructure planning skeleton; generic images and empty disks, no MGN replication or target adoption. Use Application Migration for an actual move. ':'')+`One target per VM in the chosen source cluster, sized from its vCPU and memory, with a disk per VMDK — the landing side of a ${SERVICE[cloud]} wave. Writes rehost-plan.csv beside it.`,
     inputs: [
       ...SCOPE_INPUTS,
       {

@@ -221,6 +221,7 @@ export function generateAppStack(plan: Plan, appIds: readonly string[], options:
   if (options.backend) slice = { ...slice, generate: { ...(slice.generate ?? DEFAULT_GENERATE), backend: options.backend } };
   const decision = decideApps(slice, options.engine);
   const design = withoutServiceSynthetics(slice, designPlan(slice, decision, withPatternMappers()));
+  assertWizardHandoffExportAllowed(slice,design);
   findings.push(...decision.findings, ...design.findings);
 
   // Translation blockers per app on its platform.

@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "scope": "Migration plan native CloudFormation output only; standalone Add Service components retain their separate contracts",
+  "reproduction": ".work/tmp/native-hsm-before-dec15/report.json",
+  "problem": "An explicit HSM key requirement previously emitted AWS::KMS::Key without CustomKeyStoreId, substituting a standard KMS key.",
+  "primaryReference": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kms-key.html",
+  "implementation": "cloudFormationFiles with actual AWS design and requirements.keys=hsm returns empty files and an actionable error directing the existing Terraform custom-key-store path. Other generated formats remain usable.",
+  "unitEvidence": {
+    "file": "src/multicloud/plan/generate/native/hsm-boundary.test.ts",
+    "passed": 2,
+    "controls": ["Terraform custom_key_store_id variable preserved", "provider-managed and customer-managed native files remain available", "unrelated platforms are not blocked"]
+  },
+  "normalUiEvidence": {
+    "build": "1131/16",
+    "report": ".work/tmp/native-hsm-stack-browser-XMjTnB/report.json",
+    "tool": "tools/check-native-hsm-stack-browser.mjs",
+    "path": "Supported plan file import → Application Migration Stack → select application → Generate → Download ZIP",
+    "enginePicker": false,
+    "assertions": ["Visible actionable withholding finding", "No CloudFormation files in actual filetree or ZIP", "Download remains enabled", "Terraform custom-key-store variable remains in ZIP", "Ansible remains in ZIP", "Zero page errors and external requests"],
+    "internalStateWrites": false
+  },
+  "readme": "App-stack README lists actual Terraform/Ansible files and does not advertise omitted CloudFormation templates.",
+  "limits": ["Native HSM-backed migration implementation remains unqualified backlog", "Terraform references a separately prepared existing custom key store; this does not initialize that store", "No live deployment, authorization, receiving-boundary approval or HSM suitability claim"]
+}
