@@ -409,7 +409,16 @@ class Collector {
            findings            = [];
 
                    multipath = new Map                                                                                                                ();
-                   byName = new Map                 ();
+                   byName = new Map                      ();
+                   primaryVmKeys = new Map                 ();
+                   infoVms = new Set         ();
+                   vmReferences = new Map                     ();
+          rememberVmReferences(vm        )     {
+    for(const field of ['uuid','vmId']         ){const value=vm[field];if(!value)continue;const key=scopedKey(vm.vcenter,field+':'+value),matches=this.vmReferences.get(key)??new Set         ();matches.add(vm);this.vmReferences.set(key,matches);}
+  }
+          rememberName(vm        ,name       )     {
+    const key=scopedKey(vm.vcenter,name),matches=this.byName.get(key)??new Set         ();matches.add(vm);this.byName.set(key,matches);
+  }
 
   /** The row handler for a tab, given its header row. */
   consumer(tab              , headers                   )                            {
@@ -426,27 +435,57 @@ class Collector {
   }
 
           vmKey(r     )                     {
-    const id = r.s('VM UUID', 'UUID', 'SMBIOS UUID') ?? r.s('VM ID');
+    const uuid=r.s('VM UUID','UUID'),moref=r.s('VM ID');
+    // BIOS UUID is retained as metadata, never used as a primary VM join.
+    const id = uuid?'uuid:'+uuid:moref?'moref:'+moref:undefined;
     const name = r.s('VM', 'Name', 'VM Name');
     if (!id && !name) return undefined;
     return scopedKey(r.vcenter(), id ?? `name:${name}`);
   }
 
   /** The VM a detail row belongs to, creating a bare one if vInfo lacked it. */
-          vmFor(r     )                      {
+          vmFor(r     ,infoRow=false)                      {
     const key = this.vmKey(r);
     if (!key) return undefined;
+    const identity={uuid:r.s('VM UUID','UUID'),vmId:r.s('VM ID')};
+    const fields=['uuid','vmId']         ;
+    const supplied=fields.some(field=>!!identity[field]);
+    const compatible=(candidate        )=>fields.every(field=>!identity[field]||!candidate[field]||identity[field]===candidate[field]);
     let vm = this.vms.get(key);
+    const references=new Set         ();for(const field of fields){const value=identity[field];if(value)for(const candidate of this.vmReferences.get(scopedKey(r.vcenter(),field+':'+value))??[])references.add(candidate);}
+    if(references.size>1||[...references].some(candidate=>!compatible(candidate))||(vm&&references.size&&!references.has(vm)))throw Error('RVTools contains conflicting explicit VM identity aliases. Re-export one consistent snapshot with matching VM UUID and VM ID; the import was not published.');
+    if(!vm&&references.size===1)vm=[...references][0];
+    if(infoRow&&vm&&this.infoVms.has(vm)&&!supplied)throw Error('RVTools has ambiguous same-name vInfo rows without stable identities. Export VM UUID or VM ID for each VM; the import was not published.');
+    if(vm&&!compatible(vm))throw Error('RVTools contains conflicting explicit VM identities. Export one consistent snapshot with matching VM UUID, VM ID and vCenter on detail tabs; the import was not published.');
     if (!vm) {
-      // An older export may carry a UUID on one tab and not another.
       const name = r.s('VM', 'Name', 'VM Name');
-      vm = name ? this.byName.get(scopedKey(r.vcenter(), name)) : undefined;
+      const candidates=name?[...(this.byName.get(scopedKey(r.vcenter(),name))??[])]:[];
+      if(!supplied){
+        if(candidates.length>1)throw Error('RVTools has an ambiguous same-name VM detail row without stable identity. Include matching VM UUID or VM ID and vCenter on detail tabs; the import was not published.');
+        vm=candidates[0];
+        if(infoRow&&vm&&this.infoVms.has(vm))throw Error('RVTools has ambiguous same-name vInfo rows without stable identities. Export VM UUID or VM ID for each VM; the import was not published.');
+      }else{
+        const matches=candidates.filter(candidate=>compatible(candidate)&&fields.some(field=>!!identity[field]&&identity[field]===candidate[field]));
+        if(matches.length>1)throw Error('RVTools has an ambiguous explicit VM identity join. Re-export one consistent snapshot with matching VM UUID and VM ID; the import was not published.');
+        vm=matches[0];
+        if(!vm){
+          const unproven=candidates.filter(compatible);
+          if(unproven.length===1&&fields.every(field=>!unproven[0] [field])){
+            if(infoRow&&this.infoVms.has(unproven[0] ))throw Error('RVTools has ambiguous same-name vInfo rows without stable identities. Export VM UUID or VM ID for each VM; the import was not published.');
+            vm=unproven[0];
+          }
+          else if(unproven.length)throw Error('RVTools cannot join different identity types by an ambiguous VM name. Include matching VM UUID and VM ID across tabs; the import was not published.');
+          // A different explicit UUID/MoRef is a distinct VM, even with the same name.
+        }
+      }
     }
     if (!vm) {
       const name = r.s('VM', 'Name', 'VM Name') ?? key;
       vm = compact({
         name,
         uuid: r.s('VM UUID', 'UUID'),
+        smbiosUuid:r.s('SMBIOS UUID'),
+        vmId:r.s('VM ID'),
         vcenter: r.vcenter(),
         powerState: powerStateOf(r.s('Powerstate', 'Power State')),
         template: r.b('Template'),
@@ -460,8 +499,15 @@ class Collector {
         provisionedGib: 0,
       })           ;
       this.vms.set(key, vm);
-      this.byName.set(scopedKey(vm.vcenter, name), vm);
+      this.primaryVmKeys.set(vm,key);
+      this.rememberName(vm,name);
+    }else{
+      const hadIdentity=fields.some(field=>!!vm [field]);
+      if(supplied&&!hadIdentity){const prior=this.primaryVmKeys.get(vm);if(prior)this.vms.delete(prior);this.vms.set(key,vm);this.primaryVmKeys.set(vm,key);}
+      Object.assign(vm,compact(identity));
     }
+    if(infoRow)this.infoVms.add(vm);
+    this.rememberVmReferences(vm);
     return vm;
   }
 
@@ -1017,7 +1063,7 @@ class Collector {
     return (row) => {
       const name = row.s('VM', 'Name', 'VM Name');
       if (!name) return;
-      const vm = this.vmFor(row);
+      const vm = this.vmFor(row,true);
       if (!vm) return;
 
       const customAttributes                         = {};
@@ -1103,7 +1149,7 @@ class Collector {
           toolsStatus: row.s('Tools', 'Tools Status'),
         }),
       );
-      this.byName.set(scopedKey(vm.vcenter, name), vm);
+      this.rememberName(vm,name);
     };
   }
 

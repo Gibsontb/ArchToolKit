@@ -7,6 +7,7 @@ import { note } from './multicloud/pane-kit.js';
                    
                               
                            
+                                                                      
  
 
 const storageKey = 'archtoolkit.estate-cost.currency.v1';
@@ -53,5 +54,6 @@ export function estateReportCurrency(onChange            ) {
     ready: () => rate() !== null,
     format: (usd        ) => { const fx = rate(); return fx === null ? '—' : formatter.format(usd * fx); },
     csv: (usd        ) => { const fx = rate(); return fx === null ? '' : (usd * fx).toFixed(formatter.resolvedOptions().maximumFractionDigits); },
+    snapshot:()=>({code:choice.value,unitsPerUsd:rate()===null?null:choice.value==='USD'?'1':rateInput.value}),
   };
 }

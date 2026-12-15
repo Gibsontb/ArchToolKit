@@ -10,8 +10,7 @@ air-gapped environment.
 
 ## Requirements
 
-Node.js 22.6 or newer, only for building and testing. The built output is plain ES modules that any
-modern browser loads directly.
+Node.js 22.13 or newer with `module.stripTypeScriptTypes` is needed to build. Use the current LTS for developer checks; direct TypeScript imports need Node 22.18+ or the earlier runtime's explicit stripping flag. The built output is plain ES modules that any modern browser loads directly.
 
 ## Quick start
 

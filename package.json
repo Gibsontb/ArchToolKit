@@ -7,7 +7,7 @@
   "author": "Theodore Gibson",
   "type": "module",
   "engines": {
-    "node": ">=22.6.0"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "build": "node tools/build.mjs",
@@ -35,6 +35,18 @@
     "test:tco-mixed-os-portfolio": "node tools/check-tco-mixed-os-portfolio.mjs",
     "test:tco-group-editor": "node tools/check-tco-group-editor.mjs",
     "test:connect-native-routing": "node tools/check-connect-native-routing.mjs",
+    "test:connect-rule-flow": "node tools/check-connect-native-routing.mjs --rule-only",
+    "test:aws-raw-firehose-fsx": "node tools/check-aws-raw-firehose-fsx.mjs",
+    "test:aws-raw-forms-flow": "node tools/check-raw-firehose-fsx-browser.mjs",
+    "test:aws-raw-account-flow": "node tools/check-raw-account-browser.mjs",
+    "test:start-bat-real-node": "node tools/check-start-bat-real-node.mjs",
+    "test:appconfig-session-sdk": "node tools/check-appconfig-session-reader.mjs",
+    "test:appconfig-session-flow": "node tools/check-appconfig-session-reader-flow.mjs",
+    "test:aws-normal-journey": "node tools/check-aws-real-journey.mjs",
+    "test:tco-phased-flow": "node tools/check-phased-tco-browser.mjs",
+    "test:rdm-ledger-flow": "node tools/check-rdm-ledger-browser.mjs",
+    "test:aws-raw-region-flow": "node tools/check-raw-region-browser.mjs",
+    "test:aws-current-region-flow": "node tools/check-aws-current-region-browser.mjs",
     "test:connect-cases-sdk": "node tools/check-connect-cases-sdk.mjs",
     "test:connect-cases-flow": "node tools/check-connect-cases-flow.mjs",
     "test:sap-refactor-native-flow": "node tools/check-sap-refactor-native-flow.mjs",

@@ -64,7 +64,7 @@
                            
                 
                     
-                                                                     
+                                                                     
                        
                                               
                                
@@ -124,7 +124,7 @@
                                      
                                 
                            
-                                                              
+                                                              
                             
                                                
                         
@@ -153,7 +153,7 @@
  
 
                                
-                                                                                
+                                                                                
                    
                                 
                                                                          
@@ -270,7 +270,7 @@ export const EVC_MODES                     = [
                                                                          
                          
                           
-                                                           
+                                                           
                                    
  
 
@@ -447,9 +447,9 @@ export const EVC_MODES                     = [
                    
                                                                        
                         
-                                       
+                                       
                        
-                                                   
+                                                   
                              
                    
                                   
@@ -528,7 +528,7 @@ export const EVC_MODES                     = [
                      
                      
                       
-                                                               
+                                                               
                               
                                                                         
                                                    

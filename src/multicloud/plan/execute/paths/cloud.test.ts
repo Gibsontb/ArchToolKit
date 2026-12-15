@@ -46,7 +46,7 @@ const MGN_OPERATIONS = new Set([
   'update-replication-configuration-template', 'update-source-server', 'update-source-server-replication-type', 'update-wave',
 ]);
 /** The EC2 and STS operations the MGN path uses beside it (launch templates, instances, the agent-install role). */
-const EC2_OPERATIONS = new Set(['create-launch-template-version', 'describe-launch-template-versions', 'describe-launch-templates', 'modify-launch-template', 'describe-instances', 'stop-instances']);
+const EC2_OPERATIONS = new Set(['create-tags', 'create-launch-template-version', 'describe-launch-template-versions', 'describe-launch-templates', 'modify-launch-template', 'describe-instances', 'stop-instances']);
 const STS_OPERATIONS = new Set(['assume-role', 'get-caller-identity']);
 
 // ---------------------------------------------------------------------------

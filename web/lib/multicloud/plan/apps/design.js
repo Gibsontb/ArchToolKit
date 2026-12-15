@@ -23,6 +23,17 @@ import { appPlanOf, defaultAppPlan, findApp, withAppPlan } from './components.js
 import { appPeers, placedOn } from './connectors.js';
 import { chooseAppPlatform } from './recommend.js';
 import { applyWizard,              } from './wizard-map.js';
+import {applyWizardRecovery} from './wizard-recovery.js';
+import {applyWizardHandoffPolicy} from '../intake/wizard-handoff-policy.js';
+import {regionEnvironment} from '../../../kit/placement-regions.js';
+
+/** Explicit declarations map to typed requirements during editing; final exports report unresolved findings. */
+function applyExplicitPolicy(plan     ,appId       ,cloud         )     {
+ const answers=designOf(appPlanOf(plan,appId))?.answers??{};
+ if(!['dataSensitivity','securityBaseline','secretsModel','complianceNotes','dataProtection'].some(k=>answers[k]!==undefined&&answers[k]!==''))return plan;
+ const region=plan.requirements.regions[cloud]?.primary??'';
+ return applyWizardHandoffPolicy(plan,{answers,target:cloud,region,offering:cloud==='vmware'?'commercial':regionEnvironment(cloud,region)}).plan;
+}
 
 /** The stored design, cleaned: a known cloud, and answers that are text or lists of text. */
 export function designOf(ap                     )                        {
@@ -44,7 +55,7 @@ export function designOf(ap                     )                        {
                                           
                                 
                                                                       
-                                                         
+                                                         
                                                  
  
 
@@ -86,7 +97,9 @@ function withDesign(plan      , appId        , change                           
 export function setDesignAnswer(plan      , appId        , id        , value                            , cloud          )             {
   let stored = withDesign(plan, appId, (d) => ({ cloud: d.cloud ?? cloud, answers: { ...d.answers, [id]: Array.isArray(value) ? [...value] : String(value) } }));
   if (id === 'migrationApproach') stored = withRoute(stored, appId, String(Array.isArray(value) ? value[0] ?? '' : value));
-  const placed = appPlanOf(stored, appId)?.platform === cloud ? stored : chooseAppPlatform(allowPlatform(stored, cloud), appId, cloud).plan;
+  const recoveryApp=findApp(stored,appId);
+  if(recoveryApp)stored=applyWizardRecovery(stored,[recoveryApp.id],designOf(appPlanOf(stored,recoveryApp.id))?.answers??{});
+  const placed = applyExplicitPolicy(appPlanOf(stored, appId)?.platform === cloud ? stored : chooseAppPlatform(allowPlatform(stored, cloud), appId, cloud).plan,appId,cloud);
   const r = applyWizard(placed, appId, cloud, designAnswers(placed, appId).answers           );
   return { plan: assignLandingZones(refreshPeers(r.plan, appId)), notes: r.notes };
 }
@@ -165,8 +178,10 @@ export function assignLandingZones(plan      )       {
  * restores them.
  */
 export function setDesignCloud(plan      , appId        , cloud          )                                             {
-  const chosen = chooseAppPlatform(allowPlatform(plan, cloud), appId, cloud);
-  const stored = withDesign(chosen.plan, appId, (d) => ({ ...d, cloud }));
+  const recoveryApp=findApp(plan,appId);
+  const recovered=recoveryApp?applyWizardRecovery(plan,[recoveryApp.id],designOf(appPlanOf(plan,recoveryApp.id))?.answers??{}):plan;
+  const chosen = chooseAppPlatform(allowPlatform(recovered, cloud), appId, cloud);
+  const stored = applyExplicitPolicy(withDesign(chosen.plan, appId, (d) => ({ ...d, cloud })),appId,cloud);
   const r = applyWizard(stored, appId, cloud, designAnswers(stored, appId).answers           );
   return { plan: assignLandingZones(refreshPeers(r.plan, appId)), notes: [...chosen.findings, ...r.notes], logEntry: chosen.logEntry };
 }

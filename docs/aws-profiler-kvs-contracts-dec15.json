@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-15",
+  "contracts": [
+    {
+      "service": "amazon-codeguru-profiler",
+      "contract": "Guided disabled staging plus expert Terraform group with Default/AWSLambda and explicit enabled/disabled/omitted orchestration, plus native group/explicit agent principals/anomaly channels/tags. Expert references and effects require owner/provider-plan review. No agent installation, workload mutation or live telemetry qualification."
+    },
+    {
+      "service": "amazon-cloudfront-keyvaluestore",
+      "contract": "Guided global nonsecret boolean flag/unpublished function plus expert existing-store single-key or authoritative key-set management. Explicit nonsecret/global handling and exclusive deletion review; byte/batch bounds and resource procedures. No application-specific edge behavior, live writes or propagation acceptance claimed."
+    }
+  ],
+  "guidedProof": ".work/tmp/profiler-kvs-contracts-LRD3JD/report.json",
+  "actualExpertProof": ".work/tmp/profiler-kvs-expert-browser-mxKAUJ/report.json",
+  "deltaProof": ".work/tmp/profiler-kvs-raw-CmD6ze/report.json",
+  "liveOperations": false
+}

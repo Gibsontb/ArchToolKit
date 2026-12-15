@@ -1,0 +1,340 @@
+{
+  "kind": "archtoolkit.aws-cloudhsm-offered-contract-proof",
+  "version": 1,
+  "date": "2026-12-15",
+  "canonical": "aws-cloudhsm",
+  "alias": "aws-cloudhsm-v2",
+  "meaning": "Finite existing two Terraform and one native resource-authoring contract; not initialized-cluster/client-crypto/full-service acceptance",
+  "aliasContract": {
+    "aliasOf": "aws-cloudhsm",
+    "terraformIds": [
+      "res_aws_cloudhsm_v2_cluster",
+      "res_aws_cloudhsm_v2_hsm"
+    ],
+    "sameBlueprintObjects": true,
+    "native": [
+      "AWS::CloudHSM::Cluster"
+    ],
+    "sameNativeTypes": true
+  },
+  "surfaces": [
+    {
+      "engine": "terraform",
+      "type": "aws_cloudhsm_v2_cluster",
+      "inputCount": 37,
+      "inputsSha256": "cb8cc5ad812069e69c225ae155d85b3294c5d9a31698eb90ec5affb9d342af9d",
+      "fields": [
+        {
+          "id": "r.hsm_type",
+          "control": "text",
+          "hint": "required"
+        },
+        {
+          "id": "r.subnet_ids",
+          "control": "text",
+          "hint": "comma-separated set · required"
+        },
+        {
+          "id": "r.mode",
+          "control": "combo",
+          "hint": "optional — provider picks a default",
+          "choices": [
+            "FIPS",
+            "NON_FIPS"
+          ]
+        },
+        {
+          "id": "r.region",
+          "control": "text",
+          "hint": "optional — provider picks a default"
+        },
+        {
+          "id": "r.source_backup_identifier",
+          "control": "text",
+          "hint": "optional"
+        },
+        {
+          "id": "r.tags",
+          "control": "textarea",
+          "hint": "one key=value per line · optional"
+        },
+        {
+          "id": "r.tags_all",
+          "control": "textarea",
+          "hint": "one key=value per line · optional — provider picks a default"
+        },
+        {
+          "id": "b.timeouts",
+          "control": "toggle",
+          "hint": "nested block"
+        },
+        {
+          "id": "r.timeouts.create",
+          "control": "text",
+          "hint": "optional"
+        },
+        {
+          "id": "r.timeouts.delete",
+          "control": "text",
+          "hint": "optional"
+        },
+        {
+          "id": "r.timeouts.update",
+          "control": "text",
+          "hint": "optional"
+        }
+      ]
+    },
+    {
+      "engine": "terraform",
+      "type": "aws_cloudhsm_v2_hsm",
+      "inputCount": 34,
+      "inputsSha256": "0d4be86bbffcff047daf72acb066e11e51d23153fe562db2519cb15b052f04ba",
+      "fields": [
+        {
+          "id": "r.cluster_id",
+          "control": "text",
+          "hint": "required"
+        },
+        {
+          "id": "r.availability_zone",
+          "control": "text",
+          "hint": "optional — provider picks a default · set this or subnet_id"
+        },
+        {
+          "id": "r.ip_address",
+          "control": "text",
+          "hint": "optional — provider picks a default"
+        },
+        {
+          "id": "r.region",
+          "control": "text",
+          "hint": "optional — provider picks a default"
+        },
+        {
+          "id": "r.subnet_id",
+          "control": "text",
+          "hint": "optional — provider picks a default · set this or availability_zone"
+        },
+        {
+          "id": "b.timeouts",
+          "control": "toggle",
+          "hint": "nested block"
+        },
+        {
+          "id": "r.timeouts.create",
+          "control": "text",
+          "hint": "optional"
+        },
+        {
+          "id": "r.timeouts.delete",
+          "control": "text",
+          "hint": "optional"
+        }
+      ]
+    },
+    {
+      "engine": "cloudformation",
+      "type": "AWS::CloudHSM::Cluster",
+      "inputsSha256": "ada2e8c4bf640167bd949fdba8d86c8d34bd73514f18adc73ff5ba6c708f1c78",
+      "fields": [
+        {
+          "id": "HsmType",
+          "control": "text",
+          "label": "HsmType *"
+        },
+        {
+          "id": "SubnetIds",
+          "control": "textarea",
+          "label": "SubnetIds"
+        },
+        {
+          "id": "BackupRetentionPolicy",
+          "control": "textarea",
+          "label": "BackupRetentionPolicy"
+        },
+        {
+          "id": "NetworkType",
+          "control": "select",
+          "label": "NetworkType",
+          "choices": [
+            "IPV4",
+            "DUALSTACK"
+          ]
+        },
+        {
+          "id": "Mode",
+          "control": "select",
+          "label": "Mode",
+          "choices": [
+            "FIPS",
+            "NON_FIPS"
+          ]
+        },
+        {
+          "id": "Tags",
+          "control": "textarea",
+          "label": "Tags"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "src/cloud/aws-cloudhsm-expert.ts": "d70ac471fda11488d30b68b3d42a42dd924a025d26c7e0beee9fe64f0e069e79",
+    "src/cloud/aws-cloudhsm-expert.test.ts": "80331de39d65a5bae920aec3a6de52172133df1faa226b87815164373ebf1ce3",
+    "src/testing/aws-cloudhsm-expert-fixtures.ts": "cd6c3649e3bfded1e03b90685f3aac423c4817d0c55f9c2880b54cb93ac5031f",
+    "src/terraform/aws-raw-contracts.ts": "50d35665c37fda70ea64137ba4244d0e6c22ebb54c39c3a004921534cbea0b4d",
+    "src/cloud/aws-cloudformation-builds.ts": "b6c8c37351745ac5b29cf67a114c92bf80fc3cff5df251933e16bd0e8f0ebf52",
+    "src/cloud/aws-service-availability.ts": "c5c4ba72621a9d52459031829f907aefc146bcd339ee2b822b408c7bb59ae562",
+    "src/cloud/aws-service-setup-aliases.ts": "aebd585b0effeb1506cffa03f49c52e35d50c546a399678cae298a8ce0f51b33"
+  },
+  "focusedUnitTests": {
+    "file": "src/cloud/aws-cloudhsm-expert.test.ts",
+    "tests": 4,
+    "passed": 4
+  },
+  "actualGuiProof": ".work/tmp/cloudhsm-expert-browser-YTFsrO/report.json",
+  "actualGuiPackages": [
+    {
+      "type": "aws_cloudhsm_v2_cluster",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "r.hsm_type": "hsm2m.medium",
+        "r.subnet_ids": "subnet-0123456789abcdef0, subnet-0123456789abcdef1",
+        "r.mode": "FIPS"
+      },
+      "resource": "res_aws_cloudhsm_v2_cluster",
+      "engine": "terraform",
+      "service": "aws-cloudhsm-v2",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cloudhsm-expert-browser-YTFsrO\\res_aws_cloudhsm_v2_cluster.zip",
+      "sha256": "9c9f684b0ecbdb3862e23cec277dda6c69bfa9ea7d8599891f56d100d6bf8da7",
+      "negativeChecks": [
+        "Retired hsm1 newcluster blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "providerValidation": {
+        "provider": "hashicorp/aws",
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "aws_cloudhsm_v2_hsm",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "r.cluster_id": "cluster-123456789ab",
+        "r.subnet_id": "subnet-0123456789abcdef0"
+      },
+      "resource": "res_aws_cloudhsm_v2_hsm",
+      "engine": "terraform",
+      "service": "aws-cloudhsm-v2",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cloudhsm-expert-browser-YTFsrO\\res_aws_cloudhsm_v2_hsm.zip",
+      "sha256": "dcf4ac686da95150889b393ffb7a478ca2154f6d4c0c5a297274bb04146e264a",
+      "negativeChecks": [
+        "Conflicting AZ and subnet blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "providerValidation": {
+        "provider": "hashicorp/aws",
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "AWS::CloudHSM::Cluster",
+      "values": {
+        "HsmType": "hsm2m.medium",
+        "SubnetIds": "[\"subnet-0123456789abcdef0\",\"subnet-0123456789abcdef1\"]",
+        "Mode": "FIPS",
+        "NetworkType": "IPV4",
+        "BackupRetentionPolicy": "{\"Type\":\"DAYS\",\"Value\":\"90\"}"
+      },
+      "resource": "cfn:AWS::CloudHSM::Cluster",
+      "engine": "cloudformation",
+      "service": "aws-cloudhsm-v2",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cloudhsm-expert-browser-YTFsrO\\cfn_AWS__CloudHSM__Cluster.zip",
+      "sha256": "012a98b32627ac432539ddab4f6baffd5254fcc48f946fd928f4f209c2f1d6b0",
+      "negativeChecks": [
+        "Duplicate retention JSON blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "type": "AWS::CloudHSM::Cluster",
+        "template": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\cloudhsm-expert-browser-YTFsrO\\offline-validation\\cfn_AWS__CloudHSM__Cluster\\template.json",
+        "sha256": "13edfa1a39db00642e949656735b0cac4de5d58dec13bd4a7f8c7a839169ce8e",
+        "findings": 0
+      }
+    }
+  ],
+  "actualCanonicalAliasDropdowns": [
+    {
+      "service": "aws-cloudhsm",
+      "engine": "terraform",
+      "resources": [
+        "res_aws_cloudhsm_v2_cluster",
+        "res_aws_cloudhsm_v2_hsm"
+      ]
+    },
+    {
+      "service": "aws-cloudhsm",
+      "engine": "cloudformation",
+      "resources": [
+        "cfn:AWS::CloudHSM::Cluster"
+      ]
+    },
+    {
+      "service": "aws-cloudhsm-v2",
+      "engine": "terraform",
+      "resources": [
+        "res_aws_cloudhsm_v2_cluster",
+        "res_aws_cloudhsm_v2_hsm"
+      ]
+    },
+    {
+      "service": "aws-cloudhsm-v2",
+      "engine": "cloudformation",
+      "resources": [
+        "cfn:AWS::CloudHSM::Cluster"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "priorHardwareAndNamespaceEvidenceRetained": {
+    "terraformGate": [
+      "rpdAQm",
+      "bYdikZ"
+    ],
+    "nativeGate": "P3d6ew",
+    "nativePublishedRegistrySchemaSha256": "d3312907df5b70d4c01ca580281e8232856f8203729e96641a9e032155585e5e",
+    "oldMatricesRepeated": false,
+    "existingCustomerDoesNotOverrideRetirement": true
+  },
+  "qualifiedScope": [
+    "Current hsm2m.medium/FIPS raw cluster, existing-cluster/subnet raw HSM, and native hsm2m/FIPS/IPV4 with DAYS/90 retention baselines.",
+    "Canonical and v2 actual menus expose identical two Terraform and one native resources; both raw blueprint objects are reused exactly.",
+    "Raw AZ/subnet conflict and native bounded, unique JSON guards; the existing exact HSM1 hardware wrapper remains enforced.",
+    "Per-resource owner lifecycle, custody, initialization, activation, client, HA, backup, recovery, cost and data-boundary procedures without performing those operations."
+  ],
+  "limits": [
+    "FIPS/NON_FIPS labels, the API v2 name and hsm2m hardware do not prove current CMVP module certificate, security policy, firmware, approved mode, mechanisms or authorization.",
+    "Only the selected three resource baselines were validated. Native DUALSTACK, backup restore, other regions/modes/retention/network combinations require actual offering, dependency and service plan review. No client bootstrap or cryptographic validation ran.",
+    "No HSM identity/certificate verification, private CA/signing, initialization/activation, admin/custodian/user or key creation/import/export, SDK/client/application cryptographic operation, HA/failover/restore or pricing was performed.",
+    "The native namespace is supported by retained published registry schema evidence. A public documentation URL redirect does not establish an invented CloudHSMV2 resource.",
+    "No live AWS objects were inspected or created; cluster/subnet IDs are synthetic fixtures. Civilian/DoD/State classification, APL/ATO, FIPS/CMVP, retention and actual receiving-boundary acceptance remain independent."
+  ],
+  "registryDownloads": false,
+  "planOrApply": false,
+  "awsCalls": 0,
+  "sharedReviewRecordsEdited": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+    "date": "2026-12-15",
+    "liveOperations": false
+  }
+}

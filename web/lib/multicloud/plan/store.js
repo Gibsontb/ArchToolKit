@@ -22,6 +22,7 @@
  */
 
 import { open, run } from '../../kit/idb.js';
+import {parseRdmLedger} from '../../vmware/aws-rdm-ledger.js';
                                                     
 import { openEnvelope, stripSecrets, SETTINGS_KINDS,                       } from '../../kit/settings-file.js';
 import { isRecord,           } from '../../editor/doc.js';
@@ -413,6 +414,8 @@ export function planFromEnvelope(value      )                                   
     skills: isRecord(r.skills) ? (r.skills                                     ) : defaults.skills,
   };
   const w = rec(v.waveSettings);
+  let sharedStorage                      ;
+  if(v.sharedStorage!==undefined){try{sharedStorage=parseRdmLedger(v.sharedStorage);}catch(cause){return{error:'Invalid shared-storage ledger: '+(cause instanceof Error?cause.message:String(cause))};}}
   const mode           = (PLAN_MODE_VALUES                     ).includes(v.mode          ) ? (v.mode            ) : 'migrate';
 
   const plan       = {
@@ -439,7 +442,9 @@ export function planFromEnvelope(value      )                                   
     ...(isRecord(v.governance) ? { governance: governanceFrom(v.governance) } : {}),
     ...(isRecord(v.dcExit) ? { dcExit: dcExitFrom(v.dcExit) } : {}),
     ...(isRecord(v.networks) ? { networks: networksFrom(v.networks) } : {}),
+    ...(sharedStorage?{sharedStorage}:{}),
   };
+  if(plan.sharedStorage&&plan.sharedStorage.planId!==plan.id)return{error:'Shared-storage ledger belongs to another plan.'};
   return { ok: plan };
 }
 

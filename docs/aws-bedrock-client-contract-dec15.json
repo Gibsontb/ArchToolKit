@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "service": "amazon-bedrock-runtime",
+  "variant": {
+    "id": "existing-role-regional-on-demand-text-converse-client",
+    "evidence": {
+      "requirements": "Explicit existing role, approved regional text/on-demand foundation model, SYNC Converse or STREAM ConverseStream, bounded tokens and optional qualified project/guardrail/endpoint settings. No infrastructure or IAM policy creation.",
+      "implementation": "src/cloud/aws-bedrock-client-service.ts reuses parent pure configuration validation and exports only exact CLIENT.py/client-config.json/requirements plus client-specific guide. Existing-role permissions remain separate; related parent setup remains available.",
+      "input-validation": "Two focused aws-bedrock-client-service.test.ts cases cover three representative configurations/eight invalid bounds and exact allowlisted runtime assets. Fourteen runtime route tests and ten placement tests pass; configured role owner must match any numeric page account.",
+      "code-export": ".work/tmp/bedrock-client-browser-x9qsq6/report.json actual SYNC/STREAM downloaded packages match all current builder assets; no .tf or IAM artifacts. .work/tmp/bedrock-client-only-reuse-UgMDlx/report.json current program SHA6a7ce01503c82e404720ffb69e9574627f61f2c438eb03d56fbdf841ddf09964 matches three prior SDK qualification programs byte-for-byte.",
+      "provider-validation": "Not applicable to SDK-only client: no Terraform/provider configuration. Existing BUDHLL44 exported-client runs/116 modeled real botocore Stubber calls are explicitly reused by exact program identity, with FwEP5z/rr6huu program matches; no SDK/provider replay or live model invocation.",
+      "browser-flow": ".work/tmp/bedrock-client-browser-x9qsq6/report.json actual normal runtime-row own client exports, credential-free manifest/account/region, SDK-only instructions, edit invalidation and wrong-account rejection; zero page/external requests. Existing related-parent navigation separately preserved in model-runtime-routes-DXCod8/report.json.",
+      "procedures": "Generated CLIENT-SETUP.md documents dependencies/temporary role credentials, explicit approved invoke flag and selected method, optional prompt file, exact owner model/guardrail/term/permission prerequisites, token/usage/failure/partial-stream recovery and data boundary. No parent Terraform model-metadata check is claimed in this client-only lane.",
+      "cost-inputs": "Real model input/output token, project and related network/support rates required. Client maximum output tokens is not a total spend cap; failures/partial streams can incur charges and need usage reconciliation before a manual retry. No invented savings.",
+      "data-boundary": "Existing strict bounded config/input, exact role/account, pinned regional endpoints, TLS/SigV4, no automatic retries and approved-invoke runtime gate retained. Civilian/DoD/State handling/model/provider terms and private path approval remain owner decisions. FIPS/GovCloud/guardrail selection never grants authorization; no live prompts were sent."
+    }
+  },
+  "coverage": "December15 finite runtime software contract: the actual own builder offers only existing-role regional text Converse/ConverseStream with the already qualified endpoint/project/guardrail configuration bounds. Exact prior client program is reused; new current GUI downloads and SDK-only packaging/account checks pass. Other async/bidirectional/multimodal/application-session operations have no offered controls or generated client and remain explicitly outside this contract, to be qualified before addition. This closes the offered client workflow, not the broader Bedrock product or federal/live application acceptance.",
+  "outsideOfferedContract": [
+    "Qualify any additional async, bidirectional, multimodal, application-session and data-handling use before offering it.",
+    "Model/guardrail metadata availability and permission/model term acceptance are owner prerequisites; no deployment/quality/private-path/ATO acceptance is inferred."
+  ],
+  "liveOperations": false
+}

@@ -108,7 +108,7 @@ export const isNone = (o            )                => 'none' in o;
  
 
                                    
-                                                                                                                            
+                                                                                                                            
                                                                               
                                                                                  
                                               
@@ -122,7 +122,7 @@ export const isNone = (o            )                => 'none' in o;
                           
                                  
                          
-                                                                         
+                                                                         
                                                
                                                 
                                                      

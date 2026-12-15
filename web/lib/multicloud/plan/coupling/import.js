@@ -32,7 +32,7 @@ export const COUPLING_CATEGORIES                              = Object.freeze([
                               
                           
                                       
-                                                                                   
+                                                                                   
                          
                 
                          

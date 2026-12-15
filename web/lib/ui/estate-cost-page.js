@@ -31,7 +31,7 @@ function mount(root             )       {
   const rateFile = el('input', { attrs: { type: 'file', accept: '.json,application/json', hidden: '' } })                    ;
   const estimateCurrent = ()                                              => estimateEstateQuantities(tco.manualQuantities(), rates);
   const currency = estateReportCurrency(() => tco.render());
-  const tco = estateTcoPanel(estimateCurrent, () => rates.lifeYears, currency);
+  const tco = estateTcoPanel(estimateCurrent, () => rates.lifeYears, currency,{reference:()=>rateSource,signature:()=>JSON.stringify({rates,rateSource,quantities:tco.manualQuantities(),inventoryOrigin})});
   const destinationScope = select([
     { value: 'all', label: 'All workloads, including powered off' },
     { value: 'running', label: 'Powered-on workloads (includes unknown power state)' },

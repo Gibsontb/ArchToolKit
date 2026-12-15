@@ -12,7 +12,7 @@ import { displayShortcut } from './shortcuts.js';
 
                               
                          
-                                                                    
+                                                                    
                            
                              
                            

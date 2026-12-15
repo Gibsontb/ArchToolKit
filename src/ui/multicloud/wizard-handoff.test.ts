@@ -1,9 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {emptyPlan} from '../../multicloud/plan/store.ts';
+import {emptyPlan,planEnvelope,planFromEnvelope} from '../../multicloud/plan/store.ts';
 import {emptyInventory} from '../../vmware/inventory.ts';
 import type {StoredEstate} from '../../kit/estate-store.ts';
-import {createWizardHandoff,parseWizardHandoff,assertWizardHandoffCurrent,previewWizardInventory,applyWizardIntent,WIZARD_HANDOFF_TTL,type WizardIntent} from './wizard-handoff.ts';
+import {planModel} from './plan-model.ts';
+import {createWizardHandoff,parseWizardHandoff,assertWizardHandoffCurrent,previewWizardInventory,applyWizardIntent,wizardRecovery,WIZARD_HANDOFF_TTL,WIZARD_RECEIPT_KEY,type WizardIntent} from './wizard-handoff.ts';
 const now=Date.parse('2026-12-15T12:00:00Z');
 function estate():StoredEstate{return{version:1,savedAt:'2026-12-15T11:00:00Z',origin:'Synthetic RVTools',findings:[],inventory:{...emptyInventory(),vms:[0,1].map(i=>({name:'same-name',vcenter:'vc-'+i,uuid:'instance-'+i,smbiosUuid:i?'22222222-3333-4444-5555-666666666666':'11111111-2222-3333-4444-555555555555',powerState:'poweredOn',vcpu:2,memoryGib:8,provisionedGib:10,guestOs:'Ubuntu Linux 22.04',folder:'/Apps/Payments',customAttributes:{Application:'Payments'}}))}};}
 const intent:WizardIntent={mode:'migrate',name:'Payments AWS move',description:'Preserve this description',source:'vsphere',target:'aws',offering:'commercial',region:'us-west-2',answers:{initiativeType:'migration',workloadName:'Payments AWS move',description:'Preserve this description',migrationScope:'portfolio',architectureType:'web-api',migrationApproach:'rehost',teamSkills:['linux','iac'],dataSensitivity:'internal',securityBaseline:'standard',dataProtection:'in-transit-and-at-rest'}};
@@ -25,6 +26,33 @@ test('normal inventory preview and scoped intent retain two distinct same-name s
  assert.equal(out.appPlans?.[0]?.platform,'aws');assert.deepEqual(out.appPlans?.[0]?.design?.answers.teamSkills,['linux','iac']);
  assert.equal(out.appPlans?.[0]?.design?.answers.description,intent.description);
  assert.equal(previewWizardInventory(out,e).plan.workloads.length,2,'Repeated mapping refreshes stable identities rather than adding rows');
+});
+test('saved project roundtrip retains every supplied wizard answer including non-secret secrets-model enum and raw receipt',async()=>{
+ const p=emptyPlan(),e=estate(),answers={...intent.answers,secretsModel:'secrets-manager'},h=await createWizardHandoff({...intent,answers},null,e,now),preview=previewWizardInventory(p,e);
+ const applied=applyWizardIntent(p,preview,h,preview.appIds,false,true),receipt=JSON.stringify({kind:'archtoolkit.wizard-selection',v:1,target:'aws',offering:h.offering,region:h.region,answers:h.answers,description:h.description});
+ const before={...applied,designOverrides:{...applied.designOverrides,[WIZARD_RECEIPT_KEY]:receipt}};
+ const reopened=planFromEnvelope(JSON.parse(JSON.stringify(planEnvelope(before))));
+ if(!('ok'in reopened))throw Error(reopened.error);assert.ok('ok' in reopened);
+ assert.deepEqual(reopened.ok.appPlans?.[0]?.design?.answers,answers);
+ assert.equal(reopened.ok.designOverrides[WIZARD_RECEIPT_KEY],receipt);assert.equal(reopened.ok.requirements.regions.aws?.primary,'us-west-2');
+ assert.deepEqual(reopened.ok.workloads.map(w=>w.sourceUid),before.workloads.map(w=>w.sourceUid));
+});
+test('declared recovery changes selected typed requirements and backup design while preserving narrower constraints',async()=>{
+ const p=emptyPlan(),e=estate(),h=await createWizardHandoff({...intent,answers:{...intent.answers,criticality:'tier1',rto:'hour',rpo:'hour'}},null,e,now),preview=previewWizardInventory(p,e);
+ const out=applyWizardIntent(p,preview,h,preview.appIds,false,true);
+ assert.ok(out.apps.every(a=>a.criticality==='tier1'&&a.rto==='1h'&&a.rpo==='1h'));
+ assert.ok(out.workloads.every(w=>w.criticality==='tier1'&&w.rto==='1h'&&w.rpo==='1h'));
+ const model=planModel({...out,networks:{aws:{networks:[{id:'n',name:'n',role:'spoke',region:'us-west-2',env:'prod',state:'new',base:'10.20.0.0',prefix:16,ipv6:'no'}],subnets:[{id:'app-a',network:'n',name:'app-a',purpose:'app',zone:'us-west-2a',prefix:24,base:'10.20.1.0',ipv6:'no'},{id:'app-b',network:'n',name:'app-b',purpose:'app',zone:'us-west-2b',prefix:24,base:'10.20.2.0',ipv6:'no'}]}}});assert.equal(model.failure,undefined);
+ const aws=model.design.platforms.find(d=>d.platform==='aws');assert.equal(aws?.compute.length,2);assert.ok(aws?.compute.every(c=>c.backupTier==='gold'));
+ assert.equal(aws?.backup.tiers.find(t=>t.tier==='gold')?.frequency,'1h');
+ const narrower={...preview.plan,workloads:preview.plan.workloads.map((w,i)=>i? w:{...w,criticality:'tier0' as const,rto:'15m' as const,rpo:'15m' as const,edited:['criticality','rto','rpo'] as const})};
+ const protectedResult=applyWizardIntent(narrower,{...preview,plan:narrower},h,preview.appIds,false,false);
+ assert.equal(protectedResult.workloads[0]?.criticality,'tier0');assert.equal(protectedResult.workloads[0]?.rto,'15m');assert.equal(protectedResult.workloads[0]?.rpo,'15m');
+ const edited={...preview.plan,workloads:preview.plan.workloads.map(w=>({...w,edited:['rto'] as const}))};
+ assert.throws(()=>applyWizardIntent(edited,{...preview,plan:edited},h,preview.appIds,false,false),/different saved choices/);
+ assert.ok(applyWizardIntent(edited,{...preview,plan:edited},h,preview.appIds,true,false).workloads.every(w=>w.rto==='1h'));
+ assert.throws(()=>wizardRecovery({rto:'unbounded'}),/No recovery default/);
+ assert.deepEqual(wizardRecovery({rto:'mins',rpo:'zero',criticality:'tier0'}),{criticality:'tier0',rpo:'0',rto:'15m'});
 });
 test('selected scope preserves unrelated edited applications and refuses implicit replacement or shared-region changes',async()=>{
  const empty=emptyPlan(),e=estate(),preview=previewWizardInventory(empty,e),h=await createWizardHandoff(intent,null,e,now);

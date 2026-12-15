@@ -44,6 +44,7 @@ import { dbTagOf } from '../../../terraform/blueprints/migration/common.ts';
 import { designWorkloads, isIaasService } from '../design/index.ts';
 import { PLATFORM_LABELS, PLATFORM_VALUES, slugName } from '../options.ts';
 import { componentOfServers, planTag } from './terraform.ts';
+import { itemResourceName } from '../execute/contract.ts';
 import type {
   App, ComputeTarget, Database, DbTarget, InfraItem, ItemId, Plan, PlanDecision, Platform, PlatformDesign, TargetDesign,
   WavePlan, Workload,
@@ -61,6 +62,12 @@ const isDynamic = (p: Platform): p is DynamicPlatform => p !== 'vmware';
 /** A group name Ansible accepts without a warning: lower case, a-z 0-9 _. */
 export function safeGroup(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9_]/g, '_');
+}
+
+/** Same immutable token as Manifest.resource; controllers replace its hyphens with underscores. */
+export function awsAnsibleIdentity(planId: string, itemId: string) {
+  const token = safeGroup(itemResourceName(planId, itemId));
+  return { token, source: `src_${token}`, target: `aws_target_${token}`, test: `aws_test_${token}` };
 }
 
 /** The same transformation, as the Jinja filters a keyed group applies to a tag value. */
@@ -128,7 +135,7 @@ export type HostRoute = 'dynamic' | 'static';
 export type HostMethod = 'replicate' | 'rebuild' | 'relocate';
 
 export interface InventoryHost {
-  /** inventory_hostname, as the plugin (or the static file) names it. */
+  /** Static inventory name; for AWS, a stable per-item group alias (runtime hostnames are instance IDs). */
   readonly name: string;
   /** The workload's name in the plan. */
   readonly workload: string;
@@ -142,6 +149,7 @@ export interface InventoryHost {
   /** The atk_* tags as Terraform writes them on this platform (Google Cloud: label values). */
   readonly tags: Readonly<Record<string, string>>;
   readonly address?: string;
+  readonly sourceUid?: string;
   /** Every group the host is in, sorted. */
   readonly groups: readonly string[];
 }
@@ -189,6 +197,7 @@ export interface InventoryModel {
   readonly wavesFromPlan: boolean;
   /** The atk_plan tag this plan's VMs carry: what the dynamic inventories filter on. */
   readonly planTag: string;
+  readonly planIdentity?: string;
   /** Only some apps (the app slice): the dynamic inventories also filter on atk_app. */
   readonly sliced: boolean;
   readonly findings: readonly Finding[];
@@ -318,6 +327,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
       const wave = w ? waveOf(w) : undefined;
       const raw: Record<string, string> = {
         atk_plan: planId,
+        ...(platform === 'aws' ? {atk_item: c.workload} : {}),
         atk_method: method,
         atk_component: (w && componentOf.get(w.name)) ?? '',
         atk_app: w?.app ?? '',
@@ -331,7 +341,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
       };
       const tags = platform === 'google' ? Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, gcpLabel(v)])) : raw;
       const draft: Draft = {
-        name: inventoryName(platform, w?.name ?? c.workload),
+        name: platform === 'aws' ? awsAnsibleIdentity(plan.id,c.workload).target : inventoryName(platform, w?.name ?? c.workload),
         w, id: c.workload, platform,
         route: isDynamic(platform) ? 'dynamic' : 'static',
         method, kind, app: w?.app ?? '', ...(wave !== undefined ? { wave } : {}), tags,
@@ -395,6 +405,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
     if (d.wave !== undefined) g.add(`wave_${d.wave}`);
     for (const [group, engines] of ENGINE_GROUPS) if (engines.includes(d.tags.atk_db ?? '')) g.add(group);
     if (planned.has(d.app)) g.add('app_planned');
+    if (d.platform === 'aws') g.add(awsAnsibleIdentity(plan.id,d.id).target);
   }
 
   // Availability groups: the SQL Server VMs of a database with ha sql-ag.
@@ -444,10 +455,19 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
     if (!app || !platform || !inScope(app.name)) continue;
     const comps = ap.variants?.[platform] ?? [];
     const appHosts = drafts.filter((d) => d.app === app.name);
+    const resolveHost=(ref:string):Draft|undefined=>{
+      if(platform!=='aws')return draftByWorkload.get(ref);
+      const exact=appHosts.filter(d=>d.platform==='aws'&&d.id===ref);
+      if(exact.length===1)return exact[0];
+      const named=appHosts.filter(d=>d.platform==='aws'&&d.w?.name===ref);
+      if(named.length===1)return named[0];
+      if(named.length>1)findings.push(warning('plan.ansible.ambiguous-component-source',`${app.name}: ${ref} identifies multiple AWS sources. Use immutable workload IDs for component membership; no host was selected by name.`));
+      return undefined;
+    };
     const serversOf = (c: (typeof comps)[number]): Draft[] => {
       const names = new Set<string>(c.servers ?? []);
       for (const dbName of c.databases ?? []) for (const h of plan.databases.find((x) => x.name === dbName)?.hosts ?? []) names.add(h);
-      return [...names].map((n) => draftByWorkload.get(n)).filter((x): x is Draft => !!x);
+      return [...names].map(resolveHost).filter((x): x is Draft => !!x);
     };
     for (const c of comps.filter((x) => x.kind === 'pattern')) {
       const group = componentGroup(app.name, c.id, c.name);
@@ -468,7 +488,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
           for (const m of serversOf(comp)) members.add(m);
           continue;
         }
-        const host = draftByWorkload.get(ref);
+        const host = resolveHost(ref);
         if (host) members.add(host);
         else findings.push(warning('plan.ansible.component-unknown-target', `${app.name}: the ${c.name} configuration applies to ${ref}, which is neither a component nor a server of the app on the target.`));
       }
@@ -479,7 +499,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
 
   const hosts: InventoryHost[] = drafts.map((d) => ({
     name: d.name, workload: d.w?.name ?? d.id, id: d.id, platform: d.platform, route: d.route, method: d.method, kind: d.kind, app: d.app,
-    ...(d.wave !== undefined ? { wave: d.wave } : {}), tags: d.tags, ...(d.address ? { address: d.address } : {}),
+    ...(d.wave !== undefined ? { wave: d.wave } : {}), tags: d.tags, ...(d.address ? { address: d.address } : {}), ...(d.w?.sourceUid ? {sourceUid:d.w.sourceUid} : {}),
     groups: [...d.groups].sort(),
   }));
   const hostOf = new Map(drafts.map((d, i) => [d, hosts[i]!]));
@@ -497,16 +517,17 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
 
   // Source machines: every moved workload of the plan, by its current address, never in a target group.
   const sources: InventoryHost[] = [];
+  const planWorkloadIds=new Set(plan.workloads.map(w=>w.id));
   for (const h of hosts) {
-    const w = byName.get(h.workload);
-    if (!w || !plan.workloads.some((x) => x.id === w.id)) continue;
+    const w = h.platform === 'aws' ? byId.get(h.id) : byName.get(h.workload);
+    if (!w || !planWorkloadIds.has(w.id)) continue;
     const address = addressOf(w);
     const groups = ['sources', `sources_${h.kind}`, ...(h.wave !== undefined ? [`wave_${h.wave}_sources`] : [])].sort();
-    sources.push({ ...h, name: `src-${w.name}`, route: 'static', ...(address ? { address } : {}), groups });
+    sources.push({ ...h, name: h.platform === 'aws' ? awsAnsibleIdentity(plan.id,h.id).source : `src-${w.name}`, route: 'static', ...(address ? { address } : {}), groups });
   }
   const noAddress = sources.filter((s) => !s.address);
   if (noAddress.length > 0) {
-    findings.push(info('plan.ansible.source-no-address', `${noAddress.length} source machine${noAddress.length === 1 ? ' has' : 's have'} no address in the estate (${noAddress.slice(0, 5).map((s) => s.workload).join(', ')}${noAddress.length > 5 ? ', …' : ''}); inventory/sources.yml then connects by the workload name.`, {
+    findings.push(info('plan.ansible.source-no-address', `${noAddress.length} source machine${noAddress.length === 1 ? ' has' : 's have'} no address in the estate (${noAddress.slice(0, 5).map((s) => s.workload).join(', ')}${noAddress.length > 5 ? ', …' : ''}); AWS source aliases carry a review-required flag and no guessed address; other providers retain their named source inventory.`, {
       path: 'ansible/inventory/sources.yml',
     }));
   }
@@ -529,7 +550,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
   return {
     hosts, sources, platforms, dbHosts, ags: agsOut, components,
     apps: [...new Set(hosts.map((h) => h.app).filter(Boolean))].sort(),
-    testWaves, wavesFromPlan: !!options.waves, planTag: planId, sliced: wanted !== null, findings,
+    testWaves, wavesFromPlan: !!options.waves, planTag: planId, planIdentity:plan.id, sliced: wanted !== null, findings,
   };
 }
 
@@ -609,6 +630,20 @@ const nameIn = (values: readonly string[]): Cond => ({ op: 'in', on: 'name', val
  */
 export function conditionalGroups(model: InventoryModel, platform: DynamicPlatform): Record<string, Cond> {
   const here = model.hosts.filter((h) => h.route === 'dynamic' && h.platform === platform);
+  if (platform === 'aws') {
+    const out: Record<string,Cond> = {};
+    const normal = tagIn('atk_phase',['','cutover']);
+    const members=new Map<string,Set<string>>();
+    for(const h of here)for(const group of h.groups){const ids=members.get(group)??new Set<string>();ids.add(h.id);members.set(group,ids);}
+    for (const [group,groupIds] of members) {
+      const ids = [...groupIds];
+      const membership = tagIn('atk_item',ids);
+      out[group] = /^wave_\d+$/.test(group) || group.startsWith('aws_target_') ? {op:'and',of:[membership,normal]} : membership;
+    }
+    for(const h of here){const names=awsAnsibleIdentity(model.planIdentity??model.planTag,h.id);out[names.target]={op:'and',of:[tagIn('atk_item',[h.id]),normal]};out[names.test]={op:'and',of:[tagIn('atk_item',[h.id]),tagIn('atk_phase',['test'])]};}
+    for(const n of model.testWaves.aws??[])out[`wave_${n}_test`]={op:'and',of:[tagIn('atk_item',here.filter(h=>h.wave===n).map(h=>h.id)),tagIn('atk_phase',['test'])]};
+    return out;
+  }
   const out: Record<string, Cond> = { [`platform_${platform}`]: { op: 'true' } };
   const has = (g: string): boolean => here.some((h) => h.groups.includes(g));
   const names = (g: string): string[] => here.filter((h) => h.groups.includes(g)).map((h) => h.name);
@@ -680,14 +715,25 @@ export function dynamicInventory(model: InventoryModel, pd: PlatformDesign, find
     header.push(`${PLATFORM_LABELS.aws}: the EC2 instances the migration compute stack built or adopted.`, appNote,
       'Credentials: the environment, a profile or the instance role, never this file.');
     doc.regions = [pd.region];
-    doc.filters = { ...(plan !== '' ? { 'tag:atk_plan': [plan] } : {}), ...(byApp ? { 'tag:atk_app': apps } : {}), 'instance-state-name': ['running'] };
-    doc.hostnames = ['tag:Name', 'private-ip-address'];
+    if(!plan)throw Error('AWS Ansible discovery requires a nonempty canonical plan identity.');
+    const ids=[...new Set(here.map(h=>h.id))];
+    // include_filters are OR queries, not intersected with filters. Every chunk carries the full scope.
+    // EC2 permits 200 total filter values; 100 item IDs + plan/state stay below that bound.
+    doc.include_filters = Array.from({length:Math.ceil(ids.length/100)},(_,i)=>({'tag:atk_plan':[plan],'instance-state-name':['running'],'tag:atk_item':ids.slice(i*100,i*100+100).map(id=>id.replace(/[\\*?]/g,'\\$&'))}));
+    doc.cache=false;
+    doc.hostnames = ['instance-id'];
     doc.compose = {
       ansible_host: 'private_ip_address',
       // The Session Manager connection (group_vars/platform_aws.yml) addresses an instance by its id.
       ansible_aws_ssm_instance_id: 'instance_id',
+      atk_item: "ec2_tags.atk_item | default('')",
+      atk_plan: "ec2_tags.atk_plan | default('')",
+      atk_phase: "ec2_tags.atk_phase | default('')",
+      atk_source: 'false',
+      atk_source_address_missing: 'false',
+      atk_display_name: "ec2_tags.Name | default(instance_id)",
     };
-    doc.keyed_groups = keyed;
+    doc.keyed_groups = [];
     doc.groups = conditional;
   } else if (platform === 'azure') {
     header.push(`${PLATFORM_LABELS.azure}: the VMs the migration compute stack built or adopted.`, appNote,
@@ -736,7 +782,14 @@ export function dynamicInventory(model: InventoryModel, pd: PlatformDesign, find
     doc.keyed_groups = keyed;
     doc.groups = conditional;
   }
-  header.push(
+  if(platform==='aws')header.push('',
+    'Runtime hostnames are EC2 instance IDs; Name is retained only as atk_display_name.',
+    'Every include_filters query carries the exact plan and at most 100 item IDs; no broad OR query is emitted.',
+    'App, component and wave groups use planned stable item IDs, never display names or stale app/wave tags.',
+    'Normal wave and aws_target_* groups exclude test launches; aws_test_* and wave_<n>_test select them explicitly.',
+    'OS groups include test launches so isolated validation plays can run under an explicit reviewed test selector.',
+    'Missing item tags produce no eligible host. The controller must reject absent or ambiguous item selections before actions.');
+  else header.push(
     '',
     'Groups: role_, os_, os_family_, env_, app_, wave_ and backup_ from the atk_* tags',
     'Terraform writes; platform, OS kind, engine (atk_db), method (atk_method), app',
@@ -754,7 +807,7 @@ export function dynamicInventory(model: InventoryModel, pd: PlatformDesign, find
 /** A static YAML inventory: the hosts with their address under all, and each group's members. */
 function staticInventory(hosts: readonly InventoryHost[], header: string): string {
   const all: Record<string, YamlValue> = {};
-  for (const h of hosts) all[h.name] = h.address ? { ansible_host: h.address } : {};
+  for (const h of hosts) all[h.name] = h.platform === 'aws' ? {...(h.address?{ansible_host:h.address}:{}),atk_item:h.id,atk_plan:h.tags.atk_plan??'',atk_source:true,atk_phase:'source',atk_source_uid:h.sourceUid??'',atk_source_address_missing:!h.address,atk_display_name:h.workload} : h.address ? { ansible_host: h.address } : {};
   const children: Record<string, YamlValue> = {};
   const groups = [...new Set(hosts.flatMap((h) => h.groups))].sort();
   for (const g of groups) {
@@ -798,7 +851,10 @@ export function skeletonInventory(groups: readonly string[]): string {
   if (sorted.length === 0) lines.push('  children: {}');
   else {
     lines.push('  children:');
-    for (const g of sorted) lines.push(`    ${g}: {}`);
+    for (const g of sorted) {
+      if(/^aws_(?:target|test)_/.test(g))lines.push(`    ${g}:`, '      vars:', '        ansible_group_priority: 100');
+      else lines.push(`    ${g}: {}`);
+    }
   }
   return `${lines.join('\n')}\n`;
 }
@@ -970,7 +1026,7 @@ export function hostVarsFor(model: InventoryModel, design: TargetDesign, finding
         vars.postgres_backup_tier = target.backupTier;
         if (db.ha === 'pg-streaming' && hostsOfDb.length > 1) {
           vars.postgres_ha = 'pg-streaming';
-          vars.postgres_primary = primary.name;
+          vars.postgres_primary = primary.platform==='aws' ? `{{ groups['${primary.name}'][0] if (groups['${primary.name}'] | default([]) | length == 1) else undef('Exactly one reviewed AWS primary is required') }}` : primary.name;
         }
         break;
       case 'mysql':
@@ -996,12 +1052,18 @@ export function hostVarsFor(model: InventoryModel, design: TargetDesign, finding
 }
 
 /** The host_vars files. */
-export function renderHostVars(map: HostVarsMap): Record<string, string> {
+export function renderHostVars(map: HostVarsMap, awsNames:ReadonlySet<string>=new Set()): Record<string, string> {
   const files: Record<string, string> = {};
   for (const [name, { header, vars }] of [...map].sort(([a], [b]) => a.localeCompare(b))) {
-    files[`inventory/host_vars/${name}.yml`] = renderYaml(vars, {
+    if(awsNames.has(name)&&['atk_item','atk_plan','ec2_tags','instance_id','atk_phase','atk_source','ansible_host','ansible_aws_ssm_instance_id'].some(key=>Object.hasOwn(vars,key)))throw Error('AWS per-item settings cannot override discovered identity or connection variables.');
+    const text = renderYaml(vars, {
       header: [`${name}: ${header.join(' ')}`, "These override the playbooks' answers for this host only."].join('\n'),
     });
+    if(awsNames.has(name)){
+      files[`inventory/group_vars/${name}.yml`]=text;
+      const testVars={...vars,...(typeof vars.postgres_primary==='string'?{postgres_primary:vars.postgres_primary.replaceAll('aws_target_','aws_test_')}:{})};
+      files[`inventory/group_vars/${name.replace(/^aws_target_/,'aws_test_')}.yml`]=renderYaml(testVars,{header:'Per-item AWS test-launch variables. No Name-based identity lookup.'});
+    }else files[`inventory/host_vars/${name}.yml`]=text;
   }
   return files;
 }

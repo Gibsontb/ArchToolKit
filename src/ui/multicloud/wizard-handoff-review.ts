@@ -28,7 +28,7 @@ export async function mountWizardHandoffReview(root:HTMLElement,ctx:PaneContext,
  const labels=new Map(allFields().map(f=>[f.id,f.label]));
  const fail=(error:unknown)=>{proceed.disabled=true;status.textContent=error instanceof Error?error.message:String(error);};
  append(root,card('Review migration wizard handoff',
-  note('Apply the pending initiative only to the selected imported applications. Unselected applications and their saved design choices remain unchanged.'),summary,
+  note('Apply the pending initiative only to the selected imported applications. Unselected applications and their saved design choices remain unchanged. Recognized criticality and recovery choices update typed requirements; existing stricter recovery constraints are retained.'),summary,
   estateSlot,scope,field('Replace conflicting saved design choices in the selected applications',replace),
   field('Use this initiative name for the project',rename),policy,buttonRow(proceed,resume),status));
  root.setAttribute('data-control','wizard-handoff-review');

@@ -1,0 +1,3244 @@
+{
+  "kind": "archtoolkit.aws-pipes-region-expert-offered-contract-proof",
+  "version": 1,
+  "date": "2026-12-15",
+  "services": [
+    "amazon-eventbridge-pipes",
+    "arc-region-switch"
+  ],
+  "meaning": "Finite current offered expert contract and exact guided artifact reuse; not whole-product/live acceptance",
+  "sourceHashes": {
+    "src/cloud/aws-pipes-region-switch-expert.ts": "e5f4aa7e42628710b9d85fd9b198e2d73fa882e6908469f2a4be87e562f04d27",
+    "src/testing/aws-pipes-region-expert-fixtures.ts": "b3242a6faf8c22e7863f2d7210fcb23ff8943939b503e1b4dc1ad67f0f161f17",
+    "src/cloud/aws-pipes-region-switch-expert.test.ts": "249e8bd1267a3c790e35fc256112f26f8f437a9b78e73e6232e719f14844044f",
+    "src/terraform/aws-raw-contracts.ts": "0e7d8ef79fac2d0738d50191edabf6abc1bdc80b6f2ab9bd0432fb304fedd966",
+    "src/cloud/aws-cloudformation-builds.ts": "0a1870c5abf4192dad41ef1fc80454ded94202693b613e86e99f94553c234609"
+  },
+  "surfaces": [
+    {
+      "engine": "terraform",
+      "type": "aws_pipes_pipe",
+      "inputCount": 231,
+      "inputsSha256": "24ee1bb31c53f209ac1da1a2a25e4420c8ca9424ae3b37d71f1d1dd6902522cf",
+      "fields": [
+        {
+          "id": "r.role_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.description",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.desired_state",
+          "control": "combo",
+          "default": "STOPPED",
+          "choices": [
+            "RUNNING",
+            "STOPPED"
+          ]
+        },
+        {
+          "id": "r.enrichment",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.kms_key_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.name_prefix",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.tags",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.tags_all",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.enrichment_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.enrichment_parameters.input_template",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.enrichment_parameters.http_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.enrichment_parameters.http_parameters.header_parameters",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.enrichment_parameters.http_parameters.path_parameter_values",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.enrichment_parameters.http_parameters.query_string_parameters",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.log_configuration",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.log_configuration.level",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "OFF",
+            "ERROR",
+            "INFO",
+            "TRACE"
+          ]
+        },
+        {
+          "id": "r.log_configuration.include_execution_data",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.log_configuration.cloudwatch_logs_log_destination",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.log_configuration.cloudwatch_logs_log_destination.log_group_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.log_configuration.firehose_log_destination",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.log_configuration.firehose_log_destination.delivery_stream_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.log_configuration.s3_log_destination",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.log_configuration.s3_log_destination.bucket_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.log_configuration.s3_log_destination.bucket_owner",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.log_configuration.s3_log_destination.output_format",
+          "control": "combo",
+          "choices": [
+            "json",
+            "plain",
+            "w3c"
+          ]
+        },
+        {
+          "id": "r.log_configuration.s3_log_destination.prefix",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.source_parameters.activemq_broker_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.activemq_broker_parameters.queue_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.activemq_broker_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.activemq_broker_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.activemq_broker_parameters.credentials.basic_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.dynamodb_stream_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.starting_position",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "TRIM_HORIZON",
+            "LATEST"
+          ]
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.maximum_record_age_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.maximum_retry_attempts",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.on_partial_batch_item_failure",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.parallelization_factor",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.dynamodb_stream_parameters.dead_letter_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.dynamodb_stream_parameters.dead_letter_config.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.filter_criteria",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.source_parameters.filter_criteria.filter",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.filter_criteria.filter.pattern",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.kinesis_stream_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.starting_position",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "TRIM_HORIZON",
+            "LATEST",
+            "AT_TIMESTAMP"
+          ]
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.maximum_record_age_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.maximum_retry_attempts",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.on_partial_batch_item_failure",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.parallelization_factor",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.starting_position_timestamp",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.kinesis_stream_parameters.dead_letter_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.kinesis_stream_parameters.dead_letter_config.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.managed_streaming_kafka_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.topic_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.consumer_group_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.starting_position",
+          "control": "combo",
+          "choices": [
+            "TRIM_HORIZON",
+            "LATEST"
+          ]
+        },
+        {
+          "id": "b.source_parameters.managed_streaming_kafka_parameters.credentials",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.credentials.client_certificate_tls_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.managed_streaming_kafka_parameters.credentials.sasl_scram_512_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.rabbitmq_broker_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.rabbitmq_broker_parameters.queue_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.rabbitmq_broker_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.rabbitmq_broker_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.rabbitmq_broker_parameters.virtual_host",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.rabbitmq_broker_parameters.credentials.basic_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.self_managed_kafka_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.topic_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.additional_bootstrap_servers",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.consumer_group_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.server_root_ca_certificate",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.starting_position",
+          "control": "combo",
+          "choices": [
+            "TRIM_HORIZON",
+            "LATEST"
+          ]
+        },
+        {
+          "id": "b.source_parameters.self_managed_kafka_parameters.credentials",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.credentials.basic_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.credentials.client_certificate_tls_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.credentials.sasl_scram_256_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.credentials.sasl_scram_512_auth",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.self_managed_kafka_parameters.vpc",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.vpc.security_groups",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.self_managed_kafka_parameters.vpc.subnets",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.source_parameters.sqs_queue_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.source_parameters.sqs_queue_parameters.batch_size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.source_parameters.sqs_queue_parameters.maximum_batching_window_in_seconds",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.input_template",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.job_definition",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.job_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.parameters",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters.array_properties",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.array_properties.size",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters.container_overrides",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.container_overrides.command",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.container_overrides.instance_type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters.container_overrides.environment",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.container_overrides.environment.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.container_overrides.environment.value",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters.container_overrides.resource_requirement",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.container_overrides.resource_requirement.type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.container_overrides.resource_requirement.value",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters.depends_on",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.depends_on.job_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.depends_on.type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.batch_job_parameters.retry_strategy",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.batch_job_parameters.retry_strategy.attempts",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.cloudwatch_logs_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.cloudwatch_logs_parameters.log_stream_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.cloudwatch_logs_parameters.timestamp",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.task_definition_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.enable_ecs_managed_tags",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.enable_execute_command",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.group",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.launch_type",
+          "control": "combo",
+          "choices": [
+            "EC2",
+            "FARGATE",
+            "EXTERNAL"
+          ]
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.platform_version",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.propagate_tags",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.reference_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.tags",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.task_count",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.capacity_provider_strategy",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.capacity_provider_strategy.capacity_provider",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.capacity_provider_strategy.base",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.capacity_provider_strategy.weight",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.network_configuration",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.network_configuration.aws_vpc_configuration",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.network_configuration.aws_vpc_configuration.assign_public_ip",
+          "control": "combo",
+          "choices": [
+            "ENABLED",
+            "DISABLED"
+          ]
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.network_configuration.aws_vpc_configuration.security_groups",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.network_configuration.aws_vpc_configuration.subnets",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.cpu",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.execution_role_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.memory",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.task_role_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides.container_override",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.command",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.cpu",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.memory",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.memory_reservation",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides.container_override.environment",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.environment.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.environment.value",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides.container_override.environment_file",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.environment_file.type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.environment_file.value",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides.container_override.resource_requirement",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.resource_requirement.type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.container_override.resource_requirement.value",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides.ephemeral_storage",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.ephemeral_storage.size_in_gib",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.overrides.inference_accelerator_override",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.inference_accelerator_override.device_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.overrides.inference_accelerator_override.device_type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.placement_constraint",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.placement_constraint.expression",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.placement_constraint.type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.ecs_task_parameters.placement_strategy",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.placement_strategy.field",
+          "control": "combo",
+          "choices": [
+            "cpu",
+            "memory"
+          ]
+        },
+        {
+          "id": "r.target_parameters.ecs_task_parameters.placement_strategy.type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.eventbridge_event_bus_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.eventbridge_event_bus_parameters.detail_type",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.eventbridge_event_bus_parameters.endpoint_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.eventbridge_event_bus_parameters.resources",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.eventbridge_event_bus_parameters.source",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.eventbridge_event_bus_parameters.time",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.http_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.http_parameters.header_parameters",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.http_parameters.path_parameter_values",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.http_parameters.query_string_parameters",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.kinesis_stream_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.kinesis_stream_parameters.partition_key",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.lambda_function_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.lambda_function_parameters.invocation_type",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "REQUEST_RESPONSE",
+            "FIRE_AND_FORGET"
+          ]
+        },
+        {
+          "id": "b.target_parameters.redshift_data_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.redshift_data_parameters.database",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.redshift_data_parameters.sqls",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.redshift_data_parameters.db_user",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.redshift_data_parameters.secret_manager_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.redshift_data_parameters.statement_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.redshift_data_parameters.with_event",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "b.target_parameters.sagemaker_pipeline_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.target_parameters.sagemaker_pipeline_parameters.pipeline_parameter",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.sagemaker_pipeline_parameters.pipeline_parameter.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.sagemaker_pipeline_parameters.pipeline_parameter.value",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.sqs_queue_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.sqs_queue_parameters.message_deduplication_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.target_parameters.sqs_queue_parameters.message_group_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.target_parameters.step_function_state_machine_parameters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.target_parameters.step_function_state_machine_parameters.invocation_type",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "REQUEST_RESPONSE",
+            "FIRE_AND_FORGET"
+          ]
+        },
+        {
+          "id": "b.timeouts",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.timeouts.create",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.timeouts.delete",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.timeouts.update",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.region",
+          "control": "text",
+          "default": "us-east-1"
+        },
+        {
+          "id": "p.allowed_account_ids",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.custom_ca_bundle",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint_mode",
+          "control": "combo",
+          "choices": [
+            "IPv4",
+            "IPv6"
+          ]
+        },
+        {
+          "id": "p.forbidden_account_ids",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.http_proxy",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.https_proxy",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.insecure",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.max_retries",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "p.no_proxy",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.profile",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.retry_mode",
+          "control": "combo",
+          "choices": [
+            "standard",
+            "adaptive"
+          ]
+        },
+        {
+          "id": "p.s3_us_east_1_regional_endpoint",
+          "control": "combo",
+          "choices": [
+            "legacy",
+            "regional"
+          ]
+        },
+        {
+          "id": "p.s3_use_path_style",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.shared_config_files",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.shared_credentials_files",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.skip_credentials_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_metadata_api_check",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.skip_region_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_requesting_account_id",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.sts_region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.tag_policy_compliance",
+          "control": "combo",
+          "choices": [
+            "error",
+            "warning",
+            "disabled"
+          ]
+        },
+        {
+          "id": "p.use_dualstack_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.use_fips_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.user_agent",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "expert_activation_reviewed",
+          "control": "select",
+          "default": "false",
+          "choices": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "terraform",
+      "type": "aws_arcregionswitch_plan",
+      "inputCount": 306,
+      "inputsSha256": "bfa60004287d8484e9ec5572cbf22e9f805508ddbc6a4875bd0ed4181ba3d045",
+      "fields": [
+        {
+          "id": "r.execution_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.recovery_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "activeActive",
+            "activePassive"
+          ]
+        },
+        {
+          "id": "r.regions",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.description",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.primary_region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.recovery_time_objective_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.tags",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.associated_alarms",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.associated_alarms.alarm_type",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "applicationHealth",
+            "trigger"
+          ]
+        },
+        {
+          "id": "r.associated_alarms.map_block_key",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.associated_alarms.resource_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.associated_alarms.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.associated_alarms.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.report_configuration",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.report_configuration.report_output",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.report_configuration.report_output.s3_configuration",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.report_configuration.report_output.s3_configuration.bucket_owner",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.report_configuration.report_output.s3_configuration.bucket_path",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.timeouts",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.timeouts.create",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.timeouts.delete",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.timeouts.update",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.triggers",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.triggers.action",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.triggers.min_delay_minutes_between_executions",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.triggers.target_region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.triggers.description",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.triggers.conditions",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.triggers.conditions.associated_alarm_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.triggers.conditions.condition",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "red",
+            "green"
+          ]
+        },
+        {
+          "id": "b.workflow",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.workflow_target_action",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "activate",
+            "deactivate"
+          ]
+        },
+        {
+          "id": "r.workflow.workflow_description",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.workflow_target_region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.execution_block_type",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "ARCRegionSwitchPlan",
+            "ARCRoutingControl",
+            "AuroraGlobalDatabase",
+            "CustomActionLambda",
+            "DocumentDb",
+            "EC2AutoScaling",
+            "ECSServiceScaling",
+            "EKSResourceScaling",
+            "ManualApproval",
+            "Parallel",
+            "RdsCreateCrossRegionReplica",
+            "RdsPromoteReadReplica",
+            "Route53HealthCheck"
+          ]
+        },
+        {
+          "id": "r.workflow.step.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.description",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.arc_routing_control_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.arc_routing_control_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.arc_routing_control_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.arc_routing_control_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.arc_routing_control_config.region_and_routing_controls",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.arc_routing_control_config.region_and_routing_controls.region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.arc_routing_control_config.region_and_routing_controls.routing_control",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.arc_routing_control_config.region_and_routing_controls.routing_control.routing_control_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.arc_routing_control_config.region_and_routing_controls.routing_control.state",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "On",
+            "Off"
+          ]
+        },
+        {
+          "id": "b.workflow.step.aurora_provisioned_scaling_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.aurora_provisioned_scaling_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_provisioned_scaling_config.instance_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_provisioned_scaling_config.region_database_cluster_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_provisioned_scaling_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_provisioned_scaling_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_provisioned_scaling_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.aurora_serverless_scaling_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.aurora_serverless_scaling_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_serverless_scaling_config.region_database_cluster_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_serverless_scaling_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_serverless_scaling_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_serverless_scaling_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.aurora_serverless_scaling_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.custom_action_lambda_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.region_to_run",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "activatingRegion",
+            "deactivatingRegion"
+          ]
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.retry_interval_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.custom_action_lambda_config.lambda",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.lambda.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.lambda.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.lambda.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.custom_action_lambda_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.custom_action_lambda_config.ungraceful.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.document_db_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.document_db_config.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.document_db_config.database_cluster_arns",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.document_db_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.document_db_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.document_db_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.document_db_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.document_db_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.document_db_config.ungraceful.ungraceful",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.ec2_asg_capacity_increase_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.capacity_monitoring_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "sampledMaxInLast24Hours",
+            "autoscalingMaxInLast24Hours"
+          ]
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.ec2_asg_capacity_increase_config.asg",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.asg.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.asg.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.asg.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.ec2_asg_capacity_increase_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.ec2_asg_capacity_increase_config.ungraceful.minimum_success_percentage",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.ecs_capacity_increase_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.capacity_monitoring_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "sampledMaxInLast24Hours",
+            "autoscalingMaxInLast24Hours"
+          ]
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.ecs_capacity_increase_config.service",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.service.cluster_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.service.service_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.service.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.service.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.ecs_capacity_increase_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.ecs_capacity_increase_config.ungraceful.minimum_success_percentage",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.eks_resource_scaling_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.capacity_monitoring_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "sampledMaxInLast24Hours",
+            "autoscalingMaxInLast24Hours"
+          ]
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.eks_resource_scaling_config.eks_clusters",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.eks_clusters.cluster_arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.eks_clusters.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.eks_clusters.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.eks_resource_scaling_config.kubernetes_resource_type",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.kubernetes_resource_type.api_version",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.kubernetes_resource_type.kind",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.eks_resource_scaling_config.scaling_resources",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.scaling_resources.namespace",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.eks_resource_scaling_config.scaling_resources.resources",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.scaling_resources.resources.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.scaling_resources.resources.namespace",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.scaling_resources.resources.resource_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.scaling_resources.resources.hpa_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.eks_resource_scaling_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.eks_resource_scaling_config.ungraceful.minimum_success_percentage",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.execution_approval_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.execution_approval_config.approval_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.execution_approval_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.global_aurora_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.database_cluster_arns",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.global_aurora_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.global_aurora_config.ungraceful.ungraceful",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.lambda_event_source_mapping_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.action",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.lambda_event_source_mapping_config.region_event_source_mapping",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.region_event_source_mapping.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.region_event_source_mapping.region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.region_event_source_mapping.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.region_event_source_mapping.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.lambda_event_source_mapping_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.lambda_event_source_mapping_config.ungraceful.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.neptune_global_database_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.region_database_cluster_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.neptune_global_database_config.ungraceful",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.neptune_global_database_config.ungraceful.ungraceful",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.execution_block_type",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "ARCRegionSwitchPlan",
+            "ARCRoutingControl",
+            "AuroraGlobalDatabase",
+            "CustomActionLambda",
+            "DocumentDb",
+            "EC2AutoScaling",
+            "ECSServiceScaling",
+            "EKSResourceScaling",
+            "ManualApproval",
+            "Parallel",
+            "RdsCreateCrossRegionReplica",
+            "RdsPromoteReadReplica",
+            "Route53HealthCheck"
+          ]
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.description",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.arc_routing_control_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.arc_routing_control_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.arc_routing_control_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.arc_routing_control_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.arc_routing_control_config.region_and_routing_controls",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.aurora_provisioned_scaling_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_provisioned_scaling_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_provisioned_scaling_config.instance_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_provisioned_scaling_config.region_database_cluster_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_provisioned_scaling_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_provisioned_scaling_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_provisioned_scaling_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.aurora_serverless_scaling_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_serverless_scaling_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_serverless_scaling_config.region_database_cluster_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_serverless_scaling_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_serverless_scaling_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_serverless_scaling_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.aurora_serverless_scaling_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.custom_action_lambda_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.custom_action_lambda_config.region_to_run",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "activatingRegion",
+            "deactivatingRegion"
+          ]
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.custom_action_lambda_config.retry_interval_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.custom_action_lambda_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.custom_action_lambda_config.lambda",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.custom_action_lambda_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.document_db_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.database_cluster_arns",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.document_db_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.ec2_asg_capacity_increase_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ec2_asg_capacity_increase_config.capacity_monitoring_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "sampledMaxInLast24Hours",
+            "autoscalingMaxInLast24Hours"
+          ]
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ec2_asg_capacity_increase_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ec2_asg_capacity_increase_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ec2_asg_capacity_increase_config.asg",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ec2_asg_capacity_increase_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.ecs_capacity_increase_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ecs_capacity_increase_config.capacity_monitoring_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "sampledMaxInLast24Hours",
+            "autoscalingMaxInLast24Hours"
+          ]
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ecs_capacity_increase_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ecs_capacity_increase_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ecs_capacity_increase_config.service",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.ecs_capacity_increase_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.eks_resource_scaling_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.capacity_monitoring_approach",
+          "control": "combo",
+          "default": "",
+          "choices": [
+            "sampledMaxInLast24Hours",
+            "autoscalingMaxInLast24Hours"
+          ]
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.target_percent",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.eks_clusters",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.kubernetes_resource_type",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.scaling_resources",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.eks_resource_scaling_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.execution_approval_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.execution_approval_config.approval_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.execution_approval_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.global_aurora_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.database_cluster_arns",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.global_aurora_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.lambda_event_source_mapping_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.lambda_event_source_mapping_config.action",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.lambda_event_source_mapping_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.lambda_event_source_mapping_config.region_event_source_mapping",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.lambda_event_source_mapping_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.neptune_global_database_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.behavior",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.global_cluster_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.region_database_cluster_arns",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.neptune_global_database_config.ungraceful",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.rds_create_cross_region_read_replica_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_create_cross_region_read_replica_config.db_instance_arn_map",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_create_cross_region_read_replica_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_create_cross_region_read_replica_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_create_cross_region_read_replica_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.rds_promote_read_replica_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_promote_read_replica_config.db_instance_arn_map",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_promote_read_replica_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_promote_read_replica_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.rds_promote_read_replica_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.region_switch_plan_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.region_switch_plan_config.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.region_switch_plan_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.region_switch_plan_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.parallel_config.step.route53_health_check_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.route53_health_check_config.hosted_zone_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.route53_health_check_config.record_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.route53_health_check_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.route53_health_check_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.route53_health_check_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.parallel_config.step.route53_health_check_config.record_set",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.rds_create_cross_region_read_replica_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.rds_create_cross_region_read_replica_config.db_instance_arn_map",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.rds_create_cross_region_read_replica_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.rds_create_cross_region_read_replica_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.rds_create_cross_region_read_replica_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.rds_promote_read_replica_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.rds_promote_read_replica_config.db_instance_arn_map",
+          "control": "textarea",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.rds_promote_read_replica_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.rds_promote_read_replica_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.rds_promote_read_replica_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.region_switch_plan_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.region_switch_plan_config.arn",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.region_switch_plan_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.region_switch_plan_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.route53_health_check_config",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.hosted_zone_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.record_name",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.cross_account_role",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.external_id",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.timeout_minutes",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "b.workflow.step.route53_health_check_config.record_set",
+          "control": "toggle",
+          "default": false
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.record_set.record_set_identifier",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "r.workflow.step.route53_health_check_config.record_set.region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.region",
+          "control": "text",
+          "default": "us-east-1"
+        },
+        {
+          "id": "p.allowed_account_ids",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.custom_ca_bundle",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.ec2_metadata_service_endpoint_mode",
+          "control": "combo",
+          "choices": [
+            "IPv4",
+            "IPv6"
+          ]
+        },
+        {
+          "id": "p.forbidden_account_ids",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.http_proxy",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.https_proxy",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.insecure",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.max_retries",
+          "control": "number",
+          "default": ""
+        },
+        {
+          "id": "p.no_proxy",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.profile",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.retry_mode",
+          "control": "combo",
+          "choices": [
+            "standard",
+            "adaptive"
+          ]
+        },
+        {
+          "id": "p.s3_us_east_1_regional_endpoint",
+          "control": "combo",
+          "choices": [
+            "legacy",
+            "regional"
+          ]
+        },
+        {
+          "id": "p.s3_use_path_style",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.shared_config_files",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.shared_credentials_files",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.skip_credentials_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_metadata_api_check",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.skip_region_validation",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.skip_requesting_account_id",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.sts_region",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "p.tag_policy_compliance",
+          "control": "combo",
+          "choices": [
+            "error",
+            "warning",
+            "disabled"
+          ]
+        },
+        {
+          "id": "p.use_dualstack_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.use_fips_endpoint",
+          "control": "select",
+          "choices": [
+            "true",
+            "false"
+          ]
+        },
+        {
+          "id": "p.user_agent",
+          "control": "text",
+          "default": ""
+        },
+        {
+          "id": "expert_automatic_execution_reviewed",
+          "control": "select",
+          "default": "false",
+          "choices": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "cloudformation",
+      "type": "AWS::Pipes::Pipe",
+      "inputCount": 14,
+      "inputsSha256": "65cc42723765b1ff9d8523afe53303c4aa9ee2d707add61c468beb6c333b82b2",
+      "fields": [
+        {
+          "id": "RoleArn",
+          "control": "text"
+        },
+        {
+          "id": "Source",
+          "control": "text"
+        },
+        {
+          "id": "Target",
+          "control": "text"
+        },
+        {
+          "id": "Description",
+          "control": "text"
+        },
+        {
+          "id": "DesiredState",
+          "control": "select",
+          "default": "STOPPED",
+          "choices": [
+            "RUNNING",
+            "STOPPED"
+          ]
+        },
+        {
+          "id": "Enrichment",
+          "control": "text"
+        },
+        {
+          "id": "EnrichmentParameters",
+          "control": "textarea"
+        },
+        {
+          "id": "KmsKeyIdentifier",
+          "control": "text"
+        },
+        {
+          "id": "LogConfiguration",
+          "control": "textarea"
+        },
+        {
+          "id": "Name",
+          "control": "text"
+        },
+        {
+          "id": "SourceParameters",
+          "control": "textarea"
+        },
+        {
+          "id": "Tags",
+          "control": "textarea"
+        },
+        {
+          "id": "TargetParameters",
+          "control": "textarea"
+        },
+        {
+          "id": "expert_activation_reviewed",
+          "control": "select",
+          "default": "false",
+          "choices": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    },
+    {
+      "engine": "cloudformation",
+      "type": "AWS::ARCRegionSwitch::Plan",
+      "inputCount": 13,
+      "inputsSha256": "70c19711a4a4259b29604b65a63c14d60c327610360c924e4c7980098f433058",
+      "fields": [
+        {
+          "id": "ExecutionRole",
+          "control": "text"
+        },
+        {
+          "id": "Name",
+          "control": "text"
+        },
+        {
+          "id": "RecoveryApproach",
+          "control": "select",
+          "choices": [
+            "activeActive",
+            "activePassive"
+          ]
+        },
+        {
+          "id": "Regions",
+          "control": "textarea"
+        },
+        {
+          "id": "Workflows",
+          "control": "textarea"
+        },
+        {
+          "id": "AssociatedAlarms",
+          "control": "textarea"
+        },
+        {
+          "id": "Description",
+          "control": "text"
+        },
+        {
+          "id": "PrimaryRegion",
+          "control": "text"
+        },
+        {
+          "id": "RecoveryTimeObjectiveMinutes",
+          "control": "number"
+        },
+        {
+          "id": "ReportConfiguration",
+          "control": "textarea"
+        },
+        {
+          "id": "Tags",
+          "control": "textarea"
+        },
+        {
+          "id": "Triggers",
+          "control": "textarea"
+        },
+        {
+          "id": "expert_automatic_execution_reviewed",
+          "control": "select",
+          "default": "false",
+          "choices": [
+            "false",
+            "true"
+          ]
+        }
+      ]
+    }
+  ],
+  "focusedUnitTests": {
+    "file": "src/cloud/aws-pipes-region-switch-expert.test.ts",
+    "tests": 4,
+    "passed": 4
+  },
+  "actualGuiProof": ".work/tmp/pipes-region-expert-browser-5aW0CR/report.json",
+  "actualGuiPackages": [
+    {
+      "resource": "res_aws_pipes_pipe",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\pipes-region-expert-browser-5aW0CR\\res_aws_pipes_pipe.zip",
+      "sha256": "a5eeb0f47348585d952aa2683d790aacfce76a4fc86913e2515c936865c276dd",
+      "allResourceAndProcedureFilesExact": true,
+      "changedPathChecks": [
+        "AT_TIMESTAMP missing timestamp blocks",
+        "RUNNING without activation intent blocks",
+        "explicit reviewed RUNNING accepts generation"
+      ],
+      "providerValidation": {
+        "provider": "hashicorp/aws",
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "kinesisAtTimestampAccepted": true,
+        "timestampRepresentation": "RFC3339 string, tested exact value",
+        "negativeControls": [
+          {
+            "name": "invalid-position",
+            "valid": false,
+            "diagnostics": [
+              {
+                "severity": "error",
+                "summary": "expected starting_position to be one of [\"TRIM_HORIZON\" \"LATEST\" \"AT_TIMESTAMP\"], got INVALID_POSITION",
+                "detail": "",
+                "address": "aws_pipes_pipe.this",
+                "range": {
+                  "filename": "main.tf",
+                  "start": {
+                    "line": 11,
+                    "column": 37,
+                    "byte": 455
+                  },
+                  "end": {
+                    "line": 11,
+                    "column": 55,
+                    "byte": 473
+                  }
+                },
+                "snippet": {
+                  "context": "resource \"aws_pipes_pipe\" \"this\"",
+                  "code": "      starting_position           = \"INVALID_POSITION\"",
+                  "start_line": 11,
+                  "highlight_start_offset": 36,
+                  "highlight_end_offset": 54,
+                  "values": []
+                }
+              }
+            ]
+          },
+          {
+            "name": "invalid-timestamp",
+            "valid": false,
+            "diagnostics": [
+              {
+                "severity": "error",
+                "summary": "expected \"source_parameters.0.kinesis_stream_parameters.0.starting_position_timestamp\" to be a valid RFC3339 date, got \"not-a-timestamp\": parsing time \"not-a-timestamp\" as \"2006-01-02T15:04:05Z07:00\": cannot parse \"not-a-timestamp\" as \"2006\"",
+                "detail": "",
+                "address": "aws_pipes_pipe.this",
+                "range": {
+                  "filename": "main.tf",
+                  "start": {
+                    "line": 12,
+                    "column": 37,
+                    "byte": 506
+                  },
+                  "end": {
+                    "line": 12,
+                    "column": 54,
+                    "byte": 523
+                  }
+                },
+                "snippet": {
+                  "context": "resource \"aws_pipes_pipe\" \"this\"",
+                  "code": "      starting_position_timestamp = \"not-a-timestamp\"",
+                  "start_line": 12,
+                  "highlight_start_offset": 36,
+                  "highlight_end_offset": 53,
+                  "values": []
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "resource": "res_aws_arcregionswitch_plan",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\pipes-region-expert-browser-5aW0CR\\res_aws_arcregionswitch_plan.zip",
+      "sha256": "397aa4cc387af5ae85ad605705de1c7387f2dd4e9395808fea71947a6439a51a",
+      "allResourceAndProcedureFilesExact": true,
+      "changedPathChecks": [
+        "automatic trigger without intent blocks"
+      ],
+      "providerValidation": {
+        "provider": "hashicorp/aws",
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "resource": "cfn:AWS::Pipes::Pipe",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\pipes-region-expert-browser-5aW0CR\\cfn_AWS__Pipes__Pipe.zip",
+      "sha256": "b2fd4fd990ad9efe7355c869b4078dda8cd659c42cc6341928cf0dbc72a17c53",
+      "allResourceAndProcedureFilesExact": true,
+      "changedPathChecks": [
+        "native RUNNING without intent blocks",
+        "native AT_TIMESTAMP without timestamp blocks"
+      ],
+      "nativeLint": {
+        "version": "1.61.0",
+        "type": "AWS::Pipes::Pipe",
+        "template": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\pipes-region-expert-browser-5aW0CR\\offline-validation\\cfn_AWS__Pipes__Pipe\\template.json",
+        "sha256": "656e23383297fbf6321e37553a445a0844d9ac6d073623edcd6c95cdf578916c",
+        "findings": 0
+      }
+    },
+    {
+      "resource": "cfn:AWS::ARCRegionSwitch::Plan",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\pipes-region-expert-browser-5aW0CR\\cfn_AWS__ARCRegionSwitch__Plan.zip",
+      "sha256": "54f1e78a1327f2b402d7e43eba59e0db37b4a60a26b9d57b47a8e9b99af283a2",
+      "allResourceAndProcedureFilesExact": true,
+      "changedPathChecks": [
+        "native trigger without intent blocks"
+      ],
+      "nativeLint": {
+        "version": "1.61.0",
+        "type": "AWS::ARCRegionSwitch::Plan",
+        "template": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\pipes-region-expert-browser-5aW0CR\\offline-validation\\cfn_AWS__ARCRegionSwitch__Plan\\template.json",
+        "sha256": "1f12bdbdb3f58452845134fdf1b72669855d58671923c00ea3bd88d4f3fad03f",
+        "findings": 0
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "guidedReuse": {
+    "report": ".work/tmp/pipes-region-guided-reuse-ULviQJ/report.json",
+    "packages": 42,
+    "allBuilderFilesExact": true,
+    "implementationNonindexBodyExact": true,
+    "oldMatricesRepeated": false
+  },
+  "limits": [
+    "One stopped Kinesis AT_TIMESTAMP pipe baseline and one no-trigger/manual-approval Region Switch baseline in each expert engine, plus explicit guard branches; not arbitrary230/305 nested combinations.",
+    "Native shipped metadata recursively checks known arrays/definition blocks and known required/type/enum fields; JSON-any/intrinsic/dynamic nodes and service-dependent relationships remain deferred to lint/change-set/owner validation.",
+    "No IAM trust, referenced topology, regional availability, message delivery, effective encryption, automatic-trigger execution, traffic shift, RTO, application recovery, cost quotation or classified receiving-boundary acceptance proven.",
+    "Guided SDK/provider evidence reused only through exact retained42package builder-byte comparisons; new expert surface does not inherit guided inspectors or live acceptance."
+  ],
+  "registryDownloads": false,
+  "planOrApply": false,
+  "awsCalls": 0,
+  "sharedReviewRecordsEdited": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+    "date": "2026-12-15",
+    "liveOperations": false
+  }
+}

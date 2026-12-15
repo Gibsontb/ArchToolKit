@@ -1,0 +1,34 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {openZip} from '../src/core/zip.ts';
+import {awsCloudFormationBuild} from '../src/cloud/aws-cloudformation-builds.ts';
+import {addServicesFor} from '../src/cloud/add-service-catalog.ts';
+import {LOCAL_GATES} from './platform-delivery.mjs';
+const read=p=>JSON.parse(readFileSync(p,'utf8')),dir='.work/tmp/connect-native-browser-cYvf0o';
+const proposal=read(dir+'/proposed-contracts.json'),lint=read(dir+'/rule-lint-report.json');
+assert.equal(lint.liveOperations,false);assert.equal(lint.packages.length,2);
+const file='docs/platform-delivery-reviews.json',reviews=read(file);
+for(const [i,id]of proposal.services.entries()){
+ const row=addServicesFor('aws').find(r=>r.id===id),review=reviews.aws.services[id];
+ assert.deepEqual([...row.native].sort(),['AWS::Connect::EvaluationForm','AWS::Connect::Rule']);assert.equal(row.terraform.length+row.ansible.length,0);
+ assert.equal(review.variantCoverage,'','Already recorded; do not replay.');
+ assert.ok(!review.remainingWork?.length&&!reviews.aws.serviceProgress[id]?.remainingWork?.length);
+ for(const v of review.variants)for(const gate of LOCAL_GATES)assert.ok(v.evidence[gate]?.trim());
+ const packagePath=dir+'/'+(i+1)+'-'+id+'.zip',zip=openZip(new Uint8Array(readFileSync(packagePath))),template=JSON.parse(await zip.text('template.json'));
+ assert.equal(lint.packages[i].findings,0);assert.equal(template.Resources.Service.Properties.PublishStatus,'DRAFT');
+ const b=awsCloudFormationBuild('AWS::Connect::Rule');await b.load?.();
+ const values=Object.fromEntries(Object.entries(template.Resources.Service.Properties).map(([k,v])=>[k,typeof v==='object'?JSON.stringify(v):v]));
+ const built=b.build(values,'server');assert.deepEqual(built.findings,[]);
+ for(const [name,text]of Object.entries(built.files))assert.equal(await zip.text(name),text);
+ const evidence=review.variants[0].evidence;
+ evidence['input-validation']+=' December15 src/cloud/aws-connect-rule-native.test.ts adds expression-shape, Name/instance ARN/nonempty-actions checks and PUBLISHED enum preservation; no event-source semantic claim.';
+ evidence['code-export']+=' December15 '+packagePath+' actual DRAFT Rule export matches every current generator file; generated CONNECT-RULE.md retained.';
+ evidence['provider-validation']+=' '+dir+'/rule-lint-report.json: both actual Rule templates cfn-lint1.61.0 zero findings, no AWS calls.';
+ evidence['browser-flow']+=' Actual two-label Rule configure/generate/download/edit-invalidation flow in tools/check-connect-native-routing.mjs --rule-only passes; no EvaluationForm matrix repeated.';
+ evidence.procedures='Generated CONNECT-RULE.md covers instance/integration/action prerequisites, reviewed change sets, DRAFT/PUBLISHED effects, runtime synthetic-event acceptance, rollback and retained-rule handling. EvaluationForm remains a configuration primitive; full contact-center/analytics enablement is outside this offered resource editor.';
+ evidence['data-boundary']='Synthetic offline native packages/lint only; no customer records, recordings, event submission, cloud changes or activation. Guide requires applicable classification/receiving/access/retention decisions; no ATO is inferred.';
+ review.variantCoverage='December15 finite offered native-schema/package contract: exactly Rule and EvaluationForm, through both labels. Existing DRAFT EvaluationForm proof is retained; actual DRAFT Rule downloads/source equality/lint and PUBLISHED enum unit preservation close the missing Rule packaging branch. The expert editor retains registry fields; arbitrary expressions, source/action compatibility and live activation require owner-reviewed change sets and operational testing. Recording/analytics/application client provisioning is not offered by these two resource forms and is not claimed complete.';
+}
+writeFileSync(file,JSON.stringify(reviews,null,2)+'\n');
+writeFileSync('docs/aws-connect-offered-contract-dec15.json',JSON.stringify({...proposal,proposalOnly:false,accepted:true,currentGeneratorFilesReconciled:true},null,2)+'\n');
+console.log('Accepted both finite Contact Lens resource-editor contracts, without live activation claims.');

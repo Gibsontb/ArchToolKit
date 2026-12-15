@@ -77,7 +77,7 @@ export const AWS_RUNTIME_APIS = {
   },
   'aws-appconfig-data': {
     setupService:'aws-appconfig',
-    message:'AppConfig Data retrieves already-deployed configuration using StartConfigurationSession and GetLatestConfiguration. Open AppConfig setup for the application, environment and configuration profile. AWS recommends the AppConfig Agent for retrieval; protect configuration/session tokens and qualify scoped consumer permissions, polling and application behavior separately. This API does not deploy a second application.',
+    message:'Use the existing-configuration reader below for one approved hosted/freeform payload with an exact deployment, version label and owner-approved content hash. The initial receiver supports a protected POSIX controller in us-east-1 or us-west-2; it uses one session token once and does not poll or apply configuration. Open separate AppConfig setup only for an authorized resource or rollout change. Production Agent integration, caching, refresh and application behavior require separate qualification.',
     reference:'https://docs.aws.amazon.com/appconfig/latest/userguide/about-data-plane.html',
   },
   'aws-iot-data-plane': {

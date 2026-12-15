@@ -34,6 +34,7 @@ import { VMWARE_SCHEMA_DATA } from './vmware-schema-data.js';
 import { OS_SCHEMA_DATA } from './os-schema-data.js';
 import { CLOUD_SCHEMA_INDEX } from './cloud-schema-index.js';
 import { DISCOVERED_RULES } from './resource-rules-data.js';
+import { rawAwsInputs, rawAwsFindings, rawAwsProcedure } from './aws-raw-contracts.js';
 
 // ------------------------------------------------------------------ data ---
 
@@ -72,7 +73,7 @@ const EMBEDDED = { ...VMWARE_SCHEMA_DATA, ...OS_SCHEMA_DATA }                   
                           
                            
                                  
-                                                
+                                                
                                                                           
  
 /**
@@ -180,7 +181,7 @@ export function versionConstraint(provider                )         {
      
                                                                 
      
-                                                                              
+                                                                              
                                                                                 
                                                        
      
@@ -612,6 +613,8 @@ function indentRaw(text        , indent        )         {
 }
 
                           
+                                                                                       
+                                 
                                                                                              
                                
  
@@ -619,6 +622,13 @@ function indentRaw(text        , indent        )         {
 export function newEmitted()          {
   return { variables: new Map(), findings: [] };
 }
+
+/** API schedule strings resemble function calls but are literal strings in these exact AWS fields. */
+const AWS_API_SCHEDULE_LITERALS                                                         ={
+  aws_dlm_lifecycle_policy:{'policy_details.schedule.create_rule.cron_expression':/^cron\([^\r\n]*\)$/},
+  aws_scheduler_schedule:{schedule_expression:/^(?:cron|rate|at)\([^\r\n]*\)$/},
+  aws_cloudwatch_event_rule:{schedule_expression:/^(?:cron|rate)\([^\r\n]*\)$/},
+};
 
 function renderAttr(row         , raw         , path                   , indent        , out         )                {
   const [name, type, flags, description] = row;
@@ -643,6 +653,7 @@ function renderAttr(row         , raw         , path                   , indent 
     }
   }
   const lhs = `${indent}${name} = `;
+  if(type==='s'&&out.resourceType&&AWS_API_SCHEDULE_LITERALS[out.resourceType]?.[[...path,name].join('.')]?.test(value))return lhs+quote(value);
   const list = type === 'ls' || type === 'ss' || type === 'ln' || type === 'sn';
   // In a list field, `data.x.y.path` is one element; `var.x` or a function
   // call may well be the whole list, so those are left as they are.
@@ -992,13 +1003,15 @@ function materialize(type        , schema                )               {
   const blocks = (schema.b ?? []).length;
   const { source, version } = info(provider);
   return {
-    inputs,
+    inputs: rawAwsInputs(type, inputs),
     description:
       `One ${type} resource, with every argument the ${source} ${version} provider takes: ` +
       `${required} required up top, ${optional} optional${blocks > 0 ? `, and ${blocks} nested block${blocks === 1 ? '' : 's'}` : ''} in the sections below. ` +
       'Any field takes a reference — data.x.y.id, var.x — as well as a value.',
     build: (values                 , name        ) => {
-      const out          = { variables: new Map(), findings: [] };
+      const contractFindings = rawAwsFindings(type, values, inputs);
+      if (contractFindings.length) return { files: {}, findings: contractFindings };
+      const out          = { variables: new Map(), findings: [],resourceType:type };
       const filled                                          = { ...values };
       // A "one of these" group with none set: the first becomes a variable, so
       // the file validates and the variable's name says what to supply.
@@ -1025,8 +1038,15 @@ function materialize(type        , schema                )               {
         }
       }
       const body = renderBlockBody(schema, filled, [], '  ', out, rules);
+      if (type === 'aws_kinesis_firehose_delivery_stream') {
+        const token = /^var\.([A-Za-z_][\w-]*)$/.exec(String(values['r.splunk_configuration.hec_token'] ?? '').trim());
+        if (token && out.variables.has(token[1] )) out.variables.set(token[1] , { ...out.variables.get(token[1] ) , sensitive: true });
+      }
       const resource = body.length > 0 ? `resource "${type}" "${localName(name)}" {\n${body.join('\n')}\n}` : `resource "${type}" "${localName(name)}" {}`;
-      return { files: { 'main.tf': wrapConfiguration(provider, values, [resource], out) }, findings: out.findings };
+      const procedure = rawAwsProcedure(type);
+      let main = wrapConfiguration(provider, values, [resource], out);
+      if (type === 'aws_fsx_windows_file_system' && String(values['r.self_managed_active_directory.password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
+      return { files: { 'main.tf': main, ...(procedure ? { 'RESOURCE-REVIEW.md': procedure } : {}) }, findings: out.findings };
     },
   };
 }

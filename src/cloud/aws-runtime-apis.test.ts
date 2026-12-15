@@ -3,6 +3,22 @@ import assert from 'node:assert/strict';
 import { addServicesFor } from './add-service-catalog.ts';
 import { AWS_RUNTIME_APIS } from './aws-runtime-apis.ts';
 
+test('AppConfig Data offers an existing-resource reader while creation remains a separate prerequisite',()=>{
+ const rows=addServicesFor('aws'),reader=rows.find(row=>row.id==='aws-appconfig-data')!,parent=rows.find(row=>row.id==='aws-appconfig')!;
+ assert.deepEqual(reader.terraform.map(build=>build.id),['aws_service_appconfig_session_read']);
+ assert.ok(parent.terraform.some(build=>build.id==='aws_service_appconfig'));
+ assert.ok(!parent.terraform.some(build=>build.id==='aws_service_appconfig_session_read'));
+ assert.equal(reader.runtimeApi?.setupService,parent.id);
+ assert.match(reader.runtimeApi!.message,/does not poll or apply configuration/);
+});
+
+test('Bedrock runtime exports an existing-role client without creating a policy',()=>{
+ const runtime=addServicesFor('aws').find(row=>row.id==='amazon-bedrock-runtime')!;
+ assert.deepEqual(runtime.terraform.map(b=>b.id),['aws_service_bedrock_existing_role_client']);
+ assert.deepEqual(runtime.terraform[0]!.emits,[]);
+ assert.ok(!runtime.terraform[0]!.inputs.some(input=>input.id==='name'));
+});
+
 test('EKS Auth opens existing-cluster Pod Identity setup rather than a new generic application',()=>{
  const entry=AWS_RUNTIME_APIS['amazon-eks-auth'];
  assert.equal(entry.setupService,'amazon-elastic-kubernetes-service');
@@ -23,7 +39,7 @@ test('model runtime entries explicitly select the existing bounded client setup 
   const entry=AWS_RUNTIME_APIS[id],runtime=rows.find(row=>row.id===id)!,setup=rows.find(row=>row.id===parent)!;
   assert.equal(entry.setupService,parent);assert.equal(entry.setupEngine,'terraform');assert.equal(entry.setupBlueprint,blueprint);
   assert.ok(setup.terraform.some(build=>build.id===blueprint));
-  assert.equal(runtime.terraform.length,0);assert.equal(runtime.native.length,0);
+  assert.deepEqual(runtime.terraform.map(b=>b.id),id==='amazon-bedrock-runtime'?['aws_service_bedrock_existing_role_client']:[]);assert.equal(runtime.native.length,0);
  }
  assert.match(AWS_RUNTIME_APIS['amazon-bedrock-runtime'].message,/Converse\/ConverseStream/);
  assert.match(AWS_RUNTIME_APIS['amazon-bedrock-runtime'].message,/invokes nothing/);
@@ -69,7 +85,7 @@ test('Runtime APIs point to existing setup services without becoming infrastruct
     const runtime = rows.find(row => row.id === id)!;
     assert.deepEqual(runtime.runtimeApi, metadata);
     assert.equal(runtime.setupAliasOf, undefined);
-    assert.equal(runtime.terraform.length, 0);
+    assert.deepEqual(runtime.terraform.map(build=>build.id), id==='aws-appconfig-data'?['aws_service_appconfig_session_read']:id==='amazon-bedrock-runtime'?['aws_service_bedrock_existing_role_client']:[]);
     const related = rows.find(row => row.id === metadata.setupService)!;
     assert.ok(related, metadata.setupService + ' must exist');
     assert.ok(related.terraform.length || related.native.length, metadata.setupService + ' must expose setup');

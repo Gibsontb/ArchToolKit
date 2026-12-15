@@ -1,3 +1,6 @@
+import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.js';
+import { hasRelocateBlocker } from '../decide/disposition.js';
+                                          
 /**
  * Terraform composition: a decided, designed plan becomes one Terraform root
  * module per platform, stacked from the "From a migration plan" blueprints.
@@ -75,6 +78,8 @@ import { overrideKey, PLATFORM_LABELS, PLATFORM_VALUES, slugName } from '../opti
                                                     
 
                                       
+                                                                                     
+                            
      
                                                                       
                                                                         
@@ -338,13 +343,14 @@ function syntheticServices(plan      , platform          )                      
                                                        
                                                  
                                                
+                                                   
                                            
                                              
                                    
                                           
-                                                                          
+                                                                          
                                                        
-                                                                     
+                                                                     
                                                     
                                                                                                
                           
@@ -375,6 +381,10 @@ function contextFor(plan      , decision              , design              , pd
   for (const c of pd.compute) {
     const method = decision.items[c.workload]?.method;
     const w = workloadById.get(c.workload);
+    if (platform === 'aws' && w && hasRelocateBlocker(w) && (method === 'none' || method === 'replicate' || method === 'relocate-hcx' || decision.items[c.workload]?.disposition === 'rehost')) {
+      findings.push(error('plan.tf.source-storage-blocked', `${w.name}: the requested source migration has unresolved RDM/shared-device metadata; no AWS compute or adoption entry is emitted from this stale design.`, {path:w.id,remediation:'Resolve the separate source storage architecture and recovery design, then refresh inventory and regenerate the decision and target design.'}));
+      continue;
+    }
     const service = w ? services.get(w.name) : undefined;
     if (service) {
       if (inScopeWorkload(w, options, apps)) {
@@ -419,6 +429,7 @@ function contextFor(plan      , decision              , design              , pd
     findings,
     manual: [],
     workloadById, dbById, appByName,
+    waveByItem:options.waves?derivedWaveMap(options.waves):undefined,
     compute, databases, dbEngineOfHost,
     componentOf: componentOfServers(plan),
     used,
@@ -503,8 +514,14 @@ function sizeCell(ctx     , t               )         {
   return t.size;
 }
 
+function derivedWaveMap(waves         )                           {
+  const result=new Map               ();
+  for(const group of waves.groups){if(!Number.isSafeInteger(group.wave)||group.wave<1)continue;for(const id of group.items){const prior=result.get(id);if(prior!==undefined&&prior!==group.wave)throw Error('Conflicting derived wave assignments for '+id);result.set(id,group.wave);}}
+  return result;
+}
+
 function waveOf(ctx     , w                      )         {
-  const wave = w ? ctx.appByName.get(w.app)?.wave : undefined;
+  const wave = w ? ctx.waveByItem?ctx.waveByItem.get(w.id):ctx.appByName.get(w.app)?.wave : undefined;
   return wave === undefined ? '' : String(wave);
 }
 
@@ -1086,6 +1103,7 @@ function drStack(ctx     , backend                              )               
  * values the Terraform page would save for them. Nothing is built here.
  */
 export function planToStacks(plan      , decision              , design              , options                      = {})             {
+  assertWizardHandoffExportAllowed(plan,design);
   const findings            = [];
   const perPlatform                                           = {};
   const dr                                           = {};
@@ -1308,6 +1326,7 @@ export function terraformFiles(
   design              ,
   options                      = {},
 )                                                                                                               {
+  assertWizardHandoffExportAllowed(plan,design);
   const stacks = planToStacks(plan, decision, design, options);
   const lookup = withPlanBlueprints(options.lookup ?? findTerraformBlueprint);
   const findings            = [...stacks.findings];

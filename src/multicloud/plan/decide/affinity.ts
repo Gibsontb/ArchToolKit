@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../dependencies.ts';
 /**
  * The affinity pass: things that talk synchronously should land together.
  *
@@ -22,17 +23,7 @@ const IDX = (p: Platform): number => PLATFORMS.indexOf(p);
 
 /** plan.edges, plus each workload's "Depends on" as a sync edge where no explicit edge says otherwise. */
 export function dependencyEdges(plan: Plan): DependencyEdge[] {
-  const seen = new Set(plan.edges.map((e) => `${e.from}\u0000${e.to}`));
-  const out: DependencyEdge[] = [...plan.edges];
-  for (const w of plan.workloads) {
-    for (const to of w.dependsOn) {
-      const key = `${w.name}\u0000${to}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      out.push({ from: w.name, to, kind: 'sync' });
-    }
-  }
-  return out;
+  return resolvedDependencies(plan).edges;
 }
 
 /**

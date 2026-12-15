@@ -4,11 +4,13 @@
  *
  * Explicit values win: the workload's own Disposition, then (after the
  * powered-off retire check) the app's Route. Otherwise the defaults of design
- * section 2.5 step 1 apply, in order. Two rules override even an explicit
+ * section 2.5 step 1 apply, in order. Safety rules override even an explicit
  * value, because the alternative is a broken migration rather than a worse one:
  *
  *  - a domain controller is never replicated (USN rollback): it is rebuilt and
  *    promoted (`shape.dc-rebuild`);
+ *  - known RDM/shared-device blockers withhold replication while preserving
+ *    the requested disposition for manual architecture and recovery review;
  *  - nothing is left in the plan with a method its disposition cannot use.
  *
  * A greenfield item (disposition `new`, addendum A.1.7) is built, not moved:
@@ -19,7 +21,7 @@
  * Pure, and imported by the rules at runtime, so it must not import the engine.
  */
 
-import { info, warning,              } from '../../../core/findings.js';
+import { error, info, warning,              } from '../../../core/findings.js';
 import { isHyperscaler,               } from '../../platforms.js';
 import { imageFor, isUnavailable } from '../images.js';
 import { supportStatus } from '../os.js';
@@ -67,7 +69,7 @@ export function methodFor(disposition             )         {
 export function hasRelocateBlocker(w          )          {
   const f = w.facts;
   if (!f) return false;
-  if (f.sharedDisks || f.passthrough) return true;
+  if ((f.rdmGib ?? 0) > 0 || f.sharedDisks || f.passthrough) return true;
   return (f.readiness ?? []).some((r) => r.severity === 'blocker' && RELOCATE_BLOCKERS.includes(r.id));
 }
 
@@ -134,10 +136,11 @@ export function workloadPlacement(w          , app                 , requirement
     method = 'rebuild';
   }
   if (method === 'replicate' && hasRelocateBlocker(w)) {
-    findings.push(warning('plan.blocker.replicate', `${w.name} has a move blocker (physical RDM, shared disk or passthrough) that replication cannot carry.`, {
+    findings.push(error('plan.blocker.replicate', `${w.name} has a move blocker (RDM, shared disk or passthrough) that replication cannot carry. The requested ${disposition} route is recorded but is not executable.`, {
       path: `workloads.${w.id}.disposition`,
-      remediation: 'Relocate it as a VM (HCX), or remove the blocker before replicating.',
+      remediation: 'Record a separately reviewed target architecture, data migration runbook and recovery design. A shared-storage planning record does not authorize replication; remove the source blocker and refresh the source evidence before reconsidering this route.',
     }));
+    method = 'none';
   }
   return { ...p, disposition, method, findings };
 }

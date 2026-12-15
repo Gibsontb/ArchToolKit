@@ -1,3 +1,4 @@
+import {dependencyResolver} from '../../multicloud/plan/dependencies.ts';
 /**
  * The Application Migration panes' model (WP-UI-D): everything the panes do
  * to the plan, as pure functions over `Plan`, so the rules are tested without
@@ -636,7 +637,11 @@ export function appEdgeRows(plan: Plan, appId: string): AppEdgeRow[] {
   if (!app) return [];
   const mine = new Set([app.name, ...appWorkloads(plan, app).map((w) => w.name), ...appDatabases(plan, app).map((d) => d.name)]);
   const out: AppEdgeRow[] = [];
-  plan.edges.forEach((e, index) => {
+  const resolve=dependencyResolver(plan);
+  plan.edges.forEach((raw, index) => {
+    const from=resolve(raw.from),to=resolve(raw.to);
+    if(from.status!=='resolved'||to.status!=='resolved')return;
+    const e={...raw,from:from.name,to:to.name};
     if (mine.has(e.from)) out.push({ index, from: e.from, to: e.to, kind: e.kind, direction: 'out' });
     else if (mine.has(e.to)) out.push({ index, from: e.from, to: e.to, kind: e.kind, direction: 'in' });
   });

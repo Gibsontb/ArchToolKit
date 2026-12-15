@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-15",
+  "service": "aws-appconfig-data",
+  "variant": {
+    "id": "existing-hosted-freeform-exact-version-one-shot-receipt-two-commercial-regions",
+    "evidence": {
+      "requirements": "Exact existing owner/application/environment/profile/latest COMPLETE deployment/hosted version/label and approved payload hash. Only us-east-1/us-west-2, hosted AWS.Freeform, bounded non-secret UNCLASSIFIED/CUI payload receipt; no polling or application changes.",
+      "implementation": "src/cloud/aws-appconfig-session-read-service.ts/files.ts; own aws-appconfig-data reader is separate from parent creation/rollout. Pinned STS/control/data endpoints, one attempt, one-use token, metadata reread and approved digest match.",
+      "input-validation": "Two focused src/cloud/aws-appconfig-session-read-service.test.ts tests plus .work/tmp/appconfig-session-reader-MQICMM/report.json 25 exported-Python real SDK model checks: wrong owner/profile/deployment/label/hash/type/size/empty/drift/config/classification/confirmation rejects, no network.",
+      "code-export": ".work/tmp/appconfig-session-browser-n3GDlF/report.json two actual compiled GUI downloads match all four current generator files; manifest and SDK-only implementation match; tested reader bytes reused rather than rerunning SDK cases.",
+      "provider-validation": "Not applicable: SDK-only package has no Terraform/provider resource. .work/tmp/appconfig-session-reader-MQICMM/report.json uses boto3/botocore1.44.12 shapes with sockets blocked. POSIX exclusive filesystem receiver is source-reviewed only, not native operationally verified.",
+      "browser-flow": ".work/tmp/appconfig-session-browser-n3GDlF/report.json actual own reader selection, two regional exports, classification/boundary retention, edit invalidation, SECRET rejection, zero page errors/external requests.",
+      "procedures": "Generated SERVICE-SETUP.md defines approved existing resources/payload digest, protected POSIX controller and receipt directory, exact command/runtime approval, permissions, failure/cleanup, owner retention and no application changes. Windows browser supported; native Windows receiver is deliberately unsupported.",
+      "cost-inputs": "Reader guide identifies metered retrieval plus network/support and approved volumes; no invented price, free-call assumption or automatic resource creation.",
+      "data-boundary": "Explicit UNCLASSIFIED/CUI, receiving boundary and owner/transfer/retention reference before credentials; bytebound/hash, no payload/token logging, no token persistence/retry, no overwrite. Receipt independentlyVerified=false and authorizationGranted=false; no classified/ATO inference."
+    }
+  },
+  "softwareComplete": false,
+  "remainingWork": [
+    "Production retrieval must qualify Agent integration or correct one-use tokens, next-poll timing, cache/refresh and failure behavior."
+  ],
+  "qualificationLimits": [
+    "POSIX filesystem execution remains unverified.",
+    "Production Agent/polling/cache/refresh and application integration remain open; one-shot receipt does not complete them."
+  ]
+}

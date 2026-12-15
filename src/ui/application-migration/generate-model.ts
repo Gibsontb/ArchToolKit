@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../../multicloud/plan/dependencies.ts';
 /**
  * Per-app and stacked generation for the panes (addendum A.2.5, A.10.11):
  * `generateAppStack` (WP-19) for the Terraform and Ansible, plus the CI/CD
@@ -131,7 +132,7 @@ export function buildStack(plan: Plan, appIds: readonly string[], options: Stack
     const kit = executionKit(slice, decision, design, waves);
     migrationFindings.push(...waves.findings, ...kit.findings);
     const selectedItems = new Set([...slice.apps, ...slice.workloads, ...slice.databases].map((item) => item.name));
-    for (const edge of plan.edges) {
+    for (const edge of resolvedDependencies(plan).edges) {
       if (edge.kind === 'sync' && selectedItems.has(edge.from) !== selectedItems.has(edge.to)) {
         migrationFindings.push(error('apps.migration.dependency', `Include both sides of the synchronous dependency ${edge.from} → ${edge.to} in the migration stack.`));
       }

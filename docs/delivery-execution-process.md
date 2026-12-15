@@ -14,6 +14,8 @@ Keep one explicit next deliverable per worker. Accept a batch only against its s
 
 Use the user-authorized parallel lanes: implementation, coverage/disposition reconciliation, and integration. Assign shared-file ownership before edits. Write new modules before importing them into shared factories so independent workers retain a buildable tree. Root owns review JSON, shared builds and acceptance.
 
+Check worker state when assigning another task. A message to a completed worker does not restart it; use the task/restart operation and verify it is running. Do not leave an integration dependency waiting on a notification sent to an idle worker.
+
 Notify source readiness separately from test completion. Build once when the batch's production sources are ready, then run independent browser and SDK checks concurrently. Test-only edits do not require another build. Rebuild or repeat checks only for changed generated behavior, a failure or a specific unresolved concern.
 
 ## Verify deltas and preserve evidence
@@ -23,6 +25,16 @@ Map every accepted variant to concrete source and proof. Compare current generat
 Use actual user-facing handlers for final integration. A panel/assembler fixture alone does not establish that the real page downloads correctly. Keep synthetic prices, fake clients, schema lint, native syntax checks, mock state plans and live deployment distinct.
 
 The main workflow check must begin at the normal entry point and supported input. A test that seeds an internal plan before opening a later page proves that later component only; it cannot establish intake, wizard-to-plan handoff or preservation of user choices. Use one representative genuine user journey to catch these gaps before peripheral expansion.
+
+Exercise Windows launcher probes with actual CMD and Node, with installer branches replaced by aborts during verification. A mock executable that returns success without executing embedded JavaScript cannot catch CMD quoting or delayed-expansion errors. For lazy native form wrappers, keep inputs empty until the underlying schema loads; adding an acknowledgment field early can suppress the normal loader. Verify a fresh page selection without preloading the schema in the test harness.
+
+Preserve lazy getters when wrapping a blueprint. Object spread snapshots `base.inputs` before schema loading; even a wrapper that adds no controls must delegate with `get inputs(){ return base.inputs; }`. Check post-load visible controls as well as generated files.
+
+Index source identities by their explicit scoped identifiers independently of display names. Resolve UUID/MoRef aliases before considering a unique-name legacy fallback; a newly seen identifier must not merge into an unrelated same-name row. BIOS metadata is separate from the VM identity and may be duplicated. Unknown or conflicting joins must fail clearly instead of silently dropping members or creating phantom totals.
+
+For asynchronous file and review flows, check the current operation token after every await and before mutating shared state, including hashes and error/finally handlers. A stale success or failure must not replace or clear a newer selection. Verify slow-first/fast-second ordering directly; ordinary sequential file tests cannot establish this property. Keep original large evidence in memory and portable exports, with bounded drafts in browser settings.
+
+Verify resource-specific controls after the final shared form decorator. A correct blueprint text field can still become an incorrect dropdown through a later name heuristic, as with postal `state_or_region` being mistaken for a cloud region. Preserve explicit resource controls narrowly and test the decorated input plus one actual GUI entry; do not rewrite the global classifier to fix one resource.
 
 The first two finite-contract batches reconciled 81 original packages without rerunning their old SDK/provider matrices. Profiler was held when additional exposed raw forms lacked coverage. Preserve that standard rather than forcing a target number of closures.
 

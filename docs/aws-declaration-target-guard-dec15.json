@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-15",
+  "scope": "Explicit security/data declarations on a modern application whose target platform is unresolved",
+  "problem": "AppPlan platform may follow a recommendation; older or malformed plan files can retain design answers without design.cloud because planFromEnvelope restores the nested appPlans array without validating that member. The policy previously skipped such declarations when no explicit target existed.",
+  "before": "A locally reproduced ps-l5/STIG declaration with an AWS recommendation and no explicit target returned no policy findings and passed assertWizardHandoffExportAllowed.",
+  "change": "wizardHandoffPolicyFindings now emits wizard.handoff.target-unresolved. A recommendation does not establish an approved receiving boundary.",
+  "source": "src/multicloud/plan/intake/wizard-handoff-policy.ts",
+  "regression": "src/multicloud/plan/intake/wizard-handoff-policy.test.ts: explicit restricted declarations without target cannot follow recommendation past export guards",
+  "inputPath": "The regression creates a supported plan envelope, removes nested design.cloud from JSON, and opens it through actual planFromEnvelope before calling production export handlers.",
+  "verified": [
+    "Execution kit, Terraform, Ansible and application stack exports reject the unresolved declared boundary.",
+    "Combined project preserves reviewable plan and blocked-declarations report while withholding executable code.",
+    "An ordinary application without explicit security/data declarations retains existing behavior."
+  ],
+  "testCommand": "node --test --test-name-pattern='without target' src/multicloud/plan/intake/wizard-handoff-policy.test.ts",
+  "testResult": "1 targeted test passed; final combined policy and pure phased TCO run passed all20 tests locally.",
+  "typecheck": "Completed TypeScript run produced no diagnostics matching estate-phased-tco.ts, estate-phased-tco.test.ts, wizard-handoff-policy.ts or wizard-handoff-policy.test.ts. No global TypeScript pass is claimed.",
+  "limits": [
+    "No live AWS calls, credentials, deployment or migration execution occurred.",
+    "This is declaration preservation and fail-closed software behavior, not independent authorization, product approval, capacity suitability or a production ATO.",
+    "Other receiving-boundary and platform classification contracts remain separately reviewed."
+  ],
+  "authorizationGranted": false,
+  "independentlyVerifiedAuthorization": false
+}

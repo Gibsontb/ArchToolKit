@@ -219,6 +219,8 @@ export function sourceAdapterFor(platform: SourcePlatform): SourceAdapterRef {
 // ---------------------------------------------------------------------------
 
 export const WAVE_NEEDS: readonly ToolNeed[] = Object.freeze([
+  { kind: 'command', name: 'ansible-inventory', why: 'one fresh host identity snapshot per execution phase' },
+  { kind: 'command', name: 'python3', why: 'bounded inventory identity validation' },
   { kind: 'command', name: 'jq', min: '1.6', why: 'the wave scripts read the manifest and the events' },
   { kind: 'command', name: 'ansible-playbook', min: '2.16', why: 'freeze, baseline, validation, identity and Windows DNS plays', install: 'pipx install ansible-core' },
   { kind: 'command', name: 'terraform', min: '1.7', why: 'adopting the cut-over VMs (import blocks) and the landing-zone check' },
@@ -522,21 +524,33 @@ wave_region() {
 
 # wave_limit GROUP: the Ansible --limit for the selection: the group when every item is selected, else the item names.
 wave_limit() {
-  local group="$1" id names=""
+  local group="$1" id names="" phase=target selector
+  case "$group" in *_sources) phase=source ;; *_test) phase=test ;; esac
   if (( $\{#ATK_ITEM_FILTER[@]} == 0 && $\{#WAVE_FAILED[@]} == 0 )); then printf '%s' "$group"; return 0; fi
   wave_live
-  for id in "$\{WAVE_LIVE[@]}"; do names+="$\{names:+,}$\{ATK_NAME[$id]}"; done
+  for id in "$\{WAVE_LIVE[@]}"; do
+    if [[ "$(wave_platform "$id")" == aws ]]; then selector="$(atk_host_selector "$id" "$phase")"; else selector="$\{ATK_NAME[$id]}"; fi
+    names+="$\{names:+,}$selector"
+  done
   printf '%s' "$names"
 }
 
 # wave_playbook PLAY LIMIT [ARGS...]: one of the kit's plays against the project inventory (printed, not run, in a dry run).
 wave_playbook() {
-  local play="$1" limit="$2"
+  local play="$1" limit="$2" inventory="$WAVE_INVENTORY" phase=target
+  case "$limit" in *_sources|src_*) phase=source ;; *_test|aws_test_*) phase=test ;; esac
   shift 2
   if (( ! ATK_DRY_RUN )); then
     atk_need ansible-playbook
+    if [[ -z "$\{WAVE_INVENTORY_SNAPSHOT:-}" || "$\{WAVE_INVENTORY_PHASE:-}" != "$phase" ]]; then
+      atk_tmpfile WAVE_INVENTORY_SNAPSHOT
+      atk_inventory_snapshot "$WAVE_INVENTORY" "$WAVE_INVENTORY_SNAPSHOT" || return 3
+      WAVE_INVENTORY_PHASE="$phase"
+    fi
+    limit="$(atk_inventory_limit "$WAVE_INVENTORY_SNAPSHOT" "$limit")" || return 3
+    inventory="$WAVE_INVENTORY_SNAPSHOT"
   fi
-  atk_run ansible-playbook -i "$WAVE_INVENTORY" "$ATK_HOME/ansible/$play" --limit "$limit" \
+  atk_run ansible-playbook -i "$inventory" "$ATK_HOME/ansible/$play" --limit "$limit" \
     -e "atk_wave=$WAVE_N" -e "atk_kit=$ATK_HOME" -e "atk_status=$ATK_STATUS" -e "atk_root=$ATK_ROOT" "$@"
 }
 

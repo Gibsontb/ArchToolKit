@@ -51,7 +51,7 @@ export const HA_ISOLATION_RESPONSES = ['none', 'powerOff', 'shutdown']         ;
                                     
      
                                                                            
-                                                                               
+                                                                               
                       
      
                                    

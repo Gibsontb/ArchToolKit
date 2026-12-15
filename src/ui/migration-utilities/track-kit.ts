@@ -141,8 +141,10 @@ export function watchTrack(ctx: PaneContext, draw: (view: TrackView) => void, de
     draw(last);
   };
   void trackerRecord().then(run);
-  ctx.session.subscribe((_p, kind) => {
-    if (kind === 'saved') return;
+  ctx.session.subscribe((plan, kind) => {
+    // Saving replaces the immutable plan (savedAt). A stale captured reference
+    // otherwise makes every guarded download fail until a full page reload.
+    if (kind === 'saved' && last?.plan === plan) return;
     if (timer) clearTimeout(timer);
     timer = setTimeout(run, kind === 'edit' ? delay : 0);
   });

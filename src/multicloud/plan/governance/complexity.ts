@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../dependencies.ts';
 /**
  * Complexity and risk per app, and the prioritisation models the providers
  * publish (addendum A.10.17; research 1.3, 1.2, 2.3.2, 3.3 and 6(e) 11).
@@ -73,7 +74,7 @@ export function appEdges(plan: Pick<Plan, 'apps' | 'workloads' | 'edges'>, name:
     const ta = resolve(to);
     if (fa === name && ta && ta !== name) out.push({ to: ta, kind, from, toItem: to });
   };
-  for (const e of plan.edges) consider(e.from, e.to, e.kind);
+  for (const e of resolvedDependencies(plan).edges) consider(e.from, e.to, e.kind);
   for (const w of plan.workloads) for (const d of w.dependsOn) consider(w.name, d, 'sync');
   return out;
 }

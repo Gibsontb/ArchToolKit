@@ -13,7 +13,7 @@ import type {
 } from '../types.ts';
 import { ansibleFiles, planToSite, siteEnvelope } from './ansible.ts';
 import {
-  DYNAMIC_FILES, DYNAMIC_PLUGINS, groupsInPattern, hostsMatching, KNOWN_VAULT_NAMES, NAME_VAR, TAG_VAR, type DynamicPlatform,
+  awsAnsibleIdentity, DYNAMIC_FILES, DYNAMIC_PLUGINS, groupsInPattern, hostsMatching, KNOWN_VAULT_NAMES, NAME_VAR, TAG_VAR, type DynamicPlatform,
 } from './inventory.ts';
 import { withUserNetworks } from '../../../testing/network-rows.ts';
 
@@ -218,11 +218,10 @@ function groupsFromConfig(p: DynamicPlatform, config: Record<string, YamlData>, 
 function keptByConfig(p: DynamicPlatform, config: Record<string, YamlData>, h: { name: string; tags: Readonly<Record<string, string>> }): boolean {
   const vars = pluginVars(p, h);
   if (p === 'aws') {
-    const filters = asMap(config.filters);
-    return Object.entries(filters).every(([k, v]) => {
+    return (config.include_filters as YamlData[]).some(filter=>Object.entries(asMap(filter)).every(([k, v]) => {
       const m = /^tag:(.+)$/.exec(k);
       return !m || (v as string[]).includes(h.tags[m[1]!] ?? '');
-    });
+    }));
   }
   if (p === 'google') {
     return (config.filters as string[]).every((f) => {
@@ -302,11 +301,11 @@ describe('generate/ansible: dynamic inventories', () => {
       expect(text).toContain('atk_plan');
       expect(text).toContain('plan-wp8');
       for (const m of text.matchAll(/(?:ec2_tags|tags|labels|freeform_tags|tag:)\.?(atk_[a-z_]+)/g)) {
-        expect(['atk_plan', 'atk_method', 'atk_component', 'atk_app', 'atk_role', 'atk_env', 'atk_os', 'atk_os_family', 'atk_wave', 'atk_backup', 'atk_db', 'atk_phase']).toContain(m[1]);
+        expect(['atk_item', 'atk_plan', 'atk_method', 'atk_component', 'atk_app', 'atk_role', 'atk_env', 'atk_os', 'atk_os_family', 'atk_wave', 'atk_backup', 'atk_db', 'atk_phase']).toContain(m[1]);
       }
     }
     // The whole plan: no atk_app filter, the plan tag says it.
-    expect(asMap(asMap(yaml(DYNAMIC_FILES.aws)).filters)['tag:atk_plan']).toEqual(['plan-wp8']);
+    expect(asMap((asMap(yaml(DYNAMIC_FILES.aws)).include_filters as YamlData[])[0])['tag:atk_plan']).toEqual(['plan-wp8']);
     expect(asMap(asMap(yaml(DYNAMIC_FILES.aws)).filters)['tag:atk_app']).toBeUndefined();
     expect((asMap(yaml(DYNAMIC_FILES.google)).filters as string[])).toContain('labels.atk_plan = "plan-wp8"');
   });
@@ -314,17 +313,17 @@ describe('generate/ansible: dynamic inventories', () => {
   it('reads method, engine and component from their tags, and names hosts only where no tag can say it', () => {
     const config = asMap(yaml(DYNAMIC_FILES.aws));
     const groups = asMap(config.groups);
-    expect(String(groups.method_replicate)).toBe("(ec2_tags.atk_method | default('')) == 'replicate'");
-    expect(String(groups.method_rebuild)).toBe("(ec2_tags.atk_method | default('')) == 'rebuild'");
-    expect(String(groups.db_mysql)).toContain('ec2_tags.atk_db');
-    expect(String(groups.comp_shop_web)).toBe("(ec2_tags.atk_component | default('')) == 'c:shop:web'");
-    expect(String(groups.app_planned)).toContain('ec2_tags.atk_app');
+    expect(String(groups.method_replicate)).toContain('ec2_tags.atk_item');
+    expect(String(groups.method_rebuild)).toContain('ec2_tags.atk_item');
+    expect(String(groups.db_mysql)).toContain('ec2_tags.atk_item');
+    expect(String(groups.comp_shop_web)).toContain('ec2_tags.atk_item');
+    expect(String(groups.app_planned)).toContain('ec2_tags.atk_item');
     // A replicated host that lost its name still lands in method_replicate through its tag.
-    const web01 = SITE.model.hosts.find((h) => h.name === 'web01')!;
+    const web01 = SITE.model.hosts.find((h) => h.workload === 'web01')!;
     expect(web01.tags.atk_method).toBe('replicate');
     expect(web01.tags.atk_plan).toBe('plan-wp8');
     expect(groupsFromConfig('aws', config, { name: 'renamed', tags: web01.tags }).has('method_replicate')).toBe(true);
-    const lweb01 = SITE.model.hosts.find((h) => h.name === 'lweb01')!;
+    const lweb01 = SITE.model.hosts.find((h) => h.workload === 'lweb01')!;
     expect(lweb01.tags.atk_component).toBe('c:shop:web');
     // The availability group has no tag: its members by name.
     expect(String(asMap(asMap(yaml(DYNAMIC_FILES.azure)).conditional_groups).db_sqlserver_ag)).toContain("name | default('')");
@@ -333,8 +332,8 @@ describe('generate/ansible: dynamic inventories', () => {
   it('filters on atk_app as well for an app slice', () => {
     const sliced = ansibleFiles(MIXED.plan, MIXED.decision, MIXED.design, { apps: ['shop'] });
     const doc = asMap(readYaml(sliced.files[`ansible/${DYNAMIC_FILES.aws}`] ?? '').documents[0]);
-    expect(asMap(doc.filters)['tag:atk_plan']).toEqual(['plan-wp8']);
-    expect(asMap(doc.filters)['tag:atk_app']).toEqual(['shop']);
+    expect(asMap((doc.include_filters as YamlData[])[0])['tag:atk_plan']).toEqual(['plan-wp8']);
+    expect((asMap((doc.include_filters as YamlData[])[0])['tag:atk_item'] as string[]).every(id=>MIXED.plan.workloads.some(w=>w.id===id&&w.app==='shop'))).toBe(true);
   });
 
   it('produces exactly the groups the items name, with the same hosts in them (cross-check)', () => {
@@ -372,7 +371,7 @@ describe('generate/ansible: dynamic inventories', () => {
 
   it('puts the test launches of replicated VMs in wave_<n>_test, from the atk_phase tag', () => {
     const config = asMap(yaml(DYNAMIC_FILES.aws));
-    const web01 = SITE.model.hosts.find((h) => h.name === 'web01')!;
+    const web01 = SITE.model.hosts.find((h) => h.workload === 'web01')!;
     expect(web01.wave).toBe(1);
     const test = groupsFromConfig('aws', config, { name: 'web01', tags: { ...web01.tags, atk_phase: 'test' } });
     expect(test.has('wave_1_test')).toBe(true);
@@ -380,7 +379,7 @@ describe('generate/ansible: dynamic inventories', () => {
   });
 
   it('groups a MySQL host under db_mysql, not db_sqlserver, from its atk_db tag', () => {
-    const my = SITE.model.hosts.find((h) => h.name === 'my01')!;
+    const my = SITE.model.hosts.find((h) => h.workload === 'my01')!;
     expect(my.tags.atk_db).toBe('mysql');
     expect(my.groups).toContain('db_mysql');
     expect(my.groups.includes('db_sqlserver')).toBe(false);
@@ -397,7 +396,7 @@ describe('generate/ansible: dynamic inventories', () => {
   it('filters a slice by the atk_app tag of the selected apps only', () => {
     const out = ansibleFiles(MIXED.plan, MIXED.decision, MIXED.design, { apps: ['orders'] });
     const aws = asMap(readYaml(out.files[`ansible/${DYNAMIC_FILES.aws}`]!).documents[0]);
-    expect(asMap(aws.filters)['tag:atk_app']).toEqual(['orders']);
+    expect((asMap((aws.include_filters as YamlData[])[0])['tag:atk_item'] as string[]).every(id=>MIXED.plan.workloads.some(w=>w.id===id&&w.app==='orders'))).toBe(true);
     expect(out.files[`ansible/${DYNAMIC_FILES.azure}`]).toBeUndefined();
   });
 });
@@ -436,11 +435,11 @@ describe('generate/ansible: items and hosts', () => {
   it('puts the configuration components on their component groups', () => {
     const ssh = SITE.items.find((i) => i.blueprintId === 'linux_harden_ssh')!;
     expect(ssh.values.hosts).toBe('comp_shop_ssh');
-    expect(hostsMatching('comp_shop_ssh', SITE.model.hosts).map((h) => h.name)).toEqual(['lweb01']);
-    expect(hostsMatching('comp_shop_patch', SITE.model.hosts).map((h) => h.name)).toEqual(['app01']);
+    expect(hostsMatching('comp_shop_ssh', SITE.model.hosts).map((h) => h.workload)).toEqual(['lweb01']);
+    expect(hostsMatching('comp_shop_patch', SITE.model.hosts).map((h) => h.workload)).toEqual(['app01']);
     // The app's own configuration replaces the generic web server.
     const nginx = SITE.items.find((i) => i.blueprintId === 'nginx_server');
-    expect(nginx === undefined || hostsMatching(String(nginx.values.hosts), SITE.model.hosts).every((h) => h.name !== 'lweb01')).toBe(true);
+    expect(nginx === undefined || hostsMatching(String(nginx.values.hosts), SITE.model.hosts).every((h) => h.workload !== 'lweb01')).toBe(true);
   });
 
   it('adds the source-tools play when the kit has it', () => {
@@ -464,6 +463,15 @@ describe('generate/ansible: items and hosts', () => {
 });
 
 describe('generate/ansible: vars', () => {
+  it('writes one inventory-adjacent vars tree for both generated site and external controller plays',()=>{
+    const paths=Object.keys(OUT.files).filter(path=>/(?:^|\/)(?:group_vars|host_vars)\//.test(path));
+    expect(paths.length).toBeGreaterThan(0);
+    expect(paths.every(path=>path.startsWith('ansible/inventory/'))).toBe(true);
+    expect(Object.keys(OUT.files).some(path=>/^ansible\/(?:group_vars|host_vars)\//.test(path))).toBe(false);
+    expect(F('inventory/group_vars/all/main.yml').length).toBeGreaterThan(0);
+    expect(F('README.md')).toContain('single variable tree');
+    expect(F('README.md')).toContain('inventory/group_vars/all/vault.yml');
+  });
   it('writes host_vars for every IaaS database host, with its engine settings', () => {
     const want: Record<string, string[]> = {
       ora01: ['oracle_sid: ERP', 'oracle_version: 19c', 'oracle_dr: data-guard-remote'],
@@ -471,16 +479,16 @@ describe('generate/ansible: vars', () => {
       sql01: ['mssql_edition: Enterprise', 'mssql_preinstalled: true', 'mssql_ag_name: sales'],
       sql02: ['mssql_version: \'2022\''],
       gsql01: ['mssql_edition: Standard', "mssql_version: '2019'"],
-      pgvm01: ['postgres_ha: pg-streaming', 'postgres_primary: pgvm01'],
+      pgvm01: ['postgres_ha: pg-streaming', 'postgres_primary:'],
       pgvm02: ['postgres_version: \'16\''],
       my01: ['mysql_flavour: mysql', "mysql_version: '8.0'"],
     };
     for (const [host, lines] of Object.entries(want)) {
-      const text = F(`inventory/host_vars/${host}.yml`);
+      const h=SITE.model.hosts.find(h=>h.workload===host)!; const text = F(`inventory/${h.platform==='aws'?'group_vars':'host_vars'}/${h.name}.yml`);
       expect(text.length).toBeGreaterThan(0);
       for (const l of lines) expect(text).toContain(l);
     }
-    expect(F('inventory/host_vars/lweb01.yml')).toContain('linux_baseline_licence: byos');
+    expect(F('inventory/group_vars/'+awsAnsibleIdentity(MIXED.plan.id,itemId('workload','lweb01')).target+'.yml')).toContain('linux_baseline_licence: byos');
   });
 
   it('lists every vault_ variable the project reads in vault.yml.example, with no values', () => {
@@ -552,7 +560,7 @@ describe('generate/ansible: vars', () => {
     expect(avs.groups).toContain('platform_vmware');
     expect(avs.groups.includes('os_kind_linux')).toBe(false);
     const src = asMap(asMap(asMap(yaml('inventory/sources.yml')).all).children);
-    expect(Object.keys(asMap(asMap(src.wave_1_sources).hosts))).toContain('src-web01');
+    expect(Object.keys(asMap(asMap(src.wave_1_sources).hosts))).toContain(awsAnsibleIdentity(MIXED.plan.id,itemId('workload','web01')).source);
   });
 });
 

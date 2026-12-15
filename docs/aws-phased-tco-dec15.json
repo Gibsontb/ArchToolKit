@@ -1,0 +1,76 @@
+{
+  "kind": "archtoolkit.aws-phased-tco-qualification",
+  "version": 1,
+  "date": "2026-12-15",
+  "scope": "Local AWS phased planning integration in existing standalone TCO pane; supported synthetic RVTools and portable plan imports plus original reviewed assignment. Not a new end-to-end wizard qualification.",
+  "proof": ".work/tmp/phased-tco-browser-oXS4ql/report.json",
+  "driver": "tools/check-phased-tco-browser.mjs",
+  "artifact": {
+    "path": ".work/tmp/phased-tco-browser-oXS4ql/phased-tco.json",
+    "sha256": "3f8f2d79500dd245220a28975341ebc4f3b3f2f94d10c76e2fc24cf451dae61f"
+  },
+  "assertions": {
+    "sourceVms": 2,
+    "datedWaves": 2,
+    "computeFirstMonth": "90.1185",
+    "computeFollowingMonth": "180.237",
+    "exactSourceEvents": true,
+    "flatOverlapIgnored": true,
+    "flatProfileUnchanged": true,
+    "inventoryUnchanged": true,
+    "reloadRequiresOriginalAndReview": true,
+    "reimportSameTotals": true,
+    "convertedCsv": true,
+    "incompleteCsvWithheld": true,
+    "stalePlanBlocks": true
+  },
+  "totalsUsd": {
+    "baselineUsd": "11184.212499999996",
+    "migrationUsd": "11946.937999999996",
+    "savingsUsd": "-762.7255",
+    "baselinePresentValueUsd": 11184.212499999996,
+    "migrationPresentValueUsd": 11946.937999999998
+  },
+  "oldExportAfterChangedPlan": {
+    "input": "Supported plan-file import in another same-origin tab, retaining source IDs and changing beta application wave 2 to 3",
+    "downloads": 0,
+    "reviewCleared": true,
+    "status": "Phased forecast withheld: Calculate and review this exact current source, plan, waves and scenario before exporting."
+  },
+  "freshDiagnosticAfterChangedPlan": {
+    "complete": false,
+    "totalsPresent": false,
+    "findings": [
+      "wave-dates",
+      "wave",
+      "wave-missing"
+    ],
+    "reviewedDiagnosticsExported": true
+  },
+  "pageErrors": [],
+  "limitations": [
+    "Synthetic owner-entered source planning rates and synthetic AWS quote, not current vendor prices or actual invoices.",
+    "Monthly boundaries, no day/hour proration; reviewed on-demand compute only, no RI/Savings Plans economics qualification.",
+    "No live AWS API/deployment, migration execution, classification authorization, full estate replay or other-platform qualification.",
+    "Retained RDM source costs and target estimates are not automatically added; no proportional VM-count source savings.",
+    "Higher migration cost is preserved when explicit source budget releases do not offset destination costs."
+  ],
+  "tests": [
+    "12 phased engine cases",
+    "6 fresh context/overlapping attach cases",
+    "2 latest file-reader cases",
+    "1 fixed shared-storage attachment case"
+  ],
+  "annualPresentationDelta": {
+    "proof": ".work/tmp/phased-tco-browser-WjQH2S/annual-currency-report.json",
+    "friendlyHeaders": true,
+    "plainYear": true,
+    "selectedCurrency": "EUR",
+    "unitsPerUsd": "0.9",
+    "baselineFormatted": "EUR 10,065.79",
+    "migrationFormatted": "EUR 10,752.24",
+    "internalUsdPropertyLabelsAbsent": true,
+    "pageErrors": [],
+    "reuse": "oXS4ql core engine/export proof unchanged"
+  }
+}

@@ -105,7 +105,7 @@ export const UTILITY_CATEGORY_LABELS                                            
                                                
                            
                               
-                                                                                         
+                                                                                         
                                                    
                                         
                                         

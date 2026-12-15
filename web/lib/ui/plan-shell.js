@@ -30,6 +30,7 @@ import { PLAN_MODE_OPTIONS, PLATFORM_OPTIONS, isOption, overrideKey } from '../m
 import { REGION_LISTS } from './multicloud/constraints-model.js';
 import { vendorLandingZoneFields } from './multicloud/vendor-landing-zone.js';
 import { emptyPlan, planEnvelope, planFromEnvelope } from '../multicloud/plan/store.js';
+import{parseRdmLedger}from'../vmware/aws-rdm-ledger.js';
                                                             
 import {
   hashArgument, isPaneVisible, landingHash, legacyRedirect, paneForHash, panesOf, planFacts,
@@ -124,7 +125,8 @@ export async function mountPlanPage(options                 )                   
   const government = (provider === 'aws' && environment === 'govcloud') || (provider === 'azure' && environment === 'azure-government');
   const governmentRegion = government && region
     && vendorLandingZoneFields(environment, session.plan()).find((input) => input.id === 'primary')?.options?.some((option) => option.value === region);
-  if ((isOption(PLAN_MODE_OPTIONS, requestedMode) && requestedMode !== session.plan().mode) || nativeRegion || governmentRegion) {
+  // A versioned wizard handoff is only a pending proposal until scoped Continue.
+  if (!incoming.has('handoff') && ((isOption(PLAN_MODE_OPTIONS, requestedMode) && requestedMode !== session.plan().mode) || nativeRegion || governmentRegion)) {
     session.update((plan) => {
       let next = isOption(PLAN_MODE_OPTIONS, requestedMode) ? { ...plan, mode: requestedMode } : plan;
       if (governmentRegion) {
@@ -182,7 +184,10 @@ export async function mountPlanPage(options                 )                   
         load: (value) => {
           const read = planFromEnvelope(value);
           if ('error' in read) throw new Error(read.error);
-          void session.replace(read.ok);
+          // Portable input is a new owner decision; normal browser reload keeps
+          // its recorded review but every RDM export still reconciles fresh source.
+          const imported=read.ok.sharedStorage?{...read.ok,sharedStorage:parseRdmLedger(read.ok.sharedStorage,{clearReview:true})}:read.ok;
+          void session.replace(imported);
           return `Loaded "${read.ok.name}".`;
         },
         clear: () => void session.replace(emptyPlan()),

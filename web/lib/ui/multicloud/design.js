@@ -58,6 +58,7 @@ import { vendorLandingZoneCard } from './vendor-landing-zone.js';
 import { landingZoneWalkthrough } from './landing-zone-walkthrough.js';
 import { LANDING_ZONE_TARGETS } from './landing-zone-flow.js';
 import { placementRegionOptions, requiresRestrictedSite } from '../../kit/placement-regions.js';
+import{sharedStorageEditor}from'./shared-storage.js';
 
 const vendorTargets = EXIT_TARGETS.filter((target) => target.delivery === 'integration-needed' || target.id === 'vmware-cloud');
 
@@ -279,6 +280,7 @@ export function mount(root             , ctx             )       {
       append(cards, estateFoundations(ctx, cloud));
       append(cards, estateGovernance(ctx));
     }
+    if(cloud==='aws')append(cards,el('details',{attrs:{'data-control':'shared-storage-section'}},el('summary',{text:'Shared storage and RDM exceptions'}),sharedStorageEditor(ctx,r=>refreshers.push(r))));
   };
   const refresh = ()          => {
     const plan = ctx.session.plan();

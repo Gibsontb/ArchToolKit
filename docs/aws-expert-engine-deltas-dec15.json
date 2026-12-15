@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-15",
+  "scope": "Shared AWS expert form corrections; this is not closure of every resource or platform integration",
+  "changes": [
+    {
+      "behavior": "Declared-sensitive raw AWS Terraform inputs reject pasted literals and accept explicit secret-variable references; FSx AD passwords and Firehose HEC token are covered without secret defaults or diagnostic echo.",
+      "source": ["src/terraform/aws-raw-contracts.ts", "src/terraform/schema-blueprints.ts"],
+      "evidence": ["src/terraform/aws-raw-contracts.test.ts", ".work/tmp/raw-firehose-fsx-browser-PBHmvB/report.json", ".work/tmp/raw-firehose-fsx-browser-fuJ3CT/report.json"],
+      "limits": "Opaque nested HCL and fields missing authoritative sensitive metadata are not claimed secret-free. Non-AWS behavior is unchanged."
+    },
+    {
+      "behavior": "Raw AWS RDS Ansible password requires a simple encrypted-vault/variable reference; raw RDS CloudFormation MasterUserPassword and legacy TdeCredentialPassword use a NoEcho parameter without default or a supported dynamic secret reference. Exported secret instructions explain secure deployment and NoEcho limitations.",
+      "source": ["src/ansible/module-blueprints.ts", "src/cloud/aws-cloudformation-builds.ts"],
+      "evidence": ["src/cloud/aws-expert-secrets.test.ts", ".work/tmp/rds-secret-browser-QxIdln/report.json", ".work/tmp/rds-secret-browser-QxIdln/cfn-secret-lint.json", ".work/tmp/rds-secret-browser-Wtk4sR/report.json", ".work/tmp/rds-secret-guide-delta-lPOnp1/report.json"],
+      "limits": "Actual secret-representation GUI exports qualified. CFN lint preserves W1011 recommending dynamic references over parameters. Template bytes remain unchanged by added instructions; old wrapper bytes are historical with the documented guide-index delta. The secret-only fixture is not a fully configured deployable database, and the deprecated TDE field is not a new TDE setup workflow."
+    },
+    {
+      "behavior": "An exact numeric account header seeds native provider allowed_account_ids for raw AWS Terraform forms, including initial lazy loading. Conflicting literal accounts block export. Unbound or unresolved restrictions are disclosed in implementation and manifests.",
+      "source": ["src/ui/add-service-page.ts", "src/cloud/service-placement-account.ts", "src/cloud/aws-service-delivery.ts"],
+      "evidence": ["src/cloud/raw-aws-account-binding.test.ts", "src/cloud/service-placement-account.test.ts", "src/cloud/aws-service-delivery-binding.test.ts", ".work/tmp/raw-account-browser-ej2MWa/report.json"],
+      "limits": "One actual S3 raw-form journey and exact bound downloaded Terraform pass. References and multiple allowed accounts do not establish the actual caller. Export makes no credential or permission check; Terraform enforces its native restriction when run. Guided and non-AWS behavior remains unchanged."
+    }
+  ],
+  "evidenceReuse": "Earlier raw FSx/Firehose code/provider artifacts remain their recorded checkpoint evidence. Later raw-only account disclosure and manifest metadata are separately qualified by the shared account journey; historical wrapper bytes are not relabeled current-exact. Guided output is unchanged by the optional disclosure.",
+  "liveOperations": false,
+  "remaining": ["Preserve and interpret authoritative secret metadata without equating write-only fields with secrets.", "Qualify additional resource-specific semantics and remaining expert resource contracts.", "Other engines' runtime account/region binding remains separate from the raw Terraform fix."]
+}

@@ -30,6 +30,7 @@ import { PLAN_MODE_OPTIONS, PLATFORM_OPTIONS, isOption, overrideKey } from '../m
 import { REGION_LISTS } from './multicloud/constraints-model.ts';
 import { vendorLandingZoneFields } from './multicloud/vendor-landing-zone.ts';
 import { emptyPlan, planEnvelope, planFromEnvelope } from '../multicloud/plan/store.ts';
+import{parseRdmLedger}from'../vmware/aws-rdm-ledger.ts';
 import type { PlanMode } from '../multicloud/plan/types.ts';
 import {
   hashArgument, isPaneVisible, landingHash, legacyRedirect, paneForHash, panesOf, planFacts,
@@ -183,7 +184,10 @@ export async function mountPlanPage(options: PlanPageOptions): Promise<PlanSessi
         load: (value) => {
           const read = planFromEnvelope(value);
           if ('error' in read) throw new Error(read.error);
-          void session.replace(read.ok);
+          // Portable input is a new owner decision; normal browser reload keeps
+          // its recorded review but every RDM export still reconciles fresh source.
+          const imported=read.ok.sharedStorage?{...read.ok,sharedStorage:parseRdmLedger(read.ok.sharedStorage,{clearReview:true})}:read.ok;
+          void session.replace(imported);
           return `Loaded "${read.ok.name}".`;
         },
         clear: () => void session.replace(emptyPlan()),

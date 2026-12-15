@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../dependencies.ts';
 /**
  * The standing checks on the plan's intake screens (design section 2.2):
  * Sources, Workloads, Databases and Apps. Each finding's code names its
@@ -360,20 +361,7 @@ function appChecks(plan: Plan): Finding[] {
       }
     }
   });
-  const names = new Set([...plan.workloads.map((w) => lc(w.name)), ...plan.databases.map((d) => lc(d.name)), ...appNames]);
-  const sites = new Set(plan.requirements.sites.map((s) => lc(s.name)));
-  const knownEnd = (n: string): boolean => {
-    const site = /^site:(.+)$/i.exec(n);
-    return site ? sites.has(lc(site[1] ?? '')) : names.has(lc(n));
-  };
-  plan.edges.forEach((e, i) => {
-    const bad = [e.from, e.to].filter((n) => !knownEnd(n));
-    if (bad.length > 0) {
-      out.push(warning('plan.apps.edge-unknown', `Dependency ${e.from} → ${e.to}: ${bad.map((b) => `“${b}”`).join(' and ')} not in the plan.`, {
-        path: `edges[${i}]`,
-      }));
-    }
-  });
+  out.push(...resolvedDependencies(plan).findings);
   return out;
 }
 

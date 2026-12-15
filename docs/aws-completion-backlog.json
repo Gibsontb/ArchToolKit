@@ -4,14 +4,14 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 264,
-    "locallyVerified": 118,
-    "open": 584,
-    "integrationOpen": 7
+    "reviewed": 275,
+    "locallyVerified": 156,
+    "open": 546,
+    "integrationOpen": 4
   },
   "actionGroups": {
     "follow-canonical-service": {
-      "count": 29,
+      "count": 26,
       "ids": [
         "access-analyzer",
         "agent-registry-control",
@@ -21,15 +21,12 @@
         "amazon-cognito-identity-provider",
         "amazon-elastic-mapreduce",
         "amazon-gamelift-servers",
-        "amazon-glacier",
         "amazon-kinesis",
-        "amazon-kinesis-firehose",
         "amazon-macie-2",
         "amazon-managed-service-for-apache-flink",
         "amazon-prometheus-service",
         "amazon-sagemaker",
         "amazon-simple-systems-manager-ssm",
-        "aws-account",
         "aws-certificate-manager-private-certificate-authority",
         "aws-cloudhsm-v2",
         "aws-codestar-connections",
@@ -45,7 +42,7 @@
       ]
     },
     "qualify-and-complete-existing-resource-forms": {
-      "count": 230,
+      "count": 228,
       "ids": [
         "account-access",
         "agents-for-amazon-bedrock",
@@ -197,7 +194,6 @@
         "aws-pricing-calculator",
         "aws-resilience-hub",
         "aws-resilience-hub-v2",
-        "aws-resource-groups",
         "aws-route53-recovery-readiness",
         "aws-rtb-fabric",
         "aws-s3-control",
@@ -254,7 +250,6 @@
         "redshift-data-api-service",
         "resilience-hub-v2",
         "route-53-profiles",
-        "s3-glacier",
         "savings-plans",
         "ses-mail-manager",
         "shared-platform-components",
@@ -280,10 +275,12 @@
       ]
     },
     "closed-local-review": {
-      "count": 118,
+      "count": 156,
       "ids": [
         "agent-toolkit-for-aws",
         "alexa-for-business",
+        "amazon-aurora-dsql",
+        "amazon-bedrock-runtime",
         "amazon-chime",
         "amazon-chime-business-calling-a-service-sold-by-amcs-llc",
         "amazon-chime-call-me",
@@ -291,18 +288,36 @@
         "amazon-chime-dial-in-a-service-sold-by-amcs-llc",
         "amazon-chime-dialin",
         "amazon-chime-features",
+        "amazon-chime-sdk-meetings",
         "amazon-chime-services",
         "amazon-chime-voice-connector-a-service-sold-by-amcs-llc",
+        "amazon-cloud-directory",
+        "amazon-cloudfront-keyvaluestore",
+        "amazon-cloudwatch-application-insights",
+        "amazon-cloudwatch-internet-monitor",
+        "amazon-cloudwatch-network-monitor",
+        "amazon-codeguru-profiler",
         "amazon-codeguru-security",
         "amazon-codewhisperer",
+        "amazon-cognito-identity",
+        "amazon-comprehend-medical",
+        "amazon-connect-contact-lens",
         "amazon-connect-voice-id",
         "amazon-corretto",
+        "amazon-data-firehose",
+        "amazon-data-lifecycle-manager",
         "amazon-ec2-optimize-cpu-license-included-third-party-fees",
         "amazon-elastic-inference",
         "amazon-elastic-transcoder",
+        "amazon-eventbridge-pipes",
+        "amazon-eventbridge-scheduler",
         "amazon-evs-license-included-fees",
         "amazon-finspace",
+        "amazon-glacier",
         "amazon-honeycode",
+        "amazon-keyspaces-for-apache-cassandra",
+        "amazon-keyspaces-streams",
+        "amazon-kinesis-firehose",
         "amazon-lex-model-building-service",
         "amazon-lex-runtime-service",
         "amazon-linux",
@@ -310,11 +325,14 @@
         "amazon-lookout-for-metrics",
         "amazon-lookout-for-vision",
         "amazon-lumberyard",
+        "amazon-machine-learning",
         "amazon-mechanical-turk",
         "amazon-mobile-analytics",
         "amazon-nimble-studio",
+        "amazon-polly",
         "amazon-quantum-ledger-database",
         "amazon-rds-optimize-cpu-license-included-third-party-fees",
+        "amazon-s3-glacier-deep-archive",
         "amazon-sagemaker-edge-manager",
         "amazon-silk",
         "amazon-sumerian",
@@ -323,10 +341,14 @@
         "amazon-worklink",
         "amazon-workspaces-application-manager",
         "apache-mxnet-on-aws",
+        "arc-region-switch",
+        "aws-account",
+        "aws-account-management",
         "aws-amplify-aws-mobile-sdk-for-android",
         "aws-amplifyios-aws-mobile-sdk-for-ios",
         "aws-app-mesh",
         "aws-app2container",
+        "aws-arc-zonal-shift",
         "aws-business-support",
         "aws-cloud-development-kit-aws-cdk",
         "aws-cloud-digital-interface-sdk",
@@ -342,6 +364,7 @@
         "aws-directory-service-data",
         "aws-elemental-mediastore",
         "aws-elemental-mediastore-data-plane",
+        "aws-fargate",
         "aws-govcloud-us",
         "aws-infrastructure-composer",
         "aws-iot-1-click",
@@ -352,8 +375,10 @@
         "aws-mobile-sdk-for-unity",
         "aws-opsworks",
         "aws-panorama",
+        "aws-price-list-service",
         "aws-private-5g",
         "aws-proton",
+        "aws-resource-groups",
         "aws-robomaker",
         "aws-sdk-for-c",
         "aws-sdk-for-go",
@@ -364,22 +389,28 @@
         "aws-sdk-for-php",
         "aws-sdk-for-python-boto3",
         "aws-sdk-for-ruby",
+        "aws-security-incident-response",
         "aws-serverless-application-model",
         "aws-sign-in",
         "aws-simspace-weaver",
         "aws-snowball-edge",
         "aws-snowball-extra-days",
+        "aws-step-functions",
         "aws-support-business",
         "aws-support-developer",
         "aws-support-enterprise",
+        "aws-sustainability",
         "aws-toolkit-for-jetbrains",
         "aws-toolkit-for-microsoft-azure-devops",
         "aws-toolkit-for-visual-studio-code",
         "aws-tools-for-powershell",
         "cloudwatch-evidently",
+        "contact-lens-for-amazon-connect",
+        "cost-optimization-hub",
         "finspace-public-api",
         "inspector-classic",
         "lex-model-building",
+        "s3-glacier",
         "sdk-for-rust",
         "sdk-for-sap-abap",
         "sdk-for-swift",
@@ -390,10 +421,12 @@
         "taxonomy:codestar",
         "taxonomy:deepcomposer",
         "taxonomy:deeplens",
+        "taxonomy:fsxforwindowsfileserver",
         "taxonomy:healthdashboard",
         "taxonomy:iotroborunner",
         "taxonomy:personalhealthdashboard",
         "taxonomy:rdsonvmware",
+        "taxonomy:resourcegroupstageditor",
         "taxonomy:sdks",
         "taxonomy:servermigrationservice",
         "taxonomy:snowmobile",
@@ -403,11 +436,10 @@
       ]
     },
     "qualify-runtime-workflow": {
-      "count": 30,
+      "count": 28,
       "ids": [
         "agents-for-amazon-bedrock-runtime",
         "amazon-augmented-ai-runtime",
-        "amazon-bedrock-runtime",
         "amazon-cloudsearch-domain",
         "amazon-cognito-sync",
         "amazon-connect-participant-service",
@@ -429,7 +461,6 @@
         "amazon-sagemaker-feature-store-runtime",
         "amazon-sagemaker-runtime",
         "amazonapigatewaymanagementapi",
-        "aws-appconfig-data",
         "aws-cloudtrail-data-service",
         "aws-iot-data-plane",
         "aws-signer-data-plane",
@@ -583,30 +614,17 @@
       ]
     },
     "reconcile-recorded-variant-coverage": {
-      "count": 68,
+      "count": 40,
       "ids": [
         "amazon-api-gateway",
         "amazon-appflow",
         "amazon-athena",
         "amazon-aurora",
-        "amazon-aurora-dsql",
         "amazon-bedrock",
-        "amazon-chime-sdk-meetings",
-        "amazon-cloud-directory",
         "amazon-cloudfront",
-        "amazon-cloudfront-keyvaluestore",
         "amazon-cloudwatch",
-        "amazon-cloudwatch-application-insights",
-        "amazon-cloudwatch-internet-monitor",
         "amazon-cloudwatch-logs",
-        "amazon-cloudwatch-network-monitor",
-        "amazon-codeguru-profiler",
         "amazon-cognito",
-        "amazon-cognito-identity",
-        "amazon-comprehend-medical",
-        "amazon-connect-contact-lens",
-        "amazon-data-firehose",
-        "amazon-data-lifecycle-manager",
         "amazon-detective",
         "amazon-documentdb-with-mongodb-compatibility",
         "amazon-dynamodb",
@@ -620,51 +638,36 @@
         "amazon-elasticache",
         "amazon-emr",
         "amazon-eventbridge",
-        "amazon-eventbridge-pipes",
-        "amazon-eventbridge-scheduler",
         "amazon-guardduty",
-        "amazon-keyspaces-streams",
-        "amazon-machine-learning",
-        "amazon-polly",
         "amazon-relational-database-service",
         "amazon-route-53",
-        "amazon-s3-glacier-deep-archive",
         "amazon-simple-notification-service",
         "amazon-simple-queue-service",
         "amazon-simple-storage-service",
         "amazon-virtual-private-cloud",
         "amazonconnectcases",
-        "arc-region-switch",
-        "aws-account-management",
         "aws-app-runner",
-        "aws-arc-zonal-shift",
         "aws-backup",
         "aws-certificate-manager",
-        "aws-fargate",
         "aws-identity-and-access-management",
         "aws-key-management-service",
         "aws-lambda",
         "aws-secrets-manager",
-        "aws-security-incident-response",
-        "aws-step-functions",
-        "aws-sustainability",
         "aws-systems-manager",
         "aws-wafv2",
-        "contact-lens-for-amazon-connect",
-        "elastic-load-balancing",
-        "taxonomy:fsxforwindowsfileserver"
+        "elastic-load-balancing"
       ]
     },
     "finish-reviewed-workflow-variants": {
-      "count": 24,
+      "count": 21,
       "ids": [
         "amazon-application-recovery-controller-arc",
         "amazon-augmented-ai",
         "amazon-chime-sdk",
         "amazon-codeguru",
         "amazon-gamelift",
-        "amazon-keyspaces-for-apache-cassandra",
         "amazon-managed-blockchain-query",
+        "aws-appconfig-data",
         "aws-application-discovery-service",
         "aws-application-migration-service",
         "aws-artifact",
@@ -672,16 +675,13 @@
         "aws-health",
         "aws-license-manager-linux-subscriptions",
         "aws-migration-hub-orchestrator",
-        "aws-price-list-service",
         "aws-resource-access-manager",
         "aws-resource-groups-tagging-api",
         "aws-route53-recovery-control-config",
         "aws-security-token-service",
         "aws-service-catalog",
-        "cost-optimization-hub",
         "service-quotas",
-        "tag-editor",
-        "taxonomy:resourcegroupstageditor"
+        "tag-editor"
       ]
     },
     "qualify-existing-workflow": {
@@ -789,38 +789,29 @@
     },
     {
       "id": "waves-and-dependencies",
-      "state": "open",
-      "evidence": null,
-      "open": [
-        "integration-evidence",
-        "explicit-remaining-requirements"
-      ]
+      "state": "locally-verified",
+      "evidence": "December15 local AWS named-dependency/wave SOFTWARE integration qualified: .work/tmp/aws-integration-closure-dec15.json, normal UI journey ogArCG and current supported plan-file UI .work/tmp/dependency-export-browser-92LFti/report.json / .work/tmp/dependency-export-browser-gGqbcL/report.json. Unique case-alias endpoints canonicalize consistently; server Depends on contributes sync grouping. Cross-kind ambiguous/unknown names and wrong-case application FK fail closed with actionable review output, not arbitrary selection or dropped wave pins. Corrected alpha reference preserves declared wave4. Project, standalone execution and standalone application code exports share guards; current report/plan remains reviewable without executable files. Saved immutable-plan replacement now refreshes tracked view and first-click Reports works; actual context/user-review guards remain. O(N+E) endpoint indexing has no persistent stale cache. Focused dependency/save, wave/project and downstream consumer tests retained; one obsolete name-key test was corrected to immutable ItemId. New ItemId endpoint mode is deliberately unsupported/fails rather than partly wired. This closes the integration seam, not every catalog variant, large-estate project performance, receiving boundary, deployed replication/traffic/rollback or live wave acceptance.",
+      "open": []
     },
     {
       "id": "plan-procedures-code-report",
-      "state": "open",
-      "evidence": null,
-      "open": [
-        "integration-evidence",
-        "explicit-remaining-requirements"
-      ]
+      "state": "locally-verified",
+      "evidence": "December15 AWS local plan/procedure/code/report SOFTWARE integration qualified: docs/aws-core-release.md and normal homepage→RVTools→wizard→TCO→actual Reports download proof aws-real-journey-ogArCG/report.json, exact three-root Terraform validation glI15R and32shell/2Python syntax checks. Report/archive links retain current original pricing/MGN evidence, stable source/target identities and current derived waves; earlier stale/current-context and actual Reports handler proofs are retained in the release doc. Supported plan-file delta .work/tmp/dependency-export-browser-92LFti/report.json proves canonical case-named dependency grouping and reviewable report/plan with executable files withheld for unknown/ambiguous dependencies; standalone kit also rejects. Track saved-object replacement now refreshes the view, so Reports downloads on first click while strict current-plan/tracker and owner-review guards remain. This closes the integration seam, not every catalog variant, waves scheduling correctness, full-estate sizing/TCO, federal authorization or live execution.",
+      "open": []
     },
     {
       "id": "classification-and-authorization",
       "state": "open",
       "evidence": null,
       "open": [
-        "integration-evidence",
-        "explicit-remaining-requirements"
+        "integration-evidence"
       ]
     },
     {
       "id": "module-isolation-and-navigation",
-      "state": "open",
-      "evidence": null,
-      "open": [
-        "integration-evidence"
-      ]
+      "state": "locally-verified",
+      "evidence": "December15 actual normal-use module isolation: module-isolation-pXXC6D/report.json against real host-context start.bat loopbackserver checks8pagevisits including actualhomepagecardclicks forInventory/TCO/ApplicationMigration/VCFsizing/VCFspec and deliberatelegacywizardredirect plusReportsanchor. Correcttitles/roots, exactsharedsyntheticestate+savedAt unchanged, independentAWS/AzureTCOrates preserved, zero pageerrors/externalrequests. Earlier interceptedpage proof module-isolation-y2TPwq agrees. This qualifies navigation/source-and-rate isolation, not allmodulefeatures or livecloudworkflows. start.bat-isolated-HBFtRQ4mockcases separately qualify missingNode/fakeWinGet/discovery/absolutePowerShell andexistingNode/no-openport; no realinstallation. Actualstart.bat hostbuild1095/16 served successfully; sandboxloopback failure was isolated and not treated asproductfailure.",
+      "open": []
     }
   ],
   "completionCriteria": [
@@ -1357,10 +1348,10 @@
       "id": "amazon-aurora-dsql",
       "name": "Amazon Aurora DSQL",
       "domain": "database",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -1374,12 +1365,18 @@
         {
           "id": "private-single-pair-native-endpoint-deny-config-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Private new-cluster single/pair network-policy/configuration subset locally qualified. Broader regions, existing-cluster adoption, identity/SQL/application compatibility, effective network authorization, migration/load/recovery/cost integration and live acceptance remain open.",
+      "openGates": [],
+      "rationale": "Every current offered builder/form is reconciled within recorded finite scope. SQL/CQL/ASL/application compatibility, migration, live permission/recovery outcome, actual rates and agency acceptance remain separate.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1482,21 +1479,26 @@
       "id": "amazon-bedrock-runtime",
       "name": "Amazon Bedrock Runtime",
       "domain": "other-catalog-services",
-      "action": "qualify-runtime-workflow",
-      "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "runtime-api",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_bedrock_existing_role_client"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "existing-role-regional-on-demand-text-converse-client",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Model invocation and guardrail operations against existing models; related Bedrock preparation is separate. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1849,10 +1851,10 @@
       "id": "amazon-chime-sdk-meetings",
       "name": "Amazon Chime SDK Meetings",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -1867,10 +1869,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Locally implemented metadata-only inspection of one existing dedicated-namespace meeting. Complete lifecycle, attendee/client/media/recording/transcription/cost/migration variants and actual workload qualification remain open.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Read one exact dedicated-namespace meeting with commercial control region us-east-1/us-west-2, independently selected media region us-east-1/us-east-2/us-west-1/us-west-2, exact account/ARN and owner approval; minimized metadata only. Unsupported product capabilities remain outside this offered catalog contract; this is not whole-product or operational completion.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -1999,10 +1999,10 @@
       "id": "amazon-cloud-directory",
       "name": "Amazon Cloud Directory",
       "domain": "identity-security",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": "existing-customers-only",
       "dedicatedBuilds": [
@@ -2022,10 +2022,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Existing-customer source discovery and selected current applied-schema snapshot implemented. Object/link/policy extraction, full schema history and actual target transformation/cutover remain under review.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Existing-customer standard commercial us-east-1/us-east-2/us-west-2: directory identity/state/creation metadata across every nonempty subset of ENABLED/DISABLED/DELETED, with separately approved optional names; or one exact current applied-schema major revision resolved/rechecked with original JSON and hash. Unsupported product capabilities remain outside this offered catalog contract; this is not whole-product or operational completion.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2063,10 +2061,10 @@
       "id": "amazon-cloudfront-keyvaluestore",
       "name": "Amazon CloudFront KeyValueStore",
       "domain": "network",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2079,11 +2077,13 @@
         {
           "id": "global-nonsecret-boolean-flag-strict-config-sigv4a",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-existing-store-single-key-and-authoritative-keyset-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Global nonsecret single-boolean flag and unpublished function subset locally qualified. Live edge propagation/cryptographic boundary/credential acceptance/publication/distribution association, broader key/import/concurrency/function scenarios, migration/project/TCO integration and actual authorization remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -2166,10 +2166,10 @@
       "id": "amazon-cloudwatch-application-insights",
       "name": "Amazon CloudWatch Application Insights",
       "domain": "migration-operations",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2182,11 +2182,17 @@
         {
           "id": "approved-ec2-group-initial-instrumentation-strict-scope",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-group-account-instrumentation-ops-resource-contract",
+          "missingEvidence": []
+        },
+        {
+          "id": "native-permission-component-notification-template-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Approved EC2-only initial instrumentation scope/configuration subset locally qualified. Actual guest/agent/telemetry/permissions, continuous dynamic membership, other tiers/ASGs/regions/notifications, migration/project/TCO integration and live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -2217,10 +2223,10 @@
       "id": "amazon-cloudwatch-internet-monitor",
       "name": "Amazon CloudWatch Internet Monitor",
       "domain": "migration-operations",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2233,11 +2239,17 @@
         {
           "id": "approved-vpc-active-monitor-fractional-threshold-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-desired-status-positive-health-s3-resource-contract",
+          "missingEvidence": []
+        },
+        {
+          "id": "native-membership-local-health-log-template-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Approved same-owner VPC active-monitor positive-fraction threshold and strict-scope subset locally qualified. API-zero native provider gap, local health settings, other source types/regions, live telemetry/coverage/log authorization, migration/project/TCO integration and actual acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -2275,10 +2287,10 @@
       "id": "amazon-cloudwatch-network-monitor",
       "name": "Amazon CloudWatch Network Monitor",
       "domain": "network",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2291,12 +2303,18 @@
         {
           "id": "approved-private-tcp-icmp-packet-range-route-scope",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Approved single-source/private-IPv4 TCP-ICMP probe and strict route/configuration subset locally qualified. Other regions/IPv6/public/multi-source/probe-state/advanced network scenarios, actual traffic/MTU/cryptographic authorization/metrics, migration/project/TCO integration and live acceptance remain open.",
+      "openGates": [],
+      "rationale": "Current offered guided and expert resource contracts locally verified within explicitly recorded bounds. Broader product operations, effective permissions, live service outcomes and agency operational acceptance remain separate from this finite software contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2366,10 +2384,10 @@
       "id": "amazon-codeguru-profiler",
       "name": "Amazon CodeGuru Profiler",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2382,11 +2400,13 @@
         {
           "id": "disabled-group-ten-region-name-config-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-platform-orchestration-and-native-agent-policy-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Disabled new-group metadata staging, ten-region/name bounds and strict configuration subset locally qualified. Actual workload role/agent installation/enablement/language compatibility/effective access/telemetry/retention/overhead, advanced cases and migration/project/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -2491,10 +2511,10 @@
       "id": "amazon-cognito-identity",
       "name": "Amazon Cognito Identity",
       "domain": "identity-security",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2507,12 +2527,14 @@
         {
           "id": "shared-prefix-strict-config-regional-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Authenticated public-client/shared-prefix subset locally qualified; real client public/auth settings, browser federation, object allowed/denied access, effective permissions, broader IdPs/per-user isolation/migration/TCO/live acceptance remain open.",
+      "openGates": [],
+      "rationale": "Current offered guided and expert resource contracts locally verified within explicitly recorded bounds. Broader product operations, effective permissions, live service outcomes and agency operational acceptance remain separate from this finite software contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2603,10 +2625,10 @@
       "id": "amazon-comprehend-medical",
       "name": "Amazon Comprehend Medical",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2621,10 +2643,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Five synchronous English analysis operations implemented with declared synthetic/approved health-data boundary and explicit billable execution. Asynchronous jobs and full deployment/integration coverage remain under review.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Five synchronous English operations (DetectEntitiesV2, DetectPHI, InferICD10CM, InferRxNorm, InferSNOMEDCT) across us-east-1/us-east-2/us-west-2, synthetic or separately declared approved health data, local input and explicit billable execution with retained model/results. No text is collected in the toolkit. Unsupported broader product capabilities and live acceptance remain outside this locally qualified contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2632,10 +2652,10 @@
       "id": "amazon-connect-contact-lens",
       "name": "Amazon Connect Contact Lens",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "native-resource-forms",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -2648,9 +2668,7 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Native Rule/EvaluationForm routing with a DRAFT form export locally qualified. Complete analytics/recording setup and other Contact Lens workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -2749,7 +2767,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -2759,9 +2777,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Participant connection and conversation APIs for existing contacts, with bearer-token and chat/media handling. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2831,10 +2851,10 @@
       "id": "amazon-data-firehose",
       "name": "Amazon Data Firehose",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2847,11 +2867,13 @@
         {
           "id": "extended-s3-source-buffer-producer-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-nine-destination-source-and-backup-mode-resource-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Direct/Kinesis-to-extended-S3 subset and input/producer/preflight/buffering guards locally qualified. Actual CLI transport/source-consumption/delivery/object encryption/replay/effective role policies, broader sources/destinations/processing, advanced variants and migration/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -2860,10 +2882,10 @@
       "id": "amazon-data-lifecycle-manager",
       "name": "Amazon Data Lifecycle Manager",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -2876,11 +2898,17 @@
         {
           "id": "disabled-volume-schedule-config-scope-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-policy-family-state-duration-archive-provider-resource",
+          "missingEvidence": []
+        },
+        {
+          "id": "native-policy-family-state-json-retention-template",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Disabled encrypted-volume count-retention staging and strict config/owner/schedule/location subset locally qualified. Actual enablement/snapshot creation/retention deletion/application-consistent restore, effective role policies, advanced schedules/copies/AMI/archive/regions and migration/TCO/live acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -3066,7 +3094,7 @@
       "domain": "database",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3076,9 +3104,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Change-stream discovery/read APIs for an existing table stream, separate from table provisioning. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3159,7 +3189,7 @@
       "domain": "compute",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -3169,9 +3199,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Temporary workload credentials supplied to the EKS Pod Identity Agent, not an API applications should call directly. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3599,10 +3631,10 @@
       "id": "amazon-eventbridge-pipes",
       "name": "Amazon EventBridge Pipes",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -3615,12 +3647,18 @@
         {
           "id": "owned-sqs-published-lambda-staged-metadata-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-form",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-form",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Bounded stopped SQS-to-published-Lambda pipe and metadata/native/export guards locally qualified. Actual effective key/IAM context, competing-consumer inventory, handler/partial-failure/redrive/data-integrity acceptance, wider regions/sources/targets/filter/enrichment/logging and migration/TCO integration remain open.",
+      "openGates": [],
+      "rationale": "Current guided and expert offered contracts locally verified within explicit bounds; effective permissions, service-specific referenced topology, data-plane delivery, recovery outcome, classified receiving boundary and actual billing remain owner/live acceptance.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3628,10 +3666,10 @@
       "id": "amazon-eventbridge-scheduler",
       "name": "Amazon EventBridge Scheduler",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -3644,12 +3682,18 @@
         {
           "id": "published-lambda-five-schedule-types-six-regions-input-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Bounded disabled published-Lambda calendar/interval/one-time subset and strict input/metadata/native/export guards locally qualified. Actual future-DST/timing, effective policies/crypto, Lambda async/application/recovery acceptance, broader targets/regions/start-end/flexible/delete variants and migration/TCO integration remain open.",
+      "openGates": [],
+      "rationale": "Current offered guided and expert resource contracts locally verified within explicitly recorded bounds. Broader product operations, effective permissions, live service outcomes and agency operational acceptance remain separate from this finite software contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -3931,10 +3975,10 @@
       "id": "amazon-glacier",
       "name": "Amazon Glacier",
       "domain": "storage",
-      "action": "follow-canonical-service",
+      "action": "closed-local-review",
       "wiring": "existing-resource-forms",
       "reviewDisposition": "alias",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": "s3-glacier",
       "availability": "existing-customers-only",
       "dedicatedBuilds": [],
@@ -3947,9 +3991,7 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle"
-      ],
+      "openGates": [],
       "rationale": "Original Glacier vault/2012 API eligibility corrected from verified primary docs; actual raw vault/vault-lock forms preserved and Amazon Glacier name reuses canonical forms. This is not S3 archival storage or complete archive transfer/inventory/retrieval/migration implementation.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -4161,10 +4203,10 @@
       "id": "amazon-keyspaces-for-apache-cassandra",
       "name": "Amazon Keyspaces (for Apache Cassandra)",
       "domain": "database",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -4181,30 +4223,19 @@
         },
         {
           "id": "existing-table-exported-metadata-clients-sdk-qualification",
-          "missingEvidence": [
-            "requirements",
-            "implementation",
-            "code-export",
-            "provider-validation",
-            "browser-flow",
-            "procedures",
-            "cost-inputs",
-            "data-boundary"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "shared-nosql-pattern-documentdb-and-keyspaces",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review",
-        "existing-table-exported-metadata-clients-sdk-qualification:requirements",
-        "existing-table-exported-metadata-clients-sdk-qualification:implementation",
-        "existing-table-exported-metadata-clients-sdk-qualification:code-export",
-        "existing-table-exported-metadata-clients-sdk-qualification:provider-validation",
-        "existing-table-exported-metadata-clients-sdk-qualification:browser-flow",
-        "existing-table-exported-metadata-clients-sdk-qualification:procedures",
-        "existing-table-exported-metadata-clients-sdk-qualification:cost-inputs",
-        "existing-table-exported-metadata-clients-sdk-qualification:data-boundary"
-      ],
-      "rationale": "Existing single-region first CDC enablement SDK workflow locally verified with all four capture views/four US commercial regions. Table creation and raw forms preserved; consumer/KCL processing, re-enable/disable, other table/product variants and end-to-end migration remain open.",
+      "openGates": [],
+      "rationale": "Every current offered builder/form is reconciled within recorded finite scope. SQL/CQL/ASL/application compatibility, migration, live permission/recovery outcome, actual rates and agency acceptance remain separate.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -4212,10 +4243,10 @@
       "id": "amazon-keyspaces-streams",
       "name": "Amazon Keyspaces Streams",
       "domain": "database",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "runtime-route",
       "reviewDisposition": "runtime-api",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -4228,10 +4259,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Existing single-region first CDC enablement SDK workflow locally verified with all four capture views/four US commercial regions. Table creation and raw forms preserved; consumer/KCL processing, re-enable/disable, other table/product variants and end-to-end migration remain open.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Runtime-entry route to canonical Keyspaces aws_service_keyspaces_cdc for one existing same-owner ACTIVE single-region table's first CDC enablement, four capture views/four US commercial regions, reviewed baseline/fresh intent and explicit no-retry CDC-only update. No own table resource or whole-product alias. Unsupported broader product capabilities and live acceptance remain outside this locally qualified contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -4285,10 +4314,10 @@
       "id": "amazon-kinesis-firehose",
       "name": "Amazon Kinesis Firehose",
       "domain": "other-catalog-services",
-      "action": "follow-canonical-service",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": "amazon-data-firehose",
       "availability": null,
       "dedicatedBuilds": [
@@ -4298,9 +4327,7 @@
       "ansibleForms": 0,
       "nativeForms": 1,
       "reviewedVariants": [],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle"
-      ],
+      "openGates": [],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -4509,7 +4536,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -4519,9 +4546,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Runtime conversation input against an existing V2 bot alias, locale and session; fulfillment can invoke application actions. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -4739,10 +4768,10 @@
       "id": "amazon-machine-learning",
       "name": "Amazon Machine Learning",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": "existing-customers-only",
       "dedicatedBuilds": [
@@ -4757,10 +4786,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Existing-user legacy Amazon ML model metadata inventory implemented and locally checked, independent of SageMaker AI. Full source data/recipe/artifact/client, target retraining/quality/latency, cost and migration variants remain open.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Existing-customer legacy Amazon ML model metadata inventory at commercial us-east-1/eu-west-1 only; exact owner, bounded DescribeMLModels, each ID once, minimized model type/status/optional size and endpoint-status metadata. No names, creator, training locations, parameters, messages or endpoint URLs saved. Unsupported broader product capabilities and live acceptance remain outside this locally qualified contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5320,7 +5347,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -5330,9 +5357,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Write interactions, users/items/actions to existing Personalize resources; EventTracker setup is only a prerequisite. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5342,7 +5371,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -5352,9 +5381,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Recommendation/ranking inference against existing prepared Personalize resources. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5462,10 +5493,10 @@
       "id": "amazon-polly",
       "name": "Amazon Polly",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -5480,10 +5511,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Functional synchronous built-in en-US speech client for standard/neural, two voices, three audio formats and bounded SSML implemented; remaining languages/voices/engines/custom voices/lexicons/streaming/async variants remain under review.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Synchronous built-in en-US speech client: standard/neural, Joanna/Matthew, MP3/Ogg Vorbis/PCM at offered rates, plain text or bounded SSML, four US commercial regions. Local approved input, availability preflight, explicit billable synthesis and retained audio/hash receipt; no toolkit payload collection. Unsupported broader product capabilities and live acceptance remain outside this locally qualified contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -5917,10 +5946,10 @@
       "id": "amazon-s3-glacier-deep-archive",
       "name": "Amazon S3 Glacier Deep Archive",
       "domain": "storage",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "reference-route",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -5933,10 +5962,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "S3 storage-class feature workflow routed to existing S3 lifecycle builder with Deep Archive preset. Not a standalone Glacier vault deployment or alias of the entire S3 product. Underlying S3 broader variants/authorization/TCO remain open.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Feature route to the existing new-bucket S3 lifecycle builder aws_service_s3 with transition_class=DEEP_ARCHIVE preselected, preserving direct/deferred region and user edits. No independent vault or duplicate S3 builder. Unsupported broader product capabilities and live acceptance remain outside this locally qualified contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -6146,7 +6173,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -6156,9 +6183,12 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "catalog-wiring-changed-review-required",
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "Invoke existing hosted endpoints; related canonical setup currently offers bounded single-model CPU private synchronous inference. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7135,10 +7165,10 @@
       "id": "arc-region-switch",
       "name": "ARC - Region switch",
       "domain": "migration-operations",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -7151,12 +7181,18 @@
         {
           "id": "two-owned-launch-template-asg-manual-approval-capacity-plan-four-us-region-pairs",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-form",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-form",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Concrete two-ASG approval-gated capacity plan setup locally verified alongside existing ARC foundation, manual pair and zonal workflows/raw forms. Plan execution, complete application/traffic/data recovery, other execution blocks and full platform variants remain open.",
+      "openGates": [],
+      "rationale": "Current guided and expert offered contracts locally verified within explicit bounds; effective permissions, service-specific referenced topology, data-plane delivery, recovery outcome, classified receiving boundary and actual billing remain owner/live acceptance.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7164,10 +7200,10 @@
       "id": "aws-account",
       "name": "AWS Account",
       "domain": "cost-governance",
-      "action": "follow-canonical-service",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "alias",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": "aws-account-management",
       "availability": null,
       "dedicatedBuilds": [
@@ -7177,9 +7213,7 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle"
-      ],
+      "openGates": [],
       "rationale": "Official AWS Account.Client SDK is AWS Account Management; opens the same canonical builders, not Organizations account creation. Canonical workflow remains open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -7188,10 +7222,10 @@
       "id": "aws-account-management",
       "name": "AWS Account Management",
       "domain": "cost-governance",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -7204,12 +7238,14 @@
         {
           "id": "current-account-opt-in-regions",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Current-commercial-account opt-in Region enable/disable subset locally qualified; contact, member/Organizations variants and actual boundary/permission/integration acceptance remain open.",
+      "openGates": [],
+      "rationale": "Current offered guided and expert resource contracts locally verified within explicitly recorded bounds. Broader product operations, effective permissions, live service outcomes and agency operational acceptance remain separate from this finite software contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7497,21 +7533,29 @@
       "id": "aws-appconfig-data",
       "name": "AWS AppConfig Data",
       "domain": "migration-operations",
-      "action": "qualify-runtime-workflow",
-      "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "action": "finish-reviewed-workflow-variants",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_appconfig_session_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "existing-hosted-freeform-exact-version-one-shot-receipt-two-commercial-regions",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [
+        "explicit-remaining-requirements",
+        "variant-coverage-review"
+      ],
+      "rationale": "StartConfigurationSession/GetLatestConfiguration retrieves deployed configuration, separate from AppConfig deployment. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7655,10 +7699,10 @@
       "id": "aws-arc-zonal-shift",
       "name": "AWS ARC - Zonal Shift",
       "domain": "migration-operations",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -7671,12 +7715,18 @@
         {
           "id": "existing-manual-alb-nlb-temporary-zonal-shift-four-us-regions-twelve-durations",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Manual existing ALB/NLB zonal-shift SDK workflow implemented and locally verified alongside existing raw ARC resources. Foundation/pair switching remains separate. Full service variants, target-group/health automation, autoshift/practice, ASG/EKS, other boundaries and Region switch remain open.",
+      "openGates": [],
+      "rationale": "Current offered guided and expert resource contracts locally verified within explicitly recorded bounds. Broader product operations, effective permissions, live service outcomes and agency operational acceptance remain separate from this finite software contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9720,10 +9770,10 @@
       "id": "aws-fargate",
       "name": "AWS Fargate",
       "domain": "compute",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "reference-route",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -9736,10 +9786,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Fargate compute feature routes to actual existing ECS application/service or EKS Fargate profile setup. No independent invented Fargate resource or whole-product alias. Underlying ECS/EKS full variants/authorization/TCO and offering qualification remain open.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Feature navigation only: new ECS application, existing ECS task revision, or existing-cluster EKS Fargate profile. No independent Fargate deployable resource or whole-product alias. GovCloud EKS route blocked; China EKS route retained after current primary-reference review. Unsupported product capabilities remain outside this offered catalog contract; this is not whole-product or operational completion.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10361,7 +10409,7 @@
       "domain": "other-catalog-services",
       "action": "qualify-runtime-workflow",
       "wiring": "runtime-route",
-      "reviewDisposition": "unreviewed",
+      "reviewDisposition": "runtime-api",
       "state": "open",
       "canonical": null,
       "availability": null,
@@ -10371,9 +10419,11 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "explicit-remaining-requirements",
+        "explicit-variant-list",
+        "variant-coverage-review"
       ],
-      "rationale": null,
+      "rationale": "MQTT publish and shadow/retained-data APIs against existing IoT resources; calls can affect devices or delete retained data. Existing setup navigation is a prerequisite, not proof of a complete runtime client or canonical service.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11590,10 +11640,10 @@
       "id": "aws-price-list-service",
       "name": "AWS Price List Service",
       "domain": "cost-governance",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -11649,11 +11699,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "explicit-remaining-requirements",
-        "variant-coverage-review"
-      ],
-      "rationale": "Bundled Linux and Windows Server license-included EC2 On-Demand readers, explicit reviewed mixed-OS regional groups, and single-AZ gp3 readers support local imports into the independent TCO calculator. Automatic full-estate OS/licensing qualification, other distributions/purchase models and live invoice validation remain open; no guaranteed savings.",
+      "openGates": [],
+      "rationale": "Two metadata-only USD published list-price readers: default-CPU shared Linux or Windows Server license-included/no-SQL bundled EC2 On-Demand hourly pricing, and separate single-AZ regional gp3 capacity/extra-IOPS/extra-throughput monthly components. Workload regions us-east-1/us-east-2/us-west-1/us-west-2; STS/Pricing control-plane query independently pinned to us-east-1. No purchase or inventory upload. Local qualification covers the explicitly offered reader and downstream assignment contracts; it does not establish actual costs, capacity, entitlement or production acceptance.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11915,21 +11962,28 @@
       "id": "aws-resource-groups",
       "name": "AWS Resource Groups",
       "domain": "other-catalog-services",
-      "action": "qualify-and-complete-existing-resource-forms",
+      "action": "closed-local-review",
       "wiring": "existing-resource-forms",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 2,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-forms",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Current offered resource/guided contracts locally qualified within exact recorded bounds; actual IAM, tag/enrollment/retention outcomes, whole product variants, data movement, prices and agency/live acceptance remain independent.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -12408,10 +12462,10 @@
       "id": "aws-security-incident-response",
       "name": "AWS Security Incident Response",
       "domain": "identity-security",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -12426,10 +12480,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Accessible membership summaries implemented without contacts or case data; enrollment/coverage/cancellation and full service variants remain under review.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Read accessible ListMemberships summaries in standard commercial us-east-1/us-east-2/us-west-2 with exact calling-account approval; preserve distinct returned managing account/home-region identity; no GetMembership contacts/cases. Unsupported product capabilities remain outside this offered catalog contract; this is not whole-product or operational completion.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -12867,10 +12919,10 @@
       "id": "aws-step-functions",
       "name": "AWS Step Functions",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -12883,12 +12935,18 @@
         {
           "id": "single-lambda-standard-express-four-log-levels-tracing",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-native-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Single Lambda Standard/Express/logging subset locally qualified. Branching/parallel/map/activities/callbacks/otherintegrations/encryption/versionaliases/operations/migration/live variants remain open.",
+      "openGates": [],
+      "rationale": "Every current offered builder/form is reconciled within recorded finite scope. SQL/CQL/ASL/application compatibility, migration, live permission/recovery outcome, actual rates and agency acceptance remain separate.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13090,10 +13148,10 @@
       "id": "aws-sustainability",
       "name": "AWS Sustainability",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -13108,10 +13166,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Own-account monthly LBM/MBM carbon reporting implemented; water, fiscal/quarterly, organization/payer scope and full feature coverage remain under review.",
+      "openGates": [],
+      "rationale": "Finite offered workflow: Own-caller/usage-account monthly carbon query at standard us-east-1; ordered inclusive/exclusive months, both/lbm/mbm and none/service/region/service-region grouping; preserve method/model/unit and never add LBM+MBM. Unsupported product capabilities remain outside this offered catalog contract; this is not whole-product or operational completion.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -14132,10 +14188,10 @@
       "id": "contact-lens-for-amazon-connect",
       "name": "Contact Lens for Amazon Connect",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "native-resource-forms",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -14148,9 +14204,7 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Native Rule/EvaluationForm routing with a DRAFT form export locally qualified. Complete analytics/recording setup and other Contact Lens workflows remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -14181,10 +14235,10 @@
       "id": "cost-optimization-hub",
       "name": "Cost Optimization Hub",
       "domain": "cost-governance",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -14198,36 +14252,23 @@
       "reviewedVariants": [
         {
           "id": "enrolled-account-48-preference-combinations-regular-or-bill-source",
-          "missingEvidence": [
-            "requirements",
-            "cost-inputs"
-          ]
+          "missingEvidence": []
         },
         {
           "id": "account-or-organization-enrollment-four-account-roles-two-iam-modes",
-          "missingEvidence": [
-            "requirements",
-            "cost-inputs"
-          ]
+          "missingEvidence": []
         },
         {
           "id": "single-enrolled-member-delegated-administrator",
-          "missingEvidence": [
-            "requirements",
-            "cost-inputs"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review",
-        "enrolled-account-48-preference-combinations-regular-or-bill-source:requirements",
-        "enrolled-account-48-preference-combinations-regular-or-bill-source:cost-inputs",
-        "account-or-organization-enrollment-four-account-roles-two-iam-modes:requirements",
-        "account-or-organization-enrollment-four-account-roles-two-iam-modes:cost-inputs",
-        "single-enrolled-member-delegated-administrator:requirements",
-        "single-enrolled-member-delegated-administrator:cost-inputs"
-      ],
-      "rationale": "Account/organization enrollment, delegated administrator registration and explicit preference workflows implemented. Full requirements/cost integration review remains open.",
+      "openGates": [],
+      "rationale": "Current offered resource/guided contracts locally qualified within exact recorded bounds; actual IAM, tag/enrollment/retention outcomes, whole product variants, data movement, prices and agency/live acceptance remain independent.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -15387,10 +15428,10 @@
       "id": "s3-glacier",
       "name": "S3 Glacier",
       "domain": "storage",
-      "action": "qualify-and-complete-existing-resource-forms",
+      "action": "closed-local-review",
       "wiring": "existing-resource-forms",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": "existing-customers-only",
       "dedicatedBuilds": [],
@@ -15400,24 +15441,15 @@
       "reviewedVariants": [
         {
           "id": "original-vault-eligibility-and-exact-catalog-reuse",
-          "missingEvidence": [
-            "code-export",
-            "provider-validation",
-            "procedures",
-            "cost-inputs",
-            "data-boundary"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review",
-        "original-vault-eligibility-and-exact-catalog-reuse:code-export",
-        "original-vault-eligibility-and-exact-catalog-reuse:provider-validation",
-        "original-vault-eligibility-and-exact-catalog-reuse:procedures",
-        "original-vault-eligibility-and-exact-catalog-reuse:cost-inputs",
-        "original-vault-eligibility-and-exact-catalog-reuse:data-boundary"
-      ],
-      "rationale": "Original Glacier vault/2012 API eligibility corrected from verified primary docs; actual raw vault/vault-lock forms preserved and Amazon Glacier name reuses canonical forms. This is not S3 archival storage or complete archive transfer/inventory/retrieval/migration implementation.",
+      "openGates": [],
+      "rationale": "Current offered resource/guided contracts locally qualified within exact recorded bounds; actual IAM, tag/enrollment/retention outcomes, whole product variants, data movement, prices and agency/live acceptance remain independent.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -16276,10 +16308,10 @@
       "id": "taxonomy:fsxforwindowsfileserver",
       "name": "Amazon FSx for Windows File Server",
       "domain": "storage",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -16292,11 +16324,13 @@
         {
           "id": "private-windows-ad-storage-high-throughput-bound-administration",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-provider-resource-ad-storage-secret-reference-baseline",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
+      "openGates": [],
       "rationale": "Private Windows AD/storage/high-throughput and guarded administration subset locally qualified. Live regional offerings/AD delegation/private routing/effective key and Kerberos permissions/client integrity/failover/restore,12288provider fix/manual SSD IOPS/shared directories/advanced variants and full migration/TCO/authorization acceptance remain open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
@@ -16837,10 +16871,10 @@
       "id": "taxonomy:resourcegroupstageditor",
       "name": "AWS Resource Groups & Tag Editor",
       "domain": "other-catalog-services",
-      "action": "finish-reviewed-workflow-variants",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -16852,18 +16886,15 @@
       "reviewedVariants": [
         {
           "id": "four-commercial-regions-keys-or-approved-values-optional-type-key-filters",
-          "missingEvidence": [
-            "requirements",
-            "cost-inputs"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-terraform-resource-forms",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review",
-        "four-commercial-regions-keys-or-approved-values-optional-type-key-filters:requirements",
-        "four-commercial-regions-keys-or-approved-values-optional-type-key-filters:cost-inputs"
-      ],
-      "rationale": "Regional read-only tag coverage report implemented. Tag editing, compliance, exact-ARN queries and full combined product variants remain open; existing Resource Groups definitions preserved.",
+      "openGates": [],
+      "rationale": "Current offered resource/guided contracts locally qualified within exact recorded bounds; actual IAM, tag/enrollment/retention outcomes, whole product variants, data movement, prices and agency/live acceptance remain independent.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

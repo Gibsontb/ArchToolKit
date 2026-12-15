@@ -1,6 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {servicePlacementAccount as resolve} from './service-placement-account.ts';
+
+test('Bedrock placement follows the role owner enforced by its integration and runtime client',()=>{
+ for(const blueprint of ['aws_service_bedrock_inference','aws_service_bedrock_existing_role_client']){
+  const values={role:'arn:aws:iam::123456789012:role/ExistingApplication'};
+  assert.equal(resolve('aws',values,'',blueprint).account,'123456789012');
+  assert.equal(resolve('aws',values,'234567890123',blueprint).conflict,true);
+ }
+});
 test('service exports retain the code owner even when the optional placement header is empty or a site reference',()=>{
  assert.deepEqual(resolve('aws',{account:'123456789012'},''),{account:'123456789012',reference:'',conflict:false});
  assert.equal(resolve('aws',{account:123456789012},'').account,'123456789012','Imported numeric literals must match the owner used by blueprint String conversion');

@@ -15,6 +15,7 @@
  */
 
 import { error, info, warning,              } from '../../../core/findings.js';
+import {assertDependencyExportAllowed} from '../dependencies.js';
 import { defaultExecution } from '../options.js';
                                                                                                
 import { contractViolations, EXECUTE_DIR,               } from './contract.js';
@@ -27,6 +28,8 @@ import { PATH_OWNERS, PATH_REGISTRY, pendingGenerator,                          
 import { renderStatusSchema } from './schema.js';
 import { waveKit } from './waves/index.js';
 import { renderSourceAdapters } from '../sources/adapters.js';
+import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.js';
+import { INVENTORY_HOST_RESOLVER } from './inventory-host-resolver.js';
 
                                       
                                                                                                                       
@@ -84,6 +87,8 @@ export function executionKit(
   tracker          ,
   options                      = {},
 )               {
+  assertDependencyExportAllowed(plan);
+  assertWizardHandoffExportAllowed(plan,design);
   if (plan.mode === 'database' && plan.workloads.length > 0) {
     throw new Error('This database-only plan includes server rows. Use a plan scoped to the databases before generating execution scripts.');
   }
@@ -179,6 +184,7 @@ export function executionKit(
   const hasPs = Object.keys(files).some((f) => f.endsWith('.ps1')) || needs.some((n) => n.kind === 'pwsh-module');
   if (hasPs) needs.push(PWSH_NEED);
   put('lib/atk.sh', renderLibSh(), 'core');
+  put('lib/resolve-host.py', INVENTORY_HOST_RESOLVER, 'core');
   put('lib/Atk.psm1', renderLibPs(), 'core');
   put('status.schema.json', renderStatusSchema(), 'core');
   put('manifest/items.json', renderItemsJson(manifest), 'core');

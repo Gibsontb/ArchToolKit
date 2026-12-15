@@ -56,6 +56,8 @@ export interface BlueprintInput {
   readonly id: string;
   readonly label: string;
   readonly control: InputControl;
+  /** Resource-specific control intentionally overrides generic name-based suggestions. */
+  readonly preserveControl?: boolean;
   /** Short note to the right of the label: units, an example, a warning. */
   readonly hint?: string;
   readonly default?: string | number | boolean;

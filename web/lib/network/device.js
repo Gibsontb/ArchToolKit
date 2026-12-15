@@ -54,7 +54,7 @@ import { info, warning } from '../core/findings.js';
                              
      
                                                                               
-                                                                      
+                                                                      
                                                                               
                                                                             
                                                                              
@@ -224,7 +224,7 @@ export const IMPACT_MEANING                                   = {
                                                                    
                           
      
-                                                                         
+                                                                         
                                                                               
                                                         
      

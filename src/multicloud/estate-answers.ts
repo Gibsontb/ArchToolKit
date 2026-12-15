@@ -1,3 +1,4 @@
+import {resolvedDependencies} from './plan/dependencies.ts';
 /**
  * What the imported estate can answer in the decision wizard.
  *
@@ -252,7 +253,7 @@ export function answersFromApp(plan: Plan, appRef: string): AppAnswers {
   set('dataSensitivity', sensitivity, 'the compliance frameworks');
   if (frameworks.length > 0) set('complianceNotes', frameworks.join(', ').toUpperCase(), 'the compliance frameworks');
   const names = new Set([app.name, ...ws.map((w) => w.name), ...dbs.map((d) => d.name)]);
-  const edges = plan.edges.filter((e) => names.has(e.from) || names.has(e.to));
+  const edges = resolvedDependencies(plan).edges.filter((e) => names.has(e.from) || names.has(e.to));
   const integrations = pattern === 'kafka' || pattern === 'event-driven' ? 'event-streaming'
     : pattern === 'ibm-mq' || pattern === 'rabbitmq' || pattern === 'messaging' ? 'enterprise-messaging'
       : edges.some((e) => e.kind === 'async') ? 'enterprise-messaging' : edges.length > 0 ? 'simple-http' : undefined;

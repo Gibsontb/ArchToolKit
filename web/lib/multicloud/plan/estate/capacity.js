@@ -201,7 +201,7 @@ export function estateCapacity(plan      , decision              , options      
                         
                             
                            
-                                                
+                                                
                              
                                
                                             

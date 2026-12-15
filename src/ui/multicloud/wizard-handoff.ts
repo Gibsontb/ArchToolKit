@@ -8,6 +8,8 @@ import {loadPlan} from '../../multicloud/plan/store.ts';
 import {readStoredInventoryFresh} from '../../kit/estate-store.ts';
 import {appPlanOf,defaultAppPlan,withAppPlan} from '../../multicloud/plan/apps/components.ts';
 import {setDesignCloud,withRoute} from '../../multicloud/plan/apps/design.ts';
+import {applyWizardRecovery,wizardRecoveryConflicts} from '../../multicloud/plan/apps/wizard-recovery.ts';
+export {wizardRecovery} from '../../multicloud/plan/apps/wizard-recovery.ts';
 import {workloadsFromInventory,inventoryOptions} from '../../multicloud/plan/intake/from-inventory.ts';
 import {applyIntake,intakeSettings} from './sources-model.ts';
 
@@ -103,6 +105,7 @@ export function wizardAppConflicts(plan:Plan,value:WizardHandoff,appId:string):s
  const ap=appPlanOf(plan,appId),cloud=handoffPlatform(value.target),out:string[]=[];
  if(ap?.platform&&ap.platform!==cloud)out.push('chosen platform');
  for(const [key,answer]of Object.entries(value.answers)){const prior=ap?.design?.answers[key];if(prior!==undefined&&JSON.stringify(prior)!==JSON.stringify(answer))out.push(key);}
+ out.push(...wizardRecoveryConflicts(plan,appId,value.answers));
  return out;
 }
 export function applyWizardIntent(original:Plan,preview:WizardInventoryPreview,value:WizardHandoff,appIds:readonly string[],replaceExisting:boolean,renameProject:boolean):Plan{
@@ -119,6 +122,7 @@ export function applyWizardIntent(original:Plan,preview:WizardInventoryPreview,v
  };
  const workloads=scoped(original.workloads,preview.plan.workloads),databases=scoped(original.databases,preview.plan.databases),apps=scoped(original.apps,preview.plan.apps,true);
  let out:Plan={...preview.plan,workloads,databases,apps,edges:original.edges,...(renameProject?{name:value.name}:{}),...(!original.apps.length?{mode:value.mode}:{}),requirements:{...preview.plan.requirements,regions:{...preview.plan.requirements.regions,[target]:{...preview.plan.requirements.regions[target],primary:value.region}}}};
+ out=applyWizardRecovery(out,appIds,value.answers);
  for(const id of appIds){
   const app=out.apps.find(app=>app.id===id)!;const ap=appPlanOf(out,id)??defaultAppPlan(app);
   out=withAppPlan(out,{...ap,design:{cloud:target,answers:{...(ap.design?.answers??{}),...value.answers}}});

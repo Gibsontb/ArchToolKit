@@ -1,4 +1,5 @@
 import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.ts';
+import {assertDependencyExportAllowed} from '../dependencies.ts';
 /**
  * Ansible composition: a decided, designed plan becomes one Ansible project
  * (base design 2.7.4, addendum A.12.3), built with the kit's `buildSite` from
@@ -105,6 +106,7 @@ const netbios = (s: string): string => s.replace(/[^A-Za-z0-9-]/g, '-').replace(
  * save for them. Nothing is built here.
  */
 export function planToSite(plan: Plan, decision: PlanDecision, design: TargetDesign, options: PlanToSiteOptions = {}): PlanSite {
+  assertWizardHandoffExportAllowed(plan,design);
   const lookup = options.lookup ?? findAnsibleBlueprint;
   const model = inventoryModel(plan, decision, design, options);
   const findings: Finding[] = [...model.findings];
@@ -271,7 +273,7 @@ function withInventoryCollections(text: string | undefined, platforms: readonly 
 }
 
 const SDKS: Readonly<Record<DynamicPlatform, string>> = {
-  aws: 'AWS: boto3 and botocore, and the Session Manager plugin for the AWS CLI (Linux hosts connect through it).',
+  aws: 'AWS controller: the emitted amazon.aws 11.x pin is at least 11.2 for ec2_tags (currently >=11.4.0,<12.0.0). Its metadata requires ansible-core >=2.17.0; use a maintained compatible core release and a Python version supported by that core. Install boto3>=1.35.0 and botocore>=1.35.0 into the same controller Python used by Ansible. Galaxy collection installation does not install those Python SDKs. Install the AWS CLI Session Manager plugin for Linux SSM connections. Run the controller in an approved supported Linux/WSL environment; the toolkit GUI can stay on Windows.',
   azure: 'Azure: the azure.azcollection requirements (`pip install -r ~/.ansible/collections/ansible_collections/azure/azcollection/requirements.txt`).',
   google: 'Google Cloud (GCP): google-auth and requests, and the gcloud CLI (SSH goes through IAP).',
   oci: 'OCI: the oci Python SDK.',
@@ -308,6 +310,8 @@ function readme(plan: Plan, site: PlanSite, files: Readonly<Record<string, strin
     '## Inventory',
     '',
     '`ansible.cfg` points at `inventory/`, which Ansible reads as one inventory:',
+    'Its inventory/group_vars and inventory/host_vars directories are the single variable tree. Both site.yml and external controller plays load that tree from the same inventory; no mirrored vars directories or --playbook-dir override are needed.',
+    ...(dynamic.includes('aws')?['AWS item groups receive priority 100 in inventory/hosts.yml so their settings override peer engine defaults. This priority belongs in the inventory source, not a group_vars file. Per-item settings never supply discovered identity tags.']:[]),
     '',
     ...inv.map((f) => `- \`${f}\`${/aws_ec2|azure_rm|gcp_compute|\.oci\.yml/.test(f) ? ' (dynamic, from the atk_* tags Terraform writes)' : f.endsWith('hosts.yml') ? ' (the groups, no hosts)' : f.endsWith('sources.yml') ? ' (the source machines, for freeze and final sync)' : ''}`),
     '',
@@ -346,15 +350,16 @@ function readme(plan: Plan, site: PlanSite, files: Readonly<Record<string, strin
     '',
     '## Running it',
     '',
+    ...(dynamic.includes('aws')?['AWS inventory uses instance IDs. Use an approved wave or explicit aws_target_/aws_test_ item selector, after the controller verifies exactly one expected host per item. Normal waves exclude test launches. Unfiltered site runs can include isolated test hosts through their OS groups. Source aliases require an explicit reviewed address; a name is never an AWS source-address fallback.','', 'AWS item-specific database/licence settings are under inventory/group_vars/aws_target_* and aws_test_* instead of host_vars/Name.yml. Display labels are not identity keys.','']:[]),
     '```sh',
-    'ansible-playbook site.yml --ask-vault-pass',
+    ...(!dynamic.includes('aws')?['ansible-playbook site.yml --ask-vault-pass']:[]),
     ...(waves.length > 0 ? [`ansible-playbook site.yml --ask-vault-pass --limit wave_${waves[0]}   # one wave`] : ['ansible-playbook site.yml --ask-vault-pass --limit wave_1   # one wave']),
     'ansible-playbook site.yml --ask-vault-pass --limit app_<app>   # one app',
     'ansible-playbook playbooks/60-validate.yml --ask-vault-pass    # validation on its own',
     '```',
     '',
-    '`host_vars/<host>.yml` carries each database host\'s engine settings; set a',
-    'variable\'s plain name there (or in `group_vars/<group>.yml`) to change it for',
+    '`inventory/host_vars/<host>.yml` carries static/non-AWS database host settings; set a',
+    'variable\'s plain name there (or in `inventory/group_vars/<group>.yml`) to change it for',
     'that host or group.',
     '',
   ].join('\n');
@@ -404,7 +409,8 @@ export function ansibleFiles(
   design: TargetDesign,
   options: PlanToSiteOptions = {},
 ): { files: Record<string, string>; findings: Finding[]; envelope: AnsibleSettingsEnvelope } {
-  assertWizardHandoffExportAllowed(plan);
+  assertDependencyExportAllowed(plan);
+  assertWizardHandoffExportAllowed(plan,design);
   const lookup = options.lookup ?? findAnsibleBlueprint;
   const site = planToSite(plan, decision, design, options);
   const findings: Finding[] = [...site.findings];
@@ -421,7 +427,7 @@ export function ansibleFiles(
     }
     for (const [path, text] of Object.entries(built.files)) {
       if (path === 'README.md' || path === 'inventory/hosts.yml') continue;
-      // The site writes its shared answers to group_vars/all/main.yml, beside the vault.
+      // playbookDir puts shared answers in inventory/group_vars/all/main.yml beside the vault.
       files[path] = text;
     }
   }
@@ -455,7 +461,7 @@ export function ansibleFiles(
     entry.vars[h.kind === 'linux' ? 'linux_baseline_licence' : 'windows_baseline_licence'] = h.kind === 'linux' ? 'byos' : 'byol';
     hv.set(h.name, entry);
   }
-  for (const [path, text] of Object.entries(renderHostVars(hv))) files[path] = files[path] ? mergeVars(files[path]!, text, path) : text;
+  for (const [path, text] of Object.entries(renderHostVars(hv,new Set(model.hosts.filter(h=>h.platform==='aws').map(h=>h.name))))) files[path] = files[path] ? mergeVars(files[path]!, text, path) : text;
 
   // The skeleton: every group a play names, the model uses or group_vars configure.
   const patternGroups = site.items.flatMap((i) => groupsInPattern(String(i.values.hosts ?? '')));

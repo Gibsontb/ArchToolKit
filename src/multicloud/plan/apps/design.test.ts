@@ -24,6 +24,27 @@ const w = (name: string, app: string, o: Partial<Workload> = {}): Workload => ({
   id: itemId('workload', name), name, app, env: 'prod', role: 'app', os: 'rhel-9', vcpu: 2, ramGib: 8, disksGib: [64], criticality: 'tier1', rpo: '1h', rto: '4h', licence: 'li', dependsOn: [], source: 'manual', ...o,
 });
 
+it('normal per-app saved recovery answers update typed rows and preserve other apps and stricter targets',()=>{
+ const before=fixture(),shop=before.apps.find(a=>a.name==='shop')!,crm=before.apps.find(a=>a.name==='crm')!;
+ let next=setDesignCloud(before,shop.id,'aws').plan;
+ for(const [key,value]of [['criticality','tier1'],['rto','hour'],['rpo','hour']])next=setDesignAnswer(next,shop.id,key!,value!,'aws').plan;
+ expect(next.apps.find(a=>a.id===shop.id)?.criticality).toBe('tier1');expect(next.apps.find(a=>a.id===shop.id)?.rto).toBe('1h');expect(next.apps.find(a=>a.id===shop.id)?.rpo).toBe('1h');
+ expect(next.workloads.filter(w=>w.app===shop.name).every(w=>w.criticality==='tier1'&&w.rto==='1h'&&w.rpo==='1h')).toBe(true);
+ expect(next.apps.find(a=>a.id===crm.id)).toEqual(crm);expect(next.workloads.filter(w=>w.app===crm.name)).toEqual(before.workloads.filter(w=>w.app===crm.name));
+ const restored=planFromEnvelope(JSON.parse(JSON.stringify(planEnvelope(next))) as Json);expect('ok'in restored).toBe(true);if(!('ok'in restored))throw Error(restored.error);
+ expect(restored.ok.apps.find(a=>a.id===shop.id)?.rto).toBe('1h');expect(restored.ok.appPlans?.find(a=>a.app===shop.id)?.design?.answers.rto).toBe('hour');
+ const stricter=setDesignAnswer(next,crm.id,'rpo','hour','aws').plan;expect(stricter.workloads.find(w=>w.name==='crm-sql01')?.rpo).toBe('15m');
+ let rejected=false;try{setDesignAnswer(next,shop.id,'rto','unbounded','aws');}catch{rejected=true;}expect(rejected).toBe(true);
+});
+
+it('normal per-app explicit STIG maps typed requirements without waiting for complete later answers',()=>{
+ const initial=fixture(),region=initial.requirements.regions.aws?.primary;
+ const next=setDesignAnswer(initial,'shop','securityBaseline','stig','aws').plan;
+ expect(next.requirements.securityBaseline).toBe('stig');
+ expect(next.requirements.regions.aws?.primary).toBe(region);
+ expect(setDesignAnswer(next,'shop','securityBaseline','minimal','aws').plan.requirements.securityBaseline).toBe('stig');
+});
+
 function fixture(): Plan {
   const base: Plan = withUserNetworks({
     kind: 'archtoolkit.multicloud-plan', version: 1, id: 'plan-design', name: 'Design test', savedAt: '2026-09-26T00:00:00.000Z',

@@ -1,9 +1,12 @@
 import {error,warning,type Finding} from '../../../core/findings.ts';
 import {parseUniqueJson} from '../../../core/strict-json.ts';
 import {PLACEMENT_REGIONS,regionEnvironment} from '../../../kit/placement-regions.ts';
-import type {Plan,Platform,SecurityBaseline,Sovereignty} from '../types.ts';
+import type {Plan,Platform,SecurityBaseline,Sovereignty,TargetDesign} from '../types.ts';
 
 export const WIZARD_RECEIPT_KEY='migration:setup:wizard-receipt';
+// Stored receipts include the selected estate IDs; the incoming handoff keeps its smaller limit.
+const RECEIPT_LIMIT=8*1024*1024;
+const RECEIPT_NODES=100000;
 export interface WizardPolicyInput {
  readonly answers:Readonly<Record<string,string|readonly string[]>>;
  readonly target:string;
@@ -64,28 +67,53 @@ export function applyWizardHandoffPolicy(plan:Plan,input:WizardPolicyInput):{pla
 }
 
 /** Re-evaluate declarations for every export; stored finding arrays are never an authorization bypass. */
-export function wizardHandoffPolicyFindings(plan:Plan):Finding[]{
+export function wizardHandoffPolicyFindings(plan:Plan,design?:Pick<TargetDesign,'platforms'>):Finding[]{
+ const direct:Finding[]=[];
+ const receipt=wizardHandoffReceipt(plan);
+ const awsDeclaration=receipt?.target==='aws'||(plan.appPlans??[]).some(app=>(app.design?.cloud??app.platform)==='aws'&&Object.keys(app.design?.answers??{}).some(key=>['dataSensitivity','securityBaseline','secretsModel','complianceNotes','dataProtection'].includes(key)));
+ if(design&&awsDeclaration){
+  const current=plan.requirements.regions.aws;
+  for(const target of design.platforms.filter(p=>p.platform==='aws')){
+   if(!current?.primary||!PLACEMENT_REGIONS.aws?.includes(current.primary)||regionEnvironment('aws',current.primary)!=='commercial'||target.region!==current.primary)direct.push(error('wizard.handoff.design-region','The actual AWS design region does not match a current recognized commercial declaration. Reconcile the saved selection and regenerate the design before executable export.',{path:'requirements.regions.aws.primary'}));
+   if(target.drRegion&&(regionEnvironment('aws',target.drRegion)!=='commercial'||!PLACEMENT_REGIONS.aws?.includes(target.drRegion)||(current?.dr&&target.drRegion!==current.dr)))direct.push(error('wizard.handoff.design-dr-region','The actual AWS DR region is restricted, unrecognized or contradicts the explicitly declared DR region. Reconcile it before executable export.',{path:'requirements.regions.aws.dr'}));
+  }
+ }
+ for(const app of plan.appPlans??[]){
+  const answers=app.design?.answers;
+  if(!answers||!['dataSensitivity','securityBaseline','secretsModel','complianceNotes','dataProtection'].some(key=>answers[key]!==undefined&&answers[key]!==''))continue;
+  const target=app.design?.cloud??app.platform;
+  if(!target){direct.push(error('wizard.handoff.target-unresolved','This application declares security or data-handling requirements but has no explicit target platform. Select and review its target before executable export; a recommendation is not an approved receiving boundary.',{path:'appPlans.'+app.app+'.design.answers'}));continue;}
+  const region=plan.requirements.regions[target]?.primary??'';
+  const offering=target==='vmware'?'commercial':regionEnvironment(target,region);
+  direct.push(...applyWizardHandoffPolicy(plan,{answers:answers as WizardPolicyInput['answers'],target,offering,region}).findings.map(f=>({...f,path:'appPlans.'+app.app+'.design.answers'})));
+ }
  const raw=plan.designOverrides[WIZARD_RECEIPT_KEY];
- if(raw===undefined)return[];
+ if(raw===undefined)return direct;
  try{
-  if(typeof raw!=='string'||new TextEncoder().encode(raw).length>98304)throw Error('Invalid receipt');
-  const receipt=parseUniqueJson(raw,{maxCharacters:98304,maxNodes:10000});
+  if(typeof raw!=='string'||new TextEncoder().encode(raw).length>RECEIPT_LIMIT)throw Error('Invalid receipt');
+  const receipt=parseUniqueJson(raw,{maxCharacters:RECEIPT_LIMIT,maxNodes:RECEIPT_NODES});
   if(!object(receipt)||receipt.kind!=='archtoolkit.wizard-selection'||receipt.v!==1||!object(receipt.answers)||!['target','offering','region'].every(k=>typeof receipt[k]==='string'))throw Error('Invalid receipt');
   for(const value of Object.values(receipt.answers))if(!(typeof value==='string'||Array.isArray(value)&&value.every(v=>typeof v==='string')))throw Error('Invalid answers');
-  return [...applyWizardHandoffPolicy(plan,{answers:receipt.answers as WizardPolicyInput['answers'],target:receipt.target as string,offering:receipt.offering as string,region:receipt.region as string}).findings];
+  const findings=applyWizardHandoffPolicy(plan,{answers:receipt.answers as WizardPolicyInput['answers'],target:receipt.target as string,offering:receipt.offering as string,region:receipt.region as string}).findings;
+  if(receipt.target==='aws'){
+   const current=plan.requirements.regions.aws?.primary??'';
+   if(!current||!PLACEMENT_REGIONS.aws?.includes(current))direct.push(error('wizard.handoff.current-region','The current AWS primary region is missing or unrecognized. Restore an explicit selection; a design default cannot replace the declaration.',{path:'requirements.regions.aws.primary'}));
+   if(current&&regionEnvironment('aws',current)!=='commercial')direct.push(error('wizard.handoff.current-boundary','The current AWS region requests a government/restricted receiving boundary. The retained commercial receipt does not qualify that execution path.',{path:'requirements.regions.aws.primary'}));
+  }
+  return [...direct,...findings];
  }catch{
-  return[error('wizard.handoff.receipt','The saved wizard declaration receipt is malformed. Reconcile the handoff before generating executable files.',{path:WIZARD_RECEIPT_KEY})];
+  return[...direct,error('wizard.handoff.receipt','The saved wizard declaration receipt is malformed. Reconcile the handoff before generating executable files.',{path:WIZARD_RECEIPT_KEY})];
  }
 }
 
-export function assertWizardHandoffExportAllowed(plan:Plan):void{
- const blocked=wizardHandoffPolicyFindings(plan).filter(f=>f.severity==='error');
+export function assertWizardHandoffExportAllowed(plan:Plan,design?:Pick<TargetDesign,'platforms'>):void{
+ const blocked=wizardHandoffPolicyFindings(plan,design).filter(f=>f.severity==='error');
  if(blocked.length)throw Error('Wizard declarations require reconciliation before executable export: '+blocked.map(f=>f.message).join(' '));
 }
 
 /** Presentation only; malformed receipts are separately blocked by the policy findings. */
 export function wizardHandoffReceipt(plan:Plan):Readonly<Record<string,unknown>>|undefined{
  const raw=plan.designOverrides[WIZARD_RECEIPT_KEY];
- if(typeof raw!=='string'||new TextEncoder().encode(raw).length>98304)return;
- try{const value=parseUniqueJson(raw,{maxCharacters:98304,maxNodes:10000});if(object(value)&&value.kind==='archtoolkit.wizard-selection'&&value.v===1)return value;}catch{/* report the blocking policy finding instead */}
+ if(typeof raw!=='string'||new TextEncoder().encode(raw).length>RECEIPT_LIMIT)return;
+ try{const value=parseUniqueJson(raw,{maxCharacters:RECEIPT_LIMIT,maxNodes:RECEIPT_NODES});if(object(value)&&value.kind==='archtoolkit.wizard-selection'&&value.v===1)return value;}catch{/* report the blocking policy finding instead */}
 }

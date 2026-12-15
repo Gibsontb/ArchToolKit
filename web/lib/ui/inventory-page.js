@@ -478,7 +478,7 @@ function buildResults(inventory           , importFindings           )          
     ),
     el('div', {
       class: 'section-note',
-      text: 'The canonical form puts every source into one schema, for other tools to read. To bring the estate back into this page, import the original RVTools workbook: re-importing this file keeps hosts, clusters and VMs but not VM disks, NICs, vCenters, health or licences.',
+      text: 'JSON restore retains core hosts, clusters and VMs, explicit VM identities and basic disk/RDM safety metadata. Re-import the original RVTools workbook for full worksheets, detailed VM devices, vCenters, health and licences.',
     }),
   );
 

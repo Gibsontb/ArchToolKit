@@ -1,0 +1,108 @@
+{
+  "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "date": "2026-12-15",
+  "services": [
+    {
+      "id": "amazon-keyspaces-for-apache-cassandra",
+      "preservedGuided": [
+        "aws_service_keyspaces",
+        "aws_service_keyspaces_cdc"
+      ],
+      "expertRaw": [
+        "aws_keyspaces_keyspace",
+        "aws_keyspaces_table"
+      ],
+      "native": [],
+      "sharedPattern": "aws_app_nosql: both openly labeled MongoDB/DocumentDB and Cassandra/Keyspaces branches require separate evidence; DocumentDB is not Keyspaces"
+    },
+    {
+      "id": "amazon-aurora-dsql",
+      "preservedGuided": [
+        "aws_service_dsql_private_single",
+        "aws_service_dsql_private_pair"
+      ],
+      "expertRaw": [
+        "aws_dsql_cluster",
+        "aws_dsql_cluster_peering",
+        "aws_dsql_cluster_policy"
+      ],
+      "native": [
+        "AWS::DSQL::Cluster"
+      ]
+    },
+    {
+      "id": "aws-step-functions",
+      "preservedGuided": [
+        "aws_service_stepfunctions"
+      ],
+      "expertRaw": [
+        "aws_sfn_activity",
+        "aws_sfn_alias",
+        "aws_sfn_state_machine"
+      ],
+      "native": [
+        "AWS::StepFunctions::Activity",
+        "AWS::StepFunctions::StateMachine",
+        "AWS::StepFunctions::StateMachineAlias",
+        "AWS::StepFunctions::StateMachineVersion"
+      ]
+    }
+  ],
+  "contract": "Preserve every current offered raw/native field, nested input, reference and workflow choice. Bounded baselines establish local serialization/schema/procedure contracts, not arbitrary nested semantic combinations, effective IAM, CQL/SQL or workflow execution correctness, live service acceptance or whole-product feature coverage.",
+  "implementation": [
+    "src/terraform/aws-database-workflow-contracts.ts",
+    "src/cloud/aws-database-workflow-native.ts",
+    "src/terraform/aws-raw-contracts.ts exact delegation",
+    "src/cloud/aws-cloudformation-builds.ts exact delegation"
+  ],
+  "concreteCorrections": [
+    "Keyspaces column CQL data type is a preserved text control instead of KMS choices; primitive/collection/frozen examples quote correctly and genuine variable references remain expressions",
+    "Step Functions activity and state-machine encryption types corrected to AWS_OWNED_KEY/CUSTOMER_MANAGED_KMS_KEY; machine STANDARD/EXPRESS remains separate",
+    "DSQL force_destroy and policy-lockout safety bypass true/unresolved expressions require explicit operational intent",
+    "Raw/native alias caller routing and native DSQL supplied PolicyDocument require scoped effects review; creation-only forms have no irrelevant alias intent"
+  ],
+  "procedures": "RESOURCE-REVIEW.md covers CQL/replication/TTL/PITR/capacity and independent migration; DSQL key/peering/witness/policy/deletion/recovery; Step Functions ASL/integrations/logs/activity/version/alias/in-flight behavior and actual cost drivers. Intent and local validation never grant authorization.",
+  "guidedReuse": ".work/tmp/database-workflow-guided-reuse-ApFGXc/report.json",
+  "existingKeyspacesSdkQualification": "GcvONA additionally reconciles32 retained actual CHECK.py/PREFLIGHT.py files and16 configs exactly to current source. Prior November29 handoff records50 real botocore1.44.12 model cases/16 configs at keyspaces-sdk-Nv7oMC; no SDK reexecution or new SDK claim. This fills the previously incomplete existing-table reader evidence by explicit unchanged-source reconciliation, not prose substitution for new tests.",
+  "newActualExports": ".work/tmp/database-workflow-expert-browser-Ir2etR/report.json:13 actual GUI ZIPs, source-exact resource/native bytes, regional placement and guides;5 missing-intent negative guards; zero pageerrors/external requests.",
+  "newOfflineValidation": "Ir2etR:8 actual raw ZIP roots validate using cached Terraform1.17.2/AWS6.74 with zero diagnostics;5 actual native templates pass cfn-lint1.61. No source-fixture result substituted for an actual ZIP validation.",
+  "tests": "5 focused Keyspaces scalar/collection/reference controls, both Step Functions encryption fields, DSQL override/lockout intent and raw/native alias/policy intent checks pass. No serializer global change.",
+  "sharedPatternEvidence": ".work/tmp/aws-nosql-pattern-browser-AJZFsl/report.json:both actual MongoDB/DocumentDB and Cassandra/Keyspaces GUI ZIP roots source-exact and real cached AWS6.74validate valid with zero diagnostics. AWS-only invalid saved engine guard and exact two engine choices preserveControl prevent relational suggestions/fallback. Catalog scope unchanged; no runtime/SDK claim.",
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/keyspaces/latest/APIReference/API_ColumnDefinition.html",
+    "https://docs.aws.amazon.com/keyspaces/latest/devguide/cassandra-apis.html",
+    "https://docs.aws.amazon.com/step-functions/latest/apireference/API_EncryptionConfiguration.html",
+    "https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_PutClusterPolicy.html",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dsql_cluster"
+  ],
+  "limits": [
+    "No live AWS, CQL/SQL, workflow execution, data migration, deletion, policy update or credentials",
+    "No catalog removal or frozen-scope narrowing",
+    "No forced cloud savings, actual prices, effective permissions, client cryptographic validation or government authorization claim"
+  ],
+  "authorizationGranted": false,
+  "existingReaderEvidence": {
+    "service": "amazon-keyspaces-for-apache-cassandra",
+    "variant": "existing-table-exported-metadata-clients-sdk-qualification",
+    "disposition": "PROPOSED_LOCAL_EVIDENCE_RECONCILIATION_NOT_NEW_EXECUTION",
+    "evidence": {
+      "requirements": "Existing AWS_KEYSPACES_SERVICE recipe creates or uses a single-Region keyspace and encrypted scalar-schema table, with explicit OS-independent application role, regional customer key, capacity/PITR/TTL/timestamp settings. Existing mode PREFLIGHT checks exact keyspace identity/SINGLE_REGION; CHECK verifies exact current table/account/schema/capacity/key/recovery metadata. CQL sessions, row access, migration, multi-Region, UDT/collection guided creation and application correctness are explicitly outside these readers. Requirements are in current aws-keyspaces-service.ts inputs, CHECK/PREFLIGHT comments and guide.",
+      "implementation": "Current aws-keyspaces-service.ts exports configured CLIENT-CONFIG.json, CHECK.py and PREFLIGHT.py with boto3>=1.35,<2 requirement. CHECK uses STS/GetTable metadata; PREFLIGHT existing mode uses STS/GetKeyspace. Identity/state/replica/schema/order/capacity/key/PITR/expiry/timestamp checks remain exact; no application rows or credentials are printed. ApFGXc reconciles32 actual retained scripts and16configs byte/structure exact to current source, distinct from CDC.py.",
+      "input-validation": "Prior November29 actual botocore1.44.12 Stubber run keyspaces-sdk-Nv7oMC records50 cases/16 generated configs in platform-services-handoff.md457. Covers4USRegions, NEW/EXISTING, on-demand/provisioned, TTL/timestamps, wrong account/denied/ARN/state/replicas/schema/key-order/capacity/key/recovery negatives. Original19 fake-object cases MSW3M1 remain supplemental, not substituted for modeled SDK evidence. Current exact source/config conformance is independently checked by ApFGXc; no SDK rerun claimed.",
+      "code-export": ".work/tmp/database-workflow-guided-reuse-ApFGXc/report.json results includes2 actual guided Keyspaces ZIPs yGyQcb, every current builder file source-exact, proper service/region/account manifest; only shared IMPLEMENTATION file-index delta. sdkSourceReuse records32script SHA256 and16 exact configs against retained Nv7oMC. These are actual prior exports, not new downloads.",
+      "provider-validation": "SDK reader API conformance reuses actual botocore1.44.12 modeled50cases only for unchanged scripts/configs. Separately ApFGXc.providerReuse matches ALL Terraform file hashes of each current guided ZIP to one complete previously validated C6W1h1 package in service-package-validation-lQPM0Y/report.json; both original validations valid/zero diagnostics. This is explicit unchanged complete-package reuse, not new provider executions or Terraform validation of Python/CQL.",
+      "browser-flow": "Actual two guided NEW/EXISTING exports in yGyQcb remain source-exact and include both metadata readers/config/requirements/guide. Original browser/provider checkpoint C6W1h1/lQPM0Y separately records corrected blank clustering-order choice. New expert table browser Ir2etR is a separate raw-resource contract and is not used to pretend a new guided or SDK run.",
+      "procedures": "Current GUIDE distinguishes signed API metadata verification from TLS1.2+ hostname-verified regional CQL connection with approved Cassandra SigV4 driver/plugin and temporary credentials, TCP9142/private DNS/routes/client rules. Metadata does not prove CQL routing, Select/Modify/delete permission, workload performance or application sign-off. Source preservation, independent schema/row/restore checks, retention and cutover remain owner tasks. CHECK/PREFLIGHT run only when operator executes them.",
+      "cost-inputs": "No reader price or savings formula is invented. Use actual Keyspaces storage, item-size/read/write on-demand or provisioned capacity, PITR/TTL effects, key, replicated/network/request/operations charges and measured workload. Source database, backup, retrieval and migration overlap remain separate owner-priced inputs. Metadata equality is not right-sizing or cost authorization.",
+      "data-boundary": "All historical SDK checks used explicit dummy credentials, modeled local Stubber calls and no AWS/CQL requests; current reconciliation reads synthetic retained artifacts only. Reader metadata/exports/state require approved retention and receiving boundary. API endpoint/TLS settings do not establish a client CMVP mode, civilian/DoD/State product/architecture approval or ATO. No current real workbook, credentials, row content, grant, data transfer or live operation was used."
+    },
+    "sourceEvidence": ".work/tmp/database-workflow-guided-reuse-ApFGXc/report.json",
+    "priorSdk": ".work/tmp/keyspaces-sdk-Nv7oMC; docs/platform-services-handoff.md November29 checkpoint",
+    "priorTerraform": ".work/tmp/service-package-validation-lQPM0Y/report.json",
+    "authorizationGranted": false,
+    "newSdkOrGuidedMatrixRun": false
+  },
+  "sharedPatternProof": "docs/aws-nosql-shared-pattern-dec15.json",
+  "reviewRecordsChanged": true,
+  "liveOperations": false
+}

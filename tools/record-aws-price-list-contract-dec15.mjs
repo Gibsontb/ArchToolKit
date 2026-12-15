@@ -1,0 +1,25 @@
+// One-time acceptance of the already qualified offered pricing-reader contract.
+import {readFileSync,writeFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+import {LOCAL_GATES} from './platform-delivery.mjs';
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const proposal=read('.work/tmp/price-list-contract-WInEYe/proposed-contracts.json');
+const proof=read(proposal.proof);
+assert.equal(proof.liveCalls,false);
+assert.equal(proof.currentRepresentativeExports.length,2);
+assert.equal(proof.historicalRegionalPackages.length,15);
+assert.ok(proof.currentRepresentativeExports.every(p=>p.builderFilesSourceExact));
+const reviews=read('docs/platform-delivery-reviews.json');
+const contract=proposal.contracts[0],review=reviews.aws.services[contract.service];
+assert.equal(contract.service,'aws-price-list-service');
+assert.equal(review.variants.length,11);
+for(const variant of review.variants)for(const gate of LOCAL_GATES)assert.ok(variant.evidence[gate]?.trim(),`${variant.id}:${gate}`);
+assert.deepEqual(review.remainingWork??[],[]);
+assert.deepEqual(reviews.aws.serviceProgress[contract.service].remainingWork??[],[]);
+assert.equal(review.variantCoverage,'','This acceptance was already recorded; do not replay it.');
+review.variantCoverage='December 15 offered-contract review: docs/aws-price-list-contract-dec15.json and '+proposal.proof+'. Actual catalog exposes exactly the EC2 and gp3 readers; all 11 bounded reader/portfolio/assignment/restore/report variants retain their specific evidence. Two current representative exports are source-exact; 15 historical regional packages have explicit qualified program/guide deltas rather than false current-byte claims. No additional raw/native forms. Other purchase models, regions, licensing, actual billing and full customer TCO are outside these offered readers, not newly implemented or verified.';
+review.rationale=contract.offered+' Local qualification covers the explicitly offered reader and downstream assignment contracts; it does not establish actual costs, capacity, entitlement or production acceptance.';
+const accepted={...proposal,state:'ACCEPTED_LOCAL_OFFERED_PRICING_READER_CONTRACT_FOUR_OTHER_ENTRIES_HELD',reviewRecordsChanged:true};
+writeFileSync('docs/aws-price-list-contract-dec15.json',JSON.stringify(accepted,null,2)+'\n');
+writeFileSync('docs/platform-delivery-reviews.json',JSON.stringify(reviews,null,2)+'\n');
+console.log('Accepted one existing pricing-reader contract; four held entries remain open.');

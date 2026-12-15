@@ -74,13 +74,13 @@ export const RESULT_SECTIONS                           = [
                                         
                                                               
                          
-                                                                             
+                                                                             
                                   
                                                                                          
                                            
                                         
                           
-                                                                                                   
+                                                                                                   
                             
                                                                
                                             

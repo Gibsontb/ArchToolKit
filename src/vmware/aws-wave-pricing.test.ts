@@ -30,3 +30,12 @@ test('replicated images permit declared planning consistency and every design ed
  const result=reconcileAwsWavePricing(f.input,f.snapshot,c);assert.equal(result.report.complete,true);assert.equal(result.report.actualBillingVerified,false);assert.ok(result.report.rows.every(row=>'imageBasis'in row&&String(row.imageBasis).includes('Declared replicated')));
  const before=wavePricingContextSignature(c);c.design.platforms[0].compute[0].size='m5.xlarge';assert.notEqual(wavePricingContextSignature(c),before);
 });
+test('indexed membership deduplicates within one wave but preserves duplicate-wave ambiguity and kind separation',()=>{
+ const f=fixture(),same=structuredClone(f.context)as any;same.waves[0].items.push({...same.waves[0].items[0]});same.waves[1].items.push({id:'w-a',name:'same-name',kind:'database'});
+ const good=reconcileAwsWavePricing(f.input,f.snapshot,same);assert.equal(good.report.complete,true);assert.equal(good.report.monthlyComputeUsd,'37.3450000');assert.equal(good.report.waves[0]!.assigned,1);
+ same.waves.push({...same.waves[0],items:[same.waves[0].items[0]]});const bad=reconcileAwsWavePricing(f.input,f.snapshot,same);assert.equal(bad.report.counts.duplicateWaveNumbers,1);assert.equal(bad.report.counts.multipleWaves,1);assert.equal(bad.report.monthlyComputeUsd,'WITHHELD');
+});
+test('wave item collections are read a bounded number of times, including context export',()=>{
+ const f=fixture();let reads=0;const waves=f.context.waves.map(wave=>({...wave,get items(){reads++;return wave.items;}}));
+ const result=reconcileAwsWavePricing(f.input,f.snapshot,{...f.context,waves});assert.equal(result.report.complete,true);assert.ok(reads<=waves.length*2,`Unexpected repeated item scans: ${reads}`);
+});

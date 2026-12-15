@@ -1,0 +1,17 @@
+/** Five actual corrected raw-form controls only; no generation, downloads, SDK or AWS. */
+import{createRequire}from'node:module';import{mkdtemp,readFile,writeFile}from'node:fs/promises';import path from'node:path';import assert from'node:assert/strict';import{ROOT,WORK_TMP}from'./work.mjs';
+const fixtures=[
+ {service:'amazon-cognito-identity-provider',resource:'res_aws_cognito_user_pool',field:'r.mfa_configuration',options:['OFF','ON','OPTIONAL']},
+ {service:'amazon-cloudfront',resource:'res_aws_cloudfront_cache_policy',field:'r.parameters_in_cache_key_and_forwarded_to_origin.headers_config.header_behavior',options:['none','whitelist']},
+ {service:'agents-for-amazon-bedrock',resource:'res_aws_bedrockagent_agent_action_group',field:'r.action_group_executor.custom_control',toggle:'b.action_group_executor',options:['RETURN_CONTROL']},
+ {service:'aws-appsync',resource:'res_aws_appsync_source_api_association',field:'r.source_api_arn'},
+ {service:'aws-direct-connect',resource:'res_aws_dx_bgp_peer',field:'r.bgp_asn_long'},
+];
+const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright'),out=await mkdtemp(path.join(WORK_TMP,'aws-dropdown-browser-')),web=path.resolve(ROOT,'web'),browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--disable-crashpad-for-testing']});
+try{const page=await browser.newPage(),errors=[],external=[],results=[];page.on('pageerror',e=>errors.push(e.message));await page.route('**/*',async route=>{const url=new URL(route.request().url());if(url.hostname!=='archtoolkit.test'){external.push(url.origin);return route.abort();}const file=path.resolve(web,'.'+decodeURIComponent(url.pathname));if(!file.startsWith(web+path.sep))return route.abort();try{return route.fulfill({body:await readFile(file),contentType:{'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css'}[path.extname(file)]??'application/octet-stream'});}catch{return route.fulfill({status:404,body:'Missing local file'});}});
+for(const fixture of fixtures){await page.goto('https://archtoolkit.test/app/add-service.html?provider=aws&region=us-east-1');await page.getByLabel('Service',{exact:true}).selectOption(fixture.service);await page.getByLabel('Build with',{exact:true}).selectOption('terraform');await page.getByLabel('Service resource',{exact:true}).selectOption(fixture.resource);if(fixture.toggle){const toggle=page.locator('[data-input="'+fixture.toggle+'"]');for(const details of await toggle.locator('xpath=ancestor::details').all())if(!await details.evaluate(e=>e.open))await details.locator(':scope > summary').click();await toggle.selectOption('true');}const input=page.locator('[data-input="'+fixture.field+'"]');await input.waitFor({state:'attached'});let actual;
+ if(fixture.options){const select=(await input.evaluate(e=>e.tagName==='SELECT'))?input:input.locator('select');actual=await select.locator('option').evaluateAll(options=>options.map(o=>o.value).filter(v=>v&&v!=='__custom__'));assert.deepEqual(actual,fixture.options,fixture.field);}
+ else{assert.equal(await input.evaluate(e=>e.tagName),'INPUT');assert.equal(await input.getAttribute('type'),'text');actual='free text';}
+ results.push({...fixture,actual});}
+assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await writeFile(path.join(out,'report.json'),JSON.stringify({controls:results,pageErrors:errors,externalRequests:external,generationOrAwsCalls:0},null,2));console.log(out);
+}finally{await browser.close();}

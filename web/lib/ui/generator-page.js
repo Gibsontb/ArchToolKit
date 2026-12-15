@@ -44,7 +44,7 @@ import { isRecord,           } from '../editor/doc.js';
                                                                 
                                                                                                                                                                                            
                                              
-                                                                             
+                                                                             
                              
                                                                                
                                                                    
@@ -56,7 +56,7 @@ import { isRecord,           } from '../editor/doc.js';
                                      
      
                                                                               
-                                                                            
+                                                                            
      
                                 
                            
@@ -65,7 +65,7 @@ import { isRecord,           } from '../editor/doc.js';
                                                  
       
      
-                                                                          
+                                                                          
                                                                          
      
                                                   
@@ -78,7 +78,7 @@ import { isRecord,           } from '../editor/doc.js';
     
                                                                           
                                                                                
-                                                                               
+                                                                               
                                                                             
      
                                                                                                           
@@ -97,8 +97,8 @@ import { isRecord,           } from '../editor/doc.js';
                                                            
     
                                                                             
-                                                                               
-                                                                               
+                                                                               
+                                                                               
                                                                                 
                                                                               
                                                
@@ -120,7 +120,7 @@ import { isRecord,           } from '../editor/doc.js';
                                
                                                                  
                                      
-                                                                                  
+                                                                                  
                                                    
                                                                                                                                                                        
     

@@ -1,3 +1,4 @@
+import {dependencyResolver} from '../dependencies.ts';
 /**
  * The app slice (addendum A.2.5): a Plan holding only the selected apps.
  *
@@ -29,7 +30,8 @@ export function appSlice(plan: Plan, appIds: readonly string[]): Plan {
   const databases = plan.databases.filter((d) => dbIds.has(d.id));
   const dNames = new Set(databases.map((d) => d.name));
   const inSlice = (end: string): boolean => names.has(end) || wNames.has(end) || dNames.has(end);
-  const edges = plan.edges.filter((e) => inSlice(e.from) && inSlice(e.to));
+  const resolve=dependencyResolver(plan);
+  const edges = plan.edges.flatMap(e=>{const from=resolve(e.from),to=resolve(e.to);if(from.status!=='resolved'||to.status!=='resolved')return[e];return inSlice(from.name)&&inSlice(to.name)?[{...e,from:from.name,to:to.name}]:[];});
   const appIdSet = new Set(apps.map((a) => a.id));
   const { decision: _cached, ...rest } = plan;
   return {

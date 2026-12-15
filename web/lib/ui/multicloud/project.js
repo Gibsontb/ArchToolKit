@@ -47,6 +47,8 @@ import { planEnvelope } from '../../multicloud/plan/store.js';
                                         
 import { exitPlanOf } from './wave-model.js';
 import { awsProjectTerraformDirs } from './project-execution-targets.js';
+import { resolveMovePath } from '../../multicloud/plan/execute/paths.js';
+import { wizardHandoffPolicyFindings, wizardHandoffReceipt } from '../../multicloud/plan/intake/wizard-handoff-policy.js';
 
 /** The parts a migration project can hold, in the order the checklist shows them. */
                          
@@ -79,7 +81,7 @@ export const PROJECT_PARTS                                                      
  
 
                                    
-                                                               
+                                                               
                                                    
                                         
                                                       
@@ -95,6 +97,21 @@ export const PROJECT_PARTS                                                      
                            
  
 
+                                                                                                                                        
+/** Attach the current reconciliation, including explicit withheld/unpriced states. Never add charges or unblock execution. */
+export function projectWithSharedStorage                                                 (project  ,evidence                              )  {
+ if(!evidence)return project;
+ const prefix=project.root+'/',files={...project.files};
+ const additions                      ={'shared-storage/rdm-ledger.json':evidence.ledger,'shared-storage/rdm-reconciliation.json':evidence.json,'shared-storage/rdm-reconciliation.csv':evidence.csv,'shared-storage/rdm-reconciliation.md':evidence.markdown};
+ for(const[path,body]of Object.entries(additions)){if(Object.hasOwn(files,prefix+path))throw Error('Shared-storage attachment cannot overwrite '+path);files[prefix+path]=body;}
+ const qualification='This is shared-RDM disposition and owner-estimate evidence. Read its current/stale, unresolved, reviewed and unpriced states. Source TCO already includes shared RDM capacity; these estimates are not automatically added to source or destination TCO. This ledger does not approve MGN, provide a storage migration engine or establish live suitability.';
+ const paths=Object.keys(additions),section=(relative       )=>'\n\n## Shared storage planning evidence\n\n'+qualification+'\n\n'+paths.map(path=>'- ['+path+']('+relative+path+')').join('\n')+'\n';
+ for(const[path,relative]of [['reports/migration-project-plan.md','../'],['README.md','']]        )if(typeof files[prefix+path]==='string')files[prefix+path]+=section(relative);
+ const html=prefix+'reports/migration-project-plan.html';if(typeof files[html]==='string')files[html]=files[html].replace('</body>','<section><h2>Shared storage planning evidence</h2><p>'+qualification+'</p><ul>'+paths.map(path=>'<li><a href="../'+path+'">'+path+'</a></li>').join('')+'</ul></section></body>');
+ const index=prefix+'reports/generated-code-index.json';if(typeof files[index]==='string'){const value=JSON.parse(files[index]);if(Object.hasOwn(value,'sharedStorageEvidence'))throw Error('Shared-storage evidence index already exists');files[index]=JSON.stringify({...value,sharedStorageEvidence:{files:paths.map(path=>'../'+path),tcoAutomaticallyChanged:false,mgnUnblocked:false}},null,2)+'\n';}
+ return{...project,files:Object.fromEntries(Object.entries(files).sort(([a],[b])=>a.localeCompare(b)))};
+}
+
 const csvCell = (v         )         => {
   const s = String(v ?? '');
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -107,7 +124,10 @@ export function assembleMigrationProject(input              , options           
   const withDecision       = { ...plan, decision };
   const root = slugName(plan.name) || 'migration-plan';
   const want = new Set(options.parts);
-  const identityBlockers = validatePlan(plan).filter(f => f.code === 'plan.sources.duplicate-name' && f.severity === 'error');
+  const identityBlockers = validatePlan(plan).filter(f => (f.code === 'plan.sources.duplicate-name' || f.code.startsWith('plan.apps.edge-') || f.code === 'plan.apps.app-reference-case') && f.severity === 'error');
+  const wizardFindings = wizardHandoffPolicyFindings(plan,design);
+  const wizardBlockers = wizardFindings.filter(f => f.severity === 'error');
+  const executionBlockers = [...identityBlockers,...wizardBlockers];
   const backend = options.backend ?? plan.generate?.backend ?? 'platform';
   const planB       = { ...withDecision, generate: { parts: plan.generate?.parts ?? ['terraform', 'ansible', 'waves', 'bom', 'record'], archive: plan.generate?.archive ?? 'zip', backend } };
   const governance = plan.governance ?? defaultGovernance();
@@ -119,8 +139,8 @@ export function assembleMigrationProject(input              , options           
 
   const run = (part             , make                                                                                  )       => {
     if (!want.has(part)) return;
-    if (identityBlockers.length && part !== 'plan' && part !== 'reports') {
-      parts.push({ part, findings: [...identityBlockers], paths: [] });
+    if (executionBlockers.length && part !== 'plan' && part !== 'reports') {
+      parts.push({ part, findings: [...executionBlockers], paths: [] });
       return;
     }
     const findings            = [];
@@ -143,7 +163,7 @@ export function assembleMigrationProject(input              , options           
   run('plan', () => ({ files: { 'plan/plan.json': writeSettings(planEnvelope(plan)                   , 'json') } }));
 
   run('landing-zones', () => {
-    const tf = terraformFiles(planB, decision, design, { scope: 'landing-zone' });
+    const tf = terraformFiles(planB, decision, design, { scope: 'landing-zone', waves });
     Object.assign(handoffs.terraform, tf.envelopes);
     return tf;
   });
@@ -152,7 +172,7 @@ export function assembleMigrationProject(input              , options           
   const envOptions                     = { environments: options.environments ?? governance.environments, nonprodPct: options.nonprodPct ?? 25 };
   let appDeploy                = [];
   run('app-stacks', () => {
-    const apps = planToStacks(planB, decision, design, { scope: 'apps', landingZone: 'shared' });
+    const apps = planToStacks(planB, decision, design, { scope: 'apps', landingZone: 'shared', waves });
     const envs = environmentStacks(apps, envOptions, design);
     appDeploy = environmentDeployStacks(envs.stacks);
     const files = environmentFiles(planB, envs.stacks, envOptions);
@@ -172,7 +192,7 @@ export function assembleMigrationProject(input              , options           
   });
 
   run('ansible', () => {
-    const an = ansibleFiles(planB, decision, design);
+    const an = ansibleFiles(planB, decision, design, {waves});
     handoffs.ansible = an.envelope;
     return an;
   });
@@ -180,8 +200,13 @@ export function assembleMigrationProject(input              , options           
   run('execution', () => {
     // environmentStacks treats the designed estate as prod. Test/dev are altered
     // copies, regardless of the imported source workload's environment label.
+    const awsComputeIds = new Set(design.platforms.filter(p=>p.platform==='aws').flatMap(p=>p.compute.map(c=>c.workload)));
     const terraformDirs = want.has('app-stacks') ? awsProjectTerraformDirs(
-      plan.workloads.filter(w=>decision.items[w.id]?.chosen?.platform==='aws'&&!['retain','retire'].includes(decision.items[w.id]?.disposition??'')&&design.platforms.some(p=>p.platform==='aws'&&p.compute.some(c=>c.workload===w.id))).map(w=>w.id),
+      plan.workloads.filter(w=>{
+        if(decision.items[w.id]?.chosen?.platform!=='aws'||['retain','retire'].includes(decision.items[w.id]?.disposition??'')||!awsComputeIds.has(w.id))return false;
+        const resolved=resolveMovePath(w,planB,decision);
+        return resolved.target==='aws'&&resolved.path!==undefined;
+      }).map(w=>w.id),
       appDeploy,out,
     ) : undefined;
     const kit = executionKit(planB, decision, design, waves, undefined, terraformDirs ? { terraformDirs, requireTerraformDirs: true } : {});
@@ -220,7 +245,7 @@ export function assembleMigrationProject(input              , options           
     const files                         = {
       'reports/executive-summary.md': summary.markdown,
       'reports/executive-summary.html': summary.html,
-      ...(!identityBlockers.length ? { 'capacity/fetch-quotas.sh': fetchQuotasScript(plan) } : {}),
+      ...(!executionBlockers.length ? { 'capacity/fetch-quotas.sh': fetchQuotasScript(plan) } : {}),
     };
     for (const g of capacityGrids(ctx)) files[`reports/capacity/${slugName(g.name) || 'grid'}.csv`] = gridCsv(g);
     for(const wave of views){const report=waveReport(ctx,wave.n);files[`reports/waves/wave-${wave.n}.md`]=report.markdown;files[`reports/waves/wave-${wave.n}.html`]=report.html;}
@@ -228,10 +253,10 @@ export function assembleMigrationProject(input              , options           
   });
 
   run('pipeline', () => {
-    const lz = planToStacks(planB, decision, design, { scope: 'landing-zone' });
+    const lz = planToStacks(planB, decision, design, { scope: 'landing-zone', waves });
     const lzStacks = Object.values(lz.perPlatform).filter((s)                     => !!s);
     const deploy = [...estateDeployStacks(lz, 'landing-zone'), ...appDeploy];
-    const apps = planToStacks(planB, decision, design, { scope: 'apps', landingZone: 'shared' });
+    const apps = planToStacks(planB, decision, design, { scope: 'apps', landingZone: 'shared', waves });
     const appStacks = Object.values(apps.perPlatform).filter((s)                     => !!s);
     const packer = packerFiles(planB, design, [...lzStacks, ...appStacks]);
     const boot = backendBootstrapFiles(planB, design, deploy);
@@ -248,16 +273,20 @@ export function assembleMigrationProject(input              , options           
   run('collectors', () => ({ files: { ...prefix('discovery', collectorFiles()), ...prefix('coupling', couplingFiles()) } }));
 
   if (identityBlockers.length) out['SOURCE-IDENTITY-BLOCKED.md'] = '# Source identity requires reconciliation\n\nExecutable migration files were withheld. Back up the plan and reconcile ambiguous source identities before generating again. Replace intake only after reviewing which existing edits will be lost.\n\n' + identityBlockers.map(f => '- ' + f.message).join('\n') + '\n';
-  const findings=[...new Map([...identityBlockers,...decision.findings,...Object.values(decision.items).flatMap(item=>item.findings),...design.findings,...waves.findings,...parts.flatMap(part=>part.findings)].map(f=>[JSON.stringify(f),f])).values()];
+  if(wizardBlockers.length)out['WIZARD-DECLARATIONS-BLOCKED.md']='# Wizard declarations require reconciliation\n\nExecutable files were withheld. The original declarations remain in the saved plan and report; they were not replaced by commercial/default assumptions.\n\n'+wizardBlockers.map(f=>'- '+f.message).join('\n')+'\n';
+  const findings=[...new Map([...identityBlockers,...wizardFindings,...decision.findings,...Object.values(decision.items).flatMap(item=>item.findings),...design.findings,...waves.findings,...parts.flatMap(part=>part.findings)].map(f=>[JSON.stringify(f),f])).values()];
   if(want.has('reports')){
     const code=Object.keys(out).filter(path=>/\.(?:tf|tfvars|yml|yaml|ps1|py|sh|sql|json)$/.test(path)&&!path.startsWith('plan/')).sort();
     const procedures=Object.keys(out).filter(path=>/\.md$/.test(path)&&/^(?:migration|governance|apps|terraform|ansible)\//.test(path)).sort();
     const cell=(value        )=>String(value??'—').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
     const table=(headers         ,rows            )=>[headers.join(' | '),headers.map(()=>'---').join(' | '),...rows.map(row=>row.map(cell).join(' | '))].join('\n');
     const link=(path       )=>`[${path}](../${encodeURI(path)})`;
+    const wizard=wizardHandoffReceipt(plan);
+    const wizardSection=wizard?['## Original wizard intent','',table(['Selection','Declaration'],[['Initiative name',wizard.name],['Description',wizard.description],['Source',wizard.source],['Target',wizard.target],['Offering',wizard.offering],['Region',wizard.region]]),'','### Retained wizard answers','',table(['Field','Declared answer'],Object.entries(wizard.answers&&typeof wizard.answers==='object'?wizard.answers:{}).map(([key,value])=>[key,Array.isArray(value)?value.join(', '):value])),'','These are retained user declarations, not independently verified authorization or control evidence. The current target design and generation findings below remain authoritative.','']:[];
     const report=[
       `# Migration project plan: ${plan.name}`,'',`Plan saved: ${plan.savedAt}. Destination platforms: ${decision.platforms.join(', ')||'not selected'}.`,'',
       `Generated package; deployment and migration have not run. ${findings.filter(f=>f.severity==='error').length} generation error(s), ${findings.filter(f=>f.severity==='warning').length} warning(s).`,'',
+      ...wizardSection,
       '## Workload migration decisions','',
       table(['Item ID','Item','Kind','Source','Destination','Method','Disposition','Wave'],[...plan.workloads.map(w=>({...w,kind:'workload'})),...plan.databases.map(d=>({...d,kind:'database'}))].map(item=>{
         const choice=decision.items[item.id];const wave=views.find(w=>w.items.some(i=>i.id===item.id));

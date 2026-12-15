@@ -1,0 +1,30 @@
+import{test}from'node:test';import assert from'node:assert/strict';import{resourceBlueprint}from'../terraform/schema-blueprints.ts';import{defaultValues}from'../kit/blueprint.ts';import{awsCloudFormationBuild}from'./aws-cloudformation-builds.ts';import{dlmIntervalUnits}from'../terraform/aws-dlm-expert.ts';
+const raw=resourceBlueprint('aws_dlm_lifecycle_policy','res');
+const build=(values:Record<string,string|boolean>)=>raw.build({...defaultValues(raw),...values},'reviewed');
+const role='arn:aws:iam::123456789012:role/ReviewedDlm';
+export const DLM_EXPERT_POLICY={PolicyType:'EBS_SNAPSHOT_MANAGEMENT',ResourceTypes:['VOLUME'],TargetTags:[{Key:'Reviewed',Value:'true'}],Schedules:[{Name:'Daily',CreateRule:{Interval:24,IntervalUnit:'HOURS',Times:['03:00']},RetainRule:{Count:7},CopyTags:false}]};
+test('DLM raw choices distinguish creation from retention and make activation intent explicit',()=>{
+ assert.equal(raw.inputs.find(i=>i.id==='r.state')?.default,'DISABLED');
+ assert.deepEqual(raw.inputs.find(i=>i.id==='r.policy_details.policy_type')?.options?.map(o=>o.value),['EBS_SNAPSHOT_MANAGEMENT','IMAGE_MANAGEMENT','EVENT_BASED_POLICY']);
+ assert.deepEqual(dlmIntervalUnits('policy_details.schedule.create_rule.interval_unit'),['HOURS']);
+ assert.deepEqual(dlmIntervalUnits('policy_details.schedule.retain_rule.interval_unit'),['DAYS','WEEKS','MONTHS','YEARS']);
+ assert.deepEqual(dlmIntervalUnits('policy_details.schedule.fast_restore_rule.interval_unit'),['HOURS','DAYS','WEEKS','MONTHS','YEARS']);
+ for(const state of ['ENABLED','','var.reviewed_state'])assert.deepEqual(build({'r.state':state}).files,{});
+ assert.deepEqual(build({'r.state':'ENABLED',dlm_effects_reviewed:'true'}).findings,[]);
+ assert.deepEqual(build({'r.state':'DISABLED','r.policy_details.extend_deletion':'true'}).files,{});
+ const wrong=build({'b.policy_details.schedule':true,'r.policy_details.schedule.retain_rule.interval':'7','r.policy_details.schedule.retain_rule.interval_unit':'HOURS'});assert.deepEqual(wrong.files,{});
+ const age=build({'b.policy_details.schedule':true,'r.policy_details.schedule.retain_rule.interval':'7','r.policy_details.schedule.retain_rule.interval_unit':'DAYS'});assert.deepEqual(age.findings,[]);assert.match(age.files['RESOURCE-REVIEW.md']!,/permanently delete/);
+ assert.deepEqual(build({'b.policy_details.schedule':true,'r.policy_details.schedule.retain_rule.count':'0'}).files,{});
+ assert.deepEqual(build({'b.policy_details.schedule':true,'b.policy_details.schedule.archive_rule':true,'r.policy_details.schedule.retain_rule.count':'0'}).files,{});
+ const cron=build({'b.policy_details.schedule':true,'r.policy_details.schedule.create_rule.cron_expression':'cron(0 3 1 * ? *)'});assert.match(cron.files['main.tf']!,/cron_expression\s*=\s*"cron\(0 3 1 \* \? \*\)"/);
+ const ref=build({'b.policy_details.schedule':true,'r.policy_details.schedule.create_rule.cron_expression':'var.reviewed_cron'});assert.match(ref.files['main.tf']!,/cron_expression\s*=\s*var.reviewed_cron/);
+});
+test('DLM native offers disabled staging, desired states and strict JSON without dropping policy branches',async()=>{
+ const b=awsCloudFormationBuild('AWS::DLM::LifecyclePolicy')!;await b.load?.();const values={...defaultValues(b),Description:'Reviewed custom policy',ExecutionRoleArn:role,PolicyDetails:JSON.stringify(DLM_EXPERT_POLICY)};
+ assert.equal(b.inputs.find(i=>i.id==='State')?.default,'DISABLED');
+ const result=b.build(values,'reviewed');assert.deepEqual(result.findings,[]);assert.equal(JSON.parse(result.files['template.json']!).Resources.Service.Properties.State,'DISABLED');assert.match(result.files['RESOURCE-REVIEW.md']!,/disabling a policy is not a universal stop/);
+ assert.deepEqual(b.build({...values,State:'ENABLED'},'reviewed').files,{});assert.deepEqual(b.build({...values,State:'ERROR',dlm_effects_reviewed:'true'},'reviewed').files,{});
+ assert.deepEqual(b.build({...values,State:'ENABLED',dlm_effects_reviewed:'true'},'reviewed').findings,[]);
+ assert.deepEqual(b.build({...values,PolicyDetails:'{"PolicyType":"IMAGE_MANAGEMENT","PolicyType":"EVENT_BASED_POLICY"}'},'reviewed').files,{});
+ const wrong=structuredClone(DLM_EXPERT_POLICY) as Record<string,unknown>;wrong.Schedules=[{Name:'Wrong',CreateRule:{Interval:24,IntervalUnit:'DAYS',Times:['03:00']},RetainRule:{Count:7}}];assert.deepEqual(b.build({...values,PolicyDetails:JSON.stringify(wrong)},'reviewed').files,{});
+});

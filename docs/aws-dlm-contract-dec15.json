@@ -1,0 +1,62 @@
+{
+  "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "date": "2026-12-15",
+  "service": "amazon-data-lifecycle-manager",
+  "surface": {
+    "terraform": [
+      "aws_service_dlm_volume_snapshots",
+      "res_aws_dlm_lifecycle_policy"
+    ],
+    "ansible": [],
+    "native": [
+      "AWS::DLM::LifecyclePolicy"
+    ]
+  },
+  "retainGuidedVariant": "disabled-volume-schedule-config-scope-guards",
+  "newVariants": [
+    {
+      "id": "expert-policy-family-state-duration-archive-provider-resource",
+      "evidence": {
+        "requirements": "Primary DLM CreateLifecyclePolicy/PolicyDetails/CreateRule/RetainRule/FastRestoreRule/RetentionArchiveTier and CloudFormation docs checked December15. Entire current offered service surface is two Terraform builders and one native resource. Field-specific units distinguish hourly creation, age retention/deprecation and fast restore; API-only policy classes without schema fields are not invented.",
+        "implementation": "New aws-dlm-expert.ts and aws-dlm-native.ts preserve all exposed custom/default/AMI/event/archive/copy/share/restore policy fields and references, add explicit DISABLED displayed defaults, desired-state choices, activation/deletion intent, corrected rule controls and RESOURCE-REVIEW.md. Exact DLM cron serialization uses resource-bound Emitted context and quotes only this literal API cron field; var/function references remain expressions. Native wrapper preserves lazy schema loading.",
+        "input-validation": "Eight scoped DLM/raw/monitoring checks passed, followed by focused DLM cron/reference/activation/strictJSON tests. ENABLED/unset/reference state or ExtendDeletion requires explicit effects intent. Wrong rule units, desired ERROR, count/age or cron/hour conflicts and unsupported raw zero retention block export. Provider6.74 actual rejection of count0 is retained as expected negative evidence; native legal archive0 remains a separate locally serialized path.",
+        "code-export": ".work/tmp/dlm-expert-browser-veVbnR/report.json: two actual final compiled1111 GUI ZIPs, source-exact raw resource/procedure and all native files. Original36 guided GUI ZIPs match every current builder file and placement in QJyNIf/report.json; only shared implementation file-index addition differs.",
+        "provider-validation": "Exact GUI raw ZIP validates against cached AWS6.74 with zero diagnostics; exact GUI native template passes cfn-lint1.61. Additional EuhI6H report validates four distinct new raw modules and four native templates covering reviewed ENABLED AMI, default VOLUME, event copy and archive. Only changed archive module was retried; unchanged successful .tf/template bytes were compared before retaining results from that same bounded job. No guided matrices repeated and no cross-module validation-result substitution.",
+        "browser-flow": "Actual normal service/resource selection, configuration, generate and download for raw Terraform and native DLM. Both show DISABLED initially. ENABLED blocks without effects acknowledgment and generates after the explicit intent selection. Native schema lazy loading verified by real State/property controls. Zero browser errors or external requests.",
+        "procedures": "RESOURCE-REVIEW.md covers enabled/default/reference state, ExtendDeletion continuing deletion, tag/default target expansion, schedule and policy-family dependencies, legal archive rules and raw provider zero limitation, role/KMS/PassRole, recipient/Region/Outpost/LocalZone approval, snapshot/AMI crash consistency, fast restore/archive charges, protected artifacts, reviewed plans/change sets and independent application restoration. Policy deletion is not backup recovery.",
+        "cost-inputs": "Use actual incremental changed blocks, retained standard/archive snapshots, AMIs, cross-region copies/transfer, KMS, fast restore AZ/time and retrieval usage/rates. No full-capacity-times-snapshot-count formula, flat bill, automatic savings or zero-cost disabled-policy claim.",
+        "data-boundary": "Synthetic local export/provider/lint only. No snapshot, AMI, volume, key, copy/share, deletion, restore, guest change or AWS operation executed. Intent selections do not grant permissions or establish civilian/DoD/State classification, receiving/transfer/retention, product/architecture approval, FIPS/CMVP or ATO evidence."
+      }
+    },
+    {
+      "id": "native-policy-family-state-json-retention-template",
+      "evidence": {
+        "requirements": "Primary DLM CreateLifecyclePolicy/PolicyDetails/CreateRule/RetainRule/FastRestoreRule/RetentionArchiveTier and CloudFormation docs checked December15. Entire current offered service surface is two Terraform builders and one native resource. Field-specific units distinguish hourly creation, age retention/deprecation and fast restore; API-only policy classes without schema fields are not invented.",
+        "implementation": "New aws-dlm-expert.ts and aws-dlm-native.ts preserve all exposed custom/default/AMI/event/archive/copy/share/restore policy fields and references, add explicit DISABLED displayed defaults, desired-state choices, activation/deletion intent, corrected rule controls and RESOURCE-REVIEW.md. Exact DLM cron serialization uses resource-bound Emitted context and quotes only this literal API cron field; var/function references remain expressions. Native wrapper preserves lazy schema loading.",
+        "input-validation": "Eight scoped DLM/raw/monitoring checks passed, followed by focused DLM cron/reference/activation/strictJSON tests. ENABLED/unset/reference state or ExtendDeletion requires explicit effects intent. Wrong rule units, desired ERROR, count/age or cron/hour conflicts and unsupported raw zero retention block export. Provider6.74 actual rejection of count0 is retained as expected negative evidence; native legal archive0 remains a separate locally serialized path.",
+        "code-export": ".work/tmp/dlm-expert-browser-veVbnR/report.json: two actual final compiled1111 GUI ZIPs, source-exact raw resource/procedure and all native files. Original36 guided GUI ZIPs match every current builder file and placement in QJyNIf/report.json; only shared implementation file-index addition differs.",
+        "provider-validation": "Exact GUI raw ZIP validates against cached AWS6.74 with zero diagnostics; exact GUI native template passes cfn-lint1.61. Additional EuhI6H report validates four distinct new raw modules and four native templates covering reviewed ENABLED AMI, default VOLUME, event copy and archive. Only changed archive module was retried; unchanged successful .tf/template bytes were compared before retaining results from that same bounded job. No guided matrices repeated and no cross-module validation-result substitution.",
+        "browser-flow": "Actual normal service/resource selection, configuration, generate and download for raw Terraform and native DLM. Both show DISABLED initially. ENABLED blocks without effects acknowledgment and generates after the explicit intent selection. Native schema lazy loading verified by real State/property controls. Zero browser errors or external requests.",
+        "procedures": "RESOURCE-REVIEW.md covers enabled/default/reference state, ExtendDeletion continuing deletion, tag/default target expansion, schedule and policy-family dependencies, legal archive rules and raw provider zero limitation, role/KMS/PassRole, recipient/Region/Outpost/LocalZone approval, snapshot/AMI crash consistency, fast restore/archive charges, protected artifacts, reviewed plans/change sets and independent application restoration. Policy deletion is not backup recovery.",
+        "cost-inputs": "Use actual incremental changed blocks, retained standard/archive snapshots, AMIs, cross-region copies/transfer, KMS, fast restore AZ/time and retrieval usage/rates. No full-capacity-times-snapshot-count formula, flat bill, automatic savings or zero-cost disabled-policy claim.",
+        "data-boundary": "Synthetic local export/provider/lint only. No snapshot, AMI, volume, key, copy/share, deletion, restore, guest change or AWS operation executed. Intent selections do not grant permissions or establish civilian/DoD/State classification, receiving/transfer/retention, product/architecture approval, FIPS/CMVP or ATO evidence."
+      }
+    }
+  ],
+  "contract": "Complete currently offered local form/package generation: existing bounded guided encrypted-volume disabled staging plus expert provider/native custom snapshots, AMIs, events, default policies and their exposed nested scheduling/retention/copy/share/archive/fast-restore configuration. Arbitrary references and full operational policy compatibility remain owner/provider/change-set review, not a combinatorial local assurance claim.",
+  "proof": {
+    "guided": ".work/tmp/dlm-expert-contracts-QJyNIf/report.json",
+    "actualGUI": ".work/tmp/dlm-expert-browser-veVbnR/report.json",
+    "newBranches": ".work/tmp/dlm-expert-variants-EuhI6H/report.json",
+    "expectedProviderNegative": ".work/tmp/dlm-expert-variants-EuhI6H/archive-zero-standard-tier/validate.json"
+  },
+  "limitations": [
+    "Raw Terraform6.74 requires positive standard-tier retention; API zero-with-archive is rejected explicitly in that lane. Native archive0 passes local schema/lint but is not live serialization/backup evidence.",
+    "Actual schedule legality, existing target eligibility, IAM/KMS permissions, application consistency, cross-account/region policy and pricing require the real owner environment.",
+    "No snapshot lineage/freshness/restore integrity, production enablement, permanent retention deletion approval or recovery readiness follows from local export.",
+    "Other raw AWS scheduler cron/rate/at string-vs-HCL misclassification remains a concrete next engine backlog item; only the exact DLM cron field is corrected here."
+  ],
+  "reviewRecordsChanged": true,
+  "scopeRemoved": false,
+  "liveOperations": false
+}

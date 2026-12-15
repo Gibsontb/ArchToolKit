@@ -92,6 +92,28 @@ ATK_HOME="$(cd "$(dirname "$\{BASH_SOURCE[0]}")/.." && pwd)"
 ATK_ROOT="$\{ATK_ROOT:-$(cd "$ATK_HOME/../.." && pwd)}"
 ATK_STATUS="$\{ATK_STATUS_DIR:-$ATK_ROOT/status}"
 ATK_MANIFEST="$\{ATK_MANIFEST:-$ATK_HOME/manifest/items.tsv}"
+if [[ -z "$\{ANSIBLE_CONFIG:-}" && -f "$ATK_ROOT/ansible/ansible.cfg" ]]; then export ANSIBLE_CONFIG="$ATK_ROOT/ansible/ansible.cfg"; fi
+
+# One caller-owned fresh snapshot; do not rediscover an estate for every item.
+atk_inventory_snapshot() {
+  atk_need ansible-inventory python3
+  local raw
+  atk_tmpfile raw
+  ansible-inventory -i "$1" --playbook-dir "$ATK_ROOT/ansible" --list > "$raw" || return 3
+  # An executable inventory script replays this exact bounded snapshot to Ansible.
+  printf '#!/usr/bin/env bash\ncat %q\n' "$raw" > "$2"
+  chmod 700 "$2"
+  cp "$raw" "$2.json"
+  ATK_TMPFILES+=("$2.json")
+}
+atk_inventory_limit() {
+  python3 "$ATK_HOME/lib/resolve-host.py" --snapshot "$1.json" --manifest "$ATK_HOME/manifest/items.json" --selector "$2"
+}
+atk_host_selector() {
+  local token
+  token="$(printf '%s' "$\{ATK_RESOURCE[$1]}" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9_]/_/g')"
+  case "$2" in source) printf 'src_%s' "$token" ;; test) printf 'aws_test_%s' "$token" ;; target) printf 'aws_target_%s' "$token" ;; *) return 3 ;; esac
+}
 
 ATK_PLAN_ID=""
 ATK_PLAN8=""

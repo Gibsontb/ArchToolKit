@@ -1,0 +1,178 @@
+{
+  "kind": "archtoolkit.aws-nosql-shared-pattern-offered-contract-proof",
+  "version": 1,
+  "date": "2026-12-15",
+  "catalogEntry": "amazon-keyspaces-for-apache-cassandra",
+  "blueprint": "aws_app_nosql",
+  "meaning": "Both branches of the existing shared composite pattern qualified locally; DocumentDB is not Keyspaces and these are not whole database products or data migrations",
+  "exposedInputs": [
+    {
+      "id": "app",
+      "control": "text",
+      "default": "shop"
+    },
+    {
+      "id": "component",
+      "control": "text",
+      "default": ""
+    },
+    {
+      "id": "criticality",
+      "control": "select",
+      "default": "tier2",
+      "choices": [
+        "tier0",
+        "tier1",
+        "tier2",
+        "tier3"
+      ]
+    },
+    {
+      "id": "owner",
+      "control": "text",
+      "default": ""
+    },
+    {
+      "id": "cost_centre",
+      "control": "text",
+      "default": ""
+    },
+    {
+      "id": "network",
+      "control": "text",
+      "default": "prod"
+    },
+    {
+      "id": "engine",
+      "control": "select",
+      "default": "mongodb",
+      "preserveControl": true,
+      "choices": [
+        "mongodb",
+        "cassandra"
+      ]
+    },
+    {
+      "id": "keyspaces",
+      "control": "text",
+      "default": "shop"
+    },
+    {
+      "id": "instance_class",
+      "control": "combo",
+      "default": "db.r7g.large",
+      "choices": [
+        "db.r7g.large",
+        "db.r7g.xlarge",
+        "db.r6g.large",
+        "db.t4g.medium"
+      ]
+    },
+    {
+      "id": "landing_zone_source",
+      "control": "combo",
+      "default": "variables",
+      "choices": [
+        "stack",
+        "variables"
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "src/terraform/blueprints/patterns/data-services.ts": "2086f4542975b46a9e53f0aa28b4ea496f4e2ea8d7f4e6434beace02eb698ed0",
+    "src/terraform/blueprints/patterns/aws-nosql-pattern-guide.ts": "09ec37cc71ba56e1920a23715ac4dd4a27c1a58c7d1d23823dca3adf816abf83",
+    "src/terraform/blueprints/patterns/aws-nosql-pattern.test.ts": "3eacce384129dfdc09ea8ec672f8aba23bacafa3150ff08557ce1c30532b3e42",
+    "src/testing/aws-nosql-pattern-fixtures.ts": "0e346a30d475437d405f79961b0a2a6493945f512960a20a8c41c4fd9e43596a",
+    "src/testing/aws-nosql-pattern-baseline.ts": "d25136ca2d8e336e72dbdd4560baf52eb6bd131f5c6627c1ceb367a61af58e2d"
+  },
+  "changes": [
+    "AWS engine selection remains exactly MongoDB/DocumentDB or Cassandra/Keyspaces after generic suggestion enrichment",
+    "Invalid saved engine rejects without artifact instead of falling through to DocumentDB",
+    "AWS-only branch-specific RESOURCE-REVIEW.md; valid existing Terraform bytes unchanged and Azure scope untouched"
+  ],
+  "focusedTests": {
+    "file": "src/terraform/blueprints/patterns/aws-nosql-pattern.test.ts",
+    "tests": 5,
+    "passed": 5
+  },
+  "preGuideHclPreservation": [
+    {
+      "engine": "mongodb",
+      "beforeSha256": "906ffdc1744d59fb7c60102e359aa3bf0d83bcbf2217020fdcad9b46d7011099",
+      "currentSha256": "906ffdc1744d59fb7c60102e359aa3bf0d83bcbf2217020fdcad9b46d7011099",
+      "exact": true
+    },
+    {
+      "engine": "cassandra",
+      "beforeSha256": "af5376771bc7a25e1969cb4ef654674c20c47e6469cfd639621d55b3edcb62e0",
+      "currentSha256": "af5376771bc7a25e1969cb4ef654674c20c47e6469cfd639621d55b3edcb62e0",
+      "exact": true
+    }
+  ],
+  "actualGuiReport": ".work/tmp/aws-nosql-pattern-browser-AJZFsl/report.json",
+  "actualGuiPackages": [
+    {
+      "resource": "aws_app_nosql",
+      "engine": "mongodb",
+      "values": {
+        "app": "reviewed-nosql",
+        "component": "database",
+        "criticality": "tier1",
+        "owner": "ApplicationOwner",
+        "cost_centre": "Synthetic",
+        "network": "prod",
+        "engine": "mongodb",
+        "keyspaces": "shop ledger",
+        "instance_class": "db.r7g.large",
+        "landing_zone_source": "variables"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-nosql-pattern-browser-AJZFsl\\mongodb.zip",
+      "sha256": "852682bfca15afa9f086b907c72dcea50bdfe3e191a4a0fd3393a08eb4eeb91d",
+      "allSourceRootFilesExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "resource": "aws_app_nosql",
+      "engine": "cassandra",
+      "values": {
+        "app": "reviewed-nosql",
+        "component": "database",
+        "criticality": "tier1",
+        "owner": "ApplicationOwner",
+        "cost_centre": "Synthetic",
+        "network": "prod",
+        "engine": "cassandra",
+        "keyspaces": "shop ledger",
+        "instance_class": "db.r7g.large",
+        "landing_zone_source": "variables"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-nosql-pattern-browser-AJZFsl\\cassandra.zip",
+      "sha256": "d7a56196c75bd0f349a07cae068b4a6b67f811c2743b74119a92c695e4f16949",
+      "allSourceRootFilesExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "limits": [
+    "Current two GUI baselines use tier1, existing supplied db-tier landing-zone outputs and shared-variable mode; not a criticality/class/region/landing-zone combination matrix.",
+    "DocumentDB cluster5.0 plus subnetgroup and3instances, managed-secret ARN output, encryptedstorage,7daybackup/deletion/finalsnapshot flags; actual credentials, rotation clients, KMS, audit parameters, backups/restore and application migration remain owner checks.",
+    "Keyspaces branch creates two keyspaces and a regional TLS endpoint only: no tables, table-level backup/throughput/IAM/privateendpoint/CDC/data transfer. Separate dedicated workflows do not automatically qualify this shared pattern.",
+    "Provider depends on supplied landing-zone region/account/resources; service header alone does not bind runtime caller or prove topology/effective permissions.",
+    "No historical sharedpatternGUI/provider evidence was claimed as reused; only exact pre-guide current HCL preservation is reused. Existing CDC/SDK matrices were not replayed.",
+    "Actual civilian/DoD/State classification, receiving-boundary/APL/ATO/FIPS/CMVP, retention, compatibility, capacity, live deployment, application correctness and cost acceptance remain separate."
+  ],
+  "registryDownloads": false,
+  "planOrApply": false,
+  "awsCalls": 0,
+  "catalogRemovedOrRenamed": false,
+  "sharedReviewRecordsEdited": false
+}

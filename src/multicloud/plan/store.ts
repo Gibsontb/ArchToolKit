@@ -22,6 +22,7 @@
  */
 
 import { open, run } from '../../kit/idb.ts';
+import {parseRdmLedger} from '../../vmware/aws-rdm-ledger.ts';
 import type {Finding} from '../../core/findings.ts';
 import { openEnvelope, stripSecrets, SETTINGS_KINDS, type SettingsEnvelope } from '../../kit/settings-file.ts';
 import { isRecord, type Json } from '../../editor/doc.ts';
@@ -413,6 +414,8 @@ export function planFromEnvelope(value: Json): { ok: Plan } | { error: string } 
     skills: isRecord(r.skills) ? (r.skills as unknown as Requirements['skills']) : defaults.skills,
   };
   const w = rec(v.waveSettings);
+  let sharedStorage:Plan['sharedStorage'];
+  if(v.sharedStorage!==undefined){try{sharedStorage=parseRdmLedger(v.sharedStorage);}catch(cause){return{error:'Invalid shared-storage ledger: '+(cause instanceof Error?cause.message:String(cause))};}}
   const mode: PlanMode = (PLAN_MODE_VALUES as readonly string[]).includes(v.mode as string) ? (v.mode as PlanMode) : 'migrate';
 
   const plan: Plan = {
@@ -439,7 +442,9 @@ export function planFromEnvelope(value: Json): { ok: Plan } | { error: string } 
     ...(isRecord(v.governance) ? { governance: governanceFrom(v.governance) } : {}),
     ...(isRecord(v.dcExit) ? { dcExit: dcExitFrom(v.dcExit) } : {}),
     ...(isRecord(v.networks) ? { networks: networksFrom(v.networks) } : {}),
+    ...(sharedStorage?{sharedStorage}:{}),
   };
+  if(plan.sharedStorage&&plan.sharedStorage.planId!==plan.id)return{error:'Shared-storage ledger belongs to another plan.'};
   return { ok: plan };
 }
 

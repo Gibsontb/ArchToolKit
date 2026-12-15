@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "service": "amazon-data-firehose",
+  "scope": "December15 finite offered contract: existing qualified guided Direct/Kinesis→ExtendedS3 lane plus expert raw DeliveryStream schema/package generation. Exact catalog contains only these two Terraform builders. Nine destination baselines, all18 displayed destination/backup pairs and actual changed GUI package are qualified; source/config/secret guards are covered. Arbitrary references, nested processor options and operational source/destination compatibility require provider plan and owner review rather than a combinatorial local test claim. No producer, external destination, IAM/KMS provisioning or live event delivery is asserted for the raw form.",
+  "rawVariant": {
+    "id": "expert-nine-destination-source-and-backup-mode-resource-contract",
+    "evidence": {
+      "requirements": "Actual AWS6.74 resource schema expert form exposes nine nondeprecated destinations; single matching destination configuration and mutually exclusive Kinesis/MSK source selection. Per-destination backup choices corrected against provider docs.",
+      "implementation": "src/terraform/schema-blueprints.ts; src/terraform/aws-raw-contracts.ts. Destination/backup options, matching configuration, mixed-source rejection and secret-reference guards; RESOURCE-REVIEW.md defines expert dependencies and procedures.",
+      "input-validation": "src/terraform/aws-raw-contracts.test.ts focused matching/source/mode/secret tests; typed TS secret-only assertion fixed and four checks pass. Actual browser checks nine destination/backup option sets.",
+      "code-export": ".work/tmp/raw-firehose-fsx-browser-JAI8L0/report.json actual corrected-backup ExtendedS3 ZIP SHA256 c86625eb890a061c9ddcbc5ef0f890ee08baf9b0afd5396a8b80ae36f105fbd6. Earlier PBHmvB actual basic export retained; every configured code artifact is generated from real form state.",
+      "provider-validation": ".work/tmp/raw-firehose-fsx-browser-JAI8L0/report.json exact corrected GUI ZIP AWS6.74 init/validate zero diagnostics. raw-firehose-fsx-x9el95/report.json nine initial destination modules; raw-firehose-fsx-TfcTcK/report.json eighteen destination/backup-mode configurations validate. No repeated guided matrix or live operations.",
+      "browser-flow": "Actual raw selector/configure/generate/download and corrected backup option checks through normal add-service page, zero page errors; tools/check-raw-firehose-fsx-browser.mjs (worker driver).",
+      "procedures": "Generated RESOURCE-REVIEW.md covers IAM/KMS/source/destination ownership, vendor authentication, error/backup buffering/monitoring, reviewed provider plan, bounded canary after authorization and rollback limits. Kinesis/MSK can consume existing records after apply; export performs none.",
+      "cost-inputs": "Raw resource retains destination, source, buffering, backup, processing and throughput settings. Obtain current regional ingestion/destination/storage/network/transform rates; no static zero/flat bill or guaranteed savings. Existing guided cost evidence retained.",
+      "data-boundary": "Synthetic local exports/offline provider checks only; no records, API writes or deployments. Declared-sensitive fields require variable references; Splunk HEC variable explicitly sensitive. Approved classification/transfer/retention/secret/state review remains required; no federal approval is inferred."
+    }
+  },
+  "liveOperations": false
+}

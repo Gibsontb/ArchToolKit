@@ -7,6 +7,7 @@ export interface EstateReportCurrency {
   ready(): boolean;
   format(usd: number): string;
   csv(usd: number): string;
+  snapshot?():{readonly code:string;readonly unitsPerUsd:string|null};
 }
 
 const storageKey = 'archtoolkit.estate-cost.currency.v1';
@@ -53,5 +54,6 @@ export function estateReportCurrency(onChange: () => void) {
     ready: () => rate() !== null,
     format: (usd: number) => { const fx = rate(); return fx === null ? '—' : formatter.format(usd * fx); },
     csv: (usd: number) => { const fx = rate(); return fx === null ? '' : (usd * fx).toFixed(formatter.resolvedOptions().maximumFractionDigits); },
+    snapshot:()=>({code:choice.value,unitsPerUsd:rate()===null?null:choice.value==='USD'?'1':rateInput.value}),
   };
 }

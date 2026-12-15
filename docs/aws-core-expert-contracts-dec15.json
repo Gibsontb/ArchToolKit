@@ -1,0 +1,100 @@
+{
+  "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "date": "2026-12-15",
+  "services": [
+    {
+      "id": "aws-account-management",
+      "retainGuided": "current-account-opt-in-regions",
+      "expertTerraform": [
+        "aws_account_alternate_contact",
+        "aws_account_primary_contact",
+        "aws_account_region"
+      ],
+      "native": []
+    },
+    {
+      "id": "amazon-cognito-identity",
+      "retainGuided": "shared-prefix-strict-config-regional-guards",
+      "expertTerraform": [
+        "aws_cognito_identity_pool",
+        "aws_cognito_identity_pool_provider_principal_tag",
+        "aws_cognito_identity_pool_roles_attachment"
+      ],
+      "native": []
+    },
+    {
+      "id": "amazon-cloudwatch-network-monitor",
+      "retainGuided": "approved-private-tcp-icmp-packet-range-route-scope",
+      "expertTerraform": [
+        "aws_networkmonitor_monitor",
+        "aws_networkmonitor_probe"
+      ],
+      "native": [
+        "AWS::NetworkMonitor::Monitor"
+      ]
+    },
+    {
+      "id": "amazon-eventbridge-scheduler",
+      "retainGuided": "published-lambda-five-schedule-types-six-regions-input-guards",
+      "expertTerraform": [
+        "aws_scheduler_schedule",
+        "aws_scheduler_schedule_group"
+      ],
+      "native": [
+        "AWS::Scheduler::Schedule",
+        "AWS::Scheduler::ScheduleGroup"
+      ]
+    },
+    {
+      "id": "aws-arc-zonal-shift",
+      "retainGuided": "existing-manual-alb-nlb-temporary-zonal-shift-four-us-regions-twelve-durations",
+      "expertTerraform": [
+        "aws_arczonalshift_autoshift_observer_notification_status",
+        "aws_arczonalshift_zonal_autoshift_configuration"
+      ],
+      "native": [
+        "AWS::ARCZonalShift::AutoshiftObserverNotificationStatus",
+        "AWS::ARCZonalShift::ZonalAutoshiftConfiguration"
+      ]
+    }
+  ],
+  "contract": "Preserve all current expert provider/native fields and references. Bounded baseline packages plus exact field-specific correction tests qualify local serialization/schema compatibility and operational procedures, not arbitrary nested semantic combinations, effective IAM, service acceptance or live behavior. Owner/provider-reviewed plan/change set remains required.",
+  "source": [
+    "src/terraform/aws-core-expert-contracts.ts",
+    "src/cloud/aws-core-expert-native.ts",
+    "src/terraform/aws-raw-contracts.ts",
+    "src/cloud/aws-cloudformation-builds.ts"
+  ],
+  "controls": [
+    "Resource-bound Scheduler strategy enum random/spread/binpack, constraints unchanged",
+    "NetworkMonitor real address text input",
+    "Pipes Kinesis-only AT_TIMESTAMP suggestion, follow-on dependency validation owned separately",
+    "Primary contact postal state_or_region remains text through generic choice enrichment; actual AWS Region controls unchanged",
+    "Active account Region changes, probes, default/active schedules and autoshift/practice configurations require explicit effects intent",
+    "No irrelevant native acknowledgment on groups or observer status; lazy loading remains intact"
+  ],
+  "guides": "Each expert package has RESOURCE-REVIEW.md with exact operational effects, dependency/role prerequisites, cost drivers, protected-artifact and classification/receiving/retention limits, independent verification and recovery. Native ARC status properties only allow ENABLED, unlike broader APIs; disabled autoshift does not prevent configured practice runs.",
+  "guidedEvidence": ".work/tmp/core-expert-guided-reuse-UYvcmA/report.json:103 exact retained guided ZIPs/current builder files; shared IMPLEMENTATION index-only delta. No guided matrices rerun.",
+  "nativeEvidence": ".work/tmp/core-expert-browser-gokkaL/report.json:5 actual GUI ZIPs exact current files; cfn-lint1.61 clean; no network/AWS action.",
+  "rawEvidence": ".work/tmp/core-expert-browser-Xpi7Qe/report.json:12 final actual GUI ZIPs source-exact; all12 actual cached Terraform1.17.2/AWS6.74 validations valid with zero diagnostics. No cross-module or prior-fixture validation result substituted.",
+  "tests": "6 targeted core intent/native scope/dropdown/postal serialization checks pass",
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/scheduler/latest/APIReference/API_PlacementStrategy.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/pipes-reference/API_PipeSourceKinesisStreamParameters.html",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/networkmonitor_probe",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-arczonalshift-autoshiftobservernotificationstatus.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-arczonalshift-zonalautoshiftconfiguration.html"
+  ],
+  "limits": [
+    "No live account/contact/IAM/federation/probe/schedule/autoshift operation",
+    "No full product feature claim beyond actual offered forms",
+    "No independent authorization, ATO, fit, recovery or savings guarantee",
+    "No frozen scope or shared review mutation"
+  ],
+  "authorizationGranted": false,
+  "finalSourceFixtureEvidence": ".work/tmp/core-expert-source-XdZmqQ/report.json:17 source-generated fixtures, corrected native region seed and provider resource_arn/outcome_alarms fields",
+  "actualBrowserScope": "Final raw12 Xpi7Qe plus reused unchanged native5 gokkaL; zero pageerrors/external requests. Earlier failed partial GUI attempts remain failures and are not acceptance evidence.",
+  "postalControlImplementation": "Exact aws_account_primary_contact r.state_or_region text/preserveControl flag bypasses later name-based choice inference; unrelated AWS cloud region suggestions retained.",
+  "reviewRecordsChanged": true,
+  "liveOperations": false
+}

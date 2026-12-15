@@ -43,7 +43,7 @@ import { MODULE_CATALOG_DATA, MODULES_FETCHED_AT } from './module-catalog-data.j
                            
                                                               
                              
-                                                                
+                                                                
                         
                                                            
                                
@@ -200,7 +200,7 @@ export function hclValue(value         , kind           )         {
                                                 
                                                          
                                               
-                                                                           
+                                                                           
                               
  
 

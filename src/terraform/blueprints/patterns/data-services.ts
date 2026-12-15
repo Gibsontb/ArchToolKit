@@ -30,6 +30,7 @@
  */
 
 import { error, info, type Finding } from '../../../core/findings.ts';
+import {awsNosqlPatternGuide} from './aws-nosql-pattern-guide.ts';
 import type { Blueprint, BlueprintInput, BlueprintValues } from '../../../kit/blueprint.ts';
 import { num as numberOf, str as valueOf } from '../../../kit/blueprint.ts';
 import type { HclBlock } from '../../hcl.ts';
@@ -327,7 +328,7 @@ function nosqlInputs(platform: NosqlCloud): BlueprintInput[] {
   return [
     ...appInputs(),
     NETWORK_INPUT,
-    { id: 'engine', label: 'Engine', control: 'select', default: 'mongodb', options: [{ value: 'mongodb', label: platform === 'aws' ? 'MongoDB (Amazon DocumentDB)' : 'MongoDB (Azure DocumentDB)' }, { value: 'cassandra', label: platform === 'aws' ? 'Cassandra (Amazon Keyspaces)' : 'Cassandra (Managed Instance)' }] },
+    { id: 'engine', label: 'Engine', control: 'select', default: 'mongodb', ...(platform==='aws'?{preserveControl:true}:{}), options: [{ value: 'mongodb', label: platform === 'aws' ? 'MongoDB (Amazon DocumentDB)' : 'MongoDB (Azure DocumentDB)' }, { value: 'cassandra', label: platform === 'aws' ? 'Cassandra (Amazon Keyspaces)' : 'Cassandra (Managed Instance)' }] },
     { id: 'keyspaces', label: 'Keyspaces / databases', control: 'text', default: 'shop', hint: 'Space-separated (Keyspaces creates each; the others are created by the migration).' },
     ...(platform === 'aws'
       ? [{ id: 'instance_class', label: 'DocumentDB instance class', control: 'combo' as const, default: 'db.r7g.large', options: ['db.r7g.large', 'db.r7g.xlarge', 'db.r6g.large', 'db.t4g.medium'].map((v) => ({ value: v, label: v })) }]
@@ -514,8 +515,9 @@ function nosql(platform: NosqlCloud): Blueprint {
     emits: platform === 'aws' ? ['aws_keyspaces_keyspace', 'aws_docdb_subnet_group', 'aws_docdb_cluster', 'aws_docdb_cluster_instance'] : ['azurerm_subnet', 'azurerm_cosmosdb_cassandra_cluster', 'azurerm_cosmosdb_cassandra_datacenter', 'azurerm_mongo_cluster', 'azurerm_private_endpoint'],
     build: (values: BlueprintValues) => {
       const findings: Finding[] = [];
+      if(platform==='aws'&&values.engine!==undefined&&values.engine!==''&&values.engine!=='mongodb'&&values.engine!=='cassandra')return{files:{},findings:[error('tf.app.nosql-engine','Choose the explicit MongoDB/DocumentDB or Cassandra/Keyspaces branch; an unsupported saved engine is not replaced with DocumentDB.',{path:'engine'})]};
       const blocks = platform === 'aws' ? awsNosql(values) : azureNosql(values, findings);
-      return { files: { 'main.tf': patternMainTf(blocks, `NoSQL: ${appOf(values).name}`) }, findings };
+      return { files: { 'main.tf': patternMainTf(blocks, `NoSQL: ${appOf(values).name}`),...(platform==='aws'?{'RESOURCE-REVIEW.md':awsNosqlPatternGuide(valueOf(values,'engine','mongodb')==='cassandra'?'cassandra':'mongodb')}:{}) }, findings };
     },
   };
 }

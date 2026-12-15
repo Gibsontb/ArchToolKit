@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "state": "FINITE_LOCAL_SOFTWARE_DELTAS",
+  "proofs": {
+    "rdm": ".work/tmp/rdm-ledger-browser-1jWUA7/report.json",
+    "region": ".work/tmp/raw-region-browser-ekuxBM/report.json",
+    "launcher": ".work/tmp/start-bat-real-node-uXxIwL/report.json",
+    "schedule": ".work/tmp/aws-schedule-literal-browser-HtIDwK/report.json"
+  },
+  "combinedRdmProjectSha256": "a6f8136ba38ec5f4c334eb8fbddd5c072faf473fd1cccbf4e65134d40e1fa049",
+  "limits": [
+    "No live AWS operations or full platform closure",
+    "Shared storage uses authoritative reported identity, not assumed global physical dedup",
+    "Phased TCO normal-entry browser qualification remains in progress",
+    "Launcher initial real verification downloaded Node installer before immediate cancellation; no completed upgrade observed"
+  ],
+  "liveOperations": false,
+  "additionalChanges": [
+    {
+      "source": "src/multicloud/plan/intake/wizard-handoff-policy.ts",
+      "behavior": "Explicit security declarations without a selected target now block all executable export entry points; reviewable plan/report remains.",
+      "evidence": "docs/aws-declaration-target-guard-dec15.json"
+    },
+    {
+      "source": "src/multicloud/plan/intake/wizard-current-region.test.ts",
+      "behavior": "Current missing, unknown or restricted AWS region and stale actual design cannot reuse a historical commercial receipt. Valid current commercial region edits remain usable.",
+      "status": "Focused production export checks pass; normal dropdown proof in progress."
+    }
+  ]
+}

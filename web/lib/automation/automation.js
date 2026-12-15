@@ -134,7 +134,7 @@ export const EFFECT_MEANING                                             = {
 /** Something that has to be true before it acts. */
                             
                         
-                                                    
+                                                    
                            
  
 

@@ -28,6 +28,7 @@ import type { ManifestItem } from '../manifest.ts';
 import type { PathContext, PathGenerator, ToolNeed } from '../registry.ts';
 import { csvText, jsonText, placementOf, sgKey, subnetKey, TF_OUTPUT_FN, type Placement } from './cloud-shared.ts';
 import {MGN_BINDING_RUNTIME} from './mgn-binding-runtime.ts';
+import {planTagValue} from '../../../../terraform/blueprints/migration/common.ts';
 
 const DIR = 'paths/aws-mgn';
 export const MGN_SCRIPT = `${DIR}/mgn.sh`;
@@ -37,6 +38,8 @@ export const MGN_NEEDS: readonly ToolNeed[] = Object.freeze([
   { kind: 'command', name: 'aws', min: '2', why: 'AWS Transform MGN and EC2 (aws mgn, aws ec2)', install: 'https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html' },
   { kind: 'command', name: 'terraform', min: '1.7', why: 'reading the replication outputs of the AWS stack' },
   { kind: 'command', name: 'ansible-playbook', why: 'installing the MGN replication agent' },
+  { kind: 'command', name: 'ansible-inventory', why: 'fresh exact host identity preflight' },
+  { kind: 'command', name: 'python3', why: 'bounded inventory identity validation' },
   { kind: 'command', name: 'sha256sum', why: 'naming launch template versions by their content' },
   { kind: 'ansible-collection', name: 'ansible.windows', why: 'the MGN agent on Windows sources' },
 ]);
@@ -260,7 +263,14 @@ mgn_template() {
 
 # The replication agent, installed by Ansible with 1-hour credentials from the agent-install role (in the environment, never as flags).
 mgn_install_agent() {
-  local id="$1" r="$2" role creds
+  local id="$1" r="$2" role creds snapshot limit inventory="$MGN_INVENTORY"
+  limit="$(atk_host_selector "$id" source)"
+  if (( ! ATK_DRY_RUN )); then
+    atk_tmpfile snapshot
+    atk_inventory_snapshot "$MGN_INVENTORY" "$snapshot" || atk_die 3 'source inventory discovery failed'
+    limit="$(atk_inventory_limit "$snapshot" "$limit")" || atk_die 3 'source inventory identity preflight failed'
+    inventory="$snapshot"
+  fi
   role="$\{MGN_AGENT_ROLE_ARN:-$(jq -r '.agent_role_arn // empty' <<< "$MGN_OUT")}"
   [[ -n "$role" ]] || atk_die 5 "no agent-install role: apply aws_mig_replication, or set MGN_AGENT_ROLE_ARN"
   creds="$(aws sts assume-role --role-arn "$role" --role-session-name "atk-$ATK_PLAN8-mgn" --duration-seconds 3600 --output json)"
@@ -271,7 +281,7 @@ mgn_install_agent() {
   _atk_redact_add "$ATK_MGN_SK"
   _atk_redact_add "$ATK_MGN_ST"
   export ATK_MGN_AK ATK_MGN_SK ATK_MGN_ST
-  atk_run ansible-playbook -i "$MGN_INVENTORY" "$ATK_HOME/ansible/mgn-agent.yml" --limit "$\{ATK_NAME[$id]}" \
+  atk_run ansible-playbook -i "$inventory" "$ATK_HOME/ansible/mgn-agent.yml" --limit "$limit" \
     -e "mgn_region=$r" -e "atk_item=$id" -e "atk_wave=$\{ATK_ITEM_WAVE[$id]}" -e "atk_plan=$ATK_PLAN8"
 }
 
@@ -384,10 +394,28 @@ mgn_wait_job() {
 
 # The launched instance of a source server, as event data: instanceId, targetIpv4, targetIpv6.
 mgn_instance_data() {
-  local r="$1" s="$2" iid inst
+  local r="$1" s="$2" expected="$3" id="$4" phase="$5" iid inst job sid account jobdata tags
   iid="$(jq -r '.launchedInstance.ec2InstanceID // empty' <<< "$s")"
-  [[ -n "$iid" ]] || return 0
-  inst="$(aws ec2 describe-instances --region "$r" --instance-ids "$iid" --output json)"
+  job="$(jq -r '.launchedInstance.jobID // empty' <<< "$s")"
+  sid="$(jq -r '.sourceServerID // empty' <<< "$s")"
+  [[ "$iid" =~ ^i-[0-9a-fA-F]{8,}$ && -n "$job" && -n "$sid" ]] || return 3
+  [[ -z "$expected" || "$job" == "$expected" ]] || return 3
+  jobdata="$(aws mgn describe-jobs --region "$r" --filters "jobIDs=$job" --output json)" || return 3
+  jq -e --arg job "$job" --arg sid "$sid" --arg iid "$iid" --arg phase "$phase" '
+    [.items[] | select(.jobID==$job and .status=="COMPLETED" and .type=="LAUNCH" and .initiatedBy==($phase|if .=="test" then "START_TEST" else "START_CUTOVER" end))] |
+    length==1 and ([.[0].participatingServers[] | select(.sourceServerID==$sid and .launchedEc2InstanceID==$iid and .launchStatus=="LAUNCHED")]|length==1)' <<< "$jobdata" >/dev/null || return 3
+  account="$(aws sts get-caller-identity --query Account --output text)" || return 3
+  inst="$(aws ec2 describe-instances --region "$r" --instance-ids "$iid" --output json)" || return 3
+  jq -e --arg account "$account" --arg iid "$iid" '[.Reservations[] | select(.OwnerId==$account) | .Instances[] | select(.InstanceId==$iid and .State.Name=="running")] | length==1' <<< "$inst" >/dev/null || return 3
+  # CopyTags can replace launch-template tags. Canonicalize only this exact verified fresh launch.
+  tags="$(jq -c '.TagSpecifications[] | select(.ResourceType=="instance") | .Tags' "$MGN_DIR/launch/$\{ATK_RESOURCE[$id]}.$phase.json")" || return 3
+  if [[ -n "$expected" ]]; then
+    atk_run aws ec2 create-tags --region "$r" --resources "$iid" --tags "$tags" >/dev/null || return 3
+    inst="$(aws ec2 describe-instances --region "$r" --instance-ids "$iid" --output json)" || return 3
+  fi
+  jq -e --argjson tags "$tags" --arg iid "$iid" --arg account "$account" '
+    [.Reservations[] | select(.OwnerId==$account) | .Instances[] | select(.InstanceId==$iid)] |
+    length==1 and (.[0].Tags as $actual | all($tags[] | select(.Key|startswith("atk_")); . as $t | any($actual[]; .Key==$t.Key and .Value==$t.Value)))' <<< "$inst" >/dev/null || return 3
   printf 'instanceId=%s\n' "$iid"
   printf 'targetIpv4=%s\n' "$(jq -r '.Reservations[0].Instances[0].PrivateIpAddress // empty' <<< "$inst")"
   printf 'targetIpv6=%s\n' "$(jq -r '[.Reservations[0].Instances[0].NetworkInterfaces[]?.Ipv6Addresses[]?.Ipv6Address] | .[0] // empty' <<< "$inst")"
@@ -470,14 +498,15 @@ if mgn_report "$s"; then atk_done "$id" in-sync "" inSync=true "$\{MGN_REPORT[@]
 atk_done "$id" replicating "" "$\{MGN_REPORT[@]}"
 `,
   test: code`
-local r s sid lc job ip data=() passed=failed
+local r s sid lc job ip values snapshot limit data=() passed=failed
 r="$(mgn_region "$id")"
 s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: run prepare"
 sid="$(jq -r .sourceServerID <<< "$s")"
 lc="$(jq -r .lifeCycle.state <<< "$s")"
 if [[ "$lc" == TESTING && -n "$(jq -r '.launchedInstance.ec2InstanceID // empty' <<< "$s")" ]]; then
-  mapfile -t data < <(mgn_instance_data "$r" "$s")
+  values="$(mgn_instance_data "$r" "$s" '' "$id" test)" || atk_fail "$id" 'existing test instance identity could not be verified'
+  mapfile -t data <<< "$values"
   atk_skip "$id" "a test instance is already running" testing "$\{data[@]}"
 fi
 [[ "$lc" == READY_FOR_TEST ]] || atk_fail "$id" "a test launch needs the server Ready for testing; it is $lc"
@@ -486,10 +515,15 @@ job="$(atk_run aws mgn start-test --region "$r" --source-server-ids "$sid" --que
 if (( ATK_DRY_RUN )); then atk_done "$id" testing "dry run: the test launch was printed"; fi
 mgn_wait_job "$r" "$job" test
 s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
-mapfile -t data < <(mgn_instance_data "$r" "$s")
+values="$(mgn_instance_data "$r" "$s" "$job" "$id" test)" || atk_fail "$id" 'fresh test instance/job identity could not be verified'
+mapfile -t data <<< "$values"
 ip="$(printf '%s\n' "$\{data[@]}" | sed -n 's/^targetIpv4=//p')"
 if [[ -f "$ATK_HOME/ansible/validate.yml" ]]; then
-  if atk_run ansible-playbook -i "$MGN_INVENTORY" "$ATK_HOME/ansible/validate.yml" --limit "$\{ATK_NAME[$id]}" \
+  atk_tmpfile snapshot
+  atk_inventory_snapshot "$MGN_INVENTORY" "$snapshot" || atk_fail "$id" 'test inventory discovery failed'
+  limit="$(atk_inventory_limit "$snapshot" "$(atk_host_selector "$id" test)")" || atk_fail "$id" 'test inventory identity preflight failed'
+  [[ "$limit" == "$(jq -r '.launchedInstance.ec2InstanceID' <<< "$s")" ]] || atk_fail "$id" 'test inventory is not the exact launched instance'
+  if atk_run ansible-playbook -i "$snapshot" "$ATK_HOME/ansible/validate.yml" --limit "$limit" \
       -e validate_phase=test -e "validate_item=$id" -e "validate_address=$ip"; then passed=passed; fi
 else
   atk_log "ansible/validate.yml is not in this kit: the test launch is not validated"
@@ -519,7 +553,7 @@ mgn_use_version "$r" "$sid" cutover
 atk_done "$id" "" "" passed=true
 `,
   cutover: code`
-local r s sid lc job data=()
+local r s sid lc job values data=()
 r="$(mgn_region "$id")"
 s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
 [[ -n "$s" ]] || atk_fail "$id" "not registered with AWS Transform MGN: run prepare"
@@ -528,7 +562,8 @@ lc="$(jq -r .lifeCycle.state <<< "$s")"
 case "$lc" in
   CUTTING_OVER|CUTOVER)
     if [[ -n "$(jq -r '.launchedInstance.ec2InstanceID // empty' <<< "$s")" ]]; then
-      mapfile -t data < <(mgn_instance_data "$r" "$s")
+      values="$(mgn_instance_data "$r" "$s" '' "$id" cutover)" || atk_fail "$id" 'existing cutover instance identity could not be verified'
+      mapfile -t data <<< "$values"
       atk_skip "$id" "the cutover instance is already launched" cut-over "$\{data[@]}"
     fi ;;
   READY_FOR_CUTOVER) ;;
@@ -540,7 +575,8 @@ job="$(atk_run aws mgn start-cutover --region "$r" --source-server-ids "$sid" --
 if (( ATK_DRY_RUN )); then atk_done "$id" cut-over "dry run: the cutover launch was printed"; fi
 mgn_wait_job "$r" "$job" cutover
 s="$(mgn_server_json "$id" "$r")" || atk_fail "$id" 'MGN source identity selection failed; no operation was authorized'
-mapfile -t data < <(mgn_instance_data "$r" "$s")
+values="$(mgn_instance_data "$r" "$s" "$job" "$id" cutover)" || atk_fail "$id" 'fresh cutover instance/job identity could not be verified'
+mapfile -t data <<< "$values"
 atk_ids_put aws-mgn "instance:$\{ATK_NAME[$id]}" "$(printf '%s\n' "$\{data[@]}" | sed -n 's/^instanceId=//p')"
 atk_done "$id" cut-over "" "$\{data[@]}"
 `,
@@ -776,7 +812,7 @@ function files(items: readonly ManifestItem[], ctx: PathContext): Record<string,
   const servers: Record<string, ServerEntry> = {};
   const importRows: string[][] = [];
   const cmfRows: string[][] = [];
-  const planTag = ctx.manifest.planId8;
+  const planTag = planTagValue(ctx.manifest.planId);
   for (const item of items) {
     const p = placementOf(item, ctx);
     if (!p) continue;

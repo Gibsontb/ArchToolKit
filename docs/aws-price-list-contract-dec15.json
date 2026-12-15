@@ -1,0 +1,86 @@
+{
+  "state": "ACCEPTED_LOCAL_OFFERED_PRICING_READER_CONTRACT_FOUR_OTHER_ENTRIES_HELD",
+  "date": "2026-12-15",
+  "proof": ".work/tmp/price-list-contract-WInEYe/report.json",
+  "reviewRecordsChanged": true,
+  "repeatedOldMatrices": false,
+  "contracts": [
+    {
+      "service": "aws-price-list-service",
+      "builders": [
+        "aws_service_pricelist_ec2",
+        "aws_service_pricelist_ebs_gp3"
+      ],
+      "offered": "Two metadata-only USD published list-price readers: default-CPU shared Linux or Windows Server license-included/no-SQL bundled EC2 On-Demand hourly pricing, and separate single-AZ regional gp3 capacity/extra-IOPS/extra-throughput monthly components. Workload regions us-east-1/us-east-2/us-west-1/us-west-2; STS/Pricing control-plane query independently pinned to us-east-1. No purchase or inventory upload.",
+      "outsideOfferedContract": [
+        "BYOL/SQL/paid Linux/dedicated tenancy/Optimize CPUs",
+        "reserved, savings-plan, Spot, contract or invoice rates",
+        "non-USD prices, automatic FX or live capacity",
+        "other regions/partitions/FIPS",
+        "automatic OS/licensing or performance inference",
+        "full customer TCO, suitability, entitlement, actual billing or guaranteed savings"
+      ],
+      "currentProof": "Both current representative Windows-LI and gp3 packages match every current generated artifact exactly. The shared IMPLEMENTATION file index is the only wrapper-body delta; hashes and resolved links are recorded. Fifteen earlier regional packages preserve exact HCL/config/requirements and other unchanged files. Old Linux-only QUOTE.py and prior guides are explicitly historical deltas, not relabeled current source-exact. Current dual-platform executable matches the actual current Windows export. Eight current EC2 region/platform builder cases emit that same executable and exact intended configuration. Catalog has exactly the two reader builders and no extra raw Terraform/native/Ansible forms.",
+      "reusedEvidence": [
+        "Current GUI sdk-service-browser-tT9DZi Windows-LI quote and sdk-service-browser-tVyXiW gp3",
+        "Regional GUI xluYAE11 compute/PyCgIg4 gp3 with explicit historical program/guide deltas",
+        "Linux SDK hnQsQH125 cases; Windows delta SMGlP4 eleven scenarios; gp3 9nqI37133 cases",
+        "Provider Elj7hj/HmMfp0 identity modules and explicitly recorded reuses; Windows identity module unchanged from Linux",
+        "Existing reviewed portfolio/layout/editor/UID assignment/portable restore/target-design evidence in all11 recorded variants",
+        "Current root-owned core project/report proofs project-mgn-ui-1CN6ug, reports-mgn-pane-wjPV2u, pricing-request-oeOviH and full-size assignment-scale-browser-vvNY06; no repeats"
+      ],
+      "source": [
+        "src/cloud/aws-pricelist-service.ts",
+        "src/cloud/aws-pricelist-files.ts",
+        "src/cloud/aws-pricelist-ebs-service.ts",
+        "src/cloud/aws-pricelist-ebs-files.ts",
+        "src/vmware/aws-wave-pricing.ts",
+        "src/ui/migration-utilities/pricing-evidence.ts"
+      ],
+      "limitations": [
+        "Public list-price observations are synthetic in local tests, not customer quotes or invoice verification.",
+        "A quoted instance does not establish capacity, boot compatibility, license entitlement or target suitability.",
+        "Downstream portfolio/assignment/report qualification is explicitly reused within its recorded finite contracts; it does not expand the two API reader choices or close platform-wide integrations."
+      ]
+    }
+  ],
+  "heldServices": [
+    {
+      "service": "amazon-data-firehose",
+      "offeredBuilders": [
+        "aws_service_firehose_s3",
+        "res_aws_kinesis_firehose_delivery_stream"
+      ],
+      "reason": "33 exact GUI exports and 33 provider validations qualify the guided Direct/Kinesis Extended-S3 lane. The additionally exposed raw Terraform DeliveryStream form has broader configuration; guided native mock plans do not by themselves constitute raw-form export/variant evidence.",
+      "nextAction": "Inspect and qualify the actual raw DeliveryStream dropdown/export and its supported destinations/guard contract, or explicitly scope its unsupported choices. Preserve existing guided evidence unchanged."
+    },
+    {
+      "service": "taxonomy:fsxforwindowsfileserver",
+      "offeredBuilders": [
+        "aws_service_fsx_windows",
+        "res_aws_fsx_windows_file_system"
+      ],
+      "reason": "Eight source-exact guided exports and their provider/mock-plan/high-tier checks do not establish complete coverage of the separately exposed raw file-system form.",
+      "nextAction": "Inspect raw file-system schema/export, especially storage/IOPS and AD/password handling, and qualify or explicitly reject unsupported choices without claiming guided evidence covers them."
+    },
+    {
+      "service": "amazon-connect-contact-lens",
+      "offeredNative": [
+        "AWS::Connect::EvaluationForm",
+        "AWS::Connect::Rule"
+      ],
+      "reason": "Current review explicitly records DRAFT EvaluationForm export/lint and Rule routing only. There is no Rule actual export or corresponding semantic validation; analytics and active rule effects are not qualified.",
+      "nextAction": "Qualify a bounded actual Rule form/export and procedures, preserving DRAFT evaluation evidence and avoiding any contact, task or notification execution."
+    },
+    {
+      "service": "contact-lens-for-amazon-connect",
+      "offeredNative": [
+        "AWS::Connect::EvaluationForm",
+        "AWS::Connect::Rule"
+      ],
+      "reason": "The second catalog label exposes the same two actual native choices. It is not recorded as a canonical alias, so the missing Rule qualification cannot be silently skipped for this entry.",
+      "nextAction": "Reuse exact qualified artifacts between labels only after actual Rule qualification and route checks; do not invent a second implementation or close it from the existing DRAFT form alone."
+    }
+  ],
+  "remainingDecision": "Root may accept or hold the one finite Price List contract. Four entries deliberately remain open because actual exposed forms exceed their existing guided evidence. No review record or production code was changed."
+}

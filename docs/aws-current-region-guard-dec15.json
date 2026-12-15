@@ -1,0 +1,51 @@
+{
+  "kind": "archtoolkit.aws-current-region-guard-proof",
+  "version": 1,
+  "fixture": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-real-journey-ogArCG\\final-reloaded-plan.json",
+  "originalReceiptRegion": "us-west-2",
+  "results": [
+    {
+      "case": "requirements-gov-blocked",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-current-region-browser-8mT2jY\\requirements-gov-blocked.zip",
+      "sha256": "c33277027227121bb6da1475ed10d99dd6023952e983b58a224ec3d629a0b97f",
+      "currentRegion": "us-gov-west-1",
+      "historicalReceiptPreserved": true,
+      "reviewPlanPresent": true,
+      "executableFilesWithheld": true,
+      "standaloneKitBlocked": true
+    },
+    {
+      "case": "design-commercial-eu-west-1",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-current-region-browser-8mT2jY\\design-commercial-eu-west-1.zip",
+      "sha256": "df3207c8e4732d2bf067b20b033bb5ea23d1386abc379f2ab793b630a3b4a659",
+      "currentRegion": "eu-west-1",
+      "historicalReceiptPreserved": true,
+      "reviewPlanPresent": true,
+      "executableFilesWithheld": false,
+      "networkRegionAndTwoSubnetAzsExplicitlyUpdatedThroughDropdowns": true,
+      "currentRegionAndNetworkPersistAfterReload": true,
+      "manifestItems": 2,
+      "manifestPath": "aws-mgn",
+      "terraformAndExecutionFilesPresent": true
+    },
+    {
+      "case": "requirements-blank-blocked",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-current-region-browser-8mT2jY\\requirements-blank-blocked.zip",
+      "sha256": "52c2cfb3e8060806bffc240d7a4db836ca11d9128bc2172ef00514656733c058",
+      "currentRegion": "",
+      "historicalReceiptPreserved": true,
+      "reviewPlanPresent": true,
+      "executableFilesWithheld": true,
+      "standaloneKitBlocked": true
+    }
+  ],
+  "pageErrors": [],
+  "inputs": "Supported unchanged genuine normal-journey plan file; actual Requirements/Design select controls only; persisted Plan reads are read-only",
+  "liveOperations": false,
+  "providerValidationRun": false,
+  "testedModuleHashes": {
+    "web/lib/multicloud/plan/intake/wizard-handoff-policy.js": "1ed9e6c094ab540d0038310808acabb9b3e8f08644c3a6e9fd1b5f4d5f416dac",
+    "web/lib/multicloud/plan/execute/kit.js": "08352ab22944c2fc8a7997f410db0df44c29ead5fc5fb43110326a7056378360",
+    "web/lib/ui/multicloud/project.js": "1a405e74750927824f69af62e0f12578fb533de693726f0ea56ced467370390e"
+  }
+}

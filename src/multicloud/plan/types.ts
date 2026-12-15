@@ -13,6 +13,7 @@
 
 import type { Platform } from '../platforms.ts';
 import type { Finding } from '../../core/findings.ts';
+import type {RdmLedger} from '../../vmware/aws-rdm-ledger.ts';
 import type { Verification } from '../../vcf/provenance.ts';
 
 export type { Platform } from '../platforms.ts';
@@ -1413,6 +1414,8 @@ export interface Plan {
   readonly dcExit?: DcExit;
   /** The networks and subnets the user built, per cloud (Landing zones, wizard step 6). Absent: none. */
   readonly networks?: NetworkPlans;
+  /** Manual scoped reported-LUN disposition evidence; never changes MGN or TCO automatically. */
+  readonly sharedStorage?: RdmLedger;
 }
 /** The A.11.1 `PlanDelta`. */
 export type PlanDelta = Pick<Plan, 'mode' | 'appPlans' | 'sizing' | 'execution' | 'governance' | 'dcExit'>;

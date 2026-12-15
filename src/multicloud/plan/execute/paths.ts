@@ -21,7 +21,8 @@
  * Pure.
  */
 
-import { info, warning, type Finding } from '../../../core/findings.ts';
+import { error, info, warning, type Finding } from '../../../core/findings.ts';
+import { hasRelocateBlocker } from '../decide/disposition.ts';
 import { isIaasService } from '../design/compute.ts';
 import { serviceStatus, shouldWarn } from '../methodology.ts';
 import {
@@ -211,6 +212,7 @@ function settingsOf(plan: Plan): Pick<ExecutionSettings, 'pathOverrides' | 'vcfI
 
 /** Why a server path is not valid for this workload (whatever the matrix says), or undefined. */
 function serverInvalidReason(path: MovePath, w: Workload, plan: Plan, target: ExecTarget | undefined): string | undefined {
+  if (path === 'aws-mgn' && hasRelocateBlocker(w)) return 'RDM, shared disk or passthrough source metadata requires a separate reviewed architecture, data migration and recovery runbook; AWS MGN execution is withheld';
   const kind = osKind(w.os);
   if (TOOL_PATHS.includes(path) && kind === 'other' && w.os !== 'unknown') {
     return `the guest OS (${OS_LABELS[w.os]}) is not one ${pathLabel(path)} supports`;
@@ -248,6 +250,13 @@ function serverCandidates(w: Workload, plan: Plan, d: ItemDecision | undefined):
   if (!d) return none('not in the decision');
   const app = appOf(plan, w);
   const origin = originOf(w);
+
+  // Check current facts independently of disposition and persisted path overrides.
+  // Older decisions can still say replicate after an explicit application rehost route.
+  const awsIntent = d.chosen?.platform === 'aws' || w.pin === 'aws' || (plan.requirements.allowed.length === 1 && plan.requirements.allowed[0] === 'aws') || plan.execution?.pathOverrides[w.id] === 'aws-mgn';
+  if (hasRelocateBlocker(w) && awsIntent && (d.method === 'replicate' || d.method === 'relocate-hcx' || d.disposition === 'rehost')) {
+    return none('Requested migration route recorded; RDM/shared-device architecture and recovery work must be resolved manually before execution', [error('exec.path.source-storage-blocked', `${w.name}: AWS MGN is not runnable for the current RDM, shared disk or passthrough source metadata. A shared-storage ledger does not remove this blocker.`, {path:w.id,remediation:'Resolve the actual source storage design and refresh inventory evidence; do not force a legacy aws-mgn path override.'})]);
+  }
 
   if (d.method === 'none') {
     if (d.disposition === 'retire') return one('retire', 'retired');

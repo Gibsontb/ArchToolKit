@@ -27,7 +27,7 @@
  */
 
                                                                                                                     
-import { info,              } from '../core/findings.js';
+import { error, info,              } from '../core/findings.js';
 import { renderYaml,                } from './yaml.js';
 import { ANSIBLE_SCHEMA_INDEX } from './module-schema-index.js';
 import { DISCOVERED_MODULE_RULES } from './module-rules-data.js';
@@ -50,7 +50,7 @@ import { DISCOVERED_MODULE_RULES } from './module-rules-data.js';
                                   
                         
                                                                 
-                                                 
+                                                 
                                                                         
  
 
@@ -905,14 +905,23 @@ function materialize(fqcn        , schema              )               {
   const groups = (schema.b ?? []).length;
   const version = collectionVersion(collection);
   return {
-    inputs,
+    inputs: inputs.map(input => fqcn === 'amazon.aws.rds_instance' && input.id === 'r.master_user_password' ? { ...input, placeholder: '{{ vault_rds_password }}', hint: 'Secret: use a simple Jinja variable reference supplied through encrypted vault.' } : input),
     description:
       `${schema.d ? `${schema.d}. ` : ''}One ${fqcn} task, with every option ${collection}${version ? ` ${version}` : ''} documents: ` +
       `${required} required up top, ${schema.a.length - required} optional${groups > 0 ? `, and ${groups} group${groups === 1 ? '' : 's'} of suboptions` : ''} below. ` +
       'Any field takes a Jinja expression — {{ var }} — as well as a value.',
     build: (values                 , name        ) => {
+      if (collection === 'amazon.aws' || collection === 'community.aws') {
+        const secretInputs = inputs.filter(input => /secret:/.test(input.hint ?? '') || (fqcn === 'amazon.aws.rds_instance' && input.id === 'r.master_user_password'));
+        const invalid = secretInputs.filter(input => { const raw = String(values[input.id] ?? '').trim(); return raw && !/^\{\{\s*[A-Za-z_][A-Za-z0-9_]*\s*\}\}$/.test(raw); });
+        if (invalid.length) return { files: {}, findings: invalid.map(input => error('ansible.aws.secret', 'Secret fields require a simple Jinja variable reference, supplied through an encrypted vault. Literal secrets are not exported.', { path: input.id })) };
+      }
       const out            = { vars: new Map(), findings: [] };
       const args = groupValue(schema, applyRules(schema, rules, values), [], out);
+      if (fqcn === 'amazon.aws.rds_instance') {
+        const ref = /^\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}$/.exec(String(values['r.master_user_password'] ?? '').trim());
+        if (ref) out.vars.set(ref[1] , { description: 'RDS master password; supply in an encrypted vault.', secret: true });
+      }
       const hosts = String(values[HOSTS_ID] ?? '').trim() || shape.hosts;
       const play                            = {
         name: schema.d || fqcn,

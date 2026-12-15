@@ -1,0 +1,6 @@
+{
+  "date": "2026-12-15",
+  "proof": ".work/tmp/aws-wave-pricing-scale-om0uA2/report.json",
+  "evidence": "December15 current full-size pricing-pipeline component proof .work/tmp/aws-wave-pricing-scale-om0uA2/report.json:16,794 synthetic scoped-UID VMs/13vCenters including a same-name pair, explicit8,397Linux+8,397WindowsLI cohorts. Actual emptyPlan→planModel decision/design yields16,794 current AWS targets plus one logical hostedDB; strict assignment→current-target reconciliation matches all VMs once and does not double-bill hostedDB. Exact synthetic compute313585.9650000, four fixed exports including59,042,841byte reconciliation, bounded evidence output. Indexed wave/excluded-item membership removes repeated scans; two wave-item collection reads. Nine focused negative/identity/target tests retained. No original workbook/import-restorematrix/browser/provider/SDK/live rerun; not actual costs, full-TCO, licensing/fit, RDM design or full-estate user-journey/project-code acceptance.",
+  "broaderIntegrationClosed": false
+}

@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../plan/dependencies.ts';
 /**
  * Deploy a new service (addendum A.9.3): a greenfield application plan
  * (origin `new`, status planned or approved) deployed into an existing
@@ -141,7 +142,7 @@ export const deployService: ChangeUtility = {
       }
     }
     const names = new Set([app.name, ...appWorkloads(plan, app).map((w) => w.name)]);
-    const deps = plan.edges.filter((e) => names.has(e.from) && !names.has(e.to));
+    const deps = resolvedDependencies(plan).edges.filter((e) => names.has(e.from) && !names.has(e.to));
     if (deps.length) {
       findings.push(info('change.deploy.rules', `${app.name} depends on ${[...new Set(deps.map((d) => d.to))].join(', ')}: open those flows with the Open a port utility if the landing zone's tier rules do not already allow them.`));
     }

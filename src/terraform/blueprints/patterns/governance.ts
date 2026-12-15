@@ -177,7 +177,7 @@ function awsGovernance(values: BlueprintValues, findings: Finding[]): HclBlock[]
   const blocks: HclBlock[] = [
     ...preamble('aws', values),
     dat('aws_caller_identity', 'governance', {}),
-    res('aws_s3_bucket', 'config', { bucket_prefix: x(`"${pfx}-config-"`), force_destroy: false }),
+    res('aws_s3_bucket', 'config', { bucket_prefix: x(`substr("${pfx}-config-", 0, 37)`), force_destroy: false }),
     res('aws_s3_bucket_public_access_block', 'config', { bucket: x('aws_s3_bucket.config.id'), block_public_acls: true, block_public_policy: true, ignore_public_acls: true, restrict_public_buckets: true }),
     res('aws_s3_bucket_server_side_encryption_configuration', 'config', { bucket: x('aws_s3_bucket.config.id') }, [blk('rule', {}, [blk('apply_server_side_encryption_by_default', { sse_algorithm: 'AES256' })])]),
     res('aws_s3_bucket_policy', 'config', {

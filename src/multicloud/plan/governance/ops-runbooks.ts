@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../dependencies.ts';
 /**
  * People, process and the target runbooks (addendum A.10.19), and the
  * hypercare, decommission, day-2 and governance checklists (research 6(b)
@@ -45,7 +46,7 @@ export function startOrder(plan: Pick<Plan, 'workloads' | 'edges'>, app: string)
   const names = new Set(ws.map((w) => w.name));
   const deps = new Map<string, Set<string>>(ws.map((w) => [w.name, new Set<string>()]));
   for (const w of ws) for (const d of w.dependsOn) if (names.has(d) && d !== w.name) deps.get(w.name)!.add(d);
-  for (const e of plan.edges) if (names.has(e.from) && names.has(e.to) && e.from !== e.to) deps.get(e.from)!.add(e.to);
+  for (const e of resolvedDependencies(plan).edges) if (names.has(e.from) && names.has(e.to) && e.from !== e.to) deps.get(e.from)!.add(e.to);
   const rank = (n: string) => ROLE_RANK[ws.find((w) => w.name === n)!.role] ?? 3;
   const byRank = (a: string, b: string) => rank(a) - rank(b) || a.localeCompare(b);
   const order: string[] = [];

@@ -1,0 +1,115 @@
+{
+  "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACTS",
+  "date": "2026-12-15",
+  "proof": {
+    "guided": ".work/tmp/monitoring-expert-contracts-8TTCoI/report.json",
+    "actualGUI": ".work/tmp/monitoring-expert-browser-YVKF5f/report.json",
+    "additionalBranches": ".work/tmp/monitoring-expert-variants-mJWgd5/report.json"
+  },
+  "services": [
+    {
+      "id": "amazon-cloudwatch-application-insights",
+      "offeredSurface": {
+        "terraform": [
+          "aws_service_appinsights_ec2",
+          "res_aws_applicationinsights_application"
+        ],
+        "ansible": [],
+        "native": [
+          "AWS::ApplicationInsights::Application"
+        ]
+      },
+      "retainGuidedVariant": "approved-ec2-group-initial-instrumentation-strict-scope",
+      "newVariants": [
+        {
+          "id": "expert-group-account-instrumentation-ops-resource-contract",
+          "evidence": {
+            "requirements": "Primary Application Insights and Internet Monitor API/CloudFormation documentation reviewed December15. Current entire surface is one guided builder, one expert Terraform resource and one native resource per service. Native monitor documentation explicitly permits only ACTIVE/INACTIVE desired status despite its broader observed-state schema enum.",
+            "implementation": "New aws-monitoring-raw-contracts.ts and aws-monitoring-native.ts preserve all expert fields and reference support, correct grouping/log/status choices, reject incompatible monitor membership/full-set changes and invalid explicit threshold/cap values, and export service-specific RESOURCE-REVIEW.md. Scoped delegation hooks preserve other service forms.",
+            "input-validation": "Eight focused new/retained raw tests passed. Additional strict native health JSON duplicate rejection passed. Raw explicit zero is rejected with an honest unqualified-lane reason; native zero is preserved in its generated template. Wrong states, mixed NLB/VPC resources, full-set plus incremental changes and malformed account IDs block export.",
+            "code-export": ".work/tmp/monitoring-expert-browser-YVKF5f/report.json contains four actual compiled1109 GUI ZIPs. Raw main resource/procedure bytes match source with visible region; both native templates/procedures match all current source files. Original38 guided GUI ZIPs retain exact builder bytes per8TTCoI reconciliation; only shared implementation file-index addition differs.",
+            "provider-validation": "Two exact GUI raw ZIPs initialize/validate using cached AWS6.74 with zero diagnostics; both exact native GUI templates pass cfn-lint1.61. Additional mJWgd5 proof validates four distinct new expert source modules and two native branch templates. No guided validation result or matrix was repeated; no cloud plans/apply.",
+            "browser-flow": "Actual normal add-service selection/configure/generate/download for all four new expert forms; grouping and desired-status dropdown choices asserted. Native AttachMissingPermission true and explicit zero output verified; raw zero blocks export. Zero page errors or external requests.",
+            "procedures": "Each expert form exports RESOURCE-REVIEW.md covering account-wide discovery, initial/future auto-configuration, IAM managed-policy attachment and guest/exporter effects, SNS/log/S3/key dependencies, classification/receiving/retention/architecture approvals, provider/template review and saved plan/change set, actual telemetry pilot and rollback limits.",
+            "cost-inputs": "Real AppInsights metric/alarm/log/SSM/agent/network/host-overhead and Internet Monitor city-network/CloudWatch/S3/network usage/rates remain explicit owner inputs. Coverage caps are not currency budgets; no VM proxy, fixed invoice, zero-cost inactive promise or automatic savings.",
+            "data-boundary": "Synthetic local export/provider/lint only. No guest command, agent/IAM changes, monitoring or measurement collection, SNS/S3 delivery, key access or AWS deployment ran. Region/FIPS options and owner declarations do not establish classification, product approval, cryptographic validation, ATO or authorized receiving scope."
+          }
+        },
+        {
+          "id": "native-permission-component-notification-template-contract",
+          "evidence": {
+            "requirements": "Primary Application Insights and Internet Monitor API/CloudFormation documentation reviewed December15. Current entire surface is one guided builder, one expert Terraform resource and one native resource per service. Native monitor documentation explicitly permits only ACTIVE/INACTIVE desired status despite its broader observed-state schema enum.",
+            "implementation": "New aws-monitoring-raw-contracts.ts and aws-monitoring-native.ts preserve all expert fields and reference support, correct grouping/log/status choices, reject incompatible monitor membership/full-set changes and invalid explicit threshold/cap values, and export service-specific RESOURCE-REVIEW.md. Scoped delegation hooks preserve other service forms.",
+            "input-validation": "Eight focused new/retained raw tests passed. Additional strict native health JSON duplicate rejection passed. Raw explicit zero is rejected with an honest unqualified-lane reason; native zero is preserved in its generated template. Wrong states, mixed NLB/VPC resources, full-set plus incremental changes and malformed account IDs block export.",
+            "code-export": ".work/tmp/monitoring-expert-browser-YVKF5f/report.json contains four actual compiled1109 GUI ZIPs. Raw main resource/procedure bytes match source with visible region; both native templates/procedures match all current source files. Original38 guided GUI ZIPs retain exact builder bytes per8TTCoI reconciliation; only shared implementation file-index addition differs.",
+            "provider-validation": "Two exact GUI raw ZIPs initialize/validate using cached AWS6.74 with zero diagnostics; both exact native GUI templates pass cfn-lint1.61. Additional mJWgd5 proof validates four distinct new expert source modules and two native branch templates. No guided validation result or matrix was repeated; no cloud plans/apply.",
+            "browser-flow": "Actual normal add-service selection/configure/generate/download for all four new expert forms; grouping and desired-status dropdown choices asserted. Native AttachMissingPermission true and explicit zero output verified; raw zero blocks export. Zero page errors or external requests.",
+            "procedures": "Each expert form exports RESOURCE-REVIEW.md covering account-wide discovery, initial/future auto-configuration, IAM managed-policy attachment and guest/exporter effects, SNS/log/S3/key dependencies, classification/receiving/retention/architecture approvals, provider/template review and saved plan/change set, actual telemetry pilot and rollback limits.",
+            "cost-inputs": "Real AppInsights metric/alarm/log/SSM/agent/network/host-overhead and Internet Monitor city-network/CloudWatch/S3/network usage/rates remain explicit owner inputs. Coverage caps are not currency budgets; no VM proxy, fixed invoice, zero-cost inactive promise or automatic savings.",
+            "data-boundary": "Synthetic local export/provider/lint only. No guest command, agent/IAM changes, monitoring or measurement collection, SNS/S3 delivery, key access or AWS deployment ran. Region/FIPS options and owner declarations do not establish classification, product approval, cryptographic validation, ATO or authorized receiving scope."
+          }
+        }
+      ],
+      "contract": "Entire offered local form generation: bounded guided EC2 instrumentation, expert Terraform grouping/auto-create/auto-config/event/OpsCenter/SNS/tag/provider options, and native auto-configuration/explicit missing-policy attachment/custom components/log patterns/component settings/notification/tag template. Arbitrary nested references and tier-specific parameters require actual provider/change-set and owner review.",
+      "limitations": [
+        "No agent installation or guest telemetry health established by local output.",
+        "No effective IAM attachment, full workload compatibility, availability in arbitrary provider override regions or live application acceptance asserted.",
+        "Deleting an application record does not restore guest/IAM settings or erase retained logs."
+      ]
+    },
+    {
+      "id": "amazon-cloudwatch-internet-monitor",
+      "offeredSurface": {
+        "terraform": [
+          "aws_service_internetmonitor_vpc",
+          "res_aws_internetmonitor_monitor"
+        ],
+        "ansible": [],
+        "native": [
+          "AWS::InternetMonitor::Monitor"
+        ]
+      },
+      "retainGuidedVariant": "approved-vpc-active-monitor-fractional-threshold-guards",
+      "newVariants": [
+        {
+          "id": "expert-desired-status-positive-health-s3-resource-contract",
+          "evidence": {
+            "requirements": "Primary Application Insights and Internet Monitor API/CloudFormation documentation reviewed December15. Current entire surface is one guided builder, one expert Terraform resource and one native resource per service. Native monitor documentation explicitly permits only ACTIVE/INACTIVE desired status despite its broader observed-state schema enum.",
+            "implementation": "New aws-monitoring-raw-contracts.ts and aws-monitoring-native.ts preserve all expert fields and reference support, correct grouping/log/status choices, reject incompatible monitor membership/full-set changes and invalid explicit threshold/cap values, and export service-specific RESOURCE-REVIEW.md. Scoped delegation hooks preserve other service forms.",
+            "input-validation": "Eight focused new/retained raw tests passed. Additional strict native health JSON duplicate rejection passed. Raw explicit zero is rejected with an honest unqualified-lane reason; native zero is preserved in its generated template. Wrong states, mixed NLB/VPC resources, full-set plus incremental changes and malformed account IDs block export.",
+            "code-export": ".work/tmp/monitoring-expert-browser-YVKF5f/report.json contains four actual compiled1109 GUI ZIPs. Raw main resource/procedure bytes match source with visible region; both native templates/procedures match all current source files. Original38 guided GUI ZIPs retain exact builder bytes per8TTCoI reconciliation; only shared implementation file-index addition differs.",
+            "provider-validation": "Two exact GUI raw ZIPs initialize/validate using cached AWS6.74 with zero diagnostics; both exact native GUI templates pass cfn-lint1.61. Additional mJWgd5 proof validates four distinct new expert source modules and two native branch templates. No guided validation result or matrix was repeated; no cloud plans/apply.",
+            "browser-flow": "Actual normal add-service selection/configure/generate/download for all four new expert forms; grouping and desired-status dropdown choices asserted. Native AttachMissingPermission true and explicit zero output verified; raw zero blocks export. Zero page errors or external requests.",
+            "procedures": "Each expert form exports RESOURCE-REVIEW.md covering account-wide discovery, initial/future auto-configuration, IAM managed-policy attachment and guest/exporter effects, SNS/log/S3/key dependencies, classification/receiving/retention/architecture approvals, provider/template review and saved plan/change set, actual telemetry pilot and rollback limits.",
+            "cost-inputs": "Real AppInsights metric/alarm/log/SSM/agent/network/host-overhead and Internet Monitor city-network/CloudWatch/S3/network usage/rates remain explicit owner inputs. Coverage caps are not currency budgets; no VM proxy, fixed invoice, zero-cost inactive promise or automatic savings.",
+            "data-boundary": "Synthetic local export/provider/lint only. No guest command, agent/IAM changes, monitoring or measurement collection, SNS/S3 delivery, key access or AWS deployment ran. Region/FIPS options and owner declarations do not establish classification, product approval, cryptographic validation, ATO or authorized receiving scope."
+          }
+        },
+        {
+          "id": "native-membership-local-health-log-template-contract",
+          "evidence": {
+            "requirements": "Primary Application Insights and Internet Monitor API/CloudFormation documentation reviewed December15. Current entire surface is one guided builder, one expert Terraform resource and one native resource per service. Native monitor documentation explicitly permits only ACTIVE/INACTIVE desired status despite its broader observed-state schema enum.",
+            "implementation": "New aws-monitoring-raw-contracts.ts and aws-monitoring-native.ts preserve all expert fields and reference support, correct grouping/log/status choices, reject incompatible monitor membership/full-set changes and invalid explicit threshold/cap values, and export service-specific RESOURCE-REVIEW.md. Scoped delegation hooks preserve other service forms.",
+            "input-validation": "Eight focused new/retained raw tests passed. Additional strict native health JSON duplicate rejection passed. Raw explicit zero is rejected with an honest unqualified-lane reason; native zero is preserved in its generated template. Wrong states, mixed NLB/VPC resources, full-set plus incremental changes and malformed account IDs block export.",
+            "code-export": ".work/tmp/monitoring-expert-browser-YVKF5f/report.json contains four actual compiled1109 GUI ZIPs. Raw main resource/procedure bytes match source with visible region; both native templates/procedures match all current source files. Original38 guided GUI ZIPs retain exact builder bytes per8TTCoI reconciliation; only shared implementation file-index addition differs.",
+            "provider-validation": "Two exact GUI raw ZIPs initialize/validate using cached AWS6.74 with zero diagnostics; both exact native GUI templates pass cfn-lint1.61. Additional mJWgd5 proof validates four distinct new expert source modules and two native branch templates. No guided validation result or matrix was repeated; no cloud plans/apply.",
+            "browser-flow": "Actual normal add-service selection/configure/generate/download for all four new expert forms; grouping and desired-status dropdown choices asserted. Native AttachMissingPermission true and explicit zero output verified; raw zero blocks export. Zero page errors or external requests.",
+            "procedures": "Each expert form exports RESOURCE-REVIEW.md covering account-wide discovery, initial/future auto-configuration, IAM managed-policy attachment and guest/exporter effects, SNS/log/S3/key dependencies, classification/receiving/retention/architecture approvals, provider/template review and saved plan/change set, actual telemetry pilot and rollback limits.",
+            "cost-inputs": "Real AppInsights metric/alarm/log/SSM/agent/network/host-overhead and Internet Monitor city-network/CloudWatch/S3/network usage/rates remain explicit owner inputs. Coverage caps are not currency budgets; no VM proxy, fixed invoice, zero-cost inactive promise or automatic savings.",
+            "data-boundary": "Synthetic local export/provider/lint only. No guest command, agent/IAM changes, monitoring or measurement collection, SNS/S3 delivery, key access or AWS deployment ran. Region/FIPS options and owner declarations do not establish classification, product approval, cryptographic validation, ATO or authorized receiving scope."
+          }
+        }
+      ],
+      "contract": "Entire offered local form generation: bounded guided same-owner VPC monitor; expert Terraform current member references, ACTIVE/INACTIVE status, caps, positive overall health thresholds and S3 delivery; native full/incremental membership, linked-account fields, desired status, caps, overall/local health structures including emitted zero and log delivery. No field or resource option silently removed; PENDING/ERROR are rejected observed states.",
+      "limitations": [
+        "Explicit zero is not qualified in the raw Terraform lane and is rejected rather than silently replaced. Native zero is a locally emitted property, not live wire/telemetry acceptance.",
+        "Linked-account fields do not establish an OAM relationship, permissions or receiving authorization.",
+        "No live resource connectivity, monitoring coverage, processing health, S3 delivery or application readiness claim.",
+        "Inactivation/deletion does not erase delivered logs or restore application routing."
+      ]
+    }
+  ],
+  "reviewRecordsChanged": true,
+  "scopeRemoved": false,
+  "liveOperations": false
+}

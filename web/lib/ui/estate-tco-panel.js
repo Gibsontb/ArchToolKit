@@ -18,9 +18,12 @@ import{estateInventoryTargetEditor}from'./estate-inventory-target-editor.js';
 import{inventoryAssignmentReportMetadata,inventoryAssignmentStorageSummary}from'../vmware/aws-inventory-assignment-report.js';
                                                    
                                                             
+import{estatePhasedTcoPanel}from'./estate-phased-tco-panel.js';
+import{normalizePhasedSourceBuckets}from'../vmware/estate-phased-tco.js';
 
 const key = 'archtoolkit.estate-cost.tco.v1';
-                                                                                                                                       
+                                                                                                                                                                                               
+                                                                                                        
 const pricingDocs                                   = {
   aws: 'https://docs.aws.amazon.com/pricing-calculator/latest/userguide/ec2-estimates.html',
   azure: 'https://learn.microsoft.com/azure/cost-management-billing/costs/pricing-calculator',
@@ -41,7 +44,7 @@ const destinations = [
 ];
 
 export function estateTcoPanel(estimate                       , lifeYears              ,
-  currency                      ) {
+  currency                      ,sourceProvenance                           ) {
   let saved                         = {};
   let inventoryDefaults                        = {};
   let inventoryScope = '';
@@ -94,6 +97,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
   refresh.input.placeholder = 'Use hardware lifespan';
   const selected = choice('provider', 'Compare on-premises with', destinations.map(({ id, name }) => ({ value: id, label: name })),
     settings('compute') ? 'custom' : 'aws');
+  const timing=select([{value:'flat',label:'Flat destination (existing comparison)'},{value:'phased',label:'Phased migration'}],'flat');timing.id='tco-comparison-timing';timing.addEventListener('change',()=>render());
   const providerKey = (provider        , id        ) => provider === 'custom' ? id : provider + '-' + id;
   const providerSave = (id        , value        ) => save(providerKey(selected.input.value, id), value);
   const quoteNumber = (id        , label        , fallback = '', integer = false) =>
@@ -430,6 +434,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
         : vendor ? el('a', { attrs: { href: vendor.url }, text: 'Vendor pricing and licensing source' }) : null);
     refresh.control.hidden = purchaseNow;
     refreshMonthly();
+    const phased=timing.value==='phased';flatContent.hidden=phased;overlap.input.disabled=phased;phase.refresh({active:phased,provider});if(phased)return;
     const current = estimate();
     const vendorName = destinations.find(({ id }) => id === provider)?.name ?? 'Destination';
     const pricing = quoteFor(provider);
@@ -561,13 +566,23 @@ export function estateTcoPanel(estimate                       , lifeYears       
       }))), 'text/csv'), { disabled: !currency.ready() }));
   }
 
+  const bucketIds=['hardware-maintenance','platform-licensing','storage','backup','power-cooling','facilities','network','operations','other-software','other-operations'];
+  const phase=estatePhasedTcoPanel(()=>{
+    const current=estimate(),sourceAnnualGrowth=sourceGrowth.value(),hardwareAnnualGrowth=hardwareGrowth.value(),discount=discountRate.value(),lifespanMonths=Math.max(1,Math.round(lifeYears()*12)),purchaseNow=initial.input.value==='purchase',nextRefresh=purchaseNow||refresh.input.value===''?lifespanMonths:refresh.value();
+    if(!current?.complete||current.capital===null||!current.rows||current.rows.length!==11||sourceAnnualGrowth===null||hardwareAnnualGrowth===null||discount===null||nextRefresh===null||nextRefresh===0)throw Error('Complete current on-premises capacity, operating buckets and horizon assumptions before phased reconciliation.');
+    const reference=sourceProvenance?.reference()??'Current on-premises assumptions';
+    const sourceBuckets=normalizePhasedSourceBuckets(current.rows.slice(1).map(([label,amount],index)=>{if(amount===null)throw Error('Source cost quantity missing: '+label);return{id:bucketIds[index] ,label,monthly:amount,reference};}));
+    const fx=currency.snapshot?.()??{code:currency.code(),unitsPerUsd:currency.code()==='USD'?'1':null};
+    return{baseline:{years:Number(years.input.value),purchaseNow,refreshMonths:lifespanMonths,firstRefreshMonths:nextRefresh,hardwareCost:current.capital,sourceMonthly:current.operating,sourceGrowth:sourceAnnualGrowth,hardwareGrowth:hardwareAnnualGrowth,discountRate:discount},sourceBuckets,sourceProvenance:sourceProvenance?.signature()??JSON.stringify({rows:current.rows,capital:current.capital,operating:current.operating}),displayCurrency:{...fx,reference:fx.code==='USD'?'USD calculation basis':'Owner-entered report conversion; units per USD'}};
+  },currency);
   const inputs = card('On-premises capacity', manual);
+  const flatContent=el('div',{class:'stack'},output,pricingSource,computeQuoteImport,computeGroupEditor,inventoryTargetEditor.element,quoteImport,cloudFields,note('Cash-flow TCO counts hardware purchases and refreshes as CapEx. Existing hardware is assumed already paid for. The monthly baseline separately shows hardware amortization. During dual-run the cloud scenario also carries source OpEx.'));
   const forecast = card('Multi-year TCO',
+    field('Comparison timing',timing),
     el('div', { class: 'field-grid' }, years.control, initial.control, refresh.control,
       sourceGrowth.control, hardwareGrowth.control, discountRate.control),
     selected.control,
-    output, pricingSource, computeQuoteImport,computeGroupEditor,inventoryTargetEditor.element,quoteImport,cloudFields,
-    note('Cash-flow TCO counts hardware purchases and refreshes as CapEx. Existing hardware is assumed already paid for. The monthly baseline separately shows hardware amortization. During dual-run the cloud scenario also carries source OpEx.'),
+    flatContent,phase.element,
     );
   const applyDestinationSizing = (quantities                                                                     ) => {
     inventoryDefaults=Object.fromEntries(['vcpu','ram','disk'].map(id=>[id,String(quantities[id                       ]??'')]));

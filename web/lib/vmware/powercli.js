@@ -23,6 +23,7 @@ import {
                   
                      
                          
+              
 } from './inventory.js';
 
                                         
@@ -43,6 +44,28 @@ const num = (value         )                     =>
 
 const bool = (value         )                      =>
   typeof value === 'boolean' ? value : undefined;
+
+/** Supplied safety metadata must never disappear through coercion or filtering. */
+function vmStorageSafetyProblem(raw      )                     {
+  if (raw.rdmGib !== undefined && (typeof raw.rdmGib !== 'number' || !Number.isFinite(raw.rdmGib) || raw.rdmGib < 0)) return 'rdmGib must be a finite nonnegative number';
+  for (const key of ['template', 'srmPlaceholder']) if (raw[key] !== undefined && typeof raw[key] !== 'boolean') return `${key} must be a boolean`;
+  if (raw.disks === undefined) return undefined;
+  if (!Array.isArray(raw.disks)) return 'disks must be an array when supplied';
+  for (const value of raw.disks) {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return 'each disk must be an object';
+    const disk = value        ;
+    if (typeof disk.label !== 'string' || !disk.label.trim() || typeof disk.capacityGib !== 'number' || !Number.isFinite(disk.capacityGib) || disk.capacityGib < 0 || typeof disk.raw !== 'boolean') return 'disk label, finite nonnegative capacityGib and boolean raw are required';
+    for (const key of ['key', 'uuid', 'rawCompatibilityMode', 'rawLunId', 'sharing', 'sharedBus']) if (disk[key] !== undefined && (typeof disk[key] !== 'string' || !(disk[key]          ).trim())) return `disk ${key} must be a nonempty string when supplied`;
+  }
+  if (typeof raw.rdmGib === 'number' && raw.rdmGib > 0 && !raw.disks.some(disk => (disk        ).raw === true)) return 'positive rdmGib conflicts with supplied disks that contain no raw mapping';
+  return undefined;
+}
+
+function readVmSafetyDisks(value         )                       {
+  if (value === undefined) return undefined;
+  // Called only after vmStorageSafetyProblem has validated every supplied row.
+  return (value          ).map(disk => ({label: str(disk.label) , capacityGib: num(disk.capacityGib) , raw: bool(disk.raw) , key: str(disk.key), uuid: str(disk.uuid), rawCompatibilityMode: str(disk.rawCompatibilityMode), rawLunId: str(disk.rawLunId), sharing: str(disk.sharing), sharedBus: str(disk.sharedBus)}));
+}
 
 function powerStateOf(value         )             {
   const text = String(value ?? '').toLowerCase();
@@ -162,6 +185,14 @@ function readVm(raw      )                     {
   return {
     name,
     uuid: str(raw.uuid),
+    // Explicit source identity metadata only: a generic UUID is not BIOS evidence.
+    vcenter: str(raw.vcenter),
+    vmId: str(raw.vmId),
+    smbiosUuid: str(raw.smbiosUuid),
+    template: bool(raw.template),
+    srmPlaceholder: bool(raw.srmPlaceholder),
+    rdmGib: num(raw.rdmGib),
+    disks: readVmSafetyDisks(raw.disks),
     powerState: powerStateOf(raw.powerState),
     host: str(raw.host),
     cluster: str(raw.cluster),
@@ -210,6 +241,11 @@ export function importCollectorJson(json        )                        {
 
   const doc = parsed        ;
   const sourceRaw = (doc.source ?? {})        ;
+
+  for (const [index, vm] of asArray(doc.vms).entries()) {
+    const problem = vmStorageSafetyProblem(vm);
+    if (problem) return {inventory: emptyInventory({kind: 'powercli'}), findings: [error('inventory.collector.invalid-vm-storage-safety', `VM row ${index + 1}: ${problem}. Re-export or reconcile the supplied safety metadata; it cannot be discarded as a safe disk.`)]};
+  }
 
   const hosts = asArray(doc.hosts)
     .map(readHost)

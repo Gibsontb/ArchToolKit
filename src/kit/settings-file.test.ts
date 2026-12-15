@@ -66,4 +66,12 @@ describe('settings files', () => {
     const out = stripSecrets({ hosts: [{ hostname: 'esx01', password: 'hunter2' }], admin_password: 'x', api_key: 'k', region: 'r' });
     expect(out).toEqual({ hosts: [{ hostname: 'esx01' }], region: 'r' });
   });
+
+  it('preserves only the exact closed wizard secrets-policy choice, never credential strings',()=>{
+    for(const choice of ['basic','secrets-manager','hsm-backed']){
+      const saved=stripSecrets({appPlans:[{design:{answers:{secretsModel:choice,api_key:'credential',password:'credential'}}}],secretsModel:choice});
+      expect(saved).toEqual({appPlans:[{design:{answers:{secretsModel:choice}}}]});
+    }
+    expect(stripSecrets({appPlans:[{design:{answers:{secretsModel:'actual-secret-value'}}}]})).toEqual({appPlans:[{design:{answers:{}}}]});
+  });
 });

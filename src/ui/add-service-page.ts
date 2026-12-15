@@ -1,8 +1,8 @@
 import {awsCloudFormationBuild} from '../cloud/aws-cloudformation-builds.ts';
 import {withAwsServiceEligibility} from '../cloud/aws-service-eligibility.ts';
 import {awsServiceDelivery} from '../cloud/aws-service-delivery.ts';
-import {servicePlacementAccount} from '../cloud/service-placement-account.ts';
-import {servicePlacementRegion} from '../cloud/service-placement-region.ts';
+import {servicePlacementAccount,rawAwsAccountBinding,rawAwsAccountSeed} from '../cloud/service-placement-account.ts';
+import {servicePlacementRegion,rawAwsRegionBinding} from '../cloud/service-placement-region.ts';
 import {error} from '../core/findings.ts';
 import { addServicesFor, type AddService } from '../cloud/add-service-catalog.ts';
 import { LANDING_ZONE_TARGETS } from './multicloud/landing-zone-flow.ts';
@@ -37,19 +37,20 @@ export function mountAddServicePage(root:HTMLElement):void {
   const details=el('div'),generator=el('div'),implementation=el('div');
   let initialPlacement=true;
   const projectRows=el('div',{class:'stack'});
-  type Build=Parameters<NonNullable<GeneratorOptions['onGenerated']>>[0]&{placementRegion:string};
+  type Build=Parameters<NonNullable<GeneratorOptions['onGenerated']>>[0]&{placementRegion:string;regionBinding?:ReturnType<typeof rawAwsRegionBinding>;regionReference?:string};
   let lastBuild:Build|undefined;
   let generation=0;
   let requestedSetup:{service:string;engine:string;blueprint:string;values?:BlueprintValues}|undefined;
   const exportService=el('button',{class:'btn btn-primary',text:'Export deployment package',attrs:{type:'button',disabled:true},on:{click:()=>{
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
     const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
-    const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:lastBuild.placementRegion,account:placement.account,placementReference:placement.reference,files:Object.keys(lastBuild.files)};
+    const accountBinding=platform.value==='aws'?rawAwsAccountBinding(lastBuild.values,lastBuild.blueprint):undefined;
+    const manifest={kind:'archtoolkit.service-deployment',version:1,platform:platform.value,service:chosen.name,resource:lastBuild.blueprint,engine:engine.value,region:lastBuild.placementRegion,account:placement.account,placementReference:placement.reference,...(accountBinding?{accountBinding}:{}),...(lastBuild.regionBinding?{regionBinding:lastBuild.regionBinding,regionReference:lastBuild.regionReference}:{}),files:Object.keys(lastBuild.files)};
     const files={...lastBuild.files,'service-deployment.json':JSON.stringify(manifest,null,2)};
     const filename=(platform.value+'-'+chosen.name).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'-deployment.zip';
     void zip(files,new Date()).then(bytes=>downloadFile(filename,bytes,'application/zip'));
   }}});
-  const project:{id:string;platform:string;environment:string;region:string;account:string;placementReference:string;service:string;engine:string;files:Readonly<Record<string,string>>}[]=[];
+  const project:{id:string;platform:string;environment:string;region:string;account:string;placementReference:string;service:string;engine:string;accountBinding?:ReturnType<typeof rawAwsAccountBinding>;regionBinding?:ReturnType<typeof rawAwsRegionBinding>;regionReference?:string;files:Readonly<Record<string,string>>}[]=[];
   let sequence=0;
   const projectData=()=>({kind:'archtoolkit.service-project',version:1,services:project.map(({files,...item})=>({...item,files:Object.keys(files)}))});
   const archive=el('button',{class:'btn btn-primary',text:'Download service project',attrs:{type:'button',disabled:true},on:{click:()=>{
@@ -61,7 +62,8 @@ export function mountAddServicePage(root:HTMLElement):void {
     if(!chosen||!lastBuild||lastBuild.findings.some(f=>f.severity==='error'))return;
     const placement=servicePlacementAccount(platform.value,lastBuild.values,account.value,lastBuild.blueprint);
     const generatedRegion=lastBuild.placementRegion;
-    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:regionEnvironment(platform.value,generatedRegion),region:generatedRegion,account:placement.account,placementReference:placement.reference,service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
+    const accountBinding=platform.value==='aws'?rawAwsAccountBinding(lastBuild.values,lastBuild.blueprint):undefined;
+    project.push({id:String(++sequence).padStart(3,'0'),platform:platform.value,environment:lastBuild.regionBinding&&lastBuild.regionBinding.status!=='literal'?lastBuild.regionBinding.status:regionEnvironment(platform.value,generatedRegion),region:generatedRegion,account:placement.account,placementReference:placement.reference,...(accountBinding?{accountBinding}:{}),...(lastBuild.regionBinding?{regionBinding:lastBuild.regionBinding,regionReference:lastBuild.regionReference}:{}),service:chosen.name,engine:engine.value,files:{...lastBuild.files}});
     drawProject();
   }}});
   const invalidate=()=>{lastBuild=undefined;add.disabled=true;exportService.disabled=true;replace(implementation);};
@@ -104,15 +106,18 @@ export function mountAddServicePage(root:HTMLElement):void {
       kindLabel:engine.value==='cloudformation'?'CloudFormation':engine.value==='terraform'?'Terraform':'Ansible',noun:'service resource',downloadExtension:engine.value==='cloudformation'?'.json':engine.value==='terraform'?'.tf':'.yml',
       settingsKind:'archtoolkit.add-service.'+engine.value,sharedPlatform:false,
       idleHint:'Configure the service resource and generate its build files.',
-      valuesFor:next=>({'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='aws'&&/^\d{12}$/.test(account.value.trim())&&next.inputs.some(input=>input.id==='account')?{account:account.value.trim()}:{}),...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}),
-      openWith:()=>({blueprint:initialBlueprint.id,values:{'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{}),...requested?.values}}),
+      valuesFor:next=>({'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='aws'?rawAwsAccountSeed(next,account.value):{}),...(platform.value==='aws'&&/^\d{12}$/.test(account.value.trim())&&next.inputs.some(input=>input.id==='account')?{account:account.value.trim()}:{}),...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{})}),
+      openWith:()=>({blueprint:initialBlueprint.id,values:{'p.region':region.value,aws_region:region.value,'r.region':region.value,region:region.value,location:region.value,'p.environment':environment()==='azure-government'?'usgovernment':'public',...(platform.value==='aws'?rawAwsAccountSeed(initialBlueprint,account.value):{}),...(platform.value==='azure'&&account.value?{'p.subscription_id':account.value}:{}),...(platform.value==='google'&&account.value?{'p.project':account.value}:{}),...requested?.values}}),
       onGenerated:result=>{
         if(currentGeneration!==generation)return;
         const placement=servicePlacementAccount(platform.value,result.values,account.value,result.blueprint);
         const findings=placement.conflict?[...result.findings,error('service.placement.account','The placement account and generated resource owner differ. Match the account selections before exporting this service project.',{path:'account'})]:result.findings;
-        const generatedRegion=servicePlacementRegion(platform.value,result.values,region.value,result.blueprint,blueprints.find(build=>build.id===result.blueprint)?.inputs.map(input=>input.id)??[]);
-        const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen!.name,region:generatedRegion,account:placement.account,engine:engine.value,files:result.files})}:result.files;
-        lastBuild={...result,files,findings,placementRegion:generatedRegion};
+        const inputKeys=blueprints.find(build=>build.id===result.blueprint)?.inputs.map(input=>input.id)??[];
+        const generatedRegion=servicePlacementRegion(platform.value,result.values,region.value,result.blueprint,inputKeys);
+        const regionBinding=platform.value==='aws'?rawAwsRegionBinding(result.values,result.blueprint,inputKeys):undefined;
+        const accountBinding=platform.value==='aws'?rawAwsAccountBinding(result.values,result.blueprint):undefined;
+        const files=platform.value==='aws'?{...result.files,'IMPLEMENTATION.md':awsServiceDelivery({service:chosen!.name,region:generatedRegion,account:placement.account,engine:engine.value,files:result.files,...(accountBinding?{accountBinding}:{}),...(regionBinding?{regionBinding}:{})})}:result.files;
+        lastBuild={...result,files,findings,placementRegion:generatedRegion,...(regionBinding?{regionBinding,regionReference:region.value}:{})};
         if(placement.conflict)replace(implementation,card('Account mismatch',el('p',{text:findings[findings.length-1]!.message})));
         else if(platform.value==='aws'&&!findings.some(f=>f.severity==='error'))replace(implementation,card('Implementation',el('p',{text:'Export this deployment package with its build files and IMPLEMENTATION.md, or add it to a multi-service project.'}),el('details',{},el('summary',{text:'View deployment instructions'}),el('pre',{text:files['IMPLEMENTATION.md']}))));
         add.disabled=findings.some(f=>f.severity==='error');exportService.disabled=add.disabled;

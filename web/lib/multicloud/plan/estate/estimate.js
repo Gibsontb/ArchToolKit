@@ -27,7 +27,7 @@ export const HOURS_PER_MONTH = 730;
                           
                                   
                        
-                                                                                                               
+                                                                                                               
                         
                             
                                         
@@ -49,7 +49,7 @@ export const HOURS_PER_MONTH = 730;
                            
                                                                              
                               
-                                                                                              
+                                                                                              
                          
                                         
                                          

@@ -38,7 +38,7 @@ const FORMAT_KEY = 'archtoolkit.settings-format';
                               
                          
                          
-                                             
+                                             
                           
                                                                                    
                                                  

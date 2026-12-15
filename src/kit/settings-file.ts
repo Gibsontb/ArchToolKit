@@ -151,7 +151,10 @@ export function stripSecrets(value: Json, path: (string | number)[] = []): Json 
   if (isRecord(value)) {
     const out: Record<string, Json> = {};
     for (const [k, v] of Object.entries(value)) {
-      if (isSecretPath([...path, k]) && typeof v === 'string') continue;
+      // A closed wizard policy choice is not credential material. Keep this
+      // exception at its exact plan path and values; other secret fields strip.
+      const wizardSecretModel=path.length===4&&path[0]==='appPlans'&&typeof path[1]==='number'&&path[2]==='design'&&path[3]==='answers'&&k==='secretsModel'&&typeof v==='string'&&['basic','secrets-manager','hsm-backed'].includes(v);
+      if (isSecretPath([...path, k]) && typeof v === 'string'&&!wizardSecretModel) continue;
       out[k] = stripSecrets(v, [...path, k]);
     }
     return out;

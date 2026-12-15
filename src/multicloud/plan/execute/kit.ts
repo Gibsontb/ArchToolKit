@@ -15,6 +15,7 @@
  */
 
 import { error, info, warning, type Finding } from '../../../core/findings.ts';
+import {assertDependencyExportAllowed} from '../dependencies.ts';
 import { defaultExecution } from '../options.ts';
 import type { ItemId, Plan, PlanDecision, TargetDesign, Tracker, WavePlan } from '../types.ts';
 import { contractViolations, EXECUTE_DIR, type ExecPath } from './contract.ts';
@@ -28,6 +29,7 @@ import { renderStatusSchema } from './schema.ts';
 import { waveKit } from './waves/index.ts';
 import { renderSourceAdapters } from '../sources/adapters.ts';
 import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.ts';
+import { INVENTORY_HOST_RESOLVER } from './inventory-host-resolver.ts';
 
 export interface ExecutionKitOptions {
   /** Exact project-relative compute roots keyed by immutable item ID. Standalone kits retain terraform/<platform>. */
@@ -85,7 +87,8 @@ export function executionKit(
   tracker?: Tracker,
   options: ExecutionKitOptions = {},
 ): ExecutionKit {
-  assertWizardHandoffExportAllowed(plan);
+  assertDependencyExportAllowed(plan);
+  assertWizardHandoffExportAllowed(plan,design);
   if (plan.mode === 'database' && plan.workloads.length > 0) {
     throw new Error('This database-only plan includes server rows. Use a plan scoped to the databases before generating execution scripts.');
   }
@@ -181,6 +184,7 @@ export function executionKit(
   const hasPs = Object.keys(files).some((f) => f.endsWith('.ps1')) || needs.some((n) => n.kind === 'pwsh-module');
   if (hasPs) needs.push(PWSH_NEED);
   put('lib/atk.sh', renderLibSh(), 'core');
+  put('lib/resolve-host.py', INVENTORY_HOST_RESOLVER, 'core');
   put('lib/Atk.psm1', renderLibPs(), 'core');
   put('status.schema.json', renderStatusSchema(), 'core');
   put('manifest/items.json', renderItemsJson(manifest), 'core');

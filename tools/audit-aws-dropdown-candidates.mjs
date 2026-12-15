@@ -1,0 +1,15 @@
+/** Static shipped-schema audit only: no Terraform, refresh, SDK or live calls. */
+import fs from 'node:fs';import path from 'node:path';import crypto from 'node:crypto';
+import {resourceBlueprint} from '../src/terraform/schema-blueprints.ts';
+import {DISCOVERED_RULES} from '../src/terraform/resource-rules-data.ts';
+import {WORK_TMP} from './work.mjs';
+const selected=[
+ {type:'aws_cognito_user_pool',path:'mfa_configuration',bad:['email_mfa_configuration','sms_configuration','software_token_mfa_configuration'],expected:['OFF','ON','OPTIONAL'],source:'https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/cognito_user_pool.html.markdown'},
+ {type:'aws_cloudfront_cache_policy',path:'parameters_in_cache_key_and_forwarded_to_origin.headers_config.header_behavior',bad:['header_behavior'],expected:['none','whitelist'],source:'https://registry.terraform.io/providers/hashicorp/aws/6.22.0/docs/resources/cloudfront_cache_policy'},
+ {type:'aws_bedrockagent_agent_action_group',path:'action_group_executor.custom_control',bad:['custom_control','lambda'],expected:['RETURN_CONTROL'],source:'https://registry.terraform.io/providers/hashicorp/aws/6.22.0/docs/resources/bedrockagent_agent_action_group'},
+ {type:'aws_appsync_source_api_association',path:'source_api_arn',bad:['source_api_arn','source_api_id'],expected:'free ARN input; mutually exclusive argument names are not ARN choices',source:'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/appsync_source_api_association'},
+ {type:'aws_dx_bgp_peer',path:'bgp_asn_long',bad:['bgp_asn','bgp_asn_long'],expected:'free decimal string1..4294967294, not argument-name choices',source:'https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dx_bgp_peer.html'},
+];
+const candidates=selected.map(item=>{const b=resourceBlueprint(item.type,'res'),input=b.inputs.find(i=>i.id==='r.'+item.path);return{...item,actualControl:input?.control,actualOptions:input?.options?.map(o=>o.value),badOffered:input?.options?.filter(o=>item.bad.includes(o.value)).map(o=>o.value),discoveredStructuralRules:DISCOVERED_RULES[item.type]??null};});
+const sourceFiles=['tools/fetch-provider-schemas.mjs','src/terraform/resource-rules-data.ts','src/terraform/schema-blueprints.ts'];
+const work=fs.mkdtempSync(path.join(WORK_TMP,'aws-dropdown-audit-'));fs.writeFileSync(path.join(work,'report.json'),JSON.stringify({staticOnly:true,candidates,sources:sourceFiles.map(file=>({file,sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')})),cause:'DISCOVERED_RULES supplies structural oneOf/allOf/minBlocks/defaults, not enums. allowedValues parses one-of/either dependency prose as choices and includes quoted argument names in valid-values prose; flat docs keyed by leafname also mix nested destination meanings.',next:'At most five actual raw-builder fixtures, one bad offered value and one documented valid control each; serial cached-provider validate only, no full matrix. Provider version availability must be checked for newer bgp_asn_long.',liveOperations:false},null,2));console.log(work);

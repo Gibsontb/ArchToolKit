@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../dependencies.js';
 /**
  * Complexity and risk per app, and the prioritisation models the providers
  * publish (addendum A.10.17; research 1.3, 1.2, 2.3.2, 3.3 and 6(e) 11).
@@ -73,7 +74,7 @@ export function appEdges(plan                                            , name 
     const ta = resolve(to);
     if (fa === name && ta && ta !== name) out.push({ to: ta, kind, from, toItem: to });
   };
-  for (const e of plan.edges) consider(e.from, e.to, e.kind);
+  for (const e of resolvedDependencies(plan).edges) consider(e.from, e.to, e.kind);
   for (const w of plan.workloads) for (const d of w.dependsOn) consider(w.name, d, 'sync');
   return out;
 }
@@ -121,7 +122,7 @@ export const DOWNTIME_POINTS                                          = Object.f
 
                                 
                        
-               
+               
                          
                                 
                                            
@@ -260,7 +261,7 @@ export const awsAnswerKey = (id        )         => `aws-complexity.${id}`;
                                                   
                             
                              
-                                                                                                 
+                                                                                                 
                          
                           
                           
@@ -337,7 +338,7 @@ export function awsComplexityScore(plan      , name        , answers            
 // ---------------------------------------------------------------------------
 
                                                                                                                                                                                          
-                                                                                                                                                                                                                                                                   
+                                                                                                                                                                                                                                                                   
 
 /** The example model's values → scores, exactly as the guide lists them. */
 export const AWS_PRIORITY_MODEL = Object.freeze({

@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../../multicloud/plan/dependencies.js';
 /**
  * Applications (`#applications`) on Application Migration (addendum A.2.2):
  * the application catalogue.
@@ -48,7 +49,7 @@ export function appDependencyRows(plan      , recs                              
     const crosses = platformOf(from) !== platformOf(to);
     seen.set(key, { from, to, kind: prev?.kind === 'sync' || kind === 'sync' ? 'sync' : 'async', crosses });
   };
-  for (const e of plan.edges) add(e.from, e.to, e.kind);
+  for (const e of resolvedDependencies(plan).edges) add(e.from, e.to, e.kind);
   for (const w of plan.workloads) for (const d of w.dependsOn) if (!d.startsWith('site:')) add(w.name, d, 'sync');
   return [...seen.values()].sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
 }

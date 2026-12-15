@@ -640,6 +640,7 @@ export function applyChoices(
   target: string,
   kind: GeneratorKind,
 ): BlueprintInput {
+  if(input.preserveControl)return input;
   // A tick box is a tick box, whatever it is called: "include the
   // key_vault_password block" is a switch, not a password.
   if (input.control === 'toggle') return input;

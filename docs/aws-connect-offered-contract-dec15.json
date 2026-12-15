@@ -1,0 +1,34 @@
+{
+  "proposalOnly": false,
+  "services": [
+    "amazon-connect-contact-lens",
+    "contact-lens-for-amazon-connect"
+  ],
+  "contract": "Actual offered native CloudFormation Rule and EvaluationForm schema/package generation through either catalog label",
+  "routes": [
+    "cfn:AWS::Connect::Rule",
+    "cfn:AWS::Connect::EvaluationForm"
+  ],
+  "newEvidence": {
+    "browser": "tools/check-connect-native-routing.mjs --rule-only",
+    "actualRuleExports": ".work/tmp/connect-native-browser-cYvf0o",
+    "exactCurrentGeneratorFiles": true,
+    "lint": "rule-lint-report.json",
+    "publishStatus": "DRAFT actual GUI export; PUBLISHED enum remains offered and unit verifies exact template preservation",
+    "expression": "AWS documented two-condition Rules Function example structure with synthetic transcript word and queue identifier; no event was submitted",
+    "negativeAndProcedure": "src/cloud/aws-connect-rule-native.test.ts validates Name, instance ARN, JSON expression shape, nonempty action lists; generated CONNECT-RULE.md covers dependencies, reviewed deployment/activation, runtime test, rollback and retained-resource handling"
+  },
+  "reusedEvidence": "Existing H0EayF actual DRAFT EvaluationForm exports through both labels and native-export-lint-winZS1/report.json; unchanged EvaluationForm generator",
+  "qualification": "Finite offered schema/package contract. Native source exposes all current registry fields and enums; tests and exports establish representative baseline plus identified validation branches, not every nested combination.",
+  "separateOperationalAcceptance": [
+    "AWS acceptance of exact Rules Function semantics/source/action combinations",
+    "Instance, integration and action dependency existence/permissions",
+    "Recording/analytics provisioning",
+    "PUBLISHED activation and synthetic event/action verification",
+    "Federal boundary approval, live suitability and charges"
+  ],
+  "liveOperations": false,
+  "reviewJsonEdited": false,
+  "accepted": true,
+  "currentGeneratorFilesReconciled": true
+}

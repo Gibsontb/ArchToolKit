@@ -58,7 +58,7 @@ import { classifyType, nearestTypes } from './catalog.js';
                                         
                                                                         
                                      
-                                                               
+                                                               
                                     
                                             
  

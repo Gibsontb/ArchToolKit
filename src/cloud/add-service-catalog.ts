@@ -72,6 +72,8 @@ import { AWS_RDS_PROXY_SERVICE } from './aws-rds-proxy-service.ts';
 import { AWS_NLB_SERVICE } from './aws-nlb-service.ts';
 import { AWS_CONFIG_SERVICE } from './aws-config-service.ts';
 import { AWS_APPCONFIG_SERVICE } from './aws-appconfig-service.ts';
+import { AWS_APPCONFIG_SESSION_READ_SERVICE } from './aws-appconfig-session-read-service.ts';
+import { AWS_BEDROCK_CLIENT_SERVICE } from './aws-bedrock-client-service.ts';
 import { AWS_LAMBDA_SQS_SERVICE } from './aws-lambda-sqs-service.ts';
 import { AWS_IDENTITY_CENTER_SERVICE } from './aws-identity-center-service.ts';
 import { AWS_STS_IDENTITY_SERVICE } from './aws-sts-identity-service.ts';
@@ -648,6 +650,10 @@ export function addServicesFor(platform:string):readonly AddService[]{
       const index=merged.findIndex(row=>row.id===id);
       if(index>=0)merged[index]={...merged[index]!,runtimeApi};
     }
+    const appConfigData=merged.find(row=>row.id==='aws-appconfig-data');
+    if(appConfigData)merged[merged.indexOf(appConfigData)]={...appConfigData,terraform:[AWS_APPCONFIG_SESSION_READ_SERVICE,...appConfigData.terraform],description:'Read one approved exact version from existing hosted/freeform AppConfig resources. Export the bounded one-shot SDK reader; configuration creation and rollout remain in the separate AppConfig setup.'};
+    const bedrockRuntime=merged.find(row=>row.id==='amazon-bedrock-runtime');
+    if(bedrockRuntime)merged[merged.indexOf(bedrockRuntime)]={...bedrockRuntime,terraform:[AWS_BEDROCK_CLIENT_SERVICE,...bedrockRuntime.terraform],description:'Export a bounded Converse or ConverseStream client for an existing approved application role and regional model. This client-only package creates no IAM policy or infrastructure; related permission setup remains separate.'};
     // The retired Chime application shared a catalog namespace with active SDK resources.
     // Move those resources to their actual SDK capabilities before lifecycle gates apply.
     // Cases has its own CloudFormation namespace; do not alias the whole Connect service.

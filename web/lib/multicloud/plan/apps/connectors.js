@@ -1,3 +1,4 @@
+import {resolvedDependencies} from '../dependencies.js';
 /**
  * Connectivity & cross-cloud connectors: every network connection one
  * application needs, named on both ends.
@@ -308,7 +309,7 @@ export function appPeers(plan      , appId        )                             
     e.kinds.add(kind);
     out.set(peer, e);
   };
-  for (const e of plan.edges) {
+  for (const e of resolvedDependencies(plan).edges) {
     const from = owner.get(e.from);
     const to = owner.get(e.to);
     if (from === app.name) note(to, 'out', e.kind);

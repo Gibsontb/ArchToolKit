@@ -30,7 +30,8 @@ import { fill, note, rowsTable } from '../multicloud/pane-kit.js';
 import { burnDownChart, cumulativeFlowChart, renderSvg } from './charts.js';
 import { BURN_TARGETS } from './timeline.js';
 import { otherPlanNode, todayIso, watchTrack,                } from './track-kit.js';
-import { PROJECT_PARTS, archiveProject, assembleMigrationProject } from '../multicloud/project.js';
+import { PROJECT_PARTS, archiveProject, assembleMigrationProject,projectWithSharedStorage } from '../multicloud/project.js';
+import{currentSharedStorageEvidence}from'../multicloud/shared-storage.js';
 import{pricingEvidencePanel}from'./pricing-evidence.js';
 import { captureReportAttachments, currentProjectDownload, projectWithPricing } from './project-pricing.js';
 import { mgnBindingPanel } from './mgn-bindings.js';
@@ -77,6 +78,9 @@ export function mount(root             , ctx             )       {
   const status = el('div', { class: 'small', attrs: { role: 'status', 'data-control': 'report-message' } });
   const pricing=pricingEvidencePanel(()=>current&&!current.failure&&current.plan===ctx.session.plan()?{plan:current.plan,decision:current.decision,design:current.design,waves:waveViews(current.plan,current.waves)}:null);
   const mgn=mgnBindingPanel(()=>current&&!current.failure&&current.plan===ctx.session.plan()?{plan:current.plan,decision:current.decision,design:current.design,waves:waveViews(current.plan,current.waves)}:undefined,'report-mgn-binding');
+  const sharedContext=()=>current&&!current.failure&&current.plan===ctx.session.plan()?{plan:current.plan,decision:current.decision,design:current.design}:undefined;
+  const sharedStatus=el('div',{class:'small',attrs:{role:'status','data-control':'report-rdm-status'}});let sharedRevision=0;
+  const refreshShared=async()=>{const revision=++sharedRevision;sharedStatus.textContent='Reading current shared-storage inventory…';try{const value=await currentSharedStorageEvidence(sharedContext);if(revision!==sharedRevision)return;sharedStatus.textContent=value.result?`Current scoped RDMs: ${value.result.report.counts.current}; reviewed ${value.result.report.counts.reviewed}; unpriced ${value.result.report.counts.unpriced}; unresolved ${value.result.report.counts.unresolved}. Separate AWS target planning subtotal USD/month: ${value.result.report.monthlyUsd}. No costs added to TCO; MGN restrictions unchanged. ${value.result.report.issues.join(' ')}`:'No current inventory available. A saved RDM ledger requires its current inventory before download.';}catch(error){if(revision===sharedRevision)sharedStatus.textContent='Shared-storage evidence withheld: '+(error instanceof Error?error.message:String(error));}};
   const targetSel = el('select', { attrs: { 'aria-label': 'Burn-down target', 'data-control': 'report-burn-target' } })                     ;
   for (const t of BURN_TARGETS) append(targetSel, el('option', { text: t.label, attrs: { value: t.value } }));
   targetSel.addEventListener('change', () => {
@@ -92,6 +96,7 @@ export function mount(root             , ctx             )       {
     card('Cumulative flow', flowBox),
     card('Pricing evidence',pricing.element),
     card('Optional reviewed MGN source linkage',mgn.element),
+    card('Shared storage planning',el('a',{class:'btn btn-small',text:'Review AWS shared storage',attrs:{href:'#landing-zones:aws'}}),el('button',{class:'btn btn-small',text:'Check current shared storage',attrs:{type:'button','data-control':'report-rdm-refresh'},on:{click:()=>void refreshShared()}}),sharedStatus),
     card('Downloads', downloads, status),
   ));
 
@@ -116,6 +121,7 @@ export function mount(root             , ctx             )       {
   const draw = (v           )       => {
     current = v;
     mgn.refresh();
+    void refreshShared();
     fill(banner, otherPlanNode(v, ctx));
     const date = reportDateOf(dateBox.value);
     const t = tiles(v.tracker, v.ctx, date);
@@ -164,10 +170,13 @@ export function mount(root             , ctx             )       {
       const binding=mgnRequested?await mgn.evidence():undefined;
       assertProjectView();
       assertAttachmentSelection();
-      const project=await projectWithMgnBindings(projectWithPricing(projectOf(),evidence?.files),binding?.batch);
+      const shared=await currentSharedStorageEvidence(sharedContext);
       assertProjectView();
       assertAttachmentSelection();
-      const assertAttachments=async()=>{assertAttachmentSelection();if(evidence)await evidence.assertCurrent();assertAttachmentSelection();if(binding)await binding.assertCurrent();assertAttachmentSelection();};
+      const project=projectWithSharedStorage(await projectWithMgnBindings(projectWithPricing(projectOf(),evidence?.files),binding?.batch),shared.files);
+      assertProjectView();
+      assertAttachmentSelection();
+      const assertAttachments=async()=>{assertAttachmentSelection();if(evidence)await evidence.assertCurrent();assertAttachmentSelection();if(binding)await binding.assertCurrent();assertAttachmentSelection();await shared.assertCurrent();assertAttachmentSelection();};
       return {project,assertAttachments,pricingEvidence:evidence?.files,mgnEvidence:binding?reportMgnEvidence(project):undefined};
     };
     fill(downloads,

@@ -37,6 +37,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { WORK_CACHE, WORK_TMP } from './work.mjs';
+import { allowedValues } from './lib/provider-allowed-values.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 /** Each generated file: its export prefix and local name → registry source, in page order. */
@@ -248,42 +249,7 @@ export function parseDoc(content) {
  * option list. The blueprints show these as a dropdown you can still type
  * into, so a set the docs under-state never blocks a value the provider takes.
  */
-export function allowedValues(text) {
-  const values = new Set();
-  const intro =
-    /\b(?:one of|valid values(?: are| is| include)?|valid options(?: are| is)?|possible values(?: are| is)?|allowed values(?: are| is)?|supported values(?: are| is)?|accepted values(?: are| is)?|must be either|can be either|either)\b[:\s]*/gi;
-  for (const m of text.matchAll(intro)) {
-    const tail = text.slice(m.index + m[0].length);
-    // To the end of the sentence: a full stop followed by a space and capital, or the end.
-    const sentence = tail.split(/\.\s+(?=[A-Z])|\.$|\n/)[0] ?? '';
-    const quoted = [...sentence.matchAll(/`([^`\s]{1,80})`|'([^'\s]{1,80})'|"([^"\s]{1,80})"/g)].map((t) => t[1] ?? t[2] ?? t[3]);
-    if (quoted.length > 0) {
-      for (const v of quoted) values.add(v);
-      continue;
-    }
-    // Schema descriptions often list the set unquoted: "Can be one of bios or
-    // efi." Taken only when every item is a bare token, so prose never is.
-    const items = sentence
-      .replace(/\.$/, '')
-      .split(/\s*,\s*(?:or\s+|and\s+)?|\s+or\s+|\s+and\s+/)
-      .map((t) => t.trim())
-      .filter(Boolean);
-    if (items.length >= 2 && items.every((t) => /^[A-Za-z0-9_.:/-]{1,60}$/.test(t))) {
-      for (const v of items) values.add(v);
-    }
-  }
-  const avi = /Enum options\s*-\s*([^.]*(?:\.\.\.)?)/i.exec(text);
-  if (avi) {
-    for (const t of avi[1].split(/,\s*/)) {
-      const v = t.trim().replace(/\.+$/, '');
-      if (/^[A-Z0-9_]{2,}$/.test(v)) values.add(v);
-    }
-  }
-  // Doc prose sometimes quotes the argument's own name or a type in the same
-  // sentence; neither is a value.
-  for (const v of [...values]) if (/^(true|false)$/i.test(v)) values.delete(v);
-  return [...values];
-}
+export { allowedValues } from './lib/provider-allowed-values.mjs';
 
 // --------------------------------------------------------- schema compact ---
 

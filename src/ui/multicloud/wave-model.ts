@@ -1,3 +1,4 @@
+import {resolvedDependencies,dependencyResolver} from '../../multicloud/plan/dependencies.ts';
 /**
  * The waves the `#waves` and `#generate` panes show, as a `WavePlan`.
  *
@@ -61,14 +62,11 @@ function syncClusters(plan: Plan, appNames: readonly string[]): Map<string, stri
     while (parent.get(x) !== x) x = parent.get(x) as string;
     return x;
   };
-  const appOf = new Map<string, string>();
-  for (const w of plan.workloads) appOf.set(w.name, w.app);
-  for (const d of plan.databases) appOf.set(d.name, d.app);
-  for (const a of plan.apps) appOf.set(a.name, a.name);
-  for (const e of plan.edges) {
+  const resolve=dependencyResolver(plan);
+  for (const e of resolvedDependencies(plan).edges) {
     if (e.kind !== 'sync') continue;
-    const a = appOf.get(e.from);
-    const b = appOf.get(e.to);
+    const a = resolve(e.from).app;
+    const b = resolve(e.to).app;
     if (a === undefined || b === undefined || a === b || !parent.has(a) || !parent.has(b)) continue;
     const ra = find(a);
     const rb = find(b);
@@ -83,7 +81,7 @@ function syncClusters(plan: Plan, appNames: readonly string[]): Map<string, stri
  */
 export function localWavePlan(plan: Plan, decision: PlanDecision): WavePlan {
   const settings = waveSettingsOf(plan);
-  const findings: Finding[] = [];
+  const findings: Finding[] = [...resolvedDependencies(plan).findings];
   // Replacing a server with SaaS still needs a data/client cutover and dependency wave,
   // even though it does not provision or replicate a target VM.
   const moving = (id: ItemId): boolean => decision.items[id]?.disposition === 'repurchase' || (decision.items[id]?.method ?? 'rebuild') !== 'none';

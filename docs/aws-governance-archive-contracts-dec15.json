@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-15",
+  "state": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "reviewRecordsChanged": true,
+  "services": [
+    {
+      "id": "taxonomy:resourcegroupstageditor",
+      "exactOffered": {
+        "terraform": [
+          "aws_service_tagging_report",
+          "res_aws_resourcegroups_group",
+          "res_aws_resourcegroups_resource"
+        ],
+        "native": [],
+        "ansible": []
+      },
+      "retainGuided": [
+        "four-commercial-regions-keys-or-approved-values-optional-type-key-filters"
+      ],
+      "newExpertRaw": [
+        "aws_resourcegroups_group",
+        "aws_resourcegroups_resource"
+      ],
+      "newExpertNative": [],
+      "rawEvidence": ".work/tmp/small-operations-expert-browser-lyjudv/report.json",
+      "guidedEvidence": ".work/tmp/governance-archive-guided-reuse-Dvo0O1/report.json",
+      "scope": "Finite exact currently offered guided plus raw resource forms. Owner-reviewed nested values and actual operational acceptance remain independent."
+    },
+    {
+      "id": "cost-optimization-hub",
+      "exactOffered": {
+        "terraform": [
+          "aws_service_costhub_enrollment",
+          "aws_service_costhub_delegate",
+          "aws_service_costhub_preferences",
+          "res_aws_costoptimizationhub_enrollment_status",
+          "res_aws_costoptimizationhub_preferences"
+        ],
+        "native": [],
+        "ansible": []
+      },
+      "retainGuided": [
+        "enrolled-account-48-preference-combinations-regular-or-bill-source",
+        "account-or-organization-enrollment-four-account-roles-two-iam-modes",
+        "single-enrolled-member-delegated-administrator"
+      ],
+      "newExpertRaw": [
+        "aws_costoptimizationhub_enrollment_status",
+        "aws_costoptimizationhub_preferences"
+      ],
+      "newExpertNative": [],
+      "rawEvidence": ".work/tmp/small-operations-expert-browser-lyjudv/report.json",
+      "guidedEvidence": ".work/tmp/governance-archive-guided-reuse-Dvo0O1/report.json",
+      "scope": "Finite exact currently offered guided plus raw resource forms. Owner-reviewed nested values and actual operational acceptance remain independent."
+    },
+    {
+      "id": "amazon-glacier",
+      "exactOffered": {
+        "terraform": [
+          "res_aws_glacier_vault",
+          "res_aws_glacier_vault_lock"
+        ],
+        "native": [],
+        "ansible": []
+      },
+      "retainGuided": [
+        "original-vault-eligibility-and-exact-catalog-reuse"
+      ],
+      "newExpertRaw": [
+        "aws_glacier_vault",
+        "aws_glacier_vault_lock"
+      ],
+      "newExpertNative": [],
+      "rawEvidence": ".work/tmp/small-operations-expert-browser-lyjudv/report.json",
+      "scope": "Original standalone vault service for already eligible customers only. Export declaration/in-progress lock or explicitly reviewed permanent lock; not S3 Glacier classes, archive retrieval/migration or whole-product/live compliance."
+    },
+    {
+      "id": "s3-glacier",
+      "exactOffered": {
+        "terraform": [
+          "res_aws_glacier_vault",
+          "res_aws_glacier_vault_lock"
+        ],
+        "native": [],
+        "ansible": []
+      },
+      "retainGuided": [
+        "original-vault-eligibility-and-exact-catalog-reuse"
+      ],
+      "newExpertRaw": [
+        "aws_glacier_vault",
+        "aws_glacier_vault_lock"
+      ],
+      "newExpertNative": [],
+      "rawEvidence": ".work/tmp/small-operations-expert-browser-lyjudv/report.json",
+      "scope": "Original standalone vault service for already eligible customers only. Export declaration/in-progress lock or explicitly reviewed permanent lock; not S3 Glacier classes, archive retrieval/migration or whole-product/live compliance."
+    },
+    {
+      "id": "aws-resource-groups",
+      "exactOffered": {
+        "terraform": [
+          "res_aws_resourcegroups_group",
+          "res_aws_resourcegroups_resource"
+        ],
+        "native": [
+          "AWS::ResourceGroups::Group",
+          "AWS::ResourceGroups::TagSyncTask"
+        ],
+        "ansible": []
+      },
+      "retainGuided": [],
+      "newExpertRaw": [
+        "aws_resourcegroups_group",
+        "aws_resourcegroups_resource"
+      ],
+      "newExpertNative": [
+        "AWS::ResourceGroups::Group",
+        "AWS::ResourceGroups::TagSyncTask"
+      ],
+      "rawEvidence": ".work/tmp/small-operations-expert-browser-lyjudv/report.json",
+      "nativeEvidence": ".work/tmp/resourcegroups-native-browser-3t4T85/report.json",
+      "scope": "Distinct canonical group service: exactly2raw+2native, including explicit active tag-sync intent. Raw resource bytes reused because the same actual resource IDs/builders are exposed, not an alias assumption. No inherited guided tagging report."
+    }
+  ],
+  "source": {
+    "helper": "src/terraform/aws-governance-archive-contracts.ts",
+    "native": "src/cloud/aws-resourcegroups-native.ts",
+    "rawBaseline": ".work/tmp/governance-archive-expert-source-cY4ZzW/report.json",
+    "nativeBaseline": ".work/tmp/resourcegroups-native-source-mTSfx1/report.json",
+    "tests": "5raw+3native focused tests pass"
+  },
+  "proofSummary": {
+    "actualRawForms": 6,
+    "actualNativeForms": 2,
+    "rawProviderValidation": "six exact downloaded ZIPs cached AWS6.74 validate clean; no plan/apply",
+    "nativeValidation": "two exact downloaded templates cached cfn-lint1.61 clean",
+    "guidedArchivesReconciled": 24,
+    "guidedNewSdkOrProviderRuns": false,
+    "liveOperations": false
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/ARG/latest/APIReference/API_ResourceQuery.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/coh-getting-started.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/coh-trusted-access.html",
+    "https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-resourcegroups-tagsynctask.html",
+    "https://docs.aws.amazon.com/servicecatalog/latest/arguide/app-tag-sync.html"
+  ],
+  "limitations": [
+    "Resource-level intent is recorded planning evidence, not effectiveIAM/APL/ATO/classification approval.",
+    "No secret/classified content or actualAWScalls; provider/native lint is not an operational validation.",
+    "ResourceGroupstaxonomy guided report and canonicalnative service are distinct entries.",
+    "Ownerretentionreference records a reference; the tool does not authenticate the underlying approval.",
+    "No invented prices/savings or automatic migration/rollback."
+  ],
+  "supplementaryReconciliation": {
+    "path": ".work/tmp/governance-archive-guided-reuse-eCj6On/report.json",
+    "meaning": "Independent source byte comparison of same24 oldarchives; per-row providerReuse hashes link already-validated Terraform bytes and exact catalog surfaces/Glacier availability. No new GUI/SDK/provider matrix."
+  },
+  "missingGatesReconciliation": {
+    "date": "2026-12-15",
+    "reviewRecordsChanged": false,
+    "newSdkMatrix": false,
+    "newProviderMatrix": false,
+    "records": [
+      {
+        "service": "taxonomy:resourcegroupstageditor",
+        "variant": "four-commercial-regions-keys-or-approved-values-optional-type-key-filters",
+        "addEvidence": {
+          "requirements": "Finite guided read-only GetResources tag coverage report, four declared commercial regions, exact account and optional resource-type/tag-key filters; keys-only versus separately approved values. Source aws-tagging-service.ts/aws-tagging-files.ts, original 19IKym40SDK cases and SihAIl10GUI packages; all10current builder files byte-exact in .work/tmp/governance-archive-guided-reuse-Dvo0O1/report.json. Resource group mutation forms are a separately qualified expert contract, not added report capability.",
+          "cost-inputs": "Metadata report does not estimate workload TCO, change tags/resources or implement savings. Owner inputs remain actual estate/resource usage, relevant request/operations/retention costs and independent correction/migration costs. Current exact guided report/config/guide unchanged; no fixed price or savings inferred from tag count. Resource-specific cost/metadata handling boundary in aws-governance-archive-contracts.ts; no new SDK/provider run."
+        }
+      },
+      {
+        "service": "cost-optimization-hub",
+        "variant": "enrolled-account-48-preference-combinations-regular-or-bill-source",
+        "addEvidence": {
+          "requirements": "Existing Active account, explicit billing-transfer context and before/after-discount estimation, member visibility and commitment recommendation preferences; no enrollment or purchase. Source src/cloud/aws-costhub-service.ts/aws-costhub-files.ts; original I991vI214SDK/L8qsNP5GUI retained; allcurrent files byte-exact across14CostHub GUI artifacts in .work/tmp/governance-archive-guided-reuse-Dvo0O1/report.json. Primary enrollment/trusted-access docs reviewed December15; control endpoint us-east-1 distinct from workload Region, no GovCloud/FIPS operation proof.",
+          "cost-inputs": "Recommendation settings and enrollment do not resize resources, buy commitments or realize savings. Owner must supply actual workload usage/rates, billing-transfer/discount/commitment context, recommendation eligibility and downstream operational/migration costs; before/after-discount estimates are not actual invoices. No fabricated TCO/rate or purchase automatic action. Exact original generated configuration/program/guide and priorSDK/provider evidence reused, including Terraform hash mapping .work/tmp/governance-archive-guided-reuse-eCj6On/report.json."
+        }
+      },
+      {
+        "service": "cost-optimization-hub",
+        "variant": "account-or-organization-enrollment-four-account-roles-two-iam-modes",
+        "addEvidence": {
+          "requirements": "Standalone/member/management-account/organization enrollment and existing/service-managed role choices; organization-wide opt-in explicitly separate from account-only, baseline/fresh confirmation and owner-account checks. Source src/cloud/aws-costhub-enrollment-service.ts/aws-costhub-enrollment-files.ts; original eNXmdx137SDK/IDSxSd8GUI retained; allcurrent files byte-exact across14CostHub GUI artifacts in .work/tmp/governance-archive-guided-reuse-Dvo0O1/report.json. Primary enrollment/trusted-access docs reviewed December15; control endpoint us-east-1 distinct from workload Region, no GovCloud/FIPS operation proof.",
+          "cost-inputs": "Recommendation settings and enrollment do not resize resources, buy commitments or realize savings. Owner must supply actual workload usage/rates, billing-transfer/discount/commitment context, recommendation eligibility and downstream operational/migration costs; before/after-discount estimates are not actual invoices. No fabricated TCO/rate or purchase automatic action. Exact original generated configuration/program/guide and priorSDK/provider evidence reused, including Terraform hash mapping .work/tmp/governance-archive-guided-reuse-eCj6On/report.json."
+        }
+      },
+      {
+        "service": "cost-optimization-hub",
+        "variant": "single-enrolled-member-delegated-administrator",
+        "addEvidence": {
+          "requirements": "Exact existing organization management owner and single enrolled member registration with trusted-access/enrollment prerequisites, retained baseline and no silent replacement. Source src/cloud/aws-costhub-delegate-service.ts/aws-costhub-delegate-files.ts; original 3iQdIK29SDK/XrNQEX1GUI retained; allcurrent files byte-exact across14CostHub GUI artifacts in .work/tmp/governance-archive-guided-reuse-Dvo0O1/report.json. Primary enrollment/trusted-access docs reviewed December15; control endpoint us-east-1 distinct from workload Region, no GovCloud/FIPS operation proof.",
+          "cost-inputs": "Recommendation settings and enrollment do not resize resources, buy commitments or realize savings. Owner must supply actual workload usage/rates, billing-transfer/discount/commitment context, recommendation eligibility and downstream operational/migration costs; before/after-discount estimates are not actual invoices. No fabricated TCO/rate or purchase automatic action. Exact original generated configuration/program/guide and priorSDK/provider evidence reused, including Terraform hash mapping .work/tmp/governance-archive-guided-reuse-eCj6On/report.json."
+        }
+      },
+      {
+        "service": "amazon-glacier",
+        "variant": "original-vault-eligibility-and-exact-catalog-reuse",
+        "addEvidence": {
+          "code-export": "Existing eligibility-only gate remains exact same2raw resource objects; fresh actualGUI downloaded vault and in-progress lock packages .work/tmp/small-operations-expert-browser-lyjudv/report.json match current source resource/procedure bytes. New irreversible intent/retention reference added to exposed lock form is explicitly a finite declaration contract, not archiveoperations.",
+          "provider-validation": "Both actual downloaded raw vault/lock Terraform modules pass cached AWS6.74 init/validate with zero diagnostics in .work/tmp/small-operations-expert-browser-lyjudv/report.json. No plan/apply, archive retrieval or lock API call.",
+          "procedures": "RESOURCE-REVIEW.md from aws-governance-archive-contracts.ts distinguishes original existing-customer2012vaults from S3classes, accesspolicy vs VaultLock, in-progress24hour period vs immutablecompletion, required permanentintent+retentionref and ignoredelete limits; includes independently approved verification/recovery/disposal/cost work. No promise of unlocking or mandatory migration.",
+          "cost-inputs": "Owner supplies actual vault storage, retrieval tier/job/request, notification, transfer, retained duplicate recovery copies and operational costs. Resource export does not retrieve inventory, price archives, move data or establish savings; no invented price.",
+          "data-boundary": "Existing-service eligibility gate covers bothcatalogIDs and aws_glacier_ resources; current primary https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html confirms closed-to-newcustomers and immutablecompletedpolicy. No archivepayload read/write/transfer or liveinitiate/complete/abort. Ownerretentionreference is recorded evidence reference, not authenticated approval or ATO. Protect policy/config/state and actual civilian/DoD/State boundary obligations separately."
+        }
+      },
+      {
+        "service": "s3-glacier",
+        "variant": "original-vault-eligibility-and-exact-catalog-reuse",
+        "addEvidence": {
+          "code-export": "Existing eligibility-only gate remains exact same2raw resource objects; fresh actualGUI downloaded vault and in-progress lock packages .work/tmp/small-operations-expert-browser-lyjudv/report.json match current source resource/procedure bytes. New irreversible intent/retention reference added to exposed lock form is explicitly a finite declaration contract, not archiveoperations.",
+          "provider-validation": "Both actual downloaded raw vault/lock Terraform modules pass cached AWS6.74 init/validate with zero diagnostics in .work/tmp/small-operations-expert-browser-lyjudv/report.json. No plan/apply, archive retrieval or lock API call.",
+          "procedures": "RESOURCE-REVIEW.md from aws-governance-archive-contracts.ts distinguishes original existing-customer2012vaults from S3classes, accesspolicy vs VaultLock, in-progress24hour period vs immutablecompletion, required permanentintent+retentionref and ignoredelete limits; includes independently approved verification/recovery/disposal/cost work. No promise of unlocking or mandatory migration.",
+          "cost-inputs": "Owner supplies actual vault storage, retrieval tier/job/request, notification, transfer, retained duplicate recovery copies and operational costs. Resource export does not retrieve inventory, price archives, move data or establish savings; no invented price.",
+          "data-boundary": "Existing-service eligibility gate covers bothcatalogIDs and aws_glacier_ resources; current primary https://docs.aws.amazon.com/amazonglacier/latest/dev/vault-lock.html confirms closed-to-newcustomers and immutablecompletedpolicy. No archivepayload read/write/transfer or liveinitiate/complete/abort. Ownerretentionreference is recorded evidence reference, not authenticated approval or ATO. Protect policy/config/state and actual civilian/DoD/State boundary obligations separately."
+        }
+      }
+    ]
+  },
+  "liveOperations": false
+}

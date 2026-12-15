@@ -82,7 +82,7 @@ export function networkEditor(o                      )                          
     save({ ...r, subnets: r.subnets.map((s) => (s.id === id ? { ...s, ...patch } : s)) });
   };
 
-  const draw = ()       => {
+  const drawOnce = ()       => {
     const focused = (document.activeElement                      )?.getAttribute?.('data-key') ?? null;
     const plan = o.plan();
     const r = rows();
@@ -215,6 +215,27 @@ export function networkEditor(o                      )                          
     if (focused) {
       const again = node.querySelector             (`[data-key="${CSS.escape(focused)}"]`);
       again?.focus();
+    }
+  };
+
+  // Removing a focused text input can synchronously commit its change event.
+  // The commit calls refresh again, so finish the current DOM mutation before
+  // drawing the latest saved rows. Never render recursively inside clear().
+  let drawing = false;
+  let pending = false;
+  let queued = false;
+  const draw = ()       => {
+    if (drawing) { pending = true; return; }
+    pending = false;
+    drawing = true;
+    try { drawOnce(); }
+    finally {
+      drawing = false;
+      if (pending && !queued) {
+        pending = false;
+        queued = true;
+        queueMicrotask(() => { queued = false; draw(); });
+      }
     }
   };
 

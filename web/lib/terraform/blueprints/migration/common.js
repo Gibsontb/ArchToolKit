@@ -724,7 +724,7 @@ export function onePerZone(subnets                       , prefer         )     
 // ---------------------------------------------------------------------------
 
                                    
-                                                                      
+                                                                      
                                                                        
                                                        
                                                                         
@@ -971,7 +971,7 @@ export function vmColumns(sizes                                    , diskTypes  
                              
                                                                                          
                         
-                                                                   
+                                                                   
                       
  
 

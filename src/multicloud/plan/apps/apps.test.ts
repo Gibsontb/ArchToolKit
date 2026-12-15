@@ -273,9 +273,9 @@ function ownFiles(files: Readonly<Record<string, string>>, dir: string, appName:
   return out;
 }
 
-/** A VM's entry in the compute contract (local.mig_vms), as text. */
+/** A VM entry keyed by this fixture's immutable workload ID, not its display name. */
 function vmEntry(text: string, name: string): string {
-  const at = text.indexOf(`    ${name} = {`);
+  const at = text.indexOf(`    ${JSON.stringify(itemId('workload', name))} = {`);
   if (at < 0) return '';
   const end = text.indexOf('\n    }\n', at);
   return text.slice(at, end);
