@@ -1,5 +1,6 @@
 import{error,type Finding}from'../../core/findings.ts';
 import{sha256}from'../../core/sha256.ts';
+import{DEFAULT_GENERATE}from'./options.ts';
 import type{Plan,TargetDesign}from'./types.ts';
 
 export type GovMigrationRegion='us-gov-east-1'|'us-gov-west-1';
@@ -34,20 +35,21 @@ function canonical(value:unknown):string{if(Array.isArray(value))return'['+value
 /** Descriptive exact binding, not a cryptographic signature or verified approval. */
 export function awsMigrationBoundarySnapshot(plan:Plan,design:Pick<TargetDesign,'platforms'>):string{
  const{review,...declaration}=plan.awsMigrationBoundary??{};
- const value=canonical({v:1,planId:plan.id,mode:plan.mode,workloads:plan.workloads,databases:plan.databases,apps:plan.apps,edges:plan.edges,requirements:plan.requirements,designOverrides:plan.designOverrides,waveSettings:plan.waveSettings,appPlans:plan.appPlans,execution:plan.execution,networks:plan.networks,sharedStorage:plan.sharedStorage,design:design.platforms,declaration});
+ const value=canonical({v:1,planId:plan.id,mode:plan.mode,workloads:plan.workloads,databases:plan.databases,apps:plan.apps,edges:plan.edges,requirements:plan.requirements,designOverrides:plan.designOverrides,waveSettings:plan.waveSettings,appPlans:plan.appPlans,execution:plan.execution,networks:plan.networks,sharedStorage:plan.sharedStorage,generate:{...DEFAULT_GENERATE,...plan.generate},governance:plan.governance,design:design.platforms,declaration});
  if(value.length>32*1024*1024)throw Error('Migration review binding exceeds the bounded supported scope.');return'sha256:'+sha256(value);
 }
 export function reviewAwsMigrationBoundary(plan:Plan,design:Pick<TargetDesign,'platforms'>,record:AwsMigrationBoundary,review:Omit<NonNullable<AwsMigrationBoundary['review']>,'snapshot'>):AwsMigrationBoundary{
  const draft=parseAwsMigrationBoundary(record,{portableImport:true}),next={...plan,awsMigrationBoundary:draft};return parseAwsMigrationBoundary({...draft,review:{...review,snapshot:awsMigrationBoundarySnapshot(next,design)}});
 }
-export function awsMigrationBoundaryFindings(plan:Plan,design:Pick<TargetDesign,'platforms'>):Finding[]{
+export function awsMigrationBoundaryFindings(plan:Plan,design:Pick<TargetDesign,'platforms'>,options:{appIds?:readonly string[]}={}):Finding[]{
  const fail=(message:string)=>[error('plan.aws-migration-boundary',message,{path:'awsMigrationBoundary'})];
  try{if(!plan.awsMigrationBoundary)return fail('Record the GovCloud migration receiving-boundary declaration and review the current design in Constraints.');const record=parseAwsMigrationBoundary(plan.awsMigrationBoundary),aws=design.platforms.filter(p=>p.platform==='aws');
+ if(options.appIds){const all=new Set(plan.apps.map(a=>a.id)),selected=new Set(options.appIds);if(all.size!==selected.size||options.appIds.length!==selected.size||[...selected].some(id=>!all.has(id)))return fail('This GovCloud profile binds the complete current VM/application scope. Select every reviewed application; subset and independently changed child-scope generation remain unqualified.');}
  if(!record.review||record.review.snapshot!==awsMigrationBoundarySnapshot(plan,design))return fail('The GovCloud migration declaration is unreviewed or its bound plan/design/wave/source scope changed. Review the current scope in Constraints.');
  if(!aws.length||aws.some(p=>p.region!==record.region||!!p.drRegion)||plan.requirements.regions.aws?.primary!==record.region||!!plan.requirements.regions.aws?.dr||plan.requirements.sovereignty==='air-gapped')return fail('The declared GovCloud account/region scope does not match the actual single-region design.');
  if(aws.some(p=>p.scope&&p.scope!==record.account))return fail('The actual AWS account scope contradicts the reviewed receiving account.');
  const compute=aws.flatMap(p=>p.compute),workloadIds=new Set(plan.workloads.map(w=>w.id)),computeIds=new Set(compute.map(c=>c.workload));
- if(!compute.length||workloadIds.size!==plan.workloads.length||computeIds.size!==compute.length||compute.length!==plan.workloads.length||compute.some(c=>c.method!=='replicate'||c.image.kind!=='replicated'||!workloadIds.has(c.workload))||plan.workloads.some(w=>!computeIds.has(w.id))||aws.some(p=>p.databases.length||p.relocate))return fail('Only one explicit replicated EC2 target per uniquely identified existing VM source is qualified by this GovCloud profile.');
+ if(!compute.length||workloadIds.size!==plan.workloads.length||computeIds.size!==compute.length||compute.length!==plan.workloads.length||compute.some(c=>(c.method!==undefined&&c.method!=='replicate')||c.image.kind!=='replicated'||!workloadIds.has(c.workload))||plan.workloads.some(w=>!computeIds.has(w.id))||aws.some(p=>p.databases.length||p.relocate))return fail('Only one explicit replicated EC2 target per uniquely identified existing VM source is qualified by this GovCloud profile.');
  if((plan.appPlans??[]).some(a=>a.origin==='new'||(a.variants.aws??[]).some(c=>c.kind!=='pattern'||c.databases.length>0||!!c.tierPattern&&c.tierPattern!=='vm')))return fail('Additional resource/configuration components, new services and non-VM application patterns are outside this GovCloud migration workflow.');
  if(plan.databases.length||plan.execution?.mgn?.replication==='agentless'||plan.workloads.length===0||plan.workloads.some(w=>!w.sourceUid)||new Set(plan.workloads.map(w=>w.sourceUid)).size!==plan.workloads.length)return fail('This bounded GovCloud workflow supports uniquely identified existing VM sources with agent-based MGN only; database, agentless, empty and unresolved scopes remain unqualified.');
  return[];}catch(cause){return fail(cause instanceof Error?cause.message:String(cause));}

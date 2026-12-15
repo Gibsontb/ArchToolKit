@@ -19,7 +19,7 @@ writeFileSync(join(out,'verify-source-binding.py'),MGN_BINDING_RUNTIME);
 writeFileSync(join(out,'fixture.json'),JSON.stringify(fixtures));
 const bash=readFileSync('src/multicloud/plan/execute/paths/aws-mgn.ts','utf8');
 assert.match(bash,/MGN_BINDING_MODE=1[\s\S]*export AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true AWS_MAX_ATTEMPTS=1/);
-assert.match(bash,/command aws "\$service" "\$@" --endpoint-url "https:\/\/\$service\.\$bound_region\.amazonaws\.com"/);
+assert.ok(bash.includes('command aws "$service" "$@" --endpoint-url')&&bash.includes("govRegion?'$endpoint_service':'$service'"));
 assert.match(bash,/if \(\( MGN_BINDING_MODE \)\); then[\s\S]*shared MGN initialization\/default-template changes are skipped[\s\S]*else\s+mgn_template "\$r"/);
 assert.match(bash,/if \[\[ "\$ATK_VERB" != status \]\]; then binding_args\+=\(--require-complete-wave\)/);
 assert.match(bash,/Present MGN source binding failed verification; no legacy fallback or operation is allowed/);

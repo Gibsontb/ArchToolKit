@@ -2,18 +2,20 @@ import{test}from'node:test';import assert from'node:assert/strict';
 import{projectWithMgnBindings,reportMgnEvidence}from'./project-mgn-bindings.ts';
 import{reportMgnEvidenceFiles}from'../../multicloud/plan/governance/mgn-evidence-files.ts';
 import{mgnBindingFixture}from'../../testing/mgn-binding-fixture.ts';
+import{govMgnFixture}from'../../testing/aws-gov-mgn-fixture.ts';
 import{reconcileMgnBindingBatch,mgnBindingFiles}from'../../vmware/aws-mgn-binding.ts';
 import{MGN_BINDING_RUNTIME}from'../../multicloud/plan/execute/paths/mgn-binding-runtime.ts';
 import{zip}from'../../kit/archive.ts';import{openZip}from'../../core/zip.ts';
-async function fixture(partial=false){
- const f=await mgnBindingFixture();
+async function fixture(partial=false,gov=false){
+ const f=gov?await govMgnFixture():await mgnBindingFixture();
  const batch=await reconcileMgnBindingBatch(partial?f.inputs.slice(0,1):f.inputs,f.inventory,f.context,f.account,1);
- const manifest={kind:'archtoolkit.migration-manifest',v:1,planId:f.context.plan.id,items:f.context.plan.workloads.map(w=>({id:w.id,name:w.name,resource:'stable-'+w.id,kind:'workload',path:'aws-mgn',wave:1,source:{platform:'vsphere',sourceUid:w.sourceUid},target:{platform:'aws',region:f.region}}))};
+ const manifest={kind:'archtoolkit.migration-manifest',v:1,planId:f.context.plan.id,...(f.context.plan.awsMigrationBoundary?{awsMigrationBoundary:f.context.plan.awsMigrationBoundary}:{}),items:f.context.plan.workloads.map(w=>({id:w.id,name:w.name,resource:'stable-'+w.id,kind:'workload',path:'aws-mgn',wave:1,source:{platform:'vsphere',sourceUid:w.sourceUid},target:{platform:'aws',region:f.region}}))};
  const p='project/migration/execute/';
  const project={root:'project',files:{'project/README.md':'# Project','project/reports/migration-project-plan.md':'# Migration','project/reports/migration-project-plan.html':'<html><body>Migration</body></html>','project/reports/generated-code-index.json':'{}',[p+'manifest/items.json']:JSON.stringify(manifest),[p+'paths/aws-mgn/mgn.sh']:'# Current script --require-complete-wave verb_prepare() verb_test() verb_cutover() verb_rollback()',[p+'paths/aws-mgn/README.md']:'# Procedure',[p+'paths/aws-mgn/verify-source-binding.py']:MGN_BINDING_RUNTIME,[p+'paths/aws-mgn/servers.json']:JSON.stringify(Object.fromEntries(f.context.plan.workloads.map(w=>[w.id,{file:'stable-'+w.id}]))),'project/code/main.tf':'# unchanged'}};
  for(const w of f.context.plan.workloads)for(const phase of ['test','cutover'])project.files[p+'paths/aws-mgn/launch/stable-'+w.id+'.'+phase+'.json']='{}';
  return{f,batch,project,manifest,p};
 }
+test('Gov project attachment requires exact current boundary and partition, never a standalone pilot claim',async()=>{const{batch,project,manifest,p}=await fixture(false,true);const attached=await projectWithMgnBindings(project,batch);const hints=JSON.parse(attached.files['project/reviewed-mgn/pilot-input-hints.json']!);assert.equal(hints.nextBuilder,null);assert.equal(hints.standalonePilotQualified,false);for(const boundary of[undefined,{...manifest.awsMigrationBoundary,account:'999999999999'}]){const changed={...project,files:{...project.files,[p+'manifest/items.json']:JSON.stringify({...manifest,awsMigrationBoundary:boundary})}};await assert.rejects(()=>projectWithMgnBindings(changed,batch));}await assert.rejects(()=>projectWithMgnBindings(project,{...batch,bindings:batch.bindings.map(b=>({...b,sourceArn:b.sourceArn.replace('arn:aws-us-gov:','arn:aws:')}))}));});
 test('combined MGN project installs exact binding bytes and metadata, preserves originals, indexes one wave and leaves unattached project identical',async()=>{
  const{f,batch,project,p}=await fixture();assert.equal(await projectWithMgnBindings(project),project);
  const result=await projectWithMgnBindings(project,batch),archive=await openZip(await zip(result.files));

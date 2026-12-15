@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "scope": "Bounded technical existing VMware agent-source MGN linkage/runtime for us-gov-east-1/us-gov-west-1, declared UNCLASSIFIED/CUI. Not whole GovCloud platform completion.",
+  "runtimeProof": ".work/tmp/gov-mgn-runtime-dFyHK3/report.json",
+  "runtimeSha256": "41382231b3410fd3ad87e9a3ae39d96f73091ffe12f952d249a85128339e8700",
+  "runtimeCases": 32,
+  "endpointModel": {
+    "sdk": "1.44.12",
+    "results": [
+      {
+        "region": "us-gov-east-1",
+        "service": "mgn",
+        "endpoint": "https://mgn-fips.us-gov-east-1.amazonaws.com"
+      },
+      {
+        "region": "us-gov-east-1",
+        "service": "ec2",
+        "endpoint": "https://ec2.us-gov-east-1.amazonaws.com"
+      },
+      {
+        "region": "us-gov-east-1",
+        "service": "sts",
+        "endpoint": "https://sts.us-gov-east-1.amazonaws.com"
+      },
+      {
+        "region": "us-gov-west-1",
+        "service": "mgn",
+        "endpoint": "https://mgn-fips.us-gov-west-1.amazonaws.com"
+      },
+      {
+        "region": "us-gov-west-1",
+        "service": "ec2",
+        "endpoint": "https://ec2.us-gov-west-1.amazonaws.com"
+      },
+      {
+        "region": "us-gov-west-1",
+        "service": "sts",
+        "endpoint": "https://sts.us-gov-west-1.amazonaws.com"
+      }
+    ],
+    "socketsAndDnsBlocked": true
+  },
+  "focusedTests": {
+    "govAndProject": 9,
+    "commercialBindingBootstrapRegionControl": 10
+  },
+  "sourceContract": [
+    "Gov sourcebindings carry exact owner-declared boundary record and sha256 snapshot; runtime manifest record equality plus account/partition/region and sourceUID/BIOS/template checks",
+    "Controller Gov modeled FIPS endpoints pinned; missing sourcebindings fail closed without legacy tags/agent installation/account initialization",
+    "Pure source metadata validation extracted without enabling standalone Gov bootstrap output",
+    "Gov standalone pilot hints explicitly unqualified, original metadata handoff contract retained",
+    "Decommission derives partition from explicit region and verifies STS account/partition and exact EC2 target ARN; source S3 ARN stripping partition-neutral"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-mgn.html",
+    "https://docs.aws.amazon.com/general/latest/gr/mgn.html",
+    "https://docs.aws.amazon.com/mgn/latest/ug/preparing-environments.html",
+    "https://aws.amazon.com/compliance/fips/"
+  ],
+  "limitations": [
+    "No live GovCloud API calls, installation, replication, EC2 launch or cutover",
+    "No agent/client/replication-plane cryptographic validation; API FIPS endpoint choice is not validated client crypto or authorization",
+    "No native Bash runtime available; shell paths tested structurally as actual generated source only",
+    "No standalone Gov bootstrap/pilot or Gov prices qualified",
+    "Parent-owned TF/manifest and actual GUI end-to-end integration remain separate evidence gates",
+    "Gov MGN metadata must exclude export-controlled content under explicit owner handling decision; declaration not independent proof"
+  ],
+  "liveDeployment": false
+}

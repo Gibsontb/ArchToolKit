@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-15",
+  "status": "SOURCE_READY_PENDING_INTEGRATED_TECHNICAL_AND_GUI_ACCEPTANCE",
+  "scope": "Optional version-1 owner declaration for existing VM/agent-based MGN/replicated EC2 targets in one of the two GovCloud regions",
+  "model": "src/multicloud/plan/aws-migration-boundary.ts",
+  "binding": "Synchronous SHA-256 of canonical current declaration, plan ID, requirements, source workload identities and settings, applications, dependency edges, actual target design, network/override, generation/backend and governance settings, deterministic wave inputs and RDM ledger. The review itself and savedAt are excluded. This is a descriptive content binding, not a signature or independently verified authority.",
+  "serialization": "Portable supported plan import retains the declaration but clears its review. Local store reload retains review. Current export re-evaluates the binding.",
+  "declarations": [
+    "UNCLASSIFIED or CUI explicitly selected",
+    "Exact Gov account/region/partition",
+    "Source/receiving/controller/log/backup boundaries",
+    "Owner, transfer and retention decisions",
+    "Authority-reviewed client crypto/product/architecture applicability and references",
+    "Explicit non-export-controlled metadata handling",
+    "Reviewing role, date and reference"
+  ],
+  "qualificationLimits": [
+    "Declarations do not grant an ATO or verify referenced evidence",
+    "SECRET, IL6, unknown classifications, air-gapped and contradictory scopes remain withheld",
+    "No database, additional resource/configuration component, new-service, non-VM, agentless or DR workflow qualification",
+    "Gov pricing and standalone bootstrap remain separate backlog",
+    "Native HSM files remain separately withheld; no standard-KMS substitution"
+  ],
+  "focusedTests": {
+    "command": "node --test src/multicloud/plan/aws-migration-boundary.test.ts src/core/sha256.test.ts",
+    "passed": 7,
+    "coverage": [
+      "Both Gov regions",
+      "Local reload versus portable import",
+      "Source/design/wave/declaration/RDM changes invalidate binding",
+      "Unsupported classifications and malformed fields/dates",
+      "Reviewed SECRET notes and IL6 answers remain withheld",
+      "One-to-one duplicate target rejection",
+      "Actual 16794-source findings and compact 71-character reference",
+      "Published SHA256 empty/short/multiblock vectors",
+      "Actual planModel full two-VM application stack preserves the reviewed full scope; subset generation is explicitly withheld"
+    ]
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-mgn.html",
+    "https://docs.aws.amazon.com/general/latest/gr/mgn.html",
+    "https://docs.aws.amazon.com/mgn/latest/ug/linux-agent.html",
+    "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/using-govcloud-arns.html"
+  ],
+  "liveGovAcceptanceVerified": false,
+  "effectiveGenerationDefaults": {
+    "normalization": "Unspecified generation settings and the unchanged default settings resolve to the same bound export configuration.",
+    "guard": "An actual backend change still invalidates review; no automatic re-signing.",
+    "focusedTest": "materializing unchanged export defaults preserves review; selecting another backend invalidates it"
+  },
+  "integratedAcceptance": {
+    "state": "OPEN_ACTUAL_REPORT_FAILURE_REPRODUCED",
+    "proof": ".work/tmp/gov-boundary-ui-49C2Ok/gov-project.zip",
+    "reason": "Normal Constraints review succeeds, but full project environment wrapper lookup and state-store/CI binding seams require correction before acceptance."
+  }
+}

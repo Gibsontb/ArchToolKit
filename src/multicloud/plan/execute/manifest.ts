@@ -19,6 +19,8 @@ import { planId8, resourceName, itemResourceName, type ExecPath } from './contra
 import type { ExecTarget } from './matrix.ts';
 import type { PathResolution } from './paths.ts';
 import { MANIFEST_KIND } from './schema.ts';
+import {isGovMgnRegion} from '../../../cloud/aws-gov-endpoints.ts';
+import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,type AwsMigrationBoundary} from '../aws-migration-boundary.ts';
 
 export interface ManifestSource {
   readonly platform: SourcePlatform;
@@ -104,6 +106,8 @@ export interface Manifest {
   readonly planId8: string;
   readonly items: readonly ManifestItem[];
   readonly waves: readonly ManifestWave[];
+  readonly awsMigrationBoundary?: AwsMigrationBoundary;
+  readonly awsMigrationBoundaryStatus?: typeof AWS_MIGRATION_BOUNDARY_STATUS;
 }
 
 const DEFAULT_GATES: readonly GateId[] = ['G1', 'G2', 'G3', 'G4'];
@@ -243,7 +247,10 @@ export function buildManifest(
       freeze,
     };
   });
-  return { kind: MANIFEST_KIND, v: 1, planId: plan.id, planId8: planId8(plan.id), items, waves: manifestWaves };
+  const boundary=design.platforms.some(p=>p.platform==='aws'&&isGovMgnRegion(p.region))&&plan.awsMigrationBoundary
+    ?parseAwsMigrationBoundary(plan.awsMigrationBoundary):undefined;
+  return { kind: MANIFEST_KIND, v: 1, planId: plan.id, planId8: planId8(plan.id), items, waves: manifestWaves,
+    ...(boundary?{awsMigrationBoundary:boundary,awsMigrationBoundaryStatus:AWS_MIGRATION_BOUNDARY_STATUS}:{}) };
 }
 
 export function renderItemsJson(m: Manifest): string {
