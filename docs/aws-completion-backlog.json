@@ -5,13 +5,13 @@
   "counts": {
     "catalogEntries": 702,
     "reviewed": 275,
-    "locallyVerified": 156,
-    "open": 546,
+    "locallyVerified": 158,
+    "open": 544,
     "integrationOpen": 4
   },
   "actionGroups": {
     "follow-canonical-service": {
-      "count": 26,
+      "count": 25,
       "ids": [
         "access-analyzer",
         "agent-registry-control",
@@ -28,7 +28,6 @@
         "amazon-sagemaker",
         "amazon-simple-systems-manager-ssm",
         "aws-certificate-manager-private-certificate-authority",
-        "aws-cloudhsm-v2",
         "aws-codestar-connections",
         "aws-identity-and-access-management-access-analyzer",
         "aws-route-53-application-recovery-controller",
@@ -42,7 +41,7 @@
       ]
     },
     "qualify-and-complete-existing-resource-forms": {
-      "count": 228,
+      "count": 227,
       "ids": [
         "account-access",
         "agents-for-amazon-bedrock",
@@ -135,7 +134,6 @@
         "aws-cloud-control-api",
         "aws-cloud9",
         "aws-cloudformation",
-        "aws-cloudhsm",
         "aws-codecommit",
         "aws-codedeploy",
         "aws-codestar-notifications",
@@ -275,7 +273,7 @@
       ]
     },
     "closed-local-review": {
-      "count": 156,
+      "count": 158,
       "ids": [
         "agent-toolkit-for-aws",
         "alexa-for-business",
@@ -352,6 +350,8 @@
         "aws-business-support",
         "aws-cloud-development-kit-aws-cdk",
         "aws-cloud-digital-interface-sdk",
+        "aws-cloudhsm",
+        "aws-cloudhsm-v2",
         "aws-cloudshell",
         "aws-command-line-interface",
         "aws-console-mobile-application",
@@ -8385,10 +8385,10 @@
       "id": "aws-cloudhsm",
       "name": "AWS CloudHSM",
       "domain": "other-catalog-services",
-      "action": "qualify-and-complete-existing-resource-forms",
+      "action": "closed-local-review",
       "wiring": "existing-resource-forms",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -8398,22 +8398,19 @@
       "reviewedVariants": [
         {
           "id": "v2-api-terraform-reuse-and-retired-hsm1-hardware-block",
-          "missingEvidence": [
-            "code-export",
-            "provider-validation",
-            "procedures",
-            "cost-inputs"
-          ]
+          "missingEvidence": []
+        },
+        {
+          "id": "current-expert-terraform-cluster-and-hsm",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-expert-native-cluster",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:code-export",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:provider-validation",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:procedures",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:cost-inputs"
-      ],
-      "rationale": "CloudHSMv2 name now exposes actual currentTerraformresources andnewretiredHSM1clusterselection isblocked. Fullnetwork/bootstrap/custodian/certification/crypto/migration/operational/native qualification remainopen.",
+      "openGates": [],
+      "rationale": "Current resource forms and owner-controlled setup/recovery procedures locally qualified within explicit bounds. API v2 and hardware/mode labels are not a cryptographic certificate, working client, initialized cluster or government authorization.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8421,10 +8418,10 @@
       "id": "aws-cloudhsm-v2",
       "name": "AWS CloudHSM V2",
       "domain": "other-catalog-services",
-      "action": "follow-canonical-service",
+      "action": "closed-local-review",
       "wiring": "existing-resource-forms",
       "reviewDisposition": "alias",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": "aws-cloudhsm",
       "availability": null,
       "dedicatedBuilds": [],
@@ -8441,10 +8438,8 @@
           "missingEvidence": []
         }
       ],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle"
-      ],
-      "rationale": "CloudHSMv2 reuses actual current Terraform resources and the now independently confirmed published AWS::CloudHSM::Cluster native type. Both engines block new retired HSM1 hardware. Full network/HSM creation/bootstrap/custodian/CMVP/crypto/application/migration/operational/provider deployment qualification remains open.",
+      "openGates": [],
+      "rationale": "Current resource forms and owner-controlled setup/recovery procedures locally qualified within explicit bounds. API v2 and hardware/mode labels are not a cryptographic certificate, working client, initialized cluster or government authorization.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

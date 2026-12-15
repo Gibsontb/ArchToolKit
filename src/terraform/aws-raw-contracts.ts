@@ -1,3 +1,4 @@
+import{infraFieldInputs,infraFieldFindings}from'./aws-infra-field-corrections.ts';
 /** Resource-specific corrections around the provider-derived expert forms. */
 import type { BlueprintInput, BlueprintValues } from '../kit/blueprint.ts';
 import{cloudhsmRawFindings,cloudhsmProcedure}from'../cloud/aws-cloudhsm-expert.ts';
@@ -8,6 +9,7 @@ import {dlmRawInputs,dlmRawFindings,dlmRawProcedure} from './aws-dlm-expert.ts';
 import {coreExpertInputs,coreExpertFindings,coreExpertProcedure} from './aws-core-expert-contracts.ts';
 import{governanceArchiveInputs,governanceArchiveFindings,governanceArchiveProcedure}from'./aws-governance-archive-contracts.ts';
 import {databaseWorkflowInputs,databaseWorkflowFindings,databaseWorkflowProcedure} from './aws-database-workflow-contracts.ts';
+import{infraRetentionInputs,infraRetentionFindings,infraRetentionProcedure}from'./aws-infra-retention-contracts.ts';
 
 export const FIREHOSE_DESTINATIONS = ['extended_s3', 'redshift', 'elasticsearch', 'splunk', 'http_endpoint', 'opensearch', 'opensearchserverless', 'snowflake', 'iceberg'] as const;
 export const FIREHOSE_BACKUP_MODES: Readonly<Record<string, readonly string[]>> = {
@@ -19,6 +21,8 @@ const KVS_TYPES=new Set(['aws_cloudfrontkeyvaluestore_key','aws_cloudfrontkeyval
 const TYPES = new Set(['aws_kinesis_firehose_delivery_stream', 'aws_fsx_windows_file_system','aws_codeguruprofiler_profiling_group',...KVS_TYPES]);
 const DROPDOWN_TYPES=new Set(['aws_cognito_user_pool','aws_cloudfront_cache_policy','aws_bedrockagent_agent_action_group','aws_appsync_source_api_association','aws_dx_bgp_peer','aws_scheduler_schedule','aws_networkmonitor_probe','aws_pipes_pipe','aws_account_primary_contact']);
 export function rawAwsInputs(type: string, inputs: BlueprintInput[]): BlueprintInput[] {
+  inputs=infraFieldInputs(type,inputs);
+  inputs=infraRetentionInputs(type,inputs);
   inputs=governanceArchiveInputs(type,inputs);
   inputs=databaseWorkflowInputs(type,inputs);
   inputs=pipesRegionRawInputs(type,inputs);
@@ -58,7 +62,7 @@ export function rawAwsInputs(type: string, inputs: BlueprintInput[]): BlueprintI
 export function rawAwsFindings(type: string, values: BlueprintValues, inputs: readonly BlueprintInput[]): Finding[] {
   if (!type.startsWith('aws_')) return [];
   const hsmFindings=cloudhsmRawFindings(type,values);if(hsmFindings.length)return hsmFindings;
-  const findings: Finding[] = [...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values)];
+  const findings: Finding[] = [...infraFieldFindings(type,values),...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values),...infraRetentionFindings(type,values)];
   const value = (path: string) => String(values[`r.${path}`] ?? '').trim();
   const enabled = (path: string) => values[`b.${path}`] === true || values[`b.${path}`] === 'true';
   const fail = (path: string, message: string) => findings.push(error('terraform.raw.contract', message, { path: `r.${path}` }));
@@ -104,6 +108,7 @@ export function rawAwsFindings(type: string, values: BlueprintValues, inputs: re
 }
 
 export function rawAwsProcedure(type: string): string | undefined {
+  const infra=infraRetentionProcedure(type);if(infra)return infra;
   const hsm=cloudhsmProcedure(type);if(hsm)return hsm;
   const governance=governanceArchiveProcedure(type);if(governance)return governance;
   const workflow=databaseWorkflowProcedure(type);if(workflow)return workflow;

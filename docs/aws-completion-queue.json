@@ -3,10 +3,10 @@
   "softwareComplete": false,
   "policy": "Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.",
   "counts": {
-    "openServices": 546,
+    "openServices": 544,
     "unresolvedEntries": 140,
-    "canonicalDependencies": 26,
-    "requirementsReviews": 53,
+    "canonicalDependencies": 25,
+    "requirementsReviews": 52,
     "coverageReconciliations": 40
   },
   "integration": [
@@ -8806,83 +8806,6 @@
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
       "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-cloudhsm",
-      "name": "AWS CloudHSM",
-      "domain": "other-catalog-services",
-      "work": "finish-explicit-variant-requirements",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "res_aws_cloudhsm_v2_cluster",
-          "res_aws_cloudhsm_v2_hsm"
-        ],
-        "ansible": [],
-        "native": [
-          "AWS::CloudHSM::Cluster"
-        ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:code-export",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:provider-validation",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:procedures",
-        "v2-api-terraform-reuse-and-retired-hsm1-hardware-block:cost-inputs"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "v2-api-terraform-reuse-and-retired-hsm1-hardware-block",
-          "missingEvidence": [
-            "code-export",
-            "provider-validation",
-            "procedures",
-            "cost-inputs"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "aws-cloudhsm-v2",
-      "name": "AWS CloudHSM V2",
-      "domain": "other-catalog-services",
-      "work": "canonical-dependency",
-      "dependsOn": [
-        "aws-cloudhsm"
-      ],
-      "existing": {
-        "terraform": [
-          "res_aws_cloudhsm_v2_cluster",
-          "res_aws_cloudhsm_v2_hsm"
-        ],
-        "ansible": [],
-        "native": [
-          "AWS::CloudHSM::Cluster"
-        ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "canonical-service-open-or-alias-cycle"
-      ],
-      "requirements": [],
-      "requirementsStatus": "follow-canonical-requirements",
-      "progress": null,
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "v2-api-terraform-reuse-and-retired-hsm1-hardware-block",
-          "missingEvidence": []
-        },
-        {
-          "id": "native-cluster-published-registry-and-retired-hardware-guard",
-          "missingEvidence": []
-        }
-      ]
     },
     {
       "id": "aws-cloudtrail",
@@ -18063,6 +17986,8 @@
     "aws-business-support",
     "aws-cloud-development-kit-aws-cdk",
     "aws-cloud-digital-interface-sdk",
+    "aws-cloudhsm",
+    "aws-cloudhsm-v2",
     "aws-cloudshell",
     "aws-command-line-interface",
     "aws-console-mobile-application",

@@ -1,5 +1,6 @@
 import type {Blueprint,BlueprintInput} from '../kit/blueprint.ts';
 import{withCloudhsmNative,CLOUDHSM_NATIVE_TYPE}from'./aws-cloudhsm-expert.ts';
+import{withInfraRetentionNative}from'./aws-infra-retention-native.ts';
 import{withResourceGroupsNative,RESOURCEGROUPS_NATIVE_TYPES}from'./aws-resourcegroups-native.ts';
 import{withPipesRegionNative,PIPES_REGION_NATIVE_TYPES}from'./aws-pipes-region-switch-expert.ts';
 import {withProfilerNativeSetup} from './aws-profiler-native.ts';
@@ -61,6 +62,7 @@ export function awsCloudFormationBuild(type:string):Blueprint|undefined{
  if(RESOURCEGROUPS_NATIVE_TYPES.includes(type))return withResourceGroupsNative(blueprint,type);
  if(type===CLOUDHSM_NATIVE_TYPE)return withCloudhsmNative(blueprint);
  if(PIPES_REGION_NATIVE_TYPES.includes(type))return withPipesRegionNative(blueprint,type);
+ if(type==='AWS::Rbin::Rule')return withInfraRetentionNative(blueprint);
  if(DATABASE_WORKFLOW_NATIVE_TYPES.includes(type))return withDatabaseWorkflowNative(blueprint,type);
  if(CORE_EXPERT_NATIVE_TYPES.includes(type))return withCoreExpertNative(blueprint,type);
  if(type==='AWS::CodeGuruProfiler::ProfilingGroup')return withProfilerNativeSetup(blueprint);
