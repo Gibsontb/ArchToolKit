@@ -1,3 +1,4 @@
+import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.ts';
 /**
  * Per-app and stacked generation (addendum A.2.5).
  *
@@ -211,6 +212,7 @@ function appRecord(plan: Plan, slice: Plan, options: AppStackOptions): string {
  * the same, and its rows in the shared grids are the same rows.
  */
 export function generateAppStack(plan: Plan, appIds: readonly string[], options: AppStackOptions = {}): AppStackResult {
+  assertWizardHandoffExportAllowed(plan);
   const findings: Finding[] = [];
   const folder = sliceFolder(plan, appIds);
   let slice = placedSlice(plan, appIds, options.engine);

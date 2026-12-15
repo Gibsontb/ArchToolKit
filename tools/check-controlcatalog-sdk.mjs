@@ -1,13 +1,15 @@
+import {metadataAuthorizationPythonFixture} from './metadata-authorization-fixtures.mjs';
 /** Focused real SDK model/Stubber qualification. Synthetic metadata, no AWS/network calls. */
 import{mkdtempSync,writeFileSync}from'node:fs';import{join}from'node:path';import{spawnSync}from'node:child_process';import assert from'node:assert/strict';import{WORK_TMP}from'./work.mjs';import{controlCatalogProgram}from'../src/cloud/aws-controlcatalog-files.ts';
 const work=mkdtempSync(join(WORK_TMP,'controlcatalog-sdk-'));writeFileSync(join(work,'READ-CATALOG.py'),controlCatalogProgram);
 writeFileSync(join(work,'test.py'),String.raw`import copy,datetime,json,os,runpy,socket,sys
 from pathlib import Path
+${metadataAuthorizationPythonFixture("control-catalog")}
 if os.environ.get('AWS_SDK_SITE'):sys.path.insert(0,os.environ['AWS_SDK_SITE'])
 import boto3,botocore
 from botocore.config import Config
 from botocore.stub import Stubber
-root=Path(__file__).parent;m=runpy.run_path(str(root/'READ-CATALOG.py'));account='123456789012';base={'region':'us-east-1','account':account,'operation':'CONTROLS','pages':2,'approved':True};count=0
+root=Path(__file__).parent;m=runpy.run_path(str(root/'READ-CATALOG.py'));account='123456789012';base={'region':'us-east-1','account':account,'operation':'CONTROLS','pages':2,'approved':True,'authorization':synthetic_authorization()};count=0
 control='arn:aws:controlcatalog:::control/abc123';alias='arn:aws:controltower:us-east-1::control/AWS-GR_TEST';domain='arn:aws:controlcatalog:::domain/domain1';objective='arn:aws:controlcatalog:::objective/objective1';common='arn:aws:controlcatalog:::common-control/common1';now=datetime.datetime(2026,12,3,tzinfo=datetime.timezone.utc)
 def deny(*a,**kw):raise AssertionError('Network forbidden')
 socket.create_connection=deny;socket.socket.connect=deny;socket.getaddrinfo=deny

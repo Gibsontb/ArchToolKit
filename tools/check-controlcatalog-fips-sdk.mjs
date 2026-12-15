@@ -1,8 +1,10 @@
+import {metadataAuthorizationPythonFixture} from './metadata-authorization-fixtures.mjs';
 /** US1 published commercial FIPS profile delta, not a rerun of the prior commercial/GovCloud matrices. */
 import{mkdtempSync,writeFileSync}from'node:fs';import{join}from'node:path';import{spawnSync}from'node:child_process';import assert from'node:assert/strict';import{WORK_TMP}from'./work.mjs';import{controlCatalogProgram}from'../src/cloud/aws-controlcatalog-files.ts';
 const work=mkdtempSync(join(WORK_TMP,'controlcatalog-fips-sdk-'));writeFileSync(join(work,'READ-CATALOG.py'),controlCatalogProgram);
 writeFileSync(join(work,'test.py'),String.raw`import copy,datetime,json,os,runpy,socket,sys
 from pathlib import Path
+${metadataAuthorizationPythonFixture("control-catalog")}
 if os.environ.get('AWS_SDK_SITE'):sys.path.insert(0,os.environ['AWS_SDK_SITE'])
 import boto3,botocore
 from botocore.config import Config
@@ -12,7 +14,7 @@ def blocked(*args,**kwargs):raise AssertionError('Network forbidden')
 socket.create_connection=blocked;socket.socket.connect=blocked;socket.getaddrinfo=blocked;socket.socket.connect_ex=blocked
 def fixture(op='CONTROLS',region='us-east-1',profile='FIPS_ENDPOINTS'):
  part=m['partition'](region);prefix='arn:'+part+':controlcatalog:::';control=prefix+'control/abc123';domain=prefix+'domain/domain1';objective=prefix+'objective/objective1';common=prefix+'common-control/common1'
- c={'region':region,'account':account,'operation':op,'approved':True}
+ c={'region':region,'account':account,'operation':op,'approved':True,'authorization':synthetic_authorization(region)}
  if profile is not None:c['endpointProfile']=profile
  if op!='GET':c['pages']=2
  row={'Arn':control,'Name':'Synthetic control','Description':'Synthetic only'}

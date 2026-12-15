@@ -19,6 +19,7 @@ import { PROXMOX_OVF_IMPORT } from '../../multicloud/plan/dcexit/proxmox.ts';
 import { prefillVmwareInventory } from '../multicloud/sources-model.ts';
 import { vendorLandingZoneCard } from '../multicloud/vendor-landing-zone.ts';
 import { LANDING_ZONE_TARGETS, landingZoneTarget, orderPlatformOptions } from '../multicloud/landing-zone-flow.ts';
+import {mountWizardHandoffReview} from '../multicloud/wizard-handoff-review.ts';
 
 import type { PaneContext } from '../plan-shell.ts';
 
@@ -65,6 +66,8 @@ export function projectPathOptions(from: string, to: string, mode: PlanMode): re
 }
 
 export function mount(root: HTMLElement, ctx: PaneContext): void {
+  const handoff=new URLSearchParams(ctx.arg()).get('handoff');
+  if(handoff){void mountWizardHandoffReview(root,ctx,handoff);return;}
   const multiCloud = ctx.page === 'migration-utilities';
   const currentPlatformOptions = multiCloud ? operationsOptions : deploymentOptions;
   const preset = new URLSearchParams(ctx.arg());

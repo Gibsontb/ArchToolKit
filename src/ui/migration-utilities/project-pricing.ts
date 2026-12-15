@@ -31,6 +31,12 @@ export function projectWithPricing<T extends ProjectFiles>(project: T, evidence?
   return { ...project, files: Object.fromEntries(Object.entries(files).sort(([a], [b]) => a.localeCompare(b))) };
 }
 
+/** An absent attachment becoming requested must never be silently omitted by an in-flight export. */
+export function captureReportAttachments(pricing:()=>boolean,mgn:()=>boolean){
+  const pricingRequested=pricing(),mgnRequested=mgn();
+  return {pricingRequested,mgnRequested,assertCurrent:()=>{if(pricing()!==pricingRequested||mgn()!==mgnRequested)throw Error('Report attachments changed during generation. Review the current attachments and download again.');}};
+}
+
 /** Guard both sides of async archive generation, including the final inventory reread. */
 export async function currentProjectDownload<T>(build: () => T | Promise<T>, assertView: () => void, assertPricing?: () => Promise<void>): Promise<T> {
   assertView();

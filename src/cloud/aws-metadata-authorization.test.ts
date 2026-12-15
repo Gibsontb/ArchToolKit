@@ -44,3 +44,13 @@ test('authority-declared nonapplicability needs its own evidence; required archi
   const independent={...record,clientCrypto:{applicability:'NOT_APPLICABLE',authorityRef:'TEST review',reason:'TEST scope decision'},architecture:{applicability:'REQUIRED',authorityRef:'TEST review',reason:'TEST scope decision',approvalRef:'TEST approval'}};
   assert.deepEqual(validateMetadataAuthorization(independent,'control-catalog',record.account,record.region),independent);
 });
+
+test('unsupported classified scopes and a different receiving boundary cannot become enabled by filled references',()=>{
+  for(const service of ['directory-data','control-catalog'] as const){
+    const record=metadataAuthorizationFixture(service);
+    for(const classification of ['CLASSIFIED','SECRET','TOP_SECRET','UNKNOWN','unclassified',''])
+      assert.throws(()=>validateMetadataAuthorization({...record,classification},service,record.account,record.region));
+    assert.throws(()=>validateMetadataAuthorization({...record,transfer:{...record.transfer,destinationBoundary:'another-boundary'}},service,record.account,record.region));
+    assert.equal(validateMetadataAuthorization({...record,classification:'CUI'},service,record.account,record.region).classification,'CUI');
+  }
+});

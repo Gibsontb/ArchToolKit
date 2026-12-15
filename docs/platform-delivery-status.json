@@ -8,10 +8,10 @@
       "liveDeployment": "not-run-or-not-recorded",
       "counts": {
         "catalogEntries": 702,
-        "reviewed": 264,
-        "locallyVerified": 118,
-        "open": 584,
-        "integrationOpen": 7
+        "reviewed": 274,
+        "locallyVerified": 128,
+        "open": 574,
+        "integrationOpen": 6
       },
       "scopeErrors": [],
       "services": [
@@ -333,11 +333,14 @@
           "id": "amazon-bedrock-runtime",
           "name": "Amazon Bedrock Runtime",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "da3750837e9856d4df8de0c6f5f2b595bb9f74e8f82d9992ede0bdec14f7baa4",
+          "disposition": "runtime-api",
+          "currentWiring": "aeec61be9f5b15735bc083a496716177a83093596d0bfd0d00b9742fdd5e0cea",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "catalog-wiring-changed-review-required",
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -521,10 +524,8 @@
           "disposition": "workflow",
           "currentWiring": "5ddefdd7ce8af42c247566871e48f7c8758e60176754eb7f9886b88135ca36d9",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -592,10 +593,8 @@
           "disposition": "workflow",
           "currentWiring": "df84f052f611adbd75d689093fe9aaee08ff7097b38eab0891dee8baf21136bc",
           "variants": 2,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -884,10 +883,8 @@
           "disposition": "workflow",
           "currentWiring": "0c56c0e59dc5b1e7ad3bd1c49c8394e3ba35f0033115c65b0dd9ed85666a3f83",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -959,11 +956,13 @@
           "id": "amazon-connect-participant-service",
           "name": "Amazon Connect Participant Service",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "463bb1c760730f4bdafc9772a0128fb4d21c21eb5b39f2473c75dae54adbeec6",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1124,11 +1123,13 @@
           "id": "amazon-dynamodb-streams",
           "name": "Amazon DynamoDB Streams",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "4fd521ea94d4873302dc40d32697451a8930a51394f78888dad99c459282cd26",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1174,11 +1175,13 @@
           "id": "amazon-eks-auth",
           "name": "Amazon EKS Auth",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "ffec39998576ba1500ee4c54d67a3bec823595fc2a37b5b9c983421eed7239be",
+          "disposition": "runtime-api",
+          "currentWiring": "2f7067772c7a2ed8bc98b8753a7060380273f69106173391a256a96ca6e528ee",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1685,10 +1688,8 @@
           "disposition": "runtime-api",
           "currentWiring": "ae0ab4fa94ca050d11dc82248c8b33627ec487b6bc635594523eba0b079ccee7",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -1849,11 +1850,13 @@
           "id": "amazon-lex-runtime-v2",
           "name": "Amazon Lex Runtime V2",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "865465150d620512549d027399ae33af6cce9b9d18468de1c8b59ccedb31e082",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -1985,10 +1988,8 @@
           "disposition": "workflow",
           "currentWiring": "8acf16ddf77c5a40301b9afbdd9d9da714e109028cb6e9d3526efcc7fd2b4d36",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -2294,11 +2295,13 @@
           "id": "amazon-personalize-events",
           "name": "Amazon Personalize Events",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "6e85c9123ef98d561feede0e4a4a386281ecfa0582c7f04789fd4936a62508a3",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2307,11 +2310,13 @@
           "id": "amazon-personalize-runtime",
           "name": "Amazon Personalize Runtime",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "ec5b03695c70bf913314f0bd21ccc4c102a072e2727099ea1afb9b8c89695501",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -2377,10 +2382,8 @@
           "disposition": "workflow",
           "currentWiring": "6a5aab6c9976fa2ceed0486a0462b5d884f0565431500fd8d316f938a4aa1fb0",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -2622,10 +2625,8 @@
           "disposition": "workflow",
           "currentWiring": "34da4961df4d151d9acdd4fab2c82fac04c37969e578f3127764a486e0704109",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -2748,11 +2749,14 @@
           "id": "amazon-sagemaker-runtime",
           "name": "Amazon SageMaker Runtime",
           "category": "other",
-          "disposition": "unreviewed",
-          "currentWiring": "15c44f1c6d7f4d5126d7a136ad302c841d11ed76b8e5215571856b03b15fdf9b",
+          "disposition": "runtime-api",
+          "currentWiring": "3ea9eb79082b34db601dc38b34cbd632050028dc6cff340a07c872ecc3157f47",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "catalog-wiring-changed-review-required",
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -3481,11 +3485,13 @@
           "id": "aws-appconfig-data",
           "name": "AWS AppConfig Data",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "6b2a067ac24cc03b190045808c4feb87bd82ad78f9dc8aa853cda9196cbcc37d",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -4694,10 +4700,8 @@
           "disposition": "workflow",
           "currentWiring": "46653751de76996ef622f3bd2685a2ac8269e9561a03ef2605e7f036a3ffc157",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -5050,11 +5054,13 @@
           "id": "aws-iot-data-plane",
           "name": "AWS IoT Data Plane",
           "category": "other",
-          "disposition": "unreviewed",
+          "disposition": "runtime-api",
           "currentWiring": "937bdfbb6082e5b31ab1a06989dbba1fbadd971cc64106fb7717d1900558cb89",
           "variants": 0,
           "open": [
-            "disposition-review"
+            "explicit-remaining-requirements",
+            "explicit-variant-list",
+            "variant-coverage-review"
           ],
           "state": "open",
           "liveDeployment": "not-run-or-not-recorded"
@@ -5749,7 +5755,6 @@
           "currentWiring": "36fdb438f14663506919990b2a84a57a874d295d6ab803a28c1d36d91a828416",
           "variants": 11,
           "open": [
-            "explicit-remaining-requirements",
             "variant-coverage-review"
           ],
           "state": "open",
@@ -6164,10 +6169,8 @@
           "disposition": "workflow",
           "currentWiring": "a340502000c286dc37a5e4a749f3c4c457cd1ac7403fa66262044582f0dfffbd",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -6542,10 +6545,8 @@
           "disposition": "workflow",
           "currentWiring": "341b339d9876039ddebe2d94483c953a058c647d2248ca8c87f2c8891b236374",
           "variants": 1,
-          "open": [
-            "variant-coverage-review"
-          ],
-          "state": "open",
+          "open": [],
+          "state": "locally-verified",
           "liveDeployment": "not-run-or-not-recorded"
         },
         {
@@ -9128,8 +9129,7 @@
           "state": "open",
           "evidence": null,
           "open": [
-            "integration-evidence",
-            "explicit-remaining-requirements"
+            "integration-evidence"
           ]
         },
         {
@@ -9137,8 +9137,7 @@
           "state": "open",
           "evidence": null,
           "open": [
-            "integration-evidence",
-            "explicit-remaining-requirements"
+            "integration-evidence"
           ]
         },
         {
@@ -9146,17 +9145,14 @@
           "state": "open",
           "evidence": null,
           "open": [
-            "integration-evidence",
-            "explicit-remaining-requirements"
+            "integration-evidence"
           ]
         },
         {
           "id": "module-isolation-and-navigation",
-          "state": "open",
-          "evidence": null,
-          "open": [
-            "integration-evidence"
-          ]
+          "state": "locally-verified",
+          "evidence": "December15 actual normal-use module isolation: module-isolation-pXXC6D/report.json against real host-context start.bat loopbackserver checks8pagevisits including actualhomepagecardclicks forInventory/TCO/ApplicationMigration/VCFsizing/VCFspec and deliberatelegacywizardredirect plusReportsanchor. Correcttitles/roots, exactsharedsyntheticestate+savedAt unchanged, independentAWS/AzureTCOrates preserved, zero pageerrors/externalrequests. Earlier interceptedpage proof module-isolation-y2TPwq agrees. This qualifies navigation/source-and-rate isolation, not allmodulefeatures or livecloudworkflows. start.bat-isolated-HBFtRQ4mockcases separately qualify missingNode/fakeWinGet/discovery/absolutePowerShell andexistingNode/no-openport; no realinstallation. Actualstart.bat hostbuild1095/16 served successfully; sandboxloopback failure was isolated and not treated asproductfailure.",
+          "open": []
         }
       ]
     },

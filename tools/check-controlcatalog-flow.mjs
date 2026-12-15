@@ -3,6 +3,7 @@
 import{createRequire}from'node:module';import{mkdtemp,readFile,writeFile}from'node:fs/promises';import path from'node:path';import assert from'node:assert/strict';
 import{ROOT,WORK_TMP}from'./work.mjs';import{AWS_CONTROL_CATALOG_SERVICE as build,CONTROL_CATALOG_OPERATIONS}from'../src/cloud/aws-controlcatalog-service.ts';import{defaultValues}from'../src/kit/blueprint.ts';import{openZip}from'../src/core/zip.ts';
 import{awsServiceDelivery}from'../src/cloud/aws-service-delivery.ts';
+import{metadataAuthorizationFixture}from'../src/testing/metadata-authorization.ts';
 const projectOnly=process.argv.includes('--project-only');
 const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright'),out=await mkdtemp(path.join(WORK_TMP,'controlcatalog-browser-'));
 const browser=await chromium.launch({headless:true,...(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{}),args:['--disable-crashpad-for-testing']});
@@ -14,11 +15,11 @@ try{
  const set=async(key,value)=>{const node=field(key);if(await node.evaluate(element=>element.tagName==='SELECT'))await node.selectOption(String(value));else await node.fill(String(value));};
  for(const[operation]of projectOnly?[]:CONTROL_CATALOG_OPERATIONS){
   await page.goto('https://archtoolkit.test/app/add-service.html?provider=aws&region=us-west-2');await page.getByLabel('Service',{exact:true}).selectOption('aws-control-catalog');await page.getByLabel('Service resource',{exact:true}).selectOption(build.id);
-  const values={...defaultValues(build),aws_region:'us-east-1',account:'123456789012',operation,approved:'true'};
+  const values={...defaultValues(build),aws_region:'us-east-1',account:'123456789012',operation,approved:'true',authorization_record:JSON.stringify(metadataAuthorizationFixture('control-catalog'))};
   // Deliberately stale invalid saved values must not leak into another operation.
   if(operation==='GET'){await set('pages',0);await set('token','x'.repeat(1025));values.pages=0;values.token='x'.repeat(1025);}
   if(operation==='CONTROLS'){await set('operation','GET');await set('control','stale-invalid-control');values.control='stale-invalid-control';}
-  await set('operation',operation);await set('aws_region',values.aws_region);await set('account',values.account);await set('approved','true');
+  await set('operation',operation);await set('aws_region',values.aws_region);await set('account',values.account);await set('approved','true');await set('authorization_record',values.authorization_record);
   if(operation!=='GET'){values.pages=2;await set('pages',2);}
   if(['GET','MAPPINGS'].includes(operation)){values.control=control;await set('control',control);}
   if(operation==='OBJECTIVES'){values.domain=domain;await set('domain',domain);}
@@ -37,8 +38,8 @@ try{
  }
  if(projectOnly){
   await page.goto('https://archtoolkit.test/app/add-service.html?provider=aws&region=us-west-2');await page.getByLabel('Service',{exact:true}).selectOption('aws-control-catalog');await page.getByLabel('Service resource',{exact:true}).selectOption(build.id);
-  const values={...defaultValues(build),aws_region:'us-east-1',account:'123456789012',operation:'CONTROLS',pages:2,approved:'true'};
-  for(const key of ['aws_region','account','operation','pages','approved'])await set(key,values[key]);
+  const values={...defaultValues(build),aws_region:'us-east-1',account:'123456789012',operation:'CONTROLS',pages:2,approved:'true',authorization_record:JSON.stringify(metadataAuthorizationFixture('control-catalog'))};
+  for(const key of ['aws_region','account','operation','pages','approved','authorization_record'])await set(key,values[key]);
   await page.locator('[data-control=generate]').click();const add=page.getByRole('button',{name:'Add configured service to project',exact:true});assert.equal(await add.isDisabled(),false);await add.click();
   const pending=page.waitForEvent('download');await page.getByRole('button',{name:'Download service project',exact:true}).click();const download=await pending,file=path.join(out,'controlcatalog-service-project.zip');await download.saveAs(file);const zip=openZip(new Uint8Array(await readFile(file))),manifest=JSON.parse(await zip.text('service-project.json'));
   assert.equal(manifest.kind,'archtoolkit.service-project');assert.equal(manifest.version,1);assert.equal(manifest.services.length,1);const service=manifest.services[0];assert.equal(service.platform,'aws');assert.equal(service.account,values.account);assert.equal(service.region,'us-east-1');assert.equal(service.environment,'commercial');assert.equal(service.engine,'terraform');

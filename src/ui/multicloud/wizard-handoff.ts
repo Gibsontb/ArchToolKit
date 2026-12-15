@@ -1,0 +1,129 @@
+import {parseUniqueJson} from '../../core/strict-json.ts';
+import {allFields} from '../../multicloud/wizard/steps.ts';
+import {PLATFORM_VALUES,PLAN_MODE_OPTIONS,SOURCE_PLATFORM_OPTIONS} from '../../multicloud/plan/options.ts';
+import {EXIT_TARGETS} from '../../multicloud/plan/dcexit/vmware-exit.ts';
+import type {Plan,PlanMode,Platform} from '../../multicloud/plan/types.ts';
+import type {StoredEstate} from '../../kit/estate-store.ts';
+import {loadPlan} from '../../multicloud/plan/store.ts';
+import {readStoredInventoryFresh} from '../../kit/estate-store.ts';
+import {appPlanOf,defaultAppPlan,withAppPlan} from '../../multicloud/plan/apps/components.ts';
+import {setDesignCloud,withRoute} from '../../multicloud/plan/apps/design.ts';
+import {workloadsFromInventory,inventoryOptions} from '../../multicloud/plan/intake/from-inventory.ts';
+import {applyIntake,intakeSettings} from './sources-model.ts';
+
+export const WIZARD_HANDOFF_LIMIT=98304;
+export const WIZARD_HANDOFF_TTL=30*60*1000;
+export const WIZARD_RECEIPT_KEY='migration:setup:wizard-receipt';
+const PREFIX='archtoolkit.wizard-handoff.';
+export type HandoffAnswers=Readonly<Record<string,string|readonly string[]>>;
+export interface WizardIntent{
+ readonly mode:PlanMode;readonly name:string;readonly description:string;readonly source:string;
+ readonly target:string;readonly offering:string;readonly region:string;readonly answers:HandoffAnswers;
+}
+export interface WizardHandoff extends WizardIntent{
+ readonly kind:'archtoolkit.wizard-handoff';readonly v:1;readonly id:string;
+ readonly createdAt:number;readonly expiresAt:number;readonly planHash:string|null;readonly inventoryHash:string|null;
+}
+function fail(message:string):never{throw Error(message);}
+const object=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==='object'&&!Array.isArray(v);
+const text=(v:unknown,max=512):v is string=>typeof v==='string'&&v.length<=max&&!/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(v);
+function canonical(value:unknown):unknown{return Array.isArray(value)?value.map(canonical):object(value)?Object.fromEntries(Object.entries(value).filter(([,v])=>v!==undefined).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>[k,canonical(v)])):value;}
+export async function wizardFingerprint(value:unknown):Promise<string>{const bytes=new TextEncoder().encode(JSON.stringify(canonical(value)));return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');}
+export const handoffPlatform=(target:string):Platform|undefined=>{const value=target==='vcf'?'vmware':target==='gcp'?'google':target;return PLATFORM_VALUES.find(p=>p===value);};
+
+/** Only known visible wizard data, never arbitrary inputs, files or credentials. */
+export function legacyWizardAnswers(root:ParentNode):HandoffAnswers{
+ const out:Record<string,string|readonly string[]>={};
+ for(const field of allFields()){
+  const node=root.querySelector('#'+field.id) as HTMLInputElement|HTMLSelectElement|HTMLTextAreaElement|null;
+  if(field.control==='checkboxes'){
+   const boxes=[...root.querySelectorAll<HTMLInputElement>('input[type=checkbox][name="'+field.id+'"]')];
+   if(boxes.length)out[field.id]=boxes.filter(box=>box.checked).map(box=>box.value);
+  }else if(node&&node.type!=='file'&&node.type!=='password'){
+   out[field.id]=node instanceof HTMLSelectElement&&node.multiple?[...node.selectedOptions].map(option=>option.value):node.value;
+  }
+ }
+ // Hidden initiative-specific groups can retain values from an earlier selection.
+ const initiative=out.initiativeType;
+ for(const key of initiative==='migration'?['newServiceType','newServiceStage','existingChangeType','existingPainPoints','maintenanceFocus','maintenanceCadence']:[])delete out[key];
+ return out;
+}
+
+export function parseWizardHandoff(raw:string):WizardHandoff{
+ const value=parseUniqueJson(raw,{maxCharacters:WIZARD_HANDOFF_LIMIT,maxNodes:3000});
+ const keys=['kind','v','id','createdAt','expiresAt','planHash','inventoryHash','mode','name','description','source','target','offering','region','answers'];
+ if(!object(value)||Object.keys(value).length!==keys.length||keys.some(k=>!Object.hasOwn(value,k))||value.kind!=='archtoolkit.wizard-handoff'||value.v!==1)fail('The pending wizard handoff has an invalid version or shape. Return to the wizard; its stored intent has not been applied.');
+ if(typeof value.id!=='string'||!/^[a-f0-9-]{36}$/.test(value.id)||typeof value.createdAt!=='number'||!Number.isSafeInteger(value.createdAt)||typeof value.expiresAt!=='number'||value.expiresAt!==value.createdAt+WIZARD_HANDOFF_TTL)fail('Invalid wizard handoff identity or lifetime.');
+ for(const key of ['planHash','inventoryHash'])if(value[key]!==null&&(typeof value[key]!=='string'||!/^[a-f0-9]{64}$/.test(value[key] as string)))fail('Invalid wizard source fingerprint.');
+ if(!PLAN_MODE_OPTIONS.some(o=>o.value===value.mode)||!text(value.name,256)||!value.name.trim()||!text(value.description,8192)||!text(value.offering,80)||!text(value.region,256))fail('The pending wizard initiative fields are invalid.');
+ if(!text(value.source,80)||![...SOURCE_PLATFORM_OPTIONS.map(o=>o.value),...EXIT_TARGETS.map(t=>t.id)].includes(value.source)||!text(value.target,80)||!handoffPlatform(value.target))fail('This handoff has no supported domain source/target. No substitute cloud will be selected.');
+ if(!object(value.answers))fail('Invalid wizard answers.');
+ const fields=new Map(allFields().map(field=>[field.id,field]));
+ for(const [key,answer]of Object.entries(value.answers)){
+  const field=fields.get(key);if(!field)fail('Unknown wizard answer: '+key);
+  if(Array.isArray(answer)){if(!['multiselect','checkboxes'].includes(field.control)&&!['teamSkills','iaCTools','envScope','f5Usage'].includes(key)||answer.length>64||answer.some(v=>!text(v,512)))fail('Invalid wizard selection: '+key);}
+  else if(!text(answer,8192))fail('Invalid wizard text: '+key);
+ }
+ if(value.answers.initiativeType!=='migration'||value.answers.workloadName!==value.name||value.answers.description!==value.description)fail('The initiative and detailed wizard answers disagree.');
+ return value as unknown as WizardHandoff;
+}
+
+export async function createWizardHandoff(intent:WizardIntent,plan:Plan|null,estate:StoredEstate|null,now=Date.now()):Promise<WizardHandoff>{
+ const value={...intent,kind:'archtoolkit.wizard-handoff' as const,v:1 as const,id:crypto.randomUUID(),createdAt:now,expiresAt:now+WIZARD_HANDOFF_TTL,planHash:plan?await wizardFingerprint(plan):null,inventoryHash:estate?await wizardFingerprint({savedAt:estate.savedAt,inventory:estate.inventory}):null};
+ const raw=JSON.stringify(value);if(new TextEncoder().encode(raw).length>WIZARD_HANDOFF_LIMIT)fail('The wizard handoff exceeds its bounded local allowance.');return parseWizardHandoff(raw);
+}
+export async function storeLegacyWizardHandoff(intent:WizardIntent):Promise<string>{
+ const [plan,estate]=await Promise.all([loadPlan(),readStoredInventoryFresh()]);
+ const value=await createWizardHandoff(intent,plan,estate);sessionStorage.setItem(PREFIX+value.id,JSON.stringify(value));return value.id;
+}
+export function pendingWizardHandoff(id:string):WizardHandoff{
+ if(!/^[a-f0-9-]{36}$/.test(id))fail('Invalid wizard handoff reference.');
+ const raw=sessionStorage.getItem(PREFIX+id);if(!raw)fail('The pending wizard handoff is missing or already consumed. No answers or target were silently substituted. Return to the wizard.');
+ const value=parseWizardHandoff(raw);if(value.id!==id)fail('Wizard handoff reference mismatch.');return value;
+}
+export function consumeWizardHandoff(id:string):void{sessionStorage.removeItem(PREFIX+id);}
+export async function assertWizardHandoffCurrent(value:WizardHandoff,stored:Plan|null,estate:StoredEstate|null,now=Date.now()):Promise<void>{
+ if(now<value.createdAt-60000||now>value.expiresAt)fail('The pending wizard handoff expired. Its intent remains stored and unapplied; return to the wizard to refresh it.');
+ if((stored?await wizardFingerprint(stored):null)!==value.planHash)fail('The saved project changed after the wizard handoff. Pending intent is preserved; review the current project and restart the wizard rather than overwrite edits.');
+ if(value.inventoryHash!==null&&(!estate||await wizardFingerprint({savedAt:estate.savedAt,inventory:estate.inventory})!==value.inventoryHash))fail('The imported inventory changed after the wizard handoff. Its intent is preserved; refresh it against the current estate.');
+}
+
+export interface WizardInventoryPreview{readonly plan:Plan;readonly appIds:readonly string[];readonly workloadIds:readonly string[];}
+/** Same intake/merge as Sources, once; only the preview is built until Continue. */
+export function previewWizardInventory(plan:Plan,estate:StoredEstate):WizardInventoryPreview{
+ const settings=inventoryOptions(intakeSettings(plan));
+ const intake=workloadsFromInventory(estate.inventory,plan.intake?settings:{includePoweredOff:settings.includePoweredOff});
+ if(!intake.workloads.length)fail('No VMware workloads match the current source scope. Select/import the intended inventory before continuing.');
+ const merged=applyIntake(plan,intake,'merge');
+ if(merged.findings.some(f=>f.severity==='error'))fail('Source intake requires reconciliation: '+merged.findings.filter(f=>f.severity==='error').map(f=>f.message).join(' '));
+ const names=new Set(intake.apps.map(app=>app.name));
+ return{plan:{...merged.plan,designOverrides:{...merged.plan.designOverrides,'migration:setup:vmware-inventory':estate.savedAt}},appIds:merged.plan.apps.filter(app=>names.has(app.name)).map(app=>app.id),workloadIds:intake.workloads.map(w=>w.id)};
+}
+export function wizardAppConflicts(plan:Plan,value:WizardHandoff,appId:string):string[]{
+ const ap=appPlanOf(plan,appId),cloud=handoffPlatform(value.target),out:string[]=[];
+ if(ap?.platform&&ap.platform!==cloud)out.push('chosen platform');
+ for(const [key,answer]of Object.entries(value.answers)){const prior=ap?.design?.answers[key];if(prior!==undefined&&JSON.stringify(prior)!==JSON.stringify(answer))out.push(key);}
+ return out;
+}
+export function applyWizardIntent(original:Plan,preview:WizardInventoryPreview,value:WizardHandoff,appIds:readonly string[],replaceExisting:boolean,renameProject:boolean):Plan{
+ const target=handoffPlatform(value.target);if(!target)fail('The selected target has no domain implementation; no default was used.');
+ const ids=new Set(appIds);if(!ids.size||ids.size!==appIds.length||appIds.some(id=>!preview.appIds.includes(id)))fail('Select the exact imported applications this initiative will change.');
+ if(value.mode==='single'&&ids.size!==1)fail('A single-application initiative must select exactly one imported application.');
+ if(!replaceExisting&&appIds.some(id=>wizardAppConflicts(original,value,id).length))fail('Selected applications already have different saved choices. Explicitly choose replacement or narrow the scope.');
+ const priorRegion=original.requirements.regions[target]?.primary;
+ if(value.region&&priorRegion&&priorRegion!==value.region&&(original.appPlans??[]).some(ap=>ap.platform===target&&!ids.has(ap.app)))fail('Changing this shared platform region would affect an unselected application. Include those applications or use a separate project.');
+ const names=new Set(preview.plan.apps.filter(app=>ids.has(app.id)).map(app=>app.name));
+ const scoped=<T extends {readonly id:string;readonly app?:string;readonly name?:string}>(old:readonly T[],fresh:readonly T[],isApp=false):T[]=>{
+  const before=new Set(old.map(row=>row.id)),incoming=new Map(fresh.map(row=>[row.id,row]));
+  return[...old.map(row=>(isApp?ids.has(row.id):names.has(row.app??''))?incoming.get(row.id)??row:row),...fresh.filter(row=>!before.has(row.id)&&(isApp?ids.has(row.id):names.has(row.app??'')))];
+ };
+ const workloads=scoped(original.workloads,preview.plan.workloads),databases=scoped(original.databases,preview.plan.databases),apps=scoped(original.apps,preview.plan.apps,true);
+ let out:Plan={...preview.plan,workloads,databases,apps,edges:original.edges,...(renameProject?{name:value.name}:{}),...(!original.apps.length?{mode:value.mode}:{}),requirements:{...preview.plan.requirements,regions:{...preview.plan.requirements.regions,[target]:{...preview.plan.requirements.regions[target],primary:value.region}}}};
+ for(const id of appIds){
+  const app=out.apps.find(app=>app.id===id)!;const ap=appPlanOf(out,id)??defaultAppPlan(app);
+  out=withAppPlan(out,{...ap,design:{cloud:target,answers:{...(ap.design?.answers??{}),...value.answers}}});
+  const route=value.answers.migrationApproach;if(typeof route==='string'&&route)out=withRoute(out,id,route);
+  out=setDesignCloud(out,id,target).plan;
+ }
+ return out;
+}

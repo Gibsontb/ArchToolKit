@@ -1,4 +1,7 @@
+import {metadataAuthorizationGuide,metadataAuthorizationPython} from './aws-metadata-authorization.js';
 export const directoryDataGuide=`# Existing Managed Microsoft AD read-only inventory
+
+${metadataAuthorizationGuide}
 
 This recipe lists users, groups, direct members of one group, or groups for one member in an existing owned AWS Managed Microsoft AD directory. It supports the four reviewed US commercial regions only. It does not create directories, enable data access, change a user/group/password/membership, inspect passwords, enumerate trusted realms or perform identity migration.
 
@@ -22,6 +25,7 @@ https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-ds.html
 
 export const directoryDataProgram=String.raw`import argparse,datetime,hashlib,json,re
 from pathlib import Path
+${metadataAuthorizationPython}
 REGIONS=('us-east-1','us-east-2','us-west-1','us-west-2')
 OPS={'USERS':('list_users','Users'),'GROUPS':('list_groups','Groups'),'MEMBERS':('list_group_members','Members'),'GROUPS_FOR_MEMBER':('list_groups_for_member','Groups')}
 def encoded(value):
@@ -38,11 +42,12 @@ def unique(pairs):
 def sam(value,limit):return isinstance(value,str) and 1<=len(value)<=limit and value==value.strip() and re.search(r'[\x00-\x1f\x7f:;|=+"*?<>/\\,\[\]@]',value) is None
 def validate(c):
     if not isinstance(c,dict) or not isinstance(c.get('operation'),str) or c['operation'] not in OPS:raise ValueError('Invalid directory operation')
-    membership=c['operation'] in ('MEMBERS','GROUPS_FOR_MEMBER');keys={'region','account','directory','operation','pages','approved'}|({'principal'} if membership else set())|({'endpointProfile'} if 'endpointProfile' in c else set())
+    membership=c['operation'] in ('MEMBERS','GROUPS_FOR_MEMBER');keys={'region','account','directory','operation','pages','approved','authorization'}|({'principal'} if membership else set())|({'endpointProfile'} if 'endpointProfile' in c else set())
     if set(c)!=keys or c.get('region') not in REGIONS or not isinstance(c.get('account'),str) or not re.fullmatch(r'[0-9]{12}',c['account']) or not isinstance(c.get('directory'),str) or not re.fullmatch(r'd-[0-9a-f]{10}',c['directory']) or c.get('approved') is not True:raise ValueError('Invalid account/directory/region/approval')
     if type(c['pages']) is not int or not 1<=c['pages']<=50:raise ValueError('Use1..50whole pages')
     if c.get('endpointProfile','STANDARD') not in ('STANDARD','FIPS_ENDPOINTS'):raise ValueError('Unknown service endpoint profile')
     if membership and not sam(c['principal'],64 if c['operation']=='MEMBERS' else 63):raise ValueError('Use the exact local SAM account name')
+    validate_authorization(c.get('authorization'),'directory-data',c['account'],c['region'])
     return dict(c)
 def load(raw):
     if len(raw)>65536:raise ValueError('Configuration exceeds64KiB')
@@ -101,6 +106,7 @@ def collect(config,approved,session_factory=None):
         if not isinstance(token,str) or len(token)>6144 or token in seen:raise ValueError('Malformed or repeated directory page token')
         seen.add(token)
     result={'scope':'managed-ad-directory-data-read-v1','observedAt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'account':c['account'],'region':region,'endpointProfile':profile,'serviceEndpoints':endpoints,'operatorCryptoValidationProven':False,'directory':c['directory'],'realm':realm,'operation':c['operation'],'requestedPrincipal':c.get('principal'),'directoryEligibility':{'type':directory['Type'],'stage':directory['Stage'],'edition':directory.get('Edition'),'primaryRegion':regions['PrimaryRegion'] if regions is not None else region,'multiRegionMetadataPresent':regions is not None,'dataAccessStatus':'Enabled'},'configSha256':hashlib.sha256(encoded(c)).hexdigest(),'complete':not bool(token),'recordCount':len(rows),'records':list(rows.values()),'requestIds':requests,'directoryChanged':False,'identityMigrated':False}
+    result['authorizationEvidence']=authorization_evidence(c)
     if len(encoded(result))>16777216:raise ValueError('Directory data output exceeds16MiB')
     return result
 

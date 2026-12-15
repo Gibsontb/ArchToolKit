@@ -1,3 +1,4 @@
+import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.ts';
 /**
  * Ansible composition: a decided, designed plan becomes one Ansible project
  * (base design 2.7.4, addendum A.12.3), built with the kit's `buildSite` from
@@ -403,6 +404,7 @@ export function ansibleFiles(
   design: TargetDesign,
   options: PlanToSiteOptions = {},
 ): { files: Record<string, string>; findings: Finding[]; envelope: AnsibleSettingsEnvelope } {
+  assertWizardHandoffExportAllowed(plan);
   const lookup = options.lookup ?? findAnsibleBlueprint;
   const site = planToSite(plan, decision, design, options);
   const findings: Finding[] = [...site.findings];

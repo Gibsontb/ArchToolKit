@@ -1,8 +1,10 @@
+import {metadataAuthorizationPythonFixture} from './metadata-authorization-fixtures.mjs';
 /** Delta qualification: GovCloud partition/endpoints, with one unchanged commercial baseline. No network calls. */
 import{mkdtempSync,writeFileSync}from'node:fs';import{join}from'node:path';import{spawnSync}from'node:child_process';import assert from'node:assert/strict';import{WORK_TMP}from'./work.mjs';import{controlCatalogProgram}from'../src/cloud/aws-controlcatalog-files.ts';
 const work=mkdtempSync(join(WORK_TMP,'controlcatalog-gov-sdk-'));writeFileSync(join(work,'READ-CATALOG.py'),controlCatalogProgram);
 writeFileSync(join(work,'test.py'),String.raw`import copy,datetime,json,os,runpy,socket,sys
 from pathlib import Path
+${metadataAuthorizationPythonFixture("control-catalog")}
 if os.environ.get('AWS_SDK_SITE'):sys.path.insert(0,os.environ['AWS_SDK_SITE'])
 import boto3,botocore
 from botocore.config import Config
@@ -17,7 +19,7 @@ def setup(region):
  return s.client('sts',config=cfg),s.client('controlcatalog',config=cfg)
 def fixture(region,operation,mapping='ALL',alias=False):
  part=m['partition'](region);prefix='arn:'+part+':controlcatalog:::';control=prefix+'control/abc123';domain=prefix+'domain/domain1';objective=prefix+'objective/objective1';common=prefix+'common-control/common1'
- c={'region':region,'account':account,'operation':operation,'approved':True}
+ c={'region':region,'account':account,'operation':operation,'approved':True,'authorization':synthetic_authorization(region)}
  if operation!='GET':c['pages']=2
  row={'Arn':control,'Name':'Synthetic control','Description':'Synthetic metadata only'}
  if operation=='CONTROLS':response={'Controls':[row]}

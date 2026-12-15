@@ -1,3 +1,4 @@
+import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.ts';
 /**
  * Terraform composition: a decided, designed plan becomes one Terraform root
  * module per platform, stacked from the "From a migration plan" blueprints.
@@ -1308,6 +1309,7 @@ export function terraformFiles(
   design: TargetDesign,
   options: PlanToStacksOptions = {},
 ): { files: Record<string, string>; findings: Finding[]; envelopes: GeneratedProject['handoffs']['terraform'] } {
+  assertWizardHandoffExportAllowed(plan);
   const stacks = planToStacks(plan, decision, design, options);
   const lookup = withPlanBlueprints(options.lookup ?? findTerraformBlueprint);
   const findings: Finding[] = [...stacks.findings];

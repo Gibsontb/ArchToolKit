@@ -32,7 +32,7 @@ import { BURN_TARGETS } from './timeline.ts';
 import { otherPlanNode, todayIso, watchTrack, type TrackView } from './track-kit.ts';
 import { PROJECT_PARTS, archiveProject, assembleMigrationProject } from '../multicloud/project.ts';
 import{pricingEvidencePanel}from'./pricing-evidence.ts';
-import { currentProjectDownload, projectWithPricing } from './project-pricing.ts';
+import { captureReportAttachments, currentProjectDownload, projectWithPricing } from './project-pricing.ts';
 import { mgnBindingPanel } from './mgn-bindings.ts';
 import { projectWithMgnBindings, reportMgnEvidence } from './project-mgn-bindings.ts';
 
@@ -157,13 +157,17 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
     };
     const reviewedProject=async()=>{
       assertProjectView();
-      const evidence=pricing.attached()?await pricing.evidence():undefined;
+      const {pricingRequested,mgnRequested,assertCurrent:assertAttachmentSelection}=captureReportAttachments(()=>pricing.attached(),()=>mgn.attached());
+      const evidence=pricingRequested?await pricing.evidence():undefined;
       assertProjectView();
-      const binding=mgn.attached()?await mgn.evidence():undefined;
+      assertAttachmentSelection();
+      const binding=mgnRequested?await mgn.evidence():undefined;
       assertProjectView();
+      assertAttachmentSelection();
       const project=await projectWithMgnBindings(projectWithPricing(projectOf(),evidence?.files),binding?.batch);
       assertProjectView();
-      const assertAttachments=async()=>{if(evidence)await evidence.assertCurrent();if(binding)await binding.assertCurrent();};
+      assertAttachmentSelection();
+      const assertAttachments=async()=>{assertAttachmentSelection();if(evidence)await evidence.assertCurrent();assertAttachmentSelection();if(binding)await binding.assertCurrent();assertAttachmentSelection();};
       return {project,assertAttachments,pricingEvidence:evidence?.files,mgnEvidence:binding?reportMgnEvidence(project):undefined};
     };
     fill(downloads,
@@ -217,9 +221,11 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
             status.textContent=`Evidence pack: ${Object.keys(pack.files).length} files. Reviewed MGN metadata only; use the current combined project for guarded execution.`;
             return;
           }
-          const pricingEvidence=pricing.attached()?await pricing.evidence():undefined;
-          const pack = await evidencePack(c,pricingEvidence?.files);
-          if(pricingEvidence)await pricingEvidence.assertCurrent();
+          const selection=captureReportAttachments(()=>pricing.attached(),()=>mgn.attached());
+          const pricingRequested=selection.pricingRequested;
+          const assertSelection=()=>{assertProjectView();selection.assertCurrent();};
+          const pricingEvidence=pricingRequested?await pricing.evidence():undefined;
+          const pack = await currentProjectDownload(()=>evidencePack(c,pricingEvidence?.files),assertSelection,async()=>{if(pricingEvidence)await pricingEvidence.assertCurrent();});
           downloadFile(reportFileName(c, 'evidence-pack', 'zip'), pack.bytes, 'application/zip');
           status.textContent = `Evidence pack: ${Object.keys(pack.files).length} files.`;
         })),

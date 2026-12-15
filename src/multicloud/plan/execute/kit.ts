@@ -27,6 +27,7 @@ import { PATH_OWNERS, PATH_REGISTRY, pendingGenerator, type PathContext, type Pa
 import { renderStatusSchema } from './schema.ts';
 import { waveKit } from './waves/index.ts';
 import { renderSourceAdapters } from '../sources/adapters.ts';
+import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.ts';
 
 export interface ExecutionKitOptions {
   /** Exact project-relative compute roots keyed by immutable item ID. Standalone kits retain terraform/<platform>. */
@@ -84,6 +85,7 @@ export function executionKit(
   tracker?: Tracker,
   options: ExecutionKitOptions = {},
 ): ExecutionKit {
+  assertWizardHandoffExportAllowed(plan);
   if (plan.mode === 'database' && plan.workloads.length > 0) {
     throw new Error('This database-only plan includes server rows. Use a plan scoped to the databases before generating execution scripts.');
   }

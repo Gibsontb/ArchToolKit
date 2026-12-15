@@ -1,1 +1,21 @@
-[{"id":"controlcatalog-commercial-fips","service":"aws-control-catalog","blueprint":"aws_service_controlcatalog_read","pageRegion":"us-west-2","values":{"aws_region":"us-east-1","endpoint_profile":"FIPS_ENDPOINTS","account":"123456789012","operation":"CONTROLS","pages":2,"approved":"true"},"invalid":{"field":"approved","value":"false"}}]
+[
+  {
+    "id": "controlcatalog-commercial-fips",
+    "service": "aws-control-catalog",
+    "blueprint": "aws_service_controlcatalog_read",
+    "pageRegion": "us-west-2",
+    "values": {
+      "aws_region": "us-east-1",
+      "endpoint_profile": "FIPS_ENDPOINTS",
+      "account": "123456789012",
+      "operation": "CONTROLS",
+      "pages": 2,
+      "approved": "true",
+      "authorization_record": "{\"v\":1,\"service\":\"control-catalog\",\"account\":\"123456789012\",\"region\":\"us-east-1\",\"boundary\":\"synthetic-local-metadata\",\"classification\":\"UNCLASSIFIED\",\"authorityRef\":\"TEST-ONLY authority decision\",\"dataOwner\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY owner decision\"},\"transfer\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY transfer decision\",\"sourceBoundary\":\"synthetic-source\",\"destinationBoundary\":\"synthetic-local-metadata\"},\"retention\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY records decision\",\"schedule\":\"synthetic test retention\",\"disposal\":\"synthetic test disposal\"},\"clientCrypto\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY crypto applicability\",\"reason\":\"Synthetic required-path coverage\",\"module\":\"SYNTHETIC-MODULE\",\"version\":\"SYNTHETIC-VERSION\",\"mode\":\"SYNTHETIC-MODE\",\"validationRef\":\"TEST-ONLY validation reference\"},\"approvedProduct\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY product applicability\",\"reason\":\"Synthetic required-path coverage\",\"approvalRef\":\"TEST-ONLY product approval\"},\"architecture\":{\"applicability\":\"NOT_APPLICABLE\",\"authorityRef\":\"TEST-ONLY architecture applicability\",\"reason\":\"Synthetic nonapplicable-path coverage\"}}"
+    },
+    "invalid": {
+      "field": "approved",
+      "value": "false"
+    }
+  }
+]

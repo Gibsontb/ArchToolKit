@@ -1,8 +1,17 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { projectWithPricing, currentProjectDownload } from './project-pricing.ts';
+import { projectWithPricing, currentProjectDownload, captureReportAttachments } from './project-pricing.ts';
 import { zip } from '../../kit/archive.ts';
 import { openZip } from '../../core/zip.ts';
+
+test('an initially absent report attachment requested during async generation blocks the download',async()=>{
+  for(const changed of ['pricing','mgn'] as const){
+    const state={pricing:false,mgn:false},selection=captureReportAttachments(()=>state.pricing,()=>state.mgn);
+    await assert.rejects(currentProjectDownload(async()=>{await Promise.resolve();state[changed]=true;return 'archive';},selection.assertCurrent),/attachments changed/);
+  }
+  const selection=captureReportAttachments(()=>false,()=>false);
+  assert.equal(await currentProjectDownload(async()=>'unchanged archive',selection.assertCurrent),'unchanged archive');
+});
 
 const fixture = () => ({ root: 'project', files: {
   'project/README.md': '# Project',

@@ -1,13 +1,15 @@
+import {metadataAuthorizationPythonFixture} from './metadata-authorization-fixtures.mjs';
 /** Focused real SDK models/Stubber: synthetic AD metadata only, sockets/DNS blocked. */
 import{mkdtempSync,writeFileSync}from'node:fs';import{join}from'node:path';import{spawnSync}from'node:child_process';import assert from'node:assert/strict';import{WORK_TMP}from'./work.mjs';import{directoryDataProgram}from'../src/cloud/aws-directory-data-files.ts';
 const work=mkdtempSync(join(WORK_TMP,'directory-data-sdk-'));writeFileSync(join(work,'READ-DIRECTORY.py'),directoryDataProgram);
 writeFileSync(join(work,'test.py'),String.raw`import copy,json,os,runpy,socket,sys
 from pathlib import Path
+${metadataAuthorizationPythonFixture("directory-data")}
 if os.environ.get('AWS_SDK_SITE'):sys.path.insert(0,os.environ['AWS_SDK_SITE'])
 import boto3,botocore
 from botocore.config import Config
 from botocore.stub import Stubber
-root=Path(__file__).parent;m=runpy.run_path(str(root/'READ-DIRECTORY.py'));count=0;account='123456789012';directory='d-0123456789';realm='corp.example';base={'region':'us-east-1','account':account,'directory':directory,'operation':'USERS','pages':2,'approved':True}
+root=Path(__file__).parent;m=runpy.run_path(str(root/'READ-DIRECTORY.py'));count=0;account='123456789012';directory='d-0123456789';realm='corp.example';base={'region':'us-east-1','account':account,'directory':directory,'operation':'USERS','pages':2,'approved':True,'authorization':synthetic_authorization()}
 def deny(*a,**kw):raise AssertionError('Network forbidden')
 socket.create_connection=deny;socket.socket.connect=deny;socket.getaddrinfo=deny
 s=boto3.Session(aws_access_key_id='TEST_ONLY',aws_secret_access_key='NOT_A_CREDENTIAL',region_name='us-east-1');clients={}

@@ -1,0 +1,273 @@
+{
+  "state": "ACCEPTED_DISPOSITIONS_ONLY_RUNTIME_IMPLEMENTATION_OPEN",
+  "date": "2026-12-15",
+  "count": 10,
+  "reviewRecordsChanged": true,
+  "sourceChanges": "Only the separately authorized exact EKS Auth setup route and targeted test/tool were changed.",
+  "canonicalServicesRemainOpen": true,
+  "realAwsCalls": 0,
+  "contracts": [
+    {
+      "id": "amazon-bedrock-runtime",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-bedrock",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "workflow",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "da3750837e9856d4df8de0c6f5f2b595bb9f74e8f82d9992ede0bdec14f7baa4",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_Operations_Amazon_Bedrock_Runtime.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Model invocation and guardrail operations against existing models; related Bedrock preparation is separate.",
+      "remainingSoftwareRequirements": [
+        "Reconcile entry navigation with the canonical bounded Converse/ConverseStream CLIENT.py workflow and its existing proof; do not claim other runtime operations are covered.",
+        "Qualify any additional async, bidirectional, multimodal, application-session and data-handling use before offering it."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "amazon-connect-participant-service",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-connect-customer",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "463bb1c760730f4bdafc9772a0128fb4d21c21eb5b39f2473c75dae54adbeec6",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-participant_CreateParticipantConnection.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Participant connection and conversation APIs for existing contacts, with bearer-token and chat/media handling.",
+      "remainingSoftwareRequirements": [
+        "Qualify an actual existing-contact participant client and its token/expiry, message/attachment/transcript and reconnection behavior if offered.",
+        "Current broad Connect setup navigation is not evidence of a participant client or a new contact-center workflow."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "amazon-dynamodb-streams",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-dynamodb",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "workflow",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "4fd521ea94d4873302dc40d32697451a8930a51394f78888dad99c459282cd26",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Operations_Amazon_DynamoDB_Streams.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Change-stream discovery/read APIs for an existing table stream, separate from table provisioning.",
+      "remainingSoftwareRequirements": [
+        "Reconcile prerequisite navigation; the canonical guided table stream defaults disabled, so choosing the intended stream view must remain explicit.",
+        "A consumer requires separately qualified shard traversal/checkpointing, retry/idempotency, permissions and old/new item handling; no such client is established by this disposition."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "amazon-eks-auth",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-elastic-kubernetes-service",
+      "setupEngine": "terraform",
+      "setupBlueprint": "aws_service_eks_pod_identity_s3",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "workflow",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "2f7067772c7a2ed8bc98b8753a7060380273f69106173391a256a96ca6e528ee",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/eks/latest/APIReference/API_auth_AssumeRoleForPodIdentity.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Temporary workload credentials supplied to the EKS Pod Identity Agent, not an API applications should call directly.",
+      "remainingSoftwareRequirements": [
+        "New exact existing-cluster Pod Identity navigation passed one unit and actual GUI; retain canonical supported private-S3 association scope.",
+        "Canonical EKS coverage, agent/add-on readiness, permissions and workload acceptance remain separate. No direct Auth client is implemented or needed by this route."
+      ],
+      "newEvidence": {
+        "unit": "EKS Auth test in src/cloud/aws-runtime-apis.test.ts",
+        "actualGui": ".work/tmp/eks-auth-route-ZD22fz/report.json",
+        "generatedOrExported": false,
+        "realAwsCalls": 0
+      }
+    },
+    {
+      "id": "amazon-lex-runtime-v2",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-lex",
+      "setupEngine": "cloudformation",
+      "setupBlueprint": "cfn:AWS::Lex::BotAlias",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "865465150d620512549d027399ae33af6cce9b9d18468de1c8b59ccedb31e082",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/lexv2/latest/APIReference/API_runtime_RecognizeText.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Runtime conversation input against an existing V2 bot alias, locale and session; fulfillment can invoke application actions.",
+      "remainingSoftwareRequirements": [
+        "Verify exact BotAlias prerequisite navigation and canonical bot/version/locale ownership.",
+        "Qualify conversation/session, fulfillment, logging/retention and text/audio caller behavior separately; a BotAlias form alone is not a runtime client."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "aws-appconfig-data",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "aws-appconfig",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "6b2a067ac24cc03b190045808c4feb87bd82ad78f9dc8aa853cda9196cbcc37d",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/appconfig/latest/userguide/about-data-plane.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "StartConfigurationSession/GetLatestConfiguration retrieves deployed configuration, separate from AppConfig deployment.",
+      "remainingSoftwareRequirements": [
+        "Reconcile current navigation and canonical once-only CLIENT-EXAMPLE.ps1; do not label it a production polling agent.",
+        "Production retrieval must qualify Agent integration or correct one-use tokens, next-poll timing, cache/refresh and failure behavior."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "aws-iot-data-plane",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "aws-iot-core",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "937bdfbb6082e5b31ab1a06989dbba1fbadd971cc64106fb7717d1900558cb89",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/iot/latest/apireference/API_iotdata_Publish.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "MQTT publish and shadow/retained-data APIs against existing IoT resources; calls can affect devices or delete retained data.",
+      "remainingSoftwareRequirements": [
+        "Qualify endpoint/device identity, topic/shadow policy and the actual runtime client separately.",
+        "Broad parent navigation currently defaults to other IoT resource forms; do not claim it implements messaging, device recovery or data authorization."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "amazon-personalize-events",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-personalize",
+      "setupEngine": "cloudformation",
+      "setupBlueprint": "cfn:AWS::Personalize::EventTracker",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "6e85c9123ef98d561feede0e4a4a386281ecfa0582c7f04789fd4936a62508a3",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/personalize/latest/dg/API_Operations_Amazon_Personalize_Events.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Write interactions, users/items/actions to existing Personalize resources; EventTracker setup is only a prerequisite.",
+      "remainingSoftwareRequirements": [
+        "Verify exact EventTracker CloudFormation navigation and canonical dataset/schema/tracking ownership.",
+        "Qualify actual ingestion, consent/data handling, timestamps and duplicate handling separately; no user/event payload is sent here."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "amazon-personalize-runtime",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-personalize",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "ec5b03695c70bf913314f0bd21ccc4c102a072e2727099ea1afb9b8c89695501",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/personalize/latest/dg/API_Operations_Amazon_Personalize_Runtime.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Recommendation/ranking inference against existing prepared Personalize resources.",
+      "remainingSoftwareRequirements": [
+        "Campaign/recommender preparation and production inference client qualification remain open; current parent forms are not that implementation.",
+        "Qualify user/context privacy, exact selected resources, access and inference charges before runtime use."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    },
+    {
+      "id": "amazon-sagemaker-runtime",
+      "proposedDisposition": "runtime-api",
+      "notAlias": true,
+      "notServiceCompletion": true,
+      "canonicalSetup": "amazon-sagemaker-ai",
+      "ownBuilderCounts": {
+        "terraform": 0,
+        "ansible": 0,
+        "native": 0
+      },
+      "canonicalDisposition": "unreviewed",
+      "canonicalCompletion": "open; not accepted by this proposal",
+      "expectedCurrentWiring": "15c44f1c6d7f4d5126d7a136ad302c841d11ed76b8e5215571856b03b15fdf9b",
+      "source": "src/cloud/aws-runtime-apis.ts",
+      "uiSource": "src/ui/add-service-page.ts:126",
+      "primaryReference": "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Operations_Amazon_SageMaker_Runtime.html",
+      "primaryChecked": "2026-12-15",
+      "rationale": "Invoke existing hosted endpoints; related canonical setup currently offers bounded single-model CPU private synchronous inference.",
+      "remainingSoftwareRequirements": [
+        "Reconcile navigation with the canonical existing supported endpoint/client workflow rather than inventing another endpoint.",
+        "Async/streaming and other deployments, model/application validation, client connectivity and live acceptance remain separate."
+      ],
+      "qualification": "Source/primary-reference disposition proposal only; no new runtime/GUI/API tests claimed."
+    }
+  ],
+  "acceptedBy": "root"
+}

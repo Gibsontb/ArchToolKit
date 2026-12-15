@@ -1,8 +1,10 @@
+import {metadataAuthorizationPythonFixture} from './metadata-authorization-fixtures.mjs';
 /** Published FIPS endpoint-profile delta; synthetic metadata, no network or directory changes. */
 import{mkdtempSync,writeFileSync}from'node:fs';import{join}from'node:path';import{spawnSync}from'node:child_process';import assert from'node:assert/strict';import{WORK_TMP}from'./work.mjs';import{directoryDataProgram}from'../src/cloud/aws-directory-data-files.ts';
 const work=mkdtempSync(join(WORK_TMP,'directory-data-fips-sdk-'));writeFileSync(join(work,'READ-DIRECTORY.py'),directoryDataProgram);
 writeFileSync(join(work,'test.py'),String.raw`import copy,json,os,runpy,socket,sys
 from pathlib import Path
+${metadataAuthorizationPythonFixture("directory-data")}
 if os.environ.get('AWS_SDK_SITE'):sys.path.insert(0,os.environ['AWS_SDK_SITE'])
 import boto3,botocore
 from botocore.config import Config
@@ -15,7 +17,7 @@ group={'GroupScope':'Global','GroupType':'Security','SAMAccountName':'InventedGr
 member={'MemberType':'USER','SAMAccountName':'InventedUser','SID':user['SID']}
 operations={'USERS':('list_users','Users',user),'GROUPS':('list_groups','Groups',group),'MEMBERS':('list_group_members','Members',member),'GROUPS_FOR_MEMBER':('list_groups_for_member','Groups',group)}
 def config(region,op='USERS',profile='FIPS_ENDPOINTS'):
- c={'region':region,'account':account,'directory':directory,'operation':op,'pages':2,'approved':True}
+ c={'region':region,'account':account,'directory':directory,'operation':op,'pages':2,'approved':True,'authorization':synthetic_authorization(region)}
  if profile is not None:c['endpointProfile']=profile
  if op in ('MEMBERS','GROUPS_FOR_MEMBER'):c['principal']='InventedGroup' if op=='MEMBERS' else 'InventedUser'
  return c

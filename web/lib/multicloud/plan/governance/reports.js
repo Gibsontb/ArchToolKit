@@ -42,6 +42,7 @@ import { estimateLabel, exitedRunRate, rateCardCsv } from './ratecard.js';
 import { fileSlug, signOffFiles } from './signoffs.js';
 import { DR_PATTERNS } from '../controls.js';
 import{reportPricingEvidenceFiles,                          }from'./pricing-evidence-files.js';
+import { reportMgnEvidenceFiles,                        } from './mgn-evidence-files.js';
 
 export const DOC_MIME = 'application/msword';
 export const DOC_NOTE = 'Word opens this file: it is HTML saved as .doc, not a true .docx.';
@@ -578,7 +579,7 @@ function controlsMap(plan      )         {
  * trail, the asset register with sanitisation certificate ids — plus the RACI,
  * the licence ledger and the controls map. Zipped at the plan's savedAt.
  */
-export async function evidencePack(ctx               ,pricing                       )                                                                {
+export async function evidencePack(ctx               ,pricing                       ,mgn                   )                                                                {
   const { plan } = ctx;
   const t = ctx.tracker;
   const raci = raciOf(ctx);
@@ -609,9 +610,11 @@ export async function evidencePack(ctx               ,pricing                   
   if (ctx.ratecard) put('governance/ratecard.csv', rateCardCsv(ctx.ratecard));
   put('controls.md', controlsMap(plan));
   for(const[path,text]of Object.entries(reportPricingEvidenceFiles(pricing,Object.keys(files))))put(path,text);
+  for(const[path,text]of Object.entries(reportMgnEvidenceFiles(mgn,Object.keys(files))))put(path,text);
   const index = [
     `# Evidence pack: ${plan.name}`, '', `Plan saved ${plan.savedAt.slice(0, 10)}. Report date ${reportDate(ctx)}.`, '',
     ...Object.keys(files).sort().map((p) => `- ${p}`), '',
+    ...(mgn ? ['## Reviewed MGN linkage', '', 'The reviewed-mgn metadata preserves one current owner-reviewed wave batch, its original bootstrap/handoff byte strings and pending source coverage. This evidence-only pack does not install a runtime binding or contain executable migration code. Use the exact current combined project and its linked bootstrap, pilot and cutover procedures; other waves require their own reviewed bindings. No live identity, readiness or authorization is established.', ''] : []),
   ].join('\n');
   put('README.md', index);
   const stamp = new Date(plan.savedAt);

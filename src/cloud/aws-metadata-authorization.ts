@@ -6,7 +6,7 @@ type RecordValue = Record<string, unknown>;
 const object = (value: unknown): value is RecordValue => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exact = (value: unknown, keys: readonly string[]): value is RecordValue => object(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value,key));
 const text = (value: unknown): value is string => typeof value === 'string' && value.length >= 1 && value.length <= 512 && value === value.trim() && !/[\x00-\x1f\x7f]/.test(value);
-const fail = (): never => { throw Error('Record the actual metadata boundary, owner/transfer/retention decisions and authority-reviewed applicability; required crypto/product/architecture decisions need evidence. Endpoint selection is not approval.'); };
+function fail(): never { throw Error('Record the actual metadata boundary, owner/transfer/retention decisions and authority-reviewed applicability; required crypto/product/architecture decisions need evidence. Endpoint selection is not approval.'); }
 
 /** Declarations supplied by the responsible authority; no approval/certificate is verified here. */
 export function validateMetadataAuthorization(value: unknown, service: MetadataReader, account: string, region: string): RecordValue {

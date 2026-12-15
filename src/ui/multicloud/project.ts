@@ -47,6 +47,7 @@ import type {
 } from '../../multicloud/plan/types.ts';
 import { exitPlanOf } from './wave-model.ts';
 import { awsProjectTerraformDirs } from './project-execution-targets.ts';
+import { wizardHandoffPolicyFindings, wizardHandoffReceipt } from '../../multicloud/plan/intake/wizard-handoff-policy.ts';
 
 /** The parts a migration project can hold, in the order the checklist shows them. */
 export type ProjectPart =
@@ -108,6 +109,9 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
   const root = slugName(plan.name) || 'migration-plan';
   const want = new Set(options.parts);
   const identityBlockers = validatePlan(plan).filter(f => f.code === 'plan.sources.duplicate-name' && f.severity === 'error');
+  const wizardFindings = wizardHandoffPolicyFindings(plan);
+  const wizardBlockers = wizardFindings.filter(f => f.severity === 'error');
+  const executionBlockers = [...identityBlockers,...wizardBlockers];
   const backend = options.backend ?? plan.generate?.backend ?? 'platform';
   const planB: Plan = { ...withDecision, generate: { parts: plan.generate?.parts ?? ['terraform', 'ansible', 'waves', 'bom', 'record'], archive: plan.generate?.archive ?? 'zip', backend } };
   const governance = plan.governance ?? defaultGovernance();
@@ -119,8 +123,8 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
 
   const run = (part: ProjectPart, make: () => { files: Readonly<Record<string, string>>; findings?: readonly Finding[] }): void => {
     if (!want.has(part)) return;
-    if (identityBlockers.length && part !== 'plan' && part !== 'reports') {
-      parts.push({ part, findings: [...identityBlockers], paths: [] });
+    if (executionBlockers.length && part !== 'plan' && part !== 'reports') {
+      parts.push({ part, findings: [...executionBlockers], paths: [] });
       return;
     }
     const findings: Finding[] = [];
@@ -220,7 +224,7 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
     const files: Record<string, string> = {
       'reports/executive-summary.md': summary.markdown,
       'reports/executive-summary.html': summary.html,
-      ...(!identityBlockers.length ? { 'capacity/fetch-quotas.sh': fetchQuotasScript(plan) } : {}),
+      ...(!executionBlockers.length ? { 'capacity/fetch-quotas.sh': fetchQuotasScript(plan) } : {}),
     };
     for (const g of capacityGrids(ctx)) files[`reports/capacity/${slugName(g.name) || 'grid'}.csv`] = gridCsv(g);
     for(const wave of views){const report=waveReport(ctx,wave.n);files[`reports/waves/wave-${wave.n}.md`]=report.markdown;files[`reports/waves/wave-${wave.n}.html`]=report.html;}
@@ -248,16 +252,20 @@ export function assembleMigrationProject(input: ProjectInput, options: ProjectOp
   run('collectors', () => ({ files: { ...prefix('discovery', collectorFiles()), ...prefix('coupling', couplingFiles()) } }));
 
   if (identityBlockers.length) out['SOURCE-IDENTITY-BLOCKED.md'] = '# Source identity requires reconciliation\n\nExecutable migration files were withheld. Back up the plan and reconcile ambiguous source identities before generating again. Replace intake only after reviewing which existing edits will be lost.\n\n' + identityBlockers.map(f => '- ' + f.message).join('\n') + '\n';
-  const findings=[...new Map([...identityBlockers,...decision.findings,...Object.values(decision.items).flatMap(item=>item.findings),...design.findings,...waves.findings,...parts.flatMap(part=>part.findings)].map(f=>[JSON.stringify(f),f])).values()];
+  if(wizardBlockers.length)out['WIZARD-DECLARATIONS-BLOCKED.md']='# Wizard declarations require reconciliation\n\nExecutable files were withheld. The original declarations remain in the saved plan and report; they were not replaced by commercial/default assumptions.\n\n'+wizardBlockers.map(f=>'- '+f.message).join('\n')+'\n';
+  const findings=[...new Map([...identityBlockers,...wizardFindings,...decision.findings,...Object.values(decision.items).flatMap(item=>item.findings),...design.findings,...waves.findings,...parts.flatMap(part=>part.findings)].map(f=>[JSON.stringify(f),f])).values()];
   if(want.has('reports')){
     const code=Object.keys(out).filter(path=>/\.(?:tf|tfvars|yml|yaml|ps1|py|sh|sql|json)$/.test(path)&&!path.startsWith('plan/')).sort();
     const procedures=Object.keys(out).filter(path=>/\.md$/.test(path)&&/^(?:migration|governance|apps|terraform|ansible)\//.test(path)).sort();
     const cell=(value:unknown)=>String(value??'—').replace(/\|/g,'\\|').replace(/[\r\n]+/g,' ');
     const table=(headers:string[],rows:unknown[][])=>[headers.join(' | '),headers.map(()=>'---').join(' | '),...rows.map(row=>row.map(cell).join(' | '))].join('\n');
     const link=(path:string)=>`[${path}](../${encodeURI(path)})`;
+    const wizard=wizardHandoffReceipt(plan);
+    const wizardSection=wizard?['## Original wizard intent','',table(['Selection','Declaration'],[['Initiative name',wizard.name],['Description',wizard.description],['Source',wizard.source],['Target',wizard.target],['Offering',wizard.offering],['Region',wizard.region]]),'','### Retained wizard answers','',table(['Field','Declared answer'],Object.entries(wizard.answers&&typeof wizard.answers==='object'?wizard.answers:{}).map(([key,value])=>[key,Array.isArray(value)?value.join(', '):value])),'','These are retained user declarations, not independently verified authorization or control evidence. The current target design and generation findings below remain authoritative.','']:[];
     const report=[
       `# Migration project plan: ${plan.name}`,'',`Plan saved: ${plan.savedAt}. Destination platforms: ${decision.platforms.join(', ')||'not selected'}.`,'',
       `Generated package; deployment and migration have not run. ${findings.filter(f=>f.severity==='error').length} generation error(s), ${findings.filter(f=>f.severity==='warning').length} warning(s).`,'',
+      ...wizardSection,
       '## Workload migration decisions','',
       table(['Item ID','Item','Kind','Source','Destination','Method','Disposition','Wave'],[...plan.workloads.map(w=>({...w,kind:'workload'})),...plan.databases.map(d=>({...d,kind:'database'}))].map(item=>{
         const choice=decision.items[item.id];const wave=views.find(w=>w.items.some(i=>i.id===item.id));

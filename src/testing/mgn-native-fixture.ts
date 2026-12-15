@@ -1,0 +1,6 @@
+export const MGN_NATIVE_FIXTURES=[
+ {type:'AWS::MGN::Connector',values:{Name:'reviewed-connector',SsmInstanceID:'mi-0123456789abcdef0',SsmCommandConfig:'{"S3OutputEnabled":false,"CloudWatchOutputEnabled":false}'}},
+ {type:'AWS::MGN::LaunchConfigurationTemplate',values:{LaunchDisposition:'STOPPED',TargetInstanceTypeRightSizingMethod:'NONE',AssociatePublicIpAddress:'false',CopyPrivateIp:'false',CopyTags:'true',BootMode:'USE_SOURCE',Licensing:'{"OsByol":false}',EnableParametersEncryption:'true',ParametersEncryptionKey:'arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555'}},
+ {type:'AWS::MGN::NetworkMigrationDefinition',values:{Name:'reviewed-network',SourceConfigurations:'[{"SourceEnvironment":"VSPHERE","SourceS3Configuration":{"S3Bucket":"synthetic-mgn-source","S3BucketOwner":"123456789012","S3Key":"reviewed/vsphere.json"}}]',TargetS3Configuration:'{"S3Bucket":"synthetic-mgn-target","S3BucketOwner":"123456789012"}',TargetNetwork:'{"Topology":"ISOLATED_VPC","InboundCidr":"10.20.0.0/24","OutboundCidr":"10.21.0.0/24"}',TargetDeployment:'SINGLE_ACCOUNT'}},
+] as const;
+export const MGN_NATIVE_REVIEW={aws_region:'us-east-1',account:'123456789012',mgn_native_authorization:'Synthetic local TEST-NATIVE-MGN',mgn_native_approved:'true'};

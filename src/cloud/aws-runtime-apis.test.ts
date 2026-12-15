@@ -3,6 +3,32 @@ import assert from 'node:assert/strict';
 import { addServicesFor } from './add-service-catalog.ts';
 import { AWS_RUNTIME_APIS } from './aws-runtime-apis.ts';
 
+test('EKS Auth opens existing-cluster Pod Identity setup rather than a new generic application',()=>{
+ const entry=AWS_RUNTIME_APIS['amazon-eks-auth'];
+ assert.equal(entry.setupService,'amazon-elastic-kubernetes-service');
+ assert.equal(entry.setupEngine,'terraform');
+ assert.equal(entry.setupBlueprint,'aws_service_eks_pod_identity_s3');
+ const rows=addServicesFor('aws'),runtime=rows.find(row=>row.id==='amazon-eks-auth')!,parent=rows.find(row=>row.id===entry.setupService)!;
+ assert.equal(runtime.terraform.length,0);assert.equal(runtime.native.length,0);
+ assert.ok(parent.terraform.some(build=>build.id===entry.setupBlueprint));
+ assert.notEqual(parent.terraform[0]?.id,entry.setupBlueprint,'Explicit preset must not rely on the generic parent default');
+});
+
+test('model runtime entries explicitly select the existing bounded client setup builders',()=>{
+ const rows=addServicesFor('aws');
+ for(const [id,parent,blueprint] of [
+  ['amazon-bedrock-runtime','amazon-bedrock','aws_service_bedrock_inference'],
+  ['amazon-sagemaker-runtime','amazon-sagemaker-ai','aws_service_sagemaker_endpoint'],
+ ] as const){
+  const entry=AWS_RUNTIME_APIS[id],runtime=rows.find(row=>row.id===id)!,setup=rows.find(row=>row.id===parent)!;
+  assert.equal(entry.setupService,parent);assert.equal(entry.setupEngine,'terraform');assert.equal(entry.setupBlueprint,blueprint);
+  assert.ok(setup.terraform.some(build=>build.id===blueprint));
+  assert.equal(runtime.terraform.length,0);assert.equal(runtime.native.length,0);
+ }
+ assert.match(AWS_RUNTIME_APIS['amazon-bedrock-runtime'].message,/Converse\/ConverseStream/);
+ assert.match(AWS_RUNTIME_APIS['amazon-bedrock-runtime'].message,/invokes nothing/);
+});
+
 test('API Gateway callback API routes to V2 setup with explicit WebSocket and mutation distinctions',()=>{
  const entry=AWS_RUNTIME_APIS['amazonapigatewaymanagementapi'];
  assert.equal(entry.setupService,'amazonapigatewayv2');assert.equal(entry.setupBlueprint,'cfn:AWS::ApiGatewayV2::Api');assert.equal(entry.setupEngine,'cloudformation');

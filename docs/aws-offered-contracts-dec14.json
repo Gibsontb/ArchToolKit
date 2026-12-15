@@ -1,0 +1,154 @@
+{
+  "state": "ACCEPTED_LOCAL_OFFERED_WORKFLOW_CONTRACTS_NOT_WHOLE_PRODUCTS",
+  "date": "2026-12-14",
+  "proof": ".work/tmp/five-finite-contracts-lxZkcO/report.json",
+  "repeatedOldMatrices": false,
+  "reviewRecordsChanged": false,
+  "contracts": [
+    {
+      "service": "amazon-chime-sdk-meetings",
+      "builders": [
+        "aws_service_chime_meeting_inspect"
+      ],
+      "offered": "Read one exact dedicated-namespace meeting with commercial control region us-east-1/us-west-2, independently selected media region us-east-1/us-east-2/us-west-1/us-west-2, exact account/ARN and owner approval; minimized metadata only.",
+      "outsideOfferedContract": [
+        "legacy namespace translation",
+        "meeting lifecycle",
+        "attendees/tokens/clients",
+        "media/recording/transcription",
+        "production migration and cost inference"
+      ],
+      "currentProof": "All generated builder files match all16 original GUI ZIPs; original IMPLEMENTATION body unchanged with reviewed current shared file-index addition.",
+      "reusedEvidence": [
+        "SDK S0KUQm49cases/all8control-media combinations",
+        "GUI nvOqZe16exports across both labels",
+        "identity-only provider iENtjr"
+      ],
+      "source": [
+        "src/cloud/aws-chime-meetings-service.ts",
+        "src/cloud/aws-chime-meetings-files.ts"
+      ]
+    },
+    {
+      "service": "amazon-cloud-directory",
+      "builders": [
+        "aws_service_clouddirectory_inventory",
+        "aws_service_clouddirectory_schema"
+      ],
+      "offered": "Existing-customer standard commercial us-east-1/us-east-2/us-west-2: directory identity/state/creation metadata across every nonempty subset of ENABLED/DISABLED/DELETED, with separately approved optional names; or one exact current applied-schema major revision resolved/rechecked with original JSON and hash.",
+      "outsideOfferedContract": [
+        "new customer access",
+        "directory objects/links/policies",
+        "schema histories/development/published schemas",
+        "directory backup/restore",
+        "target transformation and cutover",
+        "FIPS/GovCloud"
+      ],
+      "currentProof": "All generated builder files match6 inventory+3 schema original GUI ZIPs. Three previously untested two-state subsets executed through current collect with local stub clients; exact selected queries,2 rows and name omission passed.",
+      "reusedEvidence": [
+        "inventory SDK RTnJEL121cases/24configs",
+        "schema SDK gB7q8J30cases",
+        "GUI 6KDA15/g674OE",
+        "identity-only provider jOBoyN/0VidGa"
+      ],
+      "source": [
+        "src/cloud/aws-clouddirectory-service.ts",
+        "src/cloud/aws-clouddirectory-files.ts",
+        "src/cloud/aws-clouddirectory-schema-service.ts",
+        "src/cloud/aws-clouddirectory-schema-files.ts"
+      ],
+      "limitations": [
+        "Inventory has repeated-token rejection but no absolute page/row/read budget.",
+        "Older client configuration is not the newer pinned/override-ignoring endpoint contract.",
+        "Repeated schema reads detect drift but do not establish an atomic snapshot or complete backup."
+      ]
+    },
+    {
+      "service": "aws-security-incident-response",
+      "builders": [
+        "aws_service_securityir_memberships"
+      ],
+      "offered": "Read accessible ListMemberships summaries in standard commercial us-east-1/us-east-2/us-west-2 with exact calling-account approval; preserve distinct returned managing account/home-region identity; no GetMembership contacts/cases.",
+      "outsideOfferedContract": [
+        "enrollment/purchase/cancellation",
+        "contacts/cases/investigation/attachments",
+        "effective delegation or workload coverage certification",
+        "FIPS/GovCloud"
+      ],
+      "currentProof": "All generated builder files match all3 original GUI ZIPs; old IMPLEMENTATION body unchanged, current shared index links resolve.",
+      "reusedEvidence": [
+        "SDK 6z2duD42cases",
+        "GUI hFNRQM3exports",
+        "identity-only provider aXKgxF"
+      ],
+      "source": [
+        "src/cloud/aws-securityir-service.ts",
+        "src/cloud/aws-securityir-files.ts"
+      ],
+      "limitations": [
+        "Repeated-token detection is not an absolute read/page budget.",
+        "Does not establish newer endpoint-override isolation or effective service authorization."
+      ]
+    },
+    {
+      "service": "aws-sustainability",
+      "builders": [
+        "aws_service_sustainability_carbon"
+      ],
+      "offered": "Own-caller/usage-account monthly carbon query at standard us-east-1; ordered inclusive/exclusive months, both/lbm/mbm and none/service/region/service-region grouping; preserve method/model/unit and never add LBM+MBM.",
+      "outsideOfferedContract": [
+        "water",
+        "fiscal/quarterly data",
+        "organization/payer-account scope",
+        "emissions-to-price or migration-savings inference",
+        "FIPS/GovCloud"
+      ],
+      "currentProof": "All generated builder files match all6 original GUI ZIPs; current shared index delta links resolve and remaining old body is identical.",
+      "reusedEvidence": [
+        "SDK KLtUAb71cases includes all12method/group combinations",
+        "GUI XCUUqU6exports",
+        "identity-only provider ChuvPl"
+      ],
+      "source": [
+        "src/cloud/aws-sustainability-service.ts",
+        "src/cloud/aws-sustainability-files.ts"
+      ],
+      "limitations": [
+        "Repeated-token detection is not an absolute read/page/row budget.",
+        "Does not establish newer endpoint-override isolation; empty data is not zero or complete coverage."
+      ]
+    },
+    {
+      "service": "aws-fargate",
+      "builders": [],
+      "offered": "Feature navigation only: new ECS application, existing ECS task revision, or existing-cluster EKS Fargate profile. No independent Fargate deployable resource or whole-product alias. GovCloud EKS route blocked; China EKS route retained after current primary-reference review.",
+      "outsideOfferedContract": [
+        "independent Fargate package/provider proof",
+        "completion of underlying ECS/EKS services",
+        "actual regional capacity/OS/architecture/workload compatibility",
+        "pod/application migration",
+        "ATO/APL/cryptographic or pricing authorization"
+      ],
+      "currentProof": "Current exact provider-guide/link/no-export GUI check passed; current targeted Fargate route unit passed; pure source route assertions US3/Gov2/China3. Old8actual navigation cases reused explicitly, not rerun or relabeled as package exports.",
+      "reusedEvidence": [
+        "GUI 3HKuM38navigation cases",
+        "existing guidance/eligibility/region unit proofs27checks; no new provider run"
+      ],
+      "source": [
+        "src/cloud/service-entry-guidance.ts",
+        "src/cloud/aws-region-availability.ts",
+        "src/cloud/service-entry-guidance.test.ts"
+      ],
+      "primaryReferences": [
+        "https://docs.amazonaws.cn/en_us/eks/latest/userguide/fargate.html",
+        "https://docs.amazonaws.cn/en_us/aws/latest/userguide/eks.html",
+        "https://www.amazonaws.cn/en/new/2022/amazon-fargate-elastic-kubernetes-available/",
+        "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-eks.html"
+      ]
+    }
+  ],
+  "remainingDecision": "Accepted only for the five finite offered contracts. Platform-wide integration, unsupported workflows, documented runtime limitations and operational approvals remain separate.",
+  "sharedGuideDelta": "All34 original packages preserve exact current builder artifact bytes. IMPLEMENTATION.md differs only by current common Included setup and procedures file-index section, whose links exactly cover the current builder files. Old/current hashes and generated current docs are saved. The current common wrapper also exactly matches the actual MGN Connector ZIP from mgn-native-ui-tlzC9Q; no new reader GUI/export is claimed.",
+  "acceptedBy": "root",
+  "acceptance": "Current offered catalog routes and explicit unsupported boundaries reviewed against source and concrete evidence; no new API coverage or live acceptance implied."
+}

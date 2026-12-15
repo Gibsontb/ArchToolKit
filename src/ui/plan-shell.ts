@@ -124,7 +124,8 @@ export async function mountPlanPage(options: PlanPageOptions): Promise<PlanSessi
   const government = (provider === 'aws' && environment === 'govcloud') || (provider === 'azure' && environment === 'azure-government');
   const governmentRegion = government && region
     && vendorLandingZoneFields(environment, session.plan()).find((input) => input.id === 'primary')?.options?.some((option) => option.value === region);
-  if ((isOption(PLAN_MODE_OPTIONS, requestedMode) && requestedMode !== session.plan().mode) || nativeRegion || governmentRegion) {
+  // A versioned wizard handoff is only a pending proposal until scoped Continue.
+  if (!incoming.has('handoff') && ((isOption(PLAN_MODE_OPTIONS, requestedMode) && requestedMode !== session.plan().mode) || nativeRegion || governmentRegion)) {
     session.update((plan) => {
       let next = isOption(PLAN_MODE_OPTIONS, requestedMode) ? { ...plan, mode: requestedMode } : plan;
       if (governmentRegion) {

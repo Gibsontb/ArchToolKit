@@ -116,12 +116,12 @@ export const AWS_RUNTIME_APIS = {
     reference: 'https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-participant_CreateParticipantConnection.html',
   },
   'amazon-eks-auth': {
-    setupService: 'amazon-elastic-kubernetes-service',
+    setupService: 'amazon-elastic-kubernetes-service',setupEngine:'terraform',setupBlueprint:'aws_service_eks_pod_identity_s3',
     message: 'EKS Auth supplies temporary workload credentials to the EKS Pod Identity Agent. Open EKS setup for the existing-cluster Pod Identity association workflow. Applications use the SDK container credential provider; they do not call this agent API directly.',
     reference: 'https://docs.aws.amazon.com/eks/latest/APIReference/API_auth_AssumeRoleForPodIdentity.html',
   },
   'amazon-sagemaker-runtime': {
-    setupService: 'amazon-sagemaker-ai',
+    setupService: 'amazon-sagemaker-ai',setupEngine:'terraform',setupBlueprint:'aws_service_sagemaker_endpoint',
     message: 'SageMaker Runtime invokes existing hosted endpoints. Open SageMaker AI setup to create the supported single-model CPU endpoint and private synchronous client access; asynchronous and streaming deployments require separate workflows.',
     reference: 'https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Operations_Amazon_SageMaker_Runtime.html',
   },
@@ -141,8 +141,8 @@ export const AWS_RUNTIME_APIS = {
     reference: 'https://docs.aws.amazon.com/neptune/latest/data-api/API_Operations.html',
   },
   'amazon-bedrock-runtime': {
-    setupService: 'amazon-bedrock',
-    message: 'Bedrock Runtime invokes existing models. Open Bedrock setup for the supported regional model, role, guardrail and client integration.',
+    setupService: 'amazon-bedrock',setupEngine:'terraform',setupBlueprint:'aws_service_bedrock_inference',
+    message: 'Bedrock Runtime invokes existing models. Open the bounded regional Converse/ConverseStream text-inference integration for an existing application role/model and optional existing guardrail. The related setup can add model-scoped IAM policy; export creates no model and invokes nothing. Other runtime operations and cross-region inference need separate qualified workflows.',
     reference: 'https://docs.aws.amazon.com/bedrock/latest/APIReference/API_Operations_Amazon_Bedrock_Runtime.html',
   },
   'amazon-dynamodb-streams': {

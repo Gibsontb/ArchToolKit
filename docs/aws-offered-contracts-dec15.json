@@ -1,0 +1,160 @@
+{
+  "state": "ACCEPTED_LOCAL_OFFERED_WORKFLOW_CONTRACTS_NOT_WHOLE_PRODUCTS",
+  "date": "2026-12-15",
+  "proof": ".work/tmp/second-finite-contracts-xsajwU/report.json",
+  "repeatedOldMatrices": false,
+  "reviewRecordsChanged": false,
+  "contracts": [
+    {
+      "service": "amazon-machine-learning",
+      "builders": [
+        "aws_service_legacy_ml_inventory"
+      ],
+      "offered": "Existing-customer legacy Amazon ML model metadata inventory at commercial us-east-1/eu-west-1 only; exact owner, bounded DescribeMLModels, each ID once, minimized model type/status/optional size and endpoint-status metadata. No names, creator, training locations, parameters, messages or endpoint URLs saved.",
+      "outsideOfferedContract": [
+        "new-customer access",
+        "SageMaker creation or migration",
+        "training/data/recipe/artifact extraction",
+        "prediction or endpoint readiness",
+        "retraining/model conversion, quality, bias or cutover",
+        "other partitions/regions and FIPS"
+      ],
+      "currentProof": "All generated files match both original xrgfGB GUI ZIPs. Shared IMPLEMENTATION.md has only the reviewed procedure/file-index addition; the old body is unchanged and every current link resolves.",
+      "reusedEvidence": [
+        "SDK gB8JQd:67 cases/two configs/36 reports",
+        "GUI xrgfGB:two regional exports",
+        "provider Y4mums:two actual identity-only modules",
+        "31 existing legacy/lifecycle/eligibility checks"
+      ],
+      "source": [
+        "src/cloud/aws-legacy-ml-service.ts",
+        "src/cloud/aws-legacy-ml-files.ts"
+      ],
+      "limitations": [
+        "Metadata inventory is non-atomic and is not a full source data/artifact inventory or an automated migration."
+      ]
+    },
+    {
+      "service": "amazon-s3-glacier-deep-archive",
+      "builders": [],
+      "offered": "Feature route to the existing new-bucket S3 lifecycle builder aws_service_s3 with transition_class=DEEP_ARCHIVE preselected, preserving direct/deferred region and user edits. No independent vault or duplicate S3 builder.",
+      "outsideOfferedContract": [
+        "whole S3 service completion",
+        "modifying an existing bucket without its managed state/import",
+        "object upload, transition, restore, deletion or verification",
+        "archival suitability, actual rates or authorization"
+      ],
+      "currentProof": "Current feature descriptor has zero own builders/native forms and routes to exact canonical S3 builder with DEEP_ARCHIVE preset. Both original Ay9N9J direct US1/deferred GovWest S3 ZIP builder files match exactly, with DEEP_ARCHIVE and no aws_glacier_vault. Current targeted Deep Archive route unit passed.",
+      "reusedEvidence": [
+        "GUI Ay9N9J:two actual S3 packages",
+        "Hoynqd existing navigation regression",
+        "canonical S3 udRhRi/6FsiBa provider and native-plan evidence; no new provider run"
+      ],
+      "source": [
+        "src/cloud/service-entry-guidance.ts",
+        "src/cloud/aws-s3-service.ts",
+        "src/cloud/service-entry-guidance.test.ts"
+      ],
+      "limitations": [
+        "The route creates a new bucket. It neither moves data nor establishes full underlying S3 qualification."
+      ]
+    },
+    {
+      "service": "amazon-polly",
+      "builders": [
+        "aws_service_polly_speech"
+      ],
+      "offered": "Synchronous built-in en-US speech client: standard/neural, Joanna/Matthew, MP3/Ogg Vorbis/PCM at offered rates, plain text or bounded SSML, four US commercial regions. Local approved input, availability preflight, explicit billable synthesis and retained audio/hash receipt; no toolkit payload collection.",
+      "outsideOfferedContract": [
+        "other languages/voices/engines",
+        "custom voices or lexicons",
+        "streaming",
+        "asynchronous S3 tasks",
+        "speech correctness, payload authorization or live regional voice availability",
+        "FIPS/GovCloud"
+      ],
+      "currentProof": "All generated files match all 12 original current-endpoint fYs5w0 Polly GUI ZIPs; configuration, program, permissions, identity HCL and guides unchanged. Shared implementation index is the only package-document delta and all links resolve.",
+      "reusedEvidence": [
+        "SDK nmt8qV:241 cases/96 offered configs/local fake streams",
+        "GUI fYs5w0:12 Polly exports within 34-package batch",
+        "provider KvGJxt:four actual regional identity modules plus explicit reuses",
+        "endpoint factory assertions90e1b7/xzLajM"
+      ],
+      "source": [
+        "src/cloud/aws-polly-service.ts",
+        "src/cloud/aws-polly-files.ts"
+      ],
+      "limitations": [
+        "No actual speech payload or API request ran during reconciliation. Independent owner validation of speech and effective permissions remains necessary."
+      ]
+    },
+    {
+      "service": "amazon-comprehend-medical",
+      "builders": [
+        "aws_service_comprehendmedical_sync"
+      ],
+      "offered": "Five synchronous English operations (DetectEntitiesV2, DetectPHI, InferICD10CM, InferRxNorm, InferSNOMEDCT) across us-east-1/us-east-2/us-west-2, synthetic or separately declared approved health data, local input and explicit billable execution with retained model/results. No text is collected in the toolkit.",
+      "outsideOfferedContract": [
+        "asynchronous analysis",
+        "other languages/regions/partitions",
+        "clinical correctness or diagnostic decisions",
+        "guaranteed de-identification",
+        "independent health-data authorization or model-code accuracy",
+        "automatic application migration/integration"
+      ],
+      "currentProof": "All generated files match all 15 original current-endpoint fYs5w0 Medical GUI ZIPs. Current source supports only the one recorded builder, no raw native routes. Shared IMPLEMENTATION file-index delta is isolated with unchanged body and resolved links.",
+      "reusedEvidence": [
+        "SDK obCgpd:117 cases/30 configs/61 synthetic result sets",
+        "GUI fYs5w0:15 Medical exports within 34-package batch",
+        "provider Bmluso:three actual regional identity modules and explicit reuses",
+        "endpoint factory assertions90e1b7/xzLajM"
+      ],
+      "source": [
+        "src/cloud/aws-comprehendmedical-service.ts",
+        "src/cloud/aws-comprehendmedical-files.ts"
+      ],
+      "limitations": [
+        "Clinical and privacy acceptance are not established by syntax/model tests or configured approval declarations. No health payload or API request ran."
+      ]
+    },
+    {
+      "service": "amazon-keyspaces-streams",
+      "builders": [],
+      "offered": "Runtime-entry route to canonical Keyspaces aws_service_keyspaces_cdc for one existing same-owner ACTIVE single-region table's first CDC enablement, four capture views/four US commercial regions, reviewed baseline/fresh intent and explicit no-retry CDC-only update. No own table resource or whole-product alias.",
+      "outsideOfferedContract": [
+        "whole canonical Keyspaces service/raw resource completion",
+        "table creation or row extraction",
+        "consumer/KCL/shard/checkpoint/replay deployment",
+        "completed initial-load or replication",
+        "re-enable/disable",
+        "other partitions/regions/FIPS",
+        "actual live permissions or migration acceptance"
+      ],
+      "currentProof": "Current runtime entry has no own builders/native/Ansible forms and points to exact existing canonical CDC builder. All generated files match all 16 original mFQu2Z GUI ZIPs. Current targeted runtime-route existence/non-alias unit passed; prior four actual Streams entry routes are reused explicitly.",
+      "reusedEvidence": [
+        "SDK iDVKmI:77 cases/16 accepted synthetic updates",
+        "GUI mFQu2Z:16 source-exact exports/four actual Streams routes",
+        "provider tgWN20:four distinct regional identity-only modules and explicit reuses"
+      ],
+      "source": [
+        "src/cloud/aws-runtime-apis.ts",
+        "src/cloud/aws-keyspaces-cdc-service.ts",
+        "src/cloud/aws-keyspaces-cdc-files.ts",
+        "src/cloud/aws-runtime-apis.test.ts"
+      ],
+      "limitations": [
+        "Source ownership/baseline guards do not prove consumer replication, data integrity or a live migration. No CDC update ran during this reconciliation."
+      ]
+    }
+  ],
+  "heldServices": [
+    {
+      "service": "amazon-codeguru-profiler",
+      "reason": "Disabled guided staging evidence does not cover the additional raw Terraform and native ProfilingGroup choices actually exposed. Do not close coverage from the guided lane alone."
+    }
+  ],
+  "remainingDecision": "Root accepted these five finite contracts only. Profiler remains held; operational, clinical/privacy and global integration requirements stay separate.",
+  "sharedGuideDelta": "47 original GUI packages retain exact current builder artifact bytes. IMPLEMENTATION.md differs only by the shared Included setup and procedures index; hashes and generated current docs are saved, unchanged body asserted and links resolve. This is generation/link reconciliation, not 47 new GUI exports. Current common-wrapper qualification from the prior accepted five-contract batch is reused, not rerun.",
+  "acceptedBy": "root",
+  "acceptance": "Current offered routes, explicit unsupported boundaries and47artifactreconciliations reviewed; no wholeproduct/client/migration/liveacceptance implied."
+}

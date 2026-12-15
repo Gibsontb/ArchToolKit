@@ -32,7 +32,9 @@ import { BURN_TARGETS } from './timeline.js';
 import { otherPlanNode, todayIso, watchTrack,                } from './track-kit.js';
 import { PROJECT_PARTS, archiveProject, assembleMigrationProject } from '../multicloud/project.js';
 import{pricingEvidencePanel}from'./pricing-evidence.js';
-import { currentProjectDownload, projectWithPricing } from './project-pricing.js';
+import { captureReportAttachments, currentProjectDownload, projectWithPricing } from './project-pricing.js';
+import { mgnBindingPanel } from './mgn-bindings.js';
+import { projectWithMgnBindings, reportMgnEvidence } from './project-mgn-bindings.js';
 
                                
                                
@@ -74,6 +76,7 @@ export function mount(root             , ctx             )       {
   const downloads = el('div', { class: 'stack', attrs: { 'data-control': 'report-downloads' } });
   const status = el('div', { class: 'small', attrs: { role: 'status', 'data-control': 'report-message' } });
   const pricing=pricingEvidencePanel(()=>current&&!current.failure&&current.plan===ctx.session.plan()?{plan:current.plan,decision:current.decision,design:current.design,waves:waveViews(current.plan,current.waves)}:null);
+  const mgn=mgnBindingPanel(()=>current&&!current.failure&&current.plan===ctx.session.plan()?{plan:current.plan,decision:current.decision,design:current.design,waves:waveViews(current.plan,current.waves)}:undefined,'report-mgn-binding');
   const targetSel = el('select', { attrs: { 'aria-label': 'Burn-down target', 'data-control': 'report-burn-target' } })                     ;
   for (const t of BURN_TARGETS) append(targetSel, el('option', { text: t.label, attrs: { value: t.value } }));
   targetSel.addEventListener('change', () => {
@@ -88,6 +91,7 @@ export function mount(root             , ctx             )       {
     card('Burn-down', el('div', { class: 'field' }, el('label', { text: 'Items not yet at' }), targetSel), burnBox),
     card('Cumulative flow', flowBox),
     card('Pricing evidence',pricing.element),
+    card('Optional reviewed MGN source linkage',mgn.element),
     card('Downloads', downloads, status),
   ));
 
@@ -111,6 +115,7 @@ export function mount(root             , ctx             )       {
 
   const draw = (v           )       => {
     current = v;
+    mgn.refresh();
     fill(banner, otherPlanNode(v, ctx));
     const date = reportDateOf(dateBox.value);
     const t = tiles(v.tracker, v.ctx, date);
@@ -152,9 +157,18 @@ export function mount(root             , ctx             )       {
     };
     const reviewedProject=async()=>{
       assertProjectView();
-      const evidence=pricing.attached()?await pricing.evidence():undefined;
+      const {pricingRequested,mgnRequested,assertCurrent:assertAttachmentSelection}=captureReportAttachments(()=>pricing.attached(),()=>mgn.attached());
+      const evidence=pricingRequested?await pricing.evidence():undefined;
       assertProjectView();
-      return {project:projectWithPricing(projectOf(),evidence?.files),evidence};
+      assertAttachmentSelection();
+      const binding=mgnRequested?await mgn.evidence():undefined;
+      assertProjectView();
+      assertAttachmentSelection();
+      const project=await projectWithMgnBindings(projectWithPricing(projectOf(),evidence?.files),binding?.batch);
+      assertProjectView();
+      assertAttachmentSelection();
+      const assertAttachments=async()=>{assertAttachmentSelection();if(evidence)await evidence.assertCurrent();assertAttachmentSelection();if(binding)await binding.assertCurrent();assertAttachmentSelection();};
+      return {project,assertAttachments,pricingEvidence:evidence?.files,mgnEvidence:binding?reportMgnEvidence(project):undefined};
     };
     fill(downloads,
       v.stored ? null : note('Nothing is recorded in the tracker yet, so the reports show the plan only.'),
@@ -162,15 +176,15 @@ export function mount(root             , ctx             )       {
         el('strong', { class: 'small', text: 'Migration plan and implementation' }),
         button('Migration plan (.html)', 'report-migration-plan', async () => {
           const c=rctx();
-          const {project,evidence}=await reviewedProject();
-          const html=await currentProjectDownload(()=>project.files[project.root+'/reports/migration-project-plan.html'] ,assertProjectView,evidence?.assertCurrent);
+          const {project,assertAttachments}=await reviewedProject();
+          const html=await currentProjectDownload(()=>project.files[project.root+'/reports/migration-project-plan.html'] ,assertProjectView,assertAttachments);
           downloadFile(reportFileName(c,'migration-project-plan','html'),html,'text/html');
           status.textContent='The ZIP contains the procedures and code linked from the plan. Read generation findings before deployment.';
         }),
         button('Migration plan + code (.zip)', 'report-migration-project', async () => {
           const c=rctx();
-          const {project,evidence}=await reviewedProject();
-          const bytes=await currentProjectDownload(()=>archiveProject(v.plan,project.files),assertProjectView,evidence?.assertCurrent);
+          const {project,assertAttachments}=await reviewedProject();
+          const bytes=await currentProjectDownload(()=>archiveProject(v.plan,project.files),assertProjectView,assertAttachments);
           downloadFile(reportFileName(c,'migration-project','zip'),bytes,'application/zip');
           const errors=project.findings.filter(f=>f.severity==='error').length;
           status.textContent=`Migration project: ${Object.keys(project.files).length} files. ${errors?`${errors} generation errors; read the project plan before deployment.`:'Read reports/migration-project-plan.md inside the project folder for decisions, sizing, waves and code.'}`;
@@ -200,9 +214,18 @@ export function mount(root             , ctx             )       {
         el('strong', { class: 'small', text: 'Evidence pack' }),
         button('Evidence pack (.zip)', 'report-evidence', async () => {
           const c = rctx();
-          const pricingEvidence=pricing.attached()?await pricing.evidence():undefined;
-          const pack = await evidencePack(c,pricingEvidence?.files);
-          if(pricingEvidence)await pricingEvidence.assertCurrent();
+          if(mgn.attached()){
+            const {pricingEvidence,mgnEvidence,assertAttachments}=await reviewedProject();
+            const pack=await currentProjectDownload(()=>evidencePack(c,pricingEvidence,mgnEvidence),assertProjectView,assertAttachments);
+            downloadFile(reportFileName(c,'evidence-pack','zip'),pack.bytes,'application/zip');
+            status.textContent=`Evidence pack: ${Object.keys(pack.files).length} files. Reviewed MGN metadata only; use the current combined project for guarded execution.`;
+            return;
+          }
+          const selection=captureReportAttachments(()=>pricing.attached(),()=>mgn.attached());
+          const pricingRequested=selection.pricingRequested;
+          const assertSelection=()=>{assertProjectView();selection.assertCurrent();};
+          const pricingEvidence=pricingRequested?await pricing.evidence():undefined;
+          const pack = await currentProjectDownload(()=>evidencePack(c,pricingEvidence?.files),assertSelection,async()=>{if(pricingEvidence)await pricingEvidence.assertCurrent();});
           downloadFile(reportFileName(c, 'evidence-pack', 'zip'), pack.bytes, 'application/zip');
           status.textContent = `Evidence pack: ${Object.keys(pack.files).length} files.`;
         })),

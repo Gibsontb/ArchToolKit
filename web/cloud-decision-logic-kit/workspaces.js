@@ -226,10 +226,32 @@ function mountFlow(initiative, cloud) {
     }
     return true;
   };
-  const openProject = (event) => {
+  let openingProject = false;
+  const openProject = async (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    location.href = projectAddress;
+    if(openingProject)return;
+    const sourceIsVmware=['vsphere','vcf','vmware-cloud'].includes(source.select.value);
+    const domainTarget=Boolean(publicProvider()||platformValue()==='vcf');
+    if(initiative.value!=='migration'||!sourceIsVmware||!domainTarget){location.href=projectAddress;return;}
+    openingProject=true;
+    const beforeAddress=projectAddress;
+    try{
+      if(!region.select.value&&platformValue()!=='vcf')throw Error('Choose the exact target region before finishing. No default region will be substituted.');
+      const bridge=await import('../lib/ui/multicloud/wizard-handoff.js');
+      const rawAnswers=bridge.legacyWizardAnswers(document);
+      const name=String(rawAnswers.workloadName||'').trim(),description=String(rawAnswers.description||'').trim();
+      const answers={...rawAnswers,workloadName:name,description};
+      const answersBefore=JSON.stringify(bridge.legacyWizardAnswers(document));
+      const query=new URLSearchParams(beforeAddress.slice(nextPage.length));
+      const id=await bridge.storeLegacyWizardHandoff({mode:query.get('mode')||'migrate',name,description,source:source.select.value,target:providerId(),offering:regionEnvironment(providerId(),region.select.value),region:region.select.value,answers});
+      if(projectAddress!==beforeAddress||JSON.stringify(bridge.legacyWizardAnswers(document))!==answersBefore){bridge.consumeWizardHandoff(id);throw Error('Wizard choices changed while the local handoff was being created. Review them and Finish again.');}
+      query.set('handoff',id);location.href=nextPage+query;
+    }catch(error){
+      window.showStep(4);
+      const slot=byId('error-step-4')||byId('error-step-1');
+      if(slot)slot.textContent=error instanceof Error?error.message:String(error);
+    }finally{openingProject=false;}
   };
   byId('generateBtn').addEventListener('click', (event) => {
     if (checkSetup(event) && !publicProvider()) openProject(event);
@@ -239,7 +261,25 @@ function mountFlow(initiative, cloud) {
     const finishing = byId('step-4').classList.contains('active');
     if (direct() || (finishing && (!publicProvider() || initiative.value === 'migration'))) openProject(event);
   }, true);
-  const initialize = () => { updateInitiative(); updateCloud(); };
+  const restorePending = async () => {
+    const id=new URLSearchParams(location.search).get('resume-handoff');if(!id)return;
+    try{
+      const bridge=await import('../lib/ui/multicloud/wizard-handoff.js');
+      const value=bridge.pendingWizardHandoff(id);
+      initiative.value='migration';updateInitiative();
+      sourceEdited=true;source.select.value=value.source;
+      cloud.value=value.target==='google'?'gcp':value.target;updateCloud();
+      for(const [key,answer]of Object.entries(value.answers)){
+        const node=byId(key);
+        if(node?.tagName==='SELECT'&&node.multiple){for(const option of node.options)option.selected=Array.isArray(answer)&&answer.includes(option.value);}
+        else if(node&&'value'in node)node.value=Array.isArray(answer)?answer[0]||'':answer;
+        else if(Array.isArray(answer))for(const box of document.querySelectorAll('input[type=checkbox][name="'+key+'"]'))box.checked=answer.includes(box.value);
+      }
+      region.select.value=value.region;updateLink();
+      byId('error-step-1').textContent='Recovered the pending wizard answers. Review the current source and choices, then Finish to create a fresh handoff.';
+    }catch(error){byId('error-step-1').textContent=error instanceof Error?error.message:String(error);}
+  };
+  const initialize = () => { updateInitiative(); updateCloud();void restorePending(); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
   else initialize();
   void loadInventory().then((estate) => {

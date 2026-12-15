@@ -29,8 +29,8 @@ test('combined MGN project installs exact binding bytes and metadata, preserves 
 });
 test('partial MGN attachment remains status only and other waves are explicitly outside the attachment',async()=>{
  const{batch,project,manifest,p}=await fixture(true);manifest.items.push({...manifest.items[1]!,id:'other-wave',wave:2,resource:'other-resource',source:{platform:'vsphere',sourceUid:'vc-2|uuid:other'}});project.files[p+'manifest/items.json']=JSON.stringify(manifest);
- const result=await projectWithMgnBindings(project,batch);assert.match(result.files['project/README.md'],/PARTIAL BATCH: read-only status only/);assert.match(result.files['project/README.md'],/1 MGN items in other waves/);
- const runtime=JSON.parse(result.files[p+'paths/aws-mgn/source-bindings.json']);assert.equal(runtime.waveCoverageComplete,false);assert.equal(runtime.pending.length,1);
+ const result=await projectWithMgnBindings(project,batch);assert.match(result.files['project/README.md']!,/PARTIAL BATCH: read-only status only/);assert.match(result.files['project/README.md']!,/1 MGN items in other waves/);
+ const runtime=JSON.parse(result.files[p+'paths/aws-mgn/source-bindings.json']!);assert.equal(runtime.waveCoverageComplete,false);assert.equal(runtime.pending.length,1);
 });
 test('MGN project attachment rejects current plan identity/resource drift, original tampering, coverage forgery, old guard and collisions',async()=>{
  for(const mode of ['plan','uid','wave','region','resource','duplicate-source','config','handoff','pending','guard','launch','collision']){
@@ -45,7 +45,7 @@ test('MGN project attachment rejects current plan identity/resource drift, origi
 });
 test('evidence-pack metadata rejects extra paths and overwrites',async()=>{
  const{project,batch}=await fixture(),result=await projectWithMgnBindings(project,batch),value=reportMgnEvidence(result);
- assert.throws(()=>reportMgnEvidenceFiles({...value,fileName:'../../escape'},[]),/four fixed/);
+ const extra={...value,fileName:'../../escape'};assert.throws(()=>reportMgnEvidenceFiles(extra,[]),/four fixed/);
  assert.throws(()=>reportMgnEvidenceFiles(value,['reviewed-mgn/source-bindings.json']),/overwrite/);
  assert.throws(()=>reportMgnEvidence({...result,files:{}}),/bounded/);
 });
