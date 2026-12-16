@@ -1,3 +1,5 @@
+import{codeStarHostSettings}from'../cloud/aws-codestar-expert.js';
+import{auroraSnapshotSettings}from'./aws-aurora-expert-contracts.js';
 /**
  * One blueprint per resource, for every resource in the six VMware providers
  * and in the providers the Linux and Windows platforms build with (Active
@@ -654,6 +656,7 @@ function renderAttr(row         , raw         , path                   , indent 
     }
   }
   const lhs = `${indent}${name} = `;
+  if(type==='s'&&out.resourceType==='aws_rds_cluster'&&[...path,name].join('.')==='storage_type'&&value==='""')return lhs+'""';
   if(type==='s'&&out.resourceType&&AWS_API_SCHEDULE_LITERALS[out.resourceType]?.[[...path,name].join('.')]?.test(value))return lhs+quote(value);
   const list = type === 'ls' || type === 'ss' || type === 'ln' || type === 'sn';
   // In a list field, `data.x.y.path` is one element; `var.x` or a function
@@ -1058,6 +1061,7 @@ function materialize(type        , schema                )               {
       const procedure = rawAwsProcedure(type);
       let main = wrapConfiguration(provider, values, [resource], out);
       if (type === 'aws_fsx_windows_file_system' && String(values['r.self_managed_active_directory.password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
+      if (type === 'aws_rds_cluster' && String(values['r.master_password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
       return { files: { 'main.tf': main, ...(procedure ? { 'RESOURCE-REVIEW.md': procedure } : {}) }, findings: out.findings };
     },
   };
@@ -1091,6 +1095,8 @@ export function resourceBlueprint(type        , prefix = 'vmw')            {
     group: sectionOf(provider, type),
     emits: [type],
     ...(type==='aws_ebs_snapshot_import'?{sanitizeSettings:ebsImportSettings}:{}),
+    ...(['aws_codestarconnections_host','aws_codeconnections_host'].includes(type)?{sanitizeSettings:codeStarHostSettings}:{}),
+    ...(type==='aws_rds_cluster_snapshot_copy'?{sanitizeSettings:auroraSnapshotSettings}:{}),
     get inputs()                            {
       return ready()?.inputs ?? [];
     },

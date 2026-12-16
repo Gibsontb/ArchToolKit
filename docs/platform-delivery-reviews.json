@@ -307,9 +307,58 @@
         "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply."
       },
       "aws-codestar-connections": {
-        "disposition": "alias",
-        "aliasOf": "aws-codeconnections",
-        "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply."
+        "disposition": "workflow",
+        "rationale": "Shares explicitly qualified canonical variants and independently qualifies all five legacy additional offered interfaces, rather than inheriting unreviewed extras.",
+        "reviewedWiring": "98b686f7d168d5d0334060f31f481dcd2cb6229758a8d053f4736f40e65db62d",
+        "variantCoverage": "December15 finite current offered authored-workflow contract per docs/aws-codeconnections-modern-dec15.json; guided3 exact retained proof plus modern4 actual exports/offline validation. Arbitrary semantic combinations and live provider-app/data-plane acceptance are not claimed. Legacy extra5 independently qualified in docs/aws-codestar-extra-dec15.json with current route/Sync deltas.",
+        "variants": [
+          {
+            "id": "qualified-guided-hosted-provider-and-modern-resource-contract",
+            "builders": [
+              "aws_service_codeconnections_pending",
+              "res_aws_codeconnections_connection",
+              "res_aws_codeconnections_host"
+            ],
+            "resources": [
+              "AWS::CodeConnections::Connection",
+              "AWS::CodeConnections::Host"
+            ],
+            "evidence": {
+              "requirements": "Finite current offered union enumerated in docs/aws-codeconnections-modern-dec15.json. Guided GitHub/GitLab/Bitbucket existing commercial recipe retained; modern2raw/2native and legacy2raw/3native authoring remain distinct. No new catalog choices.",
+              "implementation": "Current owned pending-connection/metadata inspector plus resource-specific wrappers and guides. Provider host/connection semantics, native HostArn+ProviderType, protected Host settings and explicit Sync effects preserved.",
+              "input-validation": "Eight focused modern/legacy tests; actual raw XOR, route2 negative controls, credential endpoint/noecho, native duplicate VPC JSON and Azure hosted-vs-Host guards. References remain owner-validated, not authorization.",
+              "code-export": "Current modern4 downloaded xiG1UL exact resource/templates/guides. Legacy7qmniq resource/template bytes retained; Fa3shI current Sync guide exact. Connection guide-only route clarifications are explicit current source delta, not old ZIP guide byte identity. Guided3 TF and INSPECT.py exact to retained unDvBt/Uw5wwh; SOURCE-CONFIG JSON semantics only.",
+              "provider-validation": "Current modern2 actual ZIPs cached AWS6.74 valid0diag and modern2native cfn-lint1.61 clean; retained legacy2raw/3native validation exact code. Guided prior10GUI provider packages752IzL and12mockplans unDvBt retained only with current TF byte conformance. Historical25SDK/9regionprovider Uw5wwh noted in handoff, no new SDK run claimed.",
+              "browser-flow": "Four actual current modern selections/downloads, raw/native Host SaveSettings scrub/preserve/editing checks, retained legacy5 actual exports, route2negative delta and current Sync guide export; zero page/external errors.",
+              "procedures": "Exact resource-specific owner/provider-app setup, PENDING→AVAILABLE verification, installed Host networking/CA/dependencies, existing repository link/KMS and stack-sync intent/update/recovery. AVAILABLE does not prove repository access; no pipeline/clone/token operation.",
+              "cost-inputs": "Owner-supplied regional connection/dependent pipeline/build/network/KMS/log costs and change frequency. No quote, forced savings or pricing coverage claim.",
+              "data-boundary": "Synthetic local exports/offline validation only; no OAuth, AWS mutation, repository contents, deployment or pipeline invocation. IAM/provider scope, metadata boundaries, FIPS/APL/ATO and actual authorization separately reviewed; parameter references and effect acknowledgements do not grant authority."
+            }
+          },
+          {
+            "id": "independent-five-legacy-codestar-resource-contract",
+            "builders": [
+              "res_aws_codestarconnections_connection",
+              "res_aws_codestarconnections_host"
+            ],
+            "resources": [
+              "AWS::CodeStarConnections::Connection",
+              "AWS::CodeStarConnections::RepositoryLink",
+              "AWS::CodeStarConnections::SyncConfiguration"
+            ],
+            "evidence": {
+              "requirements": "Finite current offered union enumerated in docs/aws-codeconnections-modern-dec15.json. Guided GitHub/GitLab/Bitbucket existing commercial recipe retained; modern2raw/2native and legacy2raw/3native authoring remain distinct. No new catalog choices.",
+              "implementation": "Current owned pending-connection/metadata inspector plus resource-specific wrappers and guides. Provider host/connection semantics, native HostArn+ProviderType, protected Host settings and explicit Sync effects preserved.",
+              "input-validation": "Eight focused modern/legacy tests; actual raw XOR, route2 negative controls, credential endpoint/noecho, native duplicate VPC JSON and Azure hosted-vs-Host guards. References remain owner-validated, not authorization.",
+              "code-export": "Current modern4 downloaded xiG1UL exact resource/templates/guides. Legacy7qmniq resource/template bytes retained; Fa3shI current Sync guide exact. Connection guide-only route clarifications are explicit current source delta, not old ZIP guide byte identity. Guided3 TF and INSPECT.py exact to retained unDvBt/Uw5wwh; SOURCE-CONFIG JSON semantics only.",
+              "provider-validation": "Current modern2 actual ZIPs cached AWS6.74 valid0diag and modern2native cfn-lint1.61 clean; retained legacy2raw/3native validation exact code. Guided prior10GUI provider packages752IzL and12mockplans unDvBt retained only with current TF byte conformance. Historical25SDK/9regionprovider Uw5wwh noted in handoff, no new SDK run claimed.",
+              "browser-flow": "Four actual current modern selections/downloads, raw/native Host SaveSettings scrub/preserve/editing checks, retained legacy5 actual exports, route2negative delta and current Sync guide export; zero page/external errors.",
+              "procedures": "Exact resource-specific owner/provider-app setup, PENDING→AVAILABLE verification, installed Host networking/CA/dependencies, existing repository link/KMS and stack-sync intent/update/recovery. AVAILABLE does not prove repository access; no pipeline/clone/token operation.",
+              "cost-inputs": "Owner-supplied regional connection/dependent pipeline/build/network/KMS/log costs and change frequency. No quote, forced savings or pricing coverage claim.",
+              "data-boundary": "Synthetic local exports/offline validation only; no OAuth, AWS mutation, repository contents, deployment or pipeline invocation. IAM/provider scope, metadata boundaries, FIPS/APL/ATO and actual authorization separately reviewed; parameter references and effect acknowledgements do not grant authority."
+            }
+          }
+        ]
       },
       "aws-elemental-mediastore": {
         "disposition": "retired",
@@ -3681,9 +3730,9 @@
       },
       "amazon-aurora": {
         "disposition": "workflow",
-        "variantCoverage": "",
+        "variantCoverage": "December15 finite complete current offered interface contract per docs/aws-aurora-expert-dec15.json: retained guided private Aurora workflow and all seven raw RDS authoring forms, current exact controls/procedures/secret settings handling. Seven actual GUI ZIPs/real cached6.74validations and50source-exact guided/provider evidence reuses; no arbitrary engine/runtime/service, data migration or live authorization completion claim.",
         "reviewedWiring": "3877d6df12dac87fadbec28d2c4eef8e40f6ac46f360e9d224e37657142f5141",
-        "rationale": "Private provisioned/Serverless v2 baseline andzero-pause subset locally qualified. HigherPGcapacity/providerAPIpath/global/snapshot/othernodes/security/network/operations/migration/live variants remain open.",
+        "rationale": "Current guided and raw RDS cluster interfaces locally qualified with explicit provider/engine boundaries, recovery/routing/audit/sharing effects and protected secret/signed-URL references. Region/engine lifecycle/platform capability, full restore/application migration and actual production acceptance are separately determined; no blanket Aurora-only restriction on supported Multi-AZ fields.",
         "variants": [
           {
             "id": "private-pg-mysql-provisioned-serverless-zero-pause-metadata",
@@ -3697,6 +3746,29 @@
               "procedures": "Guidecoversread-onlyenginepreflight/actualplatform/storage/version/classlimits,IAMusersandkeygrants,per-instancecapacity/promotiontiers/autopauseresume,credentials/backuprestore/TLS/sourcevalidation/cutover/recovery/finalsnapshot andcivilianDoDStateclassification/authorization. Orderablemetadatadoesnotproveallfeatures/network/grants;actualDB/row/restore/liveacceptanceremainownersteps.",
               "cost-inputs": "Perinstancehours/ACUusage/StandardIOOptimizedstorageIO/backup/KMS/secrets/monitoring/transferrequireactualrates;pausedcomputenotzerofullcost,maxACUnotaverageusage,storagekeynotsecretkey. SeparateTCOunchanged.",
               "data-boundary": "SyntheticGUI/provider/mock/PowerShellfunctionchecksonly;noAWSdatabases/rows/secrets/keys/backups/queries/failover/migrationqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          },
+          {
+            "id": "expert-seven-rds-resource-authoring-contract",
+            "resources": [
+              "res_aws_rds_cluster",
+              "res_aws_rds_cluster_activity_stream",
+              "res_aws_rds_cluster_endpoint",
+              "res_aws_rds_cluster_instance",
+              "res_aws_rds_cluster_parameter_group",
+              "res_aws_rds_cluster_role_association",
+              "res_aws_rds_cluster_snapshot_copy"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-aurora-expert-dec15.json asserts exact guided1/raw7 current row and preserves shared RDS Multi-AZ mysql/postgres fields. No native/Ansible route or scope removal. Exact API sync/async choices and documented Standard-empty storage representation corrected.",
+              "implementation": "New aws-aurora-expert-contracts.ts with narrow raw delegates, per-resource operational procedures, credential-mode conflicts and explicit recovery/routing/audit/sharing effects. Existing sensitive-var machinery reused; exact snapshot-copy settings sanitizer and write-only Terraform1.11/resource-bound storage serialization fixes preserve unrelated resources.",
+              "input-validation": "Three focused tests pass for all7forms, mode choices, empty-storage/ref serialization, literal signed URL rejection without echo/artifacts, sensitive/no-default vars, copy-only settings sanitizer, credential conflicts and recovery/audit/routing choices. Actual7GUI guards exercise corresponding bad/positive branches and snapshot sharing.",
+              "code-export": "Seven exact actual current ZIPs fv1ul3/combined-report.json, complete source resource/procedure match after normal wrapper partition into providers/variables files. All50 guided FrPWYE packages match every current builder file and complete prior QZP4NI module proof in ucHbrz; shared IMPLEMENTATION index-only delta explicit.",
+              "provider-validation": "All7exactactual downloaded roots cached real Terraform/AWS6.74 init/validate valid with zero diagnostics; no registry downloads, plan/apply or service calls. Existing50guided5.100 validations and actual PS5 capacity/model evidence retained only for source-exact unchanged programs; no old matrix replay.",
+              "browser-flow": "Actual Add Service forms, corrected mode/dropdown/default storage, effects/credential conflicts, seven downloads/source comparisons and actual Save Settings literal/reference downloads pass. Sensitive URL removed only from saved copy, editing unchanged. Zero page errors/external requests; harness list-chip/split-file corrections are not product failures or new provider runs.",
+              "procedures": "Resource guides cover cluster final/automated backups/deletion protection, instance/global writer risk, custom endpoint membership/DNS, parameter/reboot rollout, role association/trust, audit Kinesis/KMS/receiving boundary, snapshot copy/sharing/retention and signed URL handling. Existing guided capacity preflight/backup/restore/cutover procedures remain exact. API/runtime compatibility and recovery still require owner validation.",
+              "cost-inputs": "Actual instance/ACU hours, Standard/IO-optimized storage/I/O, backups/copy/transfer, activity-stream/Kinesis/KMS, monitoring/Secrets/licensing/support rates required. No live rate, automatic rightsizing, prepaid discount or forced savings claim.",
+              "data-boundary": "Synthetic local exports/offline provider validation only; no database rows, secrets, snapshots, IAM, network or AWS mutations. Sensitive refs hide display but plans/state still need approved protection; write-only is field-specific. Intent/ref is not independently verified classification, crypto/FIPS/CMVP, APL/product/architecture or ATO evidence."
             }
           }
         ]
@@ -4175,9 +4247,9 @@
       },
       "amazon-detective": {
         "disposition": "workflow",
-        "variantCoverage": "",
+        "variantCoverage": "December15 finite complete current offered interface contract in docs/aws-detective-expert-dec15.json: retained guided workflow, five raw resources and three native forms. Eight actual ZIPs/source-exact guides, five real cached provider validations, three native lint checks, two source Boolean/reference validations and twelve exact guided evidence reuses. No whole API/service, actual telemetry, permissions, investigator readiness or live authorization claim.",
         "reviewedWiring": "795e332e65b421641f92744c5dbdb0067e8270fa33334ea8979cbe82d34ca2c2",
-        "rationale": "Owned graph enablement/default-source approval and strict metadata subset locally qualified. Actual telemetry/effective investigator permissions/assistant optout/organization enrollment/retention and broader regions/packages/investigation/migration/TCO/live acceptance remain open.",
+        "rationale": "Current offered graph, invitation/acceptance and organization resource-authoring interfaces locally qualified with explicit effects/data-boundary review and current source-exact guided evidence. Live source completeness, assistant controls, account relationships, effective investigator access and production use remain owner acceptance; no unimplemented offered Type choices are masked.",
         "variants": [
           {
             "id": "owned-graph-typed-approval-config-guards",
@@ -4191,6 +4263,30 @@
               "procedures": "Guide distinguishes actual ingestion enablement/default optional sources, graph absence versus existing returned graph, non-atomic state ownership, telemetry approval/retention/legal hold, investigator access versus metadata status and source/org enrollment. Cross-region AI summary processing boundary and documented assistant deny/console optout need independent owner verification before console access when unapproved. Review JSON is not an attached deny or proof summaries disabled; no summary invocation or investigation performed.",
               "cost-inputs": "Use actual ingested volume/account/package/region/current terms and independently determined trial eligibility, not VM CPU/storage sizing or invented savings. TCO/migration project gates remain open.",
               "data-boundary": "Ykqx4Z24 metadata/package/owner/pagination semantic double cases pass. gEQhcH8 actual exported pre/post graph metadata cases/28 real botocore1.44.12 Stubber reads across four regions pass with dummy credentials/FIPS/hostile URL ignored/sockets-DNS blocked. No real graph/member/org/sourcepackage/telemetry/assistant/findings/AWS operations, no actual authorization or ingestion completeness proof."
+            }
+          },
+          {
+            "id": "expert-five-terraform-three-native-resource-contract",
+            "resources": [
+              "res_aws_detective_graph",
+              "res_aws_detective_invitation_accepter",
+              "res_aws_detective_member",
+              "res_aws_detective_organization_admin_account",
+              "res_aws_detective_organization_configuration",
+              "AWS::Detective::Graph",
+              "AWS::Detective::MemberInvitation",
+              "AWS::Detective::OrganizationAdmin"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-detective-expert-dec15.json asserts complete current row: retained guided graph workflow plus five Terraform and three native resource interfaces, including invitation acceptance/member/organization administration/configuration. All existing fields/options retained; no unsupported choice hidden.",
+              "implementation": "New aws-detective-expert.ts with narrow shared raw/native delegates, resource-specific procedures, literal effects review and exact non-secret owner/scope decision reference. Existing guided resource/inspector remains unchanged.",
+              "input-validation": "Three focused tests cover strict intent/reference, native unique JSON, all eight forms and true/false/typed Boolean references. Actual eight GUI packages exercise sixteen missing-effects/reference guards. Organization auto-enable=true/reference source modules validate in addition to actual false baseline.",
+              "code-export": "Eight actual source-exact current ZIPs: six unchanged XRQM3D and two graph guide-correction downloads 8DxPPX; combined report records every hash and validation reuse. No resource bytes changed in guide delta. Twelve guided ZIPs/source files exact LIqONW; IMPLEMENTATION index-only difference explicit.",
+              "provider-validation": "Five exact actual raw ZIP roots pass cached Terraform/AWS6.74 with zero diagnostics, three native templates cfn-lint1.61 clean. Two additional source-only auto_enable=true/Boolean-reference modules also pass6.74. Guide-only resource validation reuse is explicit, not a new run. Retained guided/provider/botocore evidence remains source-exact.",
+              "browser-flow": "Actual Add Service selection, inputs, effects/reference rejection, generate and download for five raw/three native forms pass; two graph-only guide delta exports preserve all resource bytes. Zero page errors/external requests, no state seeding or AWS calls.",
+              "procedures": "Guides separate immediate ingestion/default source packages, invitation versus organization enablement, member acceptance/sharing/email suppression, management/delegated administrator roles and new-account-only auto-enable behavior. Disassociation retains historical data; deleting a graph/data is irreversible and not a restoration rollback. Owner plan/change-set, permission/source/assistant boundary and operational acceptance remain separate.",
+              "cost-inputs": "Use actual graph ingested volume/accounts/source packages/regions/current terms and independently established trial eligibility; no VM-capacity proxy, fixed bill, forced savings or automatic pricing claim.",
+              "data-boundary": "Synthetic local authoring, offline provider/lint and retained modeled metadata proof only. No graph/org/member/invitation/telemetry/assistant read/write or deployment. Intent/ref is not independently verified classification, crypto/FIPS/CMVP, APL/product/architecture or ATO evidence."
             }
           }
         ]
@@ -5701,6 +5797,37 @@
             }
           }
         ]
+      },
+      "aws-codeconnections": {
+        "disposition": "workflow",
+        "reviewedWiring": "3fc4f3b76bcfe54989f24a3934925c31b46903ba29c99d648d0d2e35677873bd",
+        "rationale": "Explicitly qualified current canonical guided/modern authored interfaces; owner authorization and regional/runtime acceptance remain separate.",
+        "variantCoverage": "December15 finite current offered authored-workflow contract per docs/aws-codeconnections-modern-dec15.json; guided3 exact retained proof plus modern4 actual exports/offline validation. Arbitrary semantic combinations and live provider-app/data-plane acceptance are not claimed.",
+        "variants": [
+          {
+            "id": "qualified-guided-hosted-provider-and-modern-resource-contract",
+            "builders": [
+              "aws_service_codeconnections_pending",
+              "res_aws_codeconnections_connection",
+              "res_aws_codeconnections_host"
+            ],
+            "resources": [
+              "AWS::CodeConnections::Connection",
+              "AWS::CodeConnections::Host"
+            ],
+            "evidence": {
+              "requirements": "Finite current offered union enumerated in docs/aws-codeconnections-modern-dec15.json. Guided GitHub/GitLab/Bitbucket existing commercial recipe retained; modern2raw/2native and legacy2raw/3native authoring remain distinct. No new catalog choices.",
+              "implementation": "Current owned pending-connection/metadata inspector plus resource-specific wrappers and guides. Provider host/connection semantics, native HostArn+ProviderType, protected Host settings and explicit Sync effects preserved.",
+              "input-validation": "Eight focused modern/legacy tests; actual raw XOR, route2 negative controls, credential endpoint/noecho, native duplicate VPC JSON and Azure hosted-vs-Host guards. References remain owner-validated, not authorization.",
+              "code-export": "Current modern4 downloaded xiG1UL exact resource/templates/guides. Legacy7qmniq resource/template bytes retained; Fa3shI current Sync guide exact. Connection guide-only route clarifications are explicit current source delta, not old ZIP guide byte identity. Guided3 TF and INSPECT.py exact to retained unDvBt/Uw5wwh; SOURCE-CONFIG JSON semantics only.",
+              "provider-validation": "Current modern2 actual ZIPs cached AWS6.74 valid0diag and modern2native cfn-lint1.61 clean; retained legacy2raw/3native validation exact code. Guided prior10GUI provider packages752IzL and12mockplans unDvBt retained only with current TF byte conformance. Historical25SDK/9regionprovider Uw5wwh noted in handoff, no new SDK run claimed.",
+              "browser-flow": "Four actual current modern selections/downloads, raw/native Host SaveSettings scrub/preserve/editing checks, retained legacy5 actual exports, route2negative delta and current Sync guide export; zero page/external errors.",
+              "procedures": "Exact resource-specific owner/provider-app setup, PENDING→AVAILABLE verification, installed Host networking/CA/dependencies, existing repository link/KMS and stack-sync intent/update/recovery. AVAILABLE does not prove repository access; no pipeline/clone/token operation.",
+              "cost-inputs": "Owner-supplied regional connection/dependent pipeline/build/network/KMS/log costs and change frequency. No quote, forced savings or pricing coverage claim.",
+              "data-boundary": "Synthetic local exports/offline validation only; no OAuth, AWS mutation, repository contents, deployment or pipeline invocation. IAM/provider scope, metadata boundaries, FIPS/APL/ATO and actual authorization separately reviewed; parameter references and effect acknowledgements do not grant authority."
+            }
+          }
+        ]
       }
     },
     "integrations": {
@@ -5753,7 +5880,16 @@
           "summary": "December 15 normal-entry-point core qualification: .work/tmp/aws-real-journey-ogArCG/report.json begins at homepage and real RVTools file input, preserves 39 supplied wizard answers and two distinct same-name VM identities across explicit Continue and two reloads, reaches real TCO quote/assignment controls and actual Reports project download. Canonical ZIP SHA256 cc472b2f0c9979d1e1960367eb32dc81c168ee2dd8765093a61e79e722661560. Exact three Terraform roots pass cached offline init/validate in gui-terraform-validate-glI15R/report.json; 32 shell and two Python files pass syntax-only checks in core-priced-final-syntax-dec15. Actual derived waves propagate to manifest/Terraform/Ansible; four pricing files preserve original reviewed assignment bytes. Zero page/generation errors, six visible warnings. Synthetic compute-only prices, no live AWS or generated migration execution; wider catalog, variants and operational acceptance remain open.",
           "broaderGateClosed": false
         },
-        "acceptanceScope": "December15 AWS local plan/procedure/code/report SOFTWARE integration qualified: docs/aws-core-release.md and normal homepage→RVTools→wizard→TCO→actual Reports download proof aws-real-journey-ogArCG/report.json, exact three-root Terraform validation glI15R and32shell/2Python syntax checks. Report/archive links retain current original pricing/MGN evidence, stable source/target identities and current derived waves; earlier stale/current-context and actual Reports handler proofs are retained in the release doc. Supported plan-file delta .work/tmp/dependency-export-browser-92LFti/report.json proves canonical case-named dependency grouping and reviewable report/plan with executable files withheld for unknown/ambiguous dependencies; standalone kit also rejects. Track saved-object replacement now refreshes the view, so Reports downloads on first click while strict current-plan/tracker and owner-review guards remain. This closes the integration seam, not every catalog variant, waves scheduling correctness, full-estate sizing/TCO, federal authorization or live execution."
+        "acceptanceScope": "December15 AWS local plan/procedure/code/report SOFTWARE integration qualified: docs/aws-core-release.md and normal homepage→RVTools→wizard→TCO→actual Reports download proof aws-real-journey-ogArCG/report.json, exact three-root Terraform validation glI15R and32shell/2Python syntax checks. Report/archive links retain current original pricing/MGN evidence, stable source/target identities and current derived waves; earlier stale/current-context and actual Reports handler proofs are retained in the release doc. Supported plan-file delta .work/tmp/dependency-export-browser-92LFti/report.json proves canonical case-named dependency grouping and reviewable report/plan with executable files withheld for unknown/ambiguous dependencies; standalone kit also rejects. Track saved-object replacement now refreshes the view, so Reports downloads on first click while strict current-plan/tracker and owner-review guards remain. This closes the integration seam, not every catalog variant, waves scheduling correctness, full-estate sizing/TCO, federal authorization or live execution.",
+        "govMigrationWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_EXISTING_SOURCE_GOV_MGN_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+          "actualProjectSha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+          "broaderGateClosed": false,
+          "authorizationGranted": false,
+          "liveAcceptanceVerified": false
+        }
       },
       "region-and-platform-routing": {
         "state": "partial-open",
@@ -5771,6 +5907,15 @@
           "proof": ".work/tmp/aws-current-region-browser-8mT2jY/report.json",
           "summary": "Actual Requirements GovCloud/blank selections withhold executable project and standalone kit while preserving original receipt and review plan. Actual Design commercial eu-west-1 edit plus explicit VPC/subnet AZ updates persists after reload and emits matching Terraform/two MGN targets. Three ZIPs, zero page errors. Actual stale design independently rejected by production export tests.",
           "broaderGateClosed": false
+        },
+        "govMigrationWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_EXISTING_SOURCE_GOV_MGN_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+          "actualProjectSha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+          "broaderGateClosed": false,
+          "authorizationGranted": false,
+          "liveAcceptanceVerified": false
         }
       },
       "inventory-to-sizing": {
@@ -5837,6 +5982,15 @@
           "summary": "Explicit data/security declarations on supported older/malformed plan input with no explicit receiving platform now withhold executable exports; recommendation cannot bypass declaration review. Review plan/report retained.",
           "broaderGateClosed": false,
           "authorizationGranted": false
+        },
+        "govMigrationWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_EXISTING_SOURCE_GOV_MGN_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+          "actualProjectSha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+          "broaderGateClosed": false,
+          "authorizationGranted": false,
+          "liveAcceptanceVerified": false
         }
       },
       "module-isolation-and-navigation": {

@@ -12,6 +12,7 @@ import {applyWizardRecovery,wizardRecoveryConflicts} from '../../multicloud/plan
 export {wizardRecovery} from '../../multicloud/plan/apps/wizard-recovery.ts';
 import {workloadsFromInventory,inventoryOptions} from '../../multicloud/plan/intake/from-inventory.ts';
 import {applyIntake,intakeSettings} from './sources-model.ts';
+import {WIZARD_UNASSIGNED_SOURCES_KEY} from '../../multicloud/plan/intake/wizard-handoff-policy.ts';
 
 export const WIZARD_HANDOFF_LIMIT=98304;
 export const WIZARD_HANDOFF_TTL=30*60*1000;
@@ -90,16 +91,22 @@ export async function assertWizardHandoffCurrent(value:WizardHandoff,stored:Plan
  if(value.inventoryHash!==null&&(!estate||await wizardFingerprint({savedAt:estate.savedAt,inventory:estate.inventory})!==value.inventoryHash))fail('The imported inventory changed after the wizard handoff. Its intent is preserved; refresh it against the current estate.');
 }
 
-export interface WizardInventoryPreview{readonly plan:Plan;readonly appIds:readonly string[];readonly workloadIds:readonly string[];}
+export interface WizardInventoryPreview{readonly plan:Plan;readonly appIds:readonly string[];readonly workloadIds:readonly string[];readonly unassignedSources:readonly {workload:string;sourceUid:string}[];}
 /** Same intake/merge as Sources, once; only the preview is built until Continue. */
 export function previewWizardInventory(plan:Plan,estate:StoredEstate):WizardInventoryPreview{
+ if(new Set(plan.apps.map(app=>app.id)).size!==plan.apps.length)fail('Existing applications share an ID. Reconcile the saved application identities before applying new wizard intent; no saved identity was re-keyed.');
  const settings=inventoryOptions(intakeSettings(plan));
  const intake=workloadsFromInventory(estate.inventory,plan.intake?settings:{includePoweredOff:settings.includePoweredOff});
  if(!intake.workloads.length)fail('No VMware workloads match the current source scope. Select/import the intended inventory before continuing.');
  const merged=applyIntake(plan,intake,'merge');
  if(merged.findings.some(f=>f.severity==='error'))fail('Source intake requires reconciliation: '+merged.findings.filter(f=>f.severity==='error').map(f=>f.message).join(' '));
- const names=new Set(intake.apps.map(app=>app.name));
- return{plan:{...merged.plan,designOverrides:{...merged.plan.designOverrides,'migration:setup:vmware-inventory':estate.savedAt}},appIds:merged.plan.apps.filter(app=>names.has(app.name)).map(app=>app.id),workloadIds:intake.workloads.map(w=>w.id)};
+ const sourceUids=new Set(intake.workloads.flatMap(w=>w.sourceUid?[w.sourceUid]:[])),sourceIds=new Set(intake.workloads.map(w=>w.id));
+ const currentSource=(row:{id:string;sourceUid?:string})=>row.sourceUid?sourceUids.has(row.sourceUid):sourceIds.has(row.id);
+ const currentWorkloads=merged.plan.workloads.filter(currentSource);
+ const names=new Set([...currentWorkloads.map(w=>w.app),...merged.plan.databases.filter(currentSource).map(d=>d.app)].filter(Boolean));
+ const unassigned=currentWorkloads.filter(w=>!w.app.trim());
+ if(unassigned.some(w=>!w.sourceUid))fail('Unassigned source workloads require a stable source identity before handoff; review the inventory identifiers.');
+ return{plan:{...merged.plan,designOverrides:{...merged.plan.designOverrides,'migration:setup:vmware-inventory':estate.savedAt}},appIds:merged.plan.apps.filter(app=>names.has(app.name)).map(app=>app.id),workloadIds:currentWorkloads.map(w=>w.id),unassignedSources:unassigned.map(w=>({workload:w.id,sourceUid:w.sourceUid!}))};
 }
 export function wizardAppConflicts(plan:Plan,value:WizardHandoff,appId:string):string[]{
  const ap=appPlanOf(plan,appId),cloud=handoffPlatform(value.target),out:string[]=[];
@@ -116,12 +123,30 @@ export function applyWizardIntent(original:Plan,preview:WizardInventoryPreview,v
  const priorRegion=original.requirements.regions[target]?.primary;
  if(value.region&&priorRegion&&priorRegion!==value.region&&(original.appPlans??[]).some(ap=>ap.platform===target&&!ids.has(ap.app)))fail('Changing this shared platform region would affect an unselected application. Include those applications or use a separate project.');
  const names=new Set(preview.plan.apps.filter(app=>ids.has(app.id)).map(app=>app.name));
- const scoped=<T extends {readonly id:string;readonly app?:string;readonly name?:string}>(old:readonly T[],fresh:readonly T[],isApp=false):T[]=>{
+ const retained=new Set(preview.unassignedSources.map(row=>row.workload));
+ const retainedUids=new Set(preview.unassignedSources.map(row=>row.sourceUid));
+ const scoped=<T extends {readonly id:string;readonly app?:string;readonly name?:string;readonly sourceUid?:string}>(old:readonly T[],fresh:readonly T[],isApp=false,unassigned=false):T[]=>{
   const before=new Set(old.map(row=>row.id)),incoming=new Map(fresh.map(row=>[row.id,row]));
-  return[...old.map(row=>(isApp?ids.has(row.id):names.has(row.app??''))?incoming.get(row.id)??row:row),...fresh.filter(row=>!before.has(row.id)&&(isApp?ids.has(row.id):names.has(row.app??'')))];
+  const included=(row:T)=>isApp?ids.has(row.id):names.has(row.app??'')||unassigned&&!row.app?.trim()&&(retained.has(row.id)||!!row.sourceUid&&retainedUids.has(row.sourceUid));
+  return[...old.map(row=>included(row)?incoming.get(row.id)??row:row),...fresh.filter(row=>!before.has(row.id)&&included(row))];
  };
- const workloads=scoped(original.workloads,preview.plan.workloads),databases=scoped(original.databases,preview.plan.databases),apps=scoped(original.apps,preview.plan.apps,true);
+ const workloads=scoped(original.workloads,preview.plan.workloads,false,true),databases=scoped(original.databases,preview.plan.databases,false,true),apps=scoped(original.apps,preview.plan.apps,true);
  let out:Plan={...preview.plan,workloads,databases,apps,edges:original.edges,...(renameProject?{name:value.name}:{}),...(!original.apps.length?{mode:value.mode}:{}),requirements:{...preview.plan.requirements,regions:{...preview.plan.requirements.regions,[target]:{...preview.plan.requirements.regions[target],primary:value.region}}}};
+ const pending=new Map(preview.unassignedSources.map(row=>[row.workload,row])),covered=new Set(preview.workloadIds);
+ const currentSources=new Map(out.workloads.map(w=>[w.id+'\u0000'+w.sourceUid,w])),currentIds=new Set(out.workloads.map(w=>w.id)),currentUids=new Set(out.workloads.map(w=>w.sourceUid));
+ const previous=original.designOverrides[WIZARD_UNASSIGNED_SOURCES_KEY];
+ if(previous!==undefined){
+  const parsed=parseUniqueJson(previous,{maxCharacters:8*1024*1024,maxNodes:100000}) as {v?:unknown;rows?:unknown};
+  if(!parsed||typeof parsed!=='object'||parsed.v!==1||Object.keys(parsed).sort().join(',')!=='rows,v'||!Array.isArray(parsed.rows))fail('The retained unassigned source scope requires reconciliation.');
+  const seenIds=new Set<string>(),seenUids=new Set<string>();
+  for(const row of parsed.rows){
+   if(!row||typeof row!=='object'||Object.keys(row).sort().join(',')!=='sourceUid,workload'||typeof row.workload!=='string'||!row.workload||row.workload.length>1024||typeof row.sourceUid!=='string'||!row.sourceUid||row.sourceUid.length>2048||seenIds.has(row.workload)||seenUids.has(row.sourceUid))fail('The retained unassigned source scope requires reconciliation.');
+   seenIds.add(row.workload);seenUids.add(row.sourceUid);
+   const current=currentSources.get(row.workload+'\u0000'+row.sourceUid);
+   if(current?(!covered.has(current.id)||!names.has(current.app)):currentIds.has(row.workload)||currentUids.has(row.sourceUid))pending.set(row.workload,{workload:row.workload,sourceUid:row.sourceUid});
+  }
+ }
+ const overrides={...out.designOverrides};delete overrides[WIZARD_UNASSIGNED_SOURCES_KEY];if(pending.size)overrides[WIZARD_UNASSIGNED_SOURCES_KEY]=JSON.stringify({v:1,rows:[...pending.values()]});out={...out,designOverrides:overrides};
  out=applyWizardRecovery(out,appIds,value.answers);
  for(const id of appIds){
   const app=out.apps.find(app=>app.id===id)!;const ap=appPlanOf(out,id)??defaultAppPlan(app);
@@ -131,3 +156,5 @@ export function applyWizardIntent(original:Plan,preview:WizardInventoryPreview,v
  }
  return out;
 }
+
+

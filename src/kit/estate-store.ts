@@ -22,9 +22,8 @@
 import type { Finding } from '../core/findings.ts';
 import type { Inventory } from '../vmware/inventory.ts';
 import { saveEstate, clearEstate } from './estate.ts';
-import { run as runStore } from './idb.ts';
+import {readEstate,writeEstate} from './estate-storage.ts';
 
-const KEY = 'current';
 /** The shape this module writes; bumped only when the stored estate changes. */
 const VERSION = 1;
 
@@ -52,10 +51,11 @@ export interface EstateSummary {
   readonly vcenters: number;
 }
 
-const run = <T>(mode: IDBTransactionMode, act: (store: IDBObjectStore) => IDBRequest<T>): Promise<T | null> => runStore('estate', mode, act);
 
 let cached: StoredEstate | null | undefined;
 let pendingRead: Promise<StoredEstate | null> | undefined;
+let mutations:Promise<void>=Promise.resolve();
+function mutate<T>(work:()=>Promise<T>):Promise<T>{const result=mutations.then(work);mutations=result.then(()=>{},()=>{});return result;}
 
 /** Keep an estate for every page. Resolves false when the browser will not. */
 export async function storeInventory(
@@ -65,19 +65,16 @@ export async function storeInventory(
   sourceFiles?: readonly StoredInventoryFile[],
 ): Promise<boolean> {
   const entry: StoredEstate = { version: VERSION, savedAt: new Date().toISOString(), origin, inventory, findings, ...(sourceFiles?.length ? { sourceFiles } : {}) };
-  cached = entry;
   // The names go to sessionStorage as well, for the generators' dropdowns,
   // which read them synchronously while a form is being built.
-  saveEstate(inventory);
-  const ok = await run('readwrite', (store) => store.put(entry, KEY));
-  return ok !== null;
+  return mutate(async()=>{const ok=await writeEstate(entry);if(ok){cached=entry;saveEstate(inventory);}return ok;});
 }
 
 /** The stored estate, or null. Read once per page and then held. */
 export async function loadInventory(): Promise<StoredEstate | null> {
   if (cached !== undefined) return cached;
   if (!pendingRead) {
-    pendingRead = run<StoredEstate>('readonly', (store) => store.get(KEY) as IDBRequest<StoredEstate>).then((entry) => {
+    pendingRead = readEstate().then((entry) => {
       // An import or forget may have completed while the initial read was in flight.
       if (cached !== undefined) return cached;
       cached = entry && entry.version === VERSION ? entry : null;
@@ -90,14 +87,12 @@ export async function loadInventory(): Promise<StoredEstate | null> {
 
 /** Fresh persisted evidence read. Does not mutate the per-page cache or import anything. */
 export async function readStoredInventoryFresh():Promise<StoredEstate|null>{
- const entry=await run<StoredEstate>('readonly',store=>store.get(KEY) as IDBRequest<StoredEstate>);
+ const entry=await readEstate();
  return entry&&entry.version===VERSION?entry:null;
 }
 
-export async function forgetInventory(): Promise<void> {
-  cached = null;
-  clearEstate();
-  await run('readwrite', (store) => store.delete(KEY));
+export async function forgetInventory(): Promise<boolean> {
+  return mutate(async()=>{const ok=await writeEstate(null);if(ok){cached=null;clearEstate();}return ok;});
 }
 
 export function summarise(entry: StoredEstate): EstateSummary {

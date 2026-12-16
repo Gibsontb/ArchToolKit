@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-15",
+  "status": "locally-qualified-finite-workflow",
+  "scope": "Existing VM agent-based MGN planning for one full reviewed AWS GovCloud scope, two source identities, one region; existing Constraints and normal Reports flow",
+  "uiProof": ".work/tmp/gov-boundary-ui-USXHDA/report.json",
+  "finalReportProof": ".work/tmp/gov-reports-final-rzgsZI/report.json",
+  "project": ".work/tmp/gov-reports-final-rzgsZI/gov-project.zip",
+  "sha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+  "build": 1143,
+  "assertions": [
+    "Supported RVTools and portable plan imports through actual controls; no internal state writes",
+    "All 33 declaration fields; classification distinct from metadata export-control; metadata acknowledgement unchecked by default",
+    "Dirty declaration immediately clears persisted approval; only successfully parsed records saved",
+    "Actual timeline edit invalidates review; fresh explicit role/date/reference review restores current scope",
+    "Normal reload retains review; portable import clears review",
+    "Normal Reports project includes declared-only boundary manifest, both source identities and Gov target",
+    "Final GitHub workflows match current source; pre-OIDC role partition/account check and post-OIDC STS check; literal Gov region and FIPS",
+    "Controller pins region, FIPS and dualstack false, rejects endpoint overrides and retains source-binding verifier"
+  ],
+  "providerProof": ".work/tmp/gov-reports-final-rzgsZI/provider-validation/report.json",
+  "provider": {
+    "accountFipsBackendInspection": true,
+    "bootstrap": "Exact Terraform byte reuse of prior clean USXHDA backend-bootstrap root",
+    "result": "Both changed roots validated clean, zero diagnostics",
+    "changedRoots": [
+      "apps/aws/prod",
+      "terraform/aws"
+    ],
+    "version": "hashicorp/aws 6.74.0"
+  },
+  "backupNameProof": ".work/tmp/gov-reports-final-rzgsZI/vault-name-console/report.json",
+  "backupNameAssertions": [
+    "Actual exported HCL evaluated by Terraform console",
+    "Short names preserved; long names exactly 50 characters; distinct long inputs differ; repeated inputs stable"
+  ],
+  "historicalFailures": {
+    "disposition": "Retained as historical detection evidence; final actual project supersedes failures",
+    "backup": ".work/tmp/gov-boundary-ui-USXHDA/provider-validation/report.json",
+    "lookup": ".work/tmp/gov-boundary-ui-49C2Ok/gov-project.zip"
+  },
+  "limits": [
+    "Owner-declared planning boundary only; authorizationGranted=false, independentlyVerified=false, liveAcceptanceVerified=false",
+    "No ATO, APL, classification handling or cryptographic certification independently granted",
+    "Complete reviewed scope only; subsets and scaled nonproduction copies unsupported",
+    "No live AWS calls, deployment, plan/apply, source copying, registry download or live migration acceptance",
+    "No broader AWS, region, classification or platform completion claim"
+  ],
+  "drivers": [
+    "tools/check-gov-boundary-ui.mjs",
+    "tools/check-gov-reports-final.mjs",
+    "tools/check-gov-project-provider.mjs",
+    "tools/check-gov-vault-name-console.mjs"
+  ]
+}

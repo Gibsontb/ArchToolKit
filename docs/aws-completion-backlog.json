@@ -4,19 +4,20 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 278,
-    "locallyVerified": 164,
-    "open": 538,
+    "reviewed": 279,
+    "locallyVerified": 168,
+    "open": 534,
     "integrationOpen": 4
   },
   "actionGroups": {
     "closed-local-review": {
-      "count": 164,
+      "count": 168,
       "ids": [
         "access-analyzer",
         "agent-toolkit-for-aws",
         "alexa-for-business",
         "amazon-appflow",
+        "amazon-aurora",
         "amazon-aurora-dsql",
         "amazon-bedrock-runtime",
         "amazon-chime",
@@ -44,6 +45,7 @@
         "amazon-corretto",
         "amazon-data-firehose",
         "amazon-data-lifecycle-manager",
+        "amazon-detective",
         "amazon-ec2-optimize-cpu-license-included-third-party-fees",
         "amazon-elastic-block-store",
         "amazon-elastic-inference",
@@ -94,6 +96,8 @@
         "aws-cloudhsm",
         "aws-cloudhsm-v2",
         "aws-cloudshell",
+        "aws-codeconnections",
+        "aws-codestar-connections",
         "aws-command-line-interface",
         "aws-console-mobile-application",
         "aws-control-catalog",
@@ -180,7 +184,7 @@
       ]
     },
     "qualify-and-complete-existing-resource-forms": {
-      "count": 227,
+      "count": 228,
       "ids": [
         "account-access",
         "agents-for-amazon-bedrock",
@@ -253,6 +257,7 @@
         "amazonapigatewayv2",
         "amazonconnectcampaignservice",
         "amazonconnectcampaignservicev2",
+        "amazonconnectcases",
         "amazonmwaaserverless",
         "appstream-2-0",
         "aws-agent-registry",
@@ -611,17 +616,15 @@
       ]
     },
     "reconcile-recorded-variant-coverage": {
-      "count": 38,
+      "count": 35,
       "ids": [
         "amazon-api-gateway",
         "amazon-athena",
-        "amazon-aurora",
         "amazon-bedrock",
         "amazon-cloudfront",
         "amazon-cloudwatch",
         "amazon-cloudwatch-logs",
         "amazon-cognito",
-        "amazon-detective",
         "amazon-documentdb-with-mongodb-compatibility",
         "amazon-dynamodb",
         "amazon-ec2-auto-scaling",
@@ -640,7 +643,6 @@
         "amazon-simple-queue-service",
         "amazon-simple-storage-service",
         "amazon-virtual-private-cloud",
-        "amazonconnectcases",
         "aws-app-runner",
         "aws-backup",
         "aws-certificate-manager",
@@ -680,7 +682,7 @@
       ]
     },
     "qualify-uncovered-alias-interfaces": {
-      "count": 8,
+      "count": 7,
       "ids": [
         "amazon-cognito-identity-provider",
         "amazon-kinesis",
@@ -688,12 +690,11 @@
         "amazon-sagemaker",
         "amazon-simple-systems-manager-ssm",
         "aws-certificate-manager-private-certificate-authority",
-        "aws-codestar-connections",
         "opensearch-service-serverless"
       ]
     },
     "qualify-existing-workflow": {
-      "count": 60,
+      "count": 59,
       "ids": [
         "amazon-fsx",
         "amazon-inspector",
@@ -723,7 +724,6 @@
         "aws-cloud-wan",
         "aws-codeartifact",
         "aws-codebuild",
-        "aws-codeconnections",
         "aws-codepipeline",
         "aws-compute-optimizer",
         "aws-config",
@@ -1345,10 +1345,10 @@
       "id": "amazon-aurora",
       "name": "Amazon Aurora",
       "domain": "database",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -1361,12 +1361,14 @@
         {
           "id": "private-pg-mysql-provisioned-serverless-zero-pause-metadata",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-seven-rds-resource-authoring-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Private provisioned/Serverless v2 baseline andzero-pause subset locally qualified. HigherPGcapacity/providerAPIpath/global/snapshot/othernodes/security/network/operations/migration/live variants remain open.",
+      "openGates": [],
+      "rationale": "Current guided and raw RDS cluster interfaces locally qualified with explicit provider/engine boundaries, recovery/routing/audit/sharing effects and protected secret/signed-URL references. Region/engine lifecycle/platform capability, full restore/application migration and actual production acceptance are separately determined; no blanket Aurora-only restriction on supported Multi-AZ fields.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -2987,10 +2989,10 @@
       "id": "amazon-detective",
       "name": "Amazon Detective",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -3003,12 +3005,14 @@
         {
           "id": "owned-graph-typed-approval-config-guards",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-five-terraform-three-native-resource-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Owned graph enablement/default-source approval and strict metadata subset locally qualified. Actual telemetry/effective investigator permissions/assistant optout/organization enrollment/retention and broader regions/packages/investigation/migration/TCO/live acceptance remain open.",
+      "openGates": [],
+      "rationale": "Current offered graph, invitation/acceptance and organization resource-authoring interfaces locally qualified with explicit effects/data-boundary review and current source-exact guided evidence. Live source completeness, assistant controls, account relationships, effective investigator access and production use remain owner acceptance; no unimplemented offered Type choices are masked.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7081,7 +7085,7 @@
       "id": "amazonconnectcases",
       "name": "AmazonConnectCases",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "qualify-and-complete-existing-resource-forms",
       "wiring": "native-resource-forms",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -7095,12 +7099,16 @@
         {
           "id": "new-cases-domain-existing-connect-instance-and-native-routing",
           "missingEvidence": []
+        },
+        {
+          "id": "current-seven-native-resource-authoring-baseline",
+          "missingEvidence": []
         }
       ],
       "openGates": [
-        "variant-coverage-review"
+        "explicit-remaining-requirements"
       ],
-      "rationale": "Guided new-domain/existing-instance subset and native routing locally qualified. Existing-domain adoption, case/history/attachment migration, other templates/fields/layouts/rules and live acceptance remain open.",
+      "rationale": "Current Domain setup and seven native authoring baselines are locally qualified within explicit bounds, with five offered RelatedItem Type choices still unimplemented. Records/configuration writes require owner-controlled effects/handling review; fail-closed options are not completed workflows.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8664,10 +8672,10 @@
       "id": "aws-codeconnections",
       "name": "AWS CodeConnections",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -8676,11 +8684,14 @@
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 2,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "qualified-guided-hosted-provider-and-modern-resource-contract",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Explicitly qualified current canonical guided/modern authored interfaces; owner authorization and regional/runtime acceptance remain separate.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8734,10 +8745,10 @@
       "id": "aws-codestar-connections",
       "name": "AWS CodeStar connections",
       "domain": "other-catalog-services",
-      "action": "qualify-uncovered-alias-interfaces",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "alias",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": "aws-codeconnections",
       "availability": null,
       "dedicatedBuilds": [
@@ -8746,11 +8757,18 @@
       "otherTerraformForms": 4,
       "ansibleForms": 0,
       "nativeForms": 5,
-      "reviewedVariants": [],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
+      "reviewedVariants": [
+        {
+          "id": "qualified-guided-hosted-provider-and-modern-resource-contract",
+          "missingEvidence": []
+        },
+        {
+          "id": "independent-five-legacy-codestar-resource-contract",
+          "missingEvidence": []
+        }
       ],
-      "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
+      "openGates": [],
+      "rationale": "Shares explicitly qualified canonical variants and independently qualifies all five legacy additional offered interfaces, rather than inheriting unreviewed extras.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

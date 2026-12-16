@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-15",
+  "scope": "Bounded existing-source VMware MGN→EC2 GovCloud technical project, exact reviewed production sources; not platform/ATO/live deployment completion",
+  "finalActualReports": {
+    "report": ".work/tmp/gov-reports-final-rzgsZI/report.json",
+    "zip": ".work/tmp/gov-reports-final-rzgsZI/gov-project.zip",
+    "sha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+    "providerProof": ".work/tmp/gov-reports-final-rzgsZI/provider-validation/report.json",
+    "roots": [
+      "terraform/aws",
+      "apps/aws/prod",
+      "backend-bootstrap/aws"
+    ],
+    "qualification": "Changed landing/app roots cachedAWS6.74valid0diagnostics; bootstrap exactbytes reuse of priorcleanactualroot"
+  },
+  "sourceTests": {
+    "test": "src/ui/multicloud/aws-gov-full-project.test.ts",
+    "regions": [
+      "us-gov-east-1",
+      "us-gov-west-1"
+    ],
+    "fullParts": true,
+    "providerAccountFipsBackendGuards": true,
+    "unchangedReviewedProd": true,
+    "unsupportedNonprodCopiesWithheld": true,
+    "controllerTargetDirectory": "apps/aws/prod",
+    "allTfShCommercialArnRegionScan": "No commercial literals in tested two-region full-project fixture"
+  },
+  "nativeCi": {
+    "report": ".work/tmp/gov-ci-native-YcS9Ri/report.json",
+    "cases": 11,
+    "actualOriginalArchiveSyntax": true,
+    "currentRealGeneratedScriptsExecuted": true,
+    "tools": "Cached native Git sh.exe, local AWS/Terraform stubs only; no install-tools execution, OIDC or real cloud/terraform calls",
+    "finalActualByteLink": ".work/tmp/gov-ci-final-reconcile-ZiHhwD/report.json",
+    "normalization": "Only generated default PLAN_ID differs between fixture native script and final UI script; guards/args/body exact. cloud-auth exact."
+  },
+  "commercialReuse": {
+    "report": ".work/tmp/gov-fullproject-commercial-reuse-0dVv8P/report.json",
+    "scope": "All current commercial fullproject files/findings, GitHub/GitLab/AzureDevOps, compared with isolated current changed shared modules with selected new Gov-only guards removed/disabled",
+    "separateNamingDelta": "Root-owned backup vault name bounds/hashing fix is present identically on BOTH sides; no claim all historical commercial output bytes stayed unchanged across that independent correctness fix"
+  },
+  "githubOidc": {
+    "action": "aws-actions/configure-aws-credentials@v4",
+    "unsupportedInputAvoided": "v4 does not declare allowed-account-ids",
+    "guards": "Exact role ARN partition/account before action, literal reviewed Gov region/FIPS endpoint intent at action, exact regional STS caller/account/partition immediately after; no live OIDC claim"
+  },
+  "references": [
+    "https://docs.aws.amazon.com/aws-backup/latest/devguide/iam-service-roles.html",
+    "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/using-govcloud-arns.html",
+    "https://developer.hashicorp.com/terraform/language/backend/s3",
+    "https://raw.githubusercontent.com/aws-actions/configure-aws-credentials/v4/action.yml"
+  ],
+  "limits": [
+    "Gov Packer/new-image recipes absent because only existing replicated sources qualify; no golden-image/installer/bootstrap/pilot qualification",
+    "Owner-declared boundary/source snapshot is descriptive, not authentication, authorization, ATO/APL, FIPS module validation or independent data classification",
+    "Gov prices, OS/licensing/suitability and actual receiving/controller/log/backup acceptance remain separately evidenced owner decisions",
+    "No real deployment, replication, EC2 launch, cutover, remote state access, credential exchange or cloud mutation"
+  ],
+  "liveDeployment": false
+}

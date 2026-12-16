@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-15",
+  "scope": "Real browser normal small RVTools import/save failure/reload/Forget, plus explicitly labelled component storage concurrency/legacy/corruption tests",
+  "proof": ".work/tmp/estate-atomic-browser-iVLYvc/report.json",
+  "driver": "tools/check-estate-storage-atomic-browser.mjs",
+  "normalUi": {
+    "imports": "Actual small RVTools file inputs A then B, no preseed",
+    "A": {
+      "origin": "A.xlsx",
+      "names": [
+        "durable-A"
+      ],
+      "inventory": "{\"source\":{\"kind\":\"rvtools\",\"importedAt\":\"2026-12-15T23:50:07.786Z\",\"label\":\"A.xlsx\",\"tabs\":{\"vInfo\":1,\"vDisk\":1},\"notes\":[\"Imported tabs: vInfo, vDisk\"]},\"hosts\":[],\"vms\":[{\"name\":\"durable-A\",\"uuid\":\"11111111-2222-3333-4444-555555555555\",\"smbiosUuid\":\"aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee\",\"vcenter\":\"vc-component.example.test\",\"powerState\":\"poweredOn\",\"template\":false,\"vcpu\":2,\"memoryGib\":8,\"provisionedGib\":10,\"usedGib\":5,\"guestOs\":\"Ubuntu Linux 22.04 (64-bit)\",\"disks\":[{\"label\":\"disk0\",\"key\":\"2000\",\"capacityGib\":10,\"raw\":false}]}],\"clusters\":[],\"datastores\":[],\"networks\":[],\"vcenters\":[],\"resourcePools\":[],\"distributedSwitches\":[],\"licenses\":[],\"health\":[],\"files\":[]}",
+      "findings": "[{\"code\":\"inventory.rvtools.no-hosts\",\"message\":\"VMs were imported but no hosts. Capacity and consolidation analysis needs the vHost tab.\",\"severity\":\"warning\",\"remediation\":\"Import the whole RVTools workbook, or the vHost tab alongside vInfo.\"},{\"code\":\"inventory.rvtools.point-in-time\",\"message\":\"RVTools captures point-in-time CPU and memory figures only, with no historical peak. Supplement with VCF Operations or Get-Stat time series before sizing bursty workloads.\",\"severity\":\"info\",\"source\":\"RVTools data model\"}]",
+      "sourceFiles": [
+        {
+          "name": "A.xlsx",
+          "bytes": 2516,
+          "sha256": "a754ebfd8f20415a14eef0e0789a0fc4e5f8a94bbf6e87bfc4e3cfcd7c89fda9"
+        }
+      ]
+    },
+    "manifestPutFaultCount": 1,
+    "failedBRetainsPriorPersistedCacheSessionAndChunkKeys": true,
+    "explicitFailureVisible": true,
+    "AAfterReloadExact": true,
+    "failedForgetRetainsPriorAndReportsTruthfully": true,
+    "ForgetRemovesAllEstateKeys": true,
+    "BSuccessAndReload": true,
+    "sourceBytesExact": true
+  },
+  "componentOnly": {
+    "incompleteChunkRemoved": "estate-chunk:48979cab-81b8-457e-8dc9-f200adc2738a:0",
+    "freshReadNull": true,
+    "legacyV1Seed": {
+      "origin": "LEGACY_COMPONENT_FIXTURE",
+      "name": "durable-A",
+      "sourceLength": 2516
+    },
+    "publicApiConcurrency": [
+      "pending initial read plus successful import leaves committed latest cache",
+      "pending initial read cannot republish after Forget",
+      "two simultaneous stores preserve FIFO final B",
+      "queued store then Forget cannot resurrect estate"
+    ],
+    "meaning": "Explicit storage fault/legacy fixtures, not a full user journey preseed claim"
+  },
+  "pageErrors": [],
+  "externalRequests": [],
+  "originalLargeWorkbookReread": false,
+  "separateLargeEstateGate": "Root/coverage own actual original173MB normal UI durable persistence and wizard proof; this small component record does not replace it",
+  "peerReview": {
+    "allInventoryOwnArrays": true,
+    "structuredCloneNestedTypesPreserved": true,
+    "sourceUint8ArraySliceUsesBoundedBackingBuffer": true,
+    "sameTransactionManifestAndChunks": true,
+    "commitOnlyCacheAndSummary": true,
+    "FifoPublicMutations": true,
+    "legacyVersion1Readable": true,
+    "perValueCaveat": "250-row chunks do not mathematically bound every possible individual row/metadata size; oversized values must fail closed without trimming and preserve prior snapshot",
+    "sourceAttachmentFollowUp": "Root confirmed worksheets show() retains local file closure; its explicit session-only fallback is accurate. No production change requested absent actual failure."
+  },
+  "productionEditsByThisLane": false,
+  "liveOperations": false
+}

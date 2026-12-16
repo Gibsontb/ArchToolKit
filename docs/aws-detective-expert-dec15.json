@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-15",
+  "status": "PROPOSED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "service": "amazon-detective",
+  "build": "1143/16",
+  "browserProof": ".work/tmp/detective-expert-browser-8DxPPX/combined-report.json",
+  "originalEightBrowserProof": ".work/tmp/detective-expert-browser-XRQM3D/report.json",
+  "guideDeltaProof": ".work/tmp/detective-expert-browser-8DxPPX/report.json",
+  "sourceProof": ".work/tmp/detective-expert-source-ROfQAz/report.json",
+  "guidedReuse": ".work/tmp/detective-guided-reuse-LIqONW/report.json",
+  "sourceToggleProvider": ".work/tmp/detective-toggle-provider-qXSY6C/report.json",
+  "actualPackages": [
+    {
+      "id": "detective-graph",
+      "type": "aws_detective_graph",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.tags": "{\"Name\":\"reviewed-graph\"}",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_detective_graph",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-8DxPPX\\detective-graph.zip",
+      "sha256": "250fdc223b8659b87b767cbe9839356c8414f6c9c10f578fffebe9b54c1adb76",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "resourceValidationReused": {
+        "from": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\report.json",
+        "archive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\detective-graph.zip",
+        "allResourceFilesExact": [
+          "main.tf",
+          "providers.tf",
+          "versions.tf"
+        ],
+        "reason": "Only resource-specific procedure text changed; no validation rerun claimed"
+      },
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "reusedExactResourceFrom": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\detective-graph.zip"
+      }
+    },
+    {
+      "id": "detective-accept",
+      "type": "aws_detective_invitation_accepter",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.graph_arn": "arn:aws:detective:us-east-1:123456789012:graph:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_detective_invitation_accepter",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\detective-accept.zip",
+      "sha256": "1d8eddf93d661267be33b87688fef271159c0c5baf8e6d4f32c2911c26d199fb",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "detective-member",
+      "type": "aws_detective_member",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.account_id": "234567890123",
+        "r.email_address": "synthetic@example.invalid",
+        "r.graph_arn": "arn:aws:detective:us-east-1:123456789012:graph:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "r.disable_email_notification": "true",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_detective_member",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\detective-member.zip",
+      "sha256": "ad4ea615cbe4fa538d6ea41afd7139465fab6dc12d1448c3f8bba1369306f9d7",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "detective-admin",
+      "type": "aws_detective_organization_admin_account",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.account_id": "234567890123",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_detective_organization_admin_account",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\detective-admin.zip",
+      "sha256": "614fbacccbf94c897e90b6b76a9f129319b7f58ddfd6f97eb8426e34565c7a83",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "detective-config",
+      "type": "aws_detective_organization_configuration",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.graph_arn": "arn:aws:detective:us-east-1:123456789012:graph:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "r.auto_enable": "false",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_detective_organization_configuration",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\detective-config.zip",
+      "sha256": "94c4bf44ecba37a4a8a4ed7e9417fe94f8491c0a574fed88c68a3e0ffd5ea0c2",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "native-detective-graph",
+      "type": "AWS::Detective::Graph",
+      "values": {
+        "AutoEnableMembers": "false",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "cloudformation",
+      "resource": "cfn:AWS::Detective::Graph",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-8DxPPX\\native-detective-graph.zip",
+      "sha256": "bae5f49b2c9159d9b898c74ea1c118d7b728823bbc782db84bc90a894842daa6",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "resourceValidationReused": {
+        "from": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\report.json",
+        "archive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\native-detective-graph.zip",
+        "allResourceFilesExact": [
+          "template.json"
+        ],
+        "reason": "Only resource-specific procedure text changed; no validation rerun claimed"
+      },
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": [],
+        "reusedExactTemplateFrom": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\native-detective-graph.zip"
+      }
+    },
+    {
+      "id": "native-detective-member",
+      "type": "AWS::Detective::MemberInvitation",
+      "values": {
+        "GraphArn": "arn:aws:detective:us-east-1:123456789012:graph:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "MemberId": "234567890123",
+        "MemberEmailAddress": "synthetic@example.invalid",
+        "DisableEmailNotification": "true",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "cloudformation",
+      "resource": "cfn:AWS::Detective::MemberInvitation",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\native-detective-member.zip",
+      "sha256": "a4346b16c46997fdf6f8a6895a260ea28ed62f2f8805eedf9871d67d62af9cdd",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "allSourceFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "native-detective-admin",
+      "type": "AWS::Detective::OrganizationAdmin",
+      "values": {
+        "AccountId": "234567890123",
+        "detective_effects_reviewed": "true",
+        "detective_decision_reference": "SYNTHETIC-OWNER-SHARING-REFERENCE"
+      },
+      "engine": "cloudformation",
+      "resource": "cfn:AWS::Detective::OrganizationAdmin",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\detective-expert-browser-XRQM3D\\native-detective-admin.zip",
+      "sha256": "1a9330ecc19ad68e86bff6717b9cab7cfecd70ac13542669f1c9f3e774fdb1c7",
+      "negativeChecks": [
+        "Unreviewed ingestion/sharing/org effects blocked",
+        "Missing owner boundary decision reference blocked"
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "allSourceFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "focusedTests": 3,
+  "offeredContract": "One retained guided graph enablement/metadata workflow, five current Terraform resources and three current native resources. No resource IDs, fields or choices removed/added. Explicit effects/ref guards cover graph ingestion, invitation acceptance/sharing, member invitation/enablement and organization administration/auto-enable.",
+  "guideDelta": "Only two graph procedures corrected to state irreversible graph/data deletion; two fresh actual downloads have identical full Terraform files/native template to original validated packages, with explicit validation reuse.",
+  "limits": [
+    "No graph, organization, invitation, membership, telemetry, findings or assistant AWS calls or deployment",
+    "No effective identity, permissions, region availability, quota, source completeness, investigator readiness or actual data sharing verified",
+    "Owner effects/reference declaration is not independent civilian/DoD/State classification, APL/product/architecture, crypto-mode/FIPS or ATO approval",
+    "Raw/native resource authoring does not automate full Organizations initialization, investigator roles, package changes or graph-history migration",
+    "Arbitrary expert semantic combinations require independent provider plan/change-set/API and owner validation",
+    "Graph deletion destroys associated data and cannot be restored; state removal or account disassociation is not equivalent deletion"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-detective-graph.html",
+    "https://docs.aws.amazon.com/detective/latest/APIReference/API_CreateMembers.html",
+    "https://docs.aws.amazon.com/detective/latest/userguide/accounts-orgs-members-autoenable.html",
+    "https://docs.aws.amazon.com/detective/latest/userguide/accounts-allowed-actions.html",
+    "https://docs.aws.amazon.com/detective/latest/userguide/member-account-graph-management.html",
+    "https://docs.aws.amazon.com/detective/latest/userguide/detective-disabling.html"
+  ],
+  "liveDeployment": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_CURRENT_OFFERED_CONTRACT",
+    "script": "tools/record-aws-detective-expert-dec15.mjs",
+    "scriptExecutedOnce": true,
+    "liveDeployment": false
+  }
+}

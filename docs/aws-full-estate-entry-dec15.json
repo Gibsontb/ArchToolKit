@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-15",
+  "status": "normal-entry-saved-review-plan-and-review-only-report-locally-qualified",
+  "scope": "Original authorized RVTools actual homepage inventory file input",
+  "proof": ".work/tmp/aws-full-estate-entry-xtb5UH/persistence-diagnostics.json",
+  "driver": "tools/check-aws-full-estate-entry.mjs",
+  "visible": {
+    "clusters": 61,
+    "poweredOn": 15254,
+    "workloadVms": 16794,
+    "templates": 447,
+    "vCenters": 13,
+    "hosts": 534
+  },
+  "failure": {
+    "maximumBytes": 133169152,
+    "availableQuotaBytes": 10737491968,
+    "persistedEstate": false,
+    "name": "UnknownError",
+    "operation": "IndexedDB estate readwrite transaction",
+    "serializedBytes": 172986833
+  },
+  "impact": "Cached inventory rendered as success, while fresh persisted read returned null; normal subsequent-page wizard handoff cannot proceed",
+  "nextAction": "Review the concrete local plan and nine unassigned source identities; resolve their actual application mapping through normal owner review before executable qualification. Continue other authorized AWS backlog; no whole platform completion claim.",
+  "limits": [
+    "No parser correctness or pricing matrix rerun",
+    "No dropped/sampled records",
+    "No injected Plan/inventory application state",
+    "All traffic local, no AWS calls"
+  ],
+  "stages": [
+    {
+      "proof": ".work/tmp/aws-full-estate-entry-SRsqaf/pre-continue.json",
+      "result": "Original workbook persisted intact after atomic chunk storage; source SHA and27tabs retained",
+      "previewApps": 377,
+      "expectedDefaultWorkloads": 15254
+    },
+    {
+      "proof": ".work/tmp/aws-full-estate-entry-SRsqaf/failure.json",
+      "result": "Continue omitted81VMs; casealias/slug identity fix implemented and focused14checks passed"
+    },
+    {
+      "proof": ".work/tmp/aws-full-estate-entry-pwRbdI/intake-identity-comparison.json",
+      "savedPlan": ".work/tmp/aws-full-estate-entry-pwRbdI/handed-off-plan.json",
+      "result": "Identity fix retains72previouslyomitted rows;9remaining all have blank app/folder",
+      "actual": 15245,
+      "expected": 15254
+    }
+  ],
+  "finalProof": ".work/tmp/aws-full-estate-entry-z4abox/report.json",
+  "privateReviewPlan": ".work/tmp/aws-full-estate-entry-z4abox/handed-off-plan.json",
+  "privateUnassignedReview": ".work/tmp/aws-full-estate-entry-z4abox/unassigned-review.json",
+  "finalAssertions": {
+    "allOriginalSourceBytesAnd27TabsPreserved": true,
+    "sourceWorkloadVms": 16794,
+    "templates": 447,
+    "defaultScopedPoweredOnWorkloads": 15254,
+    "uniquePersistedSourceUids": 15254,
+    "apps": 377,
+    "answersPerSelectedApp": 39,
+    "unassignedRetainedUnchanged": 9,
+    "unassignedBlocksExecutableExports": true
+  },
+  "reviewOnlyReport": {
+    "proof": ".work/tmp/aws-full-estate-review-report-Wnsvd6/report.json",
+    "project": ".work/tmp/aws-full-estate-review-report-Wnsvd6/review-project.zip",
+    "sha256": "569c2b65d4d127336b06ac50425d31c15367123defee54a95269d402dd236abb",
+    "bytes": 52273730,
+    "files": 210,
+    "workloads": 15254,
+    "uniqueSourceUids": 15254,
+    "apps": 377,
+    "unassigned": 9,
+    "runnableFiles": 0,
+    "actualSupportedPlanFileImport": true,
+    "actualReportsDownload": true,
+    "hypotheticalConfiguration": true,
+    "liveOperations": false
+  }
+}

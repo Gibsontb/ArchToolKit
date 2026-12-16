@@ -69,3 +69,14 @@ test('selected scope preserves unrelated edited applications and refuses implici
  const two=previewWizardInventory(empty,{...e,inventory:{...e.inventory,vms:e.inventory.vms.map((vm,i)=>({...vm,customAttributes:{Application:i?'Separate app':'Payments'}}))}});
  const only=applyWizardIntent(empty,two,h,[two.appIds[0]!],false,true);assert.equal(only.apps.length,1);assert.equal(only.workloads.length,1,'Unselected new applications are not silently imported by scoped Continue');
 });
+test('unassigned sources are retained unchanged and markers survive unrelated scope but clear after explicit grouping and reapply',async()=>{
+ const p=emptyPlan(),e=estate();const mixed={...e,inventory:{...e.inventory,vms:e.inventory.vms.map((v,i)=>i?{...v,folder:undefined,customAttributes:{Application:''}}:v)}};
+ const h=await createWizardHandoff(intent,null,mixed,now),preview=previewWizardInventory(p,mixed),out=applyWizardIntent(p,preview,h,preview.appIds,false,true);
+ assert.equal(out.workloads.length,2);const blank=out.workloads.find(w=>!w.app)!;assert.deepEqual(blank,preview.plan.workloads.find(w=>w.id===blank.id));
+ const key='migration:setup:unassigned-source-workloads';assert.deepEqual(JSON.parse(out.designOverrides[key]!),{v:1,rows:[{workload:blank.id,sourceUid:blank.sourceUid}]});
+ const subset={...mixed,inventory:{...mixed.inventory,vms:[mixed.inventory.vms[0]!]}};const subsetPreview=previewWizardInventory(out,subset),kept=applyWizardIntent(out,subsetPreview,h,subsetPreview.appIds,false,false);assert.equal(kept.designOverrides[key],out.designOverrides[key]);
+ const assignedOutside={...out,workloads:out.workloads.map(w=>w.id===blank.id?{...w,app:out.apps[0]!.name,edited:['app'] as const}:w)};const outsidePreview=previewWizardInventory(assignedOutside,subset),outside=applyWizardIntent(assignedOutside,outsidePreview,h,outsidePreview.appIds,false,false);assert.equal(outside.designOverrides[key],out.designOverrides[key],'Selecting the same app in another source subset cannot clear an uncovered source review');
+ const group={...out.apps[0]!,id:'a:manual-review-group',name:'Manual review group'};const grouped={...out,apps:[...out.apps,group],workloads:out.workloads.map(w=>w.id===blank.id?{...w,app:group.name,edited:['app'] as const}:w)};
+ const nextPreview=previewWizardInventory(grouped,mixed);assert.ok(nextPreview.appIds.includes(group.id));const done=applyWizardIntent(grouped,nextPreview,h,nextPreview.appIds,false,false);assert.equal(done.designOverrides[key],undefined);assert.equal(done.workloads.find(w=>w.id===blank.id)?.app,group.name);assert.equal(done.appPlans?.find(a=>a.app===group.id)?.design?.answers.description,intent.description);assert.equal(done.workloads.length,2);
+});
+

@@ -60,10 +60,11 @@
   "limitations": [
     "No live GovCloud API calls, installation, replication, EC2 launch or cutover",
     "No agent/client/replication-plane cryptographic validation; API FIPS endpoint choice is not validated client crypto or authorization",
-    "No native Bash runtime available; shell paths tested structurally as actual generated source only",
+    "MGN/retirement shell branches in this initial record were structurally qualified; separate final full-project evidence covers native CI shell mocks, not live MGN execution",
     "No standalone Gov bootstrap/pilot or Gov prices qualified",
     "Parent-owned TF/manifest and actual GUI end-to-end integration remain separate evidence gates",
     "Gov MGN metadata must exclude export-controlled content under explicit owner handling decision; declaration not independent proof"
   ],
-  "liveDeployment": false
+  "liveDeployment": false,
+  "finalFullProjectEvidence": "docs/aws-gov-full-project-dec15.json"
 }

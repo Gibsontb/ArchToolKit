@@ -1,3 +1,4 @@
+import{withCodeStarNative,CODESTAR_EXTRA_NATIVE_TYPES,MODERN_CODECONNECTIONS_NATIVE_TYPES}from'./aws-codestar-expert.js';
                                                                   
 import{withAccessAnalyzerNative,ACCESS_ANALYZER_NATIVE_TYPES}from'./aws-access-analyzer-expert.js';
 import{withAppflowNative,APPFLOW_NATIVE_TYPES}from'./aws-appflow-expert.js';
@@ -26,6 +27,7 @@ import {withEventsV2Setup} from './aws-eventsv2-native.js';
 import {withConnectCasesSetup} from './aws-connect-cases-service.js';
 import{withCasesExpert,CASES_EXPERT_TYPES}from'./aws-cases-expert.js';
 import{withDetectiveExpert,DETECTIVE_NATIVE_TYPES}from'./aws-detective-expert.js';
+import{withWafNativeExpert,WAF_NATIVE_TYPES}from'./aws-waf-native-expert.js';
 import {withIotJobSetup} from './aws-iot-job-service.js';
 import {withMgnNativeSetup,MGN_NATIVE_TYPES} from './aws-mgn-native.js';
 import {withRefactorSpacesSetup,REFACTOR_NATIVE_TYPES} from './aws-refactor-spaces-native.js';
@@ -67,7 +69,9 @@ export function awsCloudFormationBuild(type       )                    {
  };
  if(CASES_EXPERT_TYPES.includes(type)){const cases=withCasesExpert(blueprint,type);return type==='AWS::Cases::Domain'?withConnectCasesSetup(cases):cases;}
  if(DETECTIVE_NATIVE_TYPES.includes(type))return withDetectiveExpert(blueprint,type);
+ if(WAF_NATIVE_TYPES.includes(type))return withWafNativeExpert(blueprint,type);
  if(RESOURCEGROUPS_NATIVE_TYPES.includes(type))return withResourceGroupsNative(blueprint,type);
+ if(CODESTAR_EXTRA_NATIVE_TYPES.includes(type)||MODERN_CODECONNECTIONS_NATIVE_TYPES.includes(type))return withCodeStarNative(blueprint,type);
  if(ACCESS_ANALYZER_NATIVE_TYPES.includes(type))return withAccessAnalyzerNative(blueprint,type);
  if(APPFLOW_NATIVE_TYPES.includes(type))return withAppflowNative(blueprint,type);
  if(type===CLOUDHSM_NATIVE_TYPE)return withCloudhsmNative(blueprint);

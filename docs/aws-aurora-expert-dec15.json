@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-15",
+  "status": "PROPOSED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "service": "amazon-aurora",
+  "build": "1145/16",
+  "browserProof": ".work/tmp/aurora-expert-browser-fv1ul3/combined-report.json",
+  "sourceProof": ".work/tmp/aurora-expert-source-9CvzqG/report.json",
+  "guidedReuse": ".work/tmp/aurora-guided-reuse-ucHbrz/report.json",
+  "actualPackages": [
+    {
+      "id": "aurora-cluster",
+      "type": "aws_rds_cluster",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.cluster_identifier": "reviewed-aurora",
+        "r.engine": "aurora-postgresql",
+        "r.engine_mode": "provisioned",
+        "r.master_username": "reviewedadmin",
+        "r.manage_master_user_password": "true",
+        "r.storage_type": "\"\"",
+        "r.storage_encrypted": "true",
+        "r.deletion_protection": "true",
+        "r.delete_automated_backups": "false",
+        "r.skip_final_snapshot": "false",
+        "r.final_snapshot_identifier": "reviewed-final",
+        "r.backup_retention_period": "7",
+        "r.db_subnet_group_name": "reviewed-private-db",
+        "r.vpc_security_group_ids": "[\"sg-0123456789abcdef0\"]"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-07R4Gf\\aurora-cluster.zip",
+      "sha256": "ae2f20c20fa9864603531ede5102d2555ec20f04fb76ab5aaa23de144add3d74",
+      "negativeChecks": [
+        "Unprotected deletion without review blocked",
+        "Managed and explicit master credentials conflict blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aurora-stream",
+      "type": "aws_rds_cluster_activity_stream",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.resource_arn": "arn:aws:rds:us-east-1:123456789012:cluster:reviewed-aurora",
+        "r.mode": "async",
+        "r.kms_key_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555",
+        "r.engine_native_audit_fields_included": "false",
+        "aurora_stream_effects_reviewed": "true",
+        "aurora_stream_decision_reference": "SYNTHETIC-AUDIT-DATA-REFERENCE"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster_activity_stream",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-07R4Gf\\aurora-stream.zip",
+      "sha256": "cd83e7f69caf9dd786b9f3dfe795ca456199b9dde8903a293fb66786c246f9e7",
+      "negativeChecks": [
+        "Unreviewed audit processing blocked",
+        "Missing audit boundary reference blocked",
+        "Invalid API mode blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aurora-endpoint",
+      "type": "aws_rds_cluster_endpoint",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.cluster_identifier": "reviewed-aurora",
+        "r.cluster_endpoint_identifier": "reviewed-reader",
+        "r.custom_endpoint_type": "READER",
+        "r.static_members": "[\"reviewed-instance\"]",
+        "aurora_routing_effects_reviewed": "true"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster_endpoint",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-wcI2B9\\aurora-endpoint.zip",
+      "sha256": "a190377f8581a4ba943b1f94c5e73777cf6b45f76add75710475526e0e21b42c",
+      "negativeChecks": [
+        "Unreviewed routing effects blocked",
+        "Conflicting membership modes blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aurora-instance",
+      "type": "aws_rds_cluster_instance",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.cluster_identifier": "reviewed-aurora",
+        "r.identifier": "reviewed-instance",
+        "r.engine": "aurora-postgresql",
+        "r.instance_class": "db.r6g.large",
+        "r.publicly_accessible": "false",
+        "r.force_destroy": "false",
+        "r.db_subnet_group_name": "reviewed-private-db"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster_instance",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-wcI2B9\\aurora-instance.zip",
+      "sha256": "0a4fc7da80751d676e07bdd033ba2f303a7dc8a76c4c3ce1fdf6272e2102b3c0",
+      "negativeChecks": [
+        "Force destroy without recovery review blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aurora-parameters",
+      "type": "aws_rds_cluster_parameter_group",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.family": "aurora-postgresql16",
+        "r.name": "reviewed-parameters",
+        "b.parameter": "true",
+        "r.parameter.name": "statement_timeout",
+        "r.parameter.value": "60000",
+        "r.parameter.apply_method": "pending-reboot"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster_parameter_group",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-wcI2B9\\aurora-parameters.zip",
+      "sha256": "ea5f9cae6fc05b04734922a93c5a4a42cf37a715eb3244789ad6c3c5b2a3c7be",
+      "negativeChecks": [],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aurora-role",
+      "type": "aws_rds_cluster_role_association",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.db_cluster_identifier": "reviewed-aurora",
+        "r.role_arn": "arn:aws:iam::123456789012:role/ReviewedS3Import",
+        "r.feature_name": "s3Import"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster_role_association",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-wcI2B9\\aurora-role.zip",
+      "sha256": "c1d21b419d64c9a6c20ed4f84244345cda3ae644eca8afaddf1c8e8e05d797b2",
+      "negativeChecks": [],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aurora-snapshot",
+      "type": "aws_rds_cluster_snapshot_copy",
+      "values": {
+        "p.region": "us-east-1",
+        "r.region": "us-east-1",
+        "r.source_db_cluster_snapshot_identifier": "arn:aws:rds:us-west-2:123456789012:cluster-snapshot:reviewed-source",
+        "r.target_db_cluster_snapshot_identifier": "reviewed-copy",
+        "r.destination_region": "us-east-1",
+        "r.presigned_url": "var.reviewed_presigned_url",
+        "r.kms_key_id": "arn:aws:kms:us-east-1:123456789012:key/11111111-2222-3333-4444-555555555555"
+      },
+      "engine": "terraform",
+      "resource": "res_aws_rds_cluster_snapshot_copy",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-fv1ul3\\aurora-snapshot.zip",
+      "sha256": "fd8975e308cff5f3bade19fb9eeba2ef18d3f30843ae5728a7748605a8dce464",
+      "negativeChecks": [
+        "Literal signed URL rejected without diagnostic echo",
+        "Unreviewed snapshot sharing blocked"
+      ],
+      "settingsChecks": [
+        {
+          "label": "literal",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-fv1ul3\\snapshot-settings-literal.json",
+          "retained": false,
+          "editingUnchanged": true
+        },
+        {
+          "label": "reference",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aurora-expert-browser-fv1ul3\\snapshot-settings-reference.json",
+          "retained": true,
+          "editingUnchanged": true
+        }
+      ],
+      "allResourceAndProcedureFilesExact": true,
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "wrapperPartition": "Terraform resource stays in main.tf; extracted variables.tf body matches source declarations (terminal blank line normalization only)",
+  "focusedTests": 3,
+  "offeredContract": "One retained private guided Aurora workflow plus all seven current shared RDS Terraform resource-authoring interfaces. No native or Ansible form added. Current Multi-AZ mysql/postgres options retained, not incorrectly narrowed to Aurora-only. Exact activity mode sync/async corrected; Standard empty storage choice serializes empty string.",
+  "secretHandling": "Existing master password/write-only var requirement reused. Exact snapshot-copy presigned_url now uses same declared-sensitive machinery: literals rejected without artifacts or diagnostic echo; literal portable settings removed, reference preserved, editing unchanged. Reference emits sensitive variable without default; actual settings downloads verified.",
+  "limits": [
+    "No database/customer records/snapshots/KMS/roles/network/resource queried or changed; no plan/apply",
+    "Resource authoring does not establish region/engine/version/class/retired-feature availability or every arbitrary semantic combination",
+    "Actual engine/storage/AZ/grants/restore/read-write/failover/cutover acceptance remains owner work under the existing procedures",
+    "No secret/presigned URL value generated/read; eventual var values can still enter protected plans/state unless provider field is write-only",
+    "Current master_password_wo requires Terraform1.11 or later; write-only rotation/application acceptance not inferred from static validation",
+    "Owner operational intent is not independent civilian/DoD/State classification, APL/product/architecture, crypto-mode/FIPS or ATO approval"
+  ],
+  "primaryReferences": [
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster_instance",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/rds_cluster_activity_stream",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_StartActivityStream.html",
+    "https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only"
+  ],
+  "liveDeployment": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_CURRENT_OFFERED_CONTRACT",
+    "script": "tools/record-aws-aurora-expert-dec15.mjs",
+    "executedOnce": true,
+    "liveDeployment": false
+  }
+}

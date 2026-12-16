@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-15",
+  "scope": "Additional five legacy CodeStarConnections expert interfaces only; full alias row remains open for canonical modern raw/native qualification",
+  "catalogEntry": "aws-codestar-connections",
+  "catalogChanged": false,
+  "closure": "ACCEPTED_FINITE_CURRENT_OFFERED_UNION",
+  "extraInterfaces": [
+    {
+      "resource": "res_aws_codestarconnections_connection",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codestar-expert-browser-7qmniq\\res_aws_codestarconnections_connection.zip",
+      "sha256": "fd4e8a1a5d1f5eb9272ffe45bb5118c15881d09ad2635647f47841a27be3cf47",
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "resource": "res_aws_codestarconnections_host",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codestar-expert-browser-7qmniq\\res_aws_codestarconnections_host.zip",
+      "sha256": "883224402c7a02944537a427fc02d0405ee5a97fe3475bfbc075c45786ef85c0",
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "resource": "cfn:AWS::CodeStarConnections::Connection",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codestar-expert-browser-7qmniq\\cfn_AWS__CodeStarConnections__Connection.zip",
+      "sha256": "eb32d2a6978a9114fea2141fc148017433912bc9e035f13968cb13da3eadd356",
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    },
+    {
+      "resource": "cfn:AWS::CodeStarConnections::RepositoryLink",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codestar-expert-browser-7qmniq\\cfn_AWS__CodeStarConnections__RepositoryLink.zip",
+      "sha256": "72b4bbd2e1c38bc063182c15b96ea9ac871b07b036aaf45e0725ac15ceb4721c",
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    },
+    {
+      "resource": "cfn:AWS::CodeStarConnections::SyncConfiguration",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codestar-expert-browser-7qmniq\\cfn_AWS__CodeStarConnections__SyncConfiguration.zip",
+      "sha256": "10b01999fa2ec81781dbe5617ce43785c4a2512f8d2fae4a4fffaf75b5286a04",
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    }
+  ],
+  "actualFiveProof": ".work/tmp/codestar-expert-browser-7qmniq/report.json",
+  "actualSyncGuideDelta": ".work/tmp/codestar-expert-browser-Fa3shI/report.json",
+  "actualRoutingDelta": ".work/tmp/codestar-route-browser-wp3FBM/report.json",
+  "routing": {
+    "results": [
+      {
+        "type": "aws_codestarconnections_connection",
+        "negative": [
+          {
+            "provider": "GitHubEnterpriseServer",
+            "blocked": true,
+            "actionableExistingRoute": true
+          },
+          {
+            "provider": "GitLabSelfManaged",
+            "blocked": true,
+            "actionableExistingRoute": true
+          }
+        ],
+        "validExistingFixtureStillExports": true,
+        "actualProviderTypeOptions": [
+          "",
+          "Bitbucket",
+          "GitHub",
+          "GitHubEnterpriseServer",
+          "GitLab",
+          "GitLabSelfManaged",
+          "__custom__"
+        ]
+      },
+      {
+        "type": "aws_codestarconnections_host",
+        "negative": [
+          {
+            "provider": "GitHub",
+            "blocked": true,
+            "actionableExistingRoute": true
+          },
+          {
+            "provider": "GitLab",
+            "blocked": true,
+            "actionableExistingRoute": true
+          },
+          {
+            "provider": "Bitbucket",
+            "blocked": true,
+            "actionableExistingRoute": true
+          }
+        ],
+        "validExistingFixtureStillExports": true,
+        "actualProviderTypeOptions": []
+      }
+    ],
+    "pageErrors": [],
+    "externalRequests": [],
+    "providerRuns": 0,
+    "packagesDownloaded": 0,
+    "liveAwsCalls": false
+  },
+  "sourceReuse": ".work/tmp/codestar-extra-source-reuse-YUaK7s/report.json",
+  "focusedTests": 5,
+  "contracts": [
+    "Legacy/new ARN prefixes remain supported; no automatic resource rename or IAM-prefix rewrite",
+    "Raw public GitHub/GitLab/Bitbucket use Connection.provider_type; installed GHES/GitLab self-managed use Host then connection.host_arn without provider_type",
+    "Native Connection preserves documented HostArn+ProviderType together; raw XOR is not copied to native",
+    "Host provider_type is an actual text field, not five supported host choices; global API enum does not qualify functional host combinations",
+    "PENDING host/connection needs separate provider-owner console authorization; code export does not establish AVAILABLE/repository access",
+    "RepositoryLink owner/repository/KMS prerequisites remain explicit; SyncConfiguration requires exact stack-mutation/status-publication intent review",
+    "Host credential-bearing/malformed URL omitted from actual SaveSettings, safe HTTPS/traversal refs and editing values preserved"
+  ],
+  "remainingWork": [],
+  "canonicalReuseLimit": "Only earlier three guided hosted-provider TF branches and inspector program byte reuse were verified here; no invented modern raw/native proof.",
+  "guideSourceDelta": "Final Connection guide clarifies raw hosted/installed route semantics; no HCL/template change. Final Sync guide actual refreshed separately.",
+  "references": [
+    "https://docs.aws.amazon.com/dtconsole/latest/userguide/rename.html",
+    "https://docs.aws.amazon.com/dtconsole/latest/userguide/connections-host-create.html",
+    "https://docs.aws.amazon.com/dtconsole/latest/userguide/connections-create-gitlab-managed.html",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codestarconnections_connection",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codestarconnections-connection.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codestarconnections-syncconfiguration.html"
+  ],
+  "liveDeployment": false,
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_CURRENT_OFFERED_UNION",
+    "script": "tools/record-aws-codeconnections-union-dec15.mjs --accept",
+    "executedOnce": true,
+    "canonicalAndLegacyIndependentlyReviewed": true,
+    "liveDeployment": false
+  },
+  "previousClosure": "OPEN_CANONICAL_INTERFACES_REMAIN",
+  "resolvedCanonicalRequirements": {
+    "items": [
+      "Qualify canonical res_aws_codeconnections_connection",
+      "Qualify canonical res_aws_codeconnections_host",
+      "Qualify canonical AWS::CodeConnections::Connection",
+      "Qualify canonical AWS::CodeConnections::Host"
+    ],
+    "evidence": "docs/aws-codeconnections-modern-dec15.json"
+  }
+}

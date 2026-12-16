@@ -5,6 +5,7 @@ import type {Plan,Platform,SecurityBaseline,Sovereignty,TargetDesign} from '../t
 import{awsMigrationBoundaryFindings}from'../aws-migration-boundary.ts';
 
 export const WIZARD_RECEIPT_KEY='migration:setup:wizard-receipt';
+export const WIZARD_UNASSIGNED_SOURCES_KEY='migration:setup:unassigned-source-workloads';
 // Stored receipts include the selected estate IDs; the incoming handoff keeps its smaller limit.
 const RECEIPT_LIMIT=8*1024*1024;
 const RECEIPT_NODES=100000;
@@ -70,6 +71,17 @@ export function applyWizardHandoffPolicy(plan:Plan,input:WizardPolicyInput):{pla
 /** Re-evaluate declarations for every export; stored finding arrays are never an authorization bypass. */
 export function wizardHandoffPolicyFindings(plan:Plan,design?:Pick<TargetDesign,'platforms'>):Finding[]{
  const direct:Finding[]=[];
+ const unassigned=plan.designOverrides?.[WIZARD_UNASSIGNED_SOURCES_KEY];
+ if(unassigned!==undefined){
+  try{
+   const value=parseUniqueJson(unassigned,{maxCharacters:8*1024*1024,maxNodes:100000}) as Record<string,unknown>;
+   if(!object(value)||value.v!==1||Object.keys(value).sort().join(',')!=='rows,v'||!Array.isArray(value.rows))throw Error('Invalid retained source scope.');
+   const ids=new Set<string>(),sources=new Set<string>();
+   for(const row of value.rows){if(!object(row)||Object.keys(row).sort().join(',')!=='sourceUid,workload'||typeof row.workload!=='string'||!row.workload||row.workload.length>1024||typeof row.sourceUid!=='string'||!row.sourceUid||row.sourceUid.length>2048||ids.has(row.workload)||sources.has(row.sourceUid))throw Error('Invalid retained source identity.');ids.add(row.workload);sources.add(row.sourceUid);}
+   const pending=plan.workloads.filter(w=>ids.has(w.id)||!!w.sourceUid&&sources.has(w.sourceUid));
+   if(pending.length)direct.push(error('wizard.handoff.unassigned-sources',`${pending.length} source VM(s) were retained without an application assignment. Their source facts are preserved, but the selected application answers were not applied to them. Assign their applications and review/apply the wizard scope again, or explicitly remove them from this initiative, before exporting executable code.`,{path:WIZARD_UNASSIGNED_SOURCES_KEY}));
+  }catch{direct.push(error('wizard.handoff.unassigned-sources','The retained unassigned source scope is malformed. Reconcile it through source inventory and wizard scope review before executable export.',{path:WIZARD_UNASSIGNED_SOURCES_KEY}));}
+ }
  const govActual=!!design?.platforms.some(p=>p.platform==='aws'&&['us-gov-east-1','us-gov-west-1'].includes(p.region));
  const govFindings=govActual&&design?awsMigrationBoundaryFindings(plan,design):[];
  const govReviewed=govActual&&govFindings.length===0;

@@ -271,16 +271,36 @@ export function intakeFromServers(records                         , opts        
   if (eol.length > 0) {
     findings.push(warning('plan.sources.os-eol', `${plural(eol.length, noun)} run an OS past the end of extended support: ${names(eol)}.`));
   }
-  return { workloads, databases, apps, findings };
+  return { workloads: canonicalIntakeAppNames(workloads, apps), databases: canonicalIntakeAppNames(databases, apps), apps, findings };
+}
+
+/** Only a unique case-insensitive application match is a proven alias. */
+export function canonicalIntakeAppNames                                 (rows             ,apps               )    {
+  const names=new Map                         ();
+  for(const app of apps){const key=app.name.trim().toLowerCase();names.set(key,names.has(key)?undefined:app.name);}
+  return rows.map(row=>{const name=names.get(row.app.trim().toLowerCase());return name&&name!==row.app?{...row,app:name}:row;});
+}
+
+function appNameHash(text       )       {
+  let value=0xcbf29ce484222325n;
+  for(const byte of new TextEncoder().encode(text))value=BigInt.asUintN(64,(value^BigInt(byte))*0x100000001b3n);
+  return value.toString(16).padStart(16,'0');
 }
 
 /** Default app rows for a list of app names (blank and repeats dropped). */
 export function appsForNames(appNames                   , source            , owners                              )        {
+  const aliases=new Map               (),groups=new Map                 ();
+  for(const name of appNames){const n=name.trim(),key=n.toLowerCase();if(!n||aliases.has(key))continue;aliases.set(key,n);const base=itemId('app',n),group=groups.get(base)??[];group.push(key);groups.set(base,group);}
+  const ids=new Map               ();
+  for(const[base,group]of groups){
+    const used=new Set        ();
+    for(const key of [...group].sort()){let id=group.length===1?base:base+'~'+appNameHash(key),n=2;const stem=id;while(used.has(id))id=stem+'-'+n++;used.add(id);ids.set(key,id);}
+  }
   const out = new Map             ();
   for (const name of appNames) {
     const n = name.trim();
     if (!n) continue;
-    const id = itemId('app', n);
+    const id = ids.get(n.toLowerCase()) ;
     if (out.has(id)) continue;
     const owner = owners?.get(name) ?? owners?.get(n);
     out.set(id, {

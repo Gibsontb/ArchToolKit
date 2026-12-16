@@ -10,7 +10,7 @@
 
 import { RPO_BY_CRITICALITY, RTO_BY_CRITICALITY } from '../options.js';
                                                                       
-import { appsForNames,                   } from './adapter.js';
+import { appsForNames, canonicalIntakeAppNames,                   } from './adapter.js';
 
 /** What `mergeRows` needs of a row. */
                                
@@ -203,9 +203,13 @@ export function mergeIntake(current            , incoming              , mode   
   // Apps: an app from a richer source (the portfolio, a CSV) replaces the
   // estate's default row of the same name unless that row was edited.
   const apps0 = pick(current.apps, incoming.apps);
-  const wl0 = pick(current.workloads, incoming.workloads);
+  // The existing application label/ID wins a refresh. Canonicalize only the
+  // incoming generated references; deliberately edited/manual saved FKs remain
+  // untouched and continue through the normal validation guards.
+  const incomingWorkloads=canonicalIntakeAppNames(incoming.workloads,apps0);
+  const wl0 = pick(current.workloads, incomingWorkloads);
   const freshSources=sourceRows(incoming.workloads),mergedSources=sourceRows(wl0);
-  const incomingDatabases=incoming.databases.map(db=>{
+  const incomingDatabases=canonicalIntakeAppNames(incoming.databases,apps0).map(db=>{
     if(!mergeSourceKey(db)||db.edited?.includes('hosts'))return db;
     const from=freshSources.get(mergeSourceKey(db) )?.name,to=mergedSources.get(mergeSourceKey(db) )?.name;if(!from||!to)return db;
     return {...db,hosts:db.hosts.map(host=>host.trim().toLowerCase()===from.trim().toLowerCase()?to:host)};

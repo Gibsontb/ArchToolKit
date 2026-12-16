@@ -44,6 +44,7 @@ import { intakeStats, type IntakeResult } from '../../multicloud/plan/intake/ada
 import { attributeKeys, defaultAttributes, inventoryOptions, scopeChoices, workloadsFromInventory } from '../../multicloud/plan/intake/from-inventory.ts';
 import { DEFAULT_GROUPING, validNameRegex } from '../../multicloud/plan/intake/grouping.ts';
 import { validateScreen } from '../../multicloud/plan/intake/validate.ts';
+import {wizardHandoffPolicyFindings} from '../../multicloud/plan/intake/wizard-handoff-policy.ts';
 import {
   BUNDLE_DATE, COLLECTORS, collectorBundle, collectorsFor, discoveryFlowsCsv, intakeFromAhvCsv, intakeFromAwsImport,
   intakeFromAzureMigrate, intakeFromDiscovery, intakeFromMigrationCenter, intakeFromTier2, parseAzureDependencyCsv,
@@ -550,6 +551,8 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
     ));
     clear(planChecks);
     append(planChecks, findingsList(validateScreen(plan, 'sources'), 'The plan has rows to work with.'));
+    const pending=wizardHandoffPolicyFindings(plan).filter(f=>f.code==='wizard.handoff.unassigned-sources');
+    if(pending.length)append(planChecks,el('div',{attrs:{'data-control':'wizard-unassigned-status'}},findingsList(pending)));
     if (document.activeElement !== nameInput && nameInput.value !== plan.name) nameInput.value = plan.name;
     if (modeSel.value !== intakeSettings(plan).mergeMode) modeSel.value = intakeSettings(plan).mergeMode;
   };

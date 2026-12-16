@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-15",
+  "state": "FINITE_EXISTING_SOURCE_GOV_MGN_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+  "evidence": {
+    "model": "docs/aws-gov-migration-boundary-model-dec15.json",
+    "technical": "docs/aws-gov-mgn-technical-dec15.json",
+    "settings": "docs/aws-gov-terraform-binding-dec15.json",
+    "ui": "docs/aws-gov-migration-ui-report-dec15.json",
+    "fullProject": "docs/aws-gov-full-project-dec15.json"
+  },
+  "actualProjectSha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+  "broaderGateClosed": false,
+  "authorizationGranted": false,
+  "liveAcceptanceVerified": false,
+  "scope": "Existing registered agent-based VM sources to replicated EC2 in one reviewed GovCloud account/region, UNCLASSIFIED/CUI owner declarations; unchanged reviewed production sources only.",
+  "verification": {
+    "focusedGovTests": 16,
+    "actualGuiProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-reports-final-rzgsZI\\gov-project.zip",
+    "actualProjectSha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+    "terraformRoots": [
+      {
+        "root": "synthetic-declared-govcloud-vm-migration/apps/aws/prod/",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "accountBound": true,
+        "fips": true,
+        "backendBoundWhenPresent": true
+      },
+      {
+        "root": "synthetic-declared-govcloud-vm-migration/backend-bootstrap/aws/",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "accountBound": true,
+        "fips": true,
+        "reusedExactPriorBootstrap": true,
+        "priorValidation": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-boundary-ui-USXHDA\\provider-validation\\backend-bootstrap-aws\\validate.json"
+      },
+      {
+        "root": "synthetic-declared-govcloud-vm-migration/terraform/aws/",
+        "provider": "hashicorp/aws6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "accountBound": true,
+        "fips": true,
+        "backendBoundWhenPresent": true
+      }
+    ],
+    "nativeCiLocalStubCases": 11,
+    "currentCiBytes": [
+      {
+        "path": "synthetic-declared-govcloud-vm-migration/ci/scripts/terraform.sh",
+        "sha256": "184ee92d2dcc76c1e9468e12834a0385ae3910ff998d2db758df9c6f5bd8ca65",
+        "currentSourceExact": true,
+        "nativeBodyExact": true,
+        "nativeNormalization": "Only generated default PLAN_ID literal differs; guards/arguments/body exact"
+      },
+      {
+        "path": "synthetic-declared-govcloud-vm-migration/ci/scripts/cloud-auth.sh",
+        "sha256": "ecceabb5eab46d09b02e1613fad8c8bd8757d49c76bb12783324ac8d9ebadb18",
+        "currentSourceExact": true,
+        "nativeBodyExact": true,
+        "nativeNormalization": null
+      },
+      {
+        "path": "synthetic-declared-govcloud-vm-migration/ci/scripts/install-tools.sh",
+        "sha256": "c8b01744e97ba95990a1d45ab2d10a05d839482343bede59e9870e6752f22ebb",
+        "currentSourceExact": true,
+        "nativeBodyExact": null,
+        "nativeNormalization": null
+      }
+    ],
+    "globalTypecheckPassed": false,
+    "changedGovProductionDiagnostics": 0
+  },
+  "limits": [
+    "No production ATO/APL, independent classification, client cryptographic-module validation or live acceptance.",
+    "No deployment, agent installation, replication, launch, cutover, remote-state access or live OIDC exchange.",
+    "No Gov pricing completeness, new services, database/container/agentless migration, standalone Gov bootstrap/pilot, native HSM or nonproduction copies.",
+    "Actual GUI qualification uses supported inventory/plan file imports and current Constraints review; this does not qualify a new full Gov wizard journey.",
+    "Broad AWS service coverage and four broader integration gates remain open."
+  ],
+  "recordScriptExecutedOnce": true
+}

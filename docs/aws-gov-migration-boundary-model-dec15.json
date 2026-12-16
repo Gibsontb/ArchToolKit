@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "status": "SOURCE_READY_PENDING_INTEGRATED_TECHNICAL_AND_GUI_ACCEPTANCE",
+  "status": "FINITE_EXISTING_SOURCE_GOV_MGN_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
   "scope": "Optional version-1 owner declaration for existing VM/agent-based MGN/replicated EC2 targets in one of the two GovCloud regions",
   "model": "src/multicloud/plan/aws-migration-boundary.ts",
   "binding": "Synchronous SHA-256 of canonical current declaration, plan ID, requirements, source workload identities and settings, applications, dependency edges, actual target design, network/override, generation/backend and governance settings, deterministic wave inputs and RDM ledger. The review itself and savedAt are excluded. This is a descriptive content binding, not a signature or independently verified authority.",
@@ -49,8 +49,15 @@
     "focusedTest": "materializing unchanged export defaults preserves review; selecting another backend invalidates it"
   },
   "integratedAcceptance": {
-    "state": "OPEN_ACTUAL_REPORT_FAILURE_REPRODUCED",
-    "proof": ".work/tmp/gov-boundary-ui-49C2Ok/gov-project.zip",
-    "reason": "Normal Constraints review succeeds, but full project environment wrapper lookup and state-store/CI binding seams require correction before acceptance."
+    "state": "ACCEPTED_FINITE_EXISTING_SOURCE_PROFILE",
+    "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+    "actualProject": ".work/tmp/gov-reports-final-rzgsZI/gov-project.zip",
+    "sha256": "f3d8becec84f2da6f59210f634df87babc6b7e8e04d9cac6d5528215c21cb290",
+    "resolvedFailures": [
+      ".work/tmp/gov-boundary-ui-49C2Ok/gov-project.zip"
+    ],
+    "broaderGateClosed": false,
+    "authorizationGranted": false,
+    "liveAcceptanceVerified": false
   }
 }

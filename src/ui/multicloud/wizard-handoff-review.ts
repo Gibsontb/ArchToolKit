@@ -53,6 +53,7 @@ export async function mountWizardHandoffReview(root:HTMLElement,ctx:PaneContext,
    append(items,el('label',{},box,' '+app.name+(conflicts.length?' — existing choices: '+conflicts.join(', '):'')));
   }
   fill(scope,title,note(candidate.workloadIds.length+' source workloads · '+candidate.appIds.length+' applications. Source identities and edited intake fields are retained by the existing merge.'),items);
+  if(candidate.unassignedSources.length)append(scope,note(candidate.unassignedSources.length+' unassigned source workloads will also be retained unchanged. They have no imported application assignment; selected application answers will not be applied to them. Assign and review them before executable export.'));
   const target=handoffPlatform(value.target)!;
   const mapped=applyWizardHandoffPolicy(candidate.plan,{answers:value.answers,target,offering:value.offering,region:value.region});
   fill(policy,findingsList(mapped.findings));

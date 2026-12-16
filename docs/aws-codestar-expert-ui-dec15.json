@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-15",
+  "scope": "Five additional currently exposed aws-codestar-connections expert resource builders only",
+  "actualProof": ".work/tmp/codestar-expert-browser-7qmniq/report.json",
+  "sourceBaseline": ".work/tmp/codestar-extra-baseline-twVxmQ/baseline.json",
+  "build": 1143,
+  "raw": [
+    "aws_codestarconnections_connection",
+    "aws_codestarconnections_host"
+  ],
+  "native": [
+    "AWS::CodeStarConnections::Connection",
+    "AWS::CodeStarConnections::RepositoryLink",
+    "AWS::CodeStarConnections::SyncConfiguration"
+  ],
+  "checks": [
+    "Actual fresh schema selections and normal deployment package downloads",
+    "Exact raw resource/native template and per-resource guide reconciliation",
+    "Two actual raw ZIPs validated with cached hashicorp/aws6.74.0, zero diagnostics",
+    "Three actual native templates cached cfn-lint1.61.0 clean, zero diagnostics",
+    "Raw connection host/provider conflict blocked",
+    "Credential-bearing Host endpoint blocked without diagnostic echo",
+    "Native sync operational-effects intent required",
+    "Actual normal Host SaveSettings removes credential endpoint, preserves safe HTTPS and variable reference, leaves editing value unchanged",
+    "Zero page errors and external requests"
+  ],
+  "limits": [
+    "No provider app authorization, repository clone, sync execution, deployment or live AWS calls",
+    "Canonical guided workflow not rerun; full entry disposition belongs separate root review"
+  ],
+  "drivers": [
+    "tools/check-codestar-expert-browser.mjs",
+    "tools/check-codestar-expert-export-validation.mjs"
+  ],
+  "syncGuideDelta": {
+    "proof": ".work/tmp/codestar-expert-browser-Fa3shI/report.json",
+    "actualSyncDownload": true,
+    "currentGuideExact": true,
+    "templateByteIdenticalToPrior": true,
+    "priorNativeLintReused": true,
+    "noProviderRerun": true
+  }
+}

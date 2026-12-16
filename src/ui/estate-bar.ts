@@ -107,6 +107,7 @@ export async function mountEstateBar(root: HTMLElement, options: EstateBarOption
       }, options.singleSnapshot);
       status.textContent = 'Saving…';
       const saved = await storeInventory(imported.inventory, imported.findings, imported.origin, imported.sourceFiles);
+      if(!saved)throw new Error('The imported estate could not be saved in this browser. The previous saved estate is retained. Free browser storage or allow IndexedDB, then retry the import.');
       const entry = await loadInventory();
       render(entry);
       options.onEstate(entry);
@@ -168,7 +169,7 @@ export async function mountEstateBar(root: HTMLElement, options: EstateBarOption
           on: {
             click: async () => {
               if (importing) return;
-              await forgetInventory();
+              if(!await forgetInventory()){status.textContent='The estate could not be deleted from browser storage. It is still retained; allow IndexedDB and retry.';return;}
               status.textContent = '';
               render(null);
               options.onEstate(null);
