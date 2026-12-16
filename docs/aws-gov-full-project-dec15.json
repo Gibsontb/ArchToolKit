@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "scope": "Bounded existing-source VMware MGN→EC2 GovCloud technical project, exact reviewed production sources; not platform/ATO/live deployment completion",
+  "scope": "Linux only: Bounded existing-source VMware MGN→EC2 GovCloud technical project, exact reviewed production sources; not platform/ATO/live deployment completion",
   "finalActualReports": {
     "report": ".work/tmp/gov-reports-final-rzgsZI/report.json",
     "zip": ".work/tmp/gov-reports-final-rzgsZI/gov-project.zip",
@@ -55,7 +55,14 @@
     "Gov Packer/new-image recipes absent because only existing replicated sources qualify; no golden-image/installer/bootstrap/pilot qualification",
     "Owner-declared boundary/source snapshot is descriptive, not authentication, authorization, ATO/APL, FIPS module validation or independent data classification",
     "Gov prices, OS/licensing/suitability and actual receiving/controller/log/backup acceptance remain separately evidenced owner decisions",
-    "No real deployment, replication, EC2 launch, cutover, remote state access, credential exchange or cloud mutation"
+    "No real deployment, replication, EC2 launch, cutover, remote state access, credential exchange or cloud mutation",
+    "Windows GovCloud migration executables remain withheld pending qualified transport/certificate configuration; retaining the plan and review reports is supported."
   ],
-  "liveDeployment": false
+  "liveDeployment": false,
+  "migrationGuestOsQualification": {
+    "qualifiedMigrationGuestScope": "Linux existing registered agent-based VM migration only. The actual combined GovCloud GUI fixture uses Ubuntu 22.04 guests.",
+    "windowsMigration": "Withheld for every Windows OS ID, including Windows clients, pending a reviewed certificate-validated guest transport/bootstrap path. Commercial Windows qualification is separate.",
+    "guardProof": "docs/aws-gov-windows-hold-dec15.json",
+    "noIndependentAuthorization": true
+  }
 }

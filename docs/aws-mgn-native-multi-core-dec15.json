@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "status": "PARTIAL_MGN_NATIVE_MULTI_ACCOUNT_AUTHORING_AND_CORE_RECONCILIATION",
+  "service": "aws-application-migration-service",
+  "actualProof": ".work/tmp/mgn-native-multi-ui-NfKEPl/report.json",
+  "build": {
+    "modules": 1157,
+    "assets": 16
+  },
+  "source": {
+    "src/cloud/aws-mgn-native.ts": "aac99f21a4e05e808fd9a8c677ebd9456dade23d48d0823ef6bef62c9b7d2b80",
+    "src/cloud/aws-mgn-native.test.ts": "0c0e484f57225534a2c1bd45b73eedc02b0becc6ee9298ae2637c7a8311318af"
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/mgn/latest/APIReference/API_CreateNetworkMigrationDefinition.html",
+    "https://docs.aws.amazon.com/mgn/latest/APIReference/API_SourceConfiguration.html",
+    "https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-network-multi-account-setup.html",
+    "https://docs.aws.amazon.com/mgn/latest/ug/network-migration-api-permissions.html"
+  ],
+  "implemented": {
+    "sourceConfigurationMax": 2,
+    "multiAccount": "Literal MULTI_ACCOUNT network definition authoring, with 2–100 unique reviewed participating account IDs (software bound), exact definition account and bucket owners, and a prerequisite decision reference. No Organizations, IAM, StackSet or network action is generated.",
+    "receipt": "NATIVE-SETUP.json preserves the exact participant list and decision reference. dependenciesVerified, independentlyVerified and authorizationGranted remain false.",
+    "gui": "One actual current native ZIP matches all source files. Five negative guards cover missing reference, only one account, three sources, API-only format and unknown bucket owner. Zero page errors or external requests.",
+    "validation": "The exact actual template passes cached cfn-lint 1.61 with network access blocked. The three previous single-account template and receipt bodies remain exact; their prior lint is explicitly reused. Only the guide changed.",
+    "tests": "Six focused native tests and a strict production-only TypeScript check pass."
+  },
+  "coreEvidence": [
+    {
+      "file": "docs/aws-large-vm-workflow-dec15.json",
+      "scope": "Actual originalfull-estate16794VMinput preservesdefault15254sourceidentities; independent clean synthetic15254VM/377app Linux/nonRDM estate proves fullcode+explicitcomputepricing integration. Originalrealestate onlyreview mode,notexecutable-readiness."
+    },
+    {
+      "file": "docs/aws-mixed-os-core-dec15.json",
+      "scope": "Normalhome→twoVMRVT→39answerwizard→intake/design/waves→separateTCOmixedOSassignment→Reports exactoriginalassignment andreviewedcombinedcode/pricing ZIP. Linux+WindowsServer2022 commercial case,notallWindowsversions."
+    },
+    {
+      "file": "docs/aws-gov-mgn-workflow-dec15.json",
+      "scope": "Existingregisteredagent-basedLinuxsources→replicatedEC2 inone reviewedGovCloudaccount/region UNCLASSIFIED/CUI; partition/endpoints/TF/Ansible/report andcurrentboundprofile proof. NotGovbootstrap,Windowsnativecontroller,managedDB,nativeHSM orliveacceptance."
+    }
+  ],
+  "remaining": [
+    "Direct source bootstrap beyond commercialUS1/US2 nonlegacyx86-64 andowner-operatedvendorinstaller/Linuxshell/liveprerequisites remain unqualified.",
+    "RDM/shared-LUN/multiwriter/cluster/quorum require separate approved consistency/single-copy/target/recovery design; no source-shared replication implementation claimed.",
+    "NativeGov/China/otherregions,intrinsicexpressions/advancedlaunch/postactions/crossaccountSSM remain open beyond currentbounded forms.",
+    "CurrentAPIformats AWS_DISCOVERY_COLLECTOR/PRE_MAPPED_MODEL are absent from shipped nativeCFNenum; no metadataoverride or substitution. Need independentlyqualified currentregistry/APIimplementation.",
+    "MULTI_ACCOUNT authoreddefinition doesnot verify organizationmembership/trustedaccess/delegatedadmin/roles/S3KMS/sourceexports/targetmapping or executenetwork migration."
+  ],
+  "proposedRequirementsChange": "Retain all meaningful requirements. Replace outdated broad source-to-plan/wave-open rationale with finite actualcoreevidence, clarify directGovbootstrap versus qualifiedexistingGovLinux, and remove only multi-account DEFINITIONAUTHORING from the nativeunimplemented list. WholeMGN stays partial-open withblankvariantCoverage.",
+  "liveAwsCalls": 0,
+  "gates": {
+    "requirements": "Current primary documentation establishes at most two source configurations. The shipped native schema supports seven formats while the current API documents nine. Multi-account prerequisites were verified before implementation.",
+    "implementation": "The existing native wrapper now preserves MULTI_ACCOUNT instead of forcing SINGLE_ACCOUNT. Conditional participant and review inputs bind a non-authority receipt without adding unknown CloudFormation properties.",
+    "input-validation": "Six focused tests retain the original intrinsic guards and add participant uniqueness, definition and bucket-owner membership, maximum two sources, native/API format distinction, exact account types and bounded references.",
+    "code-export": "The actual build 1157 MULTI_ACCOUNT ZIP in NfKEPl matches all three current builder files. The three original native templates and NATIVE-SETUP receipts are byte-identical and explicitly reused.",
+    "provider-validation": "One actual downloaded template passes cached cfn-lint 1.61 with zero findings and sockets blocked. The three unchanged native templates retain their prior lint proof. No Terraform or AWS call is needed for this native authoring check.",
+    "browser-flow": "Normal service, engine and native-resource selection, conditional MULTI_ACCOUNT participant list and decision reference, Generate and download pass. Five negative guards and edit invalidation pass, with zero page errors or external requests.",
+    "procedures": "Primary links explain Organizations trusted access for MGN, RAM, Reachability Analyzer and StackSets; management/delegated-administrator registration; sharing roles; S3/KMS ownership; source formats and target mappings. Authoring a definition does not execute a network migration or reverse its effects. The account/region condition is not an identity or ATO check.",
+    "cost-inputs": "No price, TCO mutation or savings is inferred. Review actual S3, SSM, logs, KMS, EC2, network, transfer and operational costs separately.",
+    "data-boundary": "Synthetic data only. Owner references are declarations, not independent verification. No object contents, credentials or source hosts are read; no network deployment, enrollment, approval grant or live acceptance occurs."
+  }
+}

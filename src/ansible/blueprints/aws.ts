@@ -10,6 +10,7 @@
 
 import type { Blueprint, BlueprintGroup, BlueprintValues, TemplateValues } from '../../kit/blueprint.ts';
 import { str } from '../../kit/blueprint.ts';
+import{withSqsAnsible}from'../../cloud/aws-sqs-expert.ts';
 import { playbookFiles } from '../from-plays.ts';
 import { AWS_REGIONS, AZURE_LOCATIONS, GCP_REGIONS, GCP_ZONES, BOOL_OPTIONS } from './regions.ts';
 import { HOSTS_INPUT } from './common.ts';
@@ -779,5 +780,5 @@ const BLUEPRINTS: readonly Blueprint[] = [
 export const AWS_ANSIBLE: BlueprintGroup = {
   target: 'aws',
   label: 'Amazon Web Services (AWS)',
-  blueprints: BLUEPRINTS,
+  blueprints: BLUEPRINTS.map(b=>b.id==='sqs_queue'?withSqsAnsible(b,true):b),
 };

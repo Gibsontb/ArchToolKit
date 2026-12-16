@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "status": "FINITE_EXISTING_SOURCE_GOV_MGN_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
-  "scope": "Optional version-1 owner declaration for existing VM/agent-based MGN/replicated EC2 targets in one of the two GovCloud regions",
+  "scope": "Linux only: Optional version-1 owner declaration for existing VM/agent-based MGN/replicated EC2 targets in one of the two GovCloud regions",
   "model": "src/multicloud/plan/aws-migration-boundary.ts",
   "binding": "Synchronous SHA-256 of canonical current declaration, plan ID, requirements, source workload identities and settings, applications, dependency edges, actual target design, network/override, generation/backend and governance settings, deterministic wave inputs and RDM ledger. The review itself and savedAt are excluded. This is a descriptive content binding, not a signature or independently verified authority.",
   "serialization": "Portable supported plan import retains the declaration but clears its review. Local store reload retains review. Current export re-evaluates the binding.",
@@ -19,7 +19,8 @@
     "SECRET, IL6, unknown classifications, air-gapped and contradictory scopes remain withheld",
     "No database, additional resource/configuration component, new-service, non-VM, agentless or DR workflow qualification",
     "Gov pricing and standalone bootstrap remain separate backlog",
-    "Native HSM files remain separately withheld; no standard-KMS substitution"
+    "Native HSM files remain separately withheld; no standard-KMS substitution",
+    "Windows GovCloud migration executables remain withheld pending qualified transport/certificate configuration; retaining the plan and review reports is supported."
   ],
   "focusedTests": {
     "command": "node --test src/multicloud/plan/aws-migration-boundary.test.ts src/core/sha256.test.ts",
@@ -59,5 +60,11 @@
     "broaderGateClosed": false,
     "authorizationGranted": false,
     "liveAcceptanceVerified": false
+  },
+  "migrationGuestOsQualification": {
+    "qualifiedMigrationGuestScope": "Linux existing registered agent-based VM migration only. The actual combined GovCloud GUI fixture uses Ubuntu 22.04 guests.",
+    "windowsMigration": "Withheld for every Windows OS ID, including Windows clients, pending a reviewed certificate-validated guest transport/bootstrap path. Commercial Windows qualification is separate.",
+    "guardProof": "docs/aws-gov-windows-hold-dec15.json",
+    "noIndependentAuthorization": true
   }
 }

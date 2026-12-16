@@ -3,13 +3,13 @@
   "softwareComplete": false,
   "policy": "Finish the fixed scope. Reconcile missing requirements before expanding a reviewed workflow. Reuse relevant unchanged evidence, never relabel a reused validation result as a new run. No optional expansion or live deployment.",
   "counts": {
-    "openServices": 534,
-    "unresolvedEntries": 140,
+    "openServices": 523,
+    "unresolvedEntries": 131,
     "canonicalDependencies": 16,
     "uncoveredAliasInterfaces": 7,
     "closedCanonicalAliasReconciliations": 0,
     "requirementsReviews": 52,
-    "coverageReconciliations": 35
+    "coverageReconciliations": 33
   },
   "integration": [
     {
@@ -45,6 +45,21 @@
           "summary": "Actual supported input preserves distinct scoped same-name source identities, rejects ambiguous secondary join before replacing prior inventory, reconciles each reported scoped LUN once and records current reviewed dispositions in separate project attachments. Explicit rehost cannot bypass positive RDM execution blockers.",
           "broaderGateClosed": false,
           "capacitySuitabilityProven": false
+        },
+        "largeVmWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_LARGE_VM_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-large-vm-workflow-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false
+        },
+        "mixedOsCore": {
+          "date": "2026-12-15",
+          "state": "FINITE_COMMERCIAL_MIXED_OS_CORE_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-mixed-os-core-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false,
+          "scope": "Supported two-VM Ubuntu/Windows Server 2022 normal-entry wizard, Foundation, Waves, reviewed separate OS/license synthetic compute quotes and exact original assignment bytes in actual combined Reports code download. Not actual billing, complete TCO, live host acceptance or GovCloud Windows transport qualification."
         }
       }
     },
@@ -117,6 +132,21 @@
           "summary": "Normal supported RVTools/plan-file and TCO controls qualify explicit dated two-wave compute, source budget remainders, cost coverage, capital/migration decisions, exact USD arithmetic, selected currency CSV, reload and current-plan export blocking. Inventory and flat profile unchanged. No forced savings or automatic extra RDM charge.",
           "broaderGateClosed": false,
           "actualBillingVerified": false
+        },
+        "largeVmWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_LARGE_VM_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-large-vm-workflow-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false
+        },
+        "mixedOsCore": {
+          "date": "2026-12-15",
+          "state": "FINITE_COMMERCIAL_MIXED_OS_CORE_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-mixed-os-core-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false,
+          "scope": "Supported two-VM Ubuntu/Windows Server 2022 normal-entry wizard, Foundation, Waves, reviewed separate OS/license synthetic compute quotes and exact original assignment bytes in actual combined Reports code download. Not actual billing, complete TCO, live host acceptance or GovCloud Windows transport qualification."
         }
       }
     },
@@ -3168,43 +3198,6 @@
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
       "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "amazon-eventbridge",
-      "name": "Amazon EventBridge",
-      "domain": "other-catalog-services",
-      "work": "reconcile-recorded-variant-coverage",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_eventbridge",
-          "res_aws_cloudwatch_event_api_destination",
-          "res_aws_cloudwatch_event_archive",
-          "res_aws_cloudwatch_event_bus",
-          "res_aws_cloudwatch_event_bus_policy",
-          "res_aws_cloudwatch_event_connection",
-          "res_aws_cloudwatch_event_endpoint",
-          "res_aws_cloudwatch_event_permission",
-          "res_aws_cloudwatch_event_rule",
-          "res_aws_cloudwatch_event_target"
-        ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "reconcile-current-coverage-contract",
-      "progress": null,
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "classic-lambda-rule-bus-state-delivery-dlq-one-mib",
-          "missingEvidence": []
-        }
-      ]
     },
     {
       "id": "amazon-eventbridgev2",
@@ -8431,27 +8424,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "aws-billing-and-cost-management-recommended-actions",
-      "name": "AWS Billing and Cost Management Recommended Actions",
-      "domain": "cost-governance",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "aws-billing-conductor",
       "name": "AWS Billing Conductor",
       "domain": "cost-governance",
@@ -9334,27 +9306,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "aws-data-transfer-terminal",
-      "name": "AWS Data Transfer Terminal",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "aws-database-migration-service",
       "name": "AWS Database Migration Service",
       "domain": "migration-operations",
@@ -10094,27 +10045,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "aws-enterprise-on-ramp",
-      "name": "AWS Enterprise On Ramp",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "aws-entity-resolution",
       "name": "AWS Entity Resolution",
       "domain": "other-catalog-services",
@@ -10233,27 +10163,6 @@
         "native": [
           "AWS::PricingPlanManager::Subscription"
         ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-free-tier",
-      "name": "AWS Free Tier",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
         "runtime": null,
         "featureRoutes": []
       },
@@ -10731,27 +10640,6 @@
     {
       "id": "aws-import-export-snowball",
       "name": "AWS Import/Export Snowball",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-incident-detection-and-response",
-      "name": "AWS Incident Detection and Response",
       "domain": "other-catalog-services",
       "work": "resolve-applicability-and-implementation",
       "dependsOn": [],
@@ -11646,27 +11534,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "aws-managed-services",
-      "name": "AWS Managed Services",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "aws-marketplace",
       "name": "AWS Marketplace",
       "domain": "other-catalog-services",
@@ -12368,27 +12235,6 @@
           "res_aws_acmpca_permission",
           "res_aws_acmpca_policy"
         ],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-professional-services",
-      "name": "AWS Professional Services",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
         "ansible": [],
         "native": [],
         "runtime": null,
@@ -13739,27 +13585,6 @@
       "evidenceAlreadyRecorded": []
     },
     {
-      "id": "aws-training-and-certification",
-      "name": "AWS Training and Certification",
-      "domain": "other-catalog-services",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
       "id": "aws-transfer-family",
       "name": "AWS Transfer Family",
       "domain": "other-catalog-services",
@@ -13869,27 +13694,6 @@
       "id": "aws-trusted-advisor",
       "name": "AWS Trusted Advisor",
       "domain": "cost-governance",
-      "work": "resolve-applicability-and-implementation",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [],
-        "ansible": [],
-        "native": [],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "disposition-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
-      "progress": null,
-      "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-unified-operations",
-      "name": "AWS Unified Operations",
-      "domain": "other-catalog-services",
       "work": "resolve-applicability-and-implementation",
       "dependsOn": [],
       "existing": {
@@ -14125,41 +13929,6 @@
       "requirementsStatus": "requirements-must-be-reconciled-before-more-variants",
       "progress": null,
       "evidenceAlreadyRecorded": []
-    },
-    {
-      "id": "aws-wafv2",
-      "name": "AWS WAFV2",
-      "domain": "identity-security",
-      "work": "reconcile-recorded-variant-coverage",
-      "dependsOn": [],
-      "existing": {
-        "terraform": [
-          "aws_service_wafv2"
-        ],
-        "ansible": [],
-        "native": [
-          "AWS::WAFv2::IPSet",
-          "AWS::WAFv2::LoggingConfiguration",
-          "AWS::WAFv2::RegexPatternSet",
-          "AWS::WAFv2::RuleGroup",
-          "AWS::WAFv2::WebACL",
-          "AWS::WAFv2::WebACLAssociation"
-        ],
-        "runtime": null,
-        "featureRoutes": []
-      },
-      "acceptance": [
-        "variant-coverage-review"
-      ],
-      "requirements": [],
-      "requirementsStatus": "reconcile-current-coverage-contract",
-      "progress": null,
-      "evidenceAlreadyRecorded": [
-        {
-          "id": "managed-baseline-count-enforce-ipv4-ipv6-regional-global",
-          "missingEvidence": []
-        }
-      ]
     },
     {
       "id": "aws-wavelength",
@@ -17896,6 +17665,7 @@
     "amazon-elastic-block-store",
     "amazon-elastic-inference",
     "amazon-elastic-transcoder",
+    "amazon-eventbridge",
     "amazon-eventbridge-pipes",
     "amazon-eventbridge-scheduler",
     "amazon-evs-license-included-fees",
@@ -17936,6 +17706,7 @@
     "aws-app-mesh",
     "aws-app2container",
     "aws-arc-zonal-shift",
+    "aws-billing-and-cost-management-recommended-actions",
     "aws-business-support",
     "aws-cloud-development-kit-aws-cdk",
     "aws-cloud-digital-interface-sdk",
@@ -17950,25 +17721,31 @@
     "aws-countdown",
     "aws-crypto-tools",
     "aws-data-transfer",
+    "aws-data-transfer-terminal",
     "aws-deep-learning-amis",
     "aws-deep-learning-containers",
     "aws-directory-service-data",
     "aws-elemental-mediastore",
     "aws-elemental-mediastore-data-plane",
+    "aws-enterprise-on-ramp",
     "aws-fargate",
+    "aws-free-tier",
     "aws-govcloud-us",
     "aws-identity-and-access-management-access-analyzer",
+    "aws-incident-detection-and-response",
     "aws-infrastructure-composer",
     "aws-iot-1-click",
     "aws-iot-analytics",
     "aws-iot-events",
     "aws-iot-things-graph",
+    "aws-managed-services",
     "aws-management-console",
     "aws-mobile-sdk-for-unity",
     "aws-opsworks",
     "aws-panorama",
     "aws-price-list-service",
     "aws-private-5g",
+    "aws-professional-services",
     "aws-proton",
     "aws-resource-groups",
     "aws-robomaker",
@@ -17996,6 +17773,9 @@
     "aws-toolkit-for-microsoft-azure-devops",
     "aws-toolkit-for-visual-studio-code",
     "aws-tools-for-powershell",
+    "aws-training-and-certification",
+    "aws-unified-operations",
+    "aws-wafv2",
     "cloudwatch-evidently",
     "contact-lens-for-amazon-connect",
     "cost-optimization-hub",

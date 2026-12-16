@@ -12,7 +12,7 @@
   "broaderGateClosed": false,
   "authorizationGranted": false,
   "liveAcceptanceVerified": false,
-  "scope": "Existing registered agent-based VM sources to replicated EC2 in one reviewed GovCloud account/region, UNCLASSIFIED/CUI owner declarations; unchanged reviewed production sources only.",
+  "scope": "Linux only: Existing registered agent-based VM sources to replicated EC2 in one reviewed GovCloud account/region, UNCLASSIFIED/CUI owner declarations; unchanged reviewed production sources only.",
   "verification": {
     "focusedGovTests": 16,
     "actualGuiProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\gov-reports-final-rzgsZI\\gov-project.zip",
@@ -79,7 +79,14 @@
     "No deployment, agent installation, replication, launch, cutover, remote-state access or live OIDC exchange.",
     "No Gov pricing completeness, new services, database/container/agentless migration, standalone Gov bootstrap/pilot, native HSM or nonproduction copies.",
     "Actual GUI qualification uses supported inventory/plan file imports and current Constraints review; this does not qualify a new full Gov wizard journey.",
-    "Broad AWS service coverage and four broader integration gates remain open."
+    "Broad AWS service coverage and four broader integration gates remain open.",
+    "Windows GovCloud migration executables remain withheld pending qualified transport/certificate configuration; retaining the plan and review reports is supported."
   ],
-  "recordScriptExecutedOnce": true
+  "recordScriptExecutedOnce": true,
+  "migrationGuestOsQualification": {
+    "qualifiedMigrationGuestScope": "Linux existing registered agent-based VM migration only. The actual combined GovCloud GUI fixture uses Ubuntu 22.04 guests.",
+    "windowsMigration": "Withheld for every Windows OS ID, including Windows clients, pending a reviewed certificate-validated guest transport/bootstrap path. Commercial Windows qualification is separate.",
+    "guardProof": "docs/aws-gov-windows-hold-dec15.json",
+    "noIndependentAuthorization": true
+  }
 }

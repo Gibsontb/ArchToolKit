@@ -28,6 +28,7 @@
 
 import type { Blueprint, BlueprintGroup, BlueprintInput, BlueprintValues, SelectOption } from '../kit/blueprint.ts';
 import{withAccessAnalyzerPolicy}from'../cloud/aws-access-analyzer-expert.ts';
+import{withSqsAnsible}from'../cloud/aws-sqs-expert.ts';
 import { error, info, type Finding } from '../core/findings.ts';
 import { renderYaml, type YamlValue } from './yaml.ts';
 import { ANSIBLE_SCHEMA_INDEX } from './module-schema-index.ts';
@@ -994,7 +995,7 @@ export function moduleBlueprint(fqcn: string): Blueprint {
   };
   // Added, not spread in: a spread would read the getters once, while empty.
   Object.defineProperty(blueprint, 'load', { enumerable: true, value: () => loadModule(fqcn) });
-  return fqcn==='community.aws.accessanalyzer_validate_policy_info'?withAccessAnalyzerPolicy(blueprint as Blueprint):blueprint as Blueprint;
+  return fqcn==='community.aws.accessanalyzer_validate_policy_info'?withAccessAnalyzerPolicy(blueprint as Blueprint):fqcn==='community.aws.sqs_queue'?withSqsAnsible(blueprint as Blueprint):blueprint as Blueprint;
 }
 
 /** Every module of every collection, grouped into the platforms they belong to. */

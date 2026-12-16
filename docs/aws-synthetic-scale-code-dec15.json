@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "status": "finite-local-scale-code-workflow-qualified",
+  "scope": "Clean SYNTHETIC 15,254-VM,377-application commercial AWS local software workflow; separate from original customer estate",
+  "syntheticFixture": ".work/tmp/aws-synthetic-scale-code-pQUY6j/synthetic-rvtools.xlsx",
+  "normalJourney": ".work/tmp/aws-synthetic-scale-code-pQUY6j/stages.json",
+  "normalJourneyPlan": ".work/tmp/aws-synthetic-scale-code-pQUY6j/final-reloaded-plan.json",
+  "normalFlow": [
+    "Actual homepage and supported RVTools file input",
+    "Four-page wizard39answers, actual scope review and Continue",
+    "Saved/reloaded15254VMs and377apps; selectedappanswers preserved",
+    "Normal application workspace sharedFoundation /16VPC andtwo/18appsubnets throughactualcontrols",
+    "Normal Waves UI sum15254 and actual Reports project export"
+  ],
+  "historicalFailure": {
+    "cause": "Ansible YAML sources inventory spread an unbounded rendered line array as function arguments, exceeding JavaScript call-stack argument limit",
+    "zip": ".work/tmp/aws-synthetic-scale-code-pQUY6j/project.zip",
+    "stack": ".work/tmp/aws-synthetic-scale-code-pQUY6j/ansible-failure-stack.json",
+    "proof": ".work/tmp/aws-synthetic-scale-code-pQUY6j/failure.json"
+  },
+  "fix": {
+    "baseline": "src/testing/yaml-render-before-fixture.json",
+    "source": "src/ansible/yaml.ts",
+    "tests": [
+      "src/ansible/yaml-scale.test.ts",
+      "src/ansible/yaml.test.ts"
+    ],
+    "change": "All five unbounded rendered-line push spreads use ordered append loops; formatting and quoting unchanged",
+    "passed": 27,
+    "coverage": "Pre-change complex bytes identical;15254-host/>150000-line render and parsed complete UID/start/end counts"
+  },
+  "final": {
+    "mgnLaunchConfigurations": 30508,
+    "build": 1147,
+    "proof": ".work/tmp/aws-synthetic-scale-report-KLxopP/report.json",
+    "sampleBrowserHeapBytes": 1057685223,
+    "generationErrors": 0,
+    "sha256": "5ab393e13e0fb11bfd1732a05eb4ac878e7fbeec1e1952661238a0b237cb2d89",
+    "manifestUniqueSourceUids": 15254,
+    "terraformBytesIdenticalToPrior": true,
+    "files": 47277,
+    "uniqueResourceKeys": 15254,
+    "allLaunchFilesMatchManifestResources": true,
+    "computeWaveTagsMatchManifest": true,
+    "bytes": 296895425,
+    "keyedComputeEntries": 15254,
+    "externalRequests": 0,
+    "ansibleSourceHosts": 15254,
+    "sourceUidAndWaveMembershipMatchManifest": true,
+    "scope": "Bounded actual Reports regeneration via supported prioractualsavedPlan file input after narrowYAMLfix; no wizard replay or application-state seeding",
+    "project": ".work/tmp/aws-synthetic-scale-report-KLxopP/project.zip",
+    "ansibleTargetGroups": 15254,
+    "sampleNodeRssBytes": 1354739712,
+    "reportDownloadMs": 37503,
+    "pageErrors": 0
+  },
+  "provider": {
+    "registryDownloads": false,
+    "proof": ".work/tmp/aws-synthetic-scale-report-KLxopP/provider-validation/report.json",
+    "roots": [
+      "apps/aws/prod",
+      "terraform/aws"
+    ],
+    "valid": true,
+    "planOrApply": false,
+    "diagnostics": 0,
+    "cachedOffline": true,
+    "version": "hashicorp/aws6.74.0"
+  },
+  "limits": [
+    "Original customer estate remains a separate review-only plan with9unassigned VMs,51replication blockers and undeclaredFoundation; none were resolved or sampled to build this synthetic test",
+    "No pricing quote, savings, actual classification, owner authorization, ATO or production approval claimed",
+    "No live AWS operations, deployment, source copying, MGN activation or cutover",
+    "Ansible inventory parsed locally; no Ansible playbook execution or broad CLI qualification",
+    "No377app-slice/provider matrix; onlytwo actual sharedmainroots validated",
+    "No whole AWS/platform or unbounded estate scale completion claim"
+  ],
+  "drivers": [
+    "tools/check-aws-synthetic-scale-code.mjs",
+    "tools/check-aws-synthetic-scale-report.mjs",
+    "tools/check-aws-scale-project-provider.mjs"
+  ]
+}

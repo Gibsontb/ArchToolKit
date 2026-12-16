@@ -154,7 +154,11 @@ export function stripSecrets(value      , path                      = [])       
       // A closed wizard policy choice is not credential material. Keep this
       // exception at its exact plan path and values; other secret fields strip.
       const wizardSecretModel=path.length===4&&path[0]==='appPlans'&&typeof path[1]==='number'&&path[2]==='design'&&path[3]==='answers'&&k==='secretsModel'&&typeof v==='string'&&['basic','secrets-manager','hsm-backed'].includes(v);
-      if (isSecretPath([...path, k]) && typeof v === 'string'&&!wizardSecretModel) continue;
+      // Raw private-key variable names and rotation counters contain no key
+      // material. Preserve only these exact closed forms, never PEM or values.
+      const privateKeyReference=['r.private_key','r.private_key_wo'].includes(k)&&typeof v==='string'&&/^var\.[A-Za-z_][\w-]*$/.test(v);
+      const privateKeyVersion=k==='r.private_key_wo_version'&&typeof v==='string'&&/^(?:0|[1-9]\d{0,14})$/.test(v);
+      if (isSecretPath([...path, k]) && typeof v === 'string'&&!wizardSecretModel&&!privateKeyReference&&!privateKeyVersion) continue;
       out[k] = stripSecrets(v, [...path, k]);
     }
     return out;

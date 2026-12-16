@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-15",
+  "status": "finite-local-mixed-os-workflow-qualified",
+  "scope": "Synthetic Ubuntu and Windows Server 2022 VMware-to-commercial-AWS normal user journey with explicit mixed-OS compute pricing.",
+  "proof": ".work/tmp/aws-mixed-os-journey-8YagH0/report.json",
+  "assertions": ".work/tmp/aws-mixed-os-journey-8YagH0/mixed-os-assertions.json",
+  "driver": "tools/check-aws-mixed-os-journey.mjs",
+  "project": {
+    "file": ".work/tmp/aws-mixed-os-journey-8YagH0/project.zip",
+    "sha256": "1c78b44619bbf804d2f70839810c16aebad574dcb66750283494ec0610db71e2",
+    "bytes": 993959
+  },
+  "normalFlow": [
+    "Actual homepage and supported two-VM RVTools file input; the VMs have the same display name and distinct vCenter-scoped UUIDs.",
+    "Normal four-page wizard with 39 answers, reviewed Continue, save and reload.",
+    "Existing application workspace Foundation controls, Waves and Reports.",
+    "Normal standalone TCO: separate synthetic Linux and Windows Server license-included quote files; explicit per-UID target OS, quote, 730 hours and owner review.",
+    "Actual assignment download, exact original bytes attached in Reports, independent current-design reconciliation and reviewed combined code/pricing ZIP."
+  ],
+  "pricing": {
+    "instances": 2,
+    "uniqueSourceUids": 2,
+    "groups": 2,
+    "instancesPerGroup": 1,
+    "region": "us-west-2",
+    "instanceType": "m7i.large",
+    "vcpu": 2,
+    "ramGiB": 8,
+    "hours": "730",
+    "linuxHourlyUsd": "0.1234500",
+    "windowsLicenseIncludedHourlyUsd": "0.25",
+    "linuxMonthlyUsd": "90.1185000",
+    "windowsMonthlyUsd": "182.50",
+    "totalMonthlyUsd": "272.6185000",
+    "exactBigIntSum": true,
+    "pricingFiles": 4,
+    "originalAssignmentBytesPreserved": true,
+    "reportedGuestOsNotUsedAsAutomaticBillingOs": true,
+    "actualBillingOrLicenseEligibilityProven": false
+  },
+  "code": {
+    "manifestOs": [
+      "ubuntu-22.04",
+      "win-2022"
+    ],
+    "keyedComputeEntries": 2,
+    "uniqueManifestSources": 2,
+    "linuxSource": "SSH default, key-only and sudo configuration",
+    "windowsSource": "WinRM HTTPS on port 5986 with vault user/password references; source certificate validation is not disabled",
+    "credentialAudit": ".work/tmp/aws-mixed-os-journey-8YagH0/credential-reference-audit.json",
+    "credentialReferencePaths": 4,
+    "vaultExampleEntries": 22,
+    "allVaultExampleValuesEmpty": true,
+    "actualCredentialsEntered": false,
+    "generationErrors": 0,
+    "warningsRetained": 7,
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "noInferredDatabases": true,
+    "allSourcesUefiNonRdm": true
+  },
+  "provider": {
+    "proof": ".work/tmp/aws-mixed-os-journey-8YagH0/provider-validation/report.json",
+    "version": "hashicorp/aws 6.74.0",
+    "roots": [
+      "apps/aws/prod",
+      "terraform/aws"
+    ],
+    "valid": true,
+    "diagnostics": 0,
+    "cachedOffline": true,
+    "planOrApply": false
+  },
+  "componentReuse": {
+    "proof": ".work/tmp/aws-mixed-os-journey-8YagH0/windows-component-reuse.json",
+    "windowsPriorGui": ".work/tmp/mgn-bootstrap-browser-n8EJXw/report.json",
+    "windowsPriorSdk": ".work/tmp/mgn-bootstrap-sdk-1cbk9R/report.json",
+    "currentWindowsInstallerConfigProgramRequirementsGuideAllByteIdentical": true,
+    "installerSha256": "8aabe49d7e15059bba6b837a4624e08278a7846e4270eb421278b2fc2781fd50",
+    "configSha256": "52531e336b6f8ebe762166ff869d1b3b65593dbcc6f97bfb558f328c6449250b",
+    "actualBindingRuntimeSha256": "41382231b3410fd3ad87e9a3ae39d96f73091ffe12f952d249a85128339e8700",
+    "currentRuntimeReceipt": "docs/aws-gov-mgn-technical-dec15.json",
+    "oldWholeControllerShellByteIdentityClaim": false,
+    "newBootstrapOrSdkMatrixRuns": 0
+  },
+  "limits": [
+    "Synthetic rates and explicit planning declarations only; no actual customer license eligibility, billing, savings or full TCO was established.",
+    "No customer workbook, original unassigned-VM mapping, installation, source connection, Ansible playbook execution, replication, AWS action or cutover.",
+    "Target bootstrap self-signed WinRM certificate handling remains a documented warning; the source WinRM configuration retains validation.",
+    "Existing Windows bootstrap/model evidence is reused only for byte-identical components. Current runtime and commercial seam evidence are distinguished from the older whole controller.",
+    "No whole AWS or platform completion claim."
+  ],
+  "applicationStateWritesInjected": false,
+  "productionSourceChanges": "None"
+}

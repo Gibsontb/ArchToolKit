@@ -2756,7 +2756,7 @@
         "disposition": "workflow",
         "variantCoverage": "",
         "reviewedWiring": "ed6e9027221a7b499e31681a48923e449b315b04f5457e76bcdea3951e78fc54",
-        "rationale": "Existing one-source pilot/cutover/target/decision workflow and separate guarded Windows/Linux VMware enrollment/private-replication bootstrap are locally qualified within their explicit scopes. Full service, source-to-plan/wave integration, other offered native forms and operational/government/shared-storage acceptance remain open.",
+        "rationale": "Three existing guided workflows and bounded native setup remain locally qualified in their stated scopes. Actual source-to-plan, waves, Reports and code/pricing delivery now have retained large-estate, mixed-OS commercial and reviewed existing-source GovCloud Linux evidence. Multi-account native definition authoring is implemented with explicit prerequisites, not organization setup or network execution. Direct bootstrap expansion, live installer/source validation, shared RDM/cluster consistency and advanced native variants remain OPEN.",
         "variants": [
           {
             "id": "existing-agent-based-private-single-source-pilot-cutover-and-explicit-decision",
@@ -2799,20 +2799,35 @@
               "cost-inputs": "No pricing, VM count/TCO mutation, target sizing, cost savings, license entitlement or database compute duplication. Pending wave sources are explicitly unbound; no complete migration readiness or fullwave acceptance inferred. Source storage/sharedRDM and TCO/ratecard remain separate modules.",
               "data-boundary": "Only synthetic local files/inventory/browser data used. No cloud calls, installer, tagging, enrollment, replication, test/cutover, default mutation or execution action occurred. Config/handoff originals contain approved metadata, not generated credentials. Imported handoffs are unsigned recorded owner-run evidence. Current local mapping does not prove current cloud identity, network/key access, replication health, application readiness, FIPS/APL/ATO or civilian/DoD/State transfer authorization. Known shared/RDM sources are blocked."
             }
+          },
+          {
+            "id": "native-multi-account-network-definition-authoring-and-core-reconciliation",
+            "qualification": "Finite local authoring and core integration evidence only; full MGN remains open.",
+            "evidence": {
+              "requirements": "Current primary documentation establishes at most two source configurations. The shipped native schema supports seven formats while the current API documents nine. Multi-account prerequisites were verified before implementation.",
+              "implementation": "The existing native wrapper now preserves MULTI_ACCOUNT instead of forcing SINGLE_ACCOUNT. Conditional participant and review inputs bind a non-authority receipt without adding unknown CloudFormation properties.",
+              "input-validation": "Six focused tests retain the original intrinsic guards and add participant uniqueness, definition and bucket-owner membership, maximum two sources, native/API format distinction, exact account types and bounded references.",
+              "code-export": "The actual build 1157 MULTI_ACCOUNT ZIP in NfKEPl matches all three current builder files. The three original native templates and NATIVE-SETUP receipts are byte-identical and explicitly reused.",
+              "provider-validation": "One actual downloaded template passes cached cfn-lint 1.61 with zero findings and sockets blocked. The three unchanged native templates retain their prior lint proof. No Terraform or AWS call is needed for this native authoring check.",
+              "browser-flow": "Normal service, engine and native-resource selection, conditional MULTI_ACCOUNT participant list and decision reference, Generate and download pass. Five negative guards and edit invalidation pass, with zero page errors or external requests.",
+              "procedures": "Primary links explain Organizations trusted access for MGN, RAM, Reachability Analyzer and StackSets; management/delegated-administrator registration; sharing roles; S3/KMS ownership; source formats and target mappings. Authoring a definition does not execute a network migration or reverse its effects. The account/region condition is not an identity or ATO check.",
+              "cost-inputs": "No price, TCO mutation or savings is inferred. Review actual S3, SSM, logs, KMS, EC2, network, transfer and operational costs separately.",
+              "data-boundary": "Synthetic data only. Owner references are declarations, not independent verification. No object contents, credentials or source hosts are read; no network deployment, enrollment, approval grant or live acceptance occurs."
+            }
           }
         ],
         "remainingWork": [
-          "Resolve applicable government/partition/region and source OS/boot/storage requirements outside the bootstrap commercial US1/US2 nonlegacy x86-64 scope before enabling those targets; retain existing qualified pilot/cutover scope evidence.",
+          "Qualify direct source bootstrap beyond commercial US1/US2 nonlegacy x86-64, including other government/partition/region and OS/boot/storage variants. Separately reviewed existing registered Linux MGN sources to replicated EC2 in GovCloud are locally qualified per docs/aws-gov-mgn-workflow-dec15.json; this does not qualify GovCloud enrollment/bootstrap, all guest OS versions or live acceptance.",
           "Obtain separately approved operational validation of actual vendor installer credential/disk behavior, Linux shell execution and source/network/key readiness. Local AST/model proofs do not establish live installation or production authorization; perform no live action without separate owner authorization.",
           "Resolve RDM/shared-LUN/multiwriter/cluster/quorum source consistency, single-copy ownership, target design and recovery before migration of those workloads; direct bootstrap intentionally blocks them.",
-          "Qualify native MGN variants beyond the bounded commercial US1/US2 single-account literal Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition setup, including multi-account, other partitions/regions and advanced launch/post-action/source-format variants; existing bounded setup does not qualify them."
+          "Qualify remaining native MGN partitions/regions, intrinsic expressions, advanced launch/post-action and cross-account SSM variants. MULTI_ACCOUNT network-definition authoring is locally qualified only with explicit participating-account and prerequisite review records; Organizations/IAM/StackSet/network execution is not implemented. Current API formats AWS_DISCOVERY_COLLECTOR/PRE_MAPPED_MODEL require a separately qualified native registry or API workflow; the shipped CloudFormation schema does not expose them."
         ],
         "completedWork": [
           "Include the current validated MGN binding batch, pending coverage and exact bootstrap/pilot/cutover code references in the complete project/report/evidence-pack flow; Execute exports alone are not full plan delivery.",
           "Wire the recorded sourceUid/SMBIOS/userID/MGN ARN binding into actual execution-kit runtime source resolution with current source/account/region/BIOS checks before mutation. The new Execute linkage pack does not yet replace legacy tag-only lookup.",
           "Reconcile and qualify currently exposed MGN native Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition forms separately; one-source SDK/bootstrap proof does not qualify their setup branches."
         ],
-        "updated": "2026-12-14"
+        "updated": "2026-12-15"
       },
       "amazon-ec2-auto-scaling": {
         "disposition": "workflow",
@@ -3137,7 +3152,41 @@
               "cost-inputs": "No queue/topic count to messages, bytes, requests, KMS, subscription/endpoint/consumer/network bill or guaranteed throughput/savings inference. Actual regional usage, attributes, retries and retention require design and rates; TCO inventory quantities unchanged.",
               "data-boundary": "Synthetic local exports, endpoint/role ARNs and mocked provider plans only. No actual AWS identities, queues/topics/subscriptions, emails/HTTPS/Lambda/Firehose contact, message publication/reading/deletion/redrive, policies/grants, payload data or live deployment. Full variantCoverage remains empty/open."
             }
+          },
+          {
+            "id": "supplemental-nine-sqs-authoring-contracts",
+            "builders": [
+              "res_aws_sqs_queue",
+              "res_aws_sqs_queue_policy",
+              "res_aws_sqs_queue_redrive_allow_policy",
+              "res_aws_sqs_queue_redrive_policy",
+              "sqs_queue",
+              "mod_community_aws_sqs_queue"
+            ],
+            "resources": [
+              "AWS::SQS::Queue",
+              "AWS::SQS::QueueInlinePolicy",
+              "AWS::SQS::QueuePolicy"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-sqs-expert-partial-dec15.json enumerates exact guided1/raw4/native3/Ansible2 offered IDs, but explicitly keeps previously recorded existing-DLQ/client/fairqueue/batch/redrive/trigger/migration requirements open. No service closure by narrowing the scope.",
+              "implementation": "New resource-specific SQS helper, raw/native/module/curated narrow wrappers and guides.1MiB/FIFO/DLQ/seconds/policy guards, exact AWS credential reference/saved-copy guard and explicit nestedYAML rejection. Fullmodule documented unsuffixedFIFO and empty-redrive removal retained; no queue/message API runner added.",
+              "input-validation": "Seven meaningful tests pass: actual9factories,1MiB/FIFO/high-throughput/DLQ matching/count/allow-list bounds, literal/reference/CFN/Jinja policy branches, credentials/noecho/profile conflict, JSON/date string preservation, destructive intent, curated standard vs fullFIFO/absent choices and documented module compatibility.",
+              "code-export": "Actual9baseline GUI1NjiRk, module-only refreshed guide k8BpUf and compatibilityQ3IMxQ; combinedqk6WGa10actualpackages cover9supplementalinterfaces. All current builder files source-exact; baseline9prehook artifacts exact except additive guide index; guided12complete files exact9RMEIR.",
+              "provider-validation": "Four exact actual raw ZIP roots cached AWS6.74 valid0diag; three actual native templates cfn-lint1.61 clean; two Ansibleinterfaces/threeactual YAML packages validate against official community.aws11.1 module data/PyYAML types/choices. No actual AnsibleCLI. Guided12O0oGIC validation retained by exact fullbuilder byte comparisons; no old matrix replay.",
+              "browser-flow": "Actual existing selectors/inputs/downloads, seconds control, size/DLQ/policy/destructive/credential guards, saved credential copy omission/editing unchanged, fullmodule absent generation and documented unsuffixedFIFO/clear-redrive positive delta. Other8current exports reused exactly; zero page/external errors, no API/message operation.",
+              "procedures": "Resource guides explain physical/FIFO/throughput, processing/visibility/idempotency, KMS/SSE, standard/FIFO DLQ age/retention, grants/authoritative policy conflicts, endpoint/TLS/debug/credential handling, delete/retention data loss and explicit manual canary/redrive/migration requirements. Documentation is not an implemented operational client or existing-target preflight.",
+              "cost-inputs": "Actual regional request/payload chunks, polling/retry/visibility, DLQ/redrive, FIFO groups, KMS/transfer and producer/consumer demand required. No queue-count-to-bill, guaranteed savings or automatic TCO changes.",
+              "data-boundary": "Local synthetic artifacts/offline validation only. No AWS identity/resource/policy/message mutation, send/receive/delete/purge/redrive, actual KMS/IAM/delivery/migration/ATO acceptance. Preserve civilian/DoD/State data/attribute/DLQ/key/log/controller/receiving/retention decisions separately; no crypto/APL/authorization inferred."
+            }
           }
+        ],
+        "remainingWork": [
+          "Implement guided existing-DLQ selection with owner-bound regional/account/type/retention/encryption preflight, preserving current new/none modes.",
+          "Implement or explicitly reconcile the previously recorded policy/trigger integration workflow beyond resource-policy authoring; referenced producer/consumer permissions and delivery have not been verified.",
+          "Implement previously recorded producer/consumer clients, fair-queue and batching/partial-failure handling workflows.",
+          "Implement previously recorded bounded message redrive operational workflow with reviewed destination, velocity, permissions/encryption, duplicates and recovery.",
+          "Implement previously recorded SQS message migration/drain/cutover/rollback workflow; no message transfer is performed by current resource exports."
         ]
       },
       "amazon-simple-notification-service": {
@@ -3472,9 +3521,9 @@
       },
       "aws-wafv2": {
         "disposition": "workflow",
-        "variantCoverage": "",
+        "variantCoverage": "December15 finite complete current offered authoring contract per docs/aws-waf-native-expert-dec15.json: retained guided workflow plus six native forms, source-bound existing-header context/portable conflict guard and resource-specific privacy/effects procedures. Six actual ZIP templates/lint and27exactguided evidence reuses. No arbitrary-rule semantics, actual security effectiveness, live resource/migration or government authorization completion claim.",
         "reviewedWiring": "4b86214381ab5513693c3bcf94e48391b7d3d50e4f0f9fc578a069f7110ed14b",
-        "rationale": "Managed baseline/IP allowlist/ALB association subset locally qualified. Custom/rate/bot-fraud/logging/otherresource/versioning/operations/migration/live variants remain open.",
+        "rationale": "Current guided and native WAFv2 authoring surfaces locally qualified within their actual regional/global API boundaries. CloudFront association uses Distribution.WebACLId, never the regional association API. Privacy/control references and static template checks do not establish actual production protection or authorization.",
         "variants": [
           {
             "id": "managed-baseline-count-enforce-ipv4-ipv6-regional-global",
@@ -3488,6 +3537,28 @@
               "procedures": "Guidecoverscapacity/availability/paidfeatures/actualassociation/state/permissions,sourceIP/proxy/oversizehandling,counttoenforcementtesting/rollback,sensitivesampling/logs andcivilian/DoD/Stateclassification/authorization. Actualmanagedgroupversion/rules/traffic/effectiveness notverifiedbygenerator.",
               "cost-inputs": "ACL/rules/requests/capacity/bodyinspection/paidfeatures/logging requireactualrates;countmodenocostwaiver. SeparateTCOunchanged.",
               "data-boundary": "SyntheticGUI/provider/mockchecks only;noAWSidentities/ACL/ALB/requests/samples/logs queriedormutated,noliveassociations/deployment. Fullvariantsopen."
+            }
+          },
+          {
+            "id": "expert-six-native-resource-and-region-context-contract",
+            "resources": [
+              "AWS::WAFv2::IPSet",
+              "AWS::WAFv2::LoggingConfiguration",
+              "AWS::WAFv2::RegexPatternSet",
+              "AWS::WAFv2::RuleGroup",
+              "AWS::WAFv2::WebACL",
+              "AWS::WAFv2::WebACLAssociation"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-waf-native-expert-dec15.json asserts guided1/native6 current surface and original Scope/IP-family enums. Source region comes from existing header/portable context; no second region field, new catalog entry or unsupported native CloudFront association path.",
+              "implementation": "New aws-waf-native-expert.ts resource procedures/intent/privacy guards; six native types opt into only the allowlisted aws_region settings context. Shared loader/save/placement preserve typed context; header binding withholds files before generation on conflict and preserves lazy schema getters. Other blueprints opt out unchanged.",
+              "input-validation": "Seven focused tests cover CIDR family/no0, scope/region/missing context, native logging cardinality/redaction, sampling/privacy separation, seven regional target families, literal region/account/partition contradictions, default-action/duplicate JSON and typed/scalar/lazy context behavior. Original scope enums intact; new Association helper only applicableREGIONAL.",
+              "code-export": "Six exact actual current native ZIPs hVzfQn plus Association helper-only delta46Vz7u, with complete template/procedure/context source-byte matches. Corrected Association control changes no artifact bytes.27guided5L8DZy packages match every current file in PBEDgs; shared IMPLEMENTATION index-only delta explicit.",
+              "provider-validation": "All six exact actual templates pass cached cfn-lint1.61 with zero findings at their selected regions and sockets/DNS blocked. One helper-control-only ZIP explicitly reuses identical prior template lint, not a new run.27unchanged guided complete-module validations UtUox4 retained; no old provider/GUI matrix repeat or live API call.",
+              "browser-flow": "Actual six form selections/guards/downloads, REGIONAL/CLOUDFRONT header behavior, wrong-global-region refusal without rewrite, privacy checks and actual Save→different-header Load conflict all pass. Source and package downloads withheld on mismatch; explicit matching-header reload works, with no duplicate region input or unknown CFNRegion property. Zero page errors/external requests.",
+              "procedures": "Guides distinguish IP/regex/group references, fixed WCU and independent CheckCapacity, ACL default/action/managed-rule and paid-feature effects, correct regional association versus CloudFront Distribution.WebACLId, propagation/rollback and one approved log destination. RedactedFields/sample disclosure and independent permissions/ownership/data retention are explicit; no full arbitrary-rule/effective-protection promise.",
+              "cost-inputs": "Actual ACL/rule/request/WCU/body-inspection, managed/paid rule, CAPTCHA/Challenge/monetization, destination logs/KMS/transfer and operational rates required; Count is not free use. No live bill, estimated traffic volume or forced savings.",
+              "data-boundary": "Synthetic local authoring/cached lint/retained provider proof only. No traffic/log/sample/resource/IAM reads/writes. Header context, operational intent and privacy reference are declarations, never independently verified classification, crypto/FIPS/CMVP, APL/product/architecture or ATO evidence."
             }
           }
         ]
@@ -3530,9 +3601,9 @@
       },
       "amazon-eventbridge": {
         "disposition": "workflow",
-        "variantCoverage": "",
+        "variantCoverage": "December15 finite current offered guided1/raw9 classic EventBridge software contract per docs/aws-eventbridge-expert-dec15.json. Preserves source-exact33guided packages, qualifies11actual raw/authorization GUI exports with cached provider validation, known control and duplicate endpoint corrections, credential settings safety and resource-specific procedures. Arbitrary target/provider/runtime combinations, replay, live routing/authentication/failover/recovery and owner operational acceptance are not claimed.",
         "reviewedWiring": "d6d507693641cbbb49ba86bf3c923aa9d81cfb430c7aac333f7fb7ebfe4e4925",
-        "rationale": "Classic Lambda routing/delivery-DLQ subset locally qualified. New subscriber API/other targets/Pipes/Scheduler/archive/replay/crossaccount/advancedoperations/migration/live variants remain open.",
+        "rationale": "Current classic EventBridge authored interfaces locally qualified within explicit resource/dependency/effect limits; separate V2/Pipes/Scheduler/schema rows and independently authorized runtime/migration/cost/data-boundary acceptance remain distinct.",
         "variants": [
           {
             "id": "classic-lambda-rule-bus-state-delivery-dlq-one-mib",
@@ -3546,6 +3617,31 @@
               "procedures": "Guidecoversproducerpermissions/eventmatching/idempotence/deliveryversusLambdaexecutionfailure,largetargetpayloadandDLQmetadataheadroom/failed-to-DLQmetrics/nonretryablefailures/preserve-redrive-retire,correctenabledchoice/classicmodel/providerconstraints andcivilian/DoD/Stateclassification/authorization. ActualTestEventPattern/producer/target/DLQcapacitytestsremainownersteps.",
               "cost-inputs": "Actualeventchunks/requests/retries/Lambda/SQS/logsrequired,nobillfrompattern;separateTCOunchanged.",
               "data-boundary": "SyntheticGUI/provider/mockchecksonly;noevents/producer/Lambda/queue/messages/redrive/identitiesqueriedormutated,nolive deployment. Fullvariantsopen."
+            }
+          },
+          {
+            "id": "expert-nine-classic-eventbridge-resource-authoring",
+            "builders": [
+              "res_aws_cloudwatch_event_api_destination",
+              "res_aws_cloudwatch_event_archive",
+              "res_aws_cloudwatch_event_bus",
+              "res_aws_cloudwatch_event_bus_policy",
+              "res_aws_cloudwatch_event_connection",
+              "res_aws_cloudwatch_event_endpoint",
+              "res_aws_cloudwatch_event_permission",
+              "res_aws_cloudwatch_event_rule",
+              "res_aws_cloudwatch_event_target"
+            ],
+            "evidence": {
+              "requirements": "docs/aws-eventbridge-expert-dec15.json asserts exact guided1/raw9 row and records every exposed schema field, two additional Basic/OAuth branch exports, raw optional-block limitations and separate V2/Pipes/Scheduler rows.",
+              "implementation": "New resource-specific EventBridge helper/delegates and exact settings callbacks; endpoint required pair independently authored instead of silently duplicated; known bad control suggestions corrected without schema regeneration. Existing guided output preserved.",
+              "input-validation": "Six focused expert and five guided tests PASS, including duplicate JSON and target-input-mode guards. Actual11GUI exercises corrected controls/default/active effects, endpoint duplicate, credential matching/noecho/SaveSettings and invalid ECS constraint; schema-sensitive variables remain sensitive without defaults.",
+              "code-export": "Exact11 actual current GUI ZIPs AAR4be: all split Terraform resource/provider/variables files and RESOURCE-REVIEW compare to source, exact ZIP hashes retained. Raw8 HCL prehook exact, endpoint explicit correction; all33 guided builder files exact duM9qW.",
+              "provider-validation": "Exact11actual roots cached AWS6.74 validate with zero diagnostics; first4 unchanged extracted roots reused after harness-only split-variable comparison fix, remaining7 run once. Guided33 i9g5Gf provider evidence retained by complete source byte comparison; no replay of old guided mock/provider/GUI matrix.",
+              "browser-flow": "Nine actual Add Service forms plus Basic/OAuth supplements; independent secondary ARN, staged state, actual operational guard failures, Connection HTTP secret and BOTH API-destination/OAuth credential-URL saved-copy scrub/preserve/editing tests; zero page/external errors. Conditional-field/inactive-auth harness retries explicitly documented.",
+              "procedures": "Per-resource guides cover event bus/log/data boundaries, archive indefinite default/replay, policy/statement ownership and cross-account grants, OAuth/network/CA/KMS/secret state, endpoint failover/replication, rule loops/schedules/CloudTrail and all target-specific dependency/input/retry/DLQ effects. No runtime delivery or failover claim.",
+              "cost-inputs": "Actual evidenced regional event size/count, matching/delivery, cross-account/cross-region, archive ingestion/storage/replay, API destinations/Secrets/private connectivity, target/runtime/retry/DLQ/KMS/log costs required. No price quote or forced savings.",
+              "data-boundary": "Synthetic/local-only schema/code export and cached provider validation; no sender/replay/OAuth/target/failover/AWS operations. Intent is not effective IAM, classification/receiving-boundary/APL/crypto/FIPS/ATO authorization. References/payloads/state/logs require owner handling; no automatic arbitrary-content secret classification."
             }
           }
         ]
@@ -5251,11 +5347,12 @@
       "aws-security-token-service": {
         "disposition": "workflow",
         "variantCoverage": "",
-        "reviewedWiring": "7f3001a204dad7f5588e34fa604ccceae5691c3894d6fcc53461d64e45075695",
-        "rationale": "Partial identity-only runtime read and explicit separate configuration prerequisites; credential issuance, authorization and broader integration workflows remain open.",
+        "reviewedWiring": "9e2b6e7d03b41ca88fa8c513ee6b7b10fc15b50d7c087a9b444bc50f039ff42a",
+        "rationale": "Existing identity read and one-shot commercial AssumeRole acquisition now include a real native Windows protected local NTFS receiver, explicit secure directory preparation and exact generated GUI packages. Broader STS credential refresh/federation/application integration, genuine POSIX receiver execution and live authorization remain OPEN. Local identity and owner records are not ATO or permission guarantees.",
         "remainingWork": [
           "Qualify separately authorized credential acquisition/refresh, role trust, workforce federation, MFA/session controls and actual application permissions; GetCallerIdentity cannot prove authorization.",
-          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open."
+          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open.",
+          "Qualify the retained POSIX receiver on a genuine supported POSIX filesystem. The separate native Windows local NTFS receiver is locally qualified by actual owner/DACL/reparse/race/cleanup proof; neither filesystem qualification establishes live role/session/application authorization."
         ],
         "variants": [
           {
@@ -5270,6 +5367,36 @@
               "procedures": "Guide explains independently approved exact session ARN changes, approved short-lived credential chain, regional activation/token validity, metadata retention/deletion, no raw errors/UserId/token output, identity-only versus permission/MFA/trust/expiry readiness, and separate IAM/IdentityCenter setup. No resource rollback needed; remove retained local identity metadata by approved records policy.",
               "cost-inputs": "No TCO mutation/prices/savings; applicable identity, logging, network and operations costs separately reviewed.",
               "data-boundary": "Synthetic account/principal/session/token fixtures only; no real credentials, account reads, token creation, role assumption, model/data operations or deployment. Plain commercial endpoint; no GovCloud/FIPS/validated crypto/ATO/APL/classification assurance. Existing credential provider acquisition remains separately approved environment, not verified by identity match."
+            }
+          },
+          {
+            "id": "commercial-reviewed-assume-role-one-shot-partial",
+            "qualification": "PARTIAL: actual POSIX receiver and live session/authorization acceptance remain unverified",
+            "evidence": {
+              "requirements": "Primary AssumeRole API supports temporary credentials, exact role/session and optional MFA/external ID. Chained role sessions limited to onehour; finite2region existing-role source scope.",
+              "implementation": "NEW dedicated AssumeRole controller separate from identityreader. Exactsourcecheck/frozencredentials→singleAssumeRole→returnedrole/account/session/expiration→targetidentityverify; no automaticrefresh/federation/applicationclient.",
+              "input-validation": "TwofocusedTS tests cover2regions,strictroles/path/session/duration,classifications/ownerrefs/date and prompts-onlysecretshape. Runtime boundedduplicate/unknownJSON validation beforecredentials.",
+              "code-export": "Twoactual1156 GUIZIPs72vtUM match everycurrentfile, account/region/declaration retained,SDK-only IMPLEMENTATION containsnoTerraformcommands.",
+              "provider-validation": "Actualbotocore1.44.12 sourcecontroller16checksRwGjGV include2regional3call request/response models, MFA/externalID, identity/expiry failclosed, explicitnativeWindows rejection beforeprovider and mockpublicationcleanup. Socket/DNSblocked,0realAWS. POSIXreceiving filesystem NOT actuallyqualified; mocktestsdo notcloseit.",
+              "browser-flow": "RealnormalService/Buildwith/Serviceresource dropdowns2regions generate/exactdownload,unsupportedSECRET refusal, decisioneditinvalidates,0pageerrors/externalrequests. Existingidentityreaderretained.",
+              "procedures": "Exportedguide distinguishes credentialissuancefromauthorization,trust/rolepermissions/MFA prerequisites, onehourchain/sessionexpiry, promptmetadata/audit, protectedreceivingdir, nooverwrite, noautomaticconsumer/refresh and securedelete≠sessionrevocation. Uncertainfailurewarnscredentials/outputmayexist.",
+              "cost-inputs": "No liveprice/TCOmutation or savings inferred; useactualidentity/network/logging/operations assumptions separately.",
+              "data-boundary": "Syntheticcredentials only; explicitUNCLASSIFIED/CUI receiving/retention/ownerrecord has authorizationGranted=false/independentlyVerified=false. No rawcredentialstdout/commandlinecode; POSIXprivateoutput is sensitivesecretmaterial. No nativeWindows/Gov/FIPS/ATOclaim."
+            }
+          },
+          {
+            "id": "native-windows-ntfs-sensitive-credential-receiver",
+            "qualification": "Actual current-host Windows local fixed NTFS receiver qualified with synthetic data; wider STS and POSIX execution remain open.",
+            "evidence": {
+              "requirements": "User-required native Windows operation on local fixed NTFS, with no PowerShell PATH dependency. Microsoft primary API contracts were reviewed, and the exported implementation was exercised against the real Windows APIs. This is a bounded file-receiver contract, not all STS workflows.",
+              "implementation": "New standard-library ctypes receiver uses current TokenUser, owner/protected single-owner DACL, local NTFS and component reparse checks, stable directory handles, explicit secure preparation, CREATE_NEW private file creation, flush and non-replacing same-directory MoveFileExW. POSIX code is retained.",
+              "input-validation": "Path, owner, DACL, NTFS, reparse and existing-output checks precede SDK acquisition. Current source validation still rejects unsupported classifications, source/role/session/duration and owner records. Preparation is exclusive and never rewrites existing ACLs.",
+              "code-export": "Two actual build1160 GUI ZIPs in avGISp contain all five source-exact files and correct SDK-only IMPLEMENTATION with no Terraform commands. Windows helper and acquisition program exactly match native Xie0UZ proof; acquisition program exactly matches SDK16 L0K9JY proof.",
+              "provider-validation": "Fifteen actual NTFS/Win32 checks verify the real current host, owner-only protected ACL before first write and after publication, no-overwrite races, real failure cleanup, actual junction rejection and metadata-before-credentials. Sixteen real botocore model checks are retained by exact acquisition-program bytes. Zero AWS operations and no real credentials.",
+              "browser-flow": "Normal service/resource dropdowns, two regional configurations, UNCLASSIFIED/CUI generation and five-file downloads pass. Unsupported SECRET refuses export and edits invalidate previous generation. Zero page errors or external requests.",
+              "procedures": "Exported instructions describe the explicit native preparation action, owner-controlled local NTFS boundary, no unexpected ACL changes, no reparse/UNC/ADS/device paths, uncertain issuance/write failure handling, expiration and secure deletion versus revocation. Same-user/admin/SYSTEM/backup/compromised-controller resistance is not claimed.",
+              "cost-inputs": "No price, TCO mutation or savings is inferred. Native local receiver use does not change actual identity, audit, network or operational charges.",
+              "data-boundary": "Every filesystem and SDK payload is synthetic. No real credentials or AWS calls. Sensitive runtime output stays owner-only from creation; no tokens, MFA codes, external IDs or raw responses are logged. Owner declarations remain independentlyVerified=false and authorizationGranted=false."
             }
           }
         ]
@@ -5828,6 +5955,260 @@
             }
           }
         ]
+      },
+      "aws-training-and-certification": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Use AWS Training and Certification to select role-based training, Skill Builder learning or certification preparation through the approved learner account. Verify course, exam and subscription terms with the training owner before booking or paying. This entry enrolls nobody, purchases no course or exam, and creates no workload infrastructure. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://aws.amazon.com/training/",
+        "reviewedWiring": "94a25581972bffec1291ed0a3784a21e4a32ccfcaf357f85a36d611054316831",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-professional-services": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Use the AWS Professional Services contact path with the authorized procurement and project owners to agree migration or modernization scope, deliverables, responsibilities, data handling and charges. Build the agreed infrastructure through its actual service workflows. This entry contacts nobody, signs no engagement and deploys no resources. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://aws.amazon.com/professional-services/",
+        "reviewedWiring": "f2ccf23c1b500e4199530b60e77375c9861a3573176a498a0540737d181e8d78",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-enterprise-on-ramp": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Enterprise On-Ramp is a legacy support subscription. AWS documents commercial discontinuation on January 1, 2027 and automatic upgrades to Enterprise Support during 2026; the notice preserves availability in GovCloud. Have the authorized support owner verify the actual account contract and transition. This entry changes no plan, opens no case and grants no workload authorization. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://docs.aws.amazon.com/awssupport/latest/user/support-plans-eos.html",
+        "reviewedWiring": "2f755019717ea10a26a42e18ed564b9e956d0d70782981d218a442aa254720c3",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-incident-detection-and-response": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Confirm current subscription eligibility and account coverage with the support owner, then follow the IDR workload and alarm onboarding guide. AWS documents an IDR customer CLI as the primary onboarding path; operational Support API and Automation paths also exist. Those operations are not implemented by this access entry. Review inventory, alarm and incident metadata handling before sharing it. This entry installs no CLI, submits no case, subscribes no workload and does not configure Systems Manager Incident Manager. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://docs.aws.amazon.com/IDR/latest/userguide/",
+        "reviewedWiring": "5351613dd05ba09294f942e7775aa382975919b5bdb663c519cbd172b63bc1d1",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-managed-services": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Engage the authorized account and operations owners through AWS Managed Services to select the actual AMS operating model and follow its account, network and access onboarding guide. Review delegated permissions, managed scope, monitoring, logs, backup, data handling and contract charges before onboarding. AMS has change-management, reporting and Support API interfaces; this access entry implements none of those operational clients. It enrolls no account and changes no managed infrastructure. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://docs.aws.amazon.com/managedservices/latest/onboardingguide/og-intro.html",
+        "reviewedWiring": "7189ee61196f50a0ec8d392ec1f0f8d350518b23ba9d889be897cec617cd2097",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-unified-operations": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Unified Operations is an AWS Support offering with workload-specific onboarding and account coverage. Have the authorized account and support owners verify the contract and follow the documented prerequisites and alarm/security onboarding for the selected workloads. Review incident data sharing and quoted support charges separately. This entry buys no plan, enables no monitoring, opens no case and grants no workload ATO. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://docs.aws.amazon.com/awssupport/latest/user/unified-operations-intro.html",
+        "reviewedWiring": "3a9727c826f07941c7fd8a70e4858745130b2ef055dd8629da4f68ab8a9f3cfd",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-data-transfer-terminal": {
+        "disposition": "not-deployable",
+        "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Use the Data Transfer Terminal getting-started and reservation workflow with the authorized transfer owner. Verify current facility availability, Enterprise Support eligibility and compatible equipment before booking. Approve source and receiving boundaries, device custody, transport, uploaded data and destination permissions; use the actual storage service workflow separately. This entry makes no reservation, uploads no data and provisions no terminal or storage resource. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
+        "source": "https://docs.aws.amazon.com/datatransferterminal/latest/userguide/getting-started.html",
+        "reviewedWiring": "2dc63ed5090ff58da173e268de33fd36a0f69b4b0d012aa86438b965f14d4a6c",
+        "evidence": "docs/aws-commercial-access-contracts-dec15.json:15focused tests and seven actual1150 selector/guidance-link/no-resource/no-export checks, zero browser errors/external requests. Exact primary references and all9 applicability decisions recorded; resource input/code/provider gates N/A because this product entry emits no resource artifacts. No subscription/contact/case/reservation/upload or live operation.",
+        "gateApplicability": {
+          "requirements": "Seven exact existing IDs and finite access boundaries, current primary references; preserve all catalog IDs.",
+          "implementation": "Existing ServiceEntryGuidance mechanism displays paragraph and Provider guidance link. No new forms or setup links.",
+          "input-validation": "N/A to provider/resource inputs: none collected; catalog applicability tests validate empty resource surfaces and no fake related routes.",
+          "code-export": "N/A: entry intentionally creates no artifact; actual UI must withhold Export deployment package.",
+          "provider-validation": "N/A: no Terraform, CloudFormation, Ansible, SDK payload or provider call emitted. Primary documentation verification applies to access instructions instead.",
+          "browser-flow": "Build1150 actual seven service selections show exact current paragraph and Provider guidance URL; zero Build with/resource selectors, export disabled, no fake missing-builder message, zero pageerrors/external requests. Local browser closed successfully.",
+          "procedures": "Primary link identifies actual owner-led onboarding path; tool performs no enrollment/contact/purchase or incident operation.",
+          "cost-inputs": "N/A to calculated infrastructure rates; use actual subscription/engagement/course/reservation quote and account coverage in separate TCO, no automated charge changes.",
+          "data-boundary": "No credentials, inventory, incident payload, reservation, exam personal information or configuration collected/transmitted; owner must review sharing at provider path. No ATO/independent approval claims."
+        },
+        "operationalLimitations": {
+          "ams": "CM API, SKMS API and Support API clients not implemented/qualified by this finite access contract.",
+          "idr": "CLI-first onboarding, Support API requests and Automation operation execution not implemented/qualified by this finite access contract.",
+          "dataTransferTerminal": "Reservation/upload/actual facility eligibility/transfer execution not performed.",
+          "authority": "No purchase, contact, account enrollment, message, support case, independent approval or ATO."
+        }
+      },
+      "aws-free-tier": {
+        "disposition": "workflow",
+        "reviewedWiring": "11e22963af938c6a778773131952814a0255074f731751c5aeee27fc82a9a06b",
+        "rationale": "Bounded current-usage/account-plan metadata reader implemented and locally qualified; no infrastructure deployment, account mutation, billing total or independently verified entitlement/authorization implied.",
+        "variantCoverage": "December15 finite current offered SDK-only3mode workflow per docs/aws-freetier-reader-dec15.json. Actual3GUI exact packages and13realSDKStubber/8precredential cases; unsupported activity/upgrade/other partitions/FIPS/date-range and live outcomes remain outside the offered recipe. Existing serviceProgress explicit remaining requirements are retained.",
+        "variants": [
+          {
+            "id": "current-account-metadata-usage",
+            "evidence": {
+              "requirements": "docs/aws-freetier-reader-dec15.json: formerly unwired frozen aws-free-tier row now exposes explicit USAGE/ACCOUNT_PLAN/BOTH read-only metadata recipe; only two modeled current read APIs, no date range, activity, upgrade/purchase, GovCloud/China or FIPS path.",
+              "implementation": "aws-freetier-service.ts/aws-freetier-files.ts SDK-only package with shared scope-bound metadata authority validators, pinned primary global api.aws endpoint/us-east1 signing and regional STS, exact before/after account/partition and returned account-plan accountId. Existing metadata programs byte-identical; only shared type union extended.",
+              "input-validation": "Six focused builder/shared-authority tests;13realbotocore1.44.12 Stubber cases +8precredential negatives cover all modes, matching SDK requests, mixed-unit/zero/optional credit metadata, empty pages/duplicate records, ceilings/incomplete states, repeated tokens, identity/partition/drift, denial, nonfinite data, elapsed limits and local exclusive receipt/CSV protection.",
+              "code-export": "Three actual1150GUI downloaded ZIPs wHi9Jn with all config/runtime/guide/requirements/template assets exact. Runtime SHA3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f matches nmob8U realSDK proof. No Terraform, IAM or infrastructure artifacts.",
+              "provider-validation": "SDK-only contract: real cached boto3/botocore1.44.12 model/request/response Stubber and endpoint ruleset checks with dummy credentials/sockets-DNS blocked.13cases pass; explicit URL matches primary docs, legacy client.meta amazonaws.com caveat documented. No Terraform validation is applicable and no live endpoint/API/entitlement result is claimed.",
+              "browser-flow": "Actual existing frozen row selected in Add Service, all3modes generated/downloaded and complete assets compared; metadata approval/classified-scope/header-owner mismatch and editing invalidation guards pass. Zero page errors/external requests, no generated-reader invocation through GUI.",
+              "procedures": "Exact selected operation/permissions/temporary credential chain, owner/receiving/log/retention/crypto-product-architecture applicability references, standard global endpoint, new protected local receipt handling, bounded/incomplete reads and API error response, unit/period/credit distinctions and later billing validation. No cloud mutation cleanup or plan upgrade.",
+              "cost-inputs": "Usage amounts/limits/forecasts and account-plan credit amount/unit preserved separately, absent optional data not zero. No mixed-unit aggregation, fabricated period dates, bill/invoice/eligibility promise or savings/TCO integration; actual invoices/CUR/Cost Explorer/contracts remain separate cost evidence.",
+              "data-boundary": "Shared explicit UNCLASSIFIED/CUI scope declarations validated before credentials, retained with independentlyVerified=false/authorizationGranted=false. Standard URL or references do not prove crypto/CMVP/APL/ATO or actual civilian/DoD/State suitability. Output data/ACL/encryption/backups/retention require owner controls. Local synthetic Stubber/browser only; no live AWS calls."
+            }
+          },
+          {
+            "id": "current-account-metadata-account_plan",
+            "evidence": {
+              "requirements": "docs/aws-freetier-reader-dec15.json: formerly unwired frozen aws-free-tier row now exposes explicit USAGE/ACCOUNT_PLAN/BOTH read-only metadata recipe; only two modeled current read APIs, no date range, activity, upgrade/purchase, GovCloud/China or FIPS path.",
+              "implementation": "aws-freetier-service.ts/aws-freetier-files.ts SDK-only package with shared scope-bound metadata authority validators, pinned primary global api.aws endpoint/us-east1 signing and regional STS, exact before/after account/partition and returned account-plan accountId. Existing metadata programs byte-identical; only shared type union extended.",
+              "input-validation": "Six focused builder/shared-authority tests;13realbotocore1.44.12 Stubber cases +8precredential negatives cover all modes, matching SDK requests, mixed-unit/zero/optional credit metadata, empty pages/duplicate records, ceilings/incomplete states, repeated tokens, identity/partition/drift, denial, nonfinite data, elapsed limits and local exclusive receipt/CSV protection.",
+              "code-export": "Three actual1150GUI downloaded ZIPs wHi9Jn with all config/runtime/guide/requirements/template assets exact. Runtime SHA3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f matches nmob8U realSDK proof. No Terraform, IAM or infrastructure artifacts.",
+              "provider-validation": "SDK-only contract: real cached boto3/botocore1.44.12 model/request/response Stubber and endpoint ruleset checks with dummy credentials/sockets-DNS blocked.13cases pass; explicit URL matches primary docs, legacy client.meta amazonaws.com caveat documented. No Terraform validation is applicable and no live endpoint/API/entitlement result is claimed.",
+              "browser-flow": "Actual existing frozen row selected in Add Service, all3modes generated/downloaded and complete assets compared; metadata approval/classified-scope/header-owner mismatch and editing invalidation guards pass. Zero page errors/external requests, no generated-reader invocation through GUI.",
+              "procedures": "Exact selected operation/permissions/temporary credential chain, owner/receiving/log/retention/crypto-product-architecture applicability references, standard global endpoint, new protected local receipt handling, bounded/incomplete reads and API error response, unit/period/credit distinctions and later billing validation. No cloud mutation cleanup or plan upgrade.",
+              "cost-inputs": "Usage amounts/limits/forecasts and account-plan credit amount/unit preserved separately, absent optional data not zero. No mixed-unit aggregation, fabricated period dates, bill/invoice/eligibility promise or savings/TCO integration; actual invoices/CUR/Cost Explorer/contracts remain separate cost evidence.",
+              "data-boundary": "Shared explicit UNCLASSIFIED/CUI scope declarations validated before credentials, retained with independentlyVerified=false/authorizationGranted=false. Standard URL or references do not prove crypto/CMVP/APL/ATO or actual civilian/DoD/State suitability. Output data/ACL/encryption/backups/retention require owner controls. Local synthetic Stubber/browser only; no live AWS calls."
+            }
+          },
+          {
+            "id": "current-account-metadata-both",
+            "evidence": {
+              "requirements": "docs/aws-freetier-reader-dec15.json: formerly unwired frozen aws-free-tier row now exposes explicit USAGE/ACCOUNT_PLAN/BOTH read-only metadata recipe; only two modeled current read APIs, no date range, activity, upgrade/purchase, GovCloud/China or FIPS path.",
+              "implementation": "aws-freetier-service.ts/aws-freetier-files.ts SDK-only package with shared scope-bound metadata authority validators, pinned primary global api.aws endpoint/us-east1 signing and regional STS, exact before/after account/partition and returned account-plan accountId. Existing metadata programs byte-identical; only shared type union extended.",
+              "input-validation": "Six focused builder/shared-authority tests;13realbotocore1.44.12 Stubber cases +8precredential negatives cover all modes, matching SDK requests, mixed-unit/zero/optional credit metadata, empty pages/duplicate records, ceilings/incomplete states, repeated tokens, identity/partition/drift, denial, nonfinite data, elapsed limits and local exclusive receipt/CSV protection.",
+              "code-export": "Three actual1150GUI downloaded ZIPs wHi9Jn with all config/runtime/guide/requirements/template assets exact. Runtime SHA3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f matches nmob8U realSDK proof. No Terraform, IAM or infrastructure artifacts.",
+              "provider-validation": "SDK-only contract: real cached boto3/botocore1.44.12 model/request/response Stubber and endpoint ruleset checks with dummy credentials/sockets-DNS blocked.13cases pass; explicit URL matches primary docs, legacy client.meta amazonaws.com caveat documented. No Terraform validation is applicable and no live endpoint/API/entitlement result is claimed.",
+              "browser-flow": "Actual existing frozen row selected in Add Service, all3modes generated/downloaded and complete assets compared; metadata approval/classified-scope/header-owner mismatch and editing invalidation guards pass. Zero page errors/external requests, no generated-reader invocation through GUI.",
+              "procedures": "Exact selected operation/permissions/temporary credential chain, owner/receiving/log/retention/crypto-product-architecture applicability references, standard global endpoint, new protected local receipt handling, bounded/incomplete reads and API error response, unit/period/credit distinctions and later billing validation. No cloud mutation cleanup or plan upgrade.",
+              "cost-inputs": "Usage amounts/limits/forecasts and account-plan credit amount/unit preserved separately, absent optional data not zero. No mixed-unit aggregation, fabricated period dates, bill/invoice/eligibility promise or savings/TCO integration; actual invoices/CUR/Cost Explorer/contracts remain separate cost evidence.",
+              "data-boundary": "Shared explicit UNCLASSIFIED/CUI scope declarations validated before credentials, retained with independentlyVerified=false/authorizationGranted=false. Standard URL or references do not prove crypto/CMVP/APL/ATO or actual civilian/DoD/State suitability. Output data/ACL/encryption/backups/retention require owner controls. Local synthetic Stubber/browser only; no live AWS calls."
+            }
+          }
+        ]
+      },
+      "aws-billing-and-cost-management-recommended-actions": {
+        "disposition": "workflow",
+        "reviewedWiring": "de657e5f86e681ebb8fb1c7b32eb6cf219b45bf7e4f6e878c57c52c06d525448",
+        "rationale": "Caller-accessible recommended-action metadata reader implemented and locally qualified with explicit scope limitations. No action execution, account-only/org-complete visibility, savings aggregation, billing truth or live authorization inferred.",
+        "variantCoverage": "December15 finite current SDK-only two-mode reader per docs/aws-recommended-actions-reader-dec15.json. One documented category filter,3keys/2matches;4actualGUI packages +16realSDKStubber/13precredential cases. Activity/action application, source-service evidence, purchases, other partitions/FIPS, account/org/date filters and actual permissions/operational outcomes remain outside the offered recipe. serviceProgress explicit remaining requirements retained.",
+        "variants": [
+          {
+            "id": "caller-accessible-all-recommended-action-metadata",
+            "evidence": {
+              "requirements": "docs/aws-recommended-actions-reader-dec15.json: existing unwired frozen row now offers finite ALL_ACCESSIBLE/ONE_FILTER reader with real FEATURE/SEVERITY/TYPE and EQUALS/NOT_EQUALS. API has only ListRecommendedActions and no account/org/date filter; explicit accessible-scope decision required.",
+              "implementation": "New SDK-only service/runtime; existing metadata authority validators and exact FreeTier JSON/unique, STS caller and exclusive writer fragments shared without changing whole prior FreeTier/ControlCatalog/DirectoryData program bytes. Pinned global api.aws endpoint/us-east1 signing, standard regional STS, bounded pages/rows/bytes/time and exact before/after caller partition/account.",
+              "input-validation": "Nine focused new/FreeTier/shared metadata tests PASS.16realbotocore1.44.12 Stubber cases and13precredential guards verify all6filter key/match combinations, other/missing account preservation, opaque context/units/currency/links/string timestamp, duplicate records, partial ceilings, repeated token, wrong account/partition/drift, denial, time and exclusive/formula-safe output.",
+              "code-export": "Actual4GUI packages Z1uduX with every config/runtime/guide/requirements/template asset source-exact, exact ZIP hashes recorded. Runtime SHA02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b identical to fTEQlk realSDK proof. No Terraform or infrastructure artifacts.",
+              "provider-validation": "SDK-only contract validated against real cached boto3/botocore1.44.12 operation/input/output/filter/endpoint ruleset model with dummy credentials and sockets/DNS blocked.16Stubber cases pass. No Terraform validation applies, no live API/permissions/organization/entitlement/source recommendations verified.",
+              "browser-flow": "Actual supported Add Service frozen row in1153build;4exports cover both modes, all3filter categories/bothmatchoptions with exact control lists. Accessible-scope/read/reference/empty-list guards, classified declaration, true header/form-owner contradiction with independently matching authority account, edit invalidation and complete source asset hashes pass. Zero page/external errors or generated-reader invocation.",
+              "procedures": "Explicit permitted principal-accessible source scope, additional action-specific IAM visibility/applicability limits, no fabricated account/org/date filters, protected metadata/authority/local output handling, pagination/time/partial errors and new exclusive receipt handling. Records/nextSteps/source links are data only, never executed/opened; later action needs separate owner-reviewed workflow.",
+              "cost-inputs": "AWS-reported context savings/currency/units/eligibility/source evidence retained opaquely without summing overlapping recommendations, currency conversion, verified bill/price/savings claim or automatic TCO write. Verify referenced source reports/terms/workload suitability separately.",
+              "data-boundary": "UNCLASSIFIED/CUI authority declarations and explicit caller-accessible scope reference checked before credentials, retained with independentlyVerified=false/authorizationGranted=false. Caller account verification is not record ownership or organization completeness. Standard URL/references prove no crypto/FIPS/CMVP/APL/ATO or actual civilian/DoD/State suitability; no live AWS/action execution."
+            }
+          },
+          {
+            "id": "one-category-filtered-recommended-action-metadata",
+            "evidence": {
+              "requirements": "docs/aws-recommended-actions-reader-dec15.json: existing unwired frozen row now offers finite ALL_ACCESSIBLE/ONE_FILTER reader with real FEATURE/SEVERITY/TYPE and EQUALS/NOT_EQUALS. API has only ListRecommendedActions and no account/org/date filter; explicit accessible-scope decision required.",
+              "implementation": "New SDK-only service/runtime; existing metadata authority validators and exact FreeTier JSON/unique, STS caller and exclusive writer fragments shared without changing whole prior FreeTier/ControlCatalog/DirectoryData program bytes. Pinned global api.aws endpoint/us-east1 signing, standard regional STS, bounded pages/rows/bytes/time and exact before/after caller partition/account.",
+              "input-validation": "Nine focused new/FreeTier/shared metadata tests PASS.16realbotocore1.44.12 Stubber cases and13precredential guards verify all6filter key/match combinations, other/missing account preservation, opaque context/units/currency/links/string timestamp, duplicate records, partial ceilings, repeated token, wrong account/partition/drift, denial, time and exclusive/formula-safe output.",
+              "code-export": "Actual4GUI packages Z1uduX with every config/runtime/guide/requirements/template asset source-exact, exact ZIP hashes recorded. Runtime SHA02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b identical to fTEQlk realSDK proof. No Terraform or infrastructure artifacts.",
+              "provider-validation": "SDK-only contract validated against real cached boto3/botocore1.44.12 operation/input/output/filter/endpoint ruleset model with dummy credentials and sockets/DNS blocked.16Stubber cases pass. No Terraform validation applies, no live API/permissions/organization/entitlement/source recommendations verified.",
+              "browser-flow": "Actual supported Add Service frozen row in1153build;4exports cover both modes, all3filter categories/bothmatchoptions with exact control lists. Accessible-scope/read/reference/empty-list guards, classified declaration, true header/form-owner contradiction with independently matching authority account, edit invalidation and complete source asset hashes pass. Zero page/external errors or generated-reader invocation.",
+              "procedures": "Explicit permitted principal-accessible source scope, additional action-specific IAM visibility/applicability limits, no fabricated account/org/date filters, protected metadata/authority/local output handling, pagination/time/partial errors and new exclusive receipt handling. Records/nextSteps/source links are data only, never executed/opened; later action needs separate owner-reviewed workflow.",
+              "cost-inputs": "AWS-reported context savings/currency/units/eligibility/source evidence retained opaquely without summing overlapping recommendations, currency conversion, verified bill/price/savings claim or automatic TCO write. Verify referenced source reports/terms/workload suitability separately.",
+              "data-boundary": "UNCLASSIFIED/CUI authority declarations and explicit caller-accessible scope reference checked before credentials, retained with independentlyVerified=false/authorizationGranted=false. Caller account verification is not record ownership or organization completeness. Standard URL/references prove no crypto/FIPS/CMVP/APL/ATO or actual civilian/DoD/State suitability; no live AWS/action execution."
+            }
+          }
+        ]
       }
     },
     "integrations": {
@@ -5863,6 +6244,21 @@
           "summary": "Normal supported RVTools/plan-file and TCO controls qualify explicit dated two-wave compute, source budget remainders, cost coverage, capital/migration decisions, exact USD arithmetic, selected currency CSV, reload and current-plan export blocking. Inventory and flat profile unchanged. No forced savings or automatic extra RDM charge.",
           "broaderGateClosed": false,
           "actualBillingVerified": false
+        },
+        "largeVmWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_LARGE_VM_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-large-vm-workflow-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false
+        },
+        "mixedOsCore": {
+          "date": "2026-12-15",
+          "state": "FINITE_COMMERCIAL_MIXED_OS_CORE_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-mixed-os-core-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false,
+          "scope": "Supported two-VM Ubuntu/Windows Server 2022 normal-entry wizard, Foundation, Waves, reviewed separate OS/license synthetic compute quotes and exact original assignment bytes in actual combined Reports code download. Not actual billing, complete TCO, live host acceptance or GovCloud Windows transport qualification."
         }
       },
       "plan-procedures-code-report": {
@@ -5889,6 +6285,21 @@
           "broaderGateClosed": false,
           "authorizationGranted": false,
           "liveAcceptanceVerified": false
+        },
+        "largeVmWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_LARGE_VM_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-large-vm-workflow-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false
+        },
+        "mixedOsCore": {
+          "date": "2026-12-15",
+          "state": "FINITE_COMMERCIAL_MIXED_OS_CORE_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-mixed-os-core-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false,
+          "scope": "Supported two-VM Ubuntu/Windows Server 2022 normal-entry wizard, Foundation, Waves, reviewed separate OS/license synthetic compute quotes and exact original assignment bytes in actual combined Reports code download. Not actual billing, complete TCO, live host acceptance or GovCloud Windows transport qualification."
         }
       },
       "region-and-platform-routing": {
@@ -5943,6 +6354,21 @@
           "summary": "Actual supported input preserves distinct scoped same-name source identities, rejects ambiguous secondary join before replacing prior inventory, reconciles each reported scoped LUN once and records current reviewed dispositions in separate project attachments. Explicit rehost cannot bypass positive RDM execution blockers.",
           "broaderGateClosed": false,
           "capacitySuitabilityProven": false
+        },
+        "largeVmWorkflow": {
+          "date": "2026-12-15",
+          "state": "FINITE_LARGE_VM_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-large-vm-workflow-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false
+        },
+        "mixedOsCore": {
+          "date": "2026-12-15",
+          "state": "FINITE_COMMERCIAL_MIXED_OS_CORE_LOCALLY_QUALIFIED",
+          "evidence": "docs/aws-mixed-os-core-dec15.json",
+          "broaderGateClosed": false,
+          "liveAcceptanceVerified": false,
+          "scope": "Supported two-VM Ubuntu/Windows Server 2022 normal-entry wizard, Foundation, Waves, reviewed separate OS/license synthetic compute quotes and exact original assignment bytes in actual combined Reports code download. Not actual billing, complete TCO, live host acceptance or GovCloud Windows transport qualification."
         }
       },
       "waves-and-dependencies": {
@@ -6103,11 +6529,12 @@
       },
       "aws-security-token-service": {
         "state": "partial-open",
-        "updated": "2026-12-04",
-        "evidence": "2focused units;10actual synthetic SDK calls;1source-exact actual GUI export; no HCL/provider or live deployment.",
+        "updated": "2026-12-15",
+        "evidence": "2focused units;10actual synthetic SDK calls;1source-exact actual GUI export; no HCL/provider or live deployment. December15: docs/aws-sts-windows-receiver-dec15.json records15 actual native NTFS checks, exact16-case SDK program reuse and two build1160 five-file GUI exports. No PowerShell, AWS or real credential operation; full STS remains open.",
         "remainingWork": [
           "Qualify separately authorized credential acquisition/refresh, role trust, workforce federation, MFA/session controls and actual application permissions; GetCallerIdentity cannot prove authorization.",
-          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open."
+          "Other identity types, partitions/FIPS, additional regions, AssumeRole/SAML/web identity/session-token flows, application integrations and live acceptance remain open.",
+          "Qualify the retained POSIX receiver on a genuine supported POSIX filesystem. The separate native Windows local NTFS receiver is locally qualified by actual owner/DACL/reparse/race/cleanup proof; neither filesystem qualification establishes live role/session/application authorization."
         ]
       },
       "aws-license-manager-linux-subscriptions": {
@@ -6121,13 +6548,13 @@
       },
       "aws-application-migration-service": {
         "state": "partial-open",
-        "updated": "2026-12-14",
-        "evidence": "Guarded bootstrap42SDKscenarios/235modeledcalls1cbk9R;2source-exact Linux/Windows ZIPsn8EJXw, current-source hash reconciliation December5 without reruns. No installer/AWS/replication/live operations. Existing654/9 qualification reused. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim. December14 MGN project delivery delta: project-mgn-ui-1CN6ug passes exact runtime/evidence binding bytes, originals, one-wave/other-wave pending coverage, current pricing, stale/invalid attachments and11 emitted procedure links. Real Reports mount/plan/wave/download handlers pass reports-mgn-pane-wjPV2u for combinedproject and evidence ZIPs; no generation errors in scoped fixture,6 warnings retained. Seven helpers and4 binding-helper tests pass; absent-to-requested export race now fails closed. Current MGN script/hash unchanged from native-teQ4DY, explicitly reused; no AWS/network/generatedscript execution. docs/aws-core-release.md records exact artifacts. Operational/government/sharedstorage/native-form requirements remain separate. December14 bounded native MGN setup: existing Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition routes now use explicit commercialUS1/US2 singleaccount/dependency review, literal ownership-sensitive fields, S3owner/logging/CIDR/key guards and accountregion scope-suppression Condition (not caller/IAM verification).5focusedtests include13guardedstructure/intrinsic negatives and encryptionflag case.3actualsourceexactGUIexports mgn-native-ui-tlzC9Q and3directcachedcfn-lint1.61.0 validations zero findings (schema2026-11-19). Final intrinsic guarddelta exactmatches every archivedvalidoutput; intrinsic-guard-reconciliation.json reuses unchangedGUI/lint honestly. No deployment orAWS. Multiaccount/Gov/otherregions/advancedlaunch/postaction/sourceformat/operational acceptance remain unqualified.",
+        "updated": "2026-12-15",
+        "evidence": "Guarded bootstrap42SDKscenarios/235modeledcalls1cbk9R;2source-exact Linux/Windows ZIPsn8EJXw, current-source hash reconciliation December5 without reruns. No installer/AWS/replication/live operations. Existing654/9 qualification reused. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim. December14 MGN project delivery delta: project-mgn-ui-1CN6ug passes exact runtime/evidence binding bytes, originals, one-wave/other-wave pending coverage, current pricing, stale/invalid attachments and11 emitted procedure links. Real Reports mount/plan/wave/download handlers pass reports-mgn-pane-wjPV2u for combinedproject and evidence ZIPs; no generation errors in scoped fixture,6 warnings retained. Seven helpers and4 binding-helper tests pass; absent-to-requested export race now fails closed. Current MGN script/hash unchanged from native-teQ4DY, explicitly reused; no AWS/network/generatedscript execution. docs/aws-core-release.md records exact artifacts. Operational/government/sharedstorage/native-form requirements remain separate. December14 bounded native MGN setup: existing Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition routes now use explicit commercialUS1/US2 singleaccount/dependency review, literal ownership-sensitive fields, S3owner/logging/CIDR/key guards and accountregion scope-suppression Condition (not caller/IAM verification).5focusedtests include13guardedstructure/intrinsic negatives and encryptionflag case.3actualsourceexactGUIexports mgn-native-ui-tlzC9Q and3directcachedcfn-lint1.61.0 validations zero findings (schema2026-11-19). Final intrinsic guarddelta exactmatches every archivedvalidoutput; intrinsic-guard-reconciliation.json reuses unchangedGUI/lint honestly. No deployment orAWS. Multiaccount/Gov/otherregions/advancedlaunch/postaction/sourceformat/operational acceptance remain unqualified. December15: docs/aws-mgn-native-multi-core-dec15.json records one actual multi-account native ZIP, five negative guards, clean cached lint and byte-identical reuse of three original native template/receipt bodies. Current max-two source guard is fixed. Large-estate, mixed-OS and GovCloud Linux core evidence is reconciled without claiming live acceptance or clearing shared-storage/vendor-installer requirements.",
         "remainingWork": [
-          "Resolve applicable government/partition/region and source OS/boot/storage requirements outside the bootstrap commercial US1/US2 nonlegacy x86-64 scope before enabling those targets; retain existing qualified pilot/cutover scope evidence.",
+          "Qualify direct source bootstrap beyond commercial US1/US2 nonlegacy x86-64, including other government/partition/region and OS/boot/storage variants. Separately reviewed existing registered Linux MGN sources to replicated EC2 in GovCloud are locally qualified per docs/aws-gov-mgn-workflow-dec15.json; this does not qualify GovCloud enrollment/bootstrap, all guest OS versions or live acceptance.",
           "Obtain separately approved operational validation of actual vendor installer credential/disk behavior, Linux shell execution and source/network/key readiness. Local AST/model proofs do not establish live installation or production authorization; perform no live action without separate owner authorization.",
           "Resolve RDM/shared-LUN/multiwriter/cluster/quorum source consistency, single-copy ownership, target design and recovery before migration of those workloads; direct bootstrap intentionally blocks them.",
-          "Qualify native MGN variants beyond the bounded commercial US1/US2 single-account literal Connector/LaunchConfigurationTemplate/NetworkMigrationDefinition setup, including multi-account, other partitions/regions and advanced launch/post-action/source-format variants; existing bounded setup does not qualify them."
+          "Qualify remaining native MGN partitions/regions, intrinsic expressions, advanced launch/post-action and cross-account SSM variants. MULTI_ACCOUNT network-definition authoring is locally qualified only with explicit participating-account and prerequisite review records; Organizations/IAM/StackSet/network execution is not implemented. Current API formats AWS_DISCOVERY_COLLECTOR/PRE_MAPPED_MODEL require a separately qualified native registry or API workflow; the shipped CloudFormation schema does not expose them."
         ],
         "completedWork": [
           "Include the current validated MGN binding batch, pending coverage and exact bootstrap/pilot/cutover code references in the complete project/report/evidence-pack flow; Execute exports alone are not full plan delivery.",

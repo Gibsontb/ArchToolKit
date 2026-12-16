@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-15",
+  "status": "audit-confirmed-unqualified-gov-windows-transport-variant",
+  "scope": "Read-only audit of a derived synthetic two-VM current GovCloud project, with one Ubuntu 22.04 VM and one Windows Server 2022 VM. This is not a new normal-UI, security or authorization qualification.",
+  "proof": ".work/tmp/gov-windows-transport-audit-briuln/report.json",
+  "driver": "tools/audit-gov-windows-transport.mjs",
+  "derivedFromActualSyntheticPlan": ".work/tmp/gov-boundary-ui-USXHDA/reviewed-plan.json",
+  "classificationsTested": [
+    "UNCLASSIFIED",
+    "CUI"
+  ],
+  "results": {
+    "boundaryFindingsEach": 0,
+    "projectGenerationErrorsEach": 0,
+    "windowsMgnManifestEmitted": true,
+    "reviewStatus": "DECLARED_PLANNING_BOUNDARY_ONLY",
+    "authorizationGranted": false,
+    "independentlyVerified": false,
+    "targetWinrmPort": 5986,
+    "targetWinrmTransport": "ntlm",
+    "targetCredentials": "Vault references",
+    "targetCertificateValidation": "ignore",
+    "dynamicInventoryPlacesWindowsInBootstrapGroup": true,
+    "sourceWinrmCertificateValidationDisabled": false,
+    "commercialArnLiteralsInGeneratedTerraform": 0
+  },
+  "concreteGap": "The reviewed GovCloud profile currently permits a Windows executable project whose generated bootstrap_windows group disables WinRM server-certificate validation. The same result occurs for CUI and unclassified declarations, even when the declaration records required client cryptography and module/version/evidence references.",
+  "relatedMismatch": "The bootstrap group is applied to every Windows target, including replicated/adopted instances. The replicated Terraform resource does not apply bootstrap user_data and explicitly preserves it. The generated statement that Terraform gives every Windows target a self-signed certificate is therefore not established for this MGN adoption path.",
+  "existingPaths": {
+    "target": "Windows target group forces WinRM/NTLM and overrides the AWS platform Session Manager connection. No reviewed Windows certificate or authentication setting is offered in the current GovCloud profile.",
+    "source": "Windows source group uses HTTPS WinRM with vault references and does not set certificate validation to ignore.",
+    "afterDownload": "The current guide tells the operator to obtain CA-issued certificates and delete the bootstrap group file. This external manual change is not a configured, snapshot-bound secure transport path.",
+    "binding": "The source UID, Windows OS, GovCloud region and canonical application Terraform directory remain present in the generated manifest. That binding does not authenticate the remote WinRM certificate."
+  },
+  "testedGovOsScopeBeforeAudit": "The accepted actual GovCloud Constraints/Reports GUI proof used two Ubuntu 22.04 guests. The commercial mixed-OS proof and the existing commercial Windows installer proof do not establish the GovCloud Windows transport variant.",
+  "recommendation": {
+    "decisionRequiredFromRoot": true,
+    "preferredImmediateScope": "Keep the GovCloud Windows executable variant explicitly unqualified until a supported reviewed transport/certificate configuration is implemented and verified. Preserve the reviewable plan and diagnostics.",
+    "doNotDo": [
+      "Do not infer certificate trust, authentication suitability or cryptographic approval from free-text declaration references.",
+      "Do not invent a CA role, authentication implementation or automatic CUI approval.",
+      "Do not remove existing platform/OS dropdown choices or relabel the commercial Windows package as GovCloud-qualified."
+    ],
+    "futureAcceptance": "A secure existing configuration path, if one is added, must bind the exact source/target transport and certificate assumptions to review and avoid unconditional certificate-validation bypass."
+  },
+  "sourceLocations": [
+    "src/multicloud/plan/aws-migration-boundary.ts:43",
+    "src/multicloud/plan/generate/inventory.ts:397",
+    "src/multicloud/plan/generate/inventory.ts:1164",
+    "src/multicloud/plan/generate/inventory.ts:1176",
+    "src/multicloud/plan/generate/inventory.ts:1194",
+    "src/terraform/blueprints/migration/aws.ts:880"
+  ],
+  "limits": [
+    "No assertion that NTLM is universally prohibited is made; actual authentication and cryptographic suitability remain boundary-specific owner verification.",
+    "No live AWS calls, installers, WinRM connections, Ansible execution, provider or historical SDK matrix runs.",
+    "No production source changes. The already accepted Linux, source-import and large synthetic pricing/code proofs are unchanged."
+  ],
+  "correction": {
+    "guard": "docs/aws-gov-windows-hold-dec15.json",
+    "secureWindowsTransportImplemented": false,
+    "next": "Investigate a bounded reviewed CA-validated existing WinRM path; do not treat this temporary hold as completion."
+  }
+}

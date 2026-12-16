@@ -1,0 +1,483 @@
+{
+  "date": "2026-12-15",
+  "catalogEntry": "aws-billing-and-cost-management-recommended-actions",
+  "builder": "aws_service_recommended_actions_read",
+  "build": 1153,
+  "scope": "Finite read-only caller-accessible Recommended Actions metadata; ALL_ACCESSIBLE and ONE_FILTER with FEATURE/SEVERITY/TYPE, EQUALS/NOT_EQUALS. One existing frozen row, no new catalog ID or pane.",
+  "actualGuiProof": ".work/tmp/recommended-actions-reader-browser-Z1uduX/report.json",
+  "sdkProof": ".work/tmp/recommended-actions-reader-fTEQlk/report.json",
+  "actualPackages": [
+    {
+      "id": "all",
+      "mode": "ALL_ACCESSIBLE",
+      "choices": {
+        "mode": "ALL_ACCESSIBLE"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\recommended-actions-reader-browser-Z1uduX\\all.zip",
+      "sha256": "e9efb4ce13bd9d9ae92ff2c036b27896604309e50206faa685319d3081c2085f",
+      "assets": {
+        "RECOMMENDED-ACTIONS-CONFIG.json": "255b3afc5e6b6806d83fc5bc805683f6ca6eaee34ebf89a690d386063610b1ab",
+        "READ-RECOMMENDED-ACTIONS.py": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b",
+        "SERVICE-SETUP.md": "ce95f2f103cd33739965702f18582a29bb545d5cca1bce298f8aafb0ad419442",
+        "AUTHORIZATION-RECORD.template.json": "d22c23897c6676dd84355c7c6920414b6fa4562e92590b92fd621c45bbf47c7b",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Billing and Cost Management Recommended Actions",
+        "resource": "aws_service_recommended_actions_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "RECOMMENDED-ACTIONS-CONFIG.json",
+          "READ-RECOMMENDED-ACTIONS.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "scopeGuard": true,
+      "approvalGuard": true,
+      "accountHeaderConflictGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b"
+    },
+    {
+      "id": "feature-equals",
+      "mode": "ONE_FILTER",
+      "choices": {
+        "mode": "ONE_FILTER",
+        "filter_key": "FEATURE",
+        "match": "EQUALS",
+        "filter_values": "[\"FREE_TIER\"]"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\recommended-actions-reader-browser-Z1uduX\\feature-equals.zip",
+      "sha256": "4c3513919c2cda07c2b98fbd830dd407ce063b51ac828d26503d9b014967bbf6",
+      "assets": {
+        "RECOMMENDED-ACTIONS-CONFIG.json": "5c1ab4bfc8ee146dbf8fee228e32151a140d3ce58b5d2d21aeab3bf2173819b6",
+        "READ-RECOMMENDED-ACTIONS.py": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b",
+        "SERVICE-SETUP.md": "ce95f2f103cd33739965702f18582a29bb545d5cca1bce298f8aafb0ad419442",
+        "AUTHORIZATION-RECORD.template.json": "d22c23897c6676dd84355c7c6920414b6fa4562e92590b92fd621c45bbf47c7b",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Billing and Cost Management Recommended Actions",
+        "resource": "aws_service_recommended_actions_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "RECOMMENDED-ACTIONS-CONFIG.json",
+          "READ-RECOMMENDED-ACTIONS.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "scopeGuard": true,
+      "approvalGuard": true,
+      "accountHeaderConflictGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b"
+    },
+    {
+      "id": "severity-not-equals",
+      "mode": "ONE_FILTER",
+      "choices": {
+        "mode": "ONE_FILTER",
+        "filter_key": "SEVERITY",
+        "match": "NOT_EQUALS",
+        "filter_values": "[\"INFO\"]"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\recommended-actions-reader-browser-Z1uduX\\severity-not-equals.zip",
+      "sha256": "3725ac046ac1df061af176e1c1fd17d3712d53a5186fc1c41c82e0add66dcd6e",
+      "assets": {
+        "RECOMMENDED-ACTIONS-CONFIG.json": "bbd5c1b784842206d3d79ce57f937ac51ff6e7f6cfd394b69b321e9a5f3dd65f",
+        "READ-RECOMMENDED-ACTIONS.py": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b",
+        "SERVICE-SETUP.md": "ce95f2f103cd33739965702f18582a29bb545d5cca1bce298f8aafb0ad419442",
+        "AUTHORIZATION-RECORD.template.json": "d22c23897c6676dd84355c7c6920414b6fa4562e92590b92fd621c45bbf47c7b",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Billing and Cost Management Recommended Actions",
+        "resource": "aws_service_recommended_actions_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "RECOMMENDED-ACTIONS-CONFIG.json",
+          "READ-RECOMMENDED-ACTIONS.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "scopeGuard": true,
+      "approvalGuard": true,
+      "accountHeaderConflictGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b"
+    },
+    {
+      "id": "type-equals",
+      "mode": "ONE_FILTER",
+      "choices": {
+        "mode": "ONE_FILTER",
+        "filter_key": "TYPE",
+        "match": "EQUALS",
+        "filter_values": "[\"REVIEW_SAVINGS_OPPORTUNITY_RECOMMENDATIONS\"]"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\recommended-actions-reader-browser-Z1uduX\\type-equals.zip",
+      "sha256": "84c670dd7e03eed1f040276ba8ace1e2d83c7a840ce068f888c5e793280f18d2",
+      "assets": {
+        "RECOMMENDED-ACTIONS-CONFIG.json": "c832ecf4691797ddfa2b45b2f75bb4aa9240b63e78a5fdf0ef5812d2a94f7710",
+        "READ-RECOMMENDED-ACTIONS.py": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b",
+        "SERVICE-SETUP.md": "ce95f2f103cd33739965702f18582a29bb545d5cca1bce298f8aafb0ad419442",
+        "AUTHORIZATION-RECORD.template.json": "d22c23897c6676dd84355c7c6920414b6fa4562e92590b92fd621c45bbf47c7b",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Billing and Cost Management Recommended Actions",
+        "resource": "aws_service_recommended_actions_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "RECOMMENDED-ACTIONS-CONFIG.json",
+          "READ-RECOMMENDED-ACTIONS.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "scopeGuard": true,
+      "approvalGuard": true,
+      "accountHeaderConflictGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b"
+    }
+  ],
+  "sdk": {
+    "botocore": "1.44.12",
+    "boto3": "1.44.12",
+    "operationModel": [
+      "ListRecommendedActions"
+    ],
+    "realStubberCases": [
+      {
+        "case": "accessible-other-account-and-missing-account-preserve-context-links-units-timestamp",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "filter-FEATURE-EQUALS",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "filter-FEATURE-NOT_EQUALS",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "filter-SEVERITY-EQUALS",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "filter-SEVERITY-NOT_EQUALS",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "filter-TYPE-EQUALS",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "filter-TYPE-NOT_EQUALS",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "empty-page-and-duplicate-records-not-silently-deduplicated",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "page-ceiling-explicit-incomplete",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "row-ceiling-bounds-request-explicit-incomplete",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "repeated-token-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "wrong-caller-account-before-service",
+        "passed": true,
+        "requestedClients": [
+          "sts"
+        ],
+        "runtimeClientsClosed": [
+          "sts"
+        ]
+      },
+      {
+        "case": "wrong-caller-partition-before-service",
+        "passed": true,
+        "requestedClients": [
+          "sts"
+        ],
+        "runtimeClientsClosed": [
+          "sts"
+        ]
+      },
+      {
+        "case": "observable-caller-drift-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "api-denied-not-empty-success",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      },
+      {
+        "case": "elapsed-budget-after-read-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "bcm-recommended-actions"
+        ],
+        "runtimeClientsClosed": [
+          "bcm-recommended-actions",
+          "sts"
+        ]
+      }
+    ],
+    "preCredentialNegativeCases": 13,
+    "networkBlocked": true,
+    "liveAwsCalls": 0
+  },
+  "endpoints": {
+    "service": "https://bcm-recommended-actions.us-east-1.api.aws",
+    "sts": "https://sts.us-east-1.amazonaws.com",
+    "signingRegion": "us-east-1",
+    "profile": "COMMERCIAL_STANDARD",
+    "rulesetVerified": true
+  },
+  "sourceScope": {
+    "caller": "Expected principal account/ARN partition checked before and after read",
+    "record": "Other or missing accountId preserved; never rewritten to caller and never silently hidden",
+    "limitations": "API has no account/organization/date filter; additional action-specific IAM permissions and action applicability affect visibility. Page traversal completeness is not all-action or organization completeness.",
+    "ownerAccessibleScopeReviewed": true,
+    "scopeReferenceRequired": true,
+    "sourceContext": "All returned context string-map fields/units/currency/evidence/links and nextSteps retained opaquely; no automatic link follows/source API calls or savings sum",
+    "lastUpdatedTimeStamp": "Vendor string preserved as returned, not parsed or normalized"
+  },
+  "bounds": {
+    "maxPages": 20,
+    "maxPageSize": 1000,
+    "maxRows": 10000,
+    "maxElapsedSeconds": 60,
+    "maxRecordBytes": 8388608,
+    "maxReportBytes": 16777216,
+    "networkAttempts": 1,
+    "connectTimeoutSeconds": 3,
+    "readTimeoutSeconds": 10,
+    "explicitPartialTraversal": true,
+    "repeatedTokenFails": true
+  },
+  "sharedHelpers": {
+    "metadataAuthorization": "Existing TS/Python authority validators, additive recommended-actions type union",
+    "readerFragments": "NEW aws-metadata-reader-python.ts shares exact JSON/unique-key parsing, STS identity and exclusive local writer fragments extracted from qualified FreeTier; no API dispatcher",
+    "priorReaderPrograms": [
+      {
+        "file": ".work/tmp/freetier-reader-nmob8U/READ-FREE-TIER.py",
+        "currentProgramExact": true,
+        "sha256": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f"
+      },
+      {
+        "file": ".work/tmp/metadata-authorization-dpA9Pf/control-catalog.py",
+        "currentProgramExact": true,
+        "sha256": "a2694f66cd370c773c5c0934fa7b56488b8e2db8ff45c4e2f6357eb8b6c514d5"
+      },
+      {
+        "file": ".work/tmp/metadata-authorization-dpA9Pf/directory-data.py",
+        "currentProgramExact": true,
+        "sha256": "7e895f5477bc945ae579f20f2aa537fddc524501ce7556635c2e3bdeadea067e"
+      }
+    ]
+  },
+  "checks": {
+    "focusedTests": 9,
+    "newBuilderTests": 3,
+    "actualGuiPackages": 4,
+    "allBuilderAssetsExact": true,
+    "allRuntimeBytesExactSdkProof": true,
+    "readAndAccessibleScopeGuards": true,
+    "realHeaderOwnerConflictGuard": true,
+    "unsupportedClassificationGuard": true,
+    "editInvalidation": true,
+    "csvFormulaSafeJsonOriginal": true,
+    "exclusiveLocalOutput": true,
+    "noTerraform": true,
+    "providerRuns": 0,
+    "pageErrors": [],
+    "externalRequests": [],
+    "generatedReaderGuiInvocations": 0
+  },
+  "limits": [
+    "No applying recommendations, purchases, budget/monitor/IAM/tax/payment changes, upgrade or action-link opening",
+    "No live AWS/data/entitlement/permissions/org-visibility/source-evidence verification",
+    "No aggregate overlapping savings, billed cost, currency conversion, eligibility decision or automatic TCO write",
+    "No account/org/date filtering invented; one category filter only, filter results remain API-reported not independently verified",
+    "No deduplication by repeated/missing action IDs; records preserved as observations in returned order",
+    "Metadata authority/scope decisions are declarations, independentlyVerified=false and authorizationGranted=false; no crypto/FIPS/CMVP/APL/architecture/ATO inferred",
+    "No GovCloud/China/FIPS endpoint qualification; actual output ACL/encryption/backups/retention require owner controls",
+    "Time checks are not a hard process kill; pagination and identity checks are not an atomic snapshot"
+  ],
+  "sha256": {
+    ".work/tmp/recommended-actions-reader-browser-Z1uduX/report.json": "f5d6f0c36ad9616d63ca50bb55aeb65d043360e0c6c0399f74049dcdcde51dc6",
+    ".work/tmp/recommended-actions-reader-fTEQlk/report.json": "cc624cfe702228d8af318573b4e944f85ef9e10279668f0078bd3900511770ba",
+    ".work/tmp/recommended-actions-reader-fTEQlk/READ-RECOMMENDED-ACTIONS.py": "02310bbac1467b5cac1cd3544175395eee4c49b8631be5aece4d93459a43314b",
+    ".work/tmp/recommended-actions-reader-fTEQlk/RECOMMENDED-ACTIONS-CONFIG.json": "255b3afc5e6b6806d83fc5bc805683f6ca6eaee34ebf89a690d386063610b1ab"
+  },
+  "references": [
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_BillingAndCostManagementRecommendedActions_ListRecommendedActions.html",
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_BillingAndCostManagementRecommendedActions_ActionFilter.html",
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_BillingAndCostManagementRecommendedActions_RecommendedAction.html",
+    "https://docs.aws.amazon.com/cost-management/latest/userguide/billing-permissions-ref.html",
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/Welcome.html"
+  ]
+}

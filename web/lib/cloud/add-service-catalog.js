@@ -77,6 +77,7 @@ import { AWS_BEDROCK_CLIENT_SERVICE } from './aws-bedrock-client-service.js';
 import { AWS_LAMBDA_SQS_SERVICE } from './aws-lambda-sqs-service.js';
 import { AWS_IDENTITY_CENTER_SERVICE } from './aws-identity-center-service.js';
 import { AWS_STS_IDENTITY_SERVICE } from './aws-sts-identity-service.js';
+import { AWS_STS_ASSUME_ROLE_SERVICE } from './aws-sts-assume-role-service.js';
 import { AWS_LINUX_SUBSCRIPTIONS_SERVICE } from './aws-linux-subscriptions-service.js';
 import { AWS_SERVICE_AVAILABILITY,                          } from './aws-service-availability.js';
 import { AWS_APPRUNNER_SERVICE } from './aws-apprunner-service.js';
@@ -144,6 +145,8 @@ import { AWS_ARC_SERVICE } from './aws-arc-service.js';
 import { AWS_ARC_ZONAL_SERVICE } from './aws-arc-zonal-service.js';
 import { AWS_GAMELIFT_QUEUE_SERVICE } from './aws-gamelift-queue-service.js';
 import { AWS_PRICELIST_SERVICE } from './aws-pricelist-service.js';
+import { AWS_FREETIER_SERVICE } from './aws-freetier-service.js';
+import { RECOMMENDED_ACTIONS_SERVICE } from './aws-recommended-actions-service.js';
 import { AWS_ARTIFACT_REPORT_SERVICE } from './aws-artifact-service.js';
 import { AWS_ARTIFACT_DOWNLOAD_SERVICE } from './aws-artifact-download-service.js';
 import { AWS_CONTROL_CATALOG_SERVICE } from './aws-controlcatalog-service.js';
@@ -598,6 +601,10 @@ export function addServicesFor(platform       )                      {
     if(controlCatalog)merged[merged.indexOf(controlCatalog)]={...controlCatalog,terraform:[AWS_CONTROL_CATALOG_SERVICE,...controlCatalog.terraform]};
     if(artifact)merged[merged.indexOf(artifact)]={...artifact,terraform:[AWS_ARTIFACT_REPORT_SERVICE,AWS_ARTIFACT_DOWNLOAD_SERVICE,...artifact.terraform]};
     if(priceList)merged[merged.indexOf(priceList)]={...priceList,terraform:[AWS_PRICELIST_SERVICE,AWS_EBS_PRICELIST_SERVICE,...priceList.terraform]};
+    const freeTier=merged.find(row=>row.id==='aws-free-tier');
+    if(freeTier)merged[merged.indexOf(freeTier)]={...freeTier,terraform:[AWS_FREETIER_SERVICE,...freeTier.terraform]};
+    const recommendedActions=merged.find(row=>row.id==='aws-billing-and-cost-management-recommended-actions');
+    if(recommendedActions)merged[merged.indexOf(recommendedActions)]={...recommendedActions,terraform:[RECOMMENDED_ACTIONS_SERVICE,...recommendedActions.terraform]};
     const blockchainQuery=merged.find(row=>row.id==='amazon-managed-blockchain-query');
     if(blockchainQuery)merged[merged.indexOf(blockchainQuery)]={...blockchainQuery,terraform:[AWS_BLOCKCHAIN_QUERY_SERVICE,...blockchainQuery.terraform],description:'Existing-customer AMB Query source observations for migration qualification before service shutdown. Native ETH balance reader is separate from AMB Access node/member/accessor deployment; no transactions, transfers or full application migration.'};
     const legacyMl=merged.find(row=>row.id==='amazon-machine-learning');
@@ -683,7 +690,7 @@ export function addServicesFor(platform       )                      {
     const linuxSubscriptions=merged.find(row=>row.id==='aws-license-manager-linux-subscriptions');
     if(linuxSubscriptions)merged[merged.indexOf(linuxSubscriptions)]={...linuxSubscriptions,terraform:[AWS_LINUX_SUBSCRIPTIONS_SERVICE,...linuxSubscriptions.terraform],description:'Inspect existing single-account commercial Linux subscription discovery for exact approved EC2 IDs. Separate from traditional license configurations and Windows/AD user subscriptions. No discovery enablement, provider secrets, subscription purchase or licensing/BYOL/migration-rights inference.'};
     const stsIdentity=merged.find(row=>row.id==='aws-security-token-service');
-    if(stsIdentity)merged[merged.indexOf(stsIdentity)]={...stsIdentity,terraform:[AWS_STS_IDENTITY_SERVICE,...stsIdentity.terraform],description:'STS runtime identity and temporary-credential APIs, not independent infrastructure. Export a bounded identity-only existing role-session check; use approved IAM role/trust or Identity Center prerequisites separately. Exact caller identity is not permission, MFA, ATO or service readiness evidence.',runtimeApi:{setupService:'aws-identity-and-access-management',setupEngine:'terraform',setupBlueprint:'aws_service_iam',message:'IAM role/trust configuration is a separate prerequisite. For workforce federation use IAM Identity Center (aws-iam-identity-center / aws_service_identity_center), documented in the exported guide. Reuse approved existing temporary credentials; no token, role session or permission is created by this reader.',reference:'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html'}};
+    if(stsIdentity)merged[merged.indexOf(stsIdentity)]={...stsIdentity,terraform:[AWS_STS_IDENTITY_SERVICE,AWS_STS_ASSUME_ROLE_SERVICE,...stsIdentity.terraform],description:'Choose an existing role-session identity check or a separate reviewed AssumeRole credential-acquisition package with protected local NTFS Windows or POSIX output. IAM role/trust and federation prerequisites remain separate. Exact caller identity does not prove permissions or authorization.',runtimeApi:{setupService:'aws-identity-and-access-management',setupEngine:'terraform',setupBlueprint:'aws_service_iam',message:'IAM role/trust configuration is a separate prerequisite. The identity reader issues no credentials. The separate AssumeRole package issues one reviewed session when run with supported protected local NTFS Windows or POSIX output; no automatic refresh or federation workflow is supplied.',reference:'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html'}};
     const qConnect=merged.find(row=>row.id==='amazon-q-connect'),qInConnect=merged.find(row=>row.id==='q-in-connect');
     if(qConnect&&qInConnect){
       const wisdomTypes=new Set(['AIAgent','AIAgentVersion','AIGuardrail','AIGuardrailVersion','AIPrompt','AIPromptVersion','Assistant','AssistantAssociation','KnowledgeBase','MessageTemplate','MessageTemplateVersion','QuickResponse'].map(name=>'AWS::Wisdom::'+name));

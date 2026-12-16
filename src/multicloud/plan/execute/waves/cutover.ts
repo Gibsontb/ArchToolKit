@@ -310,7 +310,15 @@ step_postconfig() {
   if (( ! ATK_DRY_RUN )); then
     atk_need ansible-playbook
   fi
-  atk_run ansible-playbook -i "$WAVE_INVENTORY" "$ATK_ROOT/ansible/site.yml" --limit "$limit" || rc=$?
+${w.govWindows ? `  local snapshot
+  if (( ! ATK_DRY_RUN )); then
+    atk_tmpfile snapshot
+    atk_inventory_snapshot "$WAVE_INVENTORY" "$snapshot" || return 3
+    limit="$(atk_inventory_limit "$snapshot" "$limit")" || return 3
+    atk_run ansible-playbook -i "$snapshot" "$ATK_ROOT/ansible/site.yml" --limit "$limit" || rc=$?
+  else
+    atk_run ansible-playbook -i "$WAVE_INVENTORY" "$ATK_ROOT/ansible/site.yml" --limit "$limit" || rc=$?
+  fi` : '  atk_run ansible-playbook -i "$WAVE_INVENTORY" "$ATK_ROOT/ansible/site.yml" --limit "$limit" || rc=$?'}
   if (( rc != 0 )); then per_workload_event post-config failed "site.yml exited $rc"; mark_all_live post-config workloads; return 0; fi
   per_workload_event post-config succeeded "site.yml applied"
 }

@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-15",
+  "catalogEntry": "amazon-simple-queue-service",
+  "scope": "Supplemental current offered raw4/native3/Ansible2 authoring contracts, plus exact retained guided12new/none variants. PARTIAL service; previously recorded clients/operations/migration requirements remain open.",
+  "status": "PARTIAL_AUTHORING_CONTRACTS_QUALIFIED_SERVICE_OPEN",
+  "builds": {
+    "initial": 1157,
+    "moduleCompatibilityDelta": 1160
+  },
+  "actualGuiProof": ".work/tmp/sqs-expert-combined-qk6WGa/report.json",
+  "actualPackages": [
+    {
+      "type": "aws_sqs_queue",
+      "resource": "res_aws_sqs_queue",
+      "engine": "terraform",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "sqs_effects_reviewed": "true",
+        "r.name": "reviewed-sqs.fifo",
+        "r.fifo_queue": "true",
+        "r.content_based_deduplication": "true",
+        "r.deduplication_scope": "messageGroup",
+        "r.fifo_throughput_limit": "perMessageGroupId",
+        "r.max_message_size": 1048576,
+        "r.message_retention_seconds": 86400,
+        "r.sqs_managed_sse_enabled": "true",
+        "r.redrive_policy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-dlq.fifo\",\"maxReceiveCount\":3}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\res_aws_sqs_queue.zip",
+      "sha256": "db944cf5c18c6b5a9609744f16651eea9954a5ccbd8e92ad437b02879e545a92",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed",
+        "r.max_message_size",
+        "r.redrive_policy",
+        "r.message_retention_seconds"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "aws_sqs_queue_policy",
+      "resource": "res_aws_sqs_queue_policy",
+      "engine": "terraform",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "sqs_effects_reviewed": "true",
+        "r.queue_url": "https://sqs.us-east-1.amazonaws.com/123456789012/reviewed-sqs",
+        "r.policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReviewedProducer\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-sqs\"}]}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\res_aws_sqs_queue_policy.zip",
+      "sha256": "cdcbad10fd7113fa8c18e27fd674a71536e1c19ea1e5cf8cb2ece3275e547f3b",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "aws_sqs_queue_redrive_allow_policy",
+      "resource": "res_aws_sqs_queue_redrive_allow_policy",
+      "engine": "terraform",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "sqs_effects_reviewed": "true",
+        "r.queue_url": "https://sqs.us-east-1.amazonaws.com/123456789012/reviewed-dlq.fifo",
+        "r.redrive_allow_policy": "{\"redrivePermission\":\"byQueue\",\"sourceQueueArns\":[\"arn:aws:sqs:us-east-1:123456789012:reviewed-sqs.fifo\"]}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\res_aws_sqs_queue_redrive_allow_policy.zip",
+      "sha256": "8166935cdb925ab5bbf8b6adf2ffe52c6718163ed6ef4588bf3b5c63953d389c",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "aws_sqs_queue_redrive_policy",
+      "resource": "res_aws_sqs_queue_redrive_policy",
+      "engine": "terraform",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "sqs_effects_reviewed": "true",
+        "r.queue_url": "https://sqs.us-east-1.amazonaws.com/123456789012/reviewed-sqs",
+        "r.redrive_policy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-dlq\",\"maxReceiveCount\":3}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\res_aws_sqs_queue_redrive_policy.zip",
+      "sha256": "561aaf03bfe4431ef6dd9f3df9584867c026fc05f980a5e0fb43c5ae5daf1e5b",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "type": "AWS::SQS::Queue",
+      "resource": "cfn:AWS::SQS::Queue",
+      "engine": "cloudformation",
+      "values": {
+        "sqs_effects_reviewed": "true",
+        "QueueName": "reviewed-native.fifo",
+        "FifoQueue": "true",
+        "ContentBasedDeduplication": "true",
+        "DeduplicationScope": "messageGroup",
+        "FifoThroughputLimit": "perMessageGroupId",
+        "MaximumMessageSize": 1048576,
+        "MessageRetentionPeriod": 86400,
+        "SqsManagedSseEnabled": "true",
+        "RedrivePolicy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-dlq.fifo\",\"maxReceiveCount\":3}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\cfn_AWS__SQS__Queue.zip",
+      "sha256": "326129762e1a83ef543c619a2a60e7bc5bac7a1bc9c1b4b6ecef8bd47ac9fc14",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed",
+        "MaximumMessageSize",
+        "RedrivePolicy"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true
+    },
+    {
+      "type": "AWS::SQS::QueueInlinePolicy",
+      "resource": "cfn:AWS::SQS::QueueInlinePolicy",
+      "engine": "cloudformation",
+      "values": {
+        "sqs_effects_reviewed": "true",
+        "Queue": "https://sqs.us-east-1.amazonaws.com/123456789012/reviewed-sqs",
+        "PolicyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReviewedProducer\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-sqs\"}]}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\cfn_AWS__SQS__QueueInlinePolicy.zip",
+      "sha256": "836961e7eadaf0f285074a020db5cd22c0c2495b4dd07e33ed2b902430c8e82d",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true
+    },
+    {
+      "type": "AWS::SQS::QueuePolicy",
+      "resource": "cfn:AWS::SQS::QueuePolicy",
+      "engine": "cloudformation",
+      "values": {
+        "sqs_effects_reviewed": "true",
+        "Queues": "[\"https://sqs.us-east-1.amazonaws.com/123456789012/reviewed-sqs\"]",
+        "PolicyDocument": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"ReviewedProducer\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Action\":\"sqs:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-sqs\"}]}"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\cfn_AWS__SQS__QueuePolicy.zip",
+      "sha256": "87e1cb3643d44ea02bf7e8c5021626f950ff656e879d514a371fe35b40413b3d",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true
+    },
+    {
+      "type": "simple-ansible",
+      "resource": "sqs_queue",
+      "engine": "ansible",
+      "values": {
+        "hosts": "localhost",
+        "aws_region": "us-east-1",
+        "queue_name": "reviewed-basic",
+        "visibility_timeout": 30
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-1NjiRk\\sqs_queue.zip",
+      "sha256": "b47da7f2f675f3581ec7d087b1530f525397506588c190c725d840f5fc68abfb",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "queue_name"
+      ],
+      "settings": [],
+      "currentSourceAllFilesExact": true
+    },
+    {
+      "type": "community.aws.sqs_queue",
+      "resource": "mod_community_aws_sqs_queue",
+      "engine": "ansible",
+      "values": {
+        "hosts": "localhost",
+        "check_mode": "true",
+        "r.name": "reviewed-module.fifo",
+        "r.region": "us-east-1",
+        "r.profile": "reviewed-existing-profile",
+        "r.state": "present",
+        "r.queue_type": "fifo",
+        "r.content_based_deduplication": "true",
+        "r.deduplication_scope": "messageGroup",
+        "r.fifo_throughput_limit": "perMessageGroupId",
+        "r.maximum_message_size": 1048576,
+        "r.message_retention_period": 86400,
+        "r.redrive_policy": "{\"deadLetterTargetArn\":\"arn:aws:sqs:us-east-1:123456789012:reviewed-dlq.fifo\",\"maxReceiveCount\":3}",
+        "sqs_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-k8BpUf\\mod_community_aws_sqs_queue.zip",
+      "sha256": "8e866bc241d2a40ac0316f8d1d2e64652190bc8141d4153dbabce0f2dcbdaa4e",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed",
+        "r.message_retention_period",
+        "r.redrive_policy",
+        "r.secret_key",
+        "sqs_effects_reviewed",
+        "explicit-absent-authoring-allowed-with-effects-review"
+      ],
+      "settings": [
+        {
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-k8BpUf\\module-settings-scrub.json",
+          "literalCredentialOmitted": true,
+          "editingUnchanged": true
+        }
+      ],
+      "currentSourceAllFilesExact": true
+    },
+    {
+      "type": "community.aws.sqs_queue",
+      "resource": "mod_community_aws_sqs_queue",
+      "engine": "ansible",
+      "values": {
+        "hosts": "localhost",
+        "check_mode": "true",
+        "r.name": "reviewed-unsuffixed",
+        "r.region": "us-east-1",
+        "r.profile": "reviewed-existing-profile",
+        "r.state": "present",
+        "r.queue_type": "fifo",
+        "r.content_based_deduplication": "true",
+        "r.deduplication_scope": "messageGroup",
+        "r.fifo_throughput_limit": "perMessageGroupId",
+        "r.maximum_message_size": 1048576,
+        "r.message_retention_period": 86400,
+        "r.redrive_policy": "{}",
+        "sqs_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-Q3IMxQ\\mod_community_aws_sqs_queue.zip",
+      "sha256": "934042406b2406f5bcb85baae9cd9ce8d7ec494fd9e28202dc66ee8a6d864e74",
+      "allBuilderFilesExact": true,
+      "guards": [
+        "sqs_effects_reviewed",
+        "r.message_retention_period",
+        "r.redrive_policy",
+        "r.secret_key",
+        "sqs_effects_reviewed",
+        "explicit-absent-authoring-allowed-with-effects-review"
+      ],
+      "settings": [
+        {
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sqs-expert-browser-Q3IMxQ\\module-settings-scrub.json",
+          "literalCredentialOmitted": true,
+          "editingUnchanged": true
+        }
+      ],
+      "variant": "documented-unsuffixed-fifo-empty-redrive",
+      "currentSourceAllFilesExact": true
+    }
+  ],
+  "offlineNativeAndModule": {
+    "native": [
+      {
+        "id": "cfn_AWS__SQS__Queue",
+        "version": "1.61.0",
+        "diagnostics": []
+      },
+      {
+        "id": "cfn_AWS__SQS__QueueInlinePolicy",
+        "version": "1.61.0",
+        "diagnostics": []
+      },
+      {
+        "id": "cfn_AWS__SQS__QueuePolicy",
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    ],
+    "ansible": [
+      {
+        "id": "sqs_queue",
+        "collection": "community.aws11.1.0",
+        "yamlParser": "6.0.4",
+        "moduleArgumentsValidated": true,
+        "yamlParsed": true
+      },
+      {
+        "id": "mod_community_aws_sqs_queue",
+        "collection": "community.aws11.1.0",
+        "yamlParser": "6.0.4",
+        "moduleArgumentsValidated": true,
+        "yamlParsed": true
+      },
+      {
+        "id": "mod_community_aws_sqs_queue-compat",
+        "collection": "community.aws11.1.0",
+        "yamlParser": "6.0.4",
+        "moduleArgumentsValidated": true,
+        "yamlParsed": true
+      }
+    ],
+    "ansibleCliRun": false,
+    "liveAwsCalls": 0
+  },
+  "guidedReuse": ".work/tmp/sqs-expert-source-reuse-ALI5xF/report.json",
+  "guidedPackages": 12,
+  "rawPreHook": [
+    {
+      "resource": "res_aws_sqs_queue",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "main.tf": "74d817eb85eb37d5d69adca1f29f4febaac2d1b49ef19f10b96a051254473f84"
+      },
+      "guideSha256": "2c29cc14f6c9232c6d75259cb8636232ed2ab9905fc45a115d85e50166268c05"
+    },
+    {
+      "resource": "res_aws_sqs_queue_policy",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "main.tf": "aba5c8521237c849cf9e8e330cf1445a13ba1762f0bec908dc84dcea23e7b9b3"
+      },
+      "guideSha256": "3abc974422c4dc3cc76457c66eb5a18674c82ec59abf3c51398109a6888b7c80"
+    },
+    {
+      "resource": "res_aws_sqs_queue_redrive_allow_policy",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "main.tf": "987ac037383b02ec5f52bd3524f4e0bbff76436e06e5964d2058f330f69cc61b"
+      },
+      "guideSha256": "cb7254dbcea0b61484c0fd27658e006e4d61dd16b660a76829c518d51aa1358d"
+    },
+    {
+      "resource": "res_aws_sqs_queue_redrive_policy",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "main.tf": "ed77140aaa251d966e23783e89c4a17c2aa865a00940d2ca57889cc79edf1dca"
+      },
+      "guideSha256": "0923369657c14c722a385ba70d35c73b4d18b456432048c2cc79dcebac4919d4"
+    },
+    {
+      "resource": "cfn:AWS::SQS::Queue",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "template.json": "62b3857b03d26afef735346230ce6a2f24161781f44430fe79992b3b190ec298"
+      },
+      "guideSha256": "17a070ec5d9d3c07bd631798d30b76a5e46633a7ac2d2a91820a19a59d547f2f"
+    },
+    {
+      "resource": "cfn:AWS::SQS::QueueInlinePolicy",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "template.json": "c1189f94a43162a06ac93cddc633b6fbfbd9b22aae30f267aa2982f71d485200"
+      },
+      "guideSha256": "e1050c394b41183e101aaa3e90af5fcb995ec74812602db55a5f0abcda54d235"
+    },
+    {
+      "resource": "cfn:AWS::SQS::QueuePolicy",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "template.json": "80a66bf2aec584d37a895bcc26484baba1a76a060f4539590f2d0ff92ac878e3"
+      },
+      "guideSha256": "daf1c163875a618553026aaf3202ec8a87b500a5356530f8921b73be12b264bd"
+    },
+    {
+      "resource": "sqs_queue",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "this.yml": "566cf4ce81ba3c7040b8470f94063aca5a05616bc37bdf6d6ba87377aeb81099",
+        "requirements.yml": "3baa30f0c7905c57d840dd9486d1fd9f18e824960b8cfa79acdf0859a0a19001",
+        "ansible.cfg": "300d29d261b5f3dfdcfaaacb2779e071c08af6ca75052a25034bd2a4b86394a5",
+        "inventory/hosts.yml": "aeb2b9220530967e8f358fbea64a5295bed77d8e7f4709cd81a1d4344a803695",
+        "README.md": "6f2a7e2e62c2ad033ff03ce03769ad0ea7b743ba7acc9a471ec7b579b136db37"
+      },
+      "guideSha256": "48903be6dd4f059ceacbf3728ad860c395110b80ad9bc6f47f3d4a0e11a973af"
+    },
+    {
+      "resource": "mod_community_aws_sqs_queue",
+      "allPreHookFilesExactExceptAdditiveReadmeGuideRow": true,
+      "files": {
+        "this.yml": "713b5af9347ffa548a1bfad49a43a438fb5615d7b566aaac33e634cdae2f1add",
+        "requirements.yml": "9868762eecc067cd8b1ed7660a41578bdacab600ba635310a1a879ee4b5d8b25",
+        "ansible.cfg": "300d29d261b5f3dfdcfaaacb2779e071c08af6ca75052a25034bd2a4b86394a5",
+        "inventory/hosts.yml": "aeb2b9220530967e8f358fbea64a5295bed77d8e7f4709cd81a1d4344a803695",
+        "README.md": "6f2a7e2e62c2ad033ff03ce03769ad0ea7b743ba7acc9a471ec7b579b136db37"
+      },
+      "guideSha256": "d9e8cf557023fe957257d4950521e4260cb4f73085beb99cbc112561a3054f3e"
+    }
+  ],
+  "tests": {
+    "focused": 7,
+    "touchedPathTypecheck": "No touched-path diagnostics .work/tmp/sqs-expert-typecheck-dec15.log after2argwrapper cleanup; unrelated pre-existing global vendor/shim errors remain"
+  },
+  "corrections": [
+    "Literal known same-type source/DLQ checks and maxReceiveCount1–1000; unresolved references require owner review",
+    "Current1MiB/seconds/FIFO throughput/SSE-KMS conflict bounds, resource-policy/redrive/destructive intent",
+    "Raw/fullmodule retention controls use seconds rather than generic day choices",
+    "Fullmodule AWS credential literals and arbitrary Jinja denied without echo, saved copy scrubbed without edit mutation; profile-vs-credential conflict guarded",
+    "Nested Ansible policy YAML explicitly unsupported instead of silently flattened; bounded JSON/simple dictionary variables retained",
+    "Documented fullmodule unsuffixed FIFO names and redrive_policy={} removal retained with intent; curated small play standard-only and actionable route to fullFIFO form"
+  ],
+  "preservation": {
+    "catalogChoices": "No catalog removal/new IDs; allnative3/raw4/Ansible2 choices retained",
+    "policyChoices": "present/absent, standard/fifo and referenced JSON/Jinja/CFN branches remain; no invented parameter workflow",
+    "otherEightGui": "Reused source-exact original8 after module-only compatibility correction",
+    "guided": "All12 complete current guided builder outputs exact prior9RMEIR, priorO0oGIC realAWS6.74 valid retained; no oldGUI/provider/mock replay",
+    "preHook": "All9baseline artifact files exact except additive RESOURCE-REVIEW READMEindex row; guides added"
+  },
+  "remainingWork": [
+    "Implement guided existing-DLQ selection with owner-bound regional/account/type/retention/encryption preflight, preserving current new/none modes.",
+    "Implement or explicitly reconcile the previously recorded policy/trigger integration workflow beyond resource-policy authoring; referenced producer/consumer permissions and delivery have not been verified.",
+    "Implement previously recorded producer/consumer clients, fair-queue and batching/partial-failure handling workflows.",
+    "Implement previously recorded bounded message redrive operational workflow with reviewed destination, velocity, permissions/encryption, duplicates and recovery.",
+    "Implement previously recorded SQS message migration/drain/cutover/rollback workflow; no message transfer is performed by current resource exports."
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "liveAwsCalls": 0,
+  "queueOrMessageOperations": 0,
+  "ansibleCliRun": false,
+  "providerRuns": 4,
+  "registryDownloads": false,
+  "planOrApply": false,
+  "sha256": {
+    ".work/tmp/sqs-expert-combined-qk6WGa/report.json": "09782db7a93666556186af493b2fd73dcc4f8d981d57861389caad270b6e9ebe",
+    ".work/tmp/sqs-expert-source-reuse-ALI5xF/report.json": "403087b6cf25fb8b072206c5a5a6069a681c94942569754b424bd4f4a976c2f7"
+  },
+  "limits": [
+    "These author resource settings, not runtime queue/message operations or complete existing-DLQ/trigger/client integration",
+    "No AnsibleCLI, messages/send/receive/delete/purge/redrive, live delivery/IAM/KMS/ownership or migration acceptance performed",
+    "Official community.aws11.1.0 module data/PyYAML validates rendered arguments/types/choices, not every runtime service combination",
+    "PrimarylatestAnsible11.2docs document unsuffixedFIFO/emptyredrive behavior; actual oldschema11.1inputs unchanged, live module execution not claimed",
+    "JSON/simpleJinja only in module policy fields; complex YAML requires manual JSON conversion or reviewed dictionary variable",
+    "No inferred classification/crypto/FIPS/CMVP/APL/ATO, bill or guaranteed savings; modules remain separate"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-sqs-queue.html",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/sqs_queue",
+    "https://docs.ansible.com/projects/ansible/latest/collections/community/aws/sqs_queue_module.html"
+  ]
+}

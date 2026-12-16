@@ -13,7 +13,7 @@ test('transfer and extra-day billing labels preserve cost ownership without inve
  }
  assert.match(SERVICE_ENTRY_GUIDANCE.aws!['aws-data-transfer']!.message,/same bytes are not charged twice/);
  assert.match(SERVICE_ENTRY_GUIDANCE.aws!['aws-snowball-extra-days']!.message,/included days twice/);
- assert.equal(SERVICE_ENTRY_GUIDANCE.aws!['aws-data-transfer-terminal'],undefined,'A physical transfer terminal is a separate workflow, not a billing alias');
+ assert.equal(SERVICE_ENTRY_GUIDANCE.aws!['aws-data-transfer-terminal']!.kind,'access','Physical terminal onboarding is separate from the data-transfer billing label');
 });
 
 test('Composer names share tool guidance while console shutdown preserves Toolkit authoring',()=>{
@@ -103,4 +103,13 @@ test('Fargate offers the actual ECS and EKS setup variants without inventing an 
  const routes=row.entryGuidance!.setups!;assert.equal(routes.length,3);
  assert.deepEqual(routes.map(route=>route.blueprint),['aws_service_ecs_application','aws_service_ecs','res_aws_eks_fargate_profile']);
  for(const route of routes)assert.ok(rows.find(r=>r.id===route.service)!.terraform.some(b=>b.id===route.blueprint),route.blueprint);
+});
+
+test('commercial onboarding access is bounded and unknown support-managed identity remains open',()=>{
+ const g=SERVICE_ENTRY_GUIDANCE.aws!;
+ for(const id of ['aws-training-and-certification','aws-professional-services','aws-enterprise-on-ramp','aws-incident-detection-and-response','aws-managed-services','aws-unified-operations','aws-data-transfer-terminal']){assert.equal(g[id]!.kind,'access');assert.equal(g[id]!.setup,undefined);assert.equal(g[id]!.setups,undefined);}
+ assert.equal(g['aws-support-managed-services'],undefined);
+ assert.match(g['aws-incident-detection-and-response']!.message,/primary onboarding path/);assert.match(g['aws-incident-detection-and-response']!.message,/operations are not implemented/);
+ assert.match(g['aws-managed-services']!.message,/API interfaces/);assert.match(g['aws-managed-services']!.message,/implements none/);
+ assert.match(g['aws-data-transfer-terminal']!.message,/Enterprise Support eligibility/);
 });

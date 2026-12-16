@@ -1,7 +1,7 @@
 {
   "date": "2026-12-15",
   "status": "locally-qualified-finite-workflow",
-  "scope": "Existing VM agent-based MGN planning for one full reviewed AWS GovCloud scope, two source identities, one region; existing Constraints and normal Reports flow",
+  "scope": "Linux only: Existing VM agent-based MGN planning for one full reviewed AWS GovCloud scope, two source identities, one region; existing Constraints and normal Reports flow",
   "uiProof": ".work/tmp/gov-boundary-ui-USXHDA/report.json",
   "finalReportProof": ".work/tmp/gov-reports-final-rzgsZI/report.json",
   "project": ".work/tmp/gov-reports-final-rzgsZI/gov-project.zip",
@@ -43,12 +43,19 @@
     "No ATO, APL, classification handling or cryptographic certification independently granted",
     "Complete reviewed scope only; subsets and scaled nonproduction copies unsupported",
     "No live AWS calls, deployment, plan/apply, source copying, registry download or live migration acceptance",
-    "No broader AWS, region, classification or platform completion claim"
+    "No broader AWS, region, classification or platform completion claim",
+    "Windows GovCloud migration executables remain withheld pending qualified transport/certificate configuration; retaining the plan and review reports is supported."
   ],
   "drivers": [
     "tools/check-gov-boundary-ui.mjs",
     "tools/check-gov-reports-final.mjs",
     "tools/check-gov-project-provider.mjs",
     "tools/check-gov-vault-name-console.mjs"
-  ]
+  ],
+  "migrationGuestOsQualification": {
+    "qualifiedMigrationGuestScope": "Linux existing registered agent-based VM migration only. The actual combined GovCloud GUI fixture uses Ubuntu 22.04 guests.",
+    "windowsMigration": "Withheld for every Windows OS ID, including Windows clients, pending a reviewed certificate-validated guest transport/bootstrap path. Commercial Windows qualification is separate.",
+    "guardProof": "docs/aws-gov-windows-hold-dec15.json",
+    "noIndependentAuthorization": true
+  }
 }

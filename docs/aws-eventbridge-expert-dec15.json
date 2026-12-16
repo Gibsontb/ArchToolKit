@@ -1,0 +1,711 @@
+{
+  "date": "2026-12-15",
+  "catalogEntry": "amazon-eventbridge",
+  "scope": "Finite current offered classic EventBridge guided1 + nine raw Terraform forms; no native/Ansible in this row. Other V2/Pipes/Scheduler/schema rows remain independent.",
+  "build": 1148,
+  "actualGuiProof": ".work/tmp/eventbridge-expert-combined-AAR4be/report.json",
+  "actualPackages": [
+    {
+      "id": "aws_cloudwatch_event_api_destination",
+      "resource": "res_aws_cloudwatch_event_api_destination",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_api_destination.zip",
+      "sha256": "be7a02eb7a6e45b6d7d00e60b20ea1beb3b98e0c98358c728671a0855573156f",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-api",
+        "r.connection_arn": "arn:aws:events:us-east-1:123456789012:connection/reviewed/11111111-2222-3333-4444-555555555555",
+        "r.http_method": "POST",
+        "r.invocation_endpoint": "https://api.example.com/events",
+        "r.invocation_rate_limit_per_second": 10
+      },
+      "settingsChecks": [
+        {
+          "label": "credential-url",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_api_destination-settings-credential-url.json",
+          "retained": false,
+          "editingUnchanged": true
+        },
+        {
+          "label": "public-query",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_api_destination-settings-public-query.json",
+          "retained": true,
+          "editingUnchanged": true
+        },
+        {
+          "label": "endpoint-reference",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_api_destination-settings-endpoint-reference.json",
+          "retained": true,
+          "editingUnchanged": true
+        }
+      ],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked",
+        "r.invocation_endpoint=https://synthetic:SYNTHETIC_ENDPOINT_SECRET@api.example.com/events blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "reusedExactRoot": true
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_archive",
+      "resource": "res_aws_cloudwatch_event_archive",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_archive.zip",
+      "sha256": "b345d4c2b48f1f7f264297a7fb299995f84df7be9d40386e04a1ff70fd6cafc9",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-archive",
+        "r.event_source_arn": "arn:aws:events:us-east-1:123456789012:event-bus/reviewed",
+        "r.retention_days": 30,
+        "r.event_pattern": "{\"source\":[\"com.example.reviewed\"]}"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "reusedExactRoot": true
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_bus",
+      "resource": "res_aws_cloudwatch_event_bus",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_bus.zip",
+      "sha256": "e0ac908b3a3e6bb31ac51e4e1c4416c0803e1304d9f25ffb6f8f92ae5ba1f8e9",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-events"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "reusedExactRoot": true
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_bus_policy",
+      "resource": "res_aws_cloudwatch_event_bus_policy",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_bus_policy.zip",
+      "sha256": "e9f4fe39328603fb88584101c17ee9b5ba62c993a8687e0a0d120e35a2a8f03c",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.event_bus_name": "reviewed-events",
+        "r.policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Sid\":\"Reviewed\",\"Effect\":\"Allow\",\"Principal\":{\"AWS\":\"arn:aws:iam::123456789012:root\"},\"Action\":\"events:PutEvents\",\"Resource\":\"arn:aws:events:us-east-1:123456789012:event-bus/reviewed\"}]}"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": [],
+        "reusedExactRoot": true
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_connection",
+      "resource": "res_aws_cloudwatch_event_connection",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_connection.zip",
+      "sha256": "6513888e813258848a5996fd98ac20bdd4bcfd870334535dce78fb52c0dc9ea9",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-connection",
+        "r.authorization_type": "API_KEY",
+        "b.auth_parameters.api_key": true,
+        "r.auth_parameters.api_key.key": "x-api-key",
+        "r.auth_parameters.api_key.value": "var.reviewed_api_key"
+      },
+      "settingsChecks": [
+        {
+          "label": "literal-http-value",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_connection-settings-literal-http-value.json",
+          "retained": false,
+          "editingUnchanged": true
+        },
+        {
+          "label": "http-reference",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_connection-settings-http-reference.json",
+          "retained": true,
+          "editingUnchanged": true
+        }
+      ],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked",
+        "r.auth_parameters.api_key.value=SYNTHETIC_CREDENTIAL_SECRET blocked",
+        "r.authorization_type=BASIC blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_endpoint",
+      "resource": "res_aws_cloudwatch_event_endpoint",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_endpoint.zip",
+      "sha256": "ab7371a905b862f4cfad0fd5c54ebf570c25c902f2add568eb68d2bb970f0b68",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-global-endpoint",
+        "r.event_bus.event_bus_arn": "arn:aws:events:us-east-1:123456789012:event-bus/reviewed",
+        "r.event_bus_secondary_arn": "arn:aws:events:us-west-2:123456789012:event-bus/reviewed",
+        "r.routing_config.failover_config.primary.health_check": "arn:aws:route53:::healthcheck/11111111-2222-3333-4444-555555555555",
+        "r.routing_config.failover_config.secondary.route": "us-west-2",
+        "b.replication_config": true,
+        "r.replication_config.state": "DISABLED"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked",
+        "r.event_bus_secondary_arn=arn:aws:events:us-east-1:123456789012:event-bus/reviewed blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_permission",
+      "resource": "res_aws_cloudwatch_event_permission",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_permission.zip",
+      "sha256": "1a94f13974fbe6c01099d857692a78165f26681d84b448746142bce97ccdd30e",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.principal": "123456789012",
+        "r.statement_id": "ReviewedProducer",
+        "r.action": "events:PutEvents",
+        "r.event_bus_name": "reviewed-events"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_rule",
+      "resource": "res_aws_cloudwatch_event_rule",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-2O6vWM\\aws_cloudwatch_event_rule.zip",
+      "sha256": "9a17d01ab85b91dcc851d7d2e07e3995f003e7604fa0661d2d5a8b8f41df5886",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-rule",
+        "r.event_bus_name": "reviewed-events",
+        "r.event_pattern": "{\"source\":[\"com.example.reviewed\"]}",
+        "r.state": "DISABLED"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_target",
+      "resource": "res_aws_cloudwatch_event_target",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-1S734P\\aws_cloudwatch_event_target.zip",
+      "sha256": "07d465046beb7d54e4ef89a2e393e6d2d4c5ab4fc3fe3dcc4ca465f36a3e9c70",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.rule": "reviewed-rule",
+        "r.target_id": "reviewed-ecs",
+        "r.arn": "arn:aws:ecs:us-east-1:123456789012:cluster/reviewed",
+        "r.role_arn": "arn:aws:iam::123456789012:role/reviewed-event-target",
+        "b.ecs_target": true,
+        "r.ecs_target.task_definition_arn": "arn:aws:ecs:us-east-1:123456789012:task-definition/reviewed:1",
+        "r.ecs_target.launch_type": "EC2",
+        "b.ecs_target.placement_constraint": true,
+        "r.ecs_target.placement_constraint.type": "distinctInstance"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked",
+        "r.ecs_target.placement_constraint.type=binpack blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_connection-basic",
+      "resource": "res_aws_cloudwatch_event_connection",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-93ztjY\\aws_cloudwatch_event_connection-basic.zip",
+      "sha256": "6c7a5c5c84b0ba1f6e57fe7292853e116a90c594a93cdc9be3c31b63b0ef1139",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-connection",
+        "r.authorization_type": "BASIC",
+        "b.auth_parameters.api_key": false,
+        "b.auth_parameters.basic": true,
+        "r.auth_parameters.basic.username": "reviewed-client",
+        "r.auth_parameters.basic.password": "var.reviewed_basic_password"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_cloudwatch_event_connection-oauth",
+      "resource": "res_aws_cloudwatch_event_connection",
+      "service": "amazon-eventbridge",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-93ztjY\\aws_cloudwatch_event_connection-oauth.zip",
+      "sha256": "e4f0e0b681a1a77eb381a608acf98868dd904a5c78d4b56d7fb05bbe5a419fc7",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "eventbridge_effects_reviewed": "true",
+        "r.name": "reviewed-connection",
+        "r.authorization_type": "OAUTH_CLIENT_CREDENTIALS",
+        "b.auth_parameters.api_key": false,
+        "b.auth_parameters.oauth": true,
+        "r.auth_parameters.oauth.authorization_endpoint": "https://auth.example.com/token",
+        "r.auth_parameters.oauth.http_method": "POST",
+        "b.auth_parameters.oauth.client_parameters": true,
+        "r.auth_parameters.oauth.client_parameters.client_id": "reviewed-client",
+        "r.auth_parameters.oauth.client_parameters.client_secret": "var.reviewed_client_secret"
+      },
+      "settingsChecks": [
+        {
+          "label": "credential-url",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-93ztjY\\aws_cloudwatch_event_connection-oauth-settings-credential-url.json",
+          "retained": false,
+          "editingUnchanged": true
+        },
+        {
+          "label": "public-query",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-93ztjY\\aws_cloudwatch_event_connection-oauth-settings-public-query.json",
+          "retained": true,
+          "editingUnchanged": true
+        },
+        {
+          "label": "endpoint-reference",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\eventbridge-expert-browser-93ztjY\\aws_cloudwatch_event_connection-oauth-settings-endpoint-reference.json",
+          "retained": true,
+          "editingUnchanged": true
+        }
+      ],
+      "negativeChecks": [
+        "eventbridge_effects_reviewed=false blocked",
+        "r.auth_parameters.oauth.authorization_endpoint=https://synthetic:SYNTHETIC_ENDPOINT_SECRET@api.example.com/events blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "liveDeployment": false,
+  "provider": {
+    "version": "6.74.0",
+    "actualRoots": 11,
+    "valid": true,
+    "zeroDiagnostics": true,
+    "registryDownloads": false,
+    "planOrApply": false,
+    "reuse": "First4 exact unchanged extracted roots retained within interrupted validator after harness split-variable comparison correction; no provider failure hidden."
+  },
+  "guidedReuse": ".work/tmp/eventbridge-expert-source-reuse-pZhgMS/report.json",
+  "guidedPackages": 33,
+  "allGuidedBuilderFilesExact": true,
+  "guidedProviderEvidence": ".work/tmp/service-package-validation-i9g5Gf/report.json",
+  "guidedMockPlanEvidence": ".work/tmp/eventbridge-plan-hhx1ZL",
+  "guidedMatricesRepeated": false,
+  "rawPreHookPreservation": [
+    {
+      "type": "aws_cloudwatch_event_api_destination",
+      "mainTfPreHookExact": true,
+      "sha256": "72508dc876b40797c06fa2a0abcde9d373bd18a8f4cb0827763666e85c9ed6ce"
+    },
+    {
+      "type": "aws_cloudwatch_event_archive",
+      "mainTfPreHookExact": true,
+      "sha256": "ff8e42615758f89b4064f5753fee339c11e7890548aae9fcacb3eb40bf61c0c1"
+    },
+    {
+      "type": "aws_cloudwatch_event_bus",
+      "mainTfPreHookExact": true,
+      "sha256": "f3140dbc105bf5b602e3b045cb8807e506523ff03b84886933700bc9f4503157"
+    },
+    {
+      "type": "aws_cloudwatch_event_bus_policy",
+      "mainTfPreHookExact": true,
+      "sha256": "beea855f92cc0d89e55749eceb291df40fe8e1f1d68db8eac26d7ca2782a8864"
+    },
+    {
+      "type": "aws_cloudwatch_event_connection",
+      "mainTfPreHookExact": true,
+      "sha256": "830c926278c1816407580254ea4cc4f9337417f54262d90d7e30bdfd7d86cf78"
+    },
+    {
+      "type": "aws_cloudwatch_event_endpoint",
+      "codeDelta": "Required endpoint second bus formerly duplicated primary; now explicit independently supplied secondary ARN",
+      "priorSha256": "7fe09afa9c0679026336ef5c576ad0a6920ca899809df76c878a8519050b10ae",
+      "currentSha256": "ae7a1495ea2a66ad5a97408fa4f5698f9e2f1c3bc3e5237b56fee690c9486c55"
+    },
+    {
+      "type": "aws_cloudwatch_event_permission",
+      "mainTfPreHookExact": true,
+      "sha256": "362339f0416989da5a66dc07e1ad88b8cf5c4a7d3042e18725e6e31dc7875097"
+    },
+    {
+      "type": "aws_cloudwatch_event_rule",
+      "mainTfPreHookExact": true,
+      "sha256": "34916626bef11b703c3d80890dfb97db797b56b9f0f70c6d091c837f170e3be5"
+    },
+    {
+      "type": "aws_cloudwatch_event_target",
+      "mainTfPreHookExact": true,
+      "sha256": "68d0a696a89f48622982988a04b86ed8c057a11e02c9671ff6ae809825b9cf3e"
+    }
+  ],
+  "exposedSchemaFields": [
+    {
+      "id": "res_aws_cloudwatch_event_api_destination",
+      "fields": [
+        "r.connection_arn",
+        "r.http_method",
+        "r.invocation_endpoint",
+        "r.name",
+        "r.description",
+        "r.invocation_rate_limit_per_second",
+        "r.region"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_archive",
+      "fields": [
+        "r.event_source_arn",
+        "r.name",
+        "r.description",
+        "r.event_pattern",
+        "r.kms_key_identifier",
+        "r.region",
+        "r.retention_days"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_bus",
+      "fields": [
+        "r.name",
+        "r.description",
+        "r.event_source_name",
+        "r.kms_key_identifier",
+        "r.region",
+        "r.tags",
+        "r.tags_all",
+        "b.dead_letter_config",
+        "r.dead_letter_config.arn",
+        "b.log_config",
+        "r.log_config.include_detail",
+        "r.log_config.level"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_bus_policy",
+      "fields": [
+        "r.policy",
+        "r.event_bus_name",
+        "r.region"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_connection",
+      "fields": [
+        "r.authorization_type",
+        "r.name",
+        "r.description",
+        "r.kms_key_identifier",
+        "r.region",
+        "b.auth_parameters.api_key",
+        "r.auth_parameters.api_key.key",
+        "r.auth_parameters.api_key.value",
+        "b.auth_parameters.basic",
+        "r.auth_parameters.basic.password",
+        "r.auth_parameters.basic.username",
+        "b.auth_parameters.connectivity_parameters",
+        "r.auth_parameters.connectivity_parameters.resource_parameters.resource_configuration_arn",
+        "b.auth_parameters.invocation_http_parameters",
+        "b.auth_parameters.invocation_http_parameters.body",
+        "r.auth_parameters.invocation_http_parameters.body.is_value_secret",
+        "r.auth_parameters.invocation_http_parameters.body.key",
+        "r.auth_parameters.invocation_http_parameters.body.value",
+        "b.auth_parameters.invocation_http_parameters.header",
+        "r.auth_parameters.invocation_http_parameters.header.is_value_secret",
+        "r.auth_parameters.invocation_http_parameters.header.key",
+        "r.auth_parameters.invocation_http_parameters.header.value",
+        "b.auth_parameters.invocation_http_parameters.query_string",
+        "r.auth_parameters.invocation_http_parameters.query_string.is_value_secret",
+        "r.auth_parameters.invocation_http_parameters.query_string.key",
+        "r.auth_parameters.invocation_http_parameters.query_string.value",
+        "b.auth_parameters.oauth",
+        "r.auth_parameters.oauth.authorization_endpoint",
+        "r.auth_parameters.oauth.http_method",
+        "b.auth_parameters.oauth.oauth_http_parameters.body",
+        "r.auth_parameters.oauth.oauth_http_parameters.body.is_value_secret",
+        "r.auth_parameters.oauth.oauth_http_parameters.body.key",
+        "r.auth_parameters.oauth.oauth_http_parameters.body.value",
+        "b.auth_parameters.oauth.oauth_http_parameters.header",
+        "r.auth_parameters.oauth.oauth_http_parameters.header.is_value_secret",
+        "r.auth_parameters.oauth.oauth_http_parameters.header.key",
+        "r.auth_parameters.oauth.oauth_http_parameters.header.value",
+        "b.auth_parameters.oauth.oauth_http_parameters.query_string",
+        "r.auth_parameters.oauth.oauth_http_parameters.query_string.is_value_secret",
+        "r.auth_parameters.oauth.oauth_http_parameters.query_string.key",
+        "r.auth_parameters.oauth.oauth_http_parameters.query_string.value",
+        "b.auth_parameters.oauth.client_parameters",
+        "r.auth_parameters.oauth.client_parameters.client_id",
+        "r.auth_parameters.oauth.client_parameters.client_secret",
+        "b.invocation_connectivity_parameters",
+        "r.invocation_connectivity_parameters.resource_parameters.resource_configuration_arn"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_endpoint",
+      "fields": [
+        "r.name",
+        "r.description",
+        "r.region",
+        "r.role_arn",
+        "r.event_bus.event_bus_arn",
+        "r.routing_config.failover_config.primary.health_check",
+        "r.routing_config.failover_config.secondary.route",
+        "b.replication_config",
+        "r.replication_config.state"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_permission",
+      "fields": [
+        "r.principal",
+        "r.statement_id",
+        "r.action",
+        "r.event_bus_name",
+        "r.region",
+        "b.condition",
+        "r.condition.key",
+        "r.condition.type",
+        "r.condition.value"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_rule",
+      "fields": [
+        "r.description",
+        "r.event_bus_name",
+        "r.event_pattern",
+        "r.force_destroy",
+        "r.name",
+        "r.name_prefix",
+        "r.region",
+        "r.role_arn",
+        "r.schedule_expression",
+        "r.state",
+        "r.tags",
+        "r.tags_all"
+      ]
+    },
+    {
+      "id": "res_aws_cloudwatch_event_target",
+      "fields": [
+        "r.arn",
+        "r.rule",
+        "r.event_bus_name",
+        "r.force_destroy",
+        "r.input",
+        "r.input_path",
+        "r.region",
+        "r.role_arn",
+        "r.target_id",
+        "b.appsync_target",
+        "r.appsync_target.graphql_operation",
+        "b.batch_target",
+        "r.batch_target.job_definition",
+        "r.batch_target.job_name",
+        "r.batch_target.array_size",
+        "r.batch_target.job_attempts",
+        "b.dead_letter_config",
+        "r.dead_letter_config.arn",
+        "b.ecs_target",
+        "r.ecs_target.task_definition_arn",
+        "r.ecs_target.enable_ecs_managed_tags",
+        "r.ecs_target.enable_execute_command",
+        "r.ecs_target.group",
+        "r.ecs_target.launch_type",
+        "r.ecs_target.platform_version",
+        "r.ecs_target.propagate_tags",
+        "r.ecs_target.tags",
+        "r.ecs_target.task_count",
+        "b.ecs_target.capacity_provider_strategy",
+        "r.ecs_target.capacity_provider_strategy.capacity_provider",
+        "r.ecs_target.capacity_provider_strategy.base",
+        "r.ecs_target.capacity_provider_strategy.weight",
+        "b.ecs_target.network_configuration",
+        "r.ecs_target.network_configuration.subnets",
+        "r.ecs_target.network_configuration.assign_public_ip",
+        "r.ecs_target.network_configuration.security_groups",
+        "b.ecs_target.ordered_placement_strategy",
+        "r.ecs_target.ordered_placement_strategy.type",
+        "r.ecs_target.ordered_placement_strategy.field",
+        "b.ecs_target.placement_constraint",
+        "r.ecs_target.placement_constraint.type",
+        "r.ecs_target.placement_constraint.expression",
+        "b.http_target",
+        "r.http_target.header_parameters",
+        "r.http_target.path_parameter_values",
+        "r.http_target.query_string_parameters",
+        "b.input_transformer",
+        "r.input_transformer.input_template",
+        "r.input_transformer.input_paths",
+        "b.kinesis_target",
+        "r.kinesis_target.partition_key_path",
+        "b.redshift_target",
+        "r.redshift_target.database",
+        "r.redshift_target.db_user",
+        "r.redshift_target.secrets_manager_arn",
+        "r.redshift_target.sql",
+        "r.redshift_target.statement_name",
+        "r.redshift_target.with_event",
+        "b.retry_policy",
+        "r.retry_policy.maximum_event_age_in_seconds",
+        "r.retry_policy.maximum_retry_attempts",
+        "b.run_command_targets",
+        "r.run_command_targets.key",
+        "r.run_command_targets.values",
+        "b.sagemaker_pipeline_target",
+        "b.sagemaker_pipeline_target.pipeline_parameter_list",
+        "r.sagemaker_pipeline_target.pipeline_parameter_list.name",
+        "r.sagemaker_pipeline_target.pipeline_parameter_list.value",
+        "b.sqs_target",
+        "r.sqs_target.message_group_id"
+      ]
+    }
+  ],
+  "newOperationalControls": [
+    "eventbridge_effects_reviewed, intent only and no authorization claim",
+    "Endpoint independent r.event_bus_secondary_arn, first field identity retained"
+  ],
+  "corrections": [
+    "Rule pattern/schedule text replaces argument-name pseudo-enum; visible DISABLED default retains ENABLED, all CloudTrail management events and expressions with effects intent",
+    "ECS placement constraints distinctInstance/memberOf replace placement-strategy choices, distinctInstance expression rejected",
+    "Kinesis partition_key_path is JSONPath text, not filesystem/private-key suggestions",
+    "Required endpoint event_bus pair formerly duplicated oneARN; now independent secondARN/var declaration, missing or duplicate fails",
+    "Connection matching APIkey/basic/OAuth block, all9 provider-declared sensitive values remain var-only without defaults and literal settings scrub",
+    "API-destination and OAuth endpoint userinfo rejected without diagnostic echo and removed from actual saved copy; public URL query and refs retained, no blanket URL purge",
+    "Effectful archive retention/grants/target attachment/external auth/failover require explicit intent; target input modes and bounded unique JSON guarded"
+  ],
+  "tests": {
+    "focusedPassed": 11,
+    "expertTests": 6,
+    "guidedTests": 5
+  },
+  "limits": [
+    "Nine raw resource authoring contracts, not all arbitrary target types, blocks, expressions or combinations",
+    "Baseline ECS target plus controls/negative guards does not prove every optional target runtime, Kinesis shard key outcome or service-specific API compatibility",
+    "No event sender/TestEventPattern/StartReplay/PutTargets/OAuth/Failover call or live AWS operation",
+    "Referenced role/key/network/bus/target existence, ownership, permissions, actual regional offering and producer/consumer compatibility remain independently reviewed",
+    "Incoming events, OAuth requests, active-rule target execution, replay/idempotency/DLQ/failover/recovery and actual retention not proved by local provider validation",
+    "Public URL query compatibility retained; arbitrary user-supplied event/input/header/policy/URL content is not automatically classified or scanned for every secret",
+    "No automatic event pricing, guaranteed savings, crypto/FIPS/CMVP, APL or ATO claim"
+  ],
+  "references": [
+    "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutRule.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PutTargets.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateConnection.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_CreateArchive.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_PlacementConstraint.html",
+    "https://docs.aws.amazon.com/eventbridge/latest/APIReference/API_KinesisParameters.html"
+  ]
+}

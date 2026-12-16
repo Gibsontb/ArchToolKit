@@ -4,14 +4,14 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 279,
-    "locallyVerified": 168,
-    "open": 534,
+    "reviewed": 288,
+    "locallyVerified": 179,
+    "open": 523,
     "integrationOpen": 4
   },
   "actionGroups": {
     "closed-local-review": {
-      "count": 168,
+      "count": 179,
       "ids": [
         "access-analyzer",
         "agent-toolkit-for-aws",
@@ -50,6 +50,7 @@
         "amazon-elastic-block-store",
         "amazon-elastic-inference",
         "amazon-elastic-transcoder",
+        "amazon-eventbridge",
         "amazon-eventbridge-pipes",
         "amazon-eventbridge-scheduler",
         "amazon-evs-license-included-fees",
@@ -90,6 +91,7 @@
         "aws-app-mesh",
         "aws-app2container",
         "aws-arc-zonal-shift",
+        "aws-billing-and-cost-management-recommended-actions",
         "aws-business-support",
         "aws-cloud-development-kit-aws-cdk",
         "aws-cloud-digital-interface-sdk",
@@ -104,25 +106,31 @@
         "aws-countdown",
         "aws-crypto-tools",
         "aws-data-transfer",
+        "aws-data-transfer-terminal",
         "aws-deep-learning-amis",
         "aws-deep-learning-containers",
         "aws-directory-service-data",
         "aws-elemental-mediastore",
         "aws-elemental-mediastore-data-plane",
+        "aws-enterprise-on-ramp",
         "aws-fargate",
+        "aws-free-tier",
         "aws-govcloud-us",
         "aws-identity-and-access-management-access-analyzer",
+        "aws-incident-detection-and-response",
         "aws-infrastructure-composer",
         "aws-iot-1-click",
         "aws-iot-analytics",
         "aws-iot-events",
         "aws-iot-things-graph",
+        "aws-managed-services",
         "aws-management-console",
         "aws-mobile-sdk-for-unity",
         "aws-opsworks",
         "aws-panorama",
         "aws-price-list-service",
         "aws-private-5g",
+        "aws-professional-services",
         "aws-proton",
         "aws-resource-groups",
         "aws-robomaker",
@@ -150,6 +158,9 @@
         "aws-toolkit-for-microsoft-azure-devops",
         "aws-toolkit-for-visual-studio-code",
         "aws-tools-for-powershell",
+        "aws-training-and-certification",
+        "aws-unified-operations",
+        "aws-wafv2",
         "cloudwatch-evidently",
         "contact-lens-for-amazon-connect",
         "cost-optimization-hub",
@@ -471,7 +482,7 @@
       ]
     },
     "review-and-implement-unwired-entry": {
-      "count": 140,
+      "count": 131,
       "ids": [
         "alexa-top-sites",
         "alexa-web-information-service",
@@ -497,27 +508,21 @@
         "aws-backup-search",
         "aws-billing-and-cost-management",
         "aws-billing-and-cost-management-dashboards",
-        "aws-billing-and-cost-management-recommended-actions",
         "aws-blockchain-templates",
-        "aws-data-transfer-terminal",
         "aws-deepracer",
         "aws-elemental-mediapackage-vod",
         "aws-elemental-on-premises",
         "aws-end-user-messaging-push",
         "aws-end-user-messaging-social",
         "aws-end-user-messaging-third-party-fees",
-        "aws-enterprise-on-ramp",
         "aws-events-api",
-        "aws-free-tier",
         "aws-glue-elastic-views",
         "aws-import-export",
         "aws-import-export-snowball",
-        "aws-incident-detection-and-response",
         "aws-iot-expresslink",
         "aws-iot-jobs-data-plane",
         "aws-license-manager-user-subscriptions",
         "aws-local-zones",
-        "aws-managed-services",
         "aws-marketplace",
         "aws-marketplace-agreement-service",
         "aws-marketplace-catalog-service",
@@ -533,7 +538,6 @@
         "aws-network-security-manager",
         "aws-parallelcluster",
         "aws-partner-central",
-        "aws-professional-services",
         "aws-rds-dataservice",
         "aws-re-post-private",
         "aws-schema-conversion-tool",
@@ -545,10 +549,8 @@
         "aws-support",
         "aws-support-managed-services",
         "aws-telco-network-builder",
-        "aws-training-and-certification",
         "aws-transform",
         "aws-trusted-advisor",
-        "aws-unified-operations",
         "aws-virtual-private-network",
         "awsmarketplace-metering",
         "claude-opus-5-amazon-bedrock-edition",
@@ -616,7 +618,7 @@
       ]
     },
     "reconcile-recorded-variant-coverage": {
-      "count": 35,
+      "count": 33,
       "ids": [
         "amazon-api-gateway",
         "amazon-athena",
@@ -635,7 +637,6 @@
         "amazon-elastic-kubernetes-service",
         "amazon-elasticache",
         "amazon-emr",
-        "amazon-eventbridge",
         "amazon-guardduty",
         "amazon-relational-database-service",
         "amazon-route-53",
@@ -651,7 +652,6 @@
         "aws-lambda",
         "aws-secrets-manager",
         "aws-systems-manager",
-        "aws-wafv2",
         "elastic-load-balancing"
       ]
     },
@@ -758,7 +758,14 @@
       ]
     }
   },
-  "sourceImplementationsToReview": [],
+  "sourceImplementationsToReview": [
+    {
+      "id": "aws_service_sts_assume_role",
+      "export": "AWS_STS_ASSUME_ROLE_SERVICE",
+      "file": "src/cloud/aws-sts-assume-role-service.ts",
+      "action": "review-source-not-currently-wired"
+    }
+  ],
   "integrationGates": [
     {
       "id": "inventory-once-and-units",
@@ -3646,10 +3653,10 @@
       "id": "amazon-eventbridge",
       "name": "Amazon EventBridge",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -3662,12 +3669,14 @@
         {
           "id": "classic-lambda-rule-bus-state-delivery-dlq-one-mib",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-nine-classic-eventbridge-resource-authoring",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Classic Lambda routing/delivery-DLQ subset locally qualified. New subscriber API/other targets/Pipes/Scheduler/archive/replay/crossaccount/advancedoperations/migration/live variants remain open.",
+      "openGates": [],
+      "rationale": "Current classic EventBridge authored interfaces locally qualified within explicit resource/dependency/effect limits; separate V2/Pipes/Scheduler/schema rows and independently authorized runtime/migration/cost/data-boundary acceptance remain distinct.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8085,21 +8094,30 @@
       "id": "aws-billing-and-cost-management-recommended-actions",
       "name": "AWS Billing and Cost Management Recommended Actions",
       "domain": "cost-governance",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_recommended_actions_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "caller-accessible-all-recommended-action-metadata",
+          "missingEvidence": []
+        },
+        {
+          "id": "one-category-filtered-recommended-action-metadata",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Caller-accessible recommended-action metadata reader implemented and locally qualified with explicit scope limitations. No action execution, account-only/org-complete visibility, savings aggregation, billing truth or live authorization inferred.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9093,10 +9111,10 @@
       "id": "aws-data-transfer-terminal",
       "name": "AWS Data Transfer Terminal",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -9104,10 +9122,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Use the Data Transfer Terminal getting-started and reservation workflow with the authorized transfer owner. Verify current facility availability, Enterprise Support eligibility and compatible equipment before booking. Approve source and receiving boundaries, device custody, transport, uploaded data and destination permissions; use the actual storage service workflow separately. This entry makes no reservation, uploads no data and provisions no terminal or storage resource. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9770,10 +9786,10 @@
       "id": "aws-enterprise-on-ramp",
       "name": "AWS Enterprise On Ramp",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -9781,10 +9797,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Enterprise On-Ramp is a legacy support subscription. AWS documents commercial discontinuation on January 1, 2027 and automatic upgrades to Enterprise Support during 2026; the notice preserves availability in GovCloud. Have the authorized support owner verify the actual account contract and transition. This entry changes no plan, opens no case and grants no workload authorization. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -9927,21 +9941,34 @@
       "id": "aws-free-tier",
       "name": "AWS Free Tier",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "dedicated-workflow",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_freetier_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "current-account-metadata-usage",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-account-metadata-account_plan",
+          "missingEvidence": []
+        },
+        {
+          "id": "current-account-metadata-both",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Bounded current-usage/account-plan metadata reader implemented and locally qualified; no infrastructure deployment, account mutation, billing total or independently verified entitlement/authorization implied.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10301,10 +10328,10 @@
       "id": "aws-incident-detection-and-response",
       "name": "AWS Incident Detection and Response",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -10312,10 +10339,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Confirm current subscription eligibility and account coverage with the support owner, then follow the IDR workload and alarm onboarding guide. AWS documents an IDR customer CLI as the primary onboarding path; operational Support API and Automation paths also exist. Those operations are not implemented by this access entry. Review inventory, alarm and incident metadata handling before sharing it. This entry installs no CLI, submits no case, subscribes no workload and does not configure Systems Manager Incident Manager. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11038,10 +11063,10 @@
       "id": "aws-managed-services",
       "name": "AWS Managed Services",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -11049,10 +11074,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Engage the authorized account and operations owners through AWS Managed Services to select the actual AMS operating model and follow its account, network and access onboarding guide. Review delegated permissions, managed scope, monitoring, logs, backup, data handling and contract charges before onboarding. AMS has change-management, reporting and Support API interfaces; this access entry implements none of those operational clients. It enrolls no account and changes no managed infrastructure. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -11838,10 +11861,10 @@
       "id": "aws-professional-services",
       "name": "AWS Professional Services",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -11849,10 +11872,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Use the AWS Professional Services contact path with the authorized procurement and project owners to agree migration or modernization scope, deliverables, responsibilities, data handling and charges. Build the agreed infrastructure through its actual service workflows. This entry contacts nobody, signs no engagement and deploys no resources. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13469,10 +13490,10 @@
       "id": "aws-training-and-certification",
       "name": "AWS Training and Certification",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -13480,10 +13501,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Use AWS Training and Certification to select role-based training, Skill Builder learning or certification preparation through the approved learner account. Verify course, exam and subscription terms with the training owner before booking or paying. This entry enrolls nobody, purchases no course or exam, and creates no workload infrastructure. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13587,10 +13606,10 @@
       "id": "aws-unified-operations",
       "name": "AWS Unified Operations",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "reference-route",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [],
@@ -13598,10 +13617,8 @@
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Finite commercial product-entry ACCESS/onboarding contract only: Unified Operations is an AWS Support offering with workload-specific onboarding and account coverage. Have the authorized account and support owners verify the contract and follow the documented prerequisites and alarm/security onboarding for the selected workloads. Review incident data sharing and quoted support charges separately. This entry buys no plan, enables no monitoring, opens no case and grants no workload ATO. AMS/IDR operational APIs and clients are not absent and are not qualified by this record; actual operational workflows remain outside this access entry contract.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -13763,10 +13780,10 @@
       "id": "aws-wafv2",
       "name": "AWS WAFV2",
       "domain": "identity-security",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
-      "state": "open",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -13779,12 +13796,14 @@
         {
           "id": "managed-baseline-count-enforce-ipv4-ipv6-regional-global",
           "missingEvidence": []
+        },
+        {
+          "id": "expert-six-native-resource-and-region-context-contract",
+          "missingEvidence": []
         }
       ],
-      "openGates": [
-        "variant-coverage-review"
-      ],
-      "rationale": "Managed baseline/IP allowlist/ALB association subset locally qualified. Custom/rate/bot-fraud/logging/otherresource/versioning/operations/migration/live variants remain open.",
+      "openGates": [],
+      "rationale": "Current guided and native WAFv2 authoring surfaces locally qualified within their actual regional/global API boundaries. CloudFront association uses Distribution.WebACLId, never the regional association API. Privacy/control references and static template checks do not establish actual production protection or authorization.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

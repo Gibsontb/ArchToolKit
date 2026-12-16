@@ -1,3 +1,4 @@
+import {govWindowsTransport} from '../../aws-gov-windows.ts';
 /**
  * The `aws-mgn` path (addendum A.6.5): AWS Transform MGN (formerly AWS
  * Application Migration Service; the API and the `aws mgn` CLI are
@@ -846,7 +847,7 @@ function files(items: readonly ManifestItem[], ctx: PathContext): Record<string,
     summary: 'AWS Transform MGN (formerly AWS Application Migration Service): agent, launch settings, test, cutover, finalize.',
     needs: ['aws', 'jq', 'terraform', 'sha256sum', ...(replication === 'agent' ? ['ansible-playbook'] : [])],
     functions: FUNCTIONS(replication, ctx.settings.lagSeconds.server,ctx.design.platforms.find(p=>p.platform==='aws'&&isGovMgnRegion(p.region))?.region??''),
-    verbs: V,
+    verbs: govWindowsTransport(ctx.plan)?govWindowsVerbs():V,
   });
   out[`${DIR}/replication-template.json`] = jsonText(replicationTemplate(ctx));
   out[`${DIR}/servers.json`] = jsonText(sortedServers);
@@ -881,3 +882,22 @@ export const AWS_MGN_GENERATOR: PathGenerator = Object.freeze({
 });
 
 export const GENERATORS: readonly PathGenerator[] = Object.freeze([AWS_MGN_GENERATOR]);
+
+/** Revalidate an existing reviewed Windows test instance without invoking start-test again. */
+function govWindowsVerbs():typeof V{
+ let test=V.test.replace('data=() passed=failed','data=() passed=failed existing=0');
+ test=test.replace('r="$(mgn_region', 'atk_ids_put aws-mgn "test:$id" failed\nr="$(mgn_region');
+ const skip='  atk_skip "$id" "a test instance is already running" testing "${data[@]}"';
+ const replacement=`  if [[ "$(jq -r --arg id "$id" '.items[] | select(.id == $id) | .os' "$ATK_HOME/manifest/items.json")" == win-2022 ]]; then
+    existing=1
+  else
+    atk_skip "$id" "a test instance is already running" testing "\${data[@]}"
+  fi`;
+ if(!test.includes(skip))throw Error('Gov Windows existing-test revalidation hook is missing');
+ test=test.replace(skip,replacement);
+ const before='[[ "$lc" == READY_FOR_TEST ]]';
+ test=test.replace(before,'if (( ! existing )); then\n'+before);
+ const after='ip="$(printf';
+ test=test.replace(after,'fi\n'+after);
+ return {...V,test};
+}

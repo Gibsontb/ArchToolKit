@@ -135,5 +135,11 @@
     "Preserves other authentication attributes; unsupported endpoint/TLS/accountvalidation/alias provider overrides fail closed",
     "No catalog or permanent dropdown rows added; wrappers resolve only imported IDs"
   ],
-  "liveDeployment": false
+  "liveDeployment": false,
+  "migrationGuestOsQualification": {
+    "qualifiedMigrationGuestScope": "Linux existing registered agent-based VM migration only. The actual combined GovCloud GUI fixture uses Ubuntu 22.04 guests.",
+    "windowsMigration": "Withheld for every Windows OS ID, including Windows clients, pending a reviewed certificate-validated guest transport/bootstrap path. Commercial Windows qualification is separate.",
+    "guardProof": "docs/aws-gov-windows-hold-dec15.json",
+    "noIndependentAuthorization": true
+  }
 }

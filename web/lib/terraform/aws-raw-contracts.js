@@ -1,3 +1,6 @@
+import{eventbridgeRawInputs,eventbridgeRawFindings,eventbridgeProcedure}from'../cloud/aws-eventbridge-expert.js';
+import{sqsRawInputs,sqsRawFindings,sqsProcedure}from'../cloud/aws-sqs-expert.js';
+import{acmRawInputs,acmRawFindings}from'./aws-acm-expert-contracts.js';
 import{codeStarRawInputs,codeStarRawFindings,codeStarProcedure}from'../cloud/aws-codestar-expert.js';
 import{ebsRawInputs,ebsRawFindings,ebsRawProcedure}from'./aws-ebs-expert-contracts.js';
 import{detectiveRawInputs,detectiveExpertFindings,detectiveExpertProcedure}from'../cloud/aws-detective-expert.js';
@@ -26,7 +29,10 @@ const KVS_TYPES=new Set(['aws_cloudfrontkeyvaluestore_key','aws_cloudfrontkeyval
 const TYPES = new Set(['aws_kinesis_firehose_delivery_stream', 'aws_fsx_windows_file_system','aws_codeguruprofiler_profiling_group',...KVS_TYPES]);
 const DROPDOWN_TYPES=new Set(['aws_cognito_user_pool','aws_cloudfront_cache_policy','aws_bedrockagent_agent_action_group','aws_appsync_source_api_association','aws_dx_bgp_peer','aws_scheduler_schedule','aws_networkmonitor_probe','aws_pipes_pipe','aws_account_primary_contact']);
 export function rawAwsInputs(type        , inputs                  )                   {
+  inputs=acmRawInputs(type,inputs);
   inputs=auroraRawInputs(type,inputs);
+  inputs=sqsRawInputs(type,inputs);
+  inputs=eventbridgeRawInputs(type,inputs);
   inputs=codeStarRawInputs(type,inputs);
   inputs=detectiveRawInputs(type,inputs);
   inputs=ebsRawInputs(type,inputs);
@@ -71,11 +77,12 @@ export function rawAwsInputs(type        , inputs                  )            
 
 export function rawAwsFindings(type        , values                 , inputs                           )            {
   if (!type.startsWith('aws_')) return [];
+  const acm=acmRawFindings(type,values);if(acm.length)return acm;
   const appflow=appflowRawFindings(type,values);if(appflow.length)return appflow;
   const hsmFindings=cloudhsmRawFindings(type,values);if(hsmFindings.length)return hsmFindings;
   const detective=detectiveExpertFindings(type,values);if(detective.length)return detective;
   const aurora=auroraRawFindings(type,values);if(aurora.length)return aurora;
-  const findings            = [...codeStarRawFindings(type,values),...ebsRawFindings(type,values),...infraFieldFindings(type,values),...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values),...infraRetentionFindings(type,values)];
+  const findings            = [...sqsRawFindings(type,values),...eventbridgeRawFindings(type,values),...codeStarRawFindings(type,values),...ebsRawFindings(type,values),...infraFieldFindings(type,values),...monitoringRawFindings(type,values),...dlmRawFindings(type,values),...coreExpertFindings(type,values),...pipesRegionRawFindings(type,values),...databaseWorkflowFindings(type,values),...governanceArchiveFindings(type,values),...infraRetentionFindings(type,values)];
   const value = (path        ) => String(values[`r.${path}`] ?? '').trim();
   const enabled = (path        ) => values[`b.${path}`] === true || values[`b.${path}`] === 'true';
   const fail = (path        , message        ) => findings.push(error('terraform.raw.contract', message, { path: `r.${path}` }));
@@ -122,6 +129,8 @@ export function rawAwsFindings(type        , values                 , inputs    
 
 export function rawAwsProcedure(type        )                     {
   const aurora=auroraRawProcedure(type);if(aurora)return aurora;
+  const sqs=sqsProcedure(type);if(sqs)return sqs;
+  const eventbridge=eventbridgeProcedure(type);if(eventbridge)return eventbridge;
   const codestar=codeStarProcedure(type);if(codestar)return codestar;
   const detective=detectiveExpertProcedure(type);if(detective)return detective;
   const ebs=ebsRawProcedure(type);if(ebs)return ebs;

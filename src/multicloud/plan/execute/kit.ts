@@ -1,3 +1,5 @@
+import {govWindowsTransport} from '../aws-gov-windows.ts';
+import {govWinrmRuntime} from './gov-winrm-runtime.ts';
 /**
  * `executionKit`: a decided, designed and waved plan becomes the execution
  * kit, `migration/execute/` (addendum A.6.2).
@@ -183,7 +185,17 @@ export function executionKit(
   // 4. the kit's own files
   const hasPs = Object.keys(files).some((f) => f.endsWith('.ps1')) || needs.some((n) => n.kind === 'pwsh-module');
   if (hasPs) needs.push(PWSH_NEED);
-  put('lib/atk.sh', renderLibSh(), 'core');
+  const winTransport=govWindowsTransport(plan);
+  if(winTransport){
+    const boundary=plan.awsMigrationBoundary!;
+    if(!boundary.review)throw Error('Review the current Gov Windows migration boundary before exporting executable code.');
+    const config={kind:'archtoolkit.gov-winrm',v:1,planId:plan.id,account:boundary.account,region:boundary.region,reviewSnapshot:boundary.review.snapshot,transport:winTransport,items:manifest.items.filter(i=>i.os?.startsWith('win')).map(i=>({id:i.id,sourceUid:i.source.sourceUid}))};
+    put('manifest/gov-windows-transport.json',JSON.stringify(config,null,2)+'\n','core');
+    put('lib/verify-gov-winrm.py',govWinrmRuntime(),'core');
+    put('GOV-WINDOWS-TRANSPORT.md',GOV_WINDOWS_TRANSPORT_GUIDE,'core');
+    needs.push({kind:'python-module',name:'cryptography',min:'42',why:'Validate the reviewed Gov Windows public client certificate, validity, clientAuth EKU and protected key pair.',install:'python3 -m pip install cryptography'});
+  }
+  put('lib/atk.sh', renderLibSh(!!winTransport), 'core');
   put('lib/resolve-host.py', INVENTORY_HOST_RESOLVER, 'core');
   put('lib/Atk.psm1', renderLibPs(), 'core');
   put('status.schema.json', renderStatusSchema(), 'core');
@@ -215,3 +227,14 @@ export function executionKit(
   for (const k of Object.keys(files).sort()) sorted[k] = files[k]!;
   return { files: sorted, findings, manifest, resolutions, needs };
 }
+
+const GOV_WINDOWS_TRANSPORT_GUIDE=`# Existing GovCloud Windows Server 2022 certificate transport
+
+This path requires an existing registered MGN source, a supported POSIX Ansible execution controller, pywinrm with certificate support and cryptography>=42. The Windows desktop authors and exports only. No CA, keys, guest certificates, local accounts or certificate mappings are created by this project.
+
+Set ATK_GOV_WINRM_CA_BUNDLE to the exact reviewed public CA PEM, ATK_GOV_WINRM_CLIENT_CERT to the exact reviewed single public client certificate PEM, and ATK_GOV_WINRM_CLIENT_KEY to its unencrypted private-key file. Keep the key owner-only (0600 or stricter), files owned by the execution user, no symlinks and parent directories protected from modification. Never store these bytes or credentials in the Plan or repository. Client certificate must be currently valid with explicit clientAuth EKU, key pair matching and existing local-account certificate mapping; operator evidence must cover approved authentication and client cryptographic modules/modes.
+
+Every test and cutover target must already expose HTTPS WinRM on 5986 with an approved CA chain and a certificate IP SAN for its CURRENT discovered private IPv4. MGN test and cutover launches can change that address. Arrange approved certificates/listeners through your existing operational process before validation. If validation fails while TESTING, correct the existing listener and rerun test: this profile revalidates the same instance without another launch. Cutover post-configuration repeats identity/TLS preflight. No self-signed/ignore or NTLM/password fallback is generated.
+
+Preflight binds exact plan/account/region/source/instance/phase tags, reviews public certificate digests, verifies chain/time/private-IP SAN and the local client certificate/key. Ansible independently validates HTTPS using these explicit paths. The TLS probe performs no WinRM commands; successful preflight is not application acceptance, authorization, FIPS validation or a revocation-policy assessment. Run the generated preflight and Ansible controller checks under your approved execution environment; agency crypto/revocation and least-privilege mapping decisions remain owner prerequisites.
+`;

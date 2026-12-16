@@ -10,6 +10,7 @@
 
                                                                                                          
 import { str } from '../../kit/blueprint.js';
+import{withSqsAnsible}from'../../cloud/aws-sqs-expert.js';
 import { playbookFiles } from '../from-plays.js';
 import { AWS_REGIONS, AZURE_LOCATIONS, GCP_REGIONS, GCP_ZONES, BOOL_OPTIONS } from './regions.js';
 import { HOSTS_INPUT } from './common.js';
@@ -779,5 +780,5 @@ const BLUEPRINTS                       = [
 export const AWS_ANSIBLE                 = {
   target: 'aws',
   label: 'Amazon Web Services (AWS)',
-  blueprints: BLUEPRINTS,
+  blueprints: BLUEPRINTS.map(b=>b.id==='sqs_queue'?withSqsAnsible(b,true):b),
 };

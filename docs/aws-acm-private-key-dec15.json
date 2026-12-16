@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15",
+  "status": "FOCUSED_PRIVATE_KEY_CORRECTION_LOCALLY_VERIFIED_SERVICE_REMAINS_OPEN",
+  "catalogEntry": "aws-certificate-manager",
+  "scope": "Existing raw aws_acm_certificate private_key/private_key_wo authoring and saved settings only; not full ACM or its native/Ansible/ACME workflows.",
+  "defect": "Actual source reproduction exported a synthetic plaintext private_key_wo without findings because provider write-only metadata was not marked sensitive by the form.",
+  "correction": "Both private-key arguments accept only protected variable references; mutually exclusive arguments and missing write-only rotation version block generation. The exported archive requires Terraform1.11. Saved settings remove literals without changing current editing values and preserve exact variable references and bounded numeric rotation counters.",
+  "normalGuiProof": ".work/tmp/acm-private-key-browser-IajoE7/report.json",
+  "projectSha256": "1894126589af72381b61fcc94755369966a662cfc4328405063d6df96dbce973",
+  "checks": {
+    "focusedTests": 10,
+    "actualRawDropdownAndDownload": true,
+    "literalBlockedWithoutDiagnosticEcho": true,
+    "savedLiteralRemovedReferenceRetained": true,
+    "editingValuesUnchanged": true,
+    "missingRotationBlocked": true,
+    "variableSensitiveWithoutDefault": true,
+    "actualArchiveTerraformMinimum": "1.11.0",
+    "actualArchiveCachedProvider": "6.74.0",
+    "providerValid": true,
+    "providerDiagnostics": [],
+    "pageErrors": [],
+    "externalRequests": [],
+    "liveAwsCalls": 0
+  },
+  "initialGuiFailure": "First focused GUI check exposed generic saved-settings stripping of safe private-key variable references and rotation counters. Exact closed-form exceptions corrected it; failed FhsBp2 run is not a pass.",
+  "primaryReference": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/acm_certificate.html.markdown",
+  "limitations": [
+    "No certificate issued/imported/exported, TLS consumer configured or private-key validity proven.",
+    "Sensitive variable display protection does not establish state/plan encryption or receiving-boundary approval.",
+    "Broader ACM coverage and AWS integration gates remain open."
+  ]
+}

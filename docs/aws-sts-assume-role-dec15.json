@@ -1,0 +1,64 @@
+{
+  "status": "PARTIAL_WORKFLOW_LOCAL_GUI_AND_SDK_PASS_POSIX_RECEIVER_UNVERIFIED",
+  "service": "aws-security-token-service",
+  "variant": "aws_service_sts_assume_role",
+  "date": "2026-12-15",
+  "contract": "One commercial existing assumed-role session → one independently reviewed target AssumeRole session, then exact target identity verification before sensitive local credential publication. Existing identity reader retained.",
+  "source": {
+    "src/cloud/aws-sts-assume-role-service.ts": "6cc62ebba2aff192b8892361767be55d90342bca1ef3fd07ec56e598dfd4b753",
+    "src/cloud/aws-sts-assume-role-files.ts": "25de360086ca0cf3e3870efe44bddddec14cc56a7120bda7eaf66a7dcad7bb30",
+    "src/cloud/aws-sts-assume-role-service.test.ts": "2573832583ba8000b8a4697c3707b252b88384273272e8931124f2826cc8d509"
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_enable-regions.html"
+  ],
+  "implementation": {
+    "regions": [
+      "us-east-1",
+      "us-west-2"
+    ],
+    "calls": [
+      "GetCallerIdentity with frozen source provider credentials",
+      "AssumeRole once, 900/1800/3600 seconds",
+      "GetCallerIdentity with issued credentials"
+    ],
+    "recipient": "POSIX owner-only0700 directory,0600 temp file,atomic no-overwrite hardlink,cleanup; nativeWindows receiver not qualified",
+    "prompts": "Optional external ID and MFA token runtime non-echo interactive prompts only; never GUI/config/commandline secret values",
+    "metadata": "UNCLASSIFIED/CUI exact receiving/retention and owner role/date/decision reference; independentlyVerified=false,authorizationGranted=false"
+  },
+  "localEvidence": {
+    "tests": "node --test src/cloud/aws-sts-assume-role-service.test.ts (2passed)",
+    "sdk": ".work/tmp/sts-assume-role-sdk-RwGjGV/report.json",
+    "scopedTypecheck": "Two NEW production modules pass strict/noUncheckedIndexedAccess ES2022/bundler noEmit; no globalprojectpass claim"
+  },
+  "remainingWork": [
+    "Automatic refresh/credential_process/application-consumer integration is not implemented.",
+    "SAML/web identity/GetSessionToken/GetFederationToken/workforce federation/root/IAM-user source/session policies/tags/trusted contexts and other regions/partitions/FIPS remain outside this finite workflow.",
+    "Actual POSIX receiving filesystem semantics and live owner-approved STS acquisition/role trust/MFA/application permissions remain unverified.",
+    "Existing service-wide unmet workflow requirements must not be removed merely for this bounded credential acquisition addition."
+  ],
+  "liveAwsCalls": 0,
+  "actualGui": ".work/tmp/sts-assume-role-browser-72vtUM/report.json",
+  "build": {
+    "modules": 1156,
+    "assets": 16
+  },
+  "runtimeAvailability": {
+    "wsl": false,
+    "docker": false,
+    "podman": false,
+    "nativePosixExecution": false
+  },
+  "gateEvidence": {
+    "requirements": "Primary AssumeRole API supports temporary credentials, exact role/session and optional MFA/external ID. Chained role sessions limited to onehour; finite2region existing-role source scope.",
+    "implementation": "NEW dedicated AssumeRole controller separate from identityreader. Exactsourcecheck/frozencredentials→singleAssumeRole→returnedrole/account/session/expiration→targetidentityverify; no automaticrefresh/federation/applicationclient.",
+    "input-validation": "TwofocusedTS tests cover2regions,strictroles/path/session/duration,classifications/ownerrefs/date and prompts-onlysecretshape. Runtime boundedduplicate/unknownJSON validation beforecredentials.",
+    "code-export": "Twoactual1156 GUIZIPs72vtUM match everycurrentfile, account/region/declaration retained,SDK-only IMPLEMENTATION containsnoTerraformcommands.",
+    "provider-validation": "Actualbotocore1.44.12 sourcecontroller16checksRwGjGV include2regional3call request/response models, MFA/externalID, identity/expiry failclosed, explicitnativeWindows rejection beforeprovider and mockpublicationcleanup. Socket/DNSblocked,0realAWS. POSIXreceiving filesystem NOT actuallyqualified; mocktestsdo notcloseit.",
+    "browser-flow": "RealnormalService/Buildwith/Serviceresource dropdowns2regions generate/exactdownload,unsupportedSECRET refusal, decisioneditinvalidates,0pageerrors/externalrequests. Existingidentityreaderretained.",
+    "procedures": "Exportedguide distinguishes credentialissuancefromauthorization,trust/rolepermissions/MFA prerequisites, onehourchain/sessionexpiry, promptmetadata/audit, protectedreceivingdir, nooverwrite, noautomaticconsumer/refresh and securedelete≠sessionrevocation. Uncertainfailurewarnscredentials/outputmayexist.",
+    "cost-inputs": "No liveprice/TCOmutation or savings inferred; useactualidentity/network/logging/operations assumptions separately.",
+    "data-boundary": "Syntheticcredentials only; explicitUNCLASSIFIED/CUI receiving/retention/ownerrecord has authorizationGranted=false/independentlyVerified=false. No rawcredentialstdout/commandlinecode; POSIXprivateoutput is sensitivesecretmaterial. No nativeWindows/Gov/FIPS/ATOclaim."
+  }
+}

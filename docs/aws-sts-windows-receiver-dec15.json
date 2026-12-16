@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-15",
+  "status": "ACTUAL_WINDOWS_NTFS_AND_BUILT_FIVE_FILE_GUI_PASS_PARTIAL_STS",
+  "service": "aws-security-token-service",
+  "variant": "native-windows-protected-credential-receiver",
+  "source": {
+    "src/cloud/aws-sts-windows-receiver-files.ts": "687181169da2d33614f63d282218333d502432fa957dc346f9c0daca09dc5794",
+    "src/cloud/aws-sts-assume-role-service.ts": "27b0a1ec9c373e9746a60cf3cda74891b99588e3bc6372d13586c7037243e092",
+    "src/cloud/aws-sts-assume-role-files.ts": "00de9279bf28e3d963f1df64381be2ed14a1809be08147e323c574f123f3bd27",
+    "src/cloud/aws-sts-assume-role-service.test.ts": "7234c8f6c889d483d629629fff41394741bcd4a5715ab2426e2fe0a0fdee7329"
+  },
+  "programs": {
+    "WINDOWS-RECEIVER.py": "a38681e5742906acc1f6fb006d6c9978ac96829c17be5133624257e1c1e705ec",
+    "ACQUIRE-ROLE.py": "79929bc5253bb137b8eaa10af70e756d2be4f9dccd0d060a352c2539c8634da3"
+  },
+  "primaryReferences": [
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew",
+    "https://learn.microsoft.com/en-us/windows/win32/api/aclapi/nf-aclapi-getsecurityinfo",
+    "https://learn.microsoft.com/en-us/windows/win32/api/sddl/nf-sddl-convertstringsecuritydescriptortosecuritydescriptorw",
+    "https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-movefileexw",
+    "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createdirectoryw"
+  ],
+  "actualWindowsProof": ".work/tmp/sts-windows-receiver-Xie0UZ/report.json",
+  "sdkModelReuse": ".work/tmp/sts-assume-role-sdk-L0K9JY/report.json",
+  "proofNotes": "The acquisition program matches the prior 16-case real SDK/model proof exactly. The new Windows receiver and acquisition program match the actual 15-case native NTFS proof exactly. No old model matrix is repeated merely for guide changes.",
+  "implementation": {
+    "preparation": "Explicit --prepare-output-directory creates a new private local fixed NTFS directory with the current TokenUser owner and protected single-owner full-control DACL at creation. Existing paths are never fixed up or deleted. This action exits before config or SDK credential lookup.",
+    "preflight": "Current owner/protected non-null DACL, single exact owner full-control ACE, NTFS local fixed volume, canonical non-device path and no reparse point in any component. Ancestor and receiving-directory handles include read-data/list access with no delete sharing and remain open across acquisition/publication.",
+    "publication": "CREATE_NEW private temporary file with explicit security attributes; actual owner/DACL checked before first write, WriteFile and FlushFileBuffers, no-replace MoveFileExW in the same directory, final owner/DACL/single-link check. Cleanup removes only a temporary file this operation successfully created.",
+    "secretHandling": "No credential/MFA/external-ID stdout, raw SDK errors, PowerShell, shell command or actual AWS operation in verification."
+  },
+  "actualCases": [
+    "real-prepare-action-before-credentials",
+    "real-NTFS-current-owner-protected-owner-only-DACL",
+    "real-controller-native-receiver-synthetic-payload",
+    "real-file-private-before-first-write-and-publication",
+    "real-published-file-owner-DACL-no-hardlinks",
+    "real-existing-file-before-credentials-no-overwrite",
+    "prepare-never-rewrites-existing-directory",
+    "real-inherited-DACL-fails-before-credentials",
+    "real-public-read-ACE-fails-before-credentials",
+    "real-directory-delete-sharing-lock",
+    "real-native-no-replace-race-and-temp-cleanup",
+    "real-CREATE_NEW-collision-never-deletes-existing-file",
+    "injected-flush-failure-real-NTFS-cleanup",
+    "real-junction-component-fails-before-credentials",
+    "UNC-ADS-traversal-paths-rejected"
+  ],
+  "remaining": [
+    "POSIX receiver semantics still lack genuine POSIX filesystem execution; Windows qualification does not infer them.",
+    "Other STS regions, partitions/FIPS, refresh, federation, workforce and application integration remain open.",
+    "Actual role/session issuance, IAM trust/MFA/application permissions and production authorization are not verified by synthetic local checks.",
+    "No resistance to the same user, administrator, SYSTEM, backup privileges or a compromised controller is claimed."
+  ],
+  "liveAwsCalls": 0,
+  "actualGui": ".work/tmp/sts-assume-role-browser-avGISp/report.json",
+  "build": {
+    "modules": 1160,
+    "assets": 16
+  },
+  "gates": {
+    "requirements": "User-required native Windows operation on local fixed NTFS, with no PowerShell PATH dependency. Microsoft primary API contracts were reviewed, and the exported implementation was exercised against the real Windows APIs. This is a bounded file-receiver contract, not all STS workflows.",
+    "implementation": "New standard-library ctypes receiver uses current TokenUser, owner/protected single-owner DACL, local NTFS and component reparse checks, stable directory handles, explicit secure preparation, CREATE_NEW private file creation, flush and non-replacing same-directory MoveFileExW. POSIX code is retained.",
+    "input-validation": "Path, owner, DACL, NTFS, reparse and existing-output checks precede SDK acquisition. Current source validation still rejects unsupported classifications, source/role/session/duration and owner records. Preparation is exclusive and never rewrites existing ACLs.",
+    "code-export": "Two actual build1160 GUI ZIPs in avGISp contain all five source-exact files and correct SDK-only IMPLEMENTATION with no Terraform commands. Windows helper and acquisition program exactly match native Xie0UZ proof; acquisition program exactly matches SDK16 L0K9JY proof.",
+    "provider-validation": "Fifteen actual NTFS/Win32 checks verify the real current host, owner-only protected ACL before first write and after publication, no-overwrite races, real failure cleanup, actual junction rejection and metadata-before-credentials. Sixteen real botocore model checks are retained by exact acquisition-program bytes. Zero AWS operations and no real credentials.",
+    "browser-flow": "Normal service/resource dropdowns, two regional configurations, UNCLASSIFIED/CUI generation and five-file downloads pass. Unsupported SECRET refuses export and edits invalidate previous generation. Zero page errors or external requests.",
+    "procedures": "Exported instructions describe the explicit native preparation action, owner-controlled local NTFS boundary, no unexpected ACL changes, no reparse/UNC/ADS/device paths, uncertain issuance/write failure handling, expiration and secure deletion versus revocation. Same-user/admin/SYSTEM/backup/compromised-controller resistance is not claimed.",
+    "cost-inputs": "No price, TCO mutation or savings is inferred. Native local receiver use does not change actual identity, audit, network or operational charges.",
+    "data-boundary": "Every filesystem and SDK payload is synthetic. No real credentials or AWS calls. Sensitive runtime output stays owner-only from creation; no tokens, MFA codes, external IDs or raw responses are logged. Owner declarations remain independentlyVerified=false and authorizationGranted=false."
+  }
+}

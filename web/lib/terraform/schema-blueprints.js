@@ -1,5 +1,7 @@
+import{eventbridgeConnectionSettings,eventbridgeApiDestinationSettings}from'../cloud/aws-eventbridge-expert.js';
 import{codeStarHostSettings}from'../cloud/aws-codestar-expert.js';
 import{auroraSnapshotSettings}from'./aws-aurora-expert-contracts.js';
+import{acmPrivateKeySettings}from'./aws-acm-expert-contracts.js';
 /**
  * One blueprint per resource, for every resource in the six VMware providers
  * and in the providers the Linux and Windows platforms build with (Active
@@ -743,7 +745,8 @@ function renderBlockBody(
       }
       const childVarPath = k === 0 ? [...varPath, name] : [...varPath, `${name}${k + 1}`];
       lines.push(`${indent}${name} {`);
-      lines.push(...renderBlockBody(child, values, childPath, `${indent}  `, out, rules, childVarPath));
+      const childValues=out.resourceType==='aws_cloudwatch_event_endpoint'&&childPath.join('.')==='event_bus'&&k===1?{...values,'r.event_bus.event_bus_arn':values['r.event_bus_secondary_arn']}:values;
+      lines.push(...renderBlockBody(child, childValues, childPath, `${indent}  `, out, rules, childVarPath));
       lines.push(`${indent}}`);
     }
   }
@@ -1062,6 +1065,7 @@ function materialize(type        , schema                )               {
       let main = wrapConfiguration(provider, values, [resource], out);
       if (type === 'aws_fsx_windows_file_system' && String(values['r.self_managed_active_directory.password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
       if (type === 'aws_rds_cluster' && String(values['r.master_password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
+      if (type === 'aws_acm_certificate' && String(values['r.private_key_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
       return { files: { 'main.tf': main, ...(procedure ? { 'RESOURCE-REVIEW.md': procedure } : {}) }, findings: out.findings };
     },
   };
@@ -1095,8 +1099,11 @@ export function resourceBlueprint(type        , prefix = 'vmw')            {
     group: sectionOf(provider, type),
     emits: [type],
     ...(type==='aws_ebs_snapshot_import'?{sanitizeSettings:ebsImportSettings}:{}),
+    ...(type==='aws_cloudwatch_event_api_destination'?{sanitizeSettings:eventbridgeApiDestinationSettings}:{}),
+    ...(type==='aws_cloudwatch_event_connection'?{sanitizeSettings:eventbridgeConnectionSettings}:{}),
     ...(['aws_codestarconnections_host','aws_codeconnections_host'].includes(type)?{sanitizeSettings:codeStarHostSettings}:{}),
     ...(type==='aws_rds_cluster_snapshot_copy'?{sanitizeSettings:auroraSnapshotSettings}:{}),
+    ...(type==='aws_acm_certificate'?{sanitizeSettings:acmPrivateKeySettings}:{}),
     get inputs()                            {
       return ready()?.inputs ?? [];
     },

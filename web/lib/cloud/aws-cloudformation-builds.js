@@ -1,4 +1,5 @@
 import{withCodeStarNative,CODESTAR_EXTRA_NATIVE_TYPES,MODERN_CODECONNECTIONS_NATIVE_TYPES}from'./aws-codestar-expert.js';
+import{withSqsNative,SQS_NATIVE_TYPES}from'./aws-sqs-expert.js';
                                                                   
 import{withAccessAnalyzerNative,ACCESS_ANALYZER_NATIVE_TYPES}from'./aws-access-analyzer-expert.js';
 import{withAppflowNative,APPFLOW_NATIVE_TYPES}from'./aws-appflow-expert.js';
@@ -70,6 +71,7 @@ export function awsCloudFormationBuild(type       )                    {
  if(CASES_EXPERT_TYPES.includes(type)){const cases=withCasesExpert(blueprint,type);return type==='AWS::Cases::Domain'?withConnectCasesSetup(cases):cases;}
  if(DETECTIVE_NATIVE_TYPES.includes(type))return withDetectiveExpert(blueprint,type);
  if(WAF_NATIVE_TYPES.includes(type))return withWafNativeExpert(blueprint,type);
+ if(SQS_NATIVE_TYPES.includes(type))return withSqsNative(blueprint,type);
  if(RESOURCEGROUPS_NATIVE_TYPES.includes(type))return withResourceGroupsNative(blueprint,type);
  if(CODESTAR_EXTRA_NATIVE_TYPES.includes(type)||MODERN_CODECONNECTIONS_NATIVE_TYPES.includes(type))return withCodeStarNative(blueprint,type);
  if(ACCESS_ANALYZER_NATIVE_TYPES.includes(type))return withAccessAnalyzerNative(blueprint,type);

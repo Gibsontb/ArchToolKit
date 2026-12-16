@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-15",
+  "status": "finite-local-owner-reconciliation-qualified",
+  "scope": "Small synthetic three-VM proof of the existing owner-resolution path. No application mapping was inferred for the original nine workloads.",
+  "proof": ".work/tmp/unassigned-owner-ui-1u1nDM/report.json",
+  "driver": "tools/check-unassigned-owner-ui.mjs",
+  "fixture": ".work/tmp/unassigned-owner-ui-1u1nDM/SYNTHETIC-two-known-one-unassigned.xlsx",
+  "before": ".work/tmp/unassigned-owner-ui-1u1nDM/first-retained-plan.json",
+  "ownerEdited": ".work/tmp/unassigned-owner-ui-1u1nDM/owner-edited-plan.json",
+  "after": ".work/tmp/unassigned-owner-ui-1u1nDM/final-resolved-plan.json",
+  "workflow": [
+    "Import the synthetic RVTools file through the homepage: two VMs with a known application and one VM with no application.",
+    "Complete the normal 39-answer wizard and reviewed Continue. All three source identities remain; the unassigned VM has a visible pending marker.",
+    "Use the existing Sources link “Type servers in by hand” to open the normal Servers grid. Type the known application into the blank VM’s App cell.",
+    "Wait for autosave and reload. The edited App and all other VM facts persist; the pending marker continues to block executable exports.",
+    "Run the normal wizard again with the same answers, review the current three-VM scope, and Continue.",
+    "Reload the saved plan: all three identities remain, the pending marker is cleared, and target answers and typed recovery requirements are applied."
+  ],
+  "assertions": {
+    "markerClearedAfterContinue": true,
+    "mergedScopeIncludesEditedVm": true,
+    "vmCount": 3,
+    "target": "aws",
+    "actualRpos": [
+      "1h",
+      "1h",
+      "15m"
+    ],
+    "selectedRpoMaximum": "1h",
+    "liveAwsCalls": 0,
+    "region": "us-west-2",
+    "all3Rto": "1h",
+    "all3Criticality": "tier1",
+    "applicationStateWritesInjected": false,
+    "initialMarkerRows": 1,
+    "appAnswersRetained": 39,
+    "externalRequests": 0,
+    "stricterInheritedRpoPreserved": true,
+    "uniqueSourceUids": 3,
+    "pageErrors": 0,
+    "editedAppSurvivesReload": true,
+    "markerBlocksUntilReapply": true,
+    "ownerEditOnlyApp": true
+  },
+  "harnessNote": "The first harness expected every RPO to equal one hour. The actual saved plan showed that the newly grouped VM retained a stricter 15-minute RPO derived by the existing tier-1 application defaults. The assertion was corrected to respect the selected one-hour maximum. Production recovery rules were unchanged.",
+  "limits": [
+    "The original RVTools workbook was not reread, and no application was assigned to any of the real nine VMs.",
+    "No Foundation, pricing, provider, SDK matrix or live-operation test was repeated.",
+    "Clearing this pending-assignment marker does not grant production approval or resolve unrelated OS, RDM, Foundation or replication findings."
+  ],
+  "sourceChanges": "None. This proof used existing public UI controls and handlers only."
+}

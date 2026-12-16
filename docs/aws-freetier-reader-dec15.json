@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-15",
+  "catalogEntry": "aws-free-tier",
+  "builder": "aws_service_freetier_read",
+  "build": 1150,
+  "scope": "Three explicit SDK-only standard commercial global API modes: USAGE, ACCOUNT_PLAN and BOTH. Existing formerly unwired frozen row, no new catalog ID/pane.",
+  "actualGuiProof": ".work/tmp/freetier-reader-browser-wHi9Jn/report.json",
+  "sdkProof": ".work/tmp/freetier-reader-nmob8U/report.json",
+  "actualPackages": [
+    {
+      "mode": "USAGE",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\freetier-reader-browser-wHi9Jn\\USAGE.zip",
+      "sha256": "ad9f1800f9188ab204a17085bfea869e8aed67ac025f51c9dc6037452c6394b8",
+      "assets": {
+        "FREETIER-CONFIG.json": "26550670611be5dc8ec81dc6a164f1b3016e6557fe5b677b7dbb21f18d826231",
+        "READ-FREE-TIER.py": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f",
+        "SERVICE-SETUP.md": "bad4d67528ca3b8ad2351f55c5ecb05fb17dd4851a6009f2e88de97d462193b6",
+        "AUTHORIZATION-RECORD.template.json": "0f309414079f541865ffa7425edbe8d5b530f0df09668786848c3f1e1d5c3dee",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Free Tier",
+        "resource": "aws_service_freetier_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "FREETIER-CONFIG.json",
+          "READ-FREE-TIER.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "approvalGuard": true,
+      "accountMismatchGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f"
+    },
+    {
+      "mode": "ACCOUNT_PLAN",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\freetier-reader-browser-wHi9Jn\\ACCOUNT_PLAN.zip",
+      "sha256": "8d0b75caf6694722f08dbb6df6bc11c332f25751dfe517f9fcb73fa8664ecdab",
+      "assets": {
+        "FREETIER-CONFIG.json": "994ef3dab3422a32333bcfffa4670b72abd9cb17955614d200ee09626fe8c3e4",
+        "READ-FREE-TIER.py": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f",
+        "SERVICE-SETUP.md": "bad4d67528ca3b8ad2351f55c5ecb05fb17dd4851a6009f2e88de97d462193b6",
+        "AUTHORIZATION-RECORD.template.json": "0f309414079f541865ffa7425edbe8d5b530f0df09668786848c3f1e1d5c3dee",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Free Tier",
+        "resource": "aws_service_freetier_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "FREETIER-CONFIG.json",
+          "READ-FREE-TIER.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "approvalGuard": true,
+      "accountMismatchGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f"
+    },
+    {
+      "mode": "BOTH",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\freetier-reader-browser-wHi9Jn\\BOTH.zip",
+      "sha256": "88be2be162e800832ccdda944146cedc7385327cfaf68678ad4274e6d27b0e7e",
+      "assets": {
+        "FREETIER-CONFIG.json": "9d61283b3afc0ea462b7009a683265ee0ed0c96e3fa0afb537b7e70505a34f49",
+        "READ-FREE-TIER.py": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f",
+        "SERVICE-SETUP.md": "bad4d67528ca3b8ad2351f55c5ecb05fb17dd4851a6009f2e88de97d462193b6",
+        "AUTHORIZATION-RECORD.template.json": "0f309414079f541865ffa7425edbe8d5b530f0df09668786848c3f1e1d5c3dee",
+        "requirements.txt": "ca02cb3b982ffee63c60b365c1234bfeeecd631896c710efc582e8c4b06b6b8a"
+      },
+      "manifest": {
+        "kind": "archtoolkit.service-deployment",
+        "version": 1,
+        "platform": "aws",
+        "service": "AWS Free Tier",
+        "resource": "aws_service_freetier_read",
+        "engine": "terraform",
+        "region": "us-east-1",
+        "account": "123456789012",
+        "placementReference": "123456789012",
+        "files": [
+          "FREETIER-CONFIG.json",
+          "READ-FREE-TIER.py",
+          "SERVICE-SETUP.md",
+          "AUTHORIZATION-RECORD.template.json",
+          "requirements.txt",
+          "IMPLEMENTATION.md"
+        ]
+      },
+      "noTerraform": true,
+      "approvalGuard": true,
+      "accountMismatchGuard": true,
+      "classifiedGuard": true,
+      "editInvalidation": true,
+      "sdkProofRuntimeExact": true,
+      "runtimeSha256": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f"
+    }
+  ],
+  "sdk": {
+    "botocore": "1.44.12",
+    "boto3": "1.44.12",
+    "realStubberCases": [
+      {
+        "case": "both-preserves-units-zero-credits-expiration",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "usage-empty-intermediate-page-and-repeat-record-preserved",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "paid-plan-optional-credit-absent-not-zero",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "page-ceiling-labelled-incomplete",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "row-ceiling-bounds-request-and-labels-incomplete",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "repeated-token-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "wrong-caller-account-no-service-request",
+        "passed": true,
+        "requestedClients": [
+          "sts"
+        ],
+        "runtimeClientsClosed": [
+          "sts"
+        ]
+      },
+      {
+        "case": "wrong-caller-partition-no-service-request",
+        "passed": true,
+        "requestedClients": [
+          "sts"
+        ],
+        "runtimeClientsClosed": [
+          "sts"
+        ]
+      },
+      {
+        "case": "account-plan-owner-mismatch-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "observable-caller-drift-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "access-denied-is-not-empty-success",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "nonfinite-usage-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      },
+      {
+        "case": "elapsed-budget-after-service-call-fails",
+        "passed": true,
+        "requestedClients": [
+          "sts",
+          "freetier"
+        ],
+        "runtimeClientsClosed": [
+          "freetier",
+          "sts"
+        ]
+      }
+    ],
+    "preCredentialNegativeCases": 8,
+    "networkBlocked": true,
+    "liveAwsCalls": 0
+  },
+  "endpoints": {
+    "service": "https://freetier.us-east-1.api.aws",
+    "sts": "https://sts.us-east-1.amazonaws.com",
+    "signingRegion": "us-east-1",
+    "profile": "COMMERCIAL_STANDARD",
+    "sdkRulesetVerified": true,
+    "legacyMetaCaveat": "Ruleset and primary docs use api.aws; legacy client.meta endpoint can show amazonaws.com. Runtime explicitly pins primary api.aws and standard region/signature. No live reachability claim."
+  },
+  "apiBoundary": {
+    "operations": [
+      "GetFreeTierUsage",
+      "GetAccountPlanState"
+    ],
+    "identity": "STS GetCallerIdentity before/after; exact expected account/commercial ARN partition and returned accountPlan.accountId",
+    "unsupported": [
+      "UpgradeAccountPlan",
+      "GetAccountActivity",
+      "ListAccountActivities",
+      "purchases",
+      "credit eligibility decision",
+      "organization aggregation",
+      "GovCloud",
+      "China",
+      "FIPS endpoint qualification",
+      "date-range filtering"
+    ]
+  },
+  "dataSemantics": {
+    "usageRecords": "All returned records in order, no silent deduplication or mixed-unit aggregation; preserve optional vendor fields and finite amounts including zero",
+    "period": "API input lacks date-range parameters and response lacks per-record period timestamps; label documented month-to-date actual/current-month forecast context without invented dates",
+    "accountPlan": "FREE/PAID,status,optional expiration and remaining amount/unit retained; absent is not zero. This is API metadata, not a bill or independent eligibility verification",
+    "csv": "Formula-leading strings protected in CSV; original JSON strings retained"
+  },
+  "bounds": {
+    "maxPages": 20,
+    "maxPageSize": 1000,
+    "maxRows": 10000,
+    "maxElapsedSeconds": 60,
+    "maxUsageRecordBytes": 8388608,
+    "maxReportBytes": 16777216,
+    "incompleteTraversalExplicit": true,
+    "repeatedTokenFails": true,
+    "networkAttempts": 1,
+    "connectTimeoutSeconds": 3,
+    "readTimeoutSeconds": 10
+  },
+  "declarations": {
+    "helper": "Existing shared metadata authorization TS/Python validators; only MetadataReader type union adds free-tier",
+    "scope": "UNCLASSIFIED/CUI only; exact service/account/region/receiving boundary, owner/transfer/retention and authority applicability references",
+    "independentlyVerified": false,
+    "authorizationGranted": false
+  },
+  "priorReaderByteReuse": [
+    {
+      "file": ".work/tmp/metadata-authorization-dpA9Pf/control-catalog.py",
+      "sha256": "a2694f66cd370c773c5c0934fa7b56488b8e2db8ff45c4e2f6357eb8b6c514d5",
+      "currentProgramExact": true
+    },
+    {
+      "file": ".work/tmp/metadata-authorization-dpA9Pf/directory-data.py",
+      "sha256": "7e895f5477bc945ae579f20f2aa537fddc524501ce7556635c2e3bdeadea067e",
+      "currentProgramExact": true
+    }
+  ],
+  "checks": {
+    "focusedTests": 6,
+    "actualGuiModes": 3,
+    "approvalGuard": true,
+    "accountMismatchGuard": true,
+    "classifiedGuard": true,
+    "editInvalidation": true,
+    "allBuilderFilesExact": true,
+    "allRuntimeBytesExactSdkProof": true,
+    "exclusiveLocalOutput": true,
+    "noTerraform": true,
+    "providerRuns": 0,
+    "pageErrors": [],
+    "externalRequests": [],
+    "generatedReaderGuiInvocations": 0
+  },
+  "limits": [
+    "No live AWS/FreeTier entitlement/usage/account plan/credit/API outcome verified",
+    "No billed total, cross-unit aggregation, savings model or automatic TCO integration",
+    "Pagination and before/after identity checks are not an atomic cross-month/accounting snapshot",
+    "No automatic classification or protection of arbitrary user/AWS metadata; actual directory ACL/encryption/backups/retention remain operator responsibility",
+    "Configured network bounds are not a hard process kill deadline",
+    "No cryptographic module/FIPS/CMVP/APL/architecture/ATO authorization inferred from standard endpoint or references"
+  ],
+  "sha256": {
+    ".work/tmp/freetier-reader-browser-wHi9Jn/report.json": "d91557e6cbdc2495735a1a54b22da5a9c0d4b6d7dca386816b896028ab14ff11",
+    ".work/tmp/freetier-reader-nmob8U/report.json": "5a59073085ba35cd5837c116a3499ab4d9189b58650b39889aeb7f782cb950c2",
+    ".work/tmp/freetier-reader-nmob8U/READ-FREE-TIER.py": "3da2b05a97a36d79bf34996f937226744851db447fce3f7282bce42e0ad6c20f",
+    ".work/tmp/freetier-reader-nmob8U/FREETIER-CONFIG.json": "9d61283b3afc0ea462b7009a683265ee0ed0c96e3fa0afb537b7e70505a34f49"
+  },
+  "references": [
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_freetier_GetFreeTierUsage.html",
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_freetier_GetAccountPlanState.html",
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_freetier_FreeTierUsage.html",
+    "https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/",
+    "https://docs.aws.amazon.com/general/latest/gr/billing.html"
+  ]
+}

@@ -1,3 +1,4 @@
+import {govWindowsTransport} from '../../aws-gov-windows.ts';
 /**
  * What every wave script shares (addendum A.7, WP-12): the wave's view of the
  * manifest, the path families the orchestrators treat differently, the
@@ -54,6 +55,7 @@ export interface WaveItem {
 
 /** One wave: its items (in run order) and what the scripts need to know about it. */
 export interface WaveSpec {
+  readonly govWindows?:true;
   readonly n: number;
   readonly name?: string;
   readonly kind?: WaveKind;
@@ -117,6 +119,7 @@ export function waveSpecs(ctx: WaveContext): WaveSpec[] {
       foundationWaves: foundation.filter((f) => f < n),
       platforms,
       planId: ctx.manifest.planId,
+      ...(govWindowsTransport(ctx.plan)?{govWindows:true as const}:{}),
     };
   });
 }

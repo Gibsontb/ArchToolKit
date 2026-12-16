@@ -66,5 +66,11 @@
     "Gov MGN metadata must exclude export-controlled content under explicit owner handling decision; declaration not independent proof"
   ],
   "liveDeployment": false,
-  "finalFullProjectEvidence": "docs/aws-gov-full-project-dec15.json"
+  "finalFullProjectEvidence": "docs/aws-gov-full-project-dec15.json",
+  "migrationGuestOsQualification": {
+    "qualifiedMigrationGuestScope": "Linux existing registered agent-based VM migration only. The actual combined GovCloud GUI fixture uses Ubuntu 22.04 guests.",
+    "windowsMigration": "Withheld for every Windows OS ID, including Windows clients, pending a reviewed certificate-validated guest transport/bootstrap path. Commercial Windows qualification is separate.",
+    "guardProof": "docs/aws-gov-windows-hold-dec15.json",
+    "noIndependentAuthorization": true
+  }
 }

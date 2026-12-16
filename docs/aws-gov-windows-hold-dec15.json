@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "status": "finite-fail-closed-guard-qualified-not-windows-migration-completion",
+  "source": "src/multicloud/plan/aws-migration-boundary.ts",
+  "change": "The bounded GovCloud migration helper rejects all catalog Windows OS IDs until a reviewed certificate-validated transport/bootstrap path is supported. OS/platform choices and review-only plan/report exports remain available.",
+  "tests": {
+    "file": "src/multicloud/plan/aws-migration-boundary.test.ts",
+    "boundaryTestsPassed": 8,
+    "manifestReadOnlyTestPassed": 1,
+    "windowsIdsCovered": 8,
+    "classifications": [
+      "UNCLASSIFIED",
+      "CUI"
+    ],
+    "positiveGovFixturesExplicitlyLinux": true
+  },
+  "actualUi": {
+    "proof": ".work/tmp/gov-windows-hold-ui-gFPCc5/report.json",
+    "driver": "tools/check-gov-windows-hold-ui.mjs",
+    "build": 1154,
+    "classifications": [
+      "UNCLASSIFIED",
+      "CUI"
+    ],
+    "supportedPlanImport": true,
+    "portableReviewCleared": true,
+    "windowsServerAndClientChoicesPreserved": true,
+    "normalConstraintsReview": true,
+    "unsupportedWindowsFindingVisible": true,
+    "actualReportsReviewOnlyDownloads": 2,
+    "executableFilesEach": 0,
+    "plansAndReportsRetained": true,
+    "pageErrors": 0,
+    "externalRequests": 0
+  },
+  "auditBeforeFix": "docs/aws-gov-windows-transport-audit-dec15.json",
+  "preserved": [
+    "Commercial mixed Linux/Windows workflow",
+    "Verified Linux GovCloud workflow",
+    "Windows OS and platform dropdown choices",
+    "Reviewable Windows GovCloud plans and reports"
+  ],
+  "limits": [
+    "This guard is not implementation or qualification of secure GovCloud Windows transport. That is a separate authorized next task.",
+    "No certificate issuance, authentication implementation, installer, connection, Ansible execution, provider or live AWS operation was performed.",
+    "No ATO, agency crypto approval or CUI handling authority was inferred from declaration references."
+  ],
+  "sharedReviewRegistryEdited": false
+}

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-15",
+  "state": "FINITE_LARGE_VM_SOFTWARE_WORKFLOW_LOCALLY_QUALIFIED",
+  "evidence": {
+    "storage": "docs/estate-storage-atomic-dec15.json",
+    "actualEstate": "docs/aws-full-estate-entry-dec15.json",
+    "syntheticCode": "docs/aws-synthetic-scale-code-dec15.json",
+    "syntheticPricedCode": "docs/aws-scale-priced-code-dec15.json",
+    "indexing": "docs/aws-wizard-continue-indexing-dec15.json"
+  },
+  "broaderGateClosed": false,
+  "liveAcceptanceVerified": false,
+  "scope": "Actual original estate input/review preserves all default-scope identities; independent clean synthetic Linux/UEFI/non-RDM estate proves full commercial AWS code and compute-pricing integration at 15,254 VMs/377 applications.",
+  "originalEstate": {
+    "workloadVms": 16794,
+    "templates": 447,
+    "defaultScope": 15254,
+    "apps": 377,
+    "unassignedRetained": 9,
+    "reviewProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-full-estate-review-report-Wnsvd6\\review-project.zip",
+    "reviewSha256": "569c2b65d4d127336b06ac50425d31c15367123defee54a95269d402dd236abb",
+    "executableReadiness": false
+  },
+  "syntheticSoftware": {
+    "vms": 15254,
+    "apps": 377,
+    "codeProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-synthetic-scale-report-KLxopP\\project.zip",
+    "codeSha256": "5ab393e13e0fb11bfd1732a05eb4ac878e7fbeec1e1952661238a0b237cb2d89",
+    "codeGenerationErrors": 0,
+    "terraformRoots": [
+      {
+        "root": "synthetic-full-scale-code-qualification/apps/aws/prod/",
+        "valid": true,
+        "diagnostics": []
+      },
+      {
+        "root": "synthetic-full-scale-code-qualification/terraform/aws/",
+        "valid": true,
+        "diagnostics": []
+      }
+    ],
+    "pricedProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-scale-priced-project-GlLUvN\\project.zip",
+    "pricedSha256": "d7a2a79acd6da337d9670c6a527064916e3b398f220ec4af09852c6c97f5af52",
+    "pricingFiles": 4,
+    "originalAssignmentBytesPreserved": true,
+    "unchangedCodeFiles": 34373,
+    "computeOnlyMonthlyUsd": "1374667.5990000",
+    "syntheticRate": true
+  },
+  "measuredOptimization": {
+    "counterfactualOnly": true,
+    "beforeMs": 41396.6069,
+    "afterMs": 8224.3667,
+    "completeOutput": {
+      "bytes": 16781922,
+      "sha256": "0e2ca0967a7e5e40af38bcc3691c0ff85c340e01f9439e569b000149c28b6a56"
+    }
+  },
+  "limits": [
+    "Original estate still requires actual application grouping for nine VMs, Foundation design and resolution of replication blockers; synthetic data does not resolve those records.",
+    "Synthetic compute pricing is not an actual customer bill, full TCO, savings result, OS/license inference or target suitability approval.",
+    "No live credentials, cloud deployment, migration, Ansible playbook execution, source copy, agency authorization or ATO acceptance.",
+    "Four broader integration gates and wider AWS catalog qualification remain open."
+  ],
+  "recordScriptExecutedOnce": true
+}

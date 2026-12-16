@@ -1,3 +1,4 @@
+import {govWindowsTransport} from '../aws-gov-windows.js';
 /**
  * The Ansible inventory for a decided, designed plan (base design 2.7.4 and
  * addendum A.12.3): who the hosts are, which groups they are in, and how
@@ -394,7 +395,7 @@ export function inventoryModel(plan      , decision              , design       
     else {
       g.add(`platform_${d.platform}`);
       g.add(`os_kind_${d.kind}`);
-      if (d.kind === 'windows') g.add('bootstrap_windows');
+      if (d.kind === 'windows' && !(d.platform === 'aws' && govWindowsTransport(plan))) g.add('bootstrap_windows');
     }
     for (const [tag, prefix] of KEYED_TAGS) {
       const v = d.tags[tag] ?? '';
@@ -654,7 +655,7 @@ export function conditionalGroups(model                , platform               
   if (has('windows')) {
     out.windows = tagIn('atk_os_family', ['windows']);
     out.os_kind_windows = tagIn('atk_os_family', ['windows']);
-    out.bootstrap_windows = tagIn('atk_os_family', ['windows']);
+    if(has('bootstrap_windows')) out.bootstrap_windows = tagIn('atk_os_family', ['windows']);
   }
   for (const [group, engines] of ENGINE_GROUPS) if (has(group)) out[group] = tagIn('atk_db', engines);
   for (const m of ['replicate', 'rebuild']         ) if (has(`method_${m}`)) out[`method_${m}`] = tagIn('atk_method', [m]);
@@ -1161,7 +1162,15 @@ export function groupVars({ plan, design, model }                , findings     
     });
   }
   if (hasGroup('windows')) {
-    put('windows', [
+    const secureGov=govWindowsTransport(plan);
+    if(secureGov)put('windows','Existing GovCloud Windows Server 2022: reviewed CA-issued HTTPS listener and client-certificate/local-account mapping. POSIX controller only; no bootstrap, password or NTLM fallback.',{
+      ansible_connection:'winrm',ansible_port:5986,ansible_winrm_scheme:'https',
+      ansible_winrm_transport:'certificate',ansible_winrm_server_cert_validation:'validate',
+      ansible_winrm_ca_trust_path:"{{ lookup('ansible.builtin.env', 'ATK_GOV_WINRM_CA_BUNDLE', default=undef()) }}",
+      ansible_winrm_cert_pem:"{{ lookup('ansible.builtin.env', 'ATK_GOV_WINRM_CLIENT_CERT', default=undef()) }}",
+      ansible_winrm_cert_key_pem:"{{ lookup('ansible.builtin.env', 'ATK_GOV_WINRM_CLIENT_KEY', default=undef()) }}",
+    });
+    else put('windows', [
       'Windows targets: WinRM over HTTPS (5986), which the Terraform bootstrap opens',
       'from the management ranges only. NTLM with the local administrator until the',
       'domain join; the join play can switch to Kerberos after it.',

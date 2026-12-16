@@ -61,7 +61,7 @@ export function usageText(forPs = false)         {
 const verbStepPairs = VERBS.map((v) => `[${v}]=${VERB_STEP[v]}`).join(' ');
 
 /** The text of `lib/atk.sh`. */
-export function renderLibSh()         {
+function renderBaseLibSh()         {
   const gateCases = (Object.keys(GATE_ALIAS)                               ).map((g) => `    ${g}) alias=${GATE_ALIAS[g]} ;;`).join('\n');
   return code`#!/usr/bin/env bash
 # lib/atk.sh: the execution kit's shared library. Every bash script in the kit sources it.
@@ -746,4 +746,16 @@ ${verbs}
 
 atk_main
 `;
+}
+
+/** The reviewed Gov Windows path adds a fail-closed preflight after immutable host resolution. */
+export function renderLibSh(govWindows=false)       {
+ const text=renderBaseLibSh();if(!govWindows)return text;
+ const before='  python3 "$ATK_HOME/lib/resolve-host.py" --snapshot "$1.json" --manifest "$ATK_HOME/manifest/items.json" --selector "$2"';
+ const after=`  local resolved phase=target
+  resolved="$(python3 "$ATK_HOME/lib/resolve-host.py" --snapshot "$1.json" --manifest "$ATK_HOME/manifest/items.json" --selector "$2")" || return 3
+  case "$2" in src_*|*_sources) printf '%s\\n' "$resolved"; return 0 ;; *aws_test_*|*_test) phase=test ;; esac
+  python3 "$ATK_HOME/lib/verify-gov-winrm.py" --config "$ATK_HOME/manifest/gov-windows-transport.json" --manifest "$ATK_HOME/manifest/items.json" --inventory "$1.json" --hosts "$resolved" --phase "$phase" >&2 || return 3
+  printf '%s\\n' "$resolved"`;
+ if(!text.includes(before))throw Error('Gov Windows inventory preflight hook is missing');return text.replace(before,after);
 }

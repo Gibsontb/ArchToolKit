@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-15",
+  "status": "finite-local-priced-code-integration-qualified",
+  "scope": "Clean SYNTHETIC15254LinuxVMs/377apps, compute-only monthly rate mapping through normalTCO andReports UI",
+  "build": 1148,
+  "proof": ".work/tmp/aws-scale-priced-project-GlLUvN/report.json",
+  "driver": "tools/check-aws-scale-priced-project.mjs",
+  "supportedInputs": {
+    "plan": ".work/tmp/aws-synthetic-scale-code-pQUY6j/final-reloaded-plan.json",
+    "quote": ".work/tmp/aws-scale-priced-project-GlLUvN/SYNTHETIC-NOT-A-VENDOR-QUOTE.json",
+    "rvtools": ".work/tmp/aws-synthetic-scale-code-pQUY6j/synthetic-rvtools.xlsx"
+  },
+  "workflow": [
+    "Actual supportedRVTools and savedPlan file inputs; no app-state seeding",
+    "Normal standaloneTCO AWS/all scope with25visiblepagedrows",
+    "Select all15254matchingVMs acrosspages; explicitly selectLINUX,quote and730hours",
+    "Explicitownerreview, Apply toTCO andactualassignmentdownload",
+    "NormalReports imports exact originalassignment file; independentcurrentdesign reconciliation andexplicitreview",
+    "Actual combinedCODE+4pricingfiles projectZIP downloaded"
+  ],
+  "assignment": {
+    "bytes": 23794434,
+    "instances": 15254,
+    "originalBytesPreservedInProject": true,
+    "file": ".work/tmp/aws-scale-priced-project-GlLUvN/reviewed-assignment.json",
+    "sourceOperatingSystemLicensingInferred": false,
+    "oneInstancePerSourceVm": true,
+    "excluded": 0,
+    "uniqueSourceUids": 15254,
+    "storageChanged": false
+  },
+  "pricing": {
+    "monthlyPerInstanceUsd": "90.1185000",
+    "matchedCurrentDesign": 15254,
+    "instances": 15254,
+    "monthlyComputeUsd": "1374667.5990000",
+    "hourlyUsd": "0.1234500",
+    "fullTcoOrSavingsClaim": false,
+    "ramGiB": 8,
+    "exactBigIntRowSum": true,
+    "platform": "LINUX",
+    "rateType": "SYNTHETIC_NOT_A_VENDOR_QUOTE",
+    "instanceType": "m7i.large",
+    "actualBillingVerified": false,
+    "vcpu": 2,
+    "hours": "730",
+    "targetRegion": "us-west-2"
+  },
+  "project": {
+    "bytes": 393010085,
+    "providerRerun": false,
+    "generationErrors": 0,
+    "file": ".work/tmp/aws-scale-priced-project-GlLUvN/project.zip",
+    "sha256": "d7a2a79acd6da337d9670c6a527064916e3b398f220ec4af09852c6c97f5af52",
+    "hashBaseline": ".work/tmp/aws-synthetic-scale-report-KLxopP/code-artifact-hashes.json",
+    "priorCodeProof": ".work/tmp/aws-synthetic-scale-report-KLxopP/report.json",
+    "unchangedPriorCodeFiles": 34373,
+    "pricingFiles": [
+      "pricing/original-assignment.json",
+      "pricing/reconciliation.json",
+      "pricing/wave-pricing.md",
+      "pricing/wave-pricing.csv"
+    ],
+    "priorProviderProof": ".work/tmp/aws-synthetic-scale-report-KLxopP/provider-validation/report.json"
+  },
+  "timingsMs": {
+    "sourceAndPlanImported": 1840,
+    "reviewedTcoApplied": 3003,
+    "assignmentExported": 3286,
+    "pricingAttachedReviewed": 7163,
+    "pricedProjectDownloaded": 46132
+  },
+  "memorySamples": {
+    "peakClaim": false,
+    "nodeRssBytes": 1188556800,
+    "browserHeapBytes": 1610692579
+  },
+  "limits": [
+    "Synthetic software-integration proof only; original customerestate9unassigned/51replicationblockers unchanged",
+    "ExplicitLinux mapping is a planning declaration, not deployedimage or OS/licensing/billing approval",
+    "Compute-only run-rate; storage,RDM,sourcebaseline,calendarcashflow,otherinfrastructure,discounts,tax andsavingsnotqualified here",
+    "No liveprices,AWS calls,credentials,replication,deployments,plan/apply orcutover",
+    "No oldpricingmatrix orproviderretest; exactunchangedcode hashes reuse earlierlocalvalidation",
+    "No wholeAWS/platform completion claim"
+  ],
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "applicationStateWritesInjected": false
+}

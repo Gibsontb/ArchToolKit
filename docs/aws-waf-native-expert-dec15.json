@@ -1,0 +1,206 @@
+{
+  "date": "2026-12-15",
+  "status": "PROPOSED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "service": "aws-wafv2",
+  "build": "1148/16",
+  "browserProof": ".work/tmp/waf-native-browser-46Vz7u/combined-report.json",
+  "originalSixBrowserProof": ".work/tmp/waf-native-browser-hVzfQn/report.json",
+  "associationControlDelta": ".work/tmp/waf-native-browser-46Vz7u/report.json",
+  "sourceProof": ".work/tmp/waf-native-source-h5dkus/report.json",
+  "guidedReuse": ".work/tmp/waf-guided-reuse-PBEDgs/report.json",
+  "actualPackages": [
+    {
+      "id": "waf-ipv4",
+      "type": "AWS::WAFv2::IPSet",
+      "region": "us-west-2",
+      "values": {
+        "Scope": "REGIONAL",
+        "IPAddressVersion": "IPV4",
+        "Addresses": "[\"192.0.2.0/24\"]",
+        "Name": "ReviewedIPv4",
+        "waf_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-ipv4.zip",
+      "sha256": "461dac8a26295095effd40626d600390893886d68aaef40bb89b58585aba33a2",
+      "negativeChecks": [
+        "Unreviewed effects blocked",
+        "Unsupported /0 blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "waf-regex",
+      "type": "AWS::WAFv2::RegexPatternSet",
+      "region": "us-east-1",
+      "values": {
+        "Scope": "CLOUDFRONT",
+        "RegularExpressionList": "[\"reviewed.*\"]",
+        "Name": "ReviewedRegex",
+        "waf_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-regex.zip",
+      "sha256": "b9fb3bdff9d2d9463841dfed4c470e143ef6c6b47c049c42ff527cff09a459b3",
+      "negativeChecks": [
+        "Unreviewed effects blocked",
+        "CloudFront wrong explicit header region blocked without rewriting"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "waf-group",
+      "type": "AWS::WAFv2::RuleGroup",
+      "region": "us-west-2",
+      "values": {
+        "Scope": "REGIONAL",
+        "Name": "ReviewedGroup",
+        "Capacity": "10",
+        "VisibilityConfig": "{\"SampledRequestsEnabled\":false,\"CloudWatchMetricsEnabled\":false,\"MetricName\":\"ReviewedFixture\"}",
+        "waf_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-group.zip",
+      "sha256": "ad6bdec7ee418bbca5b40f04464562f170042f0b9e39c83adfea8319be5e634b",
+      "negativeChecks": [
+        "Unreviewed effects blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "waf-acl",
+      "type": "AWS::WAFv2::WebACL",
+      "region": "us-east-1",
+      "values": {
+        "Scope": "CLOUDFRONT",
+        "Name": "ReviewedACL",
+        "DefaultAction": "{\"Allow\":{}}",
+        "VisibilityConfig": "{\"SampledRequestsEnabled\":false,\"CloudWatchMetricsEnabled\":false,\"MetricName\":\"ReviewedFixture\"}",
+        "waf_effects_reviewed": "true"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-acl.zip",
+      "sha256": "520e29aabd0bdfc1b3798b8c5282f7d3464fb1690ce58d47b3797bf1213f1089",
+      "negativeChecks": [
+        "Unreviewed effects blocked",
+        "Sampling without privacy review blocked"
+      ],
+      "settingsChecks": [
+        {
+          "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-acl-context.json",
+          "savedRegionPreserved": true,
+          "headerConflictBlocked": true,
+          "sourceDownloadsWithheld": true,
+          "matchingHeaderExplicitlyRestored": true,
+          "duplicateRegionInputs": 0
+        }
+      ],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "waf-logging",
+      "type": "AWS::WAFv2::LoggingConfiguration",
+      "region": "us-east-1",
+      "values": {
+        "ResourceArn": "arn:aws:wafv2:us-east-1:123456789012:global/webacl/ReviewedGlobal/11111111-2222-3333-4444-555555555555",
+        "LogDestinationConfigs": "[\"arn:aws:logs:us-east-1:123456789012:log-group:aws-waf-logs-reviewed\"]",
+        "RedactedFields": "[{\"SingleHeader\":{\"Name\":\"authorization\"}}]",
+        "waf_effects_reviewed": "true",
+        "waf_privacy_reviewed": "true",
+        "waf_privacy_reference": "SYNTHETIC-REQUEST-DATA-DECISION"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-logging.zip",
+      "sha256": "2488e5e41d78d3f694c2b883cbe0d0fc47d4767e72a373a63620004469d2ab2e",
+      "negativeChecks": [
+        "Unreviewed effects blocked",
+        "Log privacy review absent blocked",
+        "Multiple logging destinations blocked",
+        "Unsupported log redaction field blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true
+    },
+    {
+      "id": "waf-association",
+      "type": "AWS::WAFv2::WebACLAssociation",
+      "region": "us-west-2",
+      "values": {
+        "ResourceArn": "arn:aws:elasticloadbalancing:us-west-2:123456789012:loadbalancer/app/reviewed/1234567890123456",
+        "WebACLArn": "arn:aws:wafv2:us-west-2:123456789012:regional/webacl/ReviewedRegional/11111111-2222-3333-4444-555555555555",
+        "waf_effects_reviewed": "true",
+        "waf_privacy_reviewed": "true",
+        "waf_privacy_reference": "SYNTHETIC-REQUEST-DATA-DECISION"
+      },
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-46Vz7u\\waf-association.zip",
+      "sha256": "fdd5bdb03285a8a2f301a5515f9869399dfe3017c8b8ae77c0c76cdf6730b655",
+      "negativeChecks": [
+        "Unreviewed effects blocked",
+        "Wrong CloudFront association API blocked"
+      ],
+      "settingsChecks": [],
+      "allResourceAndProcedureFilesExact": true,
+      "nativeLintReuse": {
+        "from": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\report.json",
+        "archive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\waf-native-browser-hVzfQn\\waf-association.zip",
+        "version": "1.61.0",
+        "findings": 0,
+        "reason": "Only newly introduced helper dropdown choices changed; actual template/procedure/context bytes are identical"
+      }
+    }
+  ],
+  "offlineValidation": {
+    "results": [
+      {
+        "type": "AWS::WAFv2::IPSet",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::WAFv2::RegexPatternSet",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::WAFv2::RuleGroup",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::WAFv2::WebACL",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::WAFv2::LoggingConfiguration",
+        "version": "1.61.0",
+        "findings": 0
+      },
+      {
+        "type": "AWS::WAFv2::WebACLAssociation",
+        "version": "1.61.0",
+        "findings": 0
+      }
+    ],
+    "network": false,
+    "liveOperations": false
+  },
+  "pageErrors": [],
+  "externalRequests": [],
+  "focusedTests": 7,
+  "offeredContract": "Existing guided WAFv2 setup plus six current native resource-authoring forms. Original REGIONAL/CLOUDFRONT/IPV4/IPV6 enums and all native properties retained. Only the newly introduced Association unresolved-reference helper is REGIONAL-only because that API is regional; Logging helper supports both. No new catalog entry or pane.",
+  "regionContext": "Existing header aws_region is type-safe allowlisted non-editable portable context only for these six blueprints. Save/Load retains it; conflicts with current visible header return no files before generation. No second region input, unknown CFN Region property, forced us-east-1 rewrite or claim that context is actual deployment identity.",
+  "limits": [
+    "No WAF, CloudFront, regional application, IAM, traffic, logs or samples queried/changed; no deployment",
+    "Native WebACLAssociation is regional only; CloudFront uses existing DistributionConfig.WebACLId route, not this association API",
+    "Arbitrary nested rule semantics, capacity, attack effectiveness, managed-rule versions, propagation, region/resource availability and effective permissions need independent owner/API/change-set validation",
+    "Logging redaction does not cover sampled requests; privacy review is a declaration, not verified declassification or actual delivery/redaction test",
+    "No live price, savings, crypto/FIPS/CMVP, civilian/DoD/State APL/product/architecture, classification authorization or ATO determination"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/AWS_WAFv2.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-wafv2-ipset.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-wafv2-webaclassociation.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-wafv2-loggingconfiguration.html",
+    "https://docs.aws.amazon.com/waf/latest/developerguide/waf-rule-statement-type-ipset-match.html"
+  ],
+  "liveDeployment": false
+}
