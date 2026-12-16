@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-15",
+  "preparedOnly": true,
+  "sha256": {
+    ".work/tmp/codeconnections-inspect-Uw5wwh/INSPECT.py": "ac77548a804a4a6514120892b4645c2113b4ba3bf100766191b38c05e6f4ffcd",
+    ".work/tmp/codeconnections-inspect-Uw5wwh/test.py": "c3b8a25cdf54501f07918d2606d542967935943bea18c3b4ec20b4bb79a9888b",
+    ".work/tmp/codeconnections-inspect-Uw5wwh/SOURCE-CONFIG.json": "be70890a3b20c9984617d66126a0084e6efe7276a44ba313920d9af63db33744",
+    ".work/tmp/codeconnections-plan-current.log": "d0c4f90546b9b48443e5c41ab10bd286d7e0afb52900579d70bdd37e0c0b4830",
+    ".work/tmp/codeconnections-browser-current.log": "835d376283aa9ad34ca46e9e26f400126eaa3fed69f91ec171954559d03d2414",
+    ".work/tmp/service-package-validation-752IzL/report.json": "0ec6ce4f49beef0d663ffc3426c2a641c1a4a3ae592ca1bb48057c567dfb8e5d",
+    ".work/tmp/codeconnections-modern-browser-xiG1UL/report.json": "0e668a59691b807132f348f52440f169ed461d6e9b4a7f3073c3bb5ddff9796e",
+    ".work/tmp/codestar-expert-browser-7qmniq/report.json": "323e7c4d0e9fbf815c06715c0fe59781b865cefd3fb728b6a0b3ac19f043e9bc",
+    ".work/tmp/codestar-expert-browser-Fa3shI/report.json": "8ffff273248931b9e5eea6e4bed3a3f5df7102cba3ecf234c1f41cad5a2b0848",
+    ".work/tmp/codestar-route-browser-wp3FBM/report.json": "21ffd6bdc8bbb6d3611fcb11abfff09fa89633fb87af259c6a85f0c7711dd098",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-0.zip": "4780cb41cabe6e6c712e5ea43bc55bd2c4ad88578f9b042459c46972cbca3ea0",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-1.zip": "fc637399ef1d51a4a66afc8cacce08ab6bfc6ff8678361dab10ca843acda9505",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-2.zip": "a284c2b1fd876003ef4d43219a1bf785336c984d4e3138b25cde98c111dd893e",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-3.zip": "19ffea99db5baa62957b8943edd8d9b52891479d06cde59989f3060bdfdba324",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-4.zip": "0c177760208941589e6fb1a4602ee4a5c5f925166f57c81cc6c889bb5bccae6d",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-5.zip": "aab99d0afba436b4cffab88221e5e623f20516cd929721c7d204a8aa1e162afd",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-6.zip": "dc1a22dfb3bb8025899f7889b2f87beee89333428976ab23d1fefa098ffd79ae",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-7.zip": "a70d1bbc8b8ce1c5b972dc315ef91bee84dfaf35f3250aa183c7f6d1cdd69205",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-8.zip": "05a21fdce1cbcb0c6774561b86983aeb7f4e6509e5ab6dd899a1ec27e5ea8ab6",
+    "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-service-forms-oTyBGW\\aws_service_codeconnections_pending-9.zip": "72711e1ba935c3d4967f60d9c63d0537fb176b35bdcaf0f187cc65a7bc37ee42"
+  },
+  "limits": "Historical SDK result count comes from checkpoint, not a newly executed SDK run. SOURCE-CONFIG old harness compact rewrite permits semantic equality only. Root must review and execute acceptance explicitly."
+}

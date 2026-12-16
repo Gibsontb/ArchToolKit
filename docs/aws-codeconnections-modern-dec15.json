@@ -1,0 +1,312 @@
+{
+  "date": "2026-12-15",
+  "catalogEntries": [
+    "aws-codeconnections",
+    "aws-codestar-connections"
+  ],
+  "scope": "Finite offered current CodeConnections union: canonical guided hosted-provider setup (three existing branches), modern two raw and two native resources, plus previously qualified legacy two raw and three native extras",
+  "recommendation": "Ready for parent one-time canonical and legacy alias finite authored-workflow record; no shared review records changed here",
+  "supersedesRemainingWorkOnly": "docs/aws-codestar-extra-dec15.json",
+  "modernProof": ".work/tmp/codeconnections-modern-browser-xiG1UL/report.json",
+  "modernInterfaces": [
+    {
+      "id": "aws_codeconnections_connection",
+      "resource": "res_aws_codeconnections_connection",
+      "service": "aws-codeconnections",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\res_aws_codeconnections_connection.zip",
+      "sha256": "cf9cda3b4e992b8c5d7ab341210848e618ae374eb8683fd876a093e92bdc8d15",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "r.name": "reviewed-modern-pending",
+        "r.provider_type": "AzureDevOps"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [
+        "host/provider conflict blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "aws_codeconnections_host",
+      "resource": "res_aws_codeconnections_host",
+      "service": "aws-codeconnections",
+      "engine": "terraform",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\res_aws_codeconnections_host.zip",
+      "sha256": "fe255edeb3281ed0e2016b959e320c87cfbb2aa1f9f38756fccb92b4aa02b460",
+      "values": {
+        "p.region": "us-east-1",
+        "p.allowed_account_ids": "123456789012",
+        "r.name": "reviewed-modern-host",
+        "r.provider_endpoint": "https://reviewed-git.example.com",
+        "r.provider_type": "GitLabSelfManaged",
+        "b.vpc_configuration": true,
+        "r.vpc_configuration.vpc_id": "vpc-0123456789abcdef0",
+        "r.vpc_configuration.subnet_ids": "subnet-0123456789abcdef0",
+        "r.vpc_configuration.security_group_ids": "sg-0123456789abcdef0"
+      },
+      "settingsChecks": [
+        {
+          "label": "credential",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\host-settings-credential.json",
+          "retained": false,
+          "editingUnchanged": true
+        },
+        {
+          "label": "public",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\host-settings-public.json",
+          "retained": true,
+          "editingUnchanged": true
+        },
+        {
+          "label": "reference",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\host-settings-reference.json",
+          "retained": true,
+          "editingUnchanged": true
+        }
+      ],
+      "negativeChecks": [
+        "r.provider_endpoint=https://synthetic-user:synthetic-secret@reviewed-git.example.com blocked"
+      ],
+      "sourceResourceExact": true,
+      "sourceProcedureExact": true,
+      "providerValidation": {
+        "version": "6.74.0",
+        "valid": true,
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AWS__CodeConnections__Connection",
+      "resource": "cfn:AWS::CodeConnections::Connection",
+      "service": "aws-codeconnections",
+      "engine": "cloudformation",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\cfn_AWS__CodeConnections__Connection.zip",
+      "sha256": "b00699b758b0e1a504dc9cf1f0d5d8cc739707ee2461b21bc8a3edf6512195c9",
+      "values": {
+        "ConnectionName": "reviewed-modern-pending",
+        "ProviderType": "AzureDevOps",
+        "Tags": "[{\"Key\":\"Owner\",\"Value\":\"reviewed\"}]"
+      },
+      "settingsChecks": [],
+      "negativeChecks": [],
+      "allSourceFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "AWS__CodeConnections__Host",
+      "resource": "cfn:AWS::CodeConnections::Host",
+      "service": "aws-codeconnections",
+      "engine": "cloudformation",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\cfn_AWS__CodeConnections__Host.zip",
+      "sha256": "48725dc809a00aef86a69ea6d8f5b8ed1e1ce7bb999957d5cc28651b59c18269",
+      "values": {
+        "Name": "reviewed-modern-host",
+        "ProviderType": "GitLabSelfManaged",
+        "ProviderEndpoint": "https://reviewed-git.example.com",
+        "VpcConfiguration": "{\"VpcId\":\"vpc-0123456789abcdef0\",\"SubnetIds\":[\"subnet-0123456789abcdef0\"],\"SecurityGroupIds\":[\"sg-0123456789abcdef0\"]}",
+        "Tags": "[{\"Key\":\"Owner\",\"Value\":\"reviewed\"}]"
+      },
+      "settingsChecks": [
+        {
+          "label": "credential",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\native-host-settings-credential.json",
+          "retained": false,
+          "editingUnchanged": true
+        },
+        {
+          "label": "public",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\native-host-settings-public.json",
+          "retained": true,
+          "editingUnchanged": true
+        },
+        {
+          "label": "parameter",
+          "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\codeconnections-modern-browser-xiG1UL\\native-host-settings-parameter.json",
+          "retained": true,
+          "editingUnchanged": true
+        }
+      ],
+      "negativeChecks": [
+        "ProviderType=AzureDevOps blocked",
+        "VpcConfiguration={\"VpcId\":\"x\",\"VpcId\":\"y\"} blocked",
+        "ProviderEndpoint=https://synthetic-user:synthetic-secret@reviewed-git.example.com blocked"
+      ],
+      "allSourceFilesExact": true,
+      "nativeLint": {
+        "version": "1.61.0",
+        "diagnostics": []
+      }
+    }
+  ],
+  "baselinePreservation": ".work/tmp/codestar-extra-source-reuse-bmnOCJ/report.json",
+  "legacyBaselineAndGuidedReuse": ".work/tmp/codestar-extra-source-reuse-BU8OaP/report.json",
+  "legacyActualProofs": [
+    ".work/tmp/codestar-expert-browser-7qmniq/report.json",
+    ".work/tmp/codestar-expert-browser-Fa3shI/report.json",
+    ".work/tmp/codestar-route-browser-wp3FBM/report.json"
+  ],
+  "canonicalGuided": [
+    {
+      "provider": "GitHub",
+      "oldQualifiedSource": "codeconnections-plan-unDvBt",
+      "allTfExact": true,
+      "files": [
+        {
+          "file": "versions.tf",
+          "sha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+        },
+        {
+          "file": "providers.tf",
+          "sha256": "1a8a19f203db6d3c305e004a271b2707e8bf5f5b08fbe38899bc879e321b8bb3"
+        },
+        {
+          "file": "main.tf",
+          "sha256": "6ef1a2192a3b79533100c01f1b58fd7f2c1c0bba029d6725c67edbc16fe45e8b"
+        },
+        {
+          "file": "outputs.tf",
+          "sha256": "b10191b1cc59838992fa93f49058ea17510b57585db41ef3e8debbd19cbdda69"
+        }
+      ],
+      "inspectorProgramBytesExact": true,
+      "sourceConfigJsonMeaningExact": true,
+      "sourceConfigByteCaveat": "Old runtime harness rewrote config compactly; semantic JSON equality only, not byte equality"
+    },
+    {
+      "provider": "GitLab",
+      "oldQualifiedSource": "codeconnections-plan-unDvBt",
+      "allTfExact": true,
+      "files": [
+        {
+          "file": "versions.tf",
+          "sha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+        },
+        {
+          "file": "providers.tf",
+          "sha256": "1a8a19f203db6d3c305e004a271b2707e8bf5f5b08fbe38899bc879e321b8bb3"
+        },
+        {
+          "file": "main.tf",
+          "sha256": "789665ba3b500d8b8761a96f72be7c072888e4860bffcba12a37a27cc50c3d09"
+        },
+        {
+          "file": "outputs.tf",
+          "sha256": "b10191b1cc59838992fa93f49058ea17510b57585db41ef3e8debbd19cbdda69"
+        }
+      ],
+      "inspectorProgramBytesExact": false,
+      "sourceConfigJsonMeaningExact": false,
+      "sourceConfigByteCaveat": null
+    },
+    {
+      "provider": "Bitbucket",
+      "oldQualifiedSource": "codeconnections-plan-unDvBt",
+      "allTfExact": true,
+      "files": [
+        {
+          "file": "versions.tf",
+          "sha256": "0e23a865a4af37c6a00c7a53f4d49f4fd815e0f5908fa4dbef94b5390950d01a"
+        },
+        {
+          "file": "providers.tf",
+          "sha256": "1a8a19f203db6d3c305e004a271b2707e8bf5f5b08fbe38899bc879e321b8bb3"
+        },
+        {
+          "file": "main.tf",
+          "sha256": "4a22d9f71bca3fc3e73bc278399d52912744f36e8bb80b752cc642e0614c3d29"
+        },
+        {
+          "file": "outputs.tf",
+          "sha256": "b10191b1cc59838992fa93f49058ea17510b57585db41ef3e8debbd19cbdda69"
+        }
+      ],
+      "inspectorProgramBytesExact": false,
+      "sourceConfigJsonMeaningExact": false,
+      "sourceConfigByteCaveat": null
+    }
+  ],
+  "exposedGroups": {
+    "rawConnection": [
+      "name",
+      "host_arn or provider_type (Terraform XOR)",
+      "region",
+      "tags",
+      "timeouts"
+    ],
+    "rawHost": [
+      "name",
+      "provider_endpoint",
+      "provider_type",
+      "region",
+      "tags",
+      "timeouts",
+      "vpc_configuration VPC/subnets/security groups/optional TLS certificate"
+    ],
+    "nativeConnection": [
+      "ConnectionName",
+      "ProviderType",
+      "HostArn (documented together with ProviderType supported)",
+      "Tags"
+    ],
+    "nativeHost": [
+      "Name",
+      "ProviderType",
+      "ProviderEndpoint",
+      "VpcConfiguration VPC/subnets/security groups/optional TLS certificate",
+      "Tags"
+    ]
+  },
+  "guards": [
+    "Raw installed providers use Host workflow then host_arn, not provider_type; public providers including AzureDevOps use Connection, not Host",
+    "Native Connection HostArn+ProviderType retains separate documented contract; no raw XOR applied",
+    "Modern native AzureDevOps hosted authoring retained from open-string registry and official Azure CLI/CloudFormation workflow despite older five-item property prose",
+    "Host endpoint HTTPS excludes embedded credentials/query/fragment; raw explicit Terraform references remain permitted; native accepts anchored plain SSM String reference only, not unqualified secure-string property support",
+    "Native nested JSON is bounded and unique-key; actual duplicate VPC JSON blocked",
+    "Actual Host SaveSettings raw/native removes unsafe endpoints, retains public values/references and leaves editing values unchanged"
+  ],
+  "finiteLimits": [
+    "Authored resource forms and explicit dependency/procedure contract, not all arbitrary expert combinations",
+    "Owner must separately verify exact region/provider support, IAM, repository scope, app installation and actual AVAILABLE state",
+    "SSM endpoint parameter content requires owner validation; reference syntax does not prove endpoint safety, ownership or authorization",
+    "No provider authorization, repository clone, pipeline execution, change set, plan/apply or live AWS calls",
+    "No price quotes, federal accreditation, FIPS certification or deployment readiness claim"
+  ],
+  "tests": {
+    "focused": 8,
+    "pageErrors": [],
+    "externalRequests": [],
+    "provider": "Two exact actual Terraform ZIPs cached AWS6.74.0 validate valid, zero diagnostics",
+    "native": "Two exact actual native templates cached cfn-lint1.61.0 clean, zero diagnostics",
+    "registryDownloads": false,
+    "planOrApply": false,
+    "liveOperations": false
+  },
+  "references": [
+    "https://docs.aws.amazon.com/dtconsole/latest/userguide/connections-create-azure.html",
+    "https://docs.aws.amazon.com/dtconsole/latest/userguide/welcome-hosts-workflow.html",
+    "https://docs.aws.amazon.com/dtconsole/latest/userguide/supported-versions-connections.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeconnections-connection.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-codeconnections-host.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references-ssm.html",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codeconnections_connection",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/codeconnections_host"
+  ],
+  "rootAcceptance": {
+    "state": "ACCEPTED_FINITE_CURRENT_OFFERED_UNION",
+    "script": "tools/record-aws-codeconnections-union-dec15.mjs --accept",
+    "executedOnce": true,
+    "canonicalAndLegacyIndependentlyReviewed": true,
+    "liveDeployment": false
+  }
+}

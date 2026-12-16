@@ -5,6 +5,7 @@ import {withAwsServiceEligibility} from '../cloud/aws-service-eligibility.ts';
 import {awsServiceDelivery} from '../cloud/aws-service-delivery.ts';
 import {servicePlacementAccount,rawAwsAccountBinding,rawAwsAccountSeed} from '../cloud/service-placement-account.ts';
 import {servicePlacementRegion,rawAwsRegionBinding} from '../cloud/service-placement-region.ts';
+import{withBlueprintHeaderContext,blueprintContextKeys}from'../kit/blueprint-settings-context.ts';
 import {error} from '../core/findings.ts';
 import { addServicesFor, type AddService } from '../cloud/add-service-catalog.ts';
 import { LANDING_ZONE_TARGETS } from './multicloud/landing-zone-flow.ts';
@@ -99,7 +100,7 @@ export function mountAddServicePage(root:HTMLElement):void {
     }
     const sourceBlueprints=engine.value==='cloudformation'?chosen.native.flatMap(type=>{const build=awsCloudFormationBuild(type);return build?[build]:[]}):engine.value==='ansible'?chosen.ansible:chosen.terraform;
     const readyBlueprints=sourceBlueprints.map(build=>build.id==='aws_estate_rehost'?withEstateInventoryReadiness(build):build);
-    const blueprints=platform.value==='aws'?readyBlueprints.map(build=>withAwsServiceEligibility(build,chosen?.availability)):readyBlueprints;
+    const blueprints=platform.value==='aws'?readyBlueprints.map(build=>withBlueprintHeaderContext(withAwsServiceEligibility(build,chosen?.availability),{aws_region:region.value})):readyBlueprints;
     if(!blueprints.length)return;
     if(requested&&(engine.value!==requested.engine||!blueprints.some(build=>build.id===requested.blueprint))){requestedSetup=undefined;generator.append(card('Setup unavailable',el('p',{text:'The related runtime setup resource is not loaded. Select a supported service resource explicitly; no unrelated form was substituted.'})));return;}
     const initialBlueprint=requested?blueprints.find(build=>build.id===requested.blueprint)!:blueprints[0]!;
@@ -115,7 +116,8 @@ export function mountAddServicePage(root:HTMLElement):void {
         if(currentGeneration!==generation)return;
         const placement=servicePlacementAccount(platform.value,result.values,account.value,result.blueprint);
         const findings=placement.conflict?[...result.findings,error('service.placement.account','The placement account and generated resource owner differ. Match the account selections before exporting this service project.',{path:'account'})]:result.findings;
-        const inputKeys=blueprints.find(build=>build.id===result.blueprint)?.inputs.map(input=>input.id)??[];
+        const generatedBlueprint=blueprints.find(build=>build.id===result.blueprint);
+        const inputKeys=[...(generatedBlueprint?.inputs.map(input=>input.id)??[]),...blueprintContextKeys(generatedBlueprint)];
         const generatedRegion=servicePlacementRegion(platform.value,result.values,region.value,result.blueprint,inputKeys);
         const regionBinding=platform.value==='aws'?rawAwsRegionBinding(result.values,result.blueprint,inputKeys):undefined;
         const accountBinding=platform.value==='aws'?rawAwsAccountBinding(result.values,result.blueprint):undefined;

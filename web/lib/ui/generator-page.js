@@ -17,6 +17,7 @@
  */
 
 import { el, append, replace, clear, downloadFile } from './dom.js';
+import{retainedBlueprintSettings,validateBlueprintSettingsContext}from'../kit/blueprint-settings-context.js';
 import { tarGz, zip } from '../kit/archive.js';
 import { buildVroPackage, readPackageSpec } from '../kit/vro-package.js';
 import { openCalculator } from './net-calc.js';
@@ -292,7 +293,7 @@ export function mountGeneratorPage(root             , options                  )
         envelope(options.settingsKind, {
           target,
           blueprint: blueprint?.id ?? null,
-          values: stripSecrets((blueprint?.sanitizeSettings?.(values)??values)                   ),
+          values: stripSecrets((blueprint?.sanitizeSettings?.(validateBlueprintSettingsContext(blueprint,values))??validateBlueprintSettingsContext(blueprint,values))                   ),
           ...(options.stack
             ? {
                 stackName: stackName.value.trim(),
@@ -314,10 +315,7 @@ export function mountGeneratorPage(root             , options                  )
         const loaded = isRecord(file.values) ? file.values : {};
         // A form still loading cannot say which fields it has; keep them all.
         const waiting = !!next.load && next.inputs.length === 0;
-        const known = new Set(['__name', ...next.inputs.map((i) => i.id)]);
-        const ignored = waiting ? [] : Object.keys(loaded).filter((k) => !known.has(k));
-        const kept                  = {};
-        for (const [k, v] of Object.entries(loaded)) if (waiting || known.has(k)) (kept                           )[k] = v;
+        const {kept,ignored}=retainedBlueprintSettings(next,loaded                   ,waiting);
         values = { ...values, ...kept };
         if (options.stack) {
           const saved = Array.isArray(file.stack) ? file.stack : [];

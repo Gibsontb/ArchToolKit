@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-15",
+  "scope": "Finite per-invocation appPeers indexing; no global cache or policy/identity/dependency-resolution change",
+  "before": ".work/tmp/wizard-continue-profile-7xjILF/report.json",
+  "after": ".work/tmp/wizard-continue-profile-I2cHk9/report.json",
+  "sameDerivedInputSha256": "312c60812fdae11d9b0e353f62cd0ab94b43515c6c9b37d9fd88f1cf47f4ed18",
+  "completeOutputExact": {
+    "bytes": 16781922,
+    "sha256": "0e2ca0967a7e5e40af38bcc3691c0ff85c340e01f9439e569b000149c28b6a56"
+  },
+  "counterfactualOnly": true,
+  "normalUiJourney": false,
+  "phaseBeforeMs": {
+    "read": 11.80340000000001,
+    "parse": 42.225900000000024,
+    "reconstruct": 30.20429999999999,
+    "applyWizardIntent": 41396.6069,
+    "serialize": 41.50489999999991
+  },
+  "phaseAfterMs": {
+    "read": 8.939799999999991,
+    "parse": 31.08789999999999,
+    "reconstruct": 19.004099999999994,
+    "applyWizardIntent": 8224.3667,
+    "serialize": 42.36659999999938
+  },
+  "applyRatio": 5.0334096727472035,
+  "applyReductionPercent": 80.13275165313127,
+  "tests": {
+    "passed": 35,
+    "files": [
+      "src/multicloud/plan/apps/connectors-index.test.ts",
+      "src/multicloud/plan/dependencies.test.ts",
+      "src/multicloud/plan/apps/design.test.ts"
+    ]
+  },
+  "semantics": [
+    "Exact app-order and app/server/database overwrite preserved",
+    "Database direct app OR any matching host membership, including duplicate host names across apps",
+    "Unchanged aliases/findApp, resolvedDependencies, unknown/ambiguous findings and raw DependsOn behavior",
+    "Indexes created per call; no cross-edit cache"
+  ],
+  "productionFiles": [
+    "src/multicloud/plan/apps/connectors.ts"
+  ],
+  "limits": [
+    "One before/after inspector-profiled counterfactual run, not normal UI latency or general speed guarantee",
+    "Same source facts and resulting complete serialized plan bytes/hash, no clock normalization",
+    "No original workbook read, source/Plan store writes or live actions"
+  ]
+}

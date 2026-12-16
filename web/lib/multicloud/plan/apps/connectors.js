@@ -29,7 +29,7 @@ import {resolvedDependencies} from '../dependencies.js';
 
                                                                          
 import { PLATFORM_LABELS } from '../options.js';
-import { appDatabases, appPlanOf, appWorkloads, findApp } from './components.js';
+import { appPlanOf, findApp } from './components.js';
 
 /** One end of a connection: a cloud, or the data centre. */
                                                 
@@ -295,11 +295,37 @@ const MBPS                                   = { '1g': 1000, '2g': 2000, '5g': 5
 export function appPeers(plan      , appId        )                                                                                   {
   const app = findApp(plan, appId);
   if (!app) return [];
+  // Match appDatabases' direct-app OR hosted-on-an-app-server rule without
+  // rescanning the complete estate for every app. These indexes are local to
+  // this invocation: edits cannot leave cached ownership or dependencies stale.
+  const servers = new Map                  ();
+  const hostApps = new Map                     ();
+  for (const w of plan.workloads) {
+    const names = servers.get(w.app) ?? [];
+    names.push(w.name);
+    servers.set(w.app, names);
+    const apps = hostApps.get(w.name) ?? new Set        ();
+    apps.add(w.app);
+    hostApps.set(w.name, apps);
+  }
+  const databases = new Map                  ();
+  for (const d of plan.databases) {
+    const memberships = new Set([d.app]);
+    for (const host of d.hosts) for (const name of hostApps.get(host) ?? []) memberships.add(name);
+    for (const name of memberships) {
+      const names = databases.get(name) ?? [];
+      names.push(d.name);
+      databases.set(name, names);
+    }
+  }
   const owner = new Map                ();
+  // Preserve the original app order, and app -> server -> database overwrite
+  // order. In particular, duplicate server names may host a database in more
+  // than one app; do not invent a unique owner or resolve ambiguous endpoints.
   for (const a of plan.apps) {
     owner.set(a.name, a.name);
-    for (const w of appWorkloads(plan, a)) owner.set(w.name, a.name);
-    for (const d of appDatabases(plan, a)) owner.set(d.name, a.name);
+    for (const name of servers.get(a.name) ?? []) owner.set(name, a.name);
+    for (const name of databases.get(a.name) ?? []) owner.set(name, a.name);
   }
   const out = new Map                                                                     ();
   const note = (peer                    , dir              , kind                  )       => {

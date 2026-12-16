@@ -1,0 +1,751 @@
+{
+  "scope": "COUNTERFACTUAL Node CPU profile of actual applyWizardIntent using derived handed-off plan; not a normal UI journey or recovered exact pre-intent snapshot",
+  "source": {
+    "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-full-estate-entry-z4abox\\handed-off-plan.json",
+    "bytes": 16791768,
+    "sha256": "312c60812fdae11d9b0e353f62cd0ab94b43515c6c9b37d9fd88f1cf47f4ed18"
+  },
+  "reconstruction": [
+    "Original is new emptyPlan; imported source arrays retained from derived plan, not workbook reread",
+    "Apps/workloads reset to actual intake tier2 defaults; recovery/route edited markers removed; workload RPO/RTO reset4h, app RPO/RTO removed",
+    "AppPlans removed entirely so variants/platform/design/default component derivation are executed fresh",
+    "Logical database rows, source facts/identities, edges and intake findings retained from output; exact original pre-intent database/recovery history not recoverable and not claimed",
+    "Selected app IDs/answers/region/mode from actual saved wizard receipt; nine blank-app rows retained, not assigned selected answers",
+    "No IndexedDB/localStorage/Plan/source writes, no workbook import, no generated code or live operations"
+  ],
+  "phaseMs": {
+    "read": 11.80340000000001,
+    "parse": 42.225900000000024,
+    "reconstruct": 30.20429999999999,
+    "applyWizardIntent": 41396.6069,
+    "serialize": 41.50489999999991
+  },
+  "counts": {
+    "apps": 377,
+    "workloads": 15254,
+    "databases": 907,
+    "unassigned": 9,
+    "preAppPlans": 0,
+    "resultAppPlans": 377,
+    "resultComponents": 687,
+    "edges": 0,
+    "workloadDependsOn": 90
+  },
+  "output": {
+    "bytes": 16781922,
+    "sha256": "0e2ca0967a7e5e40af38bcc3691c0ff85c340e01f9439e569b000149c28b6a56"
+  },
+  "cpu": {
+    "durationMs": 41459.53,
+    "samples": 24831,
+    "self": [
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4738.025
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4548.801
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4478.212
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4367.706
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 2256.004
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 2192.158
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 2150.553
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 2131.784
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 1189.584
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 1144.568
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 1137.02
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 1083.037
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 959.403
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 892.889
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 824.149
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 822.972
+      },
+      {
+        "function": "appPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 295,
+        "milliseconds": 677.285
+      },
+      {
+        "function": "appPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 295,
+        "milliseconds": 656.956
+      },
+      {
+        "function": "refreshPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 112,
+        "milliseconds": 508.284
+      },
+      {
+        "function": "appDatabases",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 51,
+        "milliseconds": 449.2
+      },
+      {
+        "function": "appConnectors",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 334,
+        "milliseconds": 448.046
+      },
+      {
+        "function": "appDatabases",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 51,
+        "milliseconds": 404.498
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 9,
+        "milliseconds": 240.254
+      },
+      {
+        "function": "key",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 4,
+        "milliseconds": 232.526
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 9,
+        "milliseconds": 232.178
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 35,
+        "milliseconds": 219.206
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 9,
+        "milliseconds": 214.104
+      },
+      {
+        "function": "key",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 4,
+        "milliseconds": 185.942
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 35,
+        "milliseconds": 185.918
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 35,
+        "milliseconds": 162.97
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 151.72
+      },
+      {
+        "function": "key",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 4,
+        "milliseconds": 135.098
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 132.216
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 131.263
+      },
+      {
+        "function": "dependencyResolver",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 13,
+        "milliseconds": 64.143
+      }
+    ],
+    "inclusive": [
+      {
+        "function": "(root)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 41459.124
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/tools/profile-wizard-continue-derived.mjs",
+        "line": 0,
+        "milliseconds": 40264.059
+      },
+      {
+        "function": "applyWizardIntent",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/ui/multicloud/wizard-handoff.ts",
+        "line": 118,
+        "milliseconds": 40198.258
+      },
+      {
+        "function": "setDesignCloud",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 180,
+        "milliseconds": 40138.173
+      },
+      {
+        "function": "applyWizard",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/wizard-map.ts",
+        "line": 140,
+        "milliseconds": 18981.886
+      },
+      {
+        "function": "appConnectors",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 334,
+        "milliseconds": 18955.125
+      },
+      {
+        "function": "refreshPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 112,
+        "milliseconds": 18746.319
+      },
+      {
+        "function": "appPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 295,
+        "milliseconds": 18507.079
+      },
+      {
+        "function": "appPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 295,
+        "milliseconds": 18238.035
+      },
+      {
+        "function": "appDatabases",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 51,
+        "milliseconds": 8805.489
+      },
+      {
+        "function": "appDatabases",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 51,
+        "milliseconds": 8753.133
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 6930.183
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 6734.216
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 6680.585
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 6518.259
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4738.025
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4548.801
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4478.212
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 4367.706
+      },
+      {
+        "function": "designAnswers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 62,
+        "milliseconds": 2108.251
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 2093.73
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 2092.342
+      },
+      {
+        "function": "answersFromApp",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/estate-answers.ts",
+        "line": 191,
+        "milliseconds": 2079.82
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 1918.616
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 1782.375
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 1717.038
+      },
+      {
+        "function": "dependencyResolver",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 13,
+        "milliseconds": 1429.177
+      },
+      {
+        "function": "dependencyResolver",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 13,
+        "milliseconds": 1421.109
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 1377.094
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 1375.526
+      },
+      {
+        "function": "dependencyResolver",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 13,
+        "milliseconds": 1282.278
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 1218.135
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 1137.02
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 824.149
+      },
+      {
+        "function": "(anonymous)",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 822.972
+      }
+    ],
+    "groupedInclusive": [
+      {
+        "function": "(root)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 41459.124,
+        "percentOfProfile": 99.9990207317835
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/tools/profile-wizard-continue-derived.mjs",
+        "line": 0,
+        "milliseconds": 40264.059,
+        "percentOfProfile": 97.11653508855504
+      },
+      {
+        "function": "applyWizardIntent",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/ui/multicloud/wizard-handoff.ts",
+        "line": 118,
+        "milliseconds": 40198.258,
+        "percentOfProfile": 96.95782368975239
+      },
+      {
+        "function": "setDesignCloud",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 180,
+        "milliseconds": 40138.173,
+        "percentOfProfile": 96.81289922968254
+      },
+      {
+        "function": "appPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 295,
+        "milliseconds": 36745.114,
+        "percentOfProfile": 88.62887254148805
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 27080.323,
+        "percentOfProfile": 65.31748671535833
+      },
+      {
+        "function": "applyWizard",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/wizard-map.ts",
+        "line": 140,
+        "milliseconds": 18981.886,
+        "percentOfProfile": 45.78413214042706
+      },
+      {
+        "function": "appConnectors",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 334,
+        "milliseconds": 18955.125,
+        "percentOfProfile": 45.719584857811945
+      },
+      {
+        "function": "refreshPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 112,
+        "milliseconds": 18746.319,
+        "percentOfProfile": 45.215946731668204
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 18295.962,
+        "percentOfProfile": 44.12968984453032
+      },
+      {
+        "function": "appDatabases",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 51,
+        "milliseconds": 17709.733,
+        "percentOfProfile": 42.715710959579134
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 6104.688,
+        "percentOfProfile": 14.72445056661279
+      },
+      {
+        "function": "dependencyResolver",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 13,
+        "milliseconds": 4135.768,
+        "percentOfProfile": 9.97543387491368
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 3973.959,
+        "percentOfProfile": 9.585152074806444
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 3528.833,
+        "percentOfProfile": 8.511512310921034
+      },
+      {
+        "function": "designAnswers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 62,
+        "milliseconds": 2108.251,
+        "percentOfProfile": 5.085081765278092
+      },
+      {
+        "function": "answersFromApp",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/estate-answers.ts",
+        "line": 191,
+        "milliseconds": 2079.82,
+        "percentOfProfile": 5.016506458225648
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 1137.02,
+        "percentOfProfile": 2.7424816441479196
+      },
+      {
+        "function": "applicationReferenceFindings",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 6,
+        "milliseconds": 965.672,
+        "percentOfProfile": 2.3291918649343106
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 9,
+        "milliseconds": 777.896,
+        "percentOfProfile": 1.8762779028126946
+      }
+    ],
+    "groupedSelf": [
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 47,
+        "milliseconds": 18295.962,
+        "percentOfProfile": 44.12968984453032
+      },
+      {
+        "function": "appWorkloads",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 46,
+        "milliseconds": 8803.548,
+        "percentOfProfile": 21.234075736024987
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 53,
+        "milliseconds": 3528.833,
+        "percentOfProfile": 8.511512310921034
+      },
+      {
+        "function": "add",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 15,
+        "milliseconds": 3420.393,
+        "percentOfProfile": 8.249956041469838
+      },
+      {
+        "function": "appPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 295,
+        "milliseconds": 1334.241,
+        "percentOfProfile": 3.2181768582518906
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 1137.02,
+        "percentOfProfile": 2.7424816441479196
+      },
+      {
+        "function": "appDatabases",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/components.ts",
+        "line": 51,
+        "milliseconds": 870.131,
+        "percentOfProfile": 2.0987478632777554
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 9,
+        "milliseconds": 691.543,
+        "percentOfProfile": 1.667995271533469
+      },
+      {
+        "function": "key",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 4,
+        "milliseconds": 651.849,
+        "percentOfProfile": 1.5722537134405528
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 35,
+        "milliseconds": 570.991,
+        "percentOfProfile": 1.3772249709536022
+      },
+      {
+        "function": "refreshPeers",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/design.ts",
+        "line": 112,
+        "milliseconds": 508.284,
+        "percentOfProfile": 1.225976271318078
+      },
+      {
+        "function": "appConnectors",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/connectors.ts",
+        "line": 334,
+        "milliseconds": 448.046,
+        "percentOfProfile": 1.0806827766740241
+      },
+      {
+        "function": "resolvedDependencies",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 33,
+        "milliseconds": 415.199,
+        "percentOfProfile": 1.0014561187741395
+      },
+      {
+        "function": "applicationReferenceFindings",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 6,
+        "milliseconds": 180.853,
+        "percentOfProfile": 0.4362157506368258
+      },
+      {
+        "function": "dependencyResolver",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/dependencies.ts",
+        "line": 13,
+        "milliseconds": 161.809,
+        "percentOfProfile": 0.3902818001072371
+      },
+      {
+        "function": "post",
+        "file": "node:inspector",
+        "line": 115,
+        "milliseconds": 60.314,
+        "percentOfProfile": 0.14547680593581258
+      },
+      {
+        "function": "applyWizardRecovery",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/wizard-recovery.ts",
+        "line": 27,
+        "milliseconds": 44.405,
+        "percentOfProfile": 0.1071044461912617
+      },
+      {
+        "function": "",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/multicloud/plan/apps/wizard-recovery.ts",
+        "line": 35,
+        "milliseconds": 43.237,
+        "percentOfProfile": 0.10428724107581538
+      },
+      {
+        "function": "(program)",
+        "file": "",
+        "line": 0,
+        "milliseconds": 32.266,
+        "percentOfProfile": 0.07782529131420449
+      },
+      {
+        "function": "applyWizardIntent",
+        "file": "file:///C:/Users/gibso/OneDrive/Documents/GitHub/ArchToolKit/src/ui/multicloud/wizard-handoff.ts",
+        "line": 118,
+        "milliseconds": 23.895,
+        "percentOfProfile": 0.05763451732327887
+      }
+    ]
+  },
+  "observedHotspot": "Repeated appPeers owner-map construction calls appWorkloads/appDatabases across every app. This remains expensive with zero explicit plan.edges and 90 workload dependsOn references; both applyWizard/appConnectors and refreshPeers reach it. Source inspected; no optimization implemented or speedup promised."
+}

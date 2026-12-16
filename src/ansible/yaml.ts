@@ -90,6 +90,11 @@ function isScalar(value: YamlValue): value is string | number | boolean | null {
   return !isRecord(value) && !Array.isArray(value);
 }
 
+/** Inventory documents can exceed JavaScript's argument-count limit. */
+function appendLines(target:string[],lines:readonly string[]):void{
+  for(const line of lines)target.push(line);
+}
+
 function render(value: YamlValue, indent: string): string[] {
   if (isScalar(value)) {
     const text = scalar(value);
@@ -104,13 +109,13 @@ function render(value: YamlValue, indent: string): string[] {
       if (isScalar(item)) {
         const [head, ...rest] = scalar(item).split('\n');
         lines.push(`${indent}- ${head}`);
-        lines.push(...rest.map((line) => `${indent}${line}`.trimEnd()));
+        appendLines(lines,rest.map((line) => `${indent}${line}`.trimEnd()));
         continue;
       }
       const nested = render(item, `${indent}  `);
       // The first line of the item sits on the dash; the rest indent under it.
       lines.push(`${indent}- ${nested[0]?.trimStart() ?? ''}`);
-      lines.push(...nested.slice(1));
+      appendLines(lines,nested.slice(1));
     }
     return lines;
   }
@@ -126,7 +131,7 @@ function render(value: YamlValue, indent: string): string[] {
       if (text.startsWith('|')) {
         const [head, ...rest] = text.split('\n');
         lines.push(`${indent}${name}: ${head}`);
-        lines.push(...rest.map((line) => `${indent}${line}`.trimEnd()));
+        appendLines(lines,rest.map((line) => `${indent}${line}`.trimEnd()));
       } else {
         lines.push(`${indent}${name}: ${text}`);
       }
@@ -142,7 +147,7 @@ function render(value: YamlValue, indent: string): string[] {
     }
     lines.push(`${indent}${name}:`);
     // Sequences sit at the parent's indent by convention; mappings indent.
-    lines.push(...render(child, Array.isArray(child) ? indent : `${indent}  `));
+    appendLines(lines,render(child, Array.isArray(child) ? indent : `${indent}  `));
   }
   return lines;
 }
@@ -159,6 +164,6 @@ export function renderYaml(value: YamlValue, options: YamlDocumentOptions = {}):
     for (const line of options.header.split('\n')) lines.push(`# ${line}`.trimEnd());
   }
   lines.push('---');
-  lines.push(...render(value, ''));
+  appendLines(lines,render(value, ''));
   return `${lines.join('\n')}\n`;
 }

@@ -177,6 +177,8 @@ export interface Blueprint {
   readonly build: (values: BlueprintValues, name: string) => BuildResult;
   /** Optional resource-specific redaction before settings export; must not mutate editing values. */
   readonly sanitizeSettings?: (values: BlueprintValues) => BlueprintValues;
+  /** Explicit non-editable page context retained in portable settings; only opted-in native forms use this. */
+  readonly settingsContextKeys?: readonly 'aws_region'[];
   /**
    * For a blueprint whose form is not in memory until it is picked — the
    * ~5,000 per-resource cloud blueprints fetch their schema then. Until it

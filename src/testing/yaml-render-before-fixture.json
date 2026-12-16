@@ -1,0 +1,48 @@
+{
+  "value": {
+    "all": {
+      "hosts": {
+        "no": {
+          "ansible_host": "192.0.2.1",
+          "version": "1.10",
+          "date": "2012-10-17",
+          "enabled": false,
+          "port": 22,
+          "empty": null,
+          "notes": "first\nsecond\n\n"
+        }
+      },
+      "children": {
+        "role: app": {
+          "hosts": {
+            "no": {}
+          }
+        }
+      },
+      "tasks": [
+        {
+          "name": "Quoted # task",
+          "hosts": "all",
+          "vars": {
+            "password": "{{ approved_password }}",
+            "list": [
+              "yes",
+              " plain ",
+              "a: b"
+            ]
+          },
+          "tasks": [
+            {
+              "ansible.builtin.debug": {
+                "msg": "line one\nline two"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "header": "Fixture header\nPreserve ordering",
+  "text": "# Fixture header\n# Preserve ordering\n---\nall:\n  hosts:\n    'no':\n      ansible_host: 192.0.2.1\n      version: '1.10'\n      date: '2012-10-17'\n      enabled: false\n      port: 22\n      empty: null\n      notes: |+\n        first\n        second\n\n  children:\n    'role: app':\n      hosts:\n        'no': {}\n  tasks:\n  - name: 'Quoted # task'\n    hosts: all\n    vars:\n      password: '{{ approved_password }}'\n      list:\n      - 'yes'\n      - ' plain '\n      - 'a: b'\n    tasks:\n    - ansible.builtin.debug:\n        msg: |-\n          line one\n          line two\n",
+  "sha256": "d1ddbf1dcf37a140136f3f6107c003f6f39071131f7d9cec6b2cadd77f60f9b3"
+}
