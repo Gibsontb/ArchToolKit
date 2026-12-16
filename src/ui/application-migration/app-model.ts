@@ -23,7 +23,7 @@ import type { Blueprint, SelectOption } from '../../kit/blueprint.ts';
 import { defaultValues } from '../../kit/blueprint.ts';
 import { AWS_DB_INSTANCE_CLASS_GROUPS, AWS_INSTANCE_TYPE_GROUPS, AZURE_VM_SIZE_GROUPS, GCP_MACHINE_TYPE_GROUPS, OCI_SHAPE_GROUPS } from '../../kit/sizes-data.ts';
 import { instanceSpec, type SpecPlatform } from '../../kit/instance-specs.ts';
-import { appDatabases, appPlanOf, appWorkloads, componentId, defaultAppPlan, ensureVariant, findApp, templateFor, withAppPlan } from '../../multicloud/plan/apps/components.ts';
+import { appDatabases, appPlanOf, appWorkloads, componentId, defaultAppPlan, ensureVariant, findApp, regenerateSynthetic, templateFor, withAppPlan } from '../../multicloud/plan/apps/components.ts';
 import { chooseAppPlatform, recommendApp, recommendationDecision } from '../../multicloud/plan/apps/recommend.ts';
 import { appSlice } from '../../multicloud/plan/apps/slice.ts';
 import { addressOf } from '../../multicloud/plan/apps/translate.ts';
@@ -210,7 +210,9 @@ export function filterCatalogue(rows: readonly CatalogueRow[], f: CatalogueFilte
 /** Write one catalogue cell the grid lets the user edit (Owner, Kind, Pattern); the app is marked edited. */
 export function setAppField(plan: Plan, appId: string, field: 'owner' | 'kind' | 'pattern' | 'criticality' | 'businessOwner' | 'supportGroup' | 'rpo' | 'rto' | 'residency' | 'latencyToOnPrem' | 'special' | 'changeWindow' | 'users' | 'concurrentUsers' | 'deadlineMonths' | 'frameworks', value: string): Plan {
   const numeric = field === 'users' || field === 'concurrentUsers' || field === 'deadlineMonths';
-  return {
+  const app=plan.apps.find(a=>a.id===appId);
+  if(field==='criticality'&&app?.criticality===value)return plan;
+  const nextPlan:Plan = {
     ...plan,
     apps: plan.apps.map((a) => {
       if (a.id !== appId) return a;
@@ -222,6 +224,16 @@ export function setAppField(plan: Plan, appId: string, field: 'owner' | 'kind' |
       return next as unknown as App;
     }),
   };
+  if(field!=='criticality'||!app||appPlanOf(nextPlan,appId)?.origin!=='new')return nextPlan;
+  const regenerated=regenerateSynthetic(nextPlan,appId).plan;
+  const recoveryMapper=<T extends {readonly id:string;readonly app?:string;readonly rpo:string;readonly rto:string;readonly edited?:readonly string[]}>(previous:readonly T[])=>{
+    const byId=new Map<string,T[]>();for(const row of previous)if(row.app===app.name){const matches=byId.get(row.id)??[];matches.push(row);byId.set(row.id,matches);}
+    return(fresh:T):T=>{const matches=byId.get(fresh.id);if(matches?.length!==1||fresh.app!==app.name||matches[0]===fresh)return fresh;
+      const old=matches[0]!,rpo=old.edited?.includes('rpo'),rto=old.edited?.includes('rto');if(!rpo&&!rto)return fresh;
+      return{...fresh,...(rpo?{rpo:old.rpo}:{}),...(rto?{rto:old.rto}:{}),edited:[...new Set([...(fresh.edited??[]),...(rpo?['rpo']:[]),...(rto?['rto']:[])])]};
+    };
+  };
+  return{...regenerated,workloads:regenerated.workloads.map(recoveryMapper(plan.workloads))};
 }
 
 // ---------------------------------------------------------------------------

@@ -885,10 +885,14 @@ export const GENERATORS: readonly PathGenerator[] = Object.freeze([AWS_MGN_GENER
 
 /** Revalidate an existing reviewed Windows test instance without invoking start-test again. */
 function govWindowsVerbs():typeof V{
- let test=V.test.replace('data=() passed=failed','data=() passed=failed existing=0');
- test=test.replace('r="$(mgn_region', 'atk_ids_put aws-mgn "test:$id" failed\nr="$(mgn_region');
+ let test=V.test.replace('data=() passed=failed','data=() passed=failed existing=0 gov_windows=0');
+ test=test.replace('r="$(mgn_region', `if [[ "$(jq -r --arg id "$id" '.items[] | select(.id == $id) | .os' "$ATK_HOME/manifest/items.json")" == win-2022 ]]; then
+  gov_windows=1
+  atk_ids_put aws-mgn "test:$id" failed
+fi
+r="$(mgn_region`);
  const skip='  atk_skip "$id" "a test instance is already running" testing "${data[@]}"';
- const replacement=`  if [[ "$(jq -r --arg id "$id" '.items[] | select(.id == $id) | .os' "$ATK_HOME/manifest/items.json")" == win-2022 ]]; then
+ const replacement=`  if (( gov_windows )); then
     existing=1
   else
     atk_skip "$id" "a test instance is already running" testing "\${data[@]}"

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_RETAINED_SOURCE_SAVED_WIZARD_REAPPLY_LOCALLY_QUALIFIED",
+  "build": {
+    "modules": 1164,
+    "assets": 16
+  },
+  "actualProof": ".work/tmp/wizard-reapply-ui-kuL49C/report.json",
+  "driver": "tools/check-wizard-reapply-ui.mjs",
+  "source": {
+    "src/ui/multicloud/wizard-reapply.ts": "5c391f2f0557b068c4a2762ec116f07e61387c31529a441eef903c7a188ecafd",
+    "src/ui/multicloud/wizard-handoff.ts": "9e8d6839b039891075d64b6df465879aaede573978776d54725a482b900a4415",
+    "src/ui/multicloud/wizard-handoff-review.ts": "dd8257f3c1cb91d244eb9e426cc2736189181d083b0c3c407cc31f854b9b2b0d",
+    "src/ui/multicloud/sources.ts": "e6cedf44c1bcf7af45aaf97819ef624cff4ece2b07f517fd20c0a894f822dbf3",
+    "src/multicloud/plan/apps/wizard-recovery.ts": "a623495e7e9301f6e43dd255c28906a28b98a1d03ddb59b3cf4c1b93034f30ad",
+    "src/ui/multicloud/wizard-reapply.test.ts": "2c56cb3112297eae2d8f7c78f4eab515229b47e5e57c42dda72aa9b7eeae83d0"
+  },
+  "problem": "After a consumed wizard handoff, retained unassigned sources previously required another full wizard submission to apply saved intent after explicit App assignment. The persisted receipt had no direct review/reapply action.",
+  "normalUserSteps": [
+    "Assign the retained server to an explicit App through the existing Servers App cell.",
+    "Open Sources and choose Review saved wizard answers for assigned sources. The current assignments are saved and checked against the fresh stored inventory.",
+    "Review the same existing handoff screen: saved answers, current matching target, exact retained source UIDs, application scope and existing conflict/replacement controls.",
+    "Continue explicitly. Only selected marked assigned source rows are covered; blank and unselected marker rows remain blocked."
+  ],
+  "contract": {
+    "answers": "Complete current saved receipt only. No 39-question re-entry, folder grouping guess, unknown target fallback or field inference.",
+    "identity": "Compact retained-source-scope digest plus existing full Plan/inventory fingerprints and fresh nonce. Exact workload/source UID and unique current inventory matches; no name fallback.",
+    "scope": "Only marked sources now explicitly assigned to named applications. New app objects use only those explicitly typed names and remain a preview until Continue.",
+    "partialApp": "If an existing app also contains unmarked servers, its shared app design/platform/recovery stays unchanged. Conflicting shared choices stop this narrow route even with replacement checked. Only selected source recovery changes, with stricter current row/app constraints retained.",
+    "conflicts": "Existing saved choices in a wholly scoped app still require the existing explicit replacement control. Unselected apps and all unrelated source fields stay unchanged.",
+    "approval": "Successful reapply clears any prior Gov review while retaining the declaration. It supplies no source identity, sizing, pricing, classification or authority approval."
+  },
+  "actualAssertions": {
+    "status": "PASS",
+    "actualHomepageAndRvtools": true,
+    "sourceVms": 3,
+    "initialRetainedUnassigned": 2,
+    "actualOriginalWizardQuestions": 39,
+    "savedAnswersReentered": false,
+    "actualServersAppEdit": true,
+    "unrelatedManualRtoEdit": "72h",
+    "sameExistingReviewUi": true,
+    "freshFingerprintHandoff": true,
+    "onlyMarkedAssignedSourceSelected": true,
+    "sourceScopeCount": 1,
+    "explicitContinue": true,
+    "allOriginalAnswersRetained": true,
+    "otherWorkloadsAndAppPlansUnchanged": true,
+    "selectedRecoveryApplied": true,
+    "remainingBlankMarkerPreserved": true,
+    "stillBlankReviewStopsWithoutChangingSources": true,
+    "reloadPreservesResult": true,
+    "stateWritesInjected": false,
+    "planFileImported": false,
+    "inventoryReimported": false,
+    "pageErrors": [],
+    "externalRequests": [],
+    "liveAwsCalls": 0,
+    "sourceUid": "vc-1.example.test|uuid:11111111-2222-3333-4444-555555555551",
+    "remainingSourceUid": "vc-2.example.test|uuid:11111111-2222-3333-4444-555555555552"
+  },
+  "localTests": {
+    "newReapply": 5,
+    "existingHandoff": 6,
+    "strictProductionTypecheck": true,
+    "scope": "Changed production import graph only; no global project TypeScript claim."
+  },
+  "limits": [
+    "The actual UI proof uses three synthetic Linux VMs and one existing app; it is not another execution of the original 16,794-VM workbook.",
+    "The proof keeps one blank retained source blocked, deliberately avoiding a false executable-readiness claim.",
+    "No cloud, target host, installer, pricing calculation, original owner approval or live migration is performed.",
+    "Existing commercial and Gov full-entry core evidence is retained unchanged. This addition does not close broader integration, classification, multi-platform or operational gates."
+  ],
+  "liveAwsCalls": 0,
+  "broaderGateClosed": false
+}

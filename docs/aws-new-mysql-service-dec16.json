@@ -1,0 +1,50 @@
+{
+  "status": "FINITE_COMMERCIAL_NEW_MYSQL84_CREATION_LOCALLY_QUALIFIED",
+  "date": "2026-12-16",
+  "scope": "Commercial new source-free Amazon RDS for MySQL8.4; default SingleAZ managed database creation, distinct selected dev/prod environments.",
+  "actualUi": ".work/tmp/aws-new-mysql-service-ui-Es0Z3Q/report.json",
+  "initialSupportedInput": ".work/tmp/aws-new-postgres-ui-pNXOrj/current-plan.json",
+  "publicChoiceRetention": ".work/tmp/aws-new-mysql-intent-ui-kz6Qzz/report.json",
+  "currentArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mysql-service-ui-Es0Z3Q\\actual-mysql-after-load-report.zip",
+  "currentArchiveSha256": "033357155b9686a39a9e287c9cde632de2fe0efc57b3351a561e6c24c593fecd",
+  "provider": ".work/tmp/aws-new-mysql-service-ui-Es0Z3Q/provider-validation/report.json",
+  "unchangedRootReuse": ".work/tmp/aws-new-mysql-service-ui-Es0Z3Q/unchanged-root-reuse.json",
+  "focusedTests": {
+    "passed": 14,
+    "files": [
+      "src/multicloud/plan/new-service-infrastructure.test.ts",
+      "src/multicloud/plan/new-mysql-service.test.ts",
+      "src/multicloud/plan/apps/db-intent.test.ts"
+    ]
+  },
+  "assertions": [
+    "Public engine/version/RDS pin edits survive Save/reload/load sizing change.",
+    "Current project includes dev/prod managed MySQL resources, source-free deployment manifest and no guest/image/source/pending automation.",
+    "Managed master credential in Secrets Manager, private RDS, encrypted storage, require_secure_transport; actual TLS/client authentication not executed.",
+    "Foundation and backend-bootstrap Terraform exactly reuse prior accepted PostgreSQL archive; only two changed MySQL application roots validated AWS6.74.0 with zero diagnostics."
+  ],
+  "limitations": [
+    "No live AWS, SQL, secret retrieval, application schema creation, backup restore, CI/OIDC execution or customer savings claim.",
+    "Finite MySQL8.4 only; MySQL5.7/8.0, mixed engines, HA/SLO guarantees and GovCloud databases remain outside qualification.",
+    "Actual supported initial Plan comes from prior genuine PostgreSQL new-service UI journey; this is not a fresh complete MySQL homepage wizard replay.",
+    "Public engine switch still defaultsMySQL5.7 unless explicitly selecting8.4; outside this finite8.4 classifier may fall back to generic exports, not claimed held. Separate core default correction pending."
+  ],
+  "rootRecordExecutedOnce": true,
+  "finalReport": ".work/tmp/aws-new-mysql-final-report-4XRKnK/report.json",
+  "finalArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mysql-final-report-4XRKnK\\new-mysql-project.zip",
+  "finalArchiveSha256": "7839936e8250c856737280597a527fc383063976077f77ca19c97f433722684a",
+  "finalProviderReuse": ".work/tmp/aws-new-mysql-final-report-4XRKnK/provider-reuse.json",
+  "finalArtifactCheck": ".work/tmp/aws-new-mysql-final-report-4XRKnK/independent-artifact.json",
+  "finalArtifactCheckExecution": "Root independently reran checker against final actual Reports ZIP; PASS before one-time recorder execution.",
+  "finalGuideCorrectionVerified": true,
+  "proposedRootRecorder": "tools/record-aws-new-mysql-service-dec16.mjs",
+  "rootRecordedEvidence": {
+    "date": "2026-12-16",
+    "state": "FINITE_COMMERCIAL_NEW_MYSQL84_CREATION_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-new-mysql-service-dec16.json",
+    "actualProjectSha256": "7839936e8250c856737280597a527fc383063976077f77ca19c97f433722684a",
+    "broaderGateClosed": false,
+    "liveAcceptanceVerified": false,
+    "scope": "Commercial new source-free Amazon RDS for MySQL8.4; default SingleAZ managed database creation, distinct selected dev/prod environments."
+  }
+}

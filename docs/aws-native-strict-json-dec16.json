@@ -1,0 +1,45 @@
+{
+  "kind": "archtoolkit.aws-shared-native-strict-json-fix",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_SHARED_STRUCTURED_INPUT_CORRECTION",
+  "problem": "Generic native JSON.parse silently collapsed duplicate policy keys. IAM AssumeRolePolicyDocument with duplicate Effect Deny/Allow exported Allow with no findings.",
+  "beforeReceipt": ".work/tmp/native-json-duplicate-readonly-dec16.json",
+  "behavior": "Existing parseUniqueJson now parses generic structured native fields and known secret Ref JSON. Duplicate, malformed, nonfinite, deeply nested or oversized JSON yields a static actionable finding and empty files. Valid nested arrays/objects and CloudFormation intrinsics preserve their exact JSON meaning. Editing values remain unchanged; invalid input content is not echoed.",
+  "limits": "Existing shared strict parser defaults:16MiB characters,100000nodes,depth64. No new parser framework.",
+  "sourceFiles": [
+    {
+      "path": "src/cloud/aws-cloudformation-builds.ts",
+      "sha256": "a95318a6855a2900cc3cda752cfb29e0622acf337a1ee5b7f20cf96d0a556aec"
+    },
+    {
+      "path": "src/cloud/aws-native-strict-json.test.ts",
+      "sha256": "857c3cb213432f2df6f400417dd3ba8d488183bd3837fa58aade57128aebc9ce"
+    },
+    {
+      "path": "src/core/strict-json.ts",
+      "sha256": "316128ac01a6de5670cfb7fd9a32dba2f40c4532a965b52535baef09f6f64241"
+    }
+  ],
+  "verification": {
+    "tests": [
+      "src/cloud/aws-native-strict-json.test.ts",
+      "src/core/strict-json.test.ts"
+    ],
+    "testsPassed": 6,
+    "actualPublicUi": ".work/tmp/aws-native-strict-json-browser-Iie0pG/report.json",
+    "actualPackageSha256": "9f6aecee63dba82d97e3716a524f2e072608df94824a679b24191000179973f9",
+    "duplicatePolicyHeld": true,
+    "noPayloadEcho": true,
+    "inputUnchanged": true,
+    "intrinsicObjectPreserved": true,
+    "currentSourceBuilderFilesExact": true,
+    "pageErrors": [],
+    "externalRequests": [],
+    "fullBaselineTypecheck": "Root full baseline comparison pending; no changed factory/test diagnostics in scoped check; existing unrelated diagnostics not claimed fixed."
+  },
+  "qualification": "Parser/authoring safety correction, not policy correctness, IAM trust suitability, authorization, service completion or live acceptance. Embedded policy JSON inside an intrinsic string is not parsed as a separate document; existing CloudFormation semantics preserved.",
+  "liveAwsCalls": 0,
+  "registryWrites": false,
+  "catalogChanges": false
+}

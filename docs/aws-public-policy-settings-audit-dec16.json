@@ -1,0 +1,246 @@
+{
+  "status": "EXACT_PUBLIC_BOOLEAN_SETTINGS_FIX_LOCALLY_VERIFIED",
+  "proof": ".work/tmp/aws-public-key-settings-audit-ZRAabp/report.json",
+  "sourceSha256": {
+    "src/cloud/aws-api-key-policy-settings.ts": "d1ca2447b9278aa7e8b50b48f9dc05ec1bb3d1c74392489d9a9b41b7ae673106",
+    "src/cloud/aws-api-key-policy-settings.test.ts": "919473f2f7fe4bb21b40decd5f659f9b3b912bdc1d27850e1d45dccb1469c939",
+    "src/ui/generator-page.ts": "5d3fba9d8b2da225c0d8076b948445550314dbecaf299d07acec824c21ea98f8",
+    "src/kit/settings-file.ts": "3a914ad8fa7af512454455fa93c2982e78ffe490bcc3dbdf5411fe758c36a0ec",
+    "src/editor/doc.ts": "022d939e7dd712d09c6e2c35c8dad965ee91ee8ccdcdcf2e6b929a86f9703055",
+    "tools/check-aws-public-key-settings-audit.mjs": "02c82311bade4d92ae5229a811c8a358fea59d3cd30b34b199c337afb5d1be5e"
+  },
+  "observed": {
+    "status": "CONCRETE_PUBLIC_SETTINGS_LOSS_REPRODUCED",
+    "results": [
+      {
+        "id": "ebs-public-kms-arn",
+        "service": "amazon-elastic-block-store",
+        "engine": "terraform",
+        "resource": "res_aws_ebs_volume",
+        "field": "r.kms_key_id",
+        "value": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
+        "extras": {
+          "r.encrypted": "true"
+        },
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-ZRAabp\\ebs-public-kms-arn-saved.json",
+        "savedValue": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
+        "reopenedValue": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "ec2-public-ssh-key-name",
+        "service": "amazon-elastic-compute-cloud",
+        "engine": "terraform",
+        "resource": "res_aws_instance",
+        "field": "r.key_name",
+        "value": "synthetic-owner-ssh-key",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-ZRAabp\\ec2-public-ssh-key-name-saved.json",
+        "savedValue": "synthetic-owner-ssh-key",
+        "reopenedValue": "synthetic-owner-ssh-key",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "terraform-public-api-key-policy",
+        "service": "amazon-api-gateway",
+        "engine": "terraform",
+        "resource": "res_aws_api_gateway_method",
+        "field": "r.api_key_required",
+        "value": "true",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-ZRAabp\\terraform-public-api-key-policy-saved.json",
+        "savedValue": null,
+        "reopenedValue": "",
+        "preserved": false,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "native-public-api-key-policy",
+        "service": "amazon-api-gateway",
+        "engine": "cloudformation",
+        "resource": "cfn:AWS::ApiGateway::Method",
+        "field": "ApiKeyRequired",
+        "value": "true",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-ZRAabp\\native-public-api-key-policy-saved.json",
+        "savedValue": null,
+        "reopenedValue": "",
+        "preserved": false,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    ],
+    "normalPublicControlsOnly": true,
+    "generationPerformed": false,
+    "initialSettingsPreseed": false,
+    "internalStateWrites": false,
+    "productionEdited": false,
+    "awsCalls": 0
+  },
+  "defect": {
+    "cause": "Generic secret key-name API-key pattern removes the nonsecret API Gateway Method Boolean policy field.",
+    "impact": "The owner-selected API-key requirement is lost from saved settings and reopens blank. This is not by itself proof of effective authorization or deployment behavior.",
+    "exactFields": {
+      "res_aws_api_gateway_method": "r.api_key_required",
+      "cfn:AWS::ApiGateway::Method": "ApiKeyRequired"
+    }
+  },
+  "proposal": {
+    "productionImplemented": true,
+    "strategy": "Exact blueprint and exact field restoration after sanitized stripSecrets, limited to canonical true/false strings, following existing Cognito public-policy boundary.",
+    "preserve": "All actual API-key values, passwords, tokens, credentials and unknown/opaque fields remain filtered. No generic regex relaxation or arbitrary JSON restoration.",
+    "checks": "Both booleans true/false survive save/reopen; invalid forms and actual secret controls remain scrubbed; unrelated blueprints unchanged."
+  },
+  "limitations": [
+    "Four bounded actual public form cases only; no catalog-wide result.",
+    "Credential provider controls were not exposed in these forms, so this browser audit does not independently qualify credential filtering. Existing guards were neither changed nor disabled.",
+    "No generation, provider validation, deployment or AWS calls.",
+    "First harness run used incorrect native field prefix and timed out; final completed proof uses actual native ApiKeyRequired control."
+  ],
+  "primarySources": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-apigateway-method.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-usage-plans.html"
+  ],
+  "finalProof": ".work/tmp/aws-public-key-settings-audit-I9F2b2/report.json",
+  "finalObserved": {
+    "status": "NO_PUBLIC_SETTINGS_LOSS_IN_BOUNDED_CASES",
+    "results": [
+      {
+        "id": "ebs-public-kms-arn",
+        "service": "amazon-elastic-block-store",
+        "engine": "terraform",
+        "resource": "res_aws_ebs_volume",
+        "field": "r.kms_key_id",
+        "value": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
+        "extras": {
+          "r.encrypted": "true"
+        },
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-I9F2b2\\ebs-public-kms-arn-saved.json",
+        "savedValue": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
+        "reopenedValue": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "ec2-public-ssh-key-name",
+        "service": "amazon-elastic-compute-cloud",
+        "engine": "terraform",
+        "resource": "res_aws_instance",
+        "field": "r.key_name",
+        "value": "synthetic-owner-ssh-key",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-I9F2b2\\ec2-public-ssh-key-name-saved.json",
+        "savedValue": "synthetic-owner-ssh-key",
+        "reopenedValue": "synthetic-owner-ssh-key",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "terraform-public-api-key-policy-true",
+        "service": "amazon-api-gateway",
+        "engine": "terraform",
+        "resource": "res_aws_api_gateway_method",
+        "field": "r.api_key_required",
+        "value": "true",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-I9F2b2\\terraform-public-api-key-policy-true-saved.json",
+        "savedValue": "true",
+        "reopenedValue": "true",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "terraform-public-api-key-policy-false",
+        "service": "amazon-api-gateway",
+        "engine": "terraform",
+        "resource": "res_aws_api_gateway_method",
+        "field": "r.api_key_required",
+        "value": "false",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-I9F2b2\\terraform-public-api-key-policy-false-saved.json",
+        "savedValue": "false",
+        "reopenedValue": "false",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "native-public-api-key-policy-true",
+        "service": "amazon-api-gateway",
+        "engine": "cloudformation",
+        "resource": "cfn:AWS::ApiGateway::Method",
+        "field": "ApiKeyRequired",
+        "value": "true",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-I9F2b2\\native-public-api-key-policy-true-saved.json",
+        "savedValue": "true",
+        "reopenedValue": "true",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      {
+        "id": "native-public-api-key-policy-false",
+        "service": "amazon-api-gateway",
+        "engine": "cloudformation",
+        "resource": "cfn:AWS::ApiGateway::Method",
+        "field": "ApiKeyRequired",
+        "value": "false",
+        "savedFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-public-key-settings-audit-I9F2b2\\native-public-api-key-policy-false-saved.json",
+        "savedValue": "false",
+        "reopenedValue": "false",
+        "preserved": true,
+        "editingValueUnmutated": true,
+        "credentialControlPresent": false,
+        "credentialControlStripped": null,
+        "pageErrors": [],
+        "externalRequests": []
+      }
+    ],
+    "normalPublicControlsOnly": true,
+    "generationPerformed": false,
+    "initialSettingsPreseed": false,
+    "internalStateWrites": false,
+    "productionEdited": false,
+    "awsCalls": 0
+  },
+  "focusedTests": {
+    "command": "node --test src/cloud/aws-api-key-policy-settings.test.ts src/cloud/aws-cognito-policy-settings.test.ts",
+    "passed": 4
+  },
+  "build": {
+    "modules": 1225,
+    "assets": 16,
+    "scope": "parent shared compiled build"
+  },
+  "qualifiedBoundary": "Exact two Method Boolean fields only; canonical string true/false. No regex relaxation, secret value restoration, opaque JSON or unrelated resource changes.",
+  "typingFollowup": "Parent narrowed test tuples with as const for noUncheckedIndexedAccess; production unchanged; final GUI proof reused."
+}

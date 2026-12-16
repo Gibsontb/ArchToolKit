@@ -21,6 +21,7 @@
 import { info, warning,              } from '../core/findings.js';
 import { renderFile, str, bool, raw,                                  } from './hcl.js';
 import { PROVIDERS, providerFor,                                     } from './providers.js';
+import { backendVersionConstraint } from './backend-version.js';
 
                                                                               
 
@@ -168,7 +169,7 @@ export function scaffold(options                 )                 {
       {
         type: 'terraform',
         attributes: [
-          { name: 'required_version', value: str(options.requiredVersion ?? DEFAULT_REQUIRED_VERSION) },
+          { name: 'required_version', value: str(backendVersionConstraint(options.requiredVersion ?? DEFAULT_REQUIRED_VERSION,backend)) },
         ],
         blocks: terraformBlocks,
       },

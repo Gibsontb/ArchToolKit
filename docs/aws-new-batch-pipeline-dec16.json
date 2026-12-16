@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_COMMERCIAL_BATCH_WORKFLOW_INFRASTRUCTURE_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Finite current commercial Batch-pipeline template: private Fargate Batch compute/queue/job definition + actual STANDARD Step Functions batch:submitJob.sync binding + private encrypted/versioned application S3 + empty managed PostgreSQL16/MySQL8.4 RDS; no automatic jobs/schedule/data application or success acceptance.",
+  "initialNormalJourney": ".work/tmp/aws-default-batch-audit-EyhYPK/report.json",
+  "initialPublicPlan": ".work/tmp/aws-default-batch-audit-EyhYPK/actual-public-saved-plan.json",
+  "finalReport": ".work/tmp/aws-default-batch-working-report-npFsAf/report.json",
+  "independentArtifact": ".work/tmp/aws-default-batch-working-report-npFsAf/independent-artifact.json",
+  "provider": ".work/tmp/aws-default-batch-working-report-npFsAf/provider-validation/report.json",
+  "portableSettings": ".work/tmp/default-batch-settings-ui-8WwVEI/report.json",
+  "privateEgressCapacity": ".work/tmp/aws-default-batch-working-report-npFsAf/private-egress-capacity-check.json",
+  "exactPreviousCoreReuse": ".work/tmp/batch-core-reuse-ihm5et/report.json",
+  "isolatedSourceProvider": ".work/tmp/new-batch-source-root-OXCO62/report.json",
+  "isolatedSchemaCorrection": ".work/tmp/new-batch-source-root-OXCO62/prefix-fix.json",
+  "preservedInitialSchemaFailure": ".work/tmp/new-batch-source-root-OXCO62/report-before-prefix-fix.json",
+  "typecheck": ".work/tmp/batch-common-typecheck-dec16.log",
+  "tests": "src/multicloud/plan/aws-default-batch.test.ts (5 focused pass)",
+  "actualOutcome": {
+    "currentAllFilesExact": 135,
+    "targets": 8,
+    "environments": [
+      "dev",
+      "prod"
+    ],
+    "targetKinds": [
+      "batch-job-definition",
+      "batch-workflow",
+      "object-store",
+      "database"
+    ],
+    "actualJobVcpu": 1,
+    "actualJobMemoryMiB": 2048,
+    "maximumConcurrentVcpu": 16,
+    "privateEcrEndpoints": [
+      "ecr.api",
+      "ecr.dkr"
+    ],
+    "workflowBatchBindingConfigured": true,
+    "workflowType": "STANDARD",
+    "scheduleConfigured": false,
+    "jobExecutionVerified": false,
+    "applicationDeploymentVerified": false,
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "applicationPayloadIncluded": false
+  },
+  "requiredOwnerInputs": [
+    "Immutable same-account/region ECR LinuxX86_64 image digest",
+    "Executable",
+    "Explicit non-secret argument list (including [] only if intended)",
+    "Existing same-account execution role",
+    "Existing same-account application job role",
+    "Overall workflow timeout accounting for queue wait and attempts"
+  ],
+  "limits": [
+    "No image, executable, dataset, schema, schedule, job/workflow run or JobSuccess receipt is fabricated.",
+    "Workflow .sync references actual queue/revisioned job definition, but no live role trust/permissions, image existence, capacity availability or application/data recovery is verified.",
+    "DescribeJobs and CloudWatch delivery APIs need Resource* as documented; SubmitJob/TerminateJob and tracking-rule policies are scoped to known resources/tags where supported. This is not independently verified effective least privilege.",
+    "Required owner roles/application permissions and private TLS/data/secret contracts remain owner work; no master database credential or application grant is guessed.",
+    "Synthetic planning rows and25% nonproduction ratios are not job CPU/memory, runtime costs or savings. Actual capacity is recorded from generated IR.",
+    "Ordinary guided Batch stays pinned to its existing5.x contract and two exact file sets; only new6.74profile uses name_prefix. No old provider matrix rerun.",
+    "Existing accepted Event137-file output is byte exact after optional-header private-object-store extraction. No Event requalification/replay.",
+    "No GovCloud/DR/Expresssync/GPU/EC2/EKS/multinode qualification or wider service/catalog closure."
+  ],
+  "source": [
+    {
+      "path": "src/cloud/aws-new-batch-profile.ts",
+      "sha256": "9c2430a0aa3d26d5374432a91937c976d74bea62e6bf0cd8c933eb159eda5165"
+    },
+    {
+      "path": "src/cloud/aws-batch-service.ts",
+      "sha256": "65ad455e21611777e34a0b0082ea482784a308ec107389f2c4fa0f565123cc1b"
+    },
+    {
+      "path": "src/cloud/aws-new-event-driven-profile.ts",
+      "sha256": "0f892198563686bbfb877f751093dec4cb89ca923600ef8f6463c2e0c3e90bf2"
+    },
+    {
+      "path": "src/multicloud/plan/aws-default-batch.ts",
+      "sha256": "3a33015ac7037ad95e6d21cf91a9281f7e0bd040b8ae7c773129bac6cc124885"
+    },
+    {
+      "path": "src/multicloud/plan/aws-batch-pipeline-procedure.ts",
+      "sha256": "eeb70c9111a94334cfbe067d8227564e37ea5ebf96afd5ad34dc5f2a99e1438a"
+    }
+  ],
+  "registryMutated": false,
+  "liveAwsCalls": 0,
+  "finalArchiveSha256": "646ffc4007296dab65c60f74fbe0e144f3526e896f219e3f65cc9c2407dc5842",
+  "rootRecordedEvidence": {
+    "date": "2026-12-16",
+    "state": "FINITE_COMMERCIAL_BATCH_WORKFLOW_INFRASTRUCTURE_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-new-batch-pipeline-dec16.json",
+    "actualProjectSha256": "646ffc4007296dab65c60f74fbe0e144f3526e896f219e3f65cc9c2407dc5842",
+    "workflowBatchBindingConfigured": true,
+    "jobExecutionVerified": false,
+    "scheduleConfigured": false,
+    "applicationDeploymentVerified": false,
+    "broaderGateClosed": false,
+    "liveAcceptanceVerified": false,
+    "scope": "Finite current commercial Batch-pipeline template: private Fargate Batch compute/queue/job definition + actual STANDARD Step Functions batch:submitJob.sync binding + private encrypted/versioned application S3 + empty managed PostgreSQL16/MySQL8.4 RDS; no automatic jobs/schedule/data application or success acceptance."
+  }
+}

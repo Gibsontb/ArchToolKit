@@ -1,0 +1,144 @@
+{
+  "status": "READ_ONLY_RECONCILIATION_FINITE_AWS_SOFTWARE_EVIDENCE_EXISTS_OUTER_REQUIREMENTS_REMAIN",
+  "date": "2026-12-16",
+  "method": "Read existing documents/receipts and current source; no source workbook reparse, tests, browser, provider or cloud execution.",
+  "gates": [
+    {
+      "id": "inventory-to-sizing",
+      "currentReviewState": "partial-open",
+      "remainingWorkPreserved": [
+        "Confirm multi-platform/large-estate scope and target sizing approval workflow, including unresolved shared-RDM destination design. AWS synthetic quantity propagation and unchanged source importer evidence are recorded; do not repeat those matrices.",
+        "Qualify larger multi-platform estate coverage, target suitability/licensing and additional pricing models without automatic OS inference. Strict portable assignment restore and standard TCO scope/stale disclosure now locally verified."
+      ]
+    },
+    {
+      "id": "onprem-destination-tco",
+      "currentReviewState": "partial-open",
+      "remainingWorkPreserved": [
+        "Qualify larger multi-platform estate coverage, target suitability/licensing and additional pricing models without automatic OS inference. Strict portable assignment restore and standard TCO scope/stale disclosure now locally verified."
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "original-inventory-units",
+      "document": "docs/inventory-tco-reconciliation.md",
+      "scope": "Original byte-verified source aggregate quantities, workload scope, configured nonraw disks and qualified scoped RDM counted once; importer comparison is not a target-fit decision.",
+      "documentPresent": true
+    },
+    {
+      "id": "original-full-estate-normal-entry",
+      "document": "docs/aws-full-estate-entry-dec15.json",
+      "receipt": ".work/tmp/aws-full-estate-entry-z4abox/report.json",
+      "scope": "Actual original homepage/file→wizard→saved Plan retains15254 unique scoped powered-on identities/377apps;9unassigned retained and executable output blocked.",
+      "documentPresent": true,
+      "receiptPresent": true
+    },
+    {
+      "id": "normal-small-priced-core",
+      "document": "docs/aws-core-release.md",
+      "receipt": ".work/tmp/aws-real-journey-ogArCG/report.json",
+      "scope": "Genuine normal RVTools→39answers→TCO assignment→Reports combined code/pricing; synthetic compute180.237 only.",
+      "documentPresent": true,
+      "receiptPresent": true
+    },
+    {
+      "id": "full-current-target-component",
+      "document": "docs/aws-wave-pricing-scale-dec15.json",
+      "receipt": ".work/tmp/aws-wave-pricing-scale-om0uA2/report.json",
+      "scope": "16794 synthetic currentPlan decision/design+strict assignment reconciles each VM once, hosted logical DB not double billed. Component proof, not original estate acceptance.",
+      "documentPresent": true,
+      "receiptPresent": true
+    },
+    {
+      "id": "full-synthetic-priced-code-ui",
+      "document": "docs/aws-scale-priced-code-dec15.json",
+      "receipt": ".work/tmp/aws-scale-priced-project-GlLUvN/report.json",
+      "scope": "15254 synthetic normal file/TCO/Reports mapping, current design matches15254, four evidence files/original assignment bytes retained; exact monthly synthetic compute1374667.5990000, not fullTCO.",
+      "documentPresent": true,
+      "receiptPresent": true
+    },
+    {
+      "id": "mixed-os-normal-core",
+      "document": "docs/aws-mixed-os-core-dec15.json",
+      "receipt": ".work/tmp/aws-mixed-os-journey-8YagH0/report.json",
+      "scope": "Explicit separate Linux/WindowsLI cohorts; same-name distinct scoped identities, synthetic total272.6185000; no automatic billingOS/license inference.",
+      "documentPresent": true,
+      "receiptPresent": true
+    },
+    {
+      "id": "rdm-dispositions",
+      "receipt": ".work/tmp/rdm-ledger-browser-1jWUA7/report.json",
+      "scope": "Two scoped reported LUN current reviews, all attachments/current-source binding and once-only capacity; positive RDM execution guard remains independent. No physical cross-vCenter dedup or transfer/support claim.",
+      "receiptPresent": true
+    },
+    {
+      "id": "phased-on-demand-tco",
+      "document": "docs/aws-phased-tco-dec15.json",
+      "receipt": ".work/tmp/phased-tco-browser-oXS4ql/report.json",
+      "scope": "Two dated waves, source bucket changes/references, noncompute coverage decisions and explicit capital/migration decisions; exact nominal USD/current-context invalidation. Synthetic amounts and negative savings preserved.",
+      "documentPresent": true,
+      "receiptPresent": true
+    },
+    {
+      "id": "gov-owner-compute",
+      "document": "docs/aws-owner-gov-pricing-dec15.json",
+      "receipt": ".work/tmp/owner-gov-quote-browser-s4J3oB/report.json",
+      "scope": "Owner-supplied regional/account-bound quote through assignment/currenttarget/Reports, exact originals; synthetic Govwest/Linux180.237 compute only. OtherGovparser scope is unit-only.",
+      "documentPresent": true,
+      "receiptPresent": true
+    }
+  ],
+  "findings": [
+    {
+      "kind": "reporting-gap",
+      "source": "tools/platform-delivery.mjs:97",
+      "detail": "integration evidence reads reviews.integrations[id] only; partial-open finite evidence lives in integrationProgress. Backlog evidence:null means no whole-gate closure record, not absent implementation. Queue includes progress; backlog lacks this detail.",
+      "proposal": "Expose partial evidence/progress separately while keeping state/open/remainingWork unchanged. Do not copy finite proof into integrations closure merely to remove null."
+    },
+    {
+      "kind": "inventory-software-seam",
+      "conclusion": "The bounded AWS normal inventory→explicit sizing→current-target mapping→priced export seam is demonstrated at small/mixedOS and synthetic large-estate scale. No new reproducible code/UI defect identified by this review.",
+      "qualification": "Original source real estate is a separate correctly held review plan; nine unassigned source identities and51replication blockers/undeclared Foundation are not resolved by synthetic proofs."
+    },
+    {
+      "kind": "tco-software-seam",
+      "conclusion": "The current phased OnDemand model supports reviewed source operating buckets, explicit monthly changes, dated compute, destination coverage, one-off decisions and freshness withholding. It does not force savings.",
+      "source": [
+        "src/vmware/estate-cost.ts:COST_DRIVERS",
+        "src/vmware/estate-phased-tco.ts:PhasedTcoSettings and coverage validation",
+        "src/ui/estate-phased-tco-context.ts:original assignment/current inventory/RDM/source before-after checks"
+      ],
+      "qualification": "Seven noncompute destination categories require priced/included/N-A evidence, source releases require asset/contract references, unresolved retained RDM costs block totals. The synthetic test has negative savingsUSD-762.7255, preserved rather than optimized away."
+    }
+  ],
+  "remainingClassification": [
+    {
+      "item": "Original estate app ownership, source exception/RDM destination and capacity/fit approval",
+      "kind": "owner-design/input-and-live-acceptance",
+      "next": "Review current real unassigned rows and actual disk/cluster/application architecture, supply authoritative approvals and mapping; keep unsupported transfer blocked."
+    },
+    {
+      "item": "Authoritative regional/OS/license/tenancy quotes, source invoice/asset baseline and contract release dates, all noncompute costs/FX",
+      "kind": "owner-evidence/input",
+      "next": "Use existing original quote/assignment/currenttarget and phased coverage UI. Do not infer rates/eligibility/OS or reduce source cost byVMcount."
+    },
+    {
+      "item": "Additional purchase models and wider multi-platform qualifications",
+      "kind": "explicit-software/qualification-backlog",
+      "next": "RI/SavingsPlans and other vendor/region/OS variants are not covered by this OnDemand finite core. Preserve original requirement; do not present as merely live owner acceptance."
+    },
+    {
+      "item": "Actual billing, licensing rights, target suitability, application/recovery/transfer acceptance",
+      "kind": "live-owner-acceptance",
+      "next": "Independent real destination/source and operating evidence after authorized deployment; local artifacts are not that acceptance."
+    }
+  ],
+  "recommendation": {
+    "finiteAwsCore": "Record these existing finite software proofs visibly; no need to repeat original or synthetic matrices.",
+    "outerGates": "Remain partial-open with explicit original remainingWork until larger multi-platform/model/real-estate approval scope is addressed. No blanket allregions/fullprices/fullTCO/savings acceptance.",
+    "productionFix": "None justified by current read-only evidence. Only concrete reporting visibility issue identified."
+  },
+  "writes": "This standalone assessment only; no shared reviews, backlog state, catalog or checkpoint changed.",
+  "runs": 0
+}

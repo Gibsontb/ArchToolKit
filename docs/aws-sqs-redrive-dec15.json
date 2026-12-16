@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_SQS_DLQ_REDRIVE_LOCALLY_QUALIFIED_SERVICE_REMAINS_PARTIAL",
+  "build": "1170/16",
+  "service": "amazon-simple-queue-service",
+  "builder": "aws_service_sqs_redrive",
+  "runtime": "SQS-REDRIVE.py",
+  "contract": {
+    "sourceDestination": "Existing SQS DLQ to explicit distinct existing same-account/region/partition and same standard/FIFO-type destination",
+    "regions": ["us-east-1", "us-west-2", "eu-west-1", "us-gov-west-1", "us-gov-east-1"],
+    "encryption": "Explicit SSE-SQS or expected canonical same-account regional SSE-KMS keys; owner historical key declaration remains separate and unverified",
+    "metadataVersusBody": "Separate exact BODY/attribute classification, owner, transfer, receiving, retention, permission/key and recovery declaration; metadata approval cannot substitute. UNCLASSIFIED/CUI owner declarations only; no independent authorization/ATO/clientcrypto inferred",
+    "runtimeCommands": ["preflight", "start", "status", "cancel"],
+    "start": "Fresh exact metadata/config receipt and deliberate --execute-redrive; immutable protected/flushed intent before one explicit StartMessageMoveTask with destination and fixed velocity1–500; no ClientToken/retry/adoption on unknown outcome",
+    "callerBinding": "Account/partition and immutable RoleID plus assumed-role name allow legitimate session refresh; full observed ARN/UserId retained. IAMuser AIDA identity; federated full ARN/full UserId. Root/unknown shapes unsupported; identity continuity is not effective authorization",
+    "status": "At most10 recent task records; exact TaskHandle match only RUNNING; terminal missing handles/history is UNOBSERVED_NOT_CORRELATED, never false completed delivery",
+    "cancel": "Deliberate --execute-cancel, successful-start journal and exact known RUNNING handle/source/destination/velocity/current queue-key-caller context; one CancelMessageMoveTask call; cancellation is not rollback or terminal-state proof",
+    "journal": "Exclusive immutable64KiB events in approved private receiver; unchanged proven Windows NTFS owner-DACL/atomic receiver plus POSIX owner0700/0600 no-overwrite publication pattern",
+    "scopeBounds": "Local one-attempt request/response/time checks are bounded. Asynchronous service task can run up to36hours; velocity does not cap total messages, duration or cost. No message filters, content reads/modifications, arbitrary handle cancellation, reverse transfer or automatic rollback"
+  },
+  "proof": {
+    "focusedTests": "node --experimental-strip-types --test src/cloud/aws-sqs-redrive-service.test.ts",
+    "focusedPassed": 3,
+    "sdk": ".work/tmp/sqs-redrive-sdk-3ZXmCy/report.json",
+    "sdkScope": "Four real botocore1.44.12 Stubber Start/Status/Cancel workflows: commercial standard/SSE-SQS, commercial FIFO/KMS, Gov west standard, Gov east FIFO/KMS. SDK/network calls never reach AWS",
+    "sdkNegatives": "14 counted metadata/key/drift/current association/active-terminal task/stale preflight/missing flag/uncertain cancel/failed publication cases, plus modeled network-uncertain start and no-retry/no-adoption checks",
+    "journalOrderingScope": "In-memory immutable journal ordering observed before real SDK Stubber Start; separately labeled actual Windows protected NTFS immutable journal component verifies DACL/current owner/link1/no-overwrite. This is not a live message operation",
+    "endpointProfiles": 5,
+    "principalDelta": ".work/tmp/sqs-redrive-principal-nL1HgF/report.json",
+    "principalDeltaScope": "Real SDK Stubber same immutable role/account/partition/name across botocore-session-100/200/300/400 completes preflight/start/status/cancel; full ARN/UserId audit retained. Seven fresh roleID/roleName/IAMuser/federated/root/malformed/session-conflict negatives. No unknown-start adoption.",
+    "actualGui": ".work/tmp/sqs-redrive-browser-f2dlU2/report.json",
+    "actualGuiScope": "Two actual existing SQS resource dropdown exports: commercial standard and Gov east FIFO/KMS. All files current-source exact, bodySECRET/metadata-as-body/velocity/header-account guards, edit invalidation, no precreated operation receipt or Terraform",
+    "priorReaderReuse": ".work/tmp/sqs-redrive-sdk-R9aQhE/reader-reuse.json",
+    "reuseScope": "Five prior metadata programs, including existing-DLQ preflight, remain byte-identical after type-only MetadataReader union addition; no old matrix replay",
+    "typecheck": ".work/tmp/aws-sqs-redrive-typecheck.log",
+    "typecheckNote": "One new inferred empty-files union diagnostic corrected with explicit Blueprint build return annotation; no emitted program/asset behavior change. Other new redrive/metadata paths had no diagnostics; global older diagnostics remain"
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/STS/latest/APIReference/API_GetCallerIdentity.html",
+    "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_StartMessageMoveTask.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ListMessageMoveTasks.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_ListMessageMoveTasksResultEntry.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_CancelMessageMoveTask.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-configure-dead-letter-queue-redrive.html",
+    "https://aws.amazon.com/about-aws/whats-new/2023/07/amazon-sqs-dead-letter-queue-redrive-aws-sdk-cli-govcloud-us-regions/",
+    "https://aws.amazon.com/about-aws/whats-new/2023/11/amazon-sqs-fifo-dead-letter-queue-redrive/",
+    "https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-sqs.html"
+  ],
+  "remainingLimits": [
+    "Unknown starts require owner/provider audit; no automatic task adoption or retry",
+    "Terminal handle omission/recent10task history prevents guaranteed exact completion correlation",
+    "No full producer/consumer/fairqueue/batching policy-trigger or SQS migration/drain/cutover/rollback workflow closure",
+    "Other regional/cross-account/unencrypted target profiles and live IAM/KMS/delivery/receiver/operator acceptance remain separate",
+    "Current key reads do not prove historical message-key completeness or effective underlying receive/delete/send/decrypt permissions"
+  ],
+  "generatedRuntimeCanMoveMessagesWhenDeliberatelyExecuted": true,
+  "localGenerationAndQualificationMoveMessages": false,
+  "liveAwsCalls": 0,
+  "platformOrServiceComplete": false
+}

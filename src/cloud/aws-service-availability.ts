@@ -3,6 +3,8 @@ export interface ServiceAvailability {
   readonly status: 'existing-customers-only' | 'retired';
   /** Exact effective date only when the primary source establishes it. */
   readonly effective?: string;
+  /** Announced future retirement, distinct from a prior new-customer closure. */
+  readonly retirement?: string;
   readonly checked: string;
   readonly message: string;
   readonly reference: string;
@@ -66,6 +68,9 @@ const shutdowns: readonly [string, string][] = [
   ['amazon-worklink', '2021-11-30'],
 ];
 export const AWS_SERVICE_AVAILABILITY: Readonly<Record<string, ServiceAvailability>> = {
+  'aws-glue-elastic-views':{status:'retired',checked:'2026-12-15',message:'AWS states that Glue Elastic Views is no longer available as of April 2022; the exact retirement date has not been established beyond that month. The original preview cannot be a new deployment destination. Inventory any application dependencies, source/target stores and materialized-view semantics; design and validate a separately supported replication or query workflow. Ordinary AWS Glue remains separate. No migration, deletion or replacement is performed here.',reference:'https://aws.amazon.com/about-aws/whats-new/2020/12/announcing-aws-glue-elastic-view-preview/'},
+  'aws-application-cost-profiler':{status:'retired',effective:'2024-09-30',checked:'2026-12-15',message:'AWS Application Cost Profiler ended service September 30, 2024. The current AWS Japanese and French product notices establish discontinuation, even though historical CLI/SDK operations remain documented. Preserve existing tenant-usage exports, allocation rules and cost reports according to the owner retention policy, and design a separately supported allocation/reporting workflow. This toolkit does not import usage into the retired service or treat ordinary billing reports as equivalent tenant metering.',reference:'https://aws.amazon.com/jp/aws-cost-management/aws-application-cost-profiler/'},
+  'aws-blockchain-templates':{status:'retired',effective:'2019-04-30',checked:'2026-12-15',message:'AWS Blockchain Templates was discontinued April 30, 2019; AWS makes no further template or documentation updates. Preserve and assess existing chain data, identities, applications and dependent EC2/ECS/VPC resources before a separately reviewed migration; no resource deletion or automatic ledger conversion occurs here. The historical recommendation of Amazon Managed Blockchain is not new-customer eligibility: AMB closed to new customers October 29, 2026 and existing access ends September 29, 2027.',reference:'https://docs.aws.amazon.com/blockchain-templates/latest/developerguide/what-are-blockchain-templates.html'},
   'amazon-machine-learning':{status:'existing-customers-only',checked:'2026-11-30',message:'The legacy Amazon Machine Learning service no longer accepts new users and is no longer updated. Verify existing legacy account access; the exact closure date has not been established here. Amazon SageMaker AI is separate, and migration requires approved data/schema, retraining or model-conversion feasibility and application validation. SageMaker account access does not establish legacy Amazon ML eligibility.',reference:'https://docs.aws.amazon.com/machine-learning/latest/dg/what-is-amazon-machine-learning.html'},
   'amazon-managed-blockchain':managedBlockchain,
   'amazon-managed-blockchain-query':managedBlockchain,
@@ -116,9 +121,9 @@ export const AWS_SERVICE_AVAILABILITY: Readonly<Record<string, ServiceAvailabili
     reference:'https://aws.amazon.com/blogs/machine-learning/maintain-access-and-consider-alternatives-for-amazon-monitron/',
   },
   'aws-application-discovery-service': {
-    status:'existing-customers-only',effective:'2025-11-07',checked:'2026-11-25',
-    message:'Application Discovery Service is closed to new customers. Existing accounts may complete discovery projects; evaluate AWS Transform for new discovery/migration planning. Eligibility does not authorize collecting or transferring inventory.',
-    reference:'https://docs.aws.amazon.com/application-discovery/latest/userguide/application-discovery-service-availability-change.html',
+    status:'existing-customers-only',effective:'2025-11-07',retirement:'2027-03-31',checked:'2026-12-16',
+    message:'Application Discovery Service is closed to new customers and retires March 31, 2027, together with Migration Hub. Existing customers must plan retention/export and transition before retirement. Evaluate AWS Transform separately; eligibility does not authorize collecting or transferring inventory. This notice does not disable MGN, DMS or Transform.',
+    reference:'https://docs.aws.amazon.com/migrationhub/latest/ug/getting-started.md',
   },
   'aws-audit-manager': {
     status:'existing-customers-only',effective:'2026-04-30',checked:'2026-11-25',
@@ -151,9 +156,14 @@ export const AWS_SERVICE_AVAILABILITY: Readonly<Record<string, ServiceAvailabili
     reference:'https://docs.aws.amazon.com/kendra/latest/dg/kendra-availability-change.html',
   },
   'aws-migration-hub': {
-    status:'existing-customers-only',effective:'2025-11-07',checked:'2026-11-25',
-    message:'Migration Hub is closed to new customers. Existing customers can finish ongoing projects; evaluate AWS Transform for new migration planning. Do not assume catalog/API presence grants new service access.',
-    reference:'https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html',
+    status:'existing-customers-only',effective:'2025-11-07',retirement:'2027-03-31',checked:'2026-12-16',
+    message:'Migration Hub is closed to new customers and retires March 31, 2027, together with Application Discovery Service. Existing customers must plan retention/export and transition before retirement. Evaluate AWS Transform separately. Catalog/API presence grants no access; this notice does not disable MGN, DMS or Transform.',
+    reference:'https://docs.aws.amazon.com/migrationhub/latest/ug/getting-started.md',
+  },
+  'aws-migration-hub-config': {
+    status:'existing-customers-only',effective:'2025-11-07',retirement:'2027-03-31',checked:'2026-12-16',
+    message:'Migration Hub home-region configuration belongs to the existing-customer Migration Hub service, retiring March 31, 2027. The finite reader only verifies an existing home region; it does not create configuration or establish service access. Plan underlying record retention/export separately.',
+    reference:'https://docs.aws.amazon.com/migrationhub/latest/ug/getting-started.md',
   },
   'aws-migration-hub-refactor-spaces': {
     status:'existing-customers-only',effective:'2025-11-07',checked:'2026-12-04',
@@ -225,7 +235,10 @@ const defenderDetect:ServiceAvailability={status:'existing-customers-only',effec
 const omicsAnalytics:ServiceAvailability={status:'existing-customers-only',effective:'2025-11-07',checked:'2026-11-25',message:'HealthOmics variant and annotation stores are closed to new customers. Verify existing analytics-store eligibility. Sequence/reference stores and workflows are separate capabilities; migration to reviewed S3 tables/ETL requires schema, clinical-data handling and integrity validation.',reference:'https://docs.aws.amazon.com/omics/latest/dev/variant-store-availability-change.html'};
 const objectLambda:ServiceAvailability={status:'existing-customers-only',effective:'2025-11-07',checked:'2026-11-25',message:'S3 Object Lambda is restricted to existing users and eligible selected APN partner solutions. Verify actual account/partner access; an ordinary S3 or Lambda account is insufficient. S3 buckets, storage classes and ordinary Lambda invocation remain available.',reference:'https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazons3-ol-change.html'};
 const snsProtection:ServiceAvailability={status:'existing-customers-only',effective:'2026-04-30',checked:'2026-11-25',message:'SNS message data protection is closed to new customers. Verify existing configured-policy eligibility in this account before adding a data protection policy. Ordinary SNS topics/subscriptions remain available; any alternative content-inspection path needs explicit data-handling authorization.',reference:'https://docs.aws.amazon.com/sns/latest/dg/sns-message-data-protection-availability-change.html'};
+const workspacesPools:ServiceAvailability={status:'existing-customers-only',effective:'2026-07-31',checked:'2026-12-16',message:'WorkSpaces Pools stopped accepting new customers July31,2026 and ends support December31,2027. Confirm actual existing Pools account eligibility and a reviewed POOLS directory/SAML setup. WorkSpaces Personal and WorkSpaces Applications are separate capabilities; no automatic replacement or migration is performed.',reference:'https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html'};
 export const AWS_RESOURCE_AVAILABILITY:Readonly<Record<string,ServiceAvailability>>={
+  aws_workspaces_pool:workspacesPools,
+  'AWS::WorkSpaces::WorkspacesPool':workspacesPools,
   ...Object.fromEntries(['AWS::RefactorSpaces::Application','AWS::RefactorSpaces::Environment','AWS::RefactorSpaces::Route','AWS::RefactorSpaces::Service','aws_migrationhub_refactor_spaces_application','aws_migrationhub_refactor_spaces_environment','aws_migrationhub_refactor_spaces_route','aws_migrationhub_refactor_spaces_service'].map(type=>[type,AWS_SERVICE_AVAILABILITY['aws-migration-hub-refactor-spaces']!])),
   ...Object.fromEntries(['aws_chimesdkvoice_sip_media_application','aws_chimesdkvoice_sip_rule','AWS::Chime::SipMediaApplication'].map(type=>[type,pstnAudio])),
   ...Object.fromEntries(['aws_kinesis_analytics_application','AWS::KinesisAnalytics::Application','AWS::KinesisAnalytics::ApplicationOutput','AWS::KinesisAnalytics::ApplicationReferenceDataSource'].map(type=>[type,kinesisSql])),
@@ -286,6 +299,7 @@ export function awsAvailabilityForResource(type:string):ServiceAvailability|unde
 
 /** Generic resources can represent both maintained and active variants. Never gate the entire type. */
 export const AWS_BLUEPRINT_VARIANT_AVAILABILITY:Readonly<Record<string,{readonly availability:ServiceAvailability;readonly input:string;readonly jsonProperty?:string;readonly values?:readonly string[];readonly notValues?:readonly string[]}>>={
+  res_aws_workspaces_directory:{availability:workspacesPools,input:'r.workspace_type',values:['POOLS']},
   res_aws_cloudhsm_v2_cluster:{availability:hsm1,input:'r.hsm_type',values:['hsm1.medium']},
   'cfn:AWS::CloudHSM::Cluster':{availability:hsm1,input:'HsmType',values:['hsm1.medium']},
   res_aws_kinesisanalyticsv2_application:{availability:kinesisSql,input:'r.runtime_environment',values:['SQL-1_0']},

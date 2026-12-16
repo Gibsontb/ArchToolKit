@@ -1,0 +1,265 @@
+{
+  "status": "TRUE_HOME_SQLSERVER_STANDARD2022_LI_UI_WITH_MANAGED_AVAILABILITY_PASS",
+  "originalTrueHomeProof": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/report.json",
+  "actual": {
+    "status": "TRUE_HOME_NEW_DATABASE_SQLSERVER_STANDARD2022_LI_UI_PASS",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-ui-Y9LPL7\\sqlserver-project.zip",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-ui-Y9LPL7\\actual-public-sqlserver-plan.json",
+    "scope": {
+      "kind": "archtoolkit.aws-new-sqlserver-standard",
+      "v": 1,
+      "planId": "61a97e46-d2a5-49ef-af20-ab05a790c36f",
+      "workflow": "NEW_RDS_SQLSERVER_STANDARD",
+      "sourceMigration": false,
+      "guestAutomation": false,
+      "applicationDeploymentVerified": false,
+      "executionPerformed": false,
+      "terraformRoots": [
+        "apps/aws/dev",
+        "apps/aws/prod"
+      ],
+      "environments": [
+        {
+          "platform": "aws",
+          "env": "dev",
+          "dir": "apps/aws/dev",
+          "name": "apps",
+          "backend": "s3",
+          "databases": [
+            {
+              "id": "d:synthetic-new-sql-server-service-data",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data_dev",
+              "requestedHa": "sql-ag",
+              "multiAz": false,
+              "managedAvailability": "SINGLE_AZ",
+              "availabilityVerified": false,
+              "nativeGroupReplicationConfigured": false,
+              "readReplicaConfigured": false,
+              "actualSpecification": {
+                "engine": "sqlserver-se",
+                "version": "16.00.4185.3.v1",
+                "instanceClass": "db.r7i.xlarge",
+                "licenseModel": "license-included",
+                "storageType": "gp3",
+                "allocatedStorageGiB": 24,
+                "storageAutoscalingEnabled": true,
+                "nativeAvailabilityGroupConfigured": false
+              }
+            }
+          ]
+        },
+        {
+          "platform": "aws",
+          "env": "prod",
+          "dir": "apps/aws/prod",
+          "name": "apps",
+          "backend": "s3",
+          "databases": [
+            {
+              "id": "d:synthetic-new-sql-server-service-data",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data",
+              "requestedHa": "sql-ag",
+              "multiAz": true,
+              "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+              "availabilityVerified": false,
+              "nativeGroupReplicationConfigured": false,
+              "readReplicaConfigured": false,
+              "actualSpecification": {
+                "engine": "sqlserver-se",
+                "version": "16.00.4185.3.v1",
+                "instanceClass": "db.r7i.xlarge",
+                "licenseModel": "license-included",
+                "storageType": "gp3",
+                "allocatedStorageGiB": 24,
+                "storageAutoscalingEnabled": true,
+                "nativeAvailabilityGroupConfigured": false
+              }
+            }
+          ]
+        }
+      ],
+      "databaseService": "aws-rds",
+      "engine": "sqlserver"
+    },
+    "roots": [
+      {
+        "env": "dev",
+        "files": [
+          "migration-plan/apps/aws/dev/01-databases.tf",
+          "migration-plan/apps/aws/dev/02-synthetic-new-sql-server-service-context.tf",
+          "migration-plan/apps/aws/dev/03-synthetic-new-sql-server-service-monitoring.tf",
+          "migration-plan/apps/aws/dev/outputs.tf",
+          "migration-plan/apps/aws/dev/providers.tf",
+          "migration-plan/apps/aws/dev/variables.tf",
+          "migration-plan/apps/aws/dev/versions.tf"
+        ]
+      },
+      {
+        "env": "prod",
+        "files": [
+          "migration-plan/apps/aws/prod/01-databases.tf",
+          "migration-plan/apps/aws/prod/02-synthetic-new-sql-server-service-context.tf",
+          "migration-plan/apps/aws/prod/03-synthetic-new-sql-server-service-monitoring.tf",
+          "migration-plan/apps/aws/prod/outputs.tf",
+          "migration-plan/apps/aws/prod/providers.tf",
+          "migration-plan/apps/aws/prod/variables.tf",
+          "migration-plan/apps/aws/prod/versions.tf"
+        ]
+      }
+    ],
+    "initialDatabaseId": "d:synthetic-new-sql-server-service-data",
+    "initialPlanImported": false,
+    "derivedDefaultsOnly": true,
+    "unrelatedPublicLoadRetention": true,
+    "requestedHa": "sql-ag",
+    "productionManagedStandby": true,
+    "developmentSingleAzByPolicy": true,
+    "nativeAgOrRecoveryVerified": false,
+    "actualPublicSaveReload": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "pageErrors": []
+  },
+  "loadRetention": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/load-retention-values.json",
+  "managedCmdbReview": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/managed-cmdb-review.json",
+  "explicitChoiceHoldProof": ".work/tmp/aws-new-sqlserver-held-ui-yIYzJP/report.json",
+  "checks": [
+    "Fresh homepage NEW Database entry, no original Plan import; normal public Foundation has two app and two database AZ subnets per environment.",
+    "Existing Databases engine selector derives Standard/sql2022/LI; those fields are not individually marked edited.",
+    "Requested sql-ag plus unrelated peakRps+1 persist through public Save/reload with stable database identity.",
+    "Actual production RDS managed Multi-AZ and development Single-AZ follow existing policy; no native availability group, read replica or recovery acceptance.",
+    "Pinned SQLSE2022 patch, qualified x86 class floor, license-included, managed master secret, encryption/TLS, no db_name or IAM DB auth.",
+    "Enterprise/2025/byol-sa remain selectable and save/reload unchanged but code is withheld outside this initial toolkit profile; no RDS/EC2 fallback."
+  ],
+  "qualificationBoundary": "The held edition/version/license choices are outside this toolkit workflow, not claims of AWS unavailability or invalid customer licensing.",
+  "originalArtifactAndProvider": {
+    "independent": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/independent-artifact.json",
+    "provider": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/evidence/provider-validation/report.json",
+    "rootSelection": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/evidence/root-validation-selection.json",
+    "serviceEvidence": "docs/aws-new-sqlserver-standard-dec16.json",
+    "scope": "Original actual Y9 artifact,130source-exactfiles and four locally validated roots. Upcoming shared Backup correction will be isolated in a report-only followup, not falsely attributed to this prior byte proof."
+  },
+  "limitations": [
+    "No application DB/users/schema/native AG setup, live SQL, IAM credential reads, Terraform apply, deployment, license entitlement or recovery verification."
+  ],
+  "awsCalls": 0,
+  "currentPinAndBackupStage": {
+    "status": "PASS",
+    "proof": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/report.json",
+    "customPinHold": [
+      {
+        "field": "pinService",
+        "value": "aws-rds-custom",
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-held-ui-KtFexD\\pinService-public-plan.json",
+        "reviewArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-held-ui-KtFexD\\pinService-review.zip",
+        "saveReloadRetained": true,
+        "noRdsOrEc2Fallback": true,
+        "meaning": "Held outside the initial toolkit Standard2022/license-included profile; not a statement that AWS does not support this edition, version or licensing offering."
+      }
+    ],
+    "restoredCurrentReport": {
+      "currentPlan": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-held-ui-KtFexD\\restored-current-sqlserver-public-plan.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-held-ui-KtFexD\\restored-current-sqlserver-project.zip",
+      "prior": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/sqlserver-project.zip",
+      "allAppAndBackendTerraformByteExact": true,
+      "foundationChanges": [
+        "migration-plan/terraform/aws/03-backup.tf",
+        "migration-plan/terraform/aws/outputs.tf"
+      ],
+      "scope": {
+        "kind": "archtoolkit.aws-new-sqlserver-standard",
+        "v": 1,
+        "planId": "61a97e46-d2a5-49ef-af20-ab05a790c36f",
+        "workflow": "NEW_RDS_SQLSERVER_STANDARD",
+        "sourceMigration": false,
+        "guestAutomation": false,
+        "applicationDeploymentVerified": false,
+        "executionPerformed": false,
+        "terraformRoots": [
+          "apps/aws/dev",
+          "apps/aws/prod"
+        ],
+        "environments": [
+          {
+            "platform": "aws",
+            "env": "dev",
+            "dir": "apps/aws/dev",
+            "name": "apps",
+            "backend": "s3",
+            "databases": [
+              {
+                "id": "d:synthetic-new-sql-server-service-data",
+                "env": "dev",
+                "terraformDir": "apps/aws/dev",
+                "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data_dev",
+                "requestedHa": "sql-ag",
+                "multiAz": false,
+                "managedAvailability": "SINGLE_AZ",
+                "availabilityVerified": false,
+                "nativeGroupReplicationConfigured": false,
+                "readReplicaConfigured": false,
+                "actualSpecification": {
+                  "engine": "sqlserver-se",
+                  "version": "16.00.4185.3.v1",
+                  "instanceClass": "db.r7i.xlarge",
+                  "licenseModel": "license-included",
+                  "storageType": "gp3",
+                  "allocatedStorageGiB": 24,
+                  "storageAutoscalingEnabled": true,
+                  "nativeAvailabilityGroupConfigured": false
+                }
+              }
+            ]
+          },
+          {
+            "platform": "aws",
+            "env": "prod",
+            "dir": "apps/aws/prod",
+            "name": "apps",
+            "backend": "s3",
+            "databases": [
+              {
+                "id": "d:synthetic-new-sql-server-service-data",
+                "env": "prod",
+                "terraformDir": "apps/aws/prod",
+                "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data",
+                "requestedHa": "sql-ag",
+                "multiAz": true,
+                "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+                "availabilityVerified": false,
+                "nativeGroupReplicationConfigured": false,
+                "readReplicaConfigured": false,
+                "actualSpecification": {
+                  "engine": "sqlserver-se",
+                  "version": "16.00.4185.3.v1",
+                  "instanceClass": "db.r7i.xlarge",
+                  "licenseModel": "license-included",
+                  "storageType": "gp3",
+                  "allocatedStorageGiB": 24,
+                  "storageAutoscalingEnabled": true,
+                  "nativeAvailabilityGroupConfigured": false
+                }
+              }
+            ]
+          }
+        ],
+        "databaseService": "aws-rds",
+        "engine": "sqlserver"
+      },
+      "providerRepeated": false
+    },
+    "originalTrueHomeProofPreserved": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/report.json",
+    "appBackendTerraform": "Byte-exact to original Y9; prior app/backend provider qualification reused without replay.",
+    "foundation": "Only shared Backup/outputs changed; current independent/shared Foundation validation owned by service owners.",
+    "noWizardReplayed": true
+  },
+  "finalDiagnosticDelta": {
+    "before": 77,
+    "after": 77,
+    "meaning": "No new diagnostics in parent full comparison; not a global clean typecheck."
+  }
+}

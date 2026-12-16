@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_GOV_GREENFIELD_SHARED_FOUNDATION_DELTA_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-gov-greenfield-shared-foundation-dec15.mjs",
+  "scope": "Current supported prior genuine GovCloud Linux greenfield Plan import, current Constraints review and Reports project delta after shared backup ownership/account output/CI handoff fixes",
+  "actualUi": ".work/tmp/gov-greenfield-final-report-S6qn0k/report.json",
+  "artifactDelta": ".work/tmp/gov-greenfield-final-report-S6qn0k/shared-delta.json",
+  "appBackendReuse": ".work/tmp/gov-greenfield-final-report-S6qn0k/app-backend-reuse.json",
+  "priorChangedAppValidation": ".work/tmp/gov-greenfield-final-report-4qPu49/provider-validation/report.json",
+  "oldBackendValidation": ".work/tmp/gov-greenfield-final-report-3jhmFL/provider-reuse.json",
+  "source": {
+    "src/multicloud/plan/generate/terraform.ts": "581b0d7027e07d245edb16c5f040ac4872ec59316656d5b685955aa0564129e9",
+    "src/terraform/stack.ts": "c0a0b2ab104025a57bf836883ce052bd4f4c5da800c532d2f62d8c1f544722f7",
+    "tools/check-gov-greenfield-shared-artifacts.mjs": "78afaece971a540dab7816b3ae3f520710b6f3faf3e71ffd3789ec82f4f06e50",
+    "tools/check-gov-greenfield-shared-delta.mjs": "74d49f83d4bf8defc20420a33a03e89acd1082bdd3669f211cde77fb17eb279a"
+  },
+  "qualified": [
+    "Foundation alone owns AWS Backup vault/role/plan; app VM backup tags retained",
+    "Foundation output includes actual account_id and backward-compatible canonical landing_zone output alongside prefixed output",
+    "CI applies Foundation before apps; private exact-state output handoff checks account/region and cleans metadata",
+    "Existing Linux-only existing-AMI no-source/no-guest/no-image/no-retirement controls remain intact"
+  ],
+  "limits": [
+    "No initial wizard or 39-answer flow repeated; prior normal-entry evidence retained",
+    "No live deployment/authentication/VM/clientcrypto/backup/capacity or authorization acceptance",
+    "No Gov DB/HA/new image/crossaccount/extra classification scope added",
+    "Existing deployed backup resources require explicit owner state/retention reconciliation; no state moves/deletes/applies performed"
+  ],
+  "liveAwsCalls": 0,
+  "sharedReviewWrites": false,
+  "changedFoundationValidation": ".work/tmp/gov-greenfield-final-report-S6qn0k/provider-validation/report.json"
+}

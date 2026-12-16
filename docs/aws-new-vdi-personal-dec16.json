@@ -1,0 +1,149 @@
+{
+  "kind": "archtoolkit.aws-new-workspaces-personal",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_EXPLICIT_PERSONAL_INFRASTRUCTURE",
+  "scope": "Existing VDI template, explicitly selected Personal only; commercial same-Foundation-VPC MicrosoftAD/ADConnector directory registration plus exactly one encrypted managed desktop per owner-declared existing user and selected environment. No default Pools substitution.",
+  "normalEntry": {
+    "actualTrueHomepageUi": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/report.json",
+    "noPlanImportOrInternalStateWrites": true,
+    "publicSteps": 9,
+    "defaultPoolsHeld": true,
+    "personalEmptyUsersHeld": true,
+    "explicitExistingSyntheticUsers": 2,
+    "publicSaveFileReload": true
+  },
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-vdi-personal-ui-ZyWiH9\\vdi-personal-project.zip",
+  "projectSha256": "cdda70363c00411ab2f0f41a95d9dcedbf0fba88d578f3035c36cc07164360f1",
+  "currentSourceAllFilesExact": true,
+  "fileCount": 129,
+  "actualTargets": [
+    {
+      "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_usera",
+      "component": "c:synthetic-personal-vdi-service:desktops",
+      "env": "dev",
+      "kind": "personal-desktop",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_workspaces_workspace.ws_synthetic_usera",
+      "directoryResource": "aws_workspaces_directory.app",
+      "actualSpecification": {
+        "mode": "PERSONAL",
+        "directoryUser": "SYNTHETIC.userA",
+        "existingUserVerified": false,
+        "bundleCompatibilityVerified": false,
+        "loginVerified": false,
+        "readinessVerified": false
+      },
+      "sha256": "e1c71fd26126b0d12e470982274b3299fb477b4d1b7d4d39aff5968ecba237ab"
+    },
+    {
+      "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_userb",
+      "component": "c:synthetic-personal-vdi-service:desktops",
+      "env": "dev",
+      "kind": "personal-desktop",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_workspaces_workspace.ws_synthetic_userb",
+      "directoryResource": "aws_workspaces_directory.app",
+      "actualSpecification": {
+        "mode": "PERSONAL",
+        "directoryUser": "SYNTHETIC.userB",
+        "existingUserVerified": false,
+        "bundleCompatibilityVerified": false,
+        "loginVerified": false,
+        "readinessVerified": false
+      },
+      "sha256": "e9b6e7f3a936c5a709fa3c5bd9d657f821aff33ed1713b8624c2e6e7da466229"
+    },
+    {
+      "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_usera",
+      "component": "c:synthetic-personal-vdi-service:desktops",
+      "env": "prod",
+      "kind": "personal-desktop",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_workspaces_workspace.ws_synthetic_usera",
+      "directoryResource": "aws_workspaces_directory.app",
+      "actualSpecification": {
+        "mode": "PERSONAL",
+        "directoryUser": "SYNTHETIC.userA",
+        "existingUserVerified": false,
+        "bundleCompatibilityVerified": false,
+        "loginVerified": false,
+        "readinessVerified": false
+      },
+      "sha256": "bf2ea93cb1c48c14a8bf15ac47f445bf2dcd65dbee53838c072cf7d6d9cdd67c"
+    },
+    {
+      "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_userb",
+      "component": "c:synthetic-personal-vdi-service:desktops",
+      "env": "prod",
+      "kind": "personal-desktop",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_workspaces_workspace.ws_synthetic_userb",
+      "directoryResource": "aws_workspaces_directory.app",
+      "actualSpecification": {
+        "mode": "PERSONAL",
+        "directoryUser": "SYNTHETIC.userB",
+        "existingUserVerified": false,
+        "bundleCompatibilityVerified": false,
+        "loginVerified": false,
+        "readinessVerified": false
+      },
+      "sha256": "57593b692c4fb5f2d2013d309424cfb5ba8ed6eebc72a4ee2597068dcf09bc2d"
+    }
+  ],
+  "independentArtifact": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/independent-artifact.json",
+  "rootIndependentReview": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/root-independent-review.json",
+  "provider": {
+    "evidence": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/provider-validation/report.json",
+    "version": "hashicorp/aws6.74.0",
+    "actualRoots": [
+      "apps/aws/dev/",
+      "apps/aws/prod/",
+      "terraform/aws/",
+      "backend-bootstrap/aws/"
+    ],
+    "allValidZeroDiagnostics": true,
+    "reasonAllFour": "New genuine homepage initiative, actual Foundation and backend names/inputs differ; no assumed common-root reuse.",
+    "planOrApply": false
+  },
+  "plainBuilderPreservation": ".work/tmp/vdi-personal-plain-preservation/report.json",
+  "typecheck": {
+    "receipt": ".work/tmp/aws-vdi-personal-typecheck-delta-dec16.json",
+    "baselineDiagnostics": 77,
+    "currentDiagnostics": 77,
+    "newDiagnostics": 0,
+    "globalPass": false
+  },
+  "focusedTests": [
+    "src/cloud/aws-new-vdi-personal-profile.test.ts",
+    "src/multicloud/plan/aws-vdi-personal.test.ts"
+  ],
+  "contract": {
+    "requiredOwnerDirectoryBundleVariablesNoDefault": true,
+    "exactNonemptyUserCardinality": true,
+    "stableLogicalSubnetMapKeys": true,
+    "actualTwoDistinctSubnetIdsAndAzs": true,
+    "actualVpcAndSubnetOwnerChecks": true,
+    "regionalDirectoryMetadataTypeAndSameVpcCheck": true,
+    "independentDirectoryAuthorityVerified": false,
+    "defaultPoolsAvailabilityUnchanged": true,
+    "usersCreated": false,
+    "guestAutomation": false,
+    "sourceMigration": false,
+    "loginVerified": false,
+    "recoveryVerified": false,
+    "executionPerformed": false
+  },
+  "limits": [
+    "Owner supplies existing directory/bundle references at plan/apply; user existence, supported AZ IDs, bundle/compute/OS/protocol compatibility, licensing, AD/DNS/routes, client authentication and cost are not verified by local export.",
+    "Existing registration must be reviewed/imported into correct state before planning; no duplicate registration, automatic import/unregister/state move/deletion. Different environment VPCs need suitable separate directories.",
+    "Routed/cross-VPC, Simple AD/other directory architectures, Pools, Gov/restricted sovereignty/residency/HSM and live login/recovery acceptance remain outside this finite profile.",
+    "No users, passwords, guest images, source collectors, migration/retirement or live AWS operations were created/executed. No whole WorkSpaces or AWS completion claim."
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/workspaces/latest/adminguide/managing-wsp-personal.html",
+    "https://docs.aws.amazon.com/workspaces/latest/adminguide/register-deregister-directory.html",
+    "https://docs.aws.amazon.com/workspaces/latest/adminguide/azs-workspaces.html"
+  ],
+  "registryWrites": false
+}

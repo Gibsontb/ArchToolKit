@@ -1,0 +1,151 @@
+{
+  "kind": "archtoolkit.aws-shared-api-schedule-literal-fix",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_SHARED_SERIALIZATION_AND_CONTROL_FIX",
+  "problem": {
+    "resource": "aws_secretsmanager_secret_rotation",
+    "path": "rotation_rules.schedule_expression",
+    "before": "schedule_expression = rate(4 hours)",
+    "after": "schedule_expression = \"rate(4 hours)\"",
+    "controlBefore": "Sibling argument names automatically_after_days/schedule_expression advertised as values",
+    "controlAfter": "Text API schedule or existing Terraform reference"
+  },
+  "changedExactFields": [
+    {
+      "type": "aws_appflow_flow",
+      "path": "trigger_config.trigger_properties.scheduled.schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    },
+    {
+      "type": "aws_appintegrations_data_integration",
+      "path": "schedule_config.schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    },
+    {
+      "type": "aws_datasync_task",
+      "path": "schedule.schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    },
+    {
+      "type": "aws_imagebuilder_image_pipeline",
+      "path": "schedule.schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    },
+    {
+      "type": "aws_sagemaker_monitoring_schedule",
+      "path": "monitoring_schedule_config.schedule_config.schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    },
+    {
+      "type": "aws_secretsmanager_secret_rotation",
+      "path": "rotation_rules.schedule_expression",
+      "schemaType": "s",
+      "suggestions": [
+        "automatically_after_days",
+        "schedule_expression"
+      ]
+    },
+    {
+      "type": "aws_ssm_association",
+      "path": "schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    },
+    {
+      "type": "aws_timestreamquery_scheduled_query",
+      "path": "schedule_configuration.schedule_expression",
+      "schemaType": "s",
+      "suggestions": []
+    }
+  ],
+  "functionKinds": {
+    "aws_imagebuilder_image_pipeline": [
+      "cron",
+      "rate"
+    ],
+    "aws_sagemaker_monitoring_schedule": [
+      "cron"
+    ],
+    "aws_appintegrations_data_integration": [
+      "rate"
+    ],
+    "aws_appflow_flow": [
+      "rate"
+    ],
+    "otherChanged": [
+      "cron",
+      "rate"
+    ]
+  },
+  "preserved": [
+    "Exact resource+field binding; no global expression heuristic change",
+    "Real var/local/format Terraform expressions",
+    "Unrelated fields, nonAWS providers, existing dropdown identities/options except two proven false sibling-name lists",
+    "Previously qualified DLM/Scheduler/EventRule literal rules"
+  ],
+  "excluded": [
+    {
+      "resource": "aws_backup_restore_testing_plan",
+      "reason": "Not modified without exact allowed schedule-function contract verification."
+    }
+  ],
+  "verification": {
+    "focusedTest": "src/terraform/aws-schedule-literals.test.ts",
+    "testsPassed": 4,
+    "scopedStrictTypecheck": true,
+    "actualGui": {
+      "receipt": ".work/tmp/aws-schedule-string-browser-16Dgcu/report.json",
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-schedule-string-browser-16Dgcu\\secrets-rotation.zip",
+      "sha256": "9ef9d9c4e7d53bcf2f2eaf577853a2ddfdb41bd0bf9f52d4bea09be7c5d4ea1e",
+      "publicSelector": true,
+      "textScheduleControl": true,
+      "quotedApiString": true,
+      "pageErrors": [],
+      "externalRequests": []
+    },
+    "provider": {
+      "provider": "hashicorp/aws6.74.0",
+      "valid": true,
+      "diagnostics": [],
+      "sourceResourceExact": true,
+      "registryDownloads": false,
+      "planOrApply": false,
+      "liveOperations": false
+    }
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_RotationRulesType.html",
+    "https://docs.aws.amazon.com/datasync/latest/apireference/API_TaskSchedule.html",
+    "https://docs.aws.amazon.com/appflow/1.0/APIReference/API_ScheduledTriggerProperties.html",
+    "https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-app-integrations_ScheduleConfiguration.html",
+    "https://docs.aws.amazon.com/imagebuilder/latest/APIReference/API_Schedule.html",
+    "https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MonitoringScheduleConfig.html",
+    "https://docs.aws.amazon.com/timestream/latest/APIReference/API_query_ScheduleConfiguration.html",
+    "https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateAssociation.html"
+  ],
+  "schemaEvidence": ".work/tmp/aws-schedule-field-audit-dec16.json",
+  "sourceFiles": [
+    {
+      "path": "src/terraform/schema-blueprints.ts",
+      "sha256": "c4f4686ad832861607ca53ddd1eb8f0fe6a547a7946ffdfec350dba5a89e883b"
+    },
+    {
+      "path": "src/terraform/aws-raw-contracts.ts",
+      "sha256": "858cd2c06346be9386e46979543752637e02543a88c2ff6bab40fe25357557d4"
+    },
+    {
+      "path": "src/terraform/aws-schedule-literals.test.ts",
+      "sha256": "28c9b5c1eb6181de6f7f6db56df6877f216429b2bafa2ca5e5efe1cb45d046dd"
+    }
+  ],
+  "qualification": "Serialization/control defect correction only; API schedule validity, active schedule operational effects, whole-service completion and live acceptance are not inferred.",
+  "catalogChanges": false,
+  "registryWrites": false,
+  "liveAwsCalls": 0
+}

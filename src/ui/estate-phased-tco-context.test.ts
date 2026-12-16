@@ -48,3 +48,10 @@ test('slow stale original hashing cannot overwrite a newer successful attachment
   release();await rejectedA;const current=await f.adapter.capture();assert.equal(current.assignmentSha256,expected);assert.equal(current.signature,b.signature);await f.adapter.assertCurrent(b);assert.equal(f.adapter.attached(),true);
  }finally{release();if(own)Object.defineProperty(subtle,'digest',own);else Reflect.deleteProperty(subtle,'digest');}
 });
+
+test('RI handoff exposes exact original and current identity context while rejecting altered payloads',async()=>{
+ const f=await fixture(),captured=await f.adapter.attachOriginal(f.raw,'all');
+ assert.equal(captured.originalAssignment,f.raw);assert.equal(captured.assignmentSnapshot.rows.length,2);assert.equal(captured.wavePricingContext.plan.id,f.plan.id);
+ await f.adapter.assertCurrent(captured);captured.originalAssignment+=' ';
+ await assert.rejects(f.adapter.assertCurrent(captured),/evidence or assignment changed/);
+});

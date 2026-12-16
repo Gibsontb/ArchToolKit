@@ -1,0 +1,7 @@
+const ca='arn:aws:acm-pca:us-east-1:123456789012:certificate-authority/12345678-abcd-4bcd-8bcd-123456789abc',review={pca_effects_reviewed:'true',pca_decision_reference:'SYNTHETIC-PKI-OWNER-DECISION'};
+export const privateCaNativeCases=[
+ {id:'pca-certificate',type:'AWS::ACMPCA::Certificate',values:{...review,CertificateAuthorityArn:ca,CertificateSigningRequest:'{{resolve:ssm:/synthetic/reviewed-pki/public-csr:1}}',SigningAlgorithm:'SHA256WITHRSA',TemplateArn:'arn:aws:acm-pca:::template/EndEntityCertificate/V1',Validity:JSON.stringify({Type:'DAYS',Value:30})}},
+ {id:'pca-authority',type:'AWS::ACMPCA::CertificateAuthority',values:{...review,Type:'SUBORDINATE',KeyAlgorithm:'RSA_2048',SigningAlgorithm:'SHA256WITHRSA',Subject:JSON.stringify({CommonName:'Synthetic Reviewed Subordinate CA',Country:'US'}),UsageMode:'GENERAL_PURPOSE',KeyStorageSecurityStandard:'FIPS_140_2_LEVEL_3_OR_HIGHER',RevocationConfiguration:JSON.stringify({OcspConfiguration:{Enabled:true}})}},
+ {id:'pca-activation',type:'AWS::ACMPCA::CertificateAuthorityActivation',values:{...review,CertificateAuthorityArn:ca,Certificate:'{{resolve:ssm:/synthetic/reviewed-pki/public-ca-certificate:1}}',CertificateChain:'{{resolve:ssm:/synthetic/reviewed-pki/public-ca-chain:1}}',Status:'DISABLED'}},
+ {id:'pca-permission',type:'AWS::ACMPCA::Permission',values:{...review,CertificateAuthorityArn:ca,Principal:'acm.amazonaws.com',SourceAccount:'123456789012',Actions:JSON.stringify(['IssueCertificate','GetCertificate','ListPermissions'])}}
+];

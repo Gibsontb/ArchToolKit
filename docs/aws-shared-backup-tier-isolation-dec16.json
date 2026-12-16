@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-16",
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_SHARED_BACKUP_CORRECTION",
+  "implementation": {
+    "source": "src/terraform/blueprints/migration/aws.ts:awsBackup",
+    "upgradeGuide": "src/terraform/blueprints/migration/aws-backup-upgrade.ts",
+    "oneStaticPlanPerConfiguredTier": true,
+    "oneRulePerPlan": true,
+    "selectionScope": "Resources[*] AND Conditions.StringEquals aws:ResourceTag/atk_backup=<tier>",
+    "legacySelectionTagRemoved": true,
+    "vaultPrimaryDrLockRolePreserved": true,
+    "managedPolicyArns": "Actual data.aws_partition.backup.partition; same policy names. Existing Govwrapper already corrected emittedliterals beforethiscleanup, no emittedGovregression discovered.",
+    "authoritativeOutput": "plan_ids map tier→itsownplanID",
+    "deprecatedOutput": "plan_id onlysingleconfiguredtier; nullforzero/multiple, mayomitfromTerraformstate/CLI",
+    "names": "<=50characters withstableprefix/hash",
+    "canonicalCollisions": "Heldactionably; no savedstateauto-rekey"
+  },
+  "confirmedHistoricalDefects": [
+    "Legacyaws_backup_plan.tiers hadalltierrules; allselectionsassignedthatplan, soresource tagsdidnotisolatepolicytiers.",
+    "Resources[*]+legacyListOfTags/selection_tag couldunionincludeallopted-inresources instead ofanANDtagfilter."
+  ],
+  "stateAndExistingData": {
+    "oldAddress": "aws_backup_plan.tiers",
+    "newNormalAddresses": [
+      "aws_backup_plan.gold",
+      "aws_backup_plan.silver",
+      "aws_backup_plan.bronze"
+    ],
+    "selectionAddresses": "Normalgold/silver/bronzeaddressesretained, butplan_idandconditionchangesareForceNew inAWS6.74",
+    "planNames": "NameForceNew inAWS6.74; movedoldplanplusrenamestillcanreplace",
+    "automaticMovedImportDestroyOrRecoveryPointActions": false,
+    "requiredOwnerReview": "Stopunattendedlegacy-stateapply; protect/readactualstate, reviewplan/selectionIDs/activejobs/recoverypoints/retention/VaultLock, definecontrolledrolloutwithoutprotectiongap. No automatic one-to-manysplit.",
+    "existingRecoveryPoints": "No deletion orretentionchangeperformed; currentconfigurationisnotretroactiveproof ofoldrecoverypoints."
+  },
+  "localVerification": {
+    "actualCurrentEfsReport": ".work/tmp/aws-efs-backup-isolation-ui-H0CQF8/report.json",
+    "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-efs-backup-isolation-ui-H0CQF8\\efs-project.zip",
+    "sha256": "dca2096c33580d1fabe058c9475dc8ac4f703259cd0cc597dc552343c975a61c",
+    "all131CurrentFilesExact": ".work/tmp/efs-backup-isolation-final-4Nkkfs/current-source-exact.json",
+    "actualOwnSilverPlanOneRuleAndConditions": ".work/tmp/efs-backup-isolation-final-4Nkkfs/independent-artifact.json",
+    "representativeActualChangedFoundationAws674": ".work/tmp/efs-backup-isolation-final-4Nkkfs/provider-foundation-validation/report.json",
+    "apps14Backend4TfExactReuse": ".work/tmp/efs-backup-isolation-final-4Nkkfs/shared-backup-tf-delta-reuse.json",
+    "sharedSourceSemanticBatch14": ".work/tmp/aws-backup-shared-batch-ZEKLnc/report.json",
+    "batchScope": "12retainedgenuinecoreUIPlans plusGovexistingimageS6qn0k/GovMGNrzgsZI currentregeneration. Source-semanticchecksonly, not14newUI/providerclaims.",
+    "focusedTests": "7sharedBackup/EFS testsPASS;4newBackup tests coverper-tier/rules/filters/outputs/DRretention/sharedIRpreservation/collisions/order.",
+    "historicalSharedIrFixture": "src/testing/aws-backup-legacy-shared-ir.ts",
+    "nativeName9Cases": ".work/tmp/aws-backup-name-native/report.json",
+    "scopedTypecheck": ".work/tmp/aws-backup-scoped-typecheck-dec16.log",
+    "wholeDiagnosticDelta": ".work/tmp/aws-backup-tier-isolation-typecheck-delta-dec16.json",
+    "globalTypecheckPassed": false,
+    "retainedCore12": ".work/tmp/aws-core-project-integration-Dl9bv4/report.json",
+    "cloudCalls": 0,
+    "rootIndependentActualReview": ".work/tmp/aws-efs-backup-isolation-ui-H0CQF8/root-shared-backup-review.json"
+  },
+  "limits": [
+    "No AWSplan/apply, backupassignmentcreation, jobs, recoverypointdeletion/retentionchange orrestoreperformed",
+    "SharedVaultLockremainsscope-wideanditsoriginalboundsarepreserved;ownerconfiguredretentionsmustfitbounds. Existinglocks/rights/serviceopt-in/KMS/DRavailabilityneedownerreview.",
+    "No verifiedRPO/RTO/backupcoverage/cost/availability/complianceoroperationalacceptance",
+    "No12wizard/providerreplay;onlyrepresentativechangedactualFoundationvalidated, priorapp/backendproofsreusedprecisely",
+    "No registry/count/outergateclosure"
+  ],
+  "primary": [
+    {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/assigning-resources-json.html",
+      "supports": "Resources+ConditionsANDfilters; Resources+ListOfTagsunionexample."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_BackupSelection.html",
+      "supports": "Assignstospecifiedplan; Conditionsrecommended/AND, ListOfTagsOR."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/plan-options-and-configuration.html",
+      "supports": "Planrulesand50characterplannames."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/internal/service/backup/selection.go",
+      "supports": "plan_id/condition/selection_tagForceNew."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/internal/service/backup/plan.go",
+      "supports": "PlannameForceNew."
+    }
+  ]
+}

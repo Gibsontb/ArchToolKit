@@ -41,12 +41,12 @@ function signIn(platform          , ind        )           {
 
 const runnerTags = (platform          , ind        )           => (platform === 'vmware' ? [`${ind}tags: [vcf]`] : []);
 
-function stackJob(s         , kind                  )           {
+function stackJob(s         , kind                  ,phase       =s.env)           {
   const actions = kind === 'plan' ? ['check', 'plan'] : ['apply'];
   return [
     `${kind}:${s.id}:`,
     '  extends: .terraform',
-    `  stage: ${kind === 'plan' ? 'plan' : `deploy-${s.env}`}`,
+    `  stage: ${kind === 'plan' ? 'plan' : `deploy-${phase}`}`,
     ...runnerTags(s.platform, '  '),
     ...idTokens(s.platform, '  '),
     ...(kind === 'apply'
@@ -69,7 +69,7 @@ function stackJob(s         , kind                  )           {
 function pipeline(model         )         {
   const { vars } = variablesFor(model);
   const images = imagePlatforms(model);
-  const stages = ['plan', ...(images.length > 0 ? ['images'] : []), ...model.waves.flatMap((w) => [`deploy-${w.env}`, ...(model.ansible ? [`configure-${w.env}`] : [])])];
+  const stages = ['plan', ...(images.length > 0 ? ['images'] : []), ...model.phases.flatMap((w) => [`deploy-${w.id}`, ...(model.ansible&&w.configure ? [`configure-${w.env}`] : [])])];
   const L           = [
     '# Infrastructure: plan on merge requests; on main, deploy environment by environment,',
     '# each behind its protected environment. Signing in is OIDC (id_tokens) for AWS, Azure',
@@ -149,9 +149,9 @@ function pipeline(model         )         {
     }
   }
 
-  for (const wave of model.waves) {
-    for (const s of wave.stacks) L.push(...stackJob(s, 'apply'));
-    if (!model.ansible) continue;
+  for (const wave of model.phases) {
+    for (const s of wave.stacks) L.push(...stackJob(s, 'apply',wave.id));
+    if (!model.ansible||!wave.configure) continue;
     for (const p of [...new Set(wave.stacks.map((s) => s.platform))]) {
       L.push(
         `configure:${wave.env}:${p}:`,

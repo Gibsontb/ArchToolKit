@@ -1,0 +1,5 @@
+/** Shared EFS resource IR only: callers own qualification, network/IAM policy and exact identity decisions. */
+import type{HclBlock}from'../terraform/hcl.ts';import{blk,res,type Val}from'../terraform/blueprints/migration/common.ts';
+export function efsFileSystemResource(name:string,attributes:Readonly<Record<string,Val>> & {readonly encrypted:true},blocks:readonly HclBlock[]):HclBlock{return res('aws_efs_file_system',name,attributes,blocks);}
+export function efsMountTargetResource(name:string,attributes:{readonly for_each:Val;readonly file_system_id:Val;readonly subnet_id:Val;readonly security_groups:Val}):HclBlock{return res('aws_efs_mount_target',name,attributes);}
+export function efsAccessPointResource(name:string,filesystem:Val,root:{readonly path:Val;readonly uid:Val;readonly gid:Val;readonly permissions:Val},enforce:boolean,tags?:Val):HclBlock{return res('aws_efs_access_point',name,{file_system_id:filesystem,tags},[...(enforce?[blk('posix_user',{uid:root.uid,gid:root.gid})]:[]),blk('root_directory',{path:root.path},[blk('creation_info',{owner_uid:root.uid,owner_gid:root.gid,permissions:root.permissions})]),blk('lifecycle',{prevent_destroy:true})]);}

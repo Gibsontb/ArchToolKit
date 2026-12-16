@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-15",
+  "status": "ACTUAL_BUILT_GUI_PASS_THREE_PRIMARY_RETIRED_TWO_VERIFICATION_OPEN",
+  "build": {
+    "modules": 1169,
+    "assets": 16
+  },
+  "actualGuiProof": ".work/tmp/historical-availability-browser-tanzkM/report.json",
+  "source": {
+    "src/cloud/aws-service-availability.ts": "0574da965823261d5e782ea6e61c5fdccce92c957a557eef829f83a5723c3b0e",
+    "src/cloud/service-entry-guidance.ts": "d0915fa050ed76fecba10ad7bc1c21badf4f42ee16f18296d772e524d40795fc",
+    "src/cloud/aws-service-availability.test.ts": "fb2feeae3824a8b8e1a52e02e63fbfb76dceaeb37a2084dec33a931dd03aa548",
+    "src/cloud/aws-historical-availability.test.ts": "c0a89e702a79bf529de274f59d0cc9f6d29f589cfd31eb7d12add5cd582da893",
+    "tools/check-historical-availability-browser.mjs": "b0ab4462597e485d66e775ad9a65dd34477d4faa3e19856e2d524e4030be6143"
+  },
+  "tests": {
+    "passed": 31,
+    "productionScopedTsc": true
+  },
+  "qualified": [
+    {
+      "id": "aws-glue-elastic-views",
+      "status": "retired",
+      "effectiveMonth": "2022-04",
+      "effectiveDayNotEstablished": true,
+      "reference": "https://aws.amazon.com/about-aws/whats-new/2020/12/announcing-aws-glue-elastic-view-preview/",
+      "evidence": "Original AWS preview announcement updated July26 2023 explicitly says no longer available as of April2022. No invented day."
+    },
+    {
+      "id": "aws-application-cost-profiler",
+      "status": "retired",
+      "effective": "2024-09-30",
+      "reference": "https://aws.amazon.com/jp/aws-cost-management/aws-application-cost-profiler/",
+      "corroboration": "https://aws.amazon.com/fr/aws-cost-management/aws-application-cost-profiler/",
+      "evidence": "Both current localized AWS product banners explicitly establish service discontinuation by September30 2024 as well as closure to new customers. The English product redirects and surviving CLI/SDK listings are not evidence of availability."
+    },
+    {
+      "id": "aws-blockchain-templates",
+      "status": "retired",
+      "effective": "2019-04-30",
+      "reference": "https://docs.aws.amazon.com/blockchain-templates/latest/developerguide/what-are-blockchain-templates.html",
+      "evidence": "Current AWS developer guide explicitly establishes discontinuation April30 2019 and no further updates. Its AMB recommendation is historical; current AMB eligibility/shutdown limits remain explicit.",
+      "successorNotice": "https://docs.aws.amazon.com/managed-blockchain/latest/APIReference/Welcome.html"
+    }
+  ],
+  "verificationOpen": [
+    {
+      "id": "alexa-top-sites",
+      "reference": "https://aws.amazon.com/service-terms/historical/",
+      "remaining": "Retrieve and verify the explicit vendor retirement notice or equivalent credible primary availability evidence before any retired/not-deployable acceptance. Current guidance is historical identity/dependency review only."
+    },
+    {
+      "id": "alexa-web-information-service",
+      "reference": "https://aws.amazon.com/service-terms/historical/",
+      "remaining": "Same primary retirement verification gap. Current localized AWS AWIS description does not establish active service availability; no API implementation is claimed."
+    }
+  ],
+  "primaryRetrievalLimitations": [
+    "Original support.alexa.com API retirement notice4411466276375 and archived original were inaccessible to the web tool. Secondary sources corroborate December15 2022, but are not substituted for the requested primary acceptance evidence.",
+    "AWS overview document-history removal of Application Cost Profiler alone was not used as retirement proof. Localized direct product notices were recovered instead."
+  ],
+  "gateProposal": {
+    "requirements": "Three exact historical products are vendor-discontinued. Preserve all frozen IDs, unrelated ordinary Glue and current separate blockchain capabilities. Alexa two remain explicitly open.",
+    "implementation": "Existing lifecycle and entry-guidance mechanisms show exact discontinuation and dependency-review guidance without a fabricated builder, SDK client or automatic migration.",
+    "input-validation": "N/A to retired resource inputs: no forms collected. Focused tests verify exact availability scope and preservation of empty resource surfaces.",
+    "code-export": "N/A to retired vendor products: actual UI exposes no resource/build selectors and keeps deployment export disabled. No dead API payload or unsupported successor template is generated.",
+    "provider-validation": "N/A because no resource/code/API artifact is emitted. Exact current primary vendor availability notices establish correct applicability instead.",
+    "browser-flow": "Actual build1169 five selector/header/guidance-link checks passed, including exact three lifecycle notices and no false retirement badges for Alexa. Zero browser errors/external requests.",
+    "procedures": "Owner reviews stored data, dependencies, retention and a separately supported replacement workflow. No data/key transfer, conversion, resource deletion, account onboarding or migration is performed.",
+    "cost-inputs": "N/A to retired-service rate calculation; existing dependent infrastructure can still incur charges and must be assessed separately. No cost or migration savings are fabricated.",
+    "data-boundary": "No credentials, customer payload, tenant-usage data, blockchain keys or archive contents collected or transmitted. Dependency/retention decisions remain owner controlled; no authorization grant."
+  },
+  "limitations": [
+    "Finite retired product-entry handling only; no AWS-wide completion or automatic application/data migration claim.",
+    "Two Alexa rows retain open verification/implementation status.",
+    "AMB is closed to new customers October29 2026 and ends existing access September29 2027; historical recommendation is not an entitlement or supported new-customer migration path."
+  ]
+}

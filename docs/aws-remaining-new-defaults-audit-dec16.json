@@ -1,0 +1,318 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_SOURCE_AND_GENUINE_UI_AUDIT",
+  "sourceAudit": ".work/tmp/remaining-new-defaults-source-audit-WnTVjn/report.json",
+  "sourceAuditMeaning": "Synthetic public constructors plus current source generators only. No normal UI, provider, cloud or complete-service claim.",
+  "commonFilesUnchanged": true,
+  "batchCommonOwner": "disposition_audit",
+  "priority": [
+    {
+      "template": "messaging",
+      "defaultComponents": [
+        "managed-messaging"
+      ],
+      "actualBuilder": "aws_app_managed_messaging",
+      "currentDefault": "Private RabbitMQ3.13 mq.m7g.large; protected administrator variable, tier2 SINGLE_INSTANCE; component settings empty",
+      "actualGaps": [
+        "Default new service emits deploy pending.sh plus14source collectors and8guest files with no generation errors.",
+        "No per-environment managed context: same physical broker name expressions acrossdev/prod may collide when Foundationprefix same; actual network omitted and plain fallbackprod rather than dev/nonprod binding.",
+        "Queue names are not created; application users, credentials/secret/TLS/vhost setup remain distinct from broker creation."
+      ],
+      "smallestReuse": "Exact one-component owned source-free RabbitMQ profile using existing Event/Microservices managed environment context, actual Foundation app network and actual broker resource mapping. No source/guest/images/pending. Include truthful broker+queue/user/secret setup procedures; do not claim working message flow from broker alone. Preserve ActiveMQ/Kafka alternatives pending finite qualification.",
+      "next": "Capture genuine normal Messaging default UI→public Save/reload→current Reports before implementation.",
+      "genuineUiReport": ".work/tmp/aws-default-messaging-audit-aVkymy/report.json",
+      "actualUiFinding": "Genuine UI retains untouched one-component default, no generation errors, but exports path deploy with script paths/pending/pending.sh and warning exec.path.no-generator. Manifest source marker is correctly other/not applicable (not fabricated vSphere); unnecessary source/guest scaffolding remains the core gap."
+    },
+    {
+      "template": "static-site",
+      "defaultComponents": [
+        "static-site"
+      ],
+      "actualBuilder": "aws_app_static_site",
+      "currentDefault": "Private versioned SSE-S3 origin, OAC, CloudFront HTTPS redirect/defaulthostname, no planner-supplied FQDN or DNS zone. Input defaults www.example.com/example.com differ from direct source fallback; portable seeding is not yet tested.",
+      "actualGaps": [
+        "Default emits deploy pending.sh plus14source collectors/8guest files without errors.",
+        "No actual content publishing step: infrastructure empty; comment says pipeline syncs but pipeline has no matching ownercontentdeploy handler.",
+        "No finite source-free environment ownership/custom-domain/certificate guard at newservice profile seam."
+      ],
+      "smallestReuse": "Preserve existing private S3/OAC/CloudFront defaults, environment context and real distribution/bucket target mappings. Require owner content and explicit protected publish procedure/pipeline; no sample files. DefaultCloudFrontname requires no invented domain/certificate; customdomain requires actual usEast1 certificate ownership, domain/DNS and currentprovider guards before separate acceptance.",
+      "next": "Genuine normal default Static Site capture before implementation; inspect actual portable fields rather than infer exampleDNS defaults.",
+      "genuineUiReport": ".work/tmp/aws-default-static-site-audit-ZIBo0Z/report.json",
+      "actualUiFinding": "Genuine UI retains untouched one-component default, no generation errors, but exports path deploy with script paths/pending/pending.sh and warning exec.path.no-generator. Manifest source marker is correctly other/not applicable (not fabricated vSphere); unnecessary source/guest scaffolding remains the core gap."
+    },
+    {
+      "template": "file-share",
+      "defaultComponents": [
+        "file-service"
+      ],
+      "actualBuilder": "aws_app_file_service",
+      "currentDefault": "FSxWindows/SMB capacity2048GiB; plainbuilder fallback corp.example.com, DNS10.0.0.10, joinusersvc-filejoin with protected password variable",
+      "actualGaps": [
+        "Default emits pending/source/guest scaffolding as if a migration despite newsourcefree service.",
+        "Actual owner AD/domain/DC/join permissions are not supplied by newservice default; fallback fabricated values could be mistaken for setup.",
+        "FSxfilesystem is not proof that desired data/home shares and ACLs are configured; do not claim full SMB service from bare infrastructure."
+      ],
+      "smallestReuse": "Scoped existing FSxWindows builder with exactFoundation network, requiredowner AD/DC/join-secret/delegation prerequisites instead of fabricated defaults, proper environment-ownedphysical names, actual filesystem mapping and explicit share/ACL/SMB3/client/recovery setup. No source DataSync or Windows guestinstaller unless separatelydeclared.",
+      "primary": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html",
+      "next": "Genuine file-share defaults and current output capture before finite proposed AD/SMB implementation.",
+      "genuineUiReport": ".work/tmp/aws-default-file-share-audit-rSxKdv/report.json",
+      "actualUiFinding": "Genuine UI retains untouched one-component default, no generation errors, but exports path deploy with script paths/pending/pending.sh and warning exec.path.no-generator. Manifest source marker is correctly other/not applicable (not fabricated vSphere); unnecessary source/guest scaffolding remains the core gap."
+    },
+    {
+      "template": "vdi",
+      "defaultComponents": [
+        "vdi-service"
+      ],
+      "actualBuilder": "aws_app_vdi_service",
+      "currentDefault": "Nonpersistent pooled desktops; required directory and bundle variables; code registers directory workspace_type PERSONAL then builds aws_workspaces_pool",
+      "actualGaps": [
+        "Pool requires a Pools directory/SAML setup; source itself flags PERSONAL-vsPOOLS mismatch.",
+        "Default emits pending/source/guest scaffolding; bare Windows infrastructure acceptance does not qualify WorkSpaces/VDI.",
+        "User/bundle/licensing/network/SAML/domain/client readiness and directory registration ownership are unresolved."
+      ],
+      "smallestReuse": "Genuine default Pools mode first. Qualify actual existing reviewed POOLS directory/bundle and SAML prerequisites; do not silently switch default to persistent or create/overwrite an existing directory. Exact pool/environment actualtarget mapping and no syntheticEC2/sourceguest workflow. Current PERSONAL registration cannot be treated as a working pool setup.",
+      "primary": "https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-workspaces-pools-directory.html",
+      "next": "Genuine normal VDI default output and exact pinned provider Directory/Pool contract audit before any source changes.",
+      "genuineUiReport": ".work/tmp/aws-default-vdi-audit-xruOvR/report.json",
+      "actualUiFinding": "Genuine UI retains untouched one-component default, no generation errors, but exports path deploy with script paths/pending/pending.sh and warning exec.path.no-generator. Manifest source marker is correctly other/not applicable (not fabricated vSphere); unnecessary source/guest scaffolding remains the core gap."
+    },
+    {
+      "template": "database",
+      "defaultComponents": [
+        "managed-db"
+      ],
+      "actualBuilder": "aws_mig_databases",
+      "currentDefault": "PostgreSQL16/RDS managed master secret, private/encrypted/TLS, actualdevprod scaling; accepted managedRDS code path used",
+      "actualGaps": [],
+      "smallestReuse": "Reuse accepted PG default creation and explicitMySQL8.4 selection/retention evidence. No extra source change or wholeRDS variant claim. Actual database template choice can be confirmed via normalUI if not already in existing PG journey.",
+      "genuineUiReport": ".work/tmp/aws-default-database-audit-vk1jt1/report.json",
+      "actualUiFinding": "Genuine vk1jt1 default managed-db/PG16 public Save/reload and Reports has no generation errors or pending script. No source change proposed."
+    },
+    {
+      "template": "blank",
+      "defaultComponents": [],
+      "actualBuilder": null,
+      "currentDefault": "Zero workload/database/component targets;0appresources",
+      "actualGaps": [
+        "Current source report exports14sourcecollectors/8guest files although no target exists."
+      ],
+      "smallestReuse": "Truthful blank draft/review export, explicit no-components message and withhold unnecessary runtime/source/guest/image scaffolding until the user adds an actual supported component. Do not invent service targets or classify all arbitraryfuturecomponents approved.",
+      "next": "Review current empty-template UX/message separately if needed; no unsafe normal executable export demonstrated.",
+      "genuineUiReport": ".work/tmp/aws-default-blank-audit-RboETa/report.json",
+      "actualUiFinding": "Genuine RboETa is a truthful review-only zero-target draft with design.network.none, no execution items or pending scripts. Source-only constructor output differs; do not describe its source/guest scaffolding as observed in normal UI."
+    }
+  ],
+  "noClaims": [
+    "No live AWS, costs, directory/SAML/SMB/VDI deployment, brokerqueue readiness or staticcontent deployment was performed.",
+    "No catalog/dropdown changes or new runtimes proposed.",
+    "No service complete based on bare Windows/RDS infrastructure."
+  ],
+  "genuineUi": [
+    {
+      "template": "messaging",
+      "report": ".work/tmp/aws-default-messaging-audit-aVkymy/report.json",
+      "archiveSha256": "086e57f753f4ff3e4a4086957b7f99488e52548eb8cbe53f5f877bf9d84faa9d",
+      "actualHomepageNewService": true,
+      "initialPlanFileImported": false,
+      "internalStateWrites": false,
+      "actualPublicSaveReload": true,
+      "defaultComponents": [
+        "managed-messaging"
+      ],
+      "generationErrors": [],
+      "relevantFindings": [
+        {
+          "code": "exec.path.no-generator",
+          "message": "No generator for the deploy path is installed (it comes from WP-20); its items get a script that fails every verb and says so.",
+          "severity": "warning",
+          "remediation": "Move those items by hand and record them in the tracker, or regenerate the kit once the generator is installed."
+        }
+      ],
+      "pendingScripts": [
+        "migration-plan/migration/execute/paths/pending/pending.sh"
+      ],
+      "executionPaths": [
+        {
+          "id": "w:synthetic-default-messaging-service-broker",
+          "path": "deploy",
+          "source": {
+            "platform": "other",
+            "description": "Not applicable: new service, no discovered source"
+          },
+          "script": "paths/pending/pending.sh"
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "liveAwsCalls": 0
+    },
+    {
+      "template": "file-share",
+      "report": ".work/tmp/aws-default-file-share-audit-rSxKdv/report.json",
+      "archiveSha256": "0e700e90f232916ce5997674ce6f1d977425e41b8881c2798bc60e7350ec4511",
+      "actualHomepageNewService": true,
+      "initialPlanFileImported": false,
+      "internalStateWrites": false,
+      "actualPublicSaveReload": true,
+      "defaultComponents": [
+        "file-service"
+      ],
+      "generationErrors": [],
+      "relevantFindings": [
+        {
+          "code": "exec.path.no-generator",
+          "message": "No generator for the deploy path is installed (it comes from WP-20); its items get a script that fails every verb and says so.",
+          "severity": "warning",
+          "remediation": "Move those items by hand and record them in the tracker, or regenerate the kit once the generator is installed."
+        }
+      ],
+      "pendingScripts": [
+        "migration-plan/migration/execute/paths/pending/pending.sh"
+      ],
+      "executionPaths": [
+        {
+          "id": "w:synthetic-default-file-share-service-file",
+          "path": "deploy",
+          "source": {
+            "platform": "other",
+            "description": "Not applicable: new service, no discovered source"
+          },
+          "script": "paths/pending/pending.sh"
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "liveAwsCalls": 0
+    },
+    {
+      "template": "static-site",
+      "report": ".work/tmp/aws-default-static-site-audit-ZIBo0Z/report.json",
+      "archiveSha256": "5308073dd9ae95673a7c073ff63b5cfb80ca3c77c2121fdf2713515733319274",
+      "actualHomepageNewService": true,
+      "initialPlanFileImported": false,
+      "internalStateWrites": false,
+      "actualPublicSaveReload": true,
+      "defaultComponents": [
+        "static-site"
+      ],
+      "generationErrors": [],
+      "relevantFindings": [
+        {
+          "code": "exec.path.no-generator",
+          "message": "No generator for the deploy path is installed (it comes from WP-20); its items get a script that fails every verb and says so.",
+          "severity": "warning",
+          "remediation": "Move those items by hand and record them in the tracker, or regenerate the kit once the generator is installed."
+        }
+      ],
+      "pendingScripts": [
+        "migration-plan/migration/execute/paths/pending/pending.sh"
+      ],
+      "executionPaths": [
+        {
+          "id": "w:synthetic-default-static-site-service-site",
+          "path": "deploy",
+          "source": {
+            "platform": "other",
+            "description": "Not applicable: new service, no discovered source"
+          },
+          "script": "paths/pending/pending.sh"
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "liveAwsCalls": 0
+    },
+    {
+      "template": "vdi",
+      "report": ".work/tmp/aws-default-vdi-audit-xruOvR/report.json",
+      "archiveSha256": "61dfa03b772e84d772becb98c92015fd024c897e687bbf15daaa24b3480a2ceb",
+      "actualHomepageNewService": true,
+      "initialPlanFileImported": false,
+      "internalStateWrites": false,
+      "actualPublicSaveReload": true,
+      "defaultComponents": [
+        "vdi-service"
+      ],
+      "generationErrors": [],
+      "relevantFindings": [
+        {
+          "code": "exec.path.no-generator",
+          "message": "No generator for the deploy path is installed (it comes from WP-20); its items get a script that fails every verb and says so.",
+          "severity": "warning",
+          "remediation": "Move those items by hand and record them in the tracker, or regenerate the kit once the generator is installed."
+        }
+      ],
+      "pendingScripts": [
+        "migration-plan/migration/execute/paths/pending/pending.sh"
+      ],
+      "executionPaths": [
+        {
+          "id": "w:synthetic-default-vdi-service-desktops",
+          "path": "deploy",
+          "source": {
+            "platform": "other",
+            "description": "Not applicable: new service, no discovered source"
+          },
+          "script": "paths/pending/pending.sh"
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "liveAwsCalls": 0
+    },
+    {
+      "template": "blank",
+      "report": ".work/tmp/aws-default-blank-audit-RboETa/report.json",
+      "archiveSha256": "13aac136d04d334b52544d54c9f9bee867534d11856a6bc3b206eee98f1939e5",
+      "actualHomepageNewService": true,
+      "initialPlanFileImported": false,
+      "internalStateWrites": false,
+      "actualPublicSaveReload": true,
+      "defaultComponents": [],
+      "generationErrors": [
+        {
+          "code": "design.network.none",
+          "message": "No network defined for VMware / VCF (private cloud): add its networks and subnets on Landing zones (or the wizard's Foundation step). Nothing is generated for it until then.",
+          "severity": "error",
+          "path": "net:vmware:",
+          "remediation": "Add a network row (its kind, role, region, environment, the IPv4 range your network team assigned, IPv6), then the subnets it needs."
+        }
+      ],
+      "relevantFindings": [],
+      "pendingScripts": [],
+      "executionPaths": [],
+      "pageErrors": [],
+      "externalRequests": [],
+      "liveAwsCalls": 0
+    },
+    {
+      "template": "database",
+      "report": ".work/tmp/aws-default-database-audit-vk1jt1/report.json",
+      "archiveSha256": "6beec4254d2ce92049508d6b9284e8cf0b6bf00afd363f4e568f15c49acc523b",
+      "actualHomepageNewService": true,
+      "initialPlanFileImported": false,
+      "internalStateWrites": false,
+      "actualPublicSaveReload": true,
+      "defaultComponents": [
+        "managed-db"
+      ],
+      "generationErrors": [],
+      "relevantFindings": [],
+      "pendingScripts": [],
+      "executionPaths": [
+        {
+          "id": "d:synthetic-default-database-service-data",
+          "path": "deploy",
+          "source": {
+            "platform": "other",
+            "description": "Not applicable: new service, no discovered source"
+          }
+        }
+      ],
+      "pageErrors": [],
+      "externalRequests": [],
+      "liveAwsCalls": 0
+    }
+  ],
+  "provenance": "Each template separately started from actual homepage Add a service, existing untouched template, hypotheticallocalanswers/realpublicFoundationcontrols, actualSave/reload/Reports. No Plan/state preseed, no tier substitutions, no cloud/provider run."
+}

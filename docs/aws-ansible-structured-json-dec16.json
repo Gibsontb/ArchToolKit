@@ -1,0 +1,51 @@
+{
+  "kind": "archtoolkit.aws-shared-ansible-structured-json-fix",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_SHARED_AWS_STRUCTURED_INPUT_CORRECTION",
+  "problem": "AWS IAM policy duplicate Effect Deny/Allow previously silently emitted Allow. Repeated line-map keys also overwrote prior values.",
+  "beforeReceipt": ".work/tmp/aws-module-json-duplicate-readonly-dec16.json",
+  "scope": "amazon.aws/community.aws structured inputs only.",
+  "behavior": [
+    "Existing bounded strict JSON parser rejects duplicate/escaped duplicate keys and malformed quoted-key/value JSON prefixes before files; no payload echo.",
+    "Plain/single-quoted YAML flow, mixed [1, foo], Jinja and nonAWS behavior preserved.",
+    "Repeated exact AWS line-map keys fail visibly. Editing input and existing auth/vault/no_log handling preserved."
+  ],
+  "verification": {
+    "focusedTests": [
+      "src/ansible/aws-structured-json.test.ts",
+      "src/ansible/aws-module-credentials.test.ts"
+    ],
+    "testsPassed": 7,
+    "scopedStrictTypecheck": true,
+    "actualPublicUi": ".work/tmp/aws-module-strict-json-browser-YXuodT/report.json",
+    "packageSha256": "909059ac3b2fcafd7ec62de7eb707f9abf6d004de903bf83a8ea1cf3f23d644e",
+    "duplicatePolicyHeld": true,
+    "noPayloadEcho": true,
+    "inputUnchanged": true,
+    "validStructuredPolicyPreserved": true,
+    "currentSourceBuilderFilesExact": true,
+    "pageErrors": [],
+    "externalRequests": [],
+    "ansibleExecuted": false,
+    "fullBaselineDelta": "Root full baseline comparison pending; scoped strict typecheck clean."
+  },
+  "sourceFiles": [
+    {
+      "path": "src/ansible/module-blueprints.ts",
+      "sha256": "1868e34390d216f52f8d70a202112adeefe3a5bad4e3be22605b3f2a80b9450b"
+    },
+    {
+      "path": "src/ansible/aws-structured-json.test.ts",
+      "sha256": "db7807b1c1b5fba5ed0ee21039ccca661cfa642bdb0d603a2d471b2272efa9fd"
+    },
+    {
+      "path": "src/core/strict-json.ts",
+      "sha256": "316128ac01a6de5670cfb7fd9a32dba2f40c4532a965b52535baef09f6f64241"
+    }
+  ],
+  "qualification": "Parser safety only; no policy suitability, authorization, whole-service or live acceptance claim. NonJSON YAML flow keeps its prior contract, not new complete YAML validation.",
+  "liveAwsCalls": 0,
+  "registryWrites": false,
+  "catalogChanges": false
+}

@@ -1,3 +1,4 @@
+import {govWindowsTransport} from '../../aws-gov-windows.js';
 /**
  * What every wave script shares (addendum A.7, WP-12): the wave's view of the
  * manifest, the path families the orchestrators treat differently, the
@@ -54,6 +55,7 @@ import { code, libPathFrom } from '../lib-sh.js';
 
 /** One wave: its items (in run order) and what the scripts need to know about it. */
                            
+                            
                      
                          
                            
@@ -117,6 +119,7 @@ export function waveSpecs(ctx             )             {
       foundationWaves: foundation.filter((f) => f < n),
       platforms,
       planId: ctx.manifest.planId,
+      ...(govWindowsTransport(ctx.plan)?{govWindows:true         }:{}),
     };
   });
 }

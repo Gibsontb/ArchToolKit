@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-16",
+  "state": "GENUINE_NORMAL_DEFAULT_ENTRY_REVIEW_RETAINED_CODE_WITHHELD",
+  "actualUi": ".work/tmp/aws-managed-container-audit-1u6R3m/report.json",
+  "actualPlan": ".work/tmp/aws-managed-container-audit-1u6R3m/actual-plan.json",
+  "generatedIndex": ".work/tmp/aws-managed-container-audit-1u6R3m/generation-index.json",
+  "projectSha256": "bdcb4f28c717f3b08cbe90388150c7826eeceb72f5293eaae054e186e407f6a1",
+  "initialPlanImported": false,
+  "internalPlanWrites": false,
+  "defaultChoices": {
+    "pattern": "microservices",
+    "platform": "aws",
+    "architecture": "microservices",
+    "data": "relational",
+    "components": [
+      {
+        "id": "c:synthetic-new-managed-container-service:platform",
+        "tierPattern": "containers",
+        "settings": {}
+      },
+      {
+        "id": "c:synthetic-new-managed-container-service:data",
+        "tierPattern": "managed-db",
+        "settings": {}
+      },
+      {
+        "id": "c:synthetic-new-managed-container-service:messaging",
+        "tierPattern": "managed-messaging",
+        "settings": {}
+      }
+    ],
+    "environments": [
+      "dev",
+      "prod"
+    ],
+    "nonprodPct": 25,
+    "managedDatabase": {
+      "engine": "postgres",
+      "version": "pg-16"
+    }
+  },
+  "actualOutcome": "The current mixed managedRDS guard withholds code while review plan and default components remain intact. This is an observed usability gap, not a completed service workflow.",
+  "boundedNext": "Qualify existing default EKS/nodegroup/ECR + PostgreSQL16 + RabbitMQ managed broker composition with exact actual environment ownership, source-free deployment metadata, Foundation outputs and protected secrets. Preserve defaults; no silent Fargate/SQS reinterpretation.",
+  "noLiveAws": true,
+  "producerConsumerOrGuestAcceptance": false,
+  "driverSha256": "5184bf294c6b97d17baef3bb3a1188cfb1422c1637341a516bde49d382f74932",
+  "procedureAudit": {
+    "state": "ISOLATED_PROCEDURE_SOURCE_READY_NOT_WIRED",
+    "module": "src/multicloud/plan/aws-managed-container-procedure.ts",
+    "test": "src/multicloud/plan/aws-managed-container-procedure.test.ts",
+    "focusedTestsPassed": 1,
+    "concreteGaps": [
+      "Private-only EKS Kubernetes endpoint requires approved private runner routing/DNS/security groups; AWS API auth alone insufficient.",
+      "EKS bootstrapcreator admin targets exact creating principal; later operator/role not automatically authorized.",
+      "Pod Identity agent addon does not establish workload service-account/role association.",
+      "MQ sensitive Terraform password remains in state/plans; CI secret reference not a storage/access/rotation proof.",
+      "Broker creation leaves queues/vhosts/application users/clients unimplemented; ECR/EKS infra does not deploy pods/images."
+    ],
+    "primaryReferences": [
+      "https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html",
+      "https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html",
+      "https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html",
+      "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/getting-started-rabbitmq.html",
+      "https://developer.hashicorp.com/terraform/language/manage-sensitive-data"
+    ],
+    "sha256": "fa6487f7ef80cf1f206a372ba28afeb580b56f0b25316bd13e668dcb6534f028"
+  },
+  "ownerChoiceAudit": {
+    "componentPatternUi": "Pattern rows expose component name, tier and tier pattern; no pattern-settings editor. Raw-resource/config Edit controls are separate.",
+    "actualSettings": {
+      "platform": {},
+      "data": {},
+      "messaging": {}
+    },
+    "emitterDefaultsNotOwnerDeclarations": {
+      "network": "prod",
+      "eks": {
+        "version": "blank uses service default",
+        "nodeSize": "m7i.large",
+        "nodesMin": 3,
+        "nodesMax": 6,
+        "registry": "yes"
+      },
+      "mq": {
+        "engine": "RabbitMQ",
+        "version": "3.13",
+        "instance": "mq.m7g.large",
+        "queues": "orders payments"
+      }
+    },
+    "realOverrideInputs": "Supported portable Plan component.settings may supply nonblank network/etc. Direct Terraform blueprint forms expose those inputs. Preserve explicit valid values, hold conflicts instead of overwriting.",
+    "physicalNameGap": "Existing namePrefix combines shared Foundation prefix and application slug without component/environment; identical app inputs collide across environment roots.",
+    "reusableDriver": "tools/check-aws-managed-container-audit.mjs",
+    "workingModePreparedNotExecuted": "EXPECT_MANAGED_CONTAINER_WORKING=1"
+  }
+}

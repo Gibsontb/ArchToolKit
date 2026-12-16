@@ -368,7 +368,8 @@ describe('build/ci: GitHub Actions, Azure DevOps, GitLab CI', () => {
     expect(gh).toContain("if: github.event_name == 'pull_request'");
     expect(gh).toContain("if: github.event_name == 'push' && github.ref == 'refs/heads/main'");
     const order = [...gh.matchAll(/^ {2}apply-([a-z]+):$/gm)].map((m) => m[1]);
-    expect(order).toEqual(['dev', 'test', 'prod']);
+    expect(order).toEqual(['foundation', 'dev', 'test', 'prod']);
+    expect(gh).toContain('    needs: apply-foundation');
     for (const env of ['dev', 'test', 'prod']) expect(gh).toContain(`    environment: ${env}`);
     expect(gh).toContain('    needs: configure-dev');
     expect(GITHUB.files['.github/workflows/images.yml']).toContain('bash ci/scripts/packer.sh validate');

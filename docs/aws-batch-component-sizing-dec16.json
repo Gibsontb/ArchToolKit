@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_BATCH_PATTERN_EDITOR_AND_EXPLICIT_JOB_SIZE",
+  "problem": "The current Batch components have custom paired builders; the generic pattern-name lookup found no aws_app_batch, so actual job configuration still had no usable form.",
+  "implementation": [
+    "Resolve new AWS Batch compute/storage components through the existing BATCH_IDS job and storage profiles.",
+    "Expose supported job capacity, maximum CPU, CPU-memory size, retry, timeout and retention fields; keep app/environment/network/workflow-owner context derived.",
+    "Show only the linked STANDARD workflow setting, without suggesting an unrelated custom definition or Express workflow."
+  ],
+  "source": [
+    "src/ui/application-migration/pattern-editor-model.ts",
+    "src/ui/application-migration/pattern-editor-model.test.ts"
+  ],
+  "normalUi": ".work/tmp/aws-core-variant-batch-ckg1v9/report.json",
+  "normalUiCase": "batch-halfcpu",
+  "initialGenuineUi": ".work/tmp/aws-default-batch-audit-EyhYPK/report.json",
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-core-variant-batch-ckg1v9\\batch-halfcpu-project.zip",
+  "projectSha256": "ae57a38cf94c573074b68fa8e632bcc0f79493e166d85f5a84687493953321d9",
+  "independentArtifact": ".work/tmp/core-batch-sized-final-Av9uDA/independent-artifact.json",
+  "provider": ".work/tmp/core-batch-sized-final-Av9uDA/provider-validation/report.json",
+  "foundationBackendReuse": ".work/tmp/core-batch-sized-final-Av9uDA/foundation-backend-reuse.json",
+  "actualTargets": 8,
+  "jobVcpu": 0.5,
+  "jobMemoryMiB": 1024,
+  "maximumConcurrentVcpu": 16,
+  "environments": [
+    "dev",
+    "prod"
+  ],
+  "pairedStandardBatchSyncRetained": true,
+  "focusedEditorTestsPassed": 3,
+  "fullDiagnosticDelta": ".work/tmp/aws-main-capacity-ha-typecheck-delta-dec16.json",
+  "normalFlow": "Supported genuine public Plan continuation through actual Components Edit, explicit Save/reload and Reports. No internal state injection or new full wizard claim.",
+  "sourceFilesExact": 135,
+  "ownerImageRolesExecutableArgumentsTimeoutRequired": true,
+  "jobOrWorkflowExecuted": false,
+  "liveAwsCalls": 0,
+  "providerRegistryDownloads": false,
+  "broaderCatalogOrPlatformClosed": false
+}

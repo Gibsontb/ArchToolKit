@@ -1,3 +1,17 @@
+import{NEW_ORACLE_ID}from'../cloud/aws-new-oracle-profile.ts';
+import{NEW_MARIADB_ID}from'../cloud/aws-new-mariadb-profile.ts';
+import{NEW_SQLSERVER_ID}from'../cloud/aws-new-sqlserver-profile.ts';
+import{NEW_EFS_PROFILE_ID}from'../cloud/aws-new-efs-profile.ts';
+import{EKS_KAFKA_PROFILE_ID}from'../cloud/aws-new-eks-kafka-profile.ts';
+import{NEW_KAFKA_PROFILE_ID}from'../cloud/aws-new-kafka-profile.ts';
+import{VDI_PERSONAL_ID}from'../cloud/aws-new-vdi-personal-profile.ts';
+import{FILE_SHARE_PROFILE_ID}from'../cloud/aws-new-file-share-profile.ts';
+import{STATIC_PROFILE_ID}from'../cloud/aws-new-static-site-profile.ts';
+import{DEFAULT_MESSAGING_PROFILE_ID}from'../cloud/aws-new-messaging-profile.ts';
+import{BATCH_IDS}from'../cloud/aws-new-batch-profile.ts';
+import{API_PROFILE_ID}from'../cloud/aws-new-api-profile.ts';
+import{EVENT_IDS}from'../cloud/aws-new-event-driven-profile.ts';
+import{WEB_APP_ARTIFACT_ID,WEB_APP_CACHE_ID}from'../cloud/aws-new-webapp-profile.ts';
 /**
  * Terraform: the generator and the map, on one page.
  *
@@ -25,6 +39,7 @@ import { moduleFindings } from '../terraform/modules.ts';
 import { buildStack } from '../terraform/stack.ts';
 import{withPlanBlueprints}from'../multicloud/plan/generate/terraform.ts';
 import{GOV_BLUEPRINT_PREFIX}from'../terraform/aws-gov-binding.ts';
+import{COMMERCIAL_WINDOWS_PROFILE_PREFIX}from'../cloud/aws-new-windows-profile.ts';
 import { referencePanel } from './terraform-reference.ts';
 import { mountTerraformMapPage } from './terraform-map-page.ts';
 
@@ -43,7 +58,7 @@ function mountBuild(container: HTMLElement): void {
       mounted = true;
       mountGeneratorPage(container, {
         groups: withAwsGroupEligibility(TERRAFORM_BLUEPRINTS),
-        resolveImportedBlueprint:(id,target)=>target==='aws'&&id.startsWith(GOV_BLUEPRINT_PREFIX)?withPlanBlueprints()(id):undefined,
+        resolveImportedBlueprint:(id,target)=>target==='aws'&&(id.startsWith(GOV_BLUEPRINT_PREFIX)||id.startsWith(COMMERCIAL_WINDOWS_PROFILE_PREFIX)||Object.values(BATCH_IDS).some(v=>v===id)||id===FILE_SHARE_PROFILE_ID||id===STATIC_PROFILE_ID||id===NEW_ORACLE_ID||id===NEW_MARIADB_ID||id===NEW_SQLSERVER_ID||id===EKS_KAFKA_PROFILE_ID||id===VDI_PERSONAL_ID||id===NEW_EFS_PROFILE_ID||id===NEW_KAFKA_PROFILE_ID||id===DEFAULT_MESSAGING_PROFILE_ID||id===API_PROFILE_ID||Object.values(EVENT_IDS).some(value=>value===id)||Object.values(MANAGED_COMPONENT_IDS).includes(id)||[WEB_APP_ARTIFACT_ID,WEB_APP_CACHE_ID].includes(id))?withPlanBlueprints()(id):undefined,
         kindLabel: 'Terraform (HCL)',
         noun: 'blueprint',
         idleHint:
@@ -82,3 +97,5 @@ if (root) {
 }
 
 export { mountGeneratorPage };
+import{MANAGED_COMPONENT_IDS}from'../cloud/aws-new-managed-component-profile.ts';
+

@@ -1,0 +1,249 @@
+{
+  "id": "aws-gov-windows-existing-certificate-transport-dec15",
+  "date": "2026-12-15",
+  "status": "FINITE_EXISTING_GOV_WINDOWS_CERTIFICATE_PROFILE_LOCALLY_QUALIFIED",
+  "scope": "Finite existing Windows Server 2022 agent-based MGN VM migration planning/export profile, mixed with Linux, one declared GovCloud region. This is not whole-platform or live migration completion.",
+  "supported": {
+    "guest": "win-2022 only; other Windows identifiers remain withheld",
+    "source": "Existing registered agent-based sources with exact stable source UIDs and an explicit RFC1918 IPv4 selected by the existing inventory logic",
+    "receiving": "us-gov-east-1 or us-gov-west-1; reviewed UNCLASSIFIED or CUI declaration, not an authorization",
+    "transport": "Existing HTTPS WinRM 5986 on BOTH source and target, certificate authentication only, exact controller public CA/client-certificate digests, explicit clientAuth EKU and one valid UTF8 userPrincipalName SAN, existing local-account certificate mapping",
+    "controller": "POSIX Ansible execution controller; Windows desktop authors/exports only. Current owner/root are trusted; private credential directory 0700, private key 0600 or stricter, protected nonsymlink ancestors.",
+    "targetBinding": "Exact discovered instance/item/plan/phase and current private IPv4 IP-SAN; source binding uses exact reviewed source UID/IP/phase. Missing certificates/prerequisites fail before Ansible.",
+    "scopeReview": "Profile fields participate in current plan/design/source/wave review snapshot; changes invalidate review, local reload preserves it, portable import clears review.",
+    "noBootstrap": "No generated self-signed WinRM fallback or guest certificate provisioning in this profile; replicated resources preserve the existing guest and adoption/import protections."
+  },
+  "implementation": {
+    "model": "src/multicloud/plan/aws-gov-windows.ts",
+    "boundary": "src/multicloud/plan/aws-migration-boundary.ts",
+    "ui": "src/ui/multicloud/aws-migration-boundary.ts",
+    "runtime": "src/multicloud/plan/execute/gov-winrm-runtime.ts",
+    "runtimeSha256": "26c6a88df50289019eb0fe42a469c183b1ab4d300a7fa1959c48a69022434601",
+    "runtimePackage": [
+      "migration/execute/lib/verify-gov-winrm.py",
+      "migration/execute/manifest/gov-windows-transport.json",
+      "migration/execute/GOV-WINDOWS-TRANSPORT.md",
+      "migration/execute/lib/check-gov-winrm-dependencies.py"
+    ],
+    "runtimeEnvironment": [
+      "ATK_GOV_WINRM_CA_BUNDLE",
+      "ATK_GOV_WINRM_CLIENT_CERT",
+      "ATK_GOV_WINRM_CLIENT_KEY"
+    ],
+    "execution": "Post immutable-host resolution source/target TLS and credential preflight; controller config preflight; direct cutover post-configuration preflight. Existing Windows TESTING instance is revalidated without relaunch; failed retry invalidates prior passed flag. Existing Linux TESTING skip preserves prior flag.",
+    "terraform": "Optional exact retained binding existingWindowsCertificateTransport:true; compute accepts only nonempty complete replicate rows, omits unused guest user_data/bootstrap payloads; portable settings rebuild same code; rebuilt rows fail closed.",
+    "optionalBootstrap": "Profile-only removal of playbooks/files/bootstrap-winrm.ps1 and its exact run-selfsigned-bootstrap advice; no change to other baseline tasks or commercial controls.",
+    "dependencies": {
+      "source": "src/multicloud/plan/execute/gov-winrm-dependencies.ts",
+      "generated": "migration/execute/lib/check-gov-winrm-dependencies.py",
+      "minimums": {
+        "Python": "3.10",
+        "urllib3": "2.0.7",
+        "pywinrm": "0.4.0",
+        "cryptography": "42.0.0"
+      },
+      "enforcement": "Actual installed metadata versions are checked before controller success and every profile source/target certificate preflight; no package installation, no prerelease assumption.",
+      "sha256": "8284e5a3c59e5e08ad31188a32c771d62d1df556d3ad71c2c2d7739c4ca40ad3"
+    }
+  },
+  "evidence": {
+    "focusedTests": {
+      "files": [
+        "src/multicloud/plan/aws-migration-boundary.test.ts",
+        "src/terraform/aws-gov-binding.test.ts"
+      ],
+      "passed": 13,
+      "note": "Provider-only legacy fixture made explicitly Linux after the Windows hold; production guard was not relaxed for missing profiles."
+    },
+    "actualUi": {
+      "report": ".work/tmp/gov-windows-certificate-ui-HCCbjF/report.json",
+      "inspection": ".work/tmp/gov-windows-certificate-ui-HCCbjF/final-code-inspection.json",
+      "checks": [
+        "Supported synthetic two-VM Plan file import through actual file input; no state writes",
+        "Real certificate fields/ack and Constraints review",
+        "Reload preserves all profile fields and review",
+        "Dirty mapping field immediately invalidates persisted review",
+        "Portable supported import preserves profile fields and clears review",
+        "Actual re-review and normal Reports code archive"
+      ],
+      "historicalLimit": "This initial archive predates final UPN/bootstrap omissions; final archive and exact delta below supersede its generated helper/compute payload."
+    },
+    "finalActualArchive": {
+      "report": ".work/tmp/gov-windows-final-runtime-YdB4WD/report.json",
+      "file": ".work/tmp/gov-windows-final-runtime-YdB4WD/gov-windows-project.zip",
+      "sha256": "6eba34d90ab026c9c87ec8cac2f73aae1aada72a542f65f8aaf88ea9fb3e090e",
+      "bytes": 1000409,
+      "files": 240,
+      "executableFiles": 111,
+      "method": "Bounded supported profile Plan import, actual review of three owner fields, normal Reports download. No 39-question Gov Windows journey claim.",
+      "zeroGenerationErrors": true,
+      "zeroPageErrors": true,
+      "zeroExternalRequests": true,
+      "sourceExactRuntime": true,
+      "scan": ".work/tmp/gov-windows-final-runtime-YdB4WD/final-dependency-delta.json",
+      "noSelfSignedBootstrapCode": true,
+      "unchangedTfYamlFiles": 66,
+      "changedTf": [
+        {
+          "file": "apps/aws/prod/01-compute.tf",
+          "sha256": "7f7712e7f09d013a7b236f4c0e65170e7570909bef39f84960d7d6424258d1df"
+        }
+      ],
+      "intentionalRemovedArtifact": [
+        "ansible/playbooks/files/bootstrap-winrm.ps1"
+      ],
+      "sourceExactDependency": true,
+      "dependencyChecksBeforeCertificatePreflight": true
+    },
+    "provider": {
+      "newActualApp": ".work/tmp/gov-windows-final-runtime-PxKkPg/provider-validation/report.json",
+      "provider": "hashicorp/aws6.74.0",
+      "valid": true,
+      "diagnostics": 0,
+      "unchangedLandingReuse": ".work/tmp/gov-windows-certificate-ui-HCCbjF/provider-input/provider-validation/report.json",
+      "reuseMethod": "Final YdB4WD all .tf files byte-identical to PxKkPg. Changed app root was validated once in PxKkPg; unchanged landing root matches HCCbjF. Only added dependency file and two dependency entry-point shell files changed after that validation.",
+      "backendBootstrap": "No backend-bootstrap root was emitted in this chosen default configuration; no third-root qualification claim.",
+      "planOrApply": false
+    },
+    "nativeShell": {
+      "report": ".work/tmp/gov-windows-code-native-SkftOG/report.json",
+      "actualGeneratedScriptsSyntaxChecked": 14,
+      "boundedGeneratedVerbCases": 3,
+      "cases": [
+        "Windows existing TESTING retry revalidates same instance without start-test",
+        "Failed identity/TLS preflight prevents Ansible and keeps test failed",
+        "Linux existing TESTING skip preserves previous validation"
+      ],
+      "scope": "Native bundled POSIX shell executed local command doubles only; no real AWS, TLS, Ansible or Windows tasks."
+    },
+    "independentCryptoTls": {
+      "snapshot": ".work/tmp/gov-winrm-source-target-final-AqtlUK/runtime.py",
+      "report": ".work/tmp/gov-winrm-source-target-final-AqtlUK/crypto-tls/report.json",
+      "passed": 25,
+      "realLoopbackTlsAttempts": 5,
+      "successfulSourceAndTargetClientCertificateChecks": 2,
+      "noWinrmCommands": true,
+      "note": "Actual production configuration/credential/endpoint functions tested on disposable local certificates; source UID/IP/phase, certificate validity/trust/SAN/clientAuth/key pairing/digests and malformed/missing UPN negatives. Windows production-controller rejection is tested separately."
+    },
+    "posixPermissions": {
+      "report": ".work/tmp/gov-winrm-source-target-final-AqtlUK/posix-guards/report.json",
+      "passed": 12,
+      "method": "Explicit mocked POSIX stat/ownership decisions, not actual Linux filesystem/controller execution."
+    },
+    "largeInputRead": {
+      "report": ".work/tmp/gov-winrm-source-target-final-AqtlUK/large-json-reuse.json",
+      "bytes": 20274500,
+      "items": 15254,
+      "method": "Exact parser-function AST reconciliation to actual commercial manifest read; bounded128MiB input. Not Gov full-estate execution qualification."
+    },
+    "noProfileParity": {
+      "report": ".work/tmp/gov-windows-no-profile-reuse-Qmqnur/report.json",
+      "commercialMixed": {
+        "ansibleFiles": 51,
+        "executionFiles": 45
+      },
+      "govLinux": {
+        "ansibleFiles": 41,
+        "executionFiles": 44
+      },
+      "method": "Isolated exact HEAD versions of seven changed Ansible/execution modules versus current output; all generated bytes/findings identical without the new profile."
+    },
+    "computeDefaultParity": {
+      "report": ".work/tmp/gov-windows-tf-default-reuse-pH7GLD/report.json",
+      "cases": 3,
+      "method": "Exact pre-change migration/aws.ts isolated module versus current default mixed rebuild, mixed replicate and Linux replicate outputs; files/findings identical without new profile."
+    },
+    "previousComputeDeltaArchive": {
+      "report": ".work/tmp/gov-windows-final-runtime-PxKkPg/report.json",
+      "file": ".work/tmp/gov-windows-final-runtime-PxKkPg/gov-windows-project.zip",
+      "sha256": "2bd3a5fc78d7a666342f91711e27d9bba4f7079203492ff4744c71f638e52bc8",
+      "bytes": 997680,
+      "files": 239,
+      "executableFiles": 110,
+      "method": "Bounded supported profile Plan import, actual review of three owner fields, normal Reports download. No 39-question Gov Windows journey claim.",
+      "zeroGenerationErrors": true,
+      "zeroPageErrors": true,
+      "zeroExternalRequests": true,
+      "sourceExactRuntime": true,
+      "scan": ".work/tmp/gov-windows-final-runtime-PxKkPg/final-artifact-safety.json",
+      "noSelfSignedBootstrapCode": true,
+      "unchangedTfYamlFiles": 66,
+      "changedTf": [
+        {
+          "file": "apps/aws/prod/01-compute.tf",
+          "sha256": "7f7712e7f09d013a7b236f4c0e65170e7570909bef39f84960d7d6424258d1df"
+        }
+      ],
+      "intentionalRemovedArtifact": [
+        "ansible/playbooks/files/bootstrap-winrm.ps1"
+      ]
+    },
+    "dependencyChecks": {
+      "report": ".work/tmp/gov-winrm-dependency-check-dec15/report.json",
+      "passed": 9,
+      "scope": "Actual generated Python main/version functions, native Python process with installed version metadata explicitly modeled. Below-minimum urllib3/pywinrm/cryptography, missing package, malformed and prerelease versions reject; no installation or Ansible execution."
+    },
+    "finalDependencyDelta": {
+      "report": ".work/tmp/gov-windows-final-runtime-YdB4WD/final-dependency-delta.json",
+      "sameCodeFiles": 108,
+      "changedShellFiles": [
+        "migration/execute/controller-check.sh",
+        "migration/execute/lib/atk.sh"
+      ],
+      "addedFiles": [
+        "migration/execute/lib/check-gov-winrm-dependencies.py"
+      ],
+      "changedShellSyntaxChecks": 2,
+      "method": "Actual archives compared byte-for-byte; all unchanged prior code/provider/TLS proof reused. Only the two modified shell files received fresh native syntax checks."
+    },
+    "nativeDependencyGuard": {
+      "report": ".work/tmp/gov-winrm-source-target-final-AqtlUK/native-dependency-report.json",
+      "method": "Independent root executed exact final ZIP dependency CLI in the actual current Windows Python environment without mocks.",
+      "exitCode": 3,
+      "stage": "dependencies",
+      "result": "Missing required controller dependency: urllib3",
+      "installedPackagesChanged": false,
+      "liveAwsCalls": 0,
+      "winrmExecuted": false,
+      "scope": "Actual unsupported-runtime rejection only; not evidence of supported POSIX Ansible execution."
+    }
+  },
+  "primaryReferences": [
+    {
+      "url": "https://docs.ansible.com/projects/ansible/latest/os_guide/windows_winrm_certificate.html",
+      "supports": "Certificate transport fields, local-account mapping, unencrypted protected key files, clientAuth EKU and userPrincipalName SAN prerequisite."
+    },
+    {
+      "url": "https://docs.ansible.com/projects/ansible-core/devel/collections/ansible/builtin/winrm_connection.html",
+      "supports": "Explicit CA trust path and certificate-validation connection options."
+    }
+  ],
+  "limitations": [
+    "No actual Windows WinRM command, certificate/local-account mapping, agent installation, cloud deployment, cutover, Ansible task or application acceptance was executed.",
+    "No actual POSIX host/filesystem execution was available; permission behavior has explicit mock-decision coverage. Windows desktop runtime execution rejects rather than pretending Ansible support.",
+    "The target certificates/listeners and local-account mappings must already exist through the operator process. Target private IP/SAN can change after test/cutover; failed TESTING validation is retried on the existing instance after prerequisites are corrected.",
+    "Certificate-chain/TLS verification does not establish agency authentication approval, revocation-policy acceptance, FIPS/CMVP module validation, APL approval or ATO. Existing REQUIRED cryptographic declaration evidence remains owner-declared, not independently verified.",
+    "No username/password or NTLM fallback; domain-account certificate mappings, other Windows versions, public/IPv6 source endpoints, agentless sources, new services, databases, DR and partial app scopes remain outside this profile.",
+    "All fixtures, rates, owners and classifications in these local tests are synthetic declarations. No customer estate classification or credential mapping was invented.",
+    "Broader AWS region/classification/inventory/TCO integration gates and whole-project completion remain separate; no shared review registry was edited."
+  ],
+  "historicalHold": "docs/aws-gov-windows-hold-dec15.json remains valid for missing-profile and other-Windows negatives; this new finite profile supersedes the blanket implementation hold only within the scope above, subject to root review.",
+  "rootRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-gov-windows-certificate-dec15.mjs",
+  "rootRecordedEvidence": {
+    "date": "2026-12-15",
+    "state": "FINITE_EXISTING_GOV_WINDOWS_CERTIFICATE_PROFILE_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-gov-windows-certificate-dec15.json",
+    "actualProjectSha256": "6eba34d90ab026c9c87ec8cac2f73aae1aada72a542f65f8aaf88ea9fb3e090e",
+    "helperSha256": "26c6a88df50289019eb0fe42a469c183b1ab4d300a7fa1959c48a69022434601",
+    "dependencySha256": "8284e5a3c59e5e08ad31188a32c771d62d1df556d3ad71c2c2d7739c4ca40ad3",
+    "broaderGateClosed": false,
+    "authorizationGranted": false,
+    "liveAcceptanceVerified": false,
+    "independentCryptoValidation": false,
+    "posixControllerExecuted": false,
+    "windowsWinrmMappingExecuted": false,
+    "normalWindowsGovWizardJourney": false,
+    "scope": "Supported synthetic two-VM Plan file, current Constraints certificate review/reload/portable invalidation and actual Reports CODE archive. Existing Win2022 source/target certificate/local-account mappings, reviewed RFC1918 source IPs/current private-IP target SAN; certificate-only POSIX controller. Other Windows and live authorization/migration remain open."
+  }
+}

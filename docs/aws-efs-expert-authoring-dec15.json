@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-15",
+  "status": "TWELVE_EXPERT_AUTHORING_INTERFACES_LOCALLY_QUALIFIED_OPERATIONAL_SCOPE_OPEN",
+  "service": "amazon-elastic-file-system",
+  "build": {
+    "modules": 1170,
+    "assets": 16
+  },
+  "actualGuiProof": ".work/tmp/efs-expert-browser-tKBudg/report.json",
+  "sourceProof": ".work/tmp/efs-expert-source-OMnqMT/report.json",
+  "source": {
+    "src/cloud/aws-efs-expert.ts": "e8842d9db41090aa76a1cde383dd49300200fb4477f1f178c59245fca0418a3f",
+    "src/cloud/aws-efs-expert.test.ts": "b06a18067e619d7d2c9f88bce543ed12dd2d19e5d381bcfc7878ae548686b16a",
+    "src/cloud/add-service-catalog.ts": "1e78687f2a171149a166e9c8d6e55a51b636ef6aace6d198fc328da7e7c269ab",
+    "src/cloud/aws-cloudformation-builds.ts": "6298030859bade9e6088a3105e50397f9aff0b03a93b65bd44610fefc0364de0",
+    "src/terraform/aws-raw-contracts.ts": "81bfd7c7de6811642abd343f9bc2c7746ba17f19ee99d0e7f1631c9b540245d2",
+    "tools/efs-expert-fixtures.mjs": "15986d51f5753c34195294900fb94b698f7c3de612d499d0aba17cb719314e6f",
+    "tools/check-efs-expert-source.mjs": "335af0532b49dcad063c2edc3df2bb1504e2d241549b535ea2e58d10c74a0ceb",
+    "tools/check-efs-expert-browser.mjs": "a02b013fa99896b296b1b6ab4cca62f26afea2d6fd78ef0773ac1411bb127fe4",
+    "tools/check-efs-expert-validation.mjs": "3bf6a607ee6b8c7b769d078695a5f02563946ecd9ea1782b64bbc07bb662ce22"
+  },
+  "offered": {
+    "guided": [
+      "aws_service_efs"
+    ],
+    "raw": [
+      "res_aws_efs_access_point",
+      "res_aws_efs_backup_policy",
+      "res_aws_efs_file_system",
+      "res_aws_efs_file_system_policy",
+      "res_aws_efs_mount_target",
+      "res_aws_efs_replication_configuration"
+    ],
+    "native": [
+      "cfn:AWS::EFS::AccessPoint",
+      "cfn:AWS::EFS::FileSystem",
+      "cfn:AWS::EFS::MountTarget"
+    ],
+    "ansible": [
+      "mod_community_aws_efs",
+      "mod_community_aws_efs_info",
+      "mod_community_aws_efs_tag"
+    ]
+  },
+  "tests": {
+    "newFocused": 4,
+    "productionNewModuleScopedTsc": true
+  },
+  "changes": [
+    "Correct raw lifecycle transition_to_primary_storage_class to AFTER_1_ACCESS; preserve GeneralPurpose/MaxIO and all throughput choices.",
+    "Native performance and throughput inputs have exact relevant dropdowns with intrinsic/reference authoring preserved.",
+    "Reject known MaxIO+OneZone/Elastic, missing/zero Provisioned throughput and multiple transitions in one raw lifecycle object. Repeat separate blocks/array objects in reviewed expert code for additional lifecycle transitions.",
+    "Policy-lockout bypass, disabled replication-overwrite protection, replication configuration and module removal/tag-purge effects require explicit planning review; no authorization or recovery claim.",
+    "Every new expert interface emits resource-specific prerequisites, apply/change review, cost/data-boundary, access-point/POSIX, backup/replication and separate data-copy procedures.",
+    "EFS catalog module wrappers preserve the shared AWS credential sanitizer and all module state/tag choices. Shared authentication/SQS/Gov source untouched."
+  ],
+  "guidedReuse": {
+    "priorDirectory": ".work/tmp/aws-service-forms-hDtxE4",
+    "packages": 16,
+    "exactFiles": [
+      "main.tf",
+      "outputs.tf",
+      "providers.tf",
+      "versions.tf",
+      "SERVICE-SETUP.md"
+    ],
+    "currentSourceExact": true,
+    "priorProviderEvidence": "Existing review references16actual Terraform1.17.2/AWS5.100 validations IdGbbQ and5mock plans XpvSUI; unchanged guided source outputs reused, no repeated matrix."
+  },
+  "expertValidation": {
+    "actualPackages": 12,
+    "sourceFilesExact": true,
+    "rawAws674": 6,
+    "nativeLint161": 3,
+    "moduleYamlMetadataOnly": 3,
+    "ansibleCliRun": false,
+    "pageErrors": [],
+    "externalRequests": [],
+    "awsCalls": 0,
+    "registryDownloads": false,
+    "planOrApply": false,
+    "harnessCorrection": "After6raw+3native succeeded, validator referenced nonexistent readYaml.diagnostics. Corrected to actual unsupportedTags and resumed only3module parse checks; no product change or repeated provider/lint."
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/efs/latest/APIReference/API_CreateFileSystem.html",
+    "https://docs.aws.amazon.com/cli/latest/reference/efs/create-file-system.html",
+    "https://docs.aws.amazon.com/efs/latest/APIReference/API_CreateMountTarget.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-efs-filesystem-lifecyclepolicy.html",
+    "https://docs.aws.amazon.com/efs/latest/APIReference/API_PutLifecycleConfiguration.html",
+    "https://docs.aws.amazon.com/efs/latest/APIReference/API_PutFileSystemPolicy.html",
+    "https://docs.aws.amazon.com/efs/latest/APIReference/API_CreateReplicationConfiguration.html",
+    "https://docs.ansible.com/projects/ansible/latest/collections/community/aws/efs_module.html"
+  ],
+  "gateEvidence": {
+    "requirements": "Exact existing13interfaces preserved: existing guided1 plus six raw, three native, three community.aws module interfaces. Primary transition/mode/network/lockout/replication semantics verified. Existing operational backlog retained.",
+    "implementation": "Twelve real factory outputs gain EFS-specific procedures and bounded exact controls/guards. Existing guided builder unchanged. No new catalog product, data-copy or recovery client.",
+    "input-validation": "Four focused tests cover actual lifecycle serialization, MaxIO/OneZone/Elastic/provisioned/lifecycle errors, explicit bypass/replication effects, native choices and module state/tag/common credential behavior. Actual GUI exercises four negative guards.",
+    "code-export": "Twelve actual build1170 GUI packages match every current source builder file exactly; existing16guided packages match five canonical source files. Normal resource/engine/header paths retained.",
+    "provider-validation": "Six exact actual ZIP Terraform roots validate with real cached AWS6.74 and zero diagnostics. Three actual native templates cfn-lint1.61 clean. Three module plays parse as YAML and retain shipped collection signatures; actual Ansible CLI/runtime remains unverified.",
+    "browser-flow": "Actual12existing engine/resource selections, generation/download, lifecycle/native dropdowns and four effects/mode hold checks; zero page errors/external requests.",
+    "procedures": "Resource-specific network/VPC/AZ/IP/NFS/TLS/IAM/POSIX, policy replacement/admin recovery, backup-versus-isolated-restore, lifecycle storage effects, same-account replication and separate copy/quiesce/validation/cutover boundaries provided.",
+    "cost-inputs": "Actual storage classes, throughput/access charges, cross-AZ/Region traffic, replication and backup retention need owner rates/usage. No inventory-proportional costs or savings fabricated.",
+    "data-boundary": "Synthetic local generation only; no real credential, mount, data copy, file-system change, tag mutation, policy application, backup restoration, replication or live AWS call. Intent choices are not ATO/independent validation."
+  },
+  "remainingWork": [
+    "Preserve all existing explicit full-service remaining requirements: One Zone/IPv6/dual-stack live operations, lifecycle/replication/backup recovery, effective client policy, migration and live acceptance remain open. Authoring fields/lint do not qualify these operational workflows.",
+    "Cross-account replication requiring Destination RoleArn cannot be authored by the shipped raw schema, which exposes no RoleArn; no cross-account claim.",
+    "Pinned community.aws11.1 module actual Ansible CLI execution and real EFS access remain unverified; current latest online module docs are version12, not exact pinned-code conformance.",
+    "No effective IAM/client authorization, actual POSIX identity or mounted data integrity/FIPS validation, independently approved classification boundary, restore/failover or guaranteed savings claim."
+  ],
+  "currentSourceReconciliation": ".work/tmp/efs-current-reconciliation-3DJmVr/report.json",
+  "sharedSourceReconciliationNote": "Original source hashes retained. Twelve exact existing actual ZIP file sets and all current builder bytes rechecked after unrelated PCA shared factory hook; no provider replay."
+}

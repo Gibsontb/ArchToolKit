@@ -1,0 +1,85 @@
+{
+  "kind": "archtoolkit.aws-event-rabbit-lambda-staged-workflow",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_STAGED_OWNER_RUN_WORKFLOW",
+  "scope": "Existing finite commercial Event Lambda/RabbitMQ3.13/S3 infrastructure, explicit RabbitMQ queue to immutable Lambda selection; no agent-run AWS/broker/message operations or live acceptance.",
+  "actualUi": "docs/aws-event-binding-ui-dec16.json",
+  "originalUiReport": ".work/tmp/aws-event-binding-ui-g1aNp4/report.json",
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-event-binding-ui-g1aNp4\\explicit-staged-rabbitmq-to-lambda-project.zip",
+  "projectSha256": "660ac0434bce94c47d26f93e5266f6835db91c70c9725eacbd348f8e27554f27",
+  "currentSource": {
+    "proof": ".work/tmp/aws-event-binding-ui-g1aNp4/staged-evidence/independent-artifact.json",
+    "all147FilesExactAtBuild1279": true,
+    "sixActualEnvironmentServiceTargets": true,
+    "independentResourceJoins": ".work/tmp/aws-event-binding-ui-g1aNp4/root-independent-binding-review.json",
+    "defaultOptOutProof": ".work/tmp/aws-event-binding-ui-g1aNp4/optout-evidence/independent-artifact.json",
+    "defaultOptOut137FilesExact": true
+  },
+  "workflow": {
+    "selection": "Only existing Lambda component editor owns the optional source-direction and conditional queue/vhost/consumer identity fields; broker mode is derived and hidden in its component editor.",
+    "prerequisiteOrdering": "Apply Foundation; owner bootstrap creates/reuses EMPTY customer-key protected consumer-secret container; supply actual ARN and key to app infra; after apply, prepare request from exact environment Terraform outputs; private setup fills separate consumer credentials; create mapping DISABLED; enable only as separate explicit action.",
+    "bootstrap": "BOOTSTRAP-CONSUMER-SECRET.py prepares without SDK/network by default; create has no SecretString/Binary and never updates/deletes existing names.",
+    "creation": "Fresh named vhost + empty durable classic queue + distinct untagged consumer with no configure/write and exact queue read permission. prepare-create generates128-bit username suffix and captures final identity in reviewed request/hash. Exclusive administration window required; no atomic create-only user guarantee. Unexpected updates/partial races stop without reset/delete/rollback.",
+    "existing": "Strictly read-only reconciliation of exact queue/user/permission definitions and protected secret identity. Canonical vhost / is retained and URL-encoded; conflicting definitions are never overwritten.",
+    "secretFill": "Only empty protected container, pending version then AWSCURRENT without RemoveFromVersionId. AWS fails the move if a different current version exists; no intentional replacement. Values stay in prompts/memory/protected API request, not settings/Terraform/logs.",
+    "mapping": "Owner SDK action binds exact broker ARN, same account/region, published numeric function version and CodeSha256, role/network/DNS/SG/endpoint policies and separate consumer secret. Checks all broker mappings across functions/versions for queue-vhost conflicts before create and enable. Returns sanitized UUID/ARN/state/hash. No mapping is represented as an already-created Terraform target.",
+    "activation": "Mapping-create explicitly Enabled=false; Creating is not proof of Disabled. Separate mapping-enable requires exact disabled mapping/hash, fresh metadata and explicit acknowledgment that existing real records can be delivered. No automatic message, publish, consume, purge, disable or delete operation.",
+    "readiness": "stagedBindingCodeExported=true; eventSourceMappingCreated=false; eventSourceMappingEnabled=false; eventProcessingReady=false; live processing/client/application/recovery acceptance remain unverified."
+  },
+  "infrastructure": {
+    "actualResources": "Preserves existing broker/function scoped addresses; publishes immutable Lambda version; adds dedicated private broker/poller SG and exactly Lambda/STS/SecretsManager private-DNS interface endpoints per environment.",
+    "ownerNoDefaultInputs": [
+      "_event_consumer_secret_arn",
+      "_event_consumer_kms_arn",
+      "_event_admin_cidrs",
+      "_event_broker_egress_rules"
+    ],
+    "permissionScope": "Exact secret/key and generated broker-name DescribeBroker ARN with generated-ID wildcard; existing ENI/logging policies plus required EC2 read actions. Lambda/STS endpoint service-principal policies require Resource*; SecretsManager endpoint restricts exact function role/secret. No invented FIPS/approval claim."
+  },
+  "verification": {
+    "irTests": "src/cloud/aws-event-binding-ir.test.ts",
+    "runtimeModeledTests": "tools/check-event-binding-program.py (14 focused synthetic/no-network cases)",
+    "pinnedSdkProof": ".work/tmp/event-binding-isolated/sdk-model-report.json",
+    "actualRuntimeBytes": ".work/tmp/aws-event-binding-ui-g1aNp4/staged-evidence/runtime-byte-reuse.json",
+    "actualDefaultPrepare": ".work/tmp/aws-event-binding-ui-g1aNp4/staged-evidence/actual-runtime-default-prepare.json",
+    "actualPreparationQualification": "Archived script bytes, explicitly synthetic post-apply metadata shapes; not actual deployed resources or credentials.",
+    "provider": ".work/tmp/aws-event-binding-ui-g1aNp4/staged-evidence/provider-validation/report.json",
+    "validatedRoots": [
+      {
+        "root": "apps/aws/dev/",
+        "valid": true,
+        "diagnostics": 0
+      },
+      {
+        "root": "apps/aws/prod/",
+        "valid": true,
+        "diagnostics": 0
+      }
+    ],
+    "commonRootComparison": ".work/tmp/aws-event-binding-ui-g1aNp4/staged-evidence/root-comparison.json",
+    "commonReuseQualification": "Opt-in/out common roots wholly identical; backend exact prior pN3. Foundation differs prior pN3 only already-qualified shared per-tier Backup03-backup.tf and outputs.tf; reuse is scoped shared-IR qualification, not false whole-Foundation hash equivalence.",
+    "sharedBackupProvider": ".work/tmp/efs-backup-isolation-final-4Nkkfs/provider-foundation-validation/report.json",
+    "retainedCore": ".work/tmp/aws-core-project-integration-sYOwjs/report.json",
+    "wholeDiagnostic": ".work/tmp/aws-event-binding-typecheck-delta-dec16.json",
+    "typecheckQualification": "NO_NEW_DIAGNOSTICS77→77; existing global baseline remains, not globally clean.",
+    "awsCalls": 0,
+    "rabbitCalls": 0,
+    "networkCalls": 0
+  },
+  "limitations": [
+    "No live broker/private TLS connection, user/queue/secret value, Lambda mapping, activation, message or owner application execution occurred during implementation/verification.",
+    "Rabbit user HTTP PUT has no qualified CAS; high-entropy identity/exclusive window/absence and creation-response checks do not resist concurrent privileged administration. Partial state requires explicit owner recovery.",
+    "Initial queue/property/auth/poller scope only; no provisioned poller, cross-account/Gov/DR, arbitrary queue topology, producer or S3-notification implementation.",
+    "No live pricing, delivery/idempotency, HA/durability, licensing, FIPS/federal authorization or all-AWS completion claim."
+  ],
+  "primary": [
+    "https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/process-mq-messages-with-lambda.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/services-mq-params.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-simple-auth-broker-users.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-defaults-applying-policies.html",
+    "https://docs.aws.amazon.com/secretsmanager/latest/apireference/API_UpdateSecretVersionStage.html",
+    "https://raw.githubusercontent.com/rabbitmq/rabbitmq-server/v3.13.7/deps/rabbitmq_management/src/rabbit_mgmt_wm_user.erl"
+  ]
+}

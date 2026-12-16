@@ -1,0 +1,164 @@
+{
+  "kind": "archtoolkit.aws-standalone-messaging-activemq",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_SINGLE_INSTANCE_AND_ACTIVE_STANDBY_INFRASTRUCTURE",
+  "scope": "Existing standalone Messaging pattern, explicitly selected ActiveMQ5.19 with engine-specific m5.large baseline; actual dev/prod private broker infrastructure. Parent EKS/Event remain RabbitMQ-only. Tier1 HA uses exactly two stable-key selected app subnets from at least two available AZs, with actual subnet AZ/VPC/account preconditions.",
+  "normalUserFlow": {
+    "genuineInput": ".work/tmp/aws-default-messaging-audit-aVkymy/actual-public-saved-plan.json",
+    "actualComponentEditorSaveReload": ".work/tmp/aws-messaging-activemq-working-P2s0UA/report.json",
+    "noInternalStateWrites": true,
+    "engineOnlyEditDerivedDefaultsUndeclared": true,
+    "explicitEngineVersionClassSaved": true,
+    "existingPasswordNoDefault": true
+  },
+  "verification": {
+    "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-messaging-activemq-working-P2s0UA\\activemq-project.zip",
+    "projectSha256": "c4b44239081bf4d9d0d07327e6e539ea04ead1098424d6f6546d01b25ebdff5d",
+    "fileCount": 129,
+    "actualBrokerTargets": [
+      {
+        "item": "w:synthetic-default-messaging-service-broker",
+        "component": "c:synthetic-default-messaging-service:broker",
+        "env": "dev",
+        "kind": "mq-broker",
+        "terraformDir": "apps/aws/dev",
+        "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+        "actualSpecification": {
+          "engine": "ActiveMQ",
+          "engineVersion": "5.19",
+          "brokerClass": "mq.m5.large",
+          "deploymentMode": "SINGLE_INSTANCE",
+          "publiclyAccessible": false,
+          "ownerQueueDeclaration": "",
+          "queuesCreated": false,
+          "applicationUsersCreated": false,
+          "dedicatedClientIngressGenerated": false,
+          "clientConnectivityVerified": false,
+          "readinessVerified": false
+        },
+        "resourceSha256": "5b98adeb82ec63438469667fe5ee018392b5da54aa0e31a1f7c5f24a051604c9",
+        "actualFoundationNetwork": "synthetic-linux-nonprod"
+      },
+      {
+        "item": "w:synthetic-default-messaging-service-broker",
+        "component": "c:synthetic-default-messaging-service:broker",
+        "env": "prod",
+        "kind": "mq-broker",
+        "terraformDir": "apps/aws/prod",
+        "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+        "actualSpecification": {
+          "engine": "ActiveMQ",
+          "engineVersion": "5.19",
+          "brokerClass": "mq.m5.large",
+          "deploymentMode": "SINGLE_INSTANCE",
+          "publiclyAccessible": false,
+          "ownerQueueDeclaration": "",
+          "queuesCreated": false,
+          "applicationUsersCreated": false,
+          "dedicatedClientIngressGenerated": false,
+          "clientConnectivityVerified": false,
+          "readinessVerified": false
+        },
+        "resourceSha256": "4de47ad356266d7234d71f3982c80a5345a85704bca7b135b581bbe8b6f89aea",
+        "actualFoundationNetwork": "synthetic-linux-prod"
+      }
+    ],
+    "actualTwoAppRootProvider": ".work/tmp/aws-messaging-activemq-working-P2s0UA/provider-validation/report.json",
+    "foundationBackendReuse": ".work/tmp/aws-messaging-activemq-working-P2s0UA/foundation-backend-reuse.json",
+    "incompatibleAndResetUi": ".work/tmp/aws-messaging-activemq-guards-97Wriv/report.json",
+    "exactFourM5OptionsFakeSizeUi": ".work/tmp/aws-messaging-activemq-guards-tvu3QF/report.json",
+    "rabbitPreservation": ".work/tmp/activemq-rabbit-baseline/reconciliation.json",
+    "focusedTests": "src/multicloud/plan/aws-default-messaging.test.ts",
+    "testsPassed": 8,
+    "currentSourceAllFilesExactAtOriginalSingleCapture": true,
+    "haSourcePreservation": ".work/tmp/aws-messaging-activemq-working-P2s0UA/ha-source-preservation.json",
+    "ha": {
+      "actualPublicTier1Ui": ".work/tmp/aws-messaging-activemq-ha-as9MYF/report.json",
+      "finalCurrentReports": ".work/tmp/aws-core-variant-batch-qzITof/report.json",
+      "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-core-variant-batch-qzITof\\activemq-ha-project.zip",
+      "projectSha256": "a022261398420fd833727b4be73a08f38834d56e46b78062b33c68aa28157641",
+      "currentSource129FilesExact": ".work\\tmp\\aws-core-variant-batch-qzITof\\activemq-ha-evidence\\independent-artifact.json",
+      "twoChangedAppRoots": ".work\\tmp\\aws-core-variant-batch-qzITof\\activemq-ha-evidence\\provider-validation\\report.json",
+      "foundationBackendExactReuse": ".work\\tmp\\aws-core-variant-batch-qzITof\\activemq-ha-evidence\\foundation-backend-reuse.json",
+      "actualBrokerTargets": [
+        {
+          "item": "w:synthetic-default-messaging-service-broker",
+          "component": "c:synthetic-default-messaging-service:broker",
+          "env": "dev",
+          "kind": "mq-broker",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+          "actualSpecification": {
+            "engine": "ActiveMQ",
+            "engineVersion": "5.19",
+            "brokerClass": "mq.m5.large",
+            "deploymentMode": "ACTIVE_STANDBY_MULTI_AZ",
+            "publiclyAccessible": false,
+            "ownerQueueDeclaration": "",
+            "queuesCreated": false,
+            "applicationUsersCreated": false,
+            "dedicatedClientIngressGenerated": false,
+            "clientConnectivityVerified": false,
+            "readinessVerified": false
+          },
+          "resourceSha256": "de59d7355237f53c28733d7c332f507376bb59d16e64ec840d3b318a09cf0b00",
+          "actualFoundationNetwork": "synthetic-linux-nonprod"
+        },
+        {
+          "item": "w:synthetic-default-messaging-service-broker",
+          "component": "c:synthetic-default-messaging-service:broker",
+          "env": "prod",
+          "kind": "mq-broker",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+          "actualSpecification": {
+            "engine": "ActiveMQ",
+            "engineVersion": "5.19",
+            "brokerClass": "mq.m5.large",
+            "deploymentMode": "ACTIVE_STANDBY_MULTI_AZ",
+            "publiclyAccessible": false,
+            "ownerQueueDeclaration": "",
+            "queuesCreated": false,
+            "applicationUsersCreated": false,
+            "dedicatedClientIngressGenerated": false,
+            "clientConnectivityVerified": false,
+            "readinessVerified": false
+          },
+          "resourceSha256": "2dbceb5bec365c4576d875eabb6cf153d6473af0c7c37bb9d48774430ef621c5",
+          "actualFoundationNetwork": "synthetic-linux-prod"
+        }
+      ],
+      "stableMapKeysNotUnknownSubnetIds": true,
+      "availableTwoAndThreeAzSourceCases": true,
+      "actualTwoSubnetAzVpcOwnerChecks": true
+    },
+    "wholeTypecheckBaselineDelta": ".work/tmp/aws-activemq-stable-subnets-typecheck-delta-dec16.json"
+  },
+  "behavior": {
+    "queuesCreated": false,
+    "applicationUsersCreated": false,
+    "messageDeliveryVerified": false,
+    "dedicatedClientIngressGenerated": false,
+    "guestAutomation": false,
+    "sourceMigration": false,
+    "pricesOrCapacityInferred": false,
+    "ownerProtocolSetupUnresolved": true
+  },
+  "limits": [
+    "Single-instance and Active/Standby infrastructure authoring are locally qualified; no broker deployment, failover or client/data readiness execution was performed.",
+    "Engine/class availability, sizing, protocol clients, users/groups/destinations, TLS/network/ingress, queue data/recovery, IAM/KMS/authority and live acceptance remain owner checks.",
+    "No ActiveMQ permission is carried into EKS/Event compositions through a public setting.",
+    "Explicit incompatible versions/classes are held and preserved for review; no silent fallback, state import/removal, purge or source retirement.",
+    "No platform, whole Amazon MQ service or live deployment completion claim."
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/upgrading-instance-type.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/broker-instance-types.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-broker-architecture.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/general.html"
+  ],
+  "registryWrites": false,
+  "liveAwsCalls": 0
+}

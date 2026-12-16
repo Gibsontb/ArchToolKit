@@ -91,6 +91,8 @@ export const DEPLOY_ORDER                 = [...PROMOTION_ORDER, 'dr'];
                                       
                                                                 
                                                                                         
+                                                                                                                                  
+                                                                                          
                                           
                             
                                                                                      
@@ -124,7 +126,10 @@ export function ciModel(options           )          {
       findings.push(info('plan.build.ci-vcf-runner', `${s.dir}: the VCF stack runs on a self-hosted runner that reaches vCenter; hosted runners cannot.`));
     }
   }
-  const waves = DEPLOY_ORDER.map((env) => ({ env, stacks: stacks.filter((s) => s.env === env) })).filter((w) => w.stacks.length > 0);
+  const foundations=stacks.filter(s=>s.dir===`terraform/${s.platform}`);
+  const waves = DEPLOY_ORDER.map((env) => ({ env, stacks: stacks.filter((s) => s.env === env&&!foundations.includes(s)) })).filter((w) => w.stacks.length > 0);
+  const foundationInputs=stacks.filter(s=>/variable\s+"landing_zone"\s*\{/.test(files[`${s.dir}/variables.tf`]??'')).map(app=>{const candidates=foundations.filter(f=>f.platform===app.platform);if(candidates.length!==1)throw Error(`${app.dir}: CI requires exactly one included same-platform Foundation root for landing_zone; generate/apply Foundation first.`);const foundation=candidates[0] ;if(foundation.backend==='local')throw Error(`${app.dir}: CI cannot hand off Foundation from ephemeral local state; use an approved persistent backend.`);return{app,foundation};});
+  const phases=[...(foundations.length?[{id:'foundation',env:'prod'       ,stacks:foundations,configure:false}]:[]),...waves.map(w=>({...w,id:w.env,configure:true}))];
   const platforms = PLATFORM_VALUES.filter((p) => stacks.some((s) => s.platform === p) || (options.images ?? []).some((i) => i.platform === p));
   if (platforms.includes('oci')) {
     findings.push(info('plan.build.ci-oci-auth', (options.ociAuth ?? 'api-key') === 'api-key'
@@ -137,6 +142,8 @@ export function ciModel(options           )          {
     plan: planSlug(options.planId),
     stacks,
     waves,
+    phases,
+    foundationInputs,
     platforms,
     ansible: !!files['ansible/site.yml'],
     images: options.images ?? [],
@@ -510,7 +517,8 @@ export function ciReadme(flavour           , model         , file        , prote
   return [
     `# Pipeline (${flavour})`,
     '',
-    `\`${file}\`: every stack is planned on a pull / merge request, and applied on \`main\` environment by environment, ${model.waves.map((w) => w.env).join(' → ')}, each behind its environment's protection (${protection}). Nothing waits on a manual flag: a merge to main applies.`,
+    `\`${file}\`: every stack is planned on a pull / merge request, and applied on \`main\` environment by environment, ${model.phases.map((w) => w.id).join(' → ')}, each behind its environment's protection (${protection}). Nothing waits on a manual flag: a merge to main applies.`,
+    ...(model.foundationInputs.length?['','## Foundation before applications','','The protected Foundation deployment completes before any application environment. Foundation uses its production environment approval and exact state key; application jobs require read access to that same approved Foundation state. The script initializes that included root under the current authenticated boundary, reads its actual `landing_zone` output, validates a nonempty JSON object and passes it as a private temporary variable file. It never substitutes a guessed object or relies on an operator TF_VAR_landing_zone. Temporary metadata is removed on exit; do not enable shell tracing or upload it as a CI artifact.','','For the first deployment, an application pull-request plan cannot succeed until an approved Foundation state/output exists. Approve and apply Foundation through your controlled bootstrap process first; absence or denied state access fails explicitly. Use a persistent approved state backend; separate CI jobs cannot share ephemeral local state. Protect the environments and grant application identities only the necessary Foundation-state read access. Provisioning and credential permissions remain operator decisions.']:[]),
     '',
     '## Stacks',
     '',
@@ -544,6 +552,56 @@ export function ciReadme(flavour           , model         , file        , prote
 }
 
 /** The scripts every flavour calls. */
+function withFoundationInputs(source       ,model        )       {
+ if(!model.foundationInputs.length)return source;
+ const quote=(s       )=>"'"+s.replaceAll("'","'\"'\"'")+"'";
+ const foundations=[...new Set(model.foundationInputs.map(i=>i.foundation))];
+ const identity=(s        )=>`${s.platform}|${s.env}|${s.dir}|${s.name}`;
+ const readers=foundations.map(s=>quote(identity(s))).join('|');
+ const mappings=model.foundationInputs.map(({app,foundation})=>`    ${quote(identity(app))}) foundation_args=(${[foundation.backend,foundation.platform,foundation.env,foundation.dir,foundation.name].map(quote).join(' ')}) ;;`).join('\n');
+ const anchor='vars=()';if(!source.includes(anchor))throw Error('Foundation CI input seam changed.');
+ source=source.replace(anchor,`# Read only the included Foundation's real state under the same authenticated boundary.
+if [[ "$action" == read-foundation-output ]]; then
+  case "$platform|$env|$dir|$stack" in ${readers}) ;; *) echo 'Unreviewed Foundation output source' >&2; exit 3 ;; esac
+  terraform -chdir="$dir" init -input=false \${cfg[@]+"\${cfg[@]}"} >&2
+  terraform -chdir="$dir" output -json landing_zone
+  exit 0
+fi
+
+vars=()`);
+ const planAnchor='terraform -chdir="$dir" init -input=false \${cfg[@]+"\${cfg[@]}"}\ncase "$action" in';
+ if(!source.includes(planAnchor))throw Error('Foundation CI plan seam changed.');
+ return source.replace(planAnchor,`# Never log or upload Foundation metadata. Resolve it for plan/apply, not validate.
+if [[ "$action" == plan || "$action" == apply ]]; then
+  foundation_args=()
+  case "$platform|$env|$dir|$stack" in
+${mappings}
+  esac
+  if (( \${#foundation_args[@]} )); then
+    umask 077
+    foundation_tmp="$(mktemp -d)"
+    chmod 700 "$foundation_tmp"
+    trap 'rm -rf -- "$foundation_tmp"' EXIT
+    if ! bash "$root/ci/scripts/terraform.sh" "\${foundation_args[@]}" read-foundation-output > "$foundation_tmp/output.json"; then
+      echo 'Foundation output unavailable. Approve/apply the included Foundation first and permit this environment identity to read its exact state.' >&2; exit 3
+    fi
+    jq -e 'type == "object" and length > 0' "$foundation_tmp/output.json" >/dev/null || { echo 'Foundation landing_zone output is missing or invalid' >&2; exit 3; }
+    if [[ "$platform" == aws ]]; then
+      foundation_region="$(jq -er '.region | select(type == "string" and length > 0)' "$foundation_tmp/output.json")" || { echo 'Foundation region is missing' >&2; exit 3; }
+      foundation_account="$(jq -er '.account_id | select(type == "string" and test("^[0-9]{12}$"))' "$foundation_tmp/output.json")" || { echo 'Foundation account identity is missing; refresh the included Foundation output before application deployment' >&2; exit 3; }
+      [[ "$foundation_region" == "\${AWS_REGION:?set AWS_REGION}" ]] || { echo 'Foundation region differs from the current application region' >&2; exit 3; }
+      read -r application_account application_arn <<< "$(AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true aws sts get-caller-identity --region "$AWS_REGION" --query '[Account,Arn]' --output text)"
+      [[ "$application_account" == "$foundation_account" && "$application_arn" =~ ^arn:[a-z0-9-]+:(iam|sts)::\${foundation_account}: ]] || { echo 'Foundation account differs from the current application caller; cross-account network handoff is unsupported' >&2; exit 3; }
+    fi
+    jq '{landing_zone: .}' "$foundation_tmp/output.json" > "$foundation_tmp/landing-zone.tfvars.json"
+    chmod 600 "$foundation_tmp/landing-zone.tfvars.json"
+    unset TF_VAR_landing_zone
+    vars+=(-var-file="$foundation_tmp/landing-zone.tfvars.json")
+  fi
+fi
+
+${planAnchor}`);
+}
 export function ciScripts(model         )                         {
   const govRows=model.stacks.filter(s=>s.awsGovProviderBinding),gov=govRows[0]?.awsGovProviderBinding;
   if(gov&&(model.stacks.some(s=>s.platform==='aws'&&!s.awsGovProviderBinding)||govRows.some(s=>JSON.stringify(s.awsGovProviderBinding)!==JSON.stringify(gov))))throw Error('GovCloud CI requires one exact reviewed account/region/profile for every AWS stack.');
@@ -553,6 +611,7 @@ export function ciScripts(model         )                         {
     'ci/scripts/install-tools.sh': installScript(),
   };
   if(gov){files['ci/scripts/terraform.sh']=govTerraformCiScript(files['ci/scripts/terraform.sh'] ,gov,govRows.map(s=>s.dir));files['ci/scripts/cloud-auth.sh']=govCloudAuthScript(files['ci/scripts/cloud-auth.sh'] ,gov);}
+  files['ci/scripts/terraform.sh']=withFoundationInputs(files['ci/scripts/terraform.sh'] ,model);
   if (model.ansible) files['ci/scripts/ansible.sh'] = ansibleScript();
   if (model.images.length > 0) files['ci/scripts/packer.sh'] = packerScript();
   return files;
@@ -560,3 +619,4 @@ export function ciScripts(model         )                         {
 
 /** Platforms of the images, in order. */
 export const imagePlatforms = (model         )             => PLATFORM_VALUES.filter((p) => model.images.some((i) => i.platform === p));
+

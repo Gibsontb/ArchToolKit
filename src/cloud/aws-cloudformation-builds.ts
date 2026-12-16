@@ -1,3 +1,9 @@
+import{parseUniqueJson}from'../core/strict-json.ts';
+import{withOpenSearchNativeExpert,OPENSEARCH_NATIVE_TYPES}from'./aws-opensearch-native-expert.ts';
+import{withKinesisExpert,KINESIS_EXTRA_NATIVE}from'./aws-kinesis-expert.ts';
+import{withFirehoseNative,FIREHOSE_NATIVE_TYPE}from'./aws-firehose-native.ts';
+import{withEfsExpert,EFS_NATIVE_TYPES}from'./aws-efs-expert.ts';
+import{withPrivateCaNativeExpert,PRIVATECA_NATIVE_TYPES}from'./aws-privateca-native-expert.ts';
 import{withCodeStarNative,CODESTAR_EXTRA_NATIVE_TYPES,MODERN_CODECONNECTIONS_NATIVE_TYPES}from'./aws-codestar-expert.ts';
 import{withSqsNative,SQS_NATIVE_TYPES}from'./aws-sqs-expert.ts';
 import type {Blueprint,BlueprintInput} from '../kit/blueprint.ts';
@@ -50,7 +56,7 @@ export function awsCloudFormationBuild(type:string):Blueprint|undefined{
  for(const [name,spec] of Object.entries(schema.p)){
   if(schema.ro?.includes(name))continue;const raw=values[name];if(raw===undefined||raw==='')continue;const code=typeof spec==='string'?spec:spec[0];
   if(secretProperties.has(name)){
-   const text=String(raw).trim();let ref:unknown;try{ref=JSON.parse(text);}catch{/* A dynamic reference is text, not JSON. */}
+   const text=String(raw).trim();let ref:unknown;try{ref=parseUniqueJson(text);}catch{/* A dynamic reference is text, not JSON. */}
    if(ref&&typeof ref==='object'&&!Array.isArray(ref)&&Object.keys(ref).length===1&&'Ref'in ref&&typeof ref.Ref==='string'&&/^[A-Za-z][A-Za-z0-9]{0,254}$/.test(ref.Ref)&&!ref.Ref.startsWith('AWS')&&ref.Ref!=='Service'){properties[name]={Ref:ref.Ref};secretParameters[ref.Ref]={Type:'String',NoEcho:true};}
    else if(/^\{\{resolve:secretsmanager:[A-Za-z0-9/_+=.@:-]+:SecretString(?::[A-Za-z0-9_./+=@-]*){0,3}\}\}$/.test(text)||/^\{\{resolve:ssm-secure:[A-Za-z0-9_./-]+(?::[1-9][0-9]*)?\}\}$/.test(text))properties[name]=text;
    else findings.push(error('aws.cfn.secret',name+' requires a JSON Ref to a NoEcho parameter or a supported Secrets Manager/SSM secure dynamic reference. Literal secrets are not exported.',{path:name}));
@@ -58,10 +64,10 @@ export function awsCloudFormationBuild(type:string):Blueprint|undefined{
   }
   try{if(code==='b'){if(raw!=='true'&&raw!=='false'&&typeof raw!=='boolean')throw Error('Choose True or False');properties[name]=raw===true||raw==='true';}
   else if(code==='n'||code==='i'){const n=Number(raw);if(!Number.isFinite(n)||(code==='i'&&!Number.isInteger(n)))throw Error('Enter a valid '+(code==='i'?'integer':'number'));properties[name]=n;}
-  else if(code.startsWith('a:')||code.startsWith('o:')||code==='j')properties[name]=JSON.parse(String(raw));else properties[name]=String(raw);
+  else if(code.startsWith('a:')||code.startsWith('o:')||code==='j')properties[name]=parseUniqueJson(String(raw)) as Json;else properties[name]=String(raw);
   }catch(cause){findings.push(error('aws.cfn.input',name+': '+String(cause),{path:name}));}
  }
- if(findings.some(f=>f.code==='aws.cfn.secret'))return{files:{},findings};
+ if(findings.some(f=>f.code==='aws.cfn.secret'||f.code==='aws.cfn.input'))return{files:{},findings};
  const template={AWSTemplateFormatVersion:'2010-09-09',...(Object.keys(secretParameters).length?{Parameters:secretParameters}:{}),Resources:{Service:{Type:type,DeletionPolicy:'Retain',UpdateReplacePolicy:'Retain',Properties:properties}}};
  findings.push(...(awsCloudFormation.validate?.(template)??[]));
  const secretGuide:Record<string,string>=[...secretProperties].some(name=>properties[name]!==undefined)?{'SECRET-PARAMETERS.md':`# ${type==='AWS::RDS::DBInstance'?'RDS':'Database'} secret parameters\n\nPrefer an approved Secrets Manager or SSM secure dynamic reference when supported for this property. A reference does not authorize access or prove account, region, permissions, service compatibility or rotation readiness. Exporting this package neither reads nor rotates a secret.\n\n${Object.keys(secretParameters).length?'Required deployment parameter: '+Object.keys(secretParameters).join(', ')+'. The template declares String / NoEcho with no Default. Supply its value from your approved secret store through an approved secure deployment pipeline or controlled parameter-entry process.':'The template contains a dynamic secret reference. Ensure the secret exists in the intended account and region and the deployment/service permissions permit its documented use.'}\n\nDo not put secret values in CLI arguments, committed parameter files, defaults, templates, logs or exported packages. Protect deployment artifacts, parameter records, audit evidence and any external infrastructure state under the approved access and retention policy. NoEcho masks parameter display; it is not encryption and does not protect Metadata, Outputs, resource identifiers or arbitrary logs. Keep the secret out of those locations.\n\ncfn-lint W1011 recommends dynamic references for secret properties. A reviewed NoEcho parameter is an explicit fallback, not proof that the recommendation or your organization's secret-handling requirements have been satisfied. A secret version change alone does not establish a database password-rotation workflow. Review the change set and service-specific recovery process before deployment.\n\nReferences:\n- https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/parameters-section-structure.html\n- https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/dynamic-references.html\n`}:{};
@@ -70,11 +76,16 @@ export function awsCloudFormationBuild(type:string):Blueprint|undefined{
  };
  if(CASES_EXPERT_TYPES.includes(type)){const cases=withCasesExpert(blueprint,type);return type==='AWS::Cases::Domain'?withConnectCasesSetup(cases):cases;}
  if(DETECTIVE_NATIVE_TYPES.includes(type))return withDetectiveExpert(blueprint,type);
+ if(OPENSEARCH_NATIVE_TYPES.includes(type))return withOpenSearchNativeExpert(blueprint,type);
  if(WAF_NATIVE_TYPES.includes(type))return withWafNativeExpert(blueprint,type);
+ if(type===FIREHOSE_NATIVE_TYPE)return withFirehoseNative(blueprint);
  if(SQS_NATIVE_TYPES.includes(type))return withSqsNative(blueprint,type);
  if(RESOURCEGROUPS_NATIVE_TYPES.includes(type))return withResourceGroupsNative(blueprint,type);
  if(CODESTAR_EXTRA_NATIVE_TYPES.includes(type)||MODERN_CODECONNECTIONS_NATIVE_TYPES.includes(type))return withCodeStarNative(blueprint,type);
  if(ACCESS_ANALYZER_NATIVE_TYPES.includes(type))return withAccessAnalyzerNative(blueprint,type);
+ if(PRIVATECA_NATIVE_TYPES.includes(type))return withPrivateCaNativeExpert(blueprint,type);
+ if(KINESIS_EXTRA_NATIVE.includes(type))return withKinesisExpert(blueprint,type);
+ if(EFS_NATIVE_TYPES.includes(type))return withEfsExpert(blueprint,type);
  if(APPFLOW_NATIVE_TYPES.includes(type))return withAppflowNative(blueprint,type);
  if(type===CLOUDHSM_NATIVE_TYPE)return withCloudhsmNative(blueprint);
  if(PIPES_REGION_NATIVE_TYPES.includes(type))return withPipesRegionNative(blueprint,type);

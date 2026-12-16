@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-16",
+  "status": "COMMON_IMPLEMENTATION_FROZEN_AWAITING_BUILD_AND_NORMAL_UI",
+  "sourceFixture": ".work/tmp/oracle-new-engine-audit-dec16.json",
+  "auditBoundary": "Source/public setter fixture only; no new normal Oracle UI journey, provider plan, AWS call or license assessment.",
+  "currentFacts": {
+    "newOwnedEngineChange": "Oracle currently selects oracle-ee/oracle-11.2 and retains community license metadata; release gate holds this scope.",
+    "genericRdsIr": "aws_mig_databases maps Oracle edition to oracle-ee/oracle-se2 but creates an empty option group, uses the shared database SG and stock1521 endpoint. It cannot be released as secure Oracle creation unchanged.",
+    "qualifiedReuse": "aws_service_rds_oracle already creates a non-CDB19c instance with regional engine/class checks, a dedicated TLS2484 group, SSL option1.2, encrypted storage and managed SecretsManager master credentials.",
+    "guidedClassCaution": "Current guided db.m6i.large baseline is not in the current primary SE2 license-included standard-class table. New profile should use m7i/r7i finite classes and actual orderable offering checks; do not silently relabel other legitimate offerings as AWS-unsupported.",
+    "catalogVersionCaution": "DB_VERSIONS.oracle-19c contains a2025-01 RDS release-update string. Do not claim it is the current regional available version."
+  },
+  "finiteContract": {
+    "normalFlow": "Existing NEW Database engine choice Oracle. Scope its default setter to actual unique owned new managed DB row: Oracle19c/SE2/license-included. Preserve explicit later edition/version/license/service choices and existing migration/manual/inferred rows.",
+    "architecture": "Oracle19c non-CDB, engine oracle-se2. Current AWS documentation supports19c CDB and non-CDB; this initial workflow does not add CDB/PDB controls or infer a CDB. Higher-major/CDB/BYOL/EE/Custom/VM variants remain visible owner intent, held only for this finite workflow.",
+    "licensing": "Use the AWS SE2 license-included offering, not inferred customer Oracle entitlements. No BYOL or feature entitlement claim.",
+    "classes": "Finite x86 db.m7i/db.r7i large,xlarge,2xlarge,4xlarge candidates, selected by real capacity fit. Preserve explicit unsupported class choices and hold; query exact regional engine/version/license/gp3/encryption compatibility during owner plan.",
+    "version": "Required no-default exact regional Oracle19c release-update input, checked by aws_rds_engine_version and aws_rds_orderable_db_instance, with parameter_group_family oracle-se2-19. Keep the abstract public19c choice distinct from the runtime release update; honor or explicitly hold owner version overrides, never silently replace them with the stale catalog string.",
+    "network": "Reuse actual selected Foundation DB subnets in at least2AZs/VPC per selected dev/prod. Required existing approved same-VPC clientSG identifiers, no defaults. Attach ONLY the dedicated Oracle TLS security group to instance/SSL option, with approved client ingress2484 and no1521 rule. Do not inherit a shared SG that reopens plaintext.",
+    "tls": "Real SSL option on secondary TCP2484 with SQLNET.SSL_VERSION1.2. Prefer explicit supported RSA-compatible ECDHE/GCM cipher and RSA RDS CA binding. Native listener remains1521 but is network-blocked; do not claim SSL option disables it globally. Outputs/target procedures must use database_address+TCPS2484, not stock endpoint:1521.",
+    "caAndClients": "Use actual supported regional RDS RSA CA (candidate rds-ca-rsa2048-g1, checked/read during owner preflight); owner installs trust in Oracle wallet and enables server DN/hostname match. No CA bypass, client installation or connection performed by generation.",
+    "databaseIdentity": "Owner-defined valid nonreserved1–8character SID as required runtime input, not a guessed/truncated application label. Keep logical Plan DB ID and actual aws_db_instance resource identity stable per environment.",
+    "masterSecret": "Reuse manage_master_user_password with Foundation storage/secret KMS; export secret ARN only, never read/write SecretString or embed passwords. RDS master credentials are not application schema/user grants.",
+    "availability": "Initial finite Single-AZ creation per selected environment; retain HA/DR requests as unverified and hold unsupported finite variants without claiming OracleSE2 Multi-AZ is universally unavailable.",
+    "artifactAndProcedures": "Source-free managed service only: no source/guest/Packer/collector/replication runners. Actual environment roots/DB IDs, TCPS2484/CA/SSL option, private managed secret and backup/recovery setup procedures. Optional read-only SQL template must never run automatically. CMDB managed mapping remains review-only.",
+    "stateAndScope": "No existing DB engine/architecture conversion, data migration or schema/client/AD execution. Shared Foundation backup tier correction is preserved, and native RDS backups/restore remain unverified."
+  },
+  "smallestImplementation": {
+    "preserveFirst": "Capture exact existing guided outputs for SE2-LI/SE2-BYOL/EE-BYOL and relevant settings before pure typed IR extraction.",
+    "ir": "Extract reusable typed Oracle TLS option-group/instance/network resource helpers from the existing guided builder; keep original calls byte-identical. New profile uses Foundation references and required owner inputs. Avoid releasing the generic empty-option-group branch or string-patching generated HCL.",
+    "isolatedFirst": "New finite defaults/predicate/profile/procedure/tests only while MariaDB owns common database hooks. Common resolver/env/source-free/actual-root/CMDB gates after its capture release.",
+    "checks": "Focused ownership/default/Load-retention, private TLS listener/SG/CA/secret/target invariants; exact guided preservation; later actual public engine edit/Save/reload/Reports and only changed app-root provider validation. No old Oracle SDK/catalog matrix replay."
+  },
+  "primary": [
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/oracle-multi-architecture.html",
+      "supports": "19c supports CDB/non-CDB; non-CDB is an explicit valid choice without multitenant requirements."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Oracle.Concepts.InstanceClasses.html",
+      "supports": "Current SE2-LI m7i/r7i large–4xlarge offerings; exact regional orderable options remain necessary."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.Oracle.Options.SSL.html",
+      "supports": "SSL is a second port, TLS1.2 must be explicit, RSA certificates and ECDHE-RSA/GCM suite are compatible; NNE and SSL are not combined."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Appendix.Oracle.Options.SSL.OptionGroup.html",
+      "supports": "Actual SSL option, port2484 and VPC SG membership."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-secrets-manager.html",
+      "supports": "RDS-managed master secrets supported with stated exclusions; no read-replica/Custom expansion."
+    }
+  ],
+  "operations": {
+    "awsCalls": 0,
+    "planApply": false,
+    "sqlClientSchemaDataExecution": false,
+    "commonFilesEdited": false
+  },
+  "isolatedImplementation": {
+    "profile": "src/cloud/aws-new-oracle-profile.ts",
+    "typedIr": "src/cloud/aws-new-oracle-ir.ts",
+    "domain": "src/multicloud/plan/aws-new-oracle.ts",
+    "environmentAdapter": "src/multicloud/plan/aws-new-oracle-environments.ts",
+    "guide": "src/multicloud/plan/aws-new-oracle-procedure.ts",
+    "focusedTests": 8,
+    "scopedTypecheck": ".work/tmp/oracle-isolated-typecheck.log",
+    "guidedReuse": ".work/tmp/oracle-guided-current-reuse-dec16.json",
+    "guidedVariants": 5,
+    "guidedFilesExact": 35,
+    "commonHooks": true,
+    "normalOracleGui": false,
+    "providerValidation": false,
+    "liveOperations": false,
+    "blockedOn": "Coordinated root build, true public Oracle UI export and minimal actual app-root validation; not cloud credentials.",
+    "requiredOwnerInputs": [
+      "exact regional Oracle19c release update",
+      "nonreserved owner SID",
+      "approved existing same-VPC client security group IDs"
+    ],
+    "sourceReportsFixture": {
+      "files": 129,
+      "unexpectedErrors": 0,
+      "actualEnvironmentRoots": [
+        "apps/aws/dev",
+        "apps/aws/prod"
+      ],
+      "clientProtocol": "TCPS",
+      "clientPort": 2484,
+      "normalUi": false
+    }
+  }
+}

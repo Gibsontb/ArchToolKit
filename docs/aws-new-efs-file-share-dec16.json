@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_FINITE_NEW_EFS_WITH_CORRECTED_SHARED_BACKUP",
+  "build": "1256modules/16assets corrected backup-binding batch",
+  "scope": "Explicit EFS choice only in the existing NEW AWS File Share profile Service dropdown; legacy file-service options and guided outputs preserved. New commercial source-free one-app NFS application service, selected dev/prod. No Gov/ONTAP/SMB/source migration/guest or live acceptance.",
+  "finalActual": {
+    "ui": ".work/tmp/aws-efs-backup-report-ui-UaylSR/report.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-efs-backup-report-ui-UaylSR\\efs-project.zip",
+    "sha256": "cb47e10f35eb482aecc3188f8aa194f3c5c569fb1575b299dc67b601a53852be",
+    "initialPublicServiceJourney": ".work/tmp/aws-file-share-efs-ui-7FJpgI/report.json",
+    "initialGenuineFileShareInput": ".work/tmp/aws-default-file-share-audit-rSxKdv/actual-public-saved-plan.json",
+    "reportOnlyCorrection": true,
+    "wizardOrOwnerFieldsReplayed": false,
+    "sourceExact": ".work/tmp/efs-backup-final-proof-Gw0FO7/current-source-exact.json",
+    "allCurrentFiles": 130,
+    "artifact": ".work/tmp/efs-backup-final-proof-Gw0FO7/independent-artifact.json",
+    "backupFilesystemToSelectionToPlanJoin": ".work/tmp/efs-backup-final-proof-Gw0FO7/backup-selection-plan-join.json"
+  },
+  "finiteContract": {
+    "regionalEncrypted": true,
+    "performance": "GeneralPurpose",
+    "throughput": "Elastic",
+    "reservedCapacityGiB": false,
+    "mountTargets": "One per actual selected private app AZ, at least2distinctAZs, exactFoundationVPC/DNS/region",
+    "dedicatedNfsIngress": "Required whole private RFC1918 clientCIDRs/TCP2049 only",
+    "requiredNoDefaultOwnerInputs": 6,
+    "ownerInputs": [
+      "privateclientCIDRset",
+      "existing same-account approvedIAMroleARNset",
+      "non-root accesspointdirectory",
+      "nonzero applicationUID",
+      "nonzero applicationGID",
+      "directory mode0700/0750"
+    ],
+    "uidGidRange": "Explicit integral1..2147483647; no guessed1000 default;0held",
+    "accessPoint": "Enforced owner-supplied POSIX identity; creationinfo doesnot overwriteexistingdirectorypermissions",
+    "policy": "Explicit declaredroleallow with supportedTLS/exactAP/mounttargetconditions and rootdeny; no aws:PrincipalArn/NotPrincipal/role-exclusivity claim",
+    "backup": "Filesystem-onlysilvertag viaexistingmanagedpolicy; actualFoundationConditionsANDselectionreferencessingle-rulesilverplan. ExplicitownerGold/Bronze locallytested; unsupportednoneheld; actualjobs/restore/RPO/RTOunverified.",
+    "requestedRecovery": "Retained separately in actualscope; configuration/retention is not verified recovery",
+    "adSmbOrReservedCapacityEditorFields": false,
+    "sourceGuestImageOrDataJobs": false,
+    "cmdb": "Managed review-only mapping, header-only actionableCI/relationship/retirementrows and updaterwithheld"
+  },
+  "localVerification": {
+    "actualTwoAppAws674": ".work/tmp/efs-final-proof-dEPiok/provider-validation/report.json",
+    "preciseProviderReuse": ".work/tmp/efs-backup-final-proof-Gw0FO7/provider-reuse-tag-delta.json",
+    "reuseBasis": "All24TFpaths matchprioractual7FJpgI; only2filesystemtagliterals tier2→silver. AllotherHCL/resources/providers/inputs/guards byte-identical. No providerreplay.",
+    "foundationBackend10FilesExactAccepted": ".work/tmp/efs-final-proof-dEPiok/foundation-backend-reuse.json",
+    "guidedBefore": ".work/tmp/new-efs-guided-pre-extraction-dec16.json",
+    "guidedAll5CasesAllFilesExact": ".work/tmp/new-efs-guided-extraction-reuse-dec16.json",
+    "nativeOwnerInput24Cases": ".work/tmp/efs-owner-input-native/report.json",
+    "focusedTests": [
+      "src/cloud/aws-efs-service.test.ts",
+      "src/cloud/aws-new-efs-profile.test.ts",
+      "src/multicloud/plan/aws-new-efs.test.ts",
+      "src/ui/application-migration/pattern-editor-profiles.test.ts"
+    ],
+    "wholeDiagnosticDelta": ".work/tmp/aws-backup-tier-isolation-typecheck-delta-dec16.json",
+    "globalTypecheckPassed": false,
+    "retained12ActualCoreCases": ".work/tmp/aws-core-project-integration-6ARn4I/report.json",
+    "sharedBackupSourceBatch14": ".work/tmp/aws-backup-shared-batch-ZEKLnc/report.json"
+  },
+  "corrections": {
+    "defaultFsxVisibility": "Initial enivc8 caughtundeclaredService hiddenfields; exact3showWhenconditions nowincludeblank. Actual7FJpgI defaultprotocol/capacity/shares visible and explicitEFS hidden; no defaultmaterialization.",
+    "backupBinding": "Initial7FJpgI tier2tagmatchednoselection despitepresence/source/providerchecks. Supersededforbackup; dedicatedmanagedpolicy/owneroverridebinding+actualselectionguard nowgold/silver/bronze, no phantomcompute.",
+    "supersededBackupReceipt": ".work/tmp/efs-final-proof-dEPiok/backup-binding-limitation.json",
+    "cmdb": "docs/aws-managed-cmdb-classification-dec16.json",
+    "initialRootReviewForNonBackupChecks": ".work/tmp/aws-file-share-efs-ui-7FJpgI/root-independent-review.json"
+  },
+  "limits": [
+    "No AWS API/plan/apply, clientmount/write, roleauthentication, ServiceNow update, backupjob or restore performed",
+    "Actualregional EFS/AWSBackupavailability, KMS/IAM/serviceopt-in, role/route/clientpackage/credential prerequisites remain ownerverification",
+    "No proof of exclusive roleaccess under effectiveIAM identity/resourcepolicies",
+    "No elastic storageusage/throughput/cost/savings/readiness/HA/RPO/RTOacceptance",
+    "No invented AD,SMB,UID/GID,clientidentity,namespaceorappdata",
+    "No registry/count/outergate changes or recorder execution"
+  ],
+  "sharedBackupDependency": {
+    "blocking": false,
+    "correctedEvidence": "docs/aws-shared-backup-tier-isolation-dec16.json",
+    "historicalUaylJoin": "Identityjoinonly;supersededforpolicyisolation/filters",
+    "actualFinal": "H0CQF8 hasownsilverone-ruleplan andConditionsANDfilter; jobs/recoveryremainunverified."
+  },
+  "finalSharedBackupArtifact": {
+    "report": ".work/tmp/aws-efs-backup-isolation-ui-H0CQF8/report.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-efs-backup-isolation-ui-H0CQF8\\efs-project.zip",
+    "sha256": "dca2096c33580d1fabe058c9475dc8ac4f703259cd0cc597dc552343c975a61c",
+    "currentSource": ".work/tmp/efs-backup-isolation-final-4Nkkfs/current-source-exact.json",
+    "allFilesExact": 131,
+    "artifact": ".work/tmp/efs-backup-isolation-final-4Nkkfs/independent-artifact.json",
+    "actualFoundationProvider": ".work/tmp/efs-backup-isolation-final-4Nkkfs/provider-foundation-validation/report.json",
+    "appBackendReuse": ".work/tmp/efs-backup-isolation-final-4Nkkfs/shared-backup-tf-delta-reuse.json",
+    "newWizardOrOwnerFieldsReplayed": false,
+    "appBackendProviderRepeated": false,
+    "rootIndependentActualReview": ".work/tmp/aws-efs-backup-isolation-ui-H0CQF8/root-shared-backup-review.json"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "status": "THREE_CURRENT_METADATA_SDK_FORMS_UI_AND_SETTINGS_PASS",
+  "build": {
+    "modules": 1233,
+    "assets": 16
+  },
+  "proof": ".work/tmp/new-sdk-settings-browser-bzbC65/report.json",
+  "results": [
+    {
+      "id": "existing-seller-product-customer-0",
+      "service": "aws-marketplace-entitlement-service",
+      "blueprint": "aws_service_marketplace_entitlement_read",
+      "zip": "existing-seller-product-customer-0.zip",
+      "sourceFiles": [
+        "ENTITLEMENT-CONTEXT.json",
+        "READ-ENTITLEMENTS.py",
+        "SERVICE-SETUP.md",
+        "requirements.txt",
+        "IMPLEMENTATION.md"
+      ],
+      "account": "123456789012",
+      "region": "us-east-1",
+      "sdkOnly": true,
+      "invalidField": "sellerRegistered",
+      "settingsFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\new-sdk-settings-browser-bzbC65\\existing-seller-product-customer-0-settings.json",
+      "settingsReopen": [
+        {
+          "field": "aws_region",
+          "expected": "us-east-1",
+          "saved": "us-east-1",
+          "reopened": "us-east-1",
+          "preserved": true
+        },
+        {
+          "field": "account",
+          "expected": "123456789012",
+          "saved": "123456789012",
+          "reopened": "123456789012",
+          "preserved": true
+        },
+        {
+          "field": "customerAccount",
+          "expected": "210987654321",
+          "saved": "210987654321",
+          "reopened": "210987654321",
+          "preserved": true
+        },
+        {
+          "field": "productCode",
+          "expected": "SYNTHETIC-product-code",
+          "saved": "SYNTHETIC-product-code",
+          "reopened": "SYNTHETIC-product-code",
+          "preserved": true
+        },
+        {
+          "field": "sellerRegistered",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        },
+        {
+          "field": "sellerRegistrationReference",
+          "expected": "SYNTHETIC existing seller registration",
+          "saved": "SYNTHETIC existing seller registration",
+          "reopened": "SYNTHETIC existing seller registration",
+          "preserved": true
+        },
+        {
+          "field": "productOwnershipReference",
+          "expected": "SYNTHETIC product and customer query decision",
+          "saved": "SYNTHETIC product and customer query decision",
+          "reopened": "SYNTHETIC product and customer query decision",
+          "preserved": true
+        },
+        {
+          "field": "fipsRequired",
+          "expected": "false",
+          "saved": "false",
+          "reopened": "false",
+          "preserved": true
+        },
+        {
+          "field": "authorization_record",
+          "expected": "{\"v\":1,\"service\":\"marketplace-entitlement\",\"account\":\"123456789012\",\"region\":\"us-east-1\",\"boundary\":\"synthetic-local-metadata\",\"classification\":\"UNCLASSIFIED\",\"authorityRef\":\"TEST-ONLY authority decision\",\"dataOwner\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY owner decision\"},\"transfer\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY transfer decision\",\"sourceBoundary\":\"synthetic-source\",\"destinationBoundary\":\"synthetic-local-metadata\"},\"retention\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY records decision\",\"schedule\":\"synthetic test retention\",\"disposal\":\"synthetic test disposal\"},\"clientCrypto\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY crypto applicability\",\"reason\":\"Synthetic required-path coverage\",\"module\":\"SYNTHETIC-MODULE\",\"version\":\"SYNTHETIC-VERSION\",\"mode\":\"SYNTHETIC-MODE\",\"validationRef\":\"TEST-ONLY validation reference\"},\"approvedProduct\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY product applicability\",\"reason\":\"Synthetic required-path coverage\",\"approvalRef\":\"TEST-ONLY product approval\"},\"architecture\":{\"applicability\":\"NOT_APPLICABLE\",\"authorityRef\":\"TEST-ONLY architecture applicability\",\"reason\":\"Synthetic nonapplicable-path coverage\"}}",
+          "saved": "{\"v\":1,\"service\":\"marketplace-entitlement\",\"account\":\"123456789012\",\"region\":\"us-east-1\",\"boundary\":\"synthetic-local-metadata\",\"classification\":\"UNCLASSIFIED\",\"authorityRef\":\"TEST-ONLY authority decision\",\"dataOwner\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY owner decision\"},\"transfer\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY transfer decision\",\"sourceBoundary\":\"synthetic-source\",\"destinationBoundary\":\"synthetic-local-metadata\"},\"retention\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY records decision\",\"schedule\":\"synthetic test retention\",\"disposal\":\"synthetic test disposal\"},\"clientCrypto\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY crypto applicability\",\"reason\":\"Synthetic required-path coverage\",\"module\":\"SYNTHETIC-MODULE\",\"version\":\"SYNTHETIC-VERSION\",\"mode\":\"SYNTHETIC-MODE\",\"validationRef\":\"TEST-ONLY validation reference\"},\"approvedProduct\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY product applicability\",\"reason\":\"Synthetic required-path coverage\",\"approvalRef\":\"TEST-ONLY product approval\"},\"architecture\":{\"applicability\":\"NOT_APPLICABLE\",\"authorityRef\":\"TEST-ONLY architecture applicability\",\"reason\":\"Synthetic nonapplicable-path coverage\"}}",
+          "reopened": "{\"v\":1,\"service\":\"marketplace-entitlement\",\"account\":\"123456789012\",\"region\":\"us-east-1\",\"boundary\":\"synthetic-local-metadata\",\"classification\":\"UNCLASSIFIED\",\"authorityRef\":\"TEST-ONLY authority decision\",\"dataOwner\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY owner decision\"},\"transfer\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY transfer decision\",\"sourceBoundary\":\"synthetic-source\",\"destinationBoundary\":\"synthetic-local-metadata\"},\"retention\":{\"decision\":\"APPROVED\",\"reference\":\"TEST-ONLY records decision\",\"schedule\":\"synthetic test retention\",\"disposal\":\"synthetic test disposal\"},\"clientCrypto\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY crypto applicability\",\"reason\":\"Synthetic required-path coverage\",\"module\":\"SYNTHETIC-MODULE\",\"version\":\"SYNTHETIC-VERSION\",\"mode\":\"SYNTHETIC-MODE\",\"validationRef\":\"TEST-ONLY validation reference\"},\"approvedProduct\":{\"applicability\":\"REQUIRED\",\"authorityRef\":\"TEST-ONLY product applicability\",\"reason\":\"Synthetic required-path coverage\",\"approvalRef\":\"TEST-ONLY product approval\"},\"architecture\":{\"applicability\":\"NOT_APPLICABLE\",\"authorityRef\":\"TEST-ONLY architecture applicability\",\"reason\":\"Synthetic nonapplicable-path coverage\"}}",
+          "preserved": true
+        }
+      ],
+      "project": {
+        "zip": "existing-seller-product-customer-0-project.zip",
+        "folder": "001-aws/"
+      }
+    },
+    {
+      "id": "existing-migrationhub-home-1",
+      "service": "aws-migration-hub-config",
+      "blueprint": "aws_service_migrationhub_home_read",
+      "zip": "existing-migrationhub-home-1.zip",
+      "sourceFiles": [
+        "HOME-REGION-CONFIG.json",
+        "GET-HOME-REGION-REQUEST.json",
+        "READ-HOME-REGION.py",
+        "SERVICE-SETUP.md",
+        "requirements.txt",
+        "IMPLEMENTATION.md"
+      ],
+      "account": "123456789012",
+      "region": "us-east-1",
+      "sdkOnly": true,
+      "invalidField": "service_existing_customer",
+      "settingsFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\new-sdk-settings-browser-bzbC65\\existing-migrationhub-home-1-settings.json",
+      "settingsReopen": [
+        {
+          "field": "service_existing_customer",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        },
+        {
+          "field": "aws_region",
+          "expected": "us-east-1",
+          "saved": "us-east-1",
+          "reopened": "us-east-1",
+          "preserved": true
+        },
+        {
+          "field": "account",
+          "expected": "123456789012",
+          "saved": "123456789012",
+          "reopened": "123456789012",
+          "preserved": true
+        },
+        {
+          "field": "reviewed",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        }
+      ],
+      "project": null
+    },
+    {
+      "id": "user-subscriptions-current-fips-guard-2",
+      "service": "aws-license-manager-user-subscriptions",
+      "blueprint": "aws_service_user_subscriptions_read",
+      "zip": "user-subscriptions-current-fips-guard-2.zip",
+      "sourceFiles": [
+        "USER-SUBSCRIPTIONS-CONFIG.json",
+        "LIST-INSTANCES-REQUEST.json",
+        "READ-USER-SUBSCRIPTIONS.py",
+        "SERVICE-SETUP.md",
+        "requirements.txt",
+        "IMPLEMENTATION.md"
+      ],
+      "account": "123456789012",
+      "region": "us-east-1",
+      "sdkOnly": true,
+      "invalidField": "approved",
+      "settingsFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\new-sdk-settings-browser-bzbC65\\user-subscriptions-current-fips-guard-2-settings.json",
+      "settingsReopen": [
+        {
+          "field": "aws_region",
+          "expected": "us-east-1",
+          "saved": "us-east-1",
+          "reopened": "us-east-1",
+          "preserved": true
+        },
+        {
+          "field": "account",
+          "expected": "123456789012",
+          "saved": "123456789012",
+          "reopened": "123456789012",
+          "preserved": true
+        },
+        {
+          "field": "instance",
+          "expected": "i-0123456789abcdef0",
+          "saved": "i-0123456789abcdef0",
+          "reopened": "i-0123456789abcdef0",
+          "preserved": true
+        },
+        {
+          "field": "directory",
+          "expected": "d-0123456789",
+          "saved": "d-0123456789",
+          "reopened": "d-0123456789",
+          "preserved": true
+        },
+        {
+          "field": "approved",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        }
+      ],
+      "project": null
+    }
+  ],
+  "byteLinks": [
+    {
+      "zip": "existing-migrationhub-home-1.zip",
+      "sourceBaseline": ".work/tmp/migrationhub-home-source-baseline-dec16.json",
+      "allBaselineFilesExact": true
+    },
+    {
+      "zip": "user-subscriptions-current-fips-guard-2.zip",
+      "sourceBaseline": ".work/tmp/user-subscriptions-source-baseline-dec16.json",
+      "allBaselineFilesExact": true
+    }
+  ],
+  "pageErrors": [],
+  "normalHomepageEntry": true,
+  "allExplicitFieldsSaveReopenPreserved": true,
+  "generatedProgramsExecuted": false,
+  "awsCalls": 0,
+  "limitations": [
+    "Synthetic owner bindings/references and declarations only; not authorization, eligibility, registration or licensing validation.",
+    "No SDK/runtime execution; source/model proof owned separately by service implementers.",
+    "Marketplace standard UNCLASSIFIED endpoint only; MigrationHub existing customer and before-retirement conditions remain prerequisites."
+  ]
+}

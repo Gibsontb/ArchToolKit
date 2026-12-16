@@ -27,7 +27,7 @@ import { CLOSE_MARGIN, decidePlan, ENGINE_VERSION,                              
 import { PLATFORM_LABELS, PLATFORM_VALUES } from '../options.js';
 import { PATTERN_CATALOG, PATTERN_RULES, defaultTierPattern, rankTierPatterns,                        } from '../patterns/index.js';
                                                                                                                                                                                  
-import { appDatabases, appPlanOf, appWorkloads, defaultAppPlan, ensureVariant, findApp, regionsOf, templateFor, withAppPlan } from './components.js';
+import { appDatabases, appPlanOf, appWorkloads, defaultAppPlan, ensureVariant, findApp, regionsOf, templateFor, withAppPlan,regenerateSynthetic } from './components.js';
 import { switchPlatform } from './translate.js';
 
 /** How many summed rule hits a platform's reasons show. */
@@ -241,16 +241,21 @@ export function setTierPattern(plan      , appId        , componentId        , t
   if (!ap) return plan;
   const targets = platform ? [platform] : PLATFORM_VALUES.filter((p) => ap.variants[p]);
   const variants = { ...ap.variants };
+  let changed=false;
   for (const p of targets) {
     const list = variants[p];
     if (!list) continue;
     variants[p] = list.map((c) => {
       if (c.id !== componentId || c.kind !== 'pattern') return c;
+      if(c.tierPattern===tierPattern)return c;
+      changed=true;
       const { tierPattern: _t, ...rest } = c;
       return tierPattern ? { ...rest, tierPattern } : rest;
     });
   }
-  return withAppPlan(plan, { ...ap, variants });
+  if(!changed)return plan;
+  const next=withAppPlan(plan, { ...ap, variants });
+  return ap.origin==='new'?regenerateSynthetic(next,appId,ap.platform??platform).plan:next;
 }
 
 /**

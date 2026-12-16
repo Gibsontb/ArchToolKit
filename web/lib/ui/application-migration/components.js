@@ -22,7 +22,9 @@ import { rankComponentPatterns, setTierPattern } from '../../multicloud/plan/app
 import { variantFindings, leaveOut } from '../../multicloud/plan/apps/translate.js';
 import { COMPONENT_KIND_OPTIONS, COMPONENT_STATUS_OPTIONS, COMPONENT_TIER_OPTIONS, TIER_PATTERN_OPTIONS, labelOf } from '../../multicloud/plan/options.js';
 import { TIER_PATTERNS, isNone, tierTarget } from '../../multicloud/plan/patterns/index.js';
-                                                                                                                            
+                                                                                                                                              
+import { renderBlueprintForm } from '../blueprint-form.js';
+import { credentialSetting, patternEditorBlueprint, patternEditorValues, patternSettingIsEditable, savePatternSettings } from './pattern-editor-model.js';
 import { findingsList } from '../components.js';
 import {
   PLATFORM_NAME, addPatternComponent, addResourceComponent, componentFindings, componentsOn, rankForTier, referencesTo, removeComponent,
@@ -82,7 +84,7 @@ export function renderComponents(view         )              {
 
   const rows = list.map((c) => {
     const status = c.status ?? 'ok';
-    const bp = c.kind === 'resource' ? terraformBlueprint(c) : undefined;
+    const bp = c.kind === 'resource' ? terraformBlueprint(c) : c.kind==='pattern'?patternEditorBlueprint(view.current(),app.id,p,c):undefined;
     const errs = c.kind === 'resource' && LOADED.has(c.type) ? componentFindings(c, bp).filter((f) => f.severity === 'error').length : 0;
     let patternCell             ;
     if (c.kind === 'pattern') {
@@ -97,7 +99,7 @@ export function renderComponents(view         )              {
       patternCell = el('code', { text: c.kind === 'resource' ? c.type : c.blueprintId });
     }
     const actions = el('div', { class: 'btn-row', style: { flexWrap: 'wrap' } },
-      c.kind === 'resource' ? button('Edit', () => { state.editing = c.id; view.redraw(); }, { small: true, control: 'component-edit' }) : null,
+      c.kind === 'resource' || c.kind === 'pattern' ? button(c.kind==='pattern'&&(!bp||bp.inputs.length===0)?'Review contract':'Edit', () => { state.editing = c.id; view.redraw(); }, { small: true, control: 'component-edit' }) : null,
       c.kind === 'config' ? button('Edit', () => view.go('configuration'), { small: true }) : null,
       status === 'unresolved' ? button(`Leave out on ${PLATFORM_NAME[p]}`, () => edit((pl) => {
         const ap = pl.appPlans?.find((x) => x.app === app.id);
@@ -160,13 +162,30 @@ export function renderComponents(view         )              {
   }
   const editing = state.editing ? list.find((c) => c.id === state.editing) : undefined;
   if (editing && editing.kind === 'resource') append(root, resourceEditor(view, editing, list, () => { delete state.editing; view.redraw(); }));
+  if (editing && editing.kind === 'pattern') append(root, patternEditor(view, editing, () => { delete state.editing; view.redraw(); }));
   return root;
 }
 
 function summaryOf(c              )         {
-  if (c.kind === 'pattern') return Object.entries(c.settings).map(([k, v]) => `${k}=${v}`).join(', ');
+  if (c.kind === 'pattern') return Object.entries(c.settings).map(([k, v]) => `${k}=${credentialSetting(k)?'(protected setting)':v}`).join(', ');
   const set = Object.entries(c.values).filter(([, v]) => v !== '');
   return set.slice(0, 3).map(([k, v]) => `${k.replace(/^r\./, '')}=${v.length > 24 ? `${v.slice(0, 24)}…` : v}`).join(', ') + (set.length > 3 ? ` (+${set.length - 3})` : '');
+}
+
+function patternEditor(view        ,c                 ,close         )            {
+ const bp=patternEditorBlueprint(view.current(),view.app.id,view.platform,c),changes=new Map                         ();
+ const card=el('section',{class:'card',attrs:{'data-control':'pattern-form','data-component-id':c.id}},el('h2',{text:`${c.name}: service settings`}));
+ if(!bp){append(card,note('This tier is carried by the Servers or Databases grid, or has no service blueprint on this platform. Use those existing controls; no alternate resource or defaults are substituted.'),buttonRow(button('Close',close)));return card;}
+ append(card,note(bp.description));
+ if(bp.inputs.length===0)append(card,note('This deployment profile has no editable service settings. Review its fixed contract here; opening or saving this view does not add settings or change deployment ownership.'));
+ const fields=el('div',{attrs:{'data-control':'pattern-fields'}}),status=el('p',{class:'small',attrs:{role:'status','data-control':'pattern-editor-status'}});
+ const values=()=>patternEditorValues(c,bp,view.platform,changes);
+ const draw=()=>{fields.replaceChildren(...renderBlueprintForm(bp,{values,set:(id,value)=>{changes.set(id,value===''?undefined:value);status.textContent='Unsaved service settings.';if(id==='engine')queueMicrotask(draw);},rerender:draw}));};draw();
+ const hidden=Object.keys(c.settings).filter(k=>!bp.inputs.some(i=>i.id===k));
+ append(card,note('Only edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.'),hidden.length?note(`Retained settings outside this form: ${hidden.join(', ')}.`):null,fields,status,
+  buttonRow(bp.inputs.length||hidden.some(patternSettingIsEditable)?button('Save service settings',()=>{try{const current=view.current(),next=savePatternSettings(current,view.app.id,view.platform,c.id,bp.id,changes);if(next!==current)view.edit(()=>next,{immediate:true,redraw:true});close();}catch(error){status.textContent=error instanceof Error?error.message:'Service settings could not be saved.';}},{primary:true,control:'pattern-save'}):null,button(bp.inputs.length?'Cancel':'Done',close,{control:'pattern-cancel'})),
+  el('details',{},el('summary',{text:'Reset declared service fields'}),...bp.inputs.filter(i=>Object.hasOwn(c.settings,i.id)).map(input=>button(`Use generated default: ${input.label}`,()=>{changes.set(input.id,undefined);status.textContent='Unsaved reset; Save service settings to apply.';draw();},{small:true,control:'pattern-reset'})),...hidden.filter(patternSettingIsEditable).map(id=>button(`Remove retained declaration: ${id}`,()=>{changes.set(id,undefined);status.textContent='Unsaved removal; Save service settings to apply.';},{small:true,control:'pattern-remove-setting'}))));
+ return card;
 }
 
 function patternsPanel(view         )              {

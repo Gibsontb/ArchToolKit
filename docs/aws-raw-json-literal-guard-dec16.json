@@ -1,0 +1,41 @@
+{
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "date": "2026-12-16",
+  "problem": "Raw AWS string attributes previously preserved duplicate-key JSON literals unchanged and emitted no finding. No local JSON.parse collapse occurred; ambiguous policy interpretation was deferred downstream.",
+  "implementation": {
+    "files": [
+      "src/terraform/aws-json-literals.ts",
+      "src/terraform/schema-blueprints.ts"
+    ],
+    "scope": "AWS schema string attributes only; proven duplicate JSON object keys withheld. Malformed JSON-looking policy literals withheld with generic diagnostics. No reserialization of accepted literals.",
+    "preserved": [
+      "var/local/data references",
+      "jsonencode expressions",
+      "raw HCL object expressions",
+      "non-string schema fields",
+      "non-AWS authoring"
+    ]
+  },
+  "verification": {
+    "tests": "src/terraform/aws-json-literals.test.ts",
+    "focusedTestsPassed": 2,
+    "scopedTypecheck": ".work/tmp/aws-raw-json-scoped-typecheck-dec16.log",
+    "actualUi": ".work/tmp/aws-raw-json-policy-ui-yh0o6y/report.json",
+    "status": "PASS",
+    "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-raw-json-policy-ui-yh0o6y\\valid-policy.zip",
+    "sha256": "653c7381b764c8e971d9c8287d3005ca1fc98a5fd5d0e038518191a74dc5d4c1",
+    "duplicateHeld": true,
+    "inputRetained": true,
+    "rejectedDocumentNotEchoed": true,
+    "validLiteralSerializationUnchanged": true,
+    "pageErrors": [],
+    "externalRequests": [],
+    "awsCalls": 0,
+    "scope": "One actual raw IAM permissions-policy public form; no IAM deployment or semantic permission approval."
+  },
+  "limits": [
+    "No IAM deployment, live AWS call, policy authorization approval or downstream Terraform evaluation performed.",
+    "Expression bodies remain owner-authored Terraform expressions; this guard validates literal JSON input rather than evaluating expressions.",
+    "No service registry or catalog completion changes."
+  ]
+}

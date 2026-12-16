@@ -1377,6 +1377,7 @@ export const MOVE_PATH_OPTIONS = table(
 );
 
 export const DB_MOVE_PATH_VALUES = all            ()([
+  'deploy',
   'with-vm', 'oracle-zdm-physical', 'oracle-zdm-logical', 'oracle-dataguard', 'oracle-rman', 'oracle-datapump',
   'oci-dms', 'aws-dms', 'azure-dms', 'azure-pg-migration', 'gcp-dms',
   'sql-ag-seeding', 'sql-log-shipping', 'sql-backup-url', 'sql-mi-link', 'sql-mi-lrs', 'sql-rds-native',
@@ -1387,6 +1388,7 @@ export const DB_MOVE_PATH_VALUES = all            ()([
 export const DB_MOVE_PATH_OPTIONS = table(
   DB_MOVE_PATH_VALUES,
   {
+    deploy: 'Deploy (new database service)',
     'with-vm': 'Moves inside its server',
     'oracle-zdm-physical': 'Oracle Zero Downtime Migration (physical)',
     'oracle-zdm-logical': 'Oracle Zero Downtime Migration (logical)',

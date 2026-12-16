@@ -171,7 +171,7 @@ function azureVdi(values: BlueprintValues, findings: Finding[]): HclBlock[] {
   return blocks;
 }
 
-function awsVdi(values: BlueprintValues, findings: Finding[]): HclBlock[] {
+export function awsVdi(values: BlueprintValues, findings: Finding[]): HclBlock[] {
   const app = appOf(values);
   const lz = lzRef(values);
   const pfx = namePrefix(values, app);

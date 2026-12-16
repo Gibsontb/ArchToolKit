@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_RETAINED_DEFAULT_WORKFLOW_ASSESSMENT",
+  "build": 1285,
+  "source": "src/multicloud/plan/patterns/greenfield.ts GREENFIELD_PATTERNS",
+  "sourceGuards": [
+    "src/multicloud/plan/new-default-template-policy.ts",
+    "src/multicloud/plan/new-managed-rds-policy.ts",
+    "src/multicloud/plan/new-service-infrastructure.ts"
+  ],
+  "templateCount": 11,
+  "finiteCreationPaths": 9,
+  "explicitlyHeldDefaults": 1,
+  "zeroTargetDrafts": 1,
+  "templates": [
+    {
+      "template": "web-app",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "ElasticBeanstalk owner-existingS3 artifact +PG16+Valkey, HTTPS/IAM/privatebootstrap; ownerartifact/TLS/runtimeinputs, not deployedapplication.",
+      "evidence": "docs/aws-default-webapp-service-dec16.json"
+    },
+    {
+      "template": "api",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "PairedLambda+REGIONALREST+RDS, requiredownerZIP/route/AWSIAM/caller/logrole. No sample/auth inference; regional logging prerequisite read-only check.",
+      "evidence": "docs/aws-default-api-service-dec16.json"
+    },
+    {
+      "template": "microservices",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "ExistingEKS+RDS+RabbitMQ, Foundationprivatebootstrap and actualtargets; ownerimages/manifests/identity/queues/application remain.",
+      "evidence": "docs/aws-new-managed-container-composition-dec16.json"
+    },
+    {
+      "template": "batch-pipeline",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "PrivateFargateBatch +Standard.submitJob.sync +S3+RDS; ownerimage/command/roles/timeouts, no job/data/schedule successclaim.",
+      "evidence": "docs/aws-new-batch-pipeline-dec16.json"
+    },
+    {
+      "template": "database",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "DefaultPG16 privateTLS/encrypted/managedsecret and actualenvroots; selected qualifiedengines/HA and independentRDS AddService have separate finite receipts.",
+      "evidence": "docs/aws-new-postgres-service-dec15.json"
+    },
+    {
+      "template": "file-share",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "DefaultFSxWindows/SMB with requiredownerAD/secret/privateclients, realshare/ACL procedures; serviceavailability/recovery not executed. ExplicitEFS is separate, NFS never infersEFS.",
+      "evidence": "docs/aws-default-file-share-service-dec16.json"
+    },
+    {
+      "template": "vdi",
+      "status": "DEFAULT_EXPLICITLY_HELD",
+      "meaning": "DefaultnonpersistentPools closed to newcustomers; actualaccounteligibility/POOLSdirectory/SAML unqualified. No automaticPersonal substitution. ExplicitPersonal separatelylocallyverified.",
+      "evidence": "docs/aws-new-vdi-personal-dec16.json"
+    },
+    {
+      "template": "messaging",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "DefaultprivateRabbitMQ/env with protectedadmin and dedicatedownerclient/admin rules; queue/users/TLS/client/recovery remainownersteps. ExplicitActiveMQ/Kafka have finite separateproofs.",
+      "evidence": "docs/aws-default-messaging-dec16.json"
+    },
+    {
+      "template": "static-site",
+      "status": "FINITE_CREATION_CODE",
+      "meaning": "PrivateS3/OAC+CloudFront default hostname, ownerpublic-content manifest/publish procedures; no sample/domain invention or contentpublish claim.",
+      "evidence": "docs/aws-new-static-site-dec16.json"
+    },
+    {
+      "template": "event-driven",
+      "status": "FINITE_INFRASTRUCTURE_AND_EXPLICIT_STAGED_BINDING",
+      "meaning": "DefaultLambda+RabbitMQ+S3 infrastructure; actual workingprocessing not inferred. Explicitstagedbinding adds disabledmapping/setup/runtime prerequisites with separate evidence.",
+      "evidence": "docs/aws-event-rabbit-lambda-binding-dec16.json"
+    },
+    {
+      "template": "blank",
+      "status": "ZERO_TARGET_REVIEW_DRAFT",
+      "meaning": "Emptytemplate intentionally has no service/component targets. Prior genuinenormalUI exportedreview-only with no executionitems/pending; not a completed service.",
+      "evidence": "docs/aws-remaining-new-defaults-audit-dec16.json"
+    }
+  ],
+  "vdiPrimaryChecked": "2026-12-16",
+  "vdiPrimary": "https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html",
+  "vdiDates": {
+    "noNewCustomersFrom": "2026-07-31",
+    "endOfSupport": "2027-12-31",
+    "eligibleExistingResourcesBefore": "2026-06-30"
+  },
+  "interpretation": "All11currentchoices are accounted for by finite retained localcode/procedure paths or truthfulholds/draft behavior. This is not11newUIreplays, liveapplication readiness, allregions/allvariants or AWSwhole-platform completion.",
+  "normalCore": "Inventory/wizard/Plan/report/code/TCO finitejourneys, explicitRI/SP fullTCO and boundedAddService RDS+EFS/multipleRDS are separatelyevidenced. Missingownerinputs, invalidcontexts, unsupportedbranches and lifecycle cases remainheld.",
+  "remainingAwsSoftware": [
+    "Arbitrarymixed AddService compositions outside acceptedprofile sets",
+    "Spot/otherpurchase-paymentmodels and widerSPaccountallocation",
+    "Secondarycatalog/unwired/native/provider variants and otherOS/regions/governance scopes"
+  ],
+  "operationalAcceptance": "Ownerpayloads, identities/licensing/permissions, actualtarget/service/client/application deployment and recovery acceptance remainunverified; noAWSoperations performed.",
+  "recommendedNextMain": "Proceed next platform in shared dropdown order with Azure normalmainworkflow audit; keep named AWSsecondary/composition/variant backlog open. Do not mark AWS/project complete.",
+  "noNewMatrixReplay": true,
+  "productionEdits": false
+}

@@ -1,0 +1,65 @@
+{
+  "status": "READ_ONLY_PURCHASE_MODEL_GAP_AND_FINITE_PROPOSAL",
+  "date": "2026-12-16",
+  "ratesFetched": false,
+  "codeChanged": false,
+  "currentImplemented": [
+    {
+      "path": "src/ui/estate-tco-panel.ts:106-110,295-345",
+      "behavior": "Existing flat Pricing term selector supports On-demand or Reserved or committed; manual compute discount percent and one upfront commitment amount affect aggregate scenario. This is generic owner-entered what-if arithmetic, not a strict RI/SavingsPlan/Spot quote/coverage model."
+    },
+    {
+      "path": "src/ui/estate-tco-panel.ts:181,208,364-366",
+      "behavior": "Reviewed AWS quote/portfolio/UID assignment import/apply is available only with On-demand; committed selector hides these editors."
+    },
+    {
+      "path": "src/vmware/aws-price-observation.ts:parseAwsEc2RateObservation; src/vmware/aws-compute-rate-input.ts:parseOwnerGovEc2Quote",
+      "behavior": "Strict quote paths support bundled commercial published Linux/WindowsLI OnDemand and explicit owner-supplied Gov OnDemand; neither accepts RI/SP/Spot purchase attributes."
+    },
+    {
+      "path": "src/vmware/aws-compute-portfolio.ts:calculateAwsComputePortfolio",
+      "behavior": "Exact decimal quantity×userbillablehours×hourlyrate totals, keyed explicittargetgroups; scope names are OnDemand. No term/unutilized commitment/upfront coverage allocation."
+    },
+    {
+      "path": "src/vmware/estate-phased-tco.ts",
+      "behavior": "Dated OnDemand wave compute plus referenced manual cashflows/noncompute coverage. Current explicit limits exclude RI/SP economics."
+    }
+  ],
+  "concreteMissingSoftware": [
+    "Typed preserved quote provenance and finite purchase-model terms through UIDassignment/currenttarget/Reports.",
+    "A commitment charge that persists independently of VMusage/wavestops and expires according to actual reviewed term.",
+    "Explicit price/model compatibility, unusedcommitment and excessOnDemand treatment; genericpercentage does not establish these.",
+    "SavingsPlan hourlyUSD allocation/order/eligibility and Spot time-varying quote/interruption assumptions are different models, not aliases for a discount."
+  ],
+  "primarySources": [
+    {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts-reserved-instances-application.html",
+      "supports": "RI charges apply every clock-hour during the term whether running; cannot multiply discountedrate by only VMactivehours."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html",
+      "supports": "NoUpfront fixed hourly charge over the term; payment options differ."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html",
+      "supports": "SavingsPlan commitment applies perhour and unused commitment cannot roll over; separate allocation problem."
+    }
+  ],
+  "smallestNextContract": {
+    "name": "OWNER_SUPPLIED_EC2_STANDARD_REGIONAL_RI_NO_UPFRONT_USD_PLANNING",
+    "scope": "Commercial oneaccount/oneregion, exactLinuxShared/defaultCPU/type, one explicit owner-reviewed fixedcount currenttargetgroup, StandardRegionalNoUpfront only. No sizeflex/crossaccount/organization coverage, Convertible/AZcapacity/Windows/BYOL/Gov/SP/Spot/PartialAllUpfront in first finite contract.",
+    "source": "New explicit schema/kind; originalquoteUTF8/hash, issuer/reference/id/quotedAt/validity/reviewer, exactaccount/region/OS/tenancy/type/dimensions, fixedreservationcount, hourly recurringUSD, quoted termstart/endUTC and duration. NofakeAWSsku or API observation.",
+    "arithmetic": "Charge reviewed reservationcount for every wholeclockhour within exact reviewed UTCterm, independent of utilization or wave VMstop. Compute monthlycharge from actual term/month intersections, not blanket730 and not discountpercent. Require explicit source of term endpoints; reject unsupported partialhour boundaries until separately qualified.",
+    "targetBinding": "Reuse existing exact UID/currenttarget/review/freshness paths; target cohort must match exact fixedcount/type/OS/region. Keep commitment cost separately labelled from actual VMusage and avoid assumed sizeflex or utilization savings.",
+    "termEnd": "Require explicit matching OnDemand quote for uncovered horizon/usage, or withhold completeness. Never silently carry RIprice beyondexpiry or stopcharge at cutover.",
+    "ui": "Reuse existing TCO quote and assignment/Reports paths with explicit purchase-model choice; retain genericflatwhat-if mode separately, no duplicatepane. Phased commitment ledger stays independent of wavebilling.",
+    "evidence": "One smallsynthetic currenttarget fixture, quote/parser/currentcontext negatives, one normalfile/Save/reload/assignment/Reports flow. No liveprice/purchase/accountvalidation, no old matrix/providerrepeat.",
+    "acceptance": "Compare absolute source/destination costs, unusedcommitment and uncoveredperiods; permit negative savings. Not actualinvoice, entitlement, regionalcapacity or recommendation to purchase."
+  },
+  "deferredModels": {
+    "savingsPlans": "Real later implementation of hourlyUSDcommitment/coverage allocation and unusedbalance; do not approximate by percentage.",
+    "spot": "Separate timestamped ownerquote plus availability/interruption/duration assumptions; no guaranteed futureprice or productioncapacity.",
+    "upfrontRi": "Separate datedupfrontcashflow and ongoingcharge with no doublecount, beyond firstNoUpfront contract."
+  },
+  "decisionRequested": "Root review of this bounded model before implementation; no rate acquisition or production edit performed."
+}

@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_NEW_ORACLE19C_WORKFLOW_LOCALLY_VERIFIED",
+  "workflow": "NEW_RDS_ORACLE19C",
+  "build": 1271,
+  "scope": "Commercial standalone source-free Oracle19c non-CDB SE2/license-included, Single-AZ, private encrypted gp3 with managed master secret. Existing visible HA/CDB/BYOL/EE/other-version/Custom choices remain separate held intent.",
+  "actualUi": ".work/tmp/aws-new-oracle-ui-Lx0v3n/report.json",
+  "uiDoc": "docs/aws-new-oracle-ui-dec16.json",
+  "actualProject": ".work/tmp/aws-new-oracle-ui-Lx0v3n/oracle-project.zip",
+  "projectSha256": "cd14c01d769958952fe3c7a12fc92154715e17f79a15743eaea6909e249fbadc",
+  "sourceExact": ".work/tmp/oracle-final-proof-VvtT9f/current-source-exact.json",
+  "sourceFilesExact": 129,
+  "independentArtifact": ".work/tmp/oracle-final-proof-VvtT9f/independent-oracle-artifact.json",
+  "actualAppProvider": ".work/tmp/oracle-final-proof-VvtT9f/provider-validation/report.json",
+  "actualFoundationProvider": ".work/tmp/oracle-final-proof-VvtT9f/provider-foundation-validation/report.json",
+  "backendPreciseReuse": ".work/tmp/oracle-final-proof-VvtT9f/backend-provider-reuse.json",
+  "providerScope": "Actual dev/prod app roots plus unmatched actual Foundation validated once with cached AWS6.74/zero diagnostics, no plan/apply/API. Backend3TFfiles exact and only authored plan UUID default differs in variables.tf from validated Maria backend; no whole-backend exact claim.",
+  "behavior": {
+    "normalOwnedEngineChoice": "Oracle→oracle-se2/oracle-19c/li, retained across unrelated Load and Save/reload.",
+    "canonical19cIsNotRuntimeRu": true,
+    "requiredOwnerInputs": [
+      "exact regional19c release update",
+      "valid nonreserved1–8character SID",
+      "1–5 existing same-VPC approved client security groups"
+    ],
+    "ownerInputDefaults": false,
+    "regionalOfferingChecks": "Generated aws_rds_engine_version and aws_rds_orderable_db_instance check exact engine/RU/class/license/gp3/encryption and regional storage limits during future owner plan; not queried by local tests.",
+    "clientEndpoint": "Actual stack-prefixed TCPS output: address+port2484+SID+server_dn_matchtrue.",
+    "listenerBoundary": "Native1521 remains on RDS; only the dedicated Oracle group is attached to DB and SSL option, with approved client ingress2484 and no1521 ingress. Unrelated Foundation SG port metadata is not a client attachment.",
+    "tls": "Real SSL2484 option, SQLNET.SSL_VERSION1.2, RSA-compatible ECDHE/GCM cipher, rds-ca-rsa2048-g1. Owner trusted wallet/hostname verification and actual regional CA/RU compatibility remain prerequisites.",
+    "credentials": "RDS manages master password with Foundation KMS; only secret ARN exported. No SecretString or application schema/user credentials.",
+    "monitoring": "Generic unbound EC2/CWAgent app monitoring omitted; actual managed-service alarms/notification acceptance remains unresolved.",
+    "cmdb": "Managed targets are review-only mappings; no fake EC2 CIs or actionable source retirement/updater.",
+    "noSourceGuestImagesOrPending": true
+  },
+  "preservation": {
+    "guided": ".work/tmp/oracle-guided-current-reuse-dec16.json",
+    "guidedCases": 5,
+    "guidedFilesExact": 35,
+    "retainedCore": ".work/tmp/aws-core-project-integration-Ubdqan/report.json",
+    "retainedCoreCases": 12,
+    "wholeDiagnosticDelta": ".work/tmp/aws-oracle-monitoring-typecheck-delta-dec16.json",
+    "diagnosticResult": "NO_NEW_DIAGNOSTICS77→77; pre-existing global failures remain, not a clean global typecheck.",
+    "focusedTests": 8,
+    "scopedTypecheck": ".work/tmp/oracle-isolated-typecheck.log"
+  },
+  "notQualified": [
+    "Live regional offering availability or creation",
+    "Oracle licensing entitlements or customer BYOL eligibility",
+    "Client installation/connection, schema/user grants, SQL/data/AD actions",
+    "Backup restore/PITR, application readiness, requested RPO/RTO or HA",
+    "CDB, EE, BYOL, other major versions, GovCloud, mixed composition or existing database conversion",
+    "FIPS/ATO or security accreditation"
+  ],
+  "liveOperations": 0,
+  "normalUiReplay": false,
+  "recordExecuted": false,
+  "oracleTopGuideCorrection": {
+    "status": "ACTUAL_PUBLIC_REPORT_REFRESH_TERRAFORM_EXACT",
+    "evidence": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/report.json",
+    "jsonMetadata": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/json-delta.json",
+    "behavior": "Top execution and Ansible README now reuse the qualified Oracle19c SE2/TCPS/required regional release-update and SID instructions. Previous PostgreSQL fallback prose was incorrect.",
+    "standaloneTerraformFilesExact": 22,
+    "pairTerraformFilesExact": 26,
+    "otherJsonChanges": "savedAt only",
+    "providerReplayed": false,
+    "liveExecution": false
+  }
+}

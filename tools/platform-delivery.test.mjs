@@ -74,3 +74,12 @@ test('recorded integration evidence cannot close a gate with an explicit require
  assert.equal(status.integration.find(item=>item.id==='inventory-to-sizing').state,'open');
  assert.equal(status.counts.locallyVerified,1,'A service disposition remains distinct from its open integration');
 });
+
+test('partial integration references are visible without replacing accepted whole-gate evidence or clearing requirements',()=>{
+ const integrations={...review.integrations};delete integrations['inventory-to-sizing'];
+ const progress={state:'partial-open',evidence:'Existing normal-entry component proof',remainingWork:['Owner-specific destination design remains unresolved'],normalEntry:{proof:'docs/normal-entry-fixture.json',broaderGateClosed:false}};
+ const input={...review,integrations,integrationProgress:{'inventory-to-sizing':progress}},before=JSON.stringify(input),status=deliveryStatus(scope,scope,input),gate=status.integration.find(g=>g.id==='inventory-to-sizing');
+ assert.equal(gate.state,'open');assert.equal(gate.evidence,null);assert.deepEqual(gate.open,['integration-evidence','explicit-remaining-requirements']);
+ assert.equal(gate.partialProgress.evidence,progress.evidence);assert.deepEqual(gate.partialProgress.references,[{key:'normalEntry',proof:'docs/normal-entry-fixture.json',broaderGateClosed:false}]);assert.deepEqual(gate.partialProgress.remainingWork,progress.remainingWork);assert.equal(gate.partialProgress.grantsWholeGateClosure,false);assert.equal(status.softwareComplete,false);assert.equal(JSON.stringify(input),before);
+ const accepted=deliveryStatus(scope,scope,{...input,integrations:review.integrations}).integration.find(g=>g.id==='inventory-to-sizing');assert.equal(accepted.evidence,'integration fixture evidence');assert.equal(accepted.state,'open');assert.deepEqual(accepted.open,['explicit-remaining-requirements']);
+});

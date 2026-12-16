@@ -1,3 +1,4 @@
+import{eventBindingStackFindings}from'../cloud/aws-event-binding-files.ts';
 /**
  * A stack: several blueprints assembled into one Terraform configuration.
  *
@@ -38,6 +39,7 @@ import { tfvarsExampleFor } from './layout.ts';
 import { renderBlock,str,strings,bool } from './hcl.ts';
 import{parseGovTerraformBinding,GOV_BINDING_INPUT}from'./aws-gov-provider-scope.ts';
 import { backendBlock, type BackendKind } from './scaffold.ts';
+import { backendVersionConstraint } from './backend-version.ts';
 
 export { slug } from '../kit/stack.ts';
 export type { StackBuild, StackItem, StackReference } from '../kit/stack.ts';
@@ -322,7 +324,7 @@ export function buildStack(
 ): StackBuild {
   const findings: Finding[] = [];
   const files: Record<string, string> = {};
-  const references: StackReference[] = [];
+  const references: StackReference[] = [];const eventBindingErrors=eventBindingStackFindings(items);if(eventBindingErrors.length)return{files:{},findings:eventBindingErrors,references:[]};
   const govBound=items.some(i=>i.blueprintId.startsWith('gov-mgn-bound:'));
   let govScope:ReturnType<typeof parseGovTerraformBinding>|undefined;
   if(govBound)try{govScope=parseGovTerraformBinding(items[0]?.values[GOV_BINDING_INPUT]);}catch{return{files:{},findings:[error('tf.stack.aws-gov-binding','Missing or malformed GovCloud backend/provider scope.',{})],references:[]};}
@@ -332,6 +334,7 @@ export function buildStack(
   const providerBlocks = new Map<string, { text: string; from: string }>();
   const variables = new Map<string, { text: string; from: string }>();
   const outputs: string[] = [];
+  const landingZoneOutputs: string[] = [];
   const addresses = new Map<string, string>();
   const usedVars = new Set<string>();
   const names = new Set<string>();
@@ -406,6 +409,9 @@ export function buildStack(
       }
       if (block.kind === 'output') {
         const key = block.labels[0] ?? 'output';
+        if (key === 'landing_zone' && /^(aws|azure|google|oci)_mig_landing_zone$/.test(item.blueprintId.replace(/^gov-mgn-bound:/, ''))) {
+          landingZoneOutputs.push(block.text.trim());
+        }
         outputs.push(block.text.trim().replace(/^output\s+"[^"]*"/, `output "${name}_${key}"`));
         continue;
       }
@@ -513,7 +519,7 @@ export function buildStack(
   files['versions.tf'] = `${[
     '# Providers for every item in this stack, merged.',
     'terraform {',
-    `  required_version = "${(options.requiredVersion ?? '>= 1.5.0').replace(/"/g, '')}"`,
+    `  required_version = "${backendVersionConstraint(options.requiredVersion ?? '>= 1.5.0',options.backend).replace(/"/g, '')}"`,
     '',
     '  required_providers {',
     ...[...providers.entries()].map(([name, p]) => `    ${name} = {\n      source  = "${p.source}"${p.version ? `\n      version = "${p.version}"` : ''}\n    }`),
@@ -530,6 +536,17 @@ export function buildStack(
     files['variables.tf'] = `# Every variable the items declare, plus anything they used without declaring.\n\n${[...variables.values()].map((v) => v.text).join('\n\n')}\n`;
   }
 
+  if (landingZoneOutputs.length === 1) {
+    if (outputs.some(text => /^output\s+"landing_zone"\s*\{/.test(text))) {
+      findings.push(error('tf.stack.landing-zone-output', 'The canonical landing_zone output conflicts with another stack output. Rename the conflicting item before exporting the Foundation handoff.'));
+    } else {
+      // Preserve prefixed outputs for existing callers and expose the contract
+      // used by generated application instructions and CI state handoffs.
+      outputs.push(landingZoneOutputs[0]!);
+    }
+  } else if (landingZoneOutputs.length > 1) {
+    findings.push(error('tf.stack.landing-zone-output', 'A Foundation handoff requires exactly one landing-zone output; split these landing zones into separate roots.'));
+  }
   if (outputs.length > 0) {
     files['outputs.tf'] = `# Each item's outputs, prefixed with the item's name.\n\n${outputs.join('\n\n')}\n`;
   }
@@ -540,7 +557,7 @@ export function buildStack(
 
   files['README.md'] = readme(items, stackName, options.target, files);
 
-  if(findings.some(f=>f.severity==='error'&&(f.code==='tf.stack.provider-version'||f.code==='tf.stack.provider-source'||f.code==='tf.stack.aws-gov-binding')))return{files:{},findings,references:[]};
+  if(findings.some(f=>f.severity==='error'&&(f.code==='tf.stack.provider-version'||f.code==='tf.stack.provider-source'||f.code==='tf.stack.aws-gov-binding'||f.code==='tf.commercial-windows.profile'||f.code==='aws.new-oracle.profile'||f.code==='aws.new-mariadb.profile'||f.code==='aws.new-sqlserver.profile'||f.code==='aws.new-workspaces-personal.profile'||f.code==='aws.new-file-share.profile'||f.code==='aws.new-managed-component.profile'||f.code==='aws.new-webapp.artifact-profile'||f.code==='aws.new-event.profile'||f.code==='aws.new-batch.profile'||f.code==='aws.new-static.profile'||f.code==='aws.new-efs.profile'||f.code==='aws.new-kafka.profile'||f.code==='aws.new-api.profile')))return{files:{},findings,references:[]};
   return { files, findings, references };
 }
 
@@ -583,3 +600,5 @@ function readme(items: readonly StackItem[], stackName: string, target: string |
   ];
   return `${lines.join('\n')}`;
 }
+
+

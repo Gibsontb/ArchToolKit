@@ -1,0 +1,21 @@
+{
+  "status": "locally-verified-bounded-settings-correction",
+  "date": "2026-12-15",
+  "scope": "Existing raw Cognito user-pool public password-policy settings Save and supported settings reopen",
+  "before": ".work/tmp/cognito-policy-save-Ig0nyQ/report.json",
+  "after": ".work/tmp/cognito-policy-save-jfNjIF/report.json",
+  "additionalBefore": ".work/tmp/cognito-policy-save-Dose67/report.json",
+  "actualInterface": true,
+  "selectedValues": {
+    "b.password_policy": "true",
+    "r.password_policy.minimum_length": "14",
+    "r.password_policy.password_history_size": "5"
+  },
+  "correction": "Restore only exact raw user-pool public policy keys with closed boolean or bounded decimal integer syntax after generic credential filtering. Actual passwords, unknown password keys and invalid values remain stripped; original form values are not mutated.",
+  "clientTokenUnits": "Actual selected minutes/minutes/days also survive Save and supported reopen. Only the three exact public duration-unit keys and seconds/minutes/hours/days are restored; actual access/refresh token material remains stripped.",
+  "focusedTests": 5,
+  "actualSaveReopen": true,
+  "generatedTerraformChanged": false,
+  "awsCalls": 0,
+  "fullCognitoCompletion": false
+}

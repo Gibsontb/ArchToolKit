@@ -3,19 +3,19 @@ import{field,select}from'./components.ts';
 import{button}from'./application-migration/kit.ts';
 import{fill,note,rowsTable}from'./multicloud/pane-kit.ts';
 import{parseUniqueJson}from'../core/strict-json.ts';
-import{parseAwsEc2RateObservation,type Ec2RateObservation}from'../vmware/aws-price-observation.ts';
+import{captureComputeRateText,parseAwsComputeRateInput,type ComputeRateObservation}from'../vmware/aws-compute-rate-input.ts';
 import{calculateAwsComputePortfolio,EC2_MIXED_OS_PORTFOLIO_SCOPE,type Ec2ComputePortfolio}from'../vmware/aws-compute-portfolio.ts';
 
 /** Manual target groups only: inventory identities and source OS never imply a billing platform. */
 export function estateComputeGroupEditor(apply:(mapping:unknown,result:Ec2ComputePortfolio)=>void){
- type Quote={id:string;report:unknown;quote:Ec2RateObservation;bytes:number};
+ type Quote={id:string;report:unknown;quote:ComputeRateObservation;bytes:number};
  type Group={id:string;platform:string;observationId:string;instances:string;hours:string};
  let quotes:Quote[]=[],groups:Group[]=[],nextGroup=1,nextQuote=1,revision=0;
  const status=el('div',{attrs:{id:'tco-group-status',role:'status'}}),quoteList=el('div'),groupList=el('div'),preview=el('div');
  const approved=el('input',{attrs:{type:'checkbox',id:'tco-group-reviewed'}});
  const importFile=el('input',{attrs:{type:'file',accept:'.json,application/json',multiple:true,id:'tco-group-quotes'}});
  const changed=()=>{approved.checked=false;fill(preview);revision++;};
- const platformOf=(q:Ec2RateObservation)=>q.operatingSystem==='Windows'?'WINDOWS_LI':'LINUX';
+ const platformOf=(q:ComputeRateObservation)=>q.operatingSystem==='Windows'?'WINDOWS_LI':'LINUX';
  const mapping=()=>({scope:EC2_MIXED_OS_PORTFOLIO_SCOPE,currency:'USD',mappingReviewed:approved.checked,observations:quotes.filter(q=>groups.some(g=>g.observationId===q.id)).map(({id,report})=>({id,report})),groups:groups.map(g=>({id:g.id,platform:g.platform,observationId:g.observationId,instances:g.instances.trim()===''?null:Number(g.instances),hours:g.hours}))});
  const checked=()=>{const value=mapping();return{value,result:calculateAwsComputePortfolio(value)};};
  const show=(result:Ec2ComputePortfolio)=>fill(preview,note(result.instanceCount+' manually mapped instances · USD '+result.monthlyComputeUsd+' compute / month · '+result.region),rowsTable(['OS / license','Instances','Monthly USD'],result.platformTotals.map(p=>[p.platform==='WINDOWS_LI'?'Windows Server license included':'Linux',String(p.instances),p.monthlyComputeUsd])),note('CPU and RAM are bundled. Windows Server licensing is included once. Storage and other charges stay separate.'));
@@ -38,7 +38,7 @@ export function estateComputeGroupEditor(apply:(mapping:unknown,result:Ec2Comput
    if(quotes.length+files.length>256)throw Error('Use at most256 imported quotes.');
    if(quotes.reduce((n,q)=>n+q.bytes,0)+files.reduce((n,f)=>n+f.size,0)>16*1024*1024)throw Error('Combined quote files exceed16MiB.');
    const added:Quote[]=[];
-   for(const file of files){const report=parseUniqueJson(await file.text()),quote=parseAwsEc2RateObservation(report);if([...quotes,...added].some(q=>q.quote.region===quote.region&&q.quote.instanceType===quote.instanceType&&q.quote.operatingSystem===quote.operatingSystem))throw Error('One unambiguous quote per region, instance type and OS; remove conflicting files before importing.');added.push({id:'rate-'+(nextQuote+added.length),report,quote,bytes:file.size});}
+   for(const file of files){const report=captureComputeRateText(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())),quote=parseAwsComputeRateInput(report);if([...quotes,...added].some(q=>q.quote.region===quote.region&&q.quote.instanceType===quote.instanceType&&q.quote.operatingSystem===quote.operatingSystem))throw Error('One unambiguous quote per region, instance type and OS; remove conflicting files before importing.');added.push({id:'rate-'+(nextQuote+added.length),report,quote,bytes:file.size});}
    if(revision!==start)throw Error('Groups changed during import. Import again.');quotes=[...quotes,...added];nextQuote+=added.length;changed();draw();status.textContent='Imported '+added.length+' strict bundled instance quotes. No TCO values changed.';
   }catch(error){status.textContent='Not imported: '+(error instanceof Error?error.message:String(error));}finally{importFile.value='';}
  });

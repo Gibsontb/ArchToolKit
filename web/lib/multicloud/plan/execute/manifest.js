@@ -1,3 +1,6 @@
+import{isCommercialNewLinuxDeployment}from'../aws-new-linux-deployment.js';
+import{isSourceFreeNewWorkload}from'../source-free-vm.js';
+import{ident}from'../../../terraform/blueprints/migration/common.js';
 /**
  * The kit's manifest: every in-scope item with its path, its source and its
  * target (`manifest/items.json`, and `manifest/items.tsv` for the bash
@@ -24,6 +27,8 @@ import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,                
 
                                  
                                     
+                                                                                       
+                                
                                                                                      
                               
                             
@@ -39,6 +44,7 @@ import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,                
                                  
                                                                            
                                  
+                                     
                                                                                     
                                  
                                
@@ -53,6 +59,8 @@ import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,                
                          
                           
                                  
+                                                                                           
+                                                                                                                                                                                                                                                
                                  
                                   
  
@@ -190,7 +198,9 @@ export function buildManifest(
       id: w.id, name: w.name, kind: 'workload'         , app: w.app, wave, moveGroup: group ?? w.moveGroup,
       path: r.path, method: r.method , resource: platform === 'aws' ? itemResourceName(plan.id, w.id) : resourceName(plan.id, wave, w.name),
       criticality: w.criticality, os: w.os,
-      source: clean({
+      source: (plan.awsMigrationBoundary?.workflow==='GREENFIELD_LINUX_VM'||isSourceFreeNewWorkload(plan,w)) && r.path==='deploy'
+        ? {platform:'other',description:'Not applicable: new service, no discovered source'}
+        : clean({
         platform: r.source ?? 'vsphere', sourceUid:w.sourceUid, manager: ref?.manager, id: ref?.id, host: ref?.host, cluster: ref?.cluster, region: ref?.region,
         bmc: ref?.bmc, ips: w.facts?.ipAddresses, powerState: w.facts?.powerState,
       }),
@@ -218,8 +228,8 @@ export function buildManifest(
       id: db.id, name: db.name, kind: 'database'         , app: db.app, wave, moveGroup: group ?? db.moveGroup,
       path: r.path, method: r.method , resource: platform === 'aws' ? itemResourceName(plan.id, db.id) : resourceName(plan.id, wave, db.name),
       engine: db.engine, version: db.version, hosts: hosts.map((h) => h.id),
-      source: clean({ platform: hosts[0] ? (hosts[0].origin ?? hostRef?.platform ?? 'vsphere') : 'vsphere', host: hosts[0]?.name, cluster: hostRef?.cluster }),
-      target: clean({ platform, region: pd?.region, service: t?.service ?? r.service, classOrShape: t?.classOrShape, engineVersion: t?.engineVersion }),
+      source: r.path==='deploy'&&d?.disposition==='new'&&db.source==='manual'&&!db.sourceUid&&!db.hosts.length?{platform:'other'         ,description:'Not applicable: new service, no discovered source'}:clean({ platform: hosts[0] ? (hosts[0].origin ?? hostRef?.platform ?? 'vsphere') : 'vsphere', host: hosts[0]?.name, cluster: hostRef?.cluster }),
+      target: clean({ platform,...(r.path==='deploy'&&d?.disposition==='new'&&t?.service==='aws-rds'?{terraformResource:'aws_db_instance.'+ident(db.name)}:{}), region: pd?.region, service: t?.service ?? r.service, classOrShape: t?.classOrShape, engineVersion: t?.engineVersion }),
       dns: [],
       lb: [],
       services: [],

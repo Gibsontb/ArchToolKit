@@ -1,0 +1,15 @@
+export const cognitoRawCases=[
+ ['identity_provider',{'r.provider_name':'SyntheticOIDC','r.provider_type':'OIDC','r.provider_details':'var.reviewed_provider_details'}],
+ ['log_delivery_configuration',{'b.log_configurations':'true','r.log_configurations.event_source':'userNotification','r.log_configurations.log_level':'ERROR','b.log_configurations.cloud_watch_logs_configuration':'true','r.log_configurations.cloud_watch_logs_configuration.log_group_arn':'arn:aws:logs:us-east-1:123456789012:log-group:synthetic-auth'}],
+ ['managed_login_branding',{'r.client_id':'syntheticclient123','r.use_cognito_provided_values':'true'}],
+ ['managed_user_pool_client',{'r.name_prefix':'SyntheticServiceCreated-'}],
+ ['resource_server',{'r.identifier':'https://api.example.invalid','r.name':'Synthetic API','b.scope':'true','r.scope.scope_name':'read','r.scope.scope_description':'Synthetic read scope'}],
+ ['risk_configuration',{'b.compromised_credentials_risk_configuration':'true','r.compromised_credentials_risk_configuration.actions.event_action':'BLOCK'}],
+ ['user',{'r.username':'synthetic-user','r.enabled':'true'}],
+ ['user_group',{'r.name':'SyntheticGroup'}],
+ ['user_in_group',{'r.group_name':'SyntheticGroup','r.username':'synthetic-user'}],
+ ['user_pool',{'r.name':'SyntheticRawPool','r.deletion_protection':'ACTIVE'}],
+ ['user_pool_client',{'r.name':'SyntheticPublicClient','r.generate_secret':'false'}],
+ ['user_pool_domain',{'r.domain':'synthetic-reviewed-domain-123456789012'}],
+ ['user_pool_ui_customization',{'r.css':'.background-customizable { background-color: #fff; }'}],
+].map(([suffix,v])=>({id:'cognito-raw-'+suffix,type:'aws_cognito_'+suffix,values:{cognito_effects_reviewed:'true',...(suffix==='user_pool'?{}:{'r.user_pool_id':'us-east-1_Synthetic123'}),...v}}));

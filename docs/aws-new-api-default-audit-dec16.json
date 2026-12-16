@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_BACKLOG_AFTER_EVENT",
+  "evidence": ".work/tmp/new-architecture-default-audit-GDKVLK/api-plan.json",
+  "publicConstructorOnly": true,
+  "guiRepeated": false,
+  "defaultComponents": [
+    "serverless",
+    "api-gateway",
+    "managed-db"
+  ],
+  "defaultIngress": {
+    "exposure": "public",
+    "lb": "l7",
+    "tls": "terminate",
+    "waf": true,
+    "fqdns": []
+  },
+  "actualBuilders": [
+    "aws_app_serverless",
+    "aws_mig_databases"
+  ],
+  "missingBuilder": "aws_app_api_gateway",
+  "currentExecutionHold": "plan.new-rds.unsupported",
+  "ownerAuthDeclaration": "Absent. identityModel/cloud sign-in cannot establish API caller auth, JWT issuer/audience/scopes or route method/path.",
+  "reusableGuidedBuilder": {
+    "id": "aws_service_http_api",
+    "source": "src/cloud/aws-api-service.ts",
+    "capabilities": [
+      "Public regional HTTP API",
+      "Existing same-account/region Lambda AWS_PROXY integration and scoped invocation permission",
+      "IAM/JWT/NONE route auth",
+      "Retained access logs/throttled auto-deployed stage"
+    ],
+    "doesNotRepresent": [
+      "DefaultWAFtrue",
+      "Private API endpoint",
+      "API resource policy",
+      "Custom domain/ACM/FQDN ownership",
+      "Private VPC-link integration"
+    ]
+  },
+  "smallestDefaultCompatibleProposal": [
+    "Reuse EventrequiredownerS3ZIP no-defaultfunctionvariables and managedenvcontext afterEventqualifies",
+    "Project actualhomogeneousPG16/MySQL8.4 RDS only through existing exactsourcefreepredicate and actualRDSenvnetworkhelper",
+    "Because defaultWAF=true, compose REGIONAL REST API resources with actual Lambda AWS_PROXY permission/integration/deployment/stage and same-region WAFv2stageassociation; do not masquerade HTTPAPI as WAF/privateAPI",
+    "Require explicit API route/authorization policy using existing serviceauth semantics; do not infer unprotected routes from missinganswers or derive JWT fromcloudidentity",
+    "Retain actual ownerpublic/private/TLS/WAF/FQDN declarations and visibly hold unsupportedprivate/F5/customdomain cases; no emptyALB/IPtarget substitution",
+    "Actual6targetenvmetadata/no guest/source/images; ownerpayload/APIresponse/schema/applicationlogin/live TLS/security testing remain explicit prerequisites"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html"
+  ],
+  "sourceReferences": [
+    "src/multicloud/plan/patterns/greenfield.ts",
+    "src/multicloud/plan/apps/components.ts",
+    "src/multicloud/plan/generate/terraform.ts",
+    "src/multicloud/wizard/steps.ts",
+    "src/cloud/aws-api-service.ts",
+    "src/terraform/blueprints/patterns/ingress.ts"
+  ],
+  "productSourceEdited": false,
+  "commonHooksEdited": false,
+  "registryEdited": false,
+  "providerJobs": 0,
+  "liveAwsCalls": 0
+}

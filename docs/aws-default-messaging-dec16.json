@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_DEFAULT_MESSAGING_INFRASTRUCTURE_LOCALLY_VERIFIED",
+  "scope": "Current commercial new Messaging template: one private RabbitMQ broker per selected environment, actual broker metadata and explicit owner messaging/client-network prerequisites. Not a working queue/application messaging flow or full product completion.",
+  "initialGenuineUi": ".work/tmp/aws-default-messaging-audit-aVkymy/report.json",
+  "originalPublicPlan": ".work/tmp/aws-default-messaging-audit-aVkymy/actual-public-saved-plan.json",
+  "firstWorkingReport": ".work/tmp/aws-default-messaging-working-report-l689l1/report.json",
+  "finalReport": ".work/tmp/aws-default-messaging-working-report-LaPEYo/report.json",
+  "finalSha256": "49f6fb9dc3224e22f6922f83f4000f3c68a90d76b1e804bb86736284522ddd2d",
+  "rootIndependentFinal": ".work/tmp/aws-default-messaging-working-report-LaPEYo/independent-artifact.json",
+  "rootActualTargetReportDelta": ".work/tmp/aws-default-messaging-working-report-LaPEYo/managed-target-report-delta.json",
+  "portableSettings": ".work/tmp/default-messaging-settings-ui-ESzJIz/report.json",
+  "provider": {
+    "newApplicationRoots": ".work/tmp/aws-default-messaging-working-report-l689l1/provider-validation/report.json",
+    "newBackendRoot": ".work/tmp/aws-default-messaging-working-report-LaPEYo/backend-provider-validation/report.json",
+    "exactFoundationPrior": ".work/tmp/aws-default-api-working-report-RB3Tkp/provider-validation/report.json",
+    "finalReuse": ".work/tmp/aws-default-messaging-working-report-LaPEYo/final-terraform-reuse.json",
+    "actualNewRootsValidated": 3,
+    "foundationExactReuse": true,
+    "allFinalTerraformExactPriorActual": 24,
+    "planOrApply": false,
+    "liveAwsCalls": 0
+  },
+  "focusedTests": {
+    "command": "node --test src/multicloud/plan/aws-default-messaging.test.ts src/multicloud/plan/new-default-template-policy.test.ts",
+    "passed": 8,
+    "rootFullTypeDiagnosticDelta": ".work/tmp/aws-messaging-eks-core-typecheck-delta-dec16.json",
+    "globalTypecheckClaim": "No new diagnostics in the recorded full-log delta; existing global diagnostics remain."
+  },
+  "behavior": [
+    "Exact source-free Messaging profile uses existing qualified managed-MQ HCL without changing ordinary builder bytes.",
+    "Selected dev/prod roots hold separate actual private RabbitMQ resources; existing default3.13/mq.m7g.large/SINGLE_INSTANCE remains explicit actual specification, not synthetic VM sizing or25% scaling.",
+    "Full Reports carries two actual broker targets, sourceother/deploy metadata, dedicated guide, protected administrator variable without default, no guest/image/source/collector/pending runner.",
+    "Portable exactID/profile/environment/network survives public custom-app/queue-text Edit, Save/reload; missing/false/DR/network/engine/class/version/criticality conflicts withhold entire ZIP.",
+    "Main report uses actual broker target/specification table, not generic EC2 planning rows.",
+    "Unbound standalone app/estate exports direct users to the full verified-environment Reports workflow; Foundation-only export remains available.",
+    "Unfinished observed new FileShare/VDI/Static defaults remain held; migration/expert/qualified VM alternatives unchanged. VDI Pools lifecycle message is restricted to nonpersistent/unspecified mode, persistent mode remains generic unqualified."
+  ],
+  "limits": [
+    "Dedicated client ingress is not generated. Actual broker/client/controller SG, routes, DNS, ACL, narrow AMQPS5671 and management443 approvals/verifications are required before setup. No connectivity is claimed.",
+    "Queue/vhost/exchange/bindings/users/secret distribution, producer/consumer delivery, recovery and real broker version/region/class eligibility remain owner procedures, not export results.",
+    "Administrator variable is sensitive state/plan material; no real password or data supplied.",
+    "ActiveMQ/Kafka/GovCloud/DR and other compositions are separate unqualified variants. No catalog closure or broad integration gate closure claimed.",
+    "Two new app roots plus one unmatched backend root were validated once; Foundation is exact prior qualified code. No repeated four-root matrix or wizard."
+  ],
+  "workflowState": {
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "queuesCreated": false,
+    "applicationUsersCreated": false,
+    "messageDeliveryVerified": false,
+    "applicationDeploymentVerified": false,
+    "executionPerformed": false
+  },
+  "registryWrites": false,
+  "newRecorderCreated": false,
+  "sourceSha256": {
+    "src/cloud/aws-new-messaging-profile.ts": "51b77360f825b32ffb63404113b597d9a51a0eb722e773f14d3c2893d542c283",
+    "src/multicloud/plan/aws-default-messaging.ts": "d7ad6277db40cd206edae80dbc10015948d73a9226cdedeb23052c5372dad3fd",
+    "src/multicloud/plan/aws-default-messaging-procedure.ts": "6bb1dc63798c5854412ef66a81913d7bc0b86b7ec7bf5d330d8fd44cc5822801",
+    "src/multicloud/plan/new-default-template-policy.ts": "ecc42dc567aaa2b3e6e1d92aa82bbecec8b4111591c7f654dcbdb529a5797361",
+    "src/ui/multicloud/project.ts": "aa0ec1bbb4fe82ef6a7c3d2eb4ba2837b459cebf03927f997b263212a2d2a431",
+    "src/multicloud/plan/execute/kit.ts": "3492c01335d081b6193b554b160f452beb8ec46ec852c5eff16ee148f915eddb",
+    "src/multicloud/plan/generate/terraform.ts": "f44ecd2e9566813138ef11d7c6e7c03d25a5ce4895f0e1d349a8436aef47d5df",
+    "src/multicloud/plan/generate/ansible.ts": "73e31f86368fc47512b77b9a6583805fa51c143e8d952733d57b521ace7bf4f7",
+    "src/multicloud/plan/apps/generate.ts": "083ffb3fb7faee12161307ce733a55ca190f27f8402441787428ca0aab20ca2e",
+    "src/ui/terraform-page.ts": "26e1ef88e81abdc45fd38b1862fcd8cb87592d798708957da0f7c4efc3a1ab26",
+    "src/multicloud/plan/new-service-infrastructure.ts": "b9795f9066b673b3b227a2a781700bce1424e74cc322de6b1ffa752439a26bea"
+  }
+}

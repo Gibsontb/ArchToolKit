@@ -16,7 +16,8 @@
  */
 
 import { PLATFORM_VALUES } from '../options.js';
-                                                  
+                                                                
+import { govFetchQuotasScript } from './gov-fetch-quotas.js';
 import { QUOTA_DEFAULTS,                   } from './quota-data.js';
 
 export const FETCH_QUOTAS_PATH = 'capacity/fetch-quotas.sh';
@@ -96,7 +97,9 @@ function ociLines(qs                         , region        )           {
  * The script's text. `platforms` limits it (default: the allowed platforms
  * with a region set).
  */
-export function fetchQuotasScript(plan                            , platforms                      )         {
+export function fetchQuotasScript(plan                            , platforms                      , context                                  )         {
+  const gov = govFetchQuotasScript(plan, platforms, context);
+  if (gov !== undefined) return gov;
   const regions = quotaRegions(plan, platforms);
   const body           = [];
   for (const p of PLATFORM_VALUES) {

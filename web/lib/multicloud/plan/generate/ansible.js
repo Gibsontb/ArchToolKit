@@ -1,3 +1,23 @@
+import{commercialNewRdsEfsParts}from'../aws-new-rds-efs.js';
+import{isCommercialNewSqlServer}from'../aws-new-sqlserver.js';
+import{commercialNewEfsParts}from'../aws-new-efs.js';
+import{commercialNewKafkaParts}from'../aws-new-kafka.js';
+import{commercialVdiPersonalParts}from'../aws-vdi-personal.js';
+import{commercialDefaultFileShareParts}from'../aws-default-file-share.js';
+import{commercialDefaultStaticParts}from'../aws-default-static-site.js';
+import{assertNewDefaultTemplateReleaseAllowed}from'../new-default-template-policy.js';
+import{commercialDefaultMessagingParts}from'../aws-default-messaging.js';
+import{commercialDefaultBatchParts}from'../aws-default-batch.js';
+import{commercialDefaultApiParts}from'../aws-default-api.js';
+import{commercialNewEventInfrastructure}from'../aws-new-event-infrastructure.js';
+import{commercialDefaultWebAppParts}from'../aws-default-webapp.js';
+import{commercialNewManagedContainerComposition}from'../aws-new-managed-container-composition.js';
+import{commercialNewLinuxRdsComposition,newLinuxRdsGuide}from'../aws-new-linux-rds-composition.js';
+import{assertNewManagedRdsCreationAllowed}from'../new-managed-rds-policy.js';
+import{isCommercialNewWindowsDeployment,newWindowsCreationFindings}from'../aws-new-windows-deployment.js';
+import {govWindowsTransport} from '../aws-gov-windows.js';
+import{newLinuxGuestIdentity,newLinuxDeploymentEnvironments}from'../aws-new-linux-deployment.js';
+import{isSourceFreeInfrastructure,infrastructureGuide,infrastructureGuideFile,isCommercialNewManagedRds,newPostgresEnvironments}from'../new-service-infrastructure.js';
 import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.js';
 import {assertDependencyExportAllowed} from '../dependencies.js';
 /**
@@ -43,9 +63,9 @@ import { renderYaml,                } from '../../../ansible/yaml.js';
 import { writeSettings } from '../../../kit/settings-file.js';
                                                                         
 import { PLATFORM_LABELS, slugName } from '../options.js';
-                                                                                                                         
+                                                                                                                             
 import {
-  componentGroup, DYNAMIC_FILES, DYNAMIC_PLUGINS, dynamicInventory, groupsInPattern, groupVars, hostsMatching, hostVarsFor,
+  awsAnsibleIdentity,componentGroup, DYNAMIC_FILES, DYNAMIC_PLUGINS, dynamicInventory, groupsInPattern, groupVars, hostsMatching, hostVarsFor,
   inventoryModel, onPremDcAddresses, renderHostVars, safeGroup, securityAgents, skeletonInventory, sourcesInventory, vaultExample, vaultNamesIn,
   vmwareInventory,                                                                      
 } from './inventory.js';
@@ -55,6 +75,7 @@ import {
 // ---------------------------------------------------------------------------
 
                                                                  
+                                                  
                                                                        
                                     
  
@@ -106,7 +127,9 @@ const netbios = (s        )         => s.replace(/[^A-Za-z0-9-]/g, '-').replace(
  * save for them. Nothing is built here.
  */
 export function planToSite(plan      , decision              , design              , options                    = {})           {
+  assertNewDefaultTemplateReleaseAllowed(plan);
   assertWizardHandoffExportAllowed(plan,design);
+ const windowsErrors=newWindowsCreationFindings(plan,design);if(windowsErrors.length)throw Error(windowsErrors.map(f=>f.message).join(' '));
   const lookup = options.lookup ?? findAnsibleBlueprint;
   const model = inventoryModel(plan, decision, design, options);
   const findings            = [...model.findings];
@@ -116,7 +139,9 @@ export function planToSite(plan      , decision              , design           
   const hyperscalers = model.platforms.filter((p)                       => p !== 'vmware' && model.hosts.some((h) => h.groups.includes(`platform_${p}`)));
   const platform = hyperscalers[0] ?? 'vmware';
   const domain = req.identity.domain?.trim() ?? '';
-  const joins = req.identity.adStrategy !== 'none' && domain !== '';
+  const guestIdentity=newLinuxGuestIdentity(plan);if(guestIdentity)findings.push(...guestIdentity.findings);
+  const joins = req.identity.adStrategy !== 'none' && domain !== ''&&(!guestIdentity||guestIdentity.joinWorkloadIds.length>0);
+  const linuxJoinHosts=guestIdentity?guestIdentity.joinWorkloadIds.map(id=>awsAnsibleIdentity(plan.id,id).target).join(':'):'os_kind_linux';
   const dcDns = onPremDcAddresses(plan, decision).join(',');
 
   /** Add an item when its blueprint exists and its pattern matches a host. */
@@ -169,7 +194,7 @@ export function planToSite(plan      , decision              , design           
       hosts: 'os_kind_windows:!role_ad_dc', domain, ou: req.identity.computerOu?.trim() ?? '', dns_servers: dcDns,
     });
     if (req.identity.linuxJoin === 'realmd-sssd') {
-      add(21, 'linux-join', 'mig_linux_domain_join', 'Join Linux to the domain', { hosts: 'os_kind_linux', domain, ou: req.identity.computerOu?.trim() ?? '' });
+      if(linuxJoinHosts)add(21, 'linux-join', 'mig_linux_domain_join', 'Join Linux to the domain', { hosts: linuxJoinHosts, domain, ou: req.identity.computerOu?.trim() ?? '' });
     }
   }
 
@@ -226,7 +251,8 @@ export function planToSite(plan      , decision              , design           
   if (req.siem === 'splunk') {
     findings.push(info('plan.ansible.splunk', 'The Splunk Universal Forwarder installs from your repository: set the indexers and the package URLs on the monitoring item.'));
   }
-  add(60, 'validate', 'mig_validate', 'Validate', { hosts: everywhere, domain: joins ? domain : '' });
+  add(60, 'validate', 'mig_validate', 'Validate', { hosts: everywhere, domain: joins&&!guestIdentity ? domain : '' });
+  if(guestIdentity&&joins&&linuxJoinHosts)add(61,'validate-ad','mig_validate','Validate explicit AD hosts',{hosts:linuxJoinHosts,domain});
 
   const stackName = `${plan.name}: post-migration configuration`;
   if (items.length === 0) findings.push(info('plan.ansible.empty', 'No host is placed on a target, so there is nothing for Ansible to configure.'));
@@ -279,7 +305,8 @@ const SDKS                                            = {
   oci: 'OCI: the oci Python SDK.',
 };
 
-function readme(plan      , site          , files                                  , dynamic                            )         {
+function readme(plan      , site          , files                                  , dynamic                            ,deploymentEnvironments                )         {
+  const newLinux=site.model.sourceFreeNewLinux,envs=deploymentEnvironments??newLinuxDeploymentEnvironments(plan)?.environments??[];
   // In the order site.yml runs them.
   const playbooks = [...(files['site.yml'] ?? '').matchAll(/import_playbook: (\S+)/g)].map((m) => m[1] ).filter((f) => files[f] !== undefined);
   const rows = playbooks.map((f) => {
@@ -291,10 +318,9 @@ function readme(plan      , site          , files                               
   const inv = Object.keys(files).filter((f) => f.startsWith('inventory/') && !f.includes('_vars/')).sort();
   const waves = [...new Set(site.model.hosts.map((h) => h.wave).filter((w)              => w !== undefined))].sort((a, b) => a - b);
   return [
-    `# ${plan.name}: post-migration configuration`,
+    `# ${plan.name}: ${newLinux?'new Linux guest deployment':'post-migration configuration'}`,
     '',
-    'An Ansible project that configures the migrated hosts: baseline, cloud agents,',
-    'domain join, database installs on VMs, monitoring and validation.',
+    ...(newLinux?['Guest configuration for the new Linux environment targets: baseline, cloud agents, monitoring and validation. AD join is included only for applications whose current identity choice permits it; cloud-IAM-only hosts have no AD credential requirement. No source migration runs.']:['An Ansible project that configures the migrated hosts: baseline, cloud agents,','domain join, database installs on VMs, monitoring and validation.']),
     'It applies when run; `--check --diff` is there when you want a dry run first.',
     '',
     '## What runs, in order',
@@ -320,7 +346,7 @@ function readme(plan      , site          , files                               
     'the steps before cutover `wave_<n>_sources` (the sources) and `wave_<n>_test` (test launches).',
     'See them with `ansible-inventory --graph`.',
     '',
-    ...(dynamic.length > 0
+    ...(newLinux?['Use the AWS dynamic inventory and independently verified host keys. Inspect migration/execute/manifest/deployment-scope.json for exact deployed environment roots, stable item tags and guest selectors; no static Foundation-root fallback is claimed for this workflow.','']:dynamic.length > 0
       ? [
           'The dynamic inventories list only this plan\'s VMs (the `atk_plan` tag). Without the',
           'cloud SDKs, each Terraform root module gives the same hosts statically instead:',
@@ -350,12 +376,10 @@ function readme(plan      , site          , files                               
     '',
     '## Running it',
     '',
-    ...(dynamic.includes('aws')?['AWS inventory uses instance IDs. Use an approved wave or explicit aws_target_/aws_test_ item selector, after the controller verifies exactly one expected host per item. Normal waves exclude test launches. Unfiltered site runs can include isolated test hosts through their OS groups. Source aliases require an explicit reviewed address; a name is never an AWS source-address fallback.','', 'AWS item-specific database/licence settings are under inventory/group_vars/aws_target_* and aws_test_* instead of host_vars/Name.yml. Display labels are not identity keys.','']:[]),
+    ...(newLinux?['AWS inventory uses actual EC2 instance IDs plus exact plan/item/environment tags. Confirm one actual host per selected planned item and the expected environment before configuration. Do not run the unfiltered site, an app-wide group spanning environments, or migration wave selectors. Populate approved known_hosts entries before connecting; no auto-trust fallback is configured.','']:dynamic.includes('aws')?['AWS inventory uses instance IDs. Use an approved wave or explicit aws_target_/aws_test_ item selector, after the controller verifies exactly one expected host per item. Normal waves exclude test launches. Unfiltered site runs can include isolated test hosts through their OS groups. Source aliases require an explicit reviewed address; a name is never an AWS source-address fallback.','', 'AWS item-specific database/licence settings are under inventory/group_vars/aws_target_* and aws_test_* instead of host_vars/Name.yml. Display labels are not identity keys.','']:[]),
     '```sh',
     ...(!dynamic.includes('aws')?['ansible-playbook site.yml --ask-vault-pass']:[]),
-    ...(waves.length > 0 ? [`ansible-playbook site.yml --ask-vault-pass --limit wave_${waves[0]}   # one wave`] : ['ansible-playbook site.yml --ask-vault-pass --limit wave_1   # one wave']),
-    'ansible-playbook site.yml --ask-vault-pass --limit app_<app>   # one app',
-    'ansible-playbook playbooks/60-validate.yml --ask-vault-pass    # validation on its own',
+    ...(newLinux?envs.flatMap(env=>[`ansible-playbook site.yml --ask-vault-pass --limit "platform_aws:&env_${env}"`,`ansible-playbook playbooks/60-validate.yml --ask-vault-pass --limit "platform_aws:&env_${env}"`]):[...(waves.length > 0 ? [`ansible-playbook site.yml --ask-vault-pass --limit wave_${waves[0]}   # one wave`] : ['ansible-playbook site.yml --ask-vault-pass --limit wave_1   # one wave']),'ansible-playbook site.yml --ask-vault-pass --limit app_<app>   # one app','ansible-playbook playbooks/60-validate.yml --ask-vault-pass    # validation on its own']),
     '```',
     '',
     '`inventory/host_vars/<host>.yml` carries static/non-AWS database host settings; set a',
@@ -410,7 +434,14 @@ export function ansibleFiles(
   options                    = {},
 )                                                                                            {
   assertDependencyExportAllowed(plan);
+  assertNewDefaultTemplateReleaseAllowed(plan);
+  assertNewManagedRdsCreationAllowed(plan);
   assertWizardHandoffExportAllowed(plan,design);
+  const composition=commercialNewLinuxRdsComposition(plan);if(composition){const result=ansibleFiles(composition.vmPlan,decision,{...design,platforms:design.platforms.map(p=>({...p,databases:[]}))},options);return{...result,files:{...result.files,'ansible/MANAGED-DATABASE-PREREQUISITES.md':newLinuxRdsGuide(plan)}};}
+  if(isSourceFreeInfrastructure(plan)){
+    const envelope                        ={kind:'archtoolkit.ansible-generator',version:1,savedAt:plan.savedAt,target:'linux',blueprint:'',values:{},stackName:plan.name,stack:[]};
+    return{files:{'ansible/README.md':infrastructureGuide(plan)},findings:[info(commercialNewRdsEfsParts(plan)?'ansible.new-rds-efs.infrastructure-only':isCommercialNewSqlServer(plan)?'ansible.new-sqlserver.managed-only':commercialNewEfsParts(plan)?'ansible.new-efs.infrastructure-only':commercialNewKafkaParts(plan)?'ansible.new-kafka.infrastructure-only':commercialVdiPersonalParts(plan)?'ansible.new-personal.infrastructure-only':commercialDefaultFileShareParts(plan)?'ansible.new-file-share.service-only':commercialDefaultStaticParts(plan)?'ansible.new-static.infrastructure-only':commercialDefaultMessagingParts(plan)?'ansible.new-messaging.infrastructure-only':commercialDefaultBatchParts(plan)?'ansible.new-batch.infrastructure-only':commercialDefaultApiParts(plan)?'ansible.new-api.infrastructure-only':commercialNewEventInfrastructure(plan)?'ansible.new-event.infrastructure-only':commercialDefaultWebAppParts(plan)?'ansible.new-webapp.infrastructure-only':commercialNewManagedContainerComposition(plan)?'ansible.new-managed.infrastructure-only':isCommercialNewWindowsDeployment(plan)?'ansible.new-windows.infrastructure-only':isCommercialNewManagedRds(plan)?'ansible.new-postgresql.infrastructure-only':'ansible.gov-greenfield.infrastructure-only',commercialNewRdsEfsParts(plan)?'Two independent managed Database/EFS services have no source or guest hosts. Owner application identities, private connectivity, EFS IAM/POSIX clients and recovery remain prerequisites.':commercialNewEfsParts(plan)?'Private Regional EFS has no source/guest hosts. Required IAM/POSIX/private-client inputs and owner-run mount/verification procedures do not establish client or recovery readiness.':commercialNewKafkaParts(plan)?'Private MSK has no source/guest hosts. IAM clients, topic creation and application/recovery acceptance remain owner prerequisites.':commercialVdiPersonalParts(plan)?'Personal desktops are managed services; required existing owner directory/bundle/users and supported AZ/authentication prerequisites are not verified. No guest or source automation.':commercialDefaultFileShareParts(plan)?'Managed FSx Windows has no guest/source hosts. Owner AD/secret/private access inputs and explicit remote share/ACL setup are included, not automatically executed; live join/client/recovery readiness remains unverified.':commercialDefaultStaticParts(plan)?'No guest/source automation. Private origin/public CloudFront infrastructure and independent PUBLIC-content release/publishing procedures are provided; no upload occurs.':commercialDefaultMessagingParts(plan)?'Private selected-engine messaging brokers have no guest/source hosts. Protected administrator input and owner queue/vhost/user/TLS/readiness procedures are included; no message delivery or queue configuration is claimed.':commercialDefaultBatchParts(plan)?'Batch/Standard workflow/object-store/RDS infrastructure has no guest/source hosts. Supply owner image, command, roles and non-secret parameters; no job execution/data acceptance is performed.':commercialDefaultApiParts(plan)?'Lambda/REST/RDS infrastructure only; owner application, IAM caller authorization and regional logging prerequisites require review. No guest/source hosts.':commercialNewEventInfrastructure(plan)?'Lambda, RabbitMQ and the application object store have no guest/source hosts. Owner package and event binding/queue/secret/application readiness remain unresolved prerequisites.':commercialDefaultWebAppParts(plan)?'The Beanstalk owner artifact, managed RDS and Valkey profile has no guest Ansible or source hosts. Supply reviewed artifact/TLS/secret inputs and follow the actual per-environment resource guide.':commercialNewManagedContainerComposition(plan)?commercialNewManagedContainerComposition(plan) .messagingKind==='kafka'?'EKS/MSK/RDS infrastructure has no guest/source hosts. Owner application identity, Kafka topics/IAM/TLS clients and database acceptance remain unresolved.':'EKS, RDS and RabbitMQ have no guest hosts in this infrastructure-only profile. Apply Foundation and environment roots; application images, Kubernetes objects, queue configuration and live acceptance remain owner prerequisites.':isCommercialNewWindowsDeployment(plan)?'Windows infrastructure only: no guest Ansible, WinRM bootstrap or AD credentials; verify actual SSM readiness independently.':isCommercialNewManagedRds(plan)?'Managed RDS database has no guest hosts. Database creation/connectivity/credential/backup procedures are included; no guest Ansible or source automation is emitted.':'No guest Ansible is emitted for the reviewed GovCloud existing-image infrastructure profile. Existing guest access/baseline/host-key prerequisites remain owner procedures.')],envelope};
+  }
   const lookup = options.lookup ?? findAnsibleBlueprint;
   const site = planToSite(plan, decision, design, options);
   const findings            = [...site.findings];
@@ -422,11 +453,11 @@ export function ansibleFiles(
     const built = buildSite(site.items, lookup, { stackName: site.stackName, playbookDir: PLAYBOOK_DIR, playbookNumber: (item) => numberOf(item) ?? 45, inventory: 'skeleton' });
     for (const f of built.findings) {
       // The site's own hints assume a hand-filled inventory; this project writes it.
-      if (f.code === 'ansible.site.empty') continue;
+      if (f.code === 'ansible.site.empty'||govWindowsTransport(plan)&&f.code==='ansible.migration.winrm-bootstrap') continue;
       findings.push({ ...f, ...(f.path ? { path: `${ANSIBLE_ROOT}/${f.path}` } : {}) });
     }
     for (const [path, text] of Object.entries(built.files)) {
-      if (path === 'README.md' || path === 'inventory/hosts.yml') continue;
+      if (path === 'README.md' || path === 'inventory/hosts.yml'||govWindowsTransport(plan)&&path==='playbooks/files/bootstrap-winrm.ps1') continue;
       // playbookDir puts shared answers in inventory/group_vars/all/main.yml beside the vault.
       files[path] = text;
     }
@@ -475,11 +506,11 @@ export function ansibleFiles(
   // requirements.yml: the inventory plugins' collections too.
   if (dynamic.length > 0 || files['requirements.yml']) files['requirements.yml'] = withInventoryCollections(files['requirements.yml'], dynamic);
 
-  files['README.md'] = readme(plan, site, files, dynamic);
+  files['README.md'] = readme(plan, site, files, dynamic,options.deploymentEnvironments);
   files['archtoolkit-ansible-settings.json'] = writeSettings(envelope                   , 'json');
 
   // Last, so it sees every name: the vault example lists every vault_ variable the project reads.
-  files['inventory/group_vars/all/vault.yml.example'] = vaultExample(vaultNamesIn(files));
+  files['inventory/group_vars/all/vault.yml.example'] = vaultExample(vaultNamesIn(files),!model.sourceFreeNewLinux);
 
   // Findings once each.
   const seen = new Set        ();

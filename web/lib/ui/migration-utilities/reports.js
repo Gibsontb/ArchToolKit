@@ -1,3 +1,11 @@
+import{defaultFileShareEnvironments}from'../../multicloud/plan/aws-default-file-share.js';
+import{defaultMessagingEnvironments}from'../../multicloud/plan/aws-default-messaging.js';
+import{defaultApiEnvironments}from'../../multicloud/plan/aws-default-api-environments.js';
+import{defaultWebAppEnvironments}from'../../multicloud/plan/aws-default-webapp-environments.js';
+import{newLinuxRdsEnvironments}from'../../multicloud/plan/aws-new-linux-rds-composition.js';
+import{newWindowsDeploymentEnvironments}from'../../multicloud/plan/aws-new-windows-deployment.js';
+import{newPostgresEnvironments}from'../../multicloud/plan/new-service-infrastructure.js';
+import{newLinuxDeploymentEnvironments}from'../../multicloud/plan/aws-new-linux-deployment.js';
 /**
  * Reports (`#reports`) on Multi-Cloud Migration & Utilities (addendum A.8.6,
  * A.10.13).
@@ -15,7 +23,7 @@
  */
 
 import { el, append, downloadFile } from '../dom.js';
-import { card, stat, statGrid } from '../components.js';
+import { card, stat, statGrid,findingsList } from '../components.js';
                                                     
 import { zip } from '../../kit/archive.js';
 import { burnDown, cumulativeFlow, tiles, waveTable,                 } from '../../multicloud/plan/track/metrics.js';
@@ -179,7 +187,11 @@ export function mount(root             , ctx             )       {
       const assertAttachments=async()=>{assertAttachmentSelection();if(evidence)await evidence.assertCurrent();assertAttachmentSelection();if(binding)await binding.assertCurrent();assertAttachmentSelection();await shared.assertCurrent();assertAttachmentSelection();};
       return {project,assertAttachments,pricingEvidence:evidence?.files,mgnEvidence:binding?reportMgnEvidence(project):undefined};
     };
+    const environments=defaultFileShareEnvironments(v.plan)??defaultMessagingEnvironments(v.plan)??defaultApiEnvironments(v.plan)??defaultWebAppEnvironments(v.plan)??newLinuxRdsEnvironments(v.plan)??newPostgresEnvironments(v.plan)??newWindowsDeploymentEnvironments(v.plan)??newLinuxDeploymentEnvironments(v.plan);
+    const networkProblems=environments&&!v.failure?projectOf().findings.filter(f=>f.code==='project.new-postgresql.network'&&f.severity==='error'):[];
     fill(downloads,
+      environments?el('p',{class:'small',attrs:{'data-control':'report-project-environments'},text:'Application environments: '+environments.environments.join(', ')+' ('+environments.source+'). Change the new-service load profile or save explicit Governance environment choices before generating.'}):null,
+      networkProblems.length?el('div',{attrs:{'data-control':'report-new-postgresql-networks'}},findingsList(networkProblems)):null,
       v.stored ? null : note('Nothing is recorded in the tracker yet, so the reports show the plan only.'),
       el('div', { class: 'btn-row' },
         el('strong', { class: 'small', text: 'Migration plan and implementation' }),

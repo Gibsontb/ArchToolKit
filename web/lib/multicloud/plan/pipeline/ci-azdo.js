@@ -203,8 +203,8 @@ function pipeline(model         )         {
     );
   }
   let previous = '[]';
-  for (const wave of model.waves) {
-    const stage = `deploy_${wave.env}`;
+  for (const wave of model.phases) {
+    const stage = `deploy_${wave.id}`;
     const platforms = [...new Set(wave.stacks.map((s) => s.platform))];
     L.push(
       '',
@@ -214,7 +214,7 @@ function pipeline(model         )         {
       `    condition: ${onMain}`,
       '    jobs:',
       ...indent(wave.stacks.flatMap((s) => deployJob(model, s)), '      '),
-      ...(model.ansible
+      ...(model.ansible&&wave.configure
         ? indent(platforms.flatMap((p) => configureJob(model, wave.env, p, wave.stacks.filter((s) => s.platform === p).map((s) => `apply_${jobName(s)}`))), '      ')
         : []),
     );

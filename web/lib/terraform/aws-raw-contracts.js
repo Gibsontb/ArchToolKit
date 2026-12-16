@@ -1,4 +1,10 @@
+import{awsDependencyNameInputs}from'./aws-dependency-name-inputs.js';
+import{openSearchRawInputs,openSearchRawFindings,openSearchRawProcedure}from'../cloud/aws-opensearch-raw-expert.js';
+import{cognitoRawInputs,cognitoRawFindings,cognitoRawProcedure}from'../cloud/aws-cognito-raw-expert.js';
+import{kinesisRawInputs,kinesisRawFindings,kinesisExpertProcedure}from'../cloud/aws-kinesis-expert.js';
 import{eventbridgeRawInputs,eventbridgeRawFindings,eventbridgeProcedure}from'../cloud/aws-eventbridge-expert.js';
+import{efsRawInputs,efsRawFindings,efsExpertProcedure}from'../cloud/aws-efs-expert.js';
+import{privateCaRawInputs,privateCaRawFindings,privateCaRawProcedure}from'../cloud/aws-privateca-raw-expert.js';
 import{sqsRawInputs,sqsRawFindings,sqsProcedure}from'../cloud/aws-sqs-expert.js';
 import{acmRawInputs,acmRawFindings}from'./aws-acm-expert-contracts.js';
 import{codeStarRawInputs,codeStarRawFindings,codeStarProcedure}from'../cloud/aws-codestar-expert.js';
@@ -29,6 +35,13 @@ const KVS_TYPES=new Set(['aws_cloudfrontkeyvaluestore_key','aws_cloudfrontkeyval
 const TYPES = new Set(['aws_kinesis_firehose_delivery_stream', 'aws_fsx_windows_file_system','aws_codeguruprofiler_profiling_group',...KVS_TYPES]);
 const DROPDOWN_TYPES=new Set(['aws_cognito_user_pool','aws_cloudfront_cache_policy','aws_bedrockagent_agent_action_group','aws_appsync_source_api_association','aws_dx_bgp_peer','aws_scheduler_schedule','aws_networkmonitor_probe','aws_pipes_pipe','aws_account_primary_contact']);
 export function rawAwsInputs(type        , inputs                  )                   {
+  inputs=awsDependencyNameInputs(type,inputs);
+  inputs=inputs.map(input=>((type==='aws_secretsmanager_secret_rotation'&&input.id==='r.rotation_rules.schedule_expression')||(type==='aws_cloudwatch_event_rule'&&input.id==='r.schedule_expression'))?{...input,control:'text'         ,preserveControl:true,options:undefined,hint:'Actual cron(...) or rate(...) API schedule string, or a Terraform variable reference; sibling argument names are not schedule values.'}:input);
+  inputs=openSearchRawInputs(type,inputs);
+  inputs=cognitoRawInputs(type,inputs);
+  inputs=kinesisRawInputs(type,inputs);
+  inputs=privateCaRawInputs(type,inputs);
+  inputs=efsRawInputs(type,inputs);
   inputs=acmRawInputs(type,inputs);
   inputs=auroraRawInputs(type,inputs);
   inputs=sqsRawInputs(type,inputs);
@@ -76,7 +89,12 @@ export function rawAwsInputs(type        , inputs                  )            
 }
 
 export function rawAwsFindings(type        , values                 , inputs                           )            {
+  const openSearch=openSearchRawFindings(type,values);if(openSearch.length)return openSearch;
+  const cognito=cognitoRawFindings(type,values);if(cognito.length)return cognito;
+  const kinesis=kinesisRawFindings(type,values);if(kinesis.length)return kinesis;
   if (!type.startsWith('aws_')) return [];
+  const pca=privateCaRawFindings(type,values);if(pca.length)return pca;
+  const efs=efsRawFindings(type,values);if(efs.length)return efs;
   const acm=acmRawFindings(type,values);if(acm.length)return acm;
   const appflow=appflowRawFindings(type,values);if(appflow.length)return appflow;
   const hsmFindings=cloudhsmRawFindings(type,values);if(hsmFindings.length)return hsmFindings;
@@ -128,6 +146,11 @@ export function rawAwsFindings(type        , values                 , inputs    
 }
 
 export function rawAwsProcedure(type        )                     {
+  const openSearch=openSearchRawProcedure(type);if(openSearch)return openSearch;
+  const cognito=cognitoRawProcedure(type);if(cognito)return cognito;
+  const kinesis=kinesisExpertProcedure(type);if(kinesis)return kinesis;
+  const pca=privateCaRawProcedure(type);if(pca)return pca;
+  const efs=efsExpertProcedure(type);if(efs)return efs;
   const aurora=auroraRawProcedure(type);if(aurora)return aurora;
   const sqs=sqsProcedure(type);if(sqs)return sqs;
   const eventbridge=eventbridgeProcedure(type);if(eventbridge)return eventbridge;

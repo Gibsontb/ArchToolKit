@@ -29,7 +29,8 @@ import {
   DB_EDITION_OPTIONS, DB_ENGINE_OPTIONS, DB_HA_OPTIONS, DB_VERSION_OPTIONS, EDITIONS_BY_ENGINE, PLATFORM_LABELS, labelOf,
 } from '../../multicloud/plan/options.js';
                                                                                     
-import { DATABASE_GRID, afterDatabaseEdit, newDatabase } from './grid-model.js';
+import { afterDatabaseEdit, newDatabase } from './grid-model.js';
+import{newServiceDatabaseColumns}from'./new-managed-db-engine.js';
 import { planGrid, whenShown } from './grid.js';
 import { intakeSettings } from './sources-model.js';
 
@@ -45,7 +46,7 @@ export function mount(root             , ctx             )       {
   const grid = planGrid          ({
     id: 'databases',
     noun: 'database',
-    columns: DATABASE_GRID,
+    columns: newServiceDatabaseColumns(()=>session.plan()),
     read: () => session.plan().databases,
     // A server named as a host is marked role db on Servers (unless its role was edited).
     write: (rows) => session.update((p) => ({ ...p, databases: rows, workloads: applyDbHostRoles(p.workloads, rows) })),

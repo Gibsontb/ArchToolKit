@@ -1,0 +1,39 @@
+{
+  "status": "locally-verified-input-retention-only",
+  "date": "2026-12-15",
+  "scope": "Preserve explicitly edited managed database engine, version and service when an unrelated load edit regenerates sizing.",
+  "source": "src/multicloud/plan/apps/components.ts",
+  "focusedTests": {"file": "src/multicloud/plan/apps/db-intent.test.ts", "passed": 6, "receipt": ".work/tmp/aws-new-mysql-db-intent-dec15.xml"},
+  "actualUi": {
+    "report": ".work/tmp/aws-new-mysql-intent-ui-kz6Qzz/report.json",
+    "driver": "tools/check-aws-new-mysql-intent-ui.mjs",
+    "initialPlan": ".work/tmp/aws-new-postgres-ui-pNXOrj/current-plan.json",
+    "inputMethod": "Supported prior genuine UI Plan import; public Databases, Save settings, Load profile and Reports controls. No internal state writes.",
+    "engine": "mysql",
+    "version": "mysql-8.4",
+    "service": "aws-rds",
+    "stableDatabaseIdentity": true,
+    "retainedAfterSaveReloadAndLoadEdit": true,
+    "loadDataGiB": 125,
+    "databaseStorageBeforeGiB": 20,
+    "databaseStorageAfterGiB": 150,
+    "actualVmRowsBefore": 0,
+    "actualVmRowsAfter": 0,
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "archive": ".work/tmp/aws-new-mysql-intent-ui-kz6Qzz/actual-mysql-after-load-report.zip",
+    "archiveSha256": "c47adc4c97ec75cfb8279daa1e72377a65be424597a2491d12e30b95f2a6d447"
+  },
+  "preservation": [
+    "Exact generated identity and app/component ownership are required before retaining intent.",
+    "Explicit component engine changes supersede contradictory prior engine/version edits.",
+    "Fresh sizing is regenerated; previous capacity is not blindly copied.",
+    "Custom/manual and unrelated app rows remain; ambiguous generated identities remain visible with an error."
+  ],
+  "limits": [
+    "Input retention only: the complete MySQL creation workflow remains unqualified; the source-free classifier is still PostgreSQL-only.",
+    "The actual browser fixture has zero VM rows. Nonempty VM and unrelated/manual row preservation are focused-test coverage only.",
+    "Load125 GiB produces source planning150 GiB and target allocated180 GiB;360 GiB is the auto-grow ceiling, not current allocation or a billing claim.",
+    "No provider runs, live AWS, SQL connection, HA, SLO, GovCloud or licensing qualification."
+  ]
+}

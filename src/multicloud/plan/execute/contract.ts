@@ -125,9 +125,18 @@ export function shortHash(text: string): string {
 /** The longest name every target accepts (Google Cloud (GCP) and DNS labels: 63). */
 export const RESOURCE_NAME_MAX = 63;
 
-/** AWS execution filenames/resources are bound to immutable item identity, not name or wave. */
+/** Execution filenames/resources can bind immutable item identity, not name or wave. */
 export function itemResourceName(planId: string, itemId: string): string {
   return resourceName(planId, null, `${itemId}-${shortHash(itemId)}`);
+}
+
+/** Azure resource names stay stable without truncating away the identity digest. */
+export function azureItemResourceName(planId: string, itemId: string): string {
+  let hash=0xcbf29ce484222325n;
+  for(const byte of new TextEncoder().encode(planId+'\0'+itemId)) hash=((hash^BigInt(byte))*0x100000001b3n)&0xffffffffffffffffn;
+  const digest=hash.toString(16).padStart(16,'0'),head=`atk-${planId8(planId)}-`;
+  const slug=slugName(itemId).replace(/[^a-z0-9-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')||'item';
+  return head+slug.slice(0,RESOURCE_NAME_MAX-head.length-digest.length-1).replace(/-+$/,'')+'-'+digest;
 }
 
 /**

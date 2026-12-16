@@ -162,7 +162,7 @@ export function mountEstateCheck(root             , ctx             )       {
       el('div', { class: 'btn-row' },
         el('button', {
           class: 'btn btn-small', text: 'Download fetch-quotas.sh', attrs: { type: 'button', 'data-control': 'download-fetch-quotas' },
-          on: { click: () => downloadFile('fetch-quotas.sh', fetchQuotasScript(plan), 'text/x-shellscript') },
+          on: { click: () => downloadFile('fetch-quotas.sh', fetchQuotasScript(plan, undefined, {plan,design}), 'text/x-shellscript') },
         }),
         el('label', { class: 'btn btn-small' }, 'Import quotas.json', importBox),
       ),

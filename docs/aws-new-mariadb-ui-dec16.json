@@ -1,0 +1,145 @@
+{
+  "status": "TRUE_HOME_NEW_DATABASE_MARIADB114_COMMUNITY_UI_PASS",
+  "build": {
+    "modules": 1264,
+    "assets": 16
+  },
+  "proof": ".work/tmp/aws-new-mariadb-ui-c8TvCM/report.json",
+  "actual": {
+    "status": "TRUE_HOME_NEW_DATABASE_MARIADB114_COMMUNITY_UI_PASS",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mariadb-ui-c8TvCM\\mariadb-project.zip",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mariadb-ui-c8TvCM\\actual-public-mariadb-plan.json",
+    "scope": {
+      "kind": "archtoolkit.aws-new-mariadb",
+      "v": 1,
+      "planId": "5897c2e1-0bdf-4578-9a90-2f6861db1c08",
+      "workflow": "NEW_RDS_MARIADB",
+      "sourceMigration": false,
+      "guestAutomation": false,
+      "applicationDeploymentVerified": false,
+      "executionPerformed": false,
+      "terraformRoots": [
+        "apps/aws/dev",
+        "apps/aws/prod"
+      ],
+      "environments": [
+        {
+          "platform": "aws",
+          "env": "dev",
+          "dir": "apps/aws/dev",
+          "name": "apps",
+          "backend": "s3",
+          "databases": [
+            {
+              "id": "d:synthetic-new-mariadb-service-data",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_db_instance.synthetic_new_mariadb_service_data_dev",
+              "requestedHa": "other-cluster",
+              "multiAz": false,
+              "managedAvailability": "SINGLE_AZ",
+              "availabilityVerified": false,
+              "nativeGroupReplicationConfigured": false,
+              "readReplicaConfigured": false,
+              "actualSpecification": {
+                "engine": "mariadb",
+                "version": "11.4",
+                "instanceClass": "db.r7i.large",
+                "licenseModel": "general-public-license",
+                "storageType": "gp3",
+                "allocatedStorageGiB": 24,
+                "iamDatabaseAuthentication": false
+              }
+            }
+          ]
+        },
+        {
+          "platform": "aws",
+          "env": "prod",
+          "dir": "apps/aws/prod",
+          "name": "apps",
+          "backend": "s3",
+          "databases": [
+            {
+              "id": "d:synthetic-new-mariadb-service-data",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_db_instance.synthetic_new_mariadb_service_data",
+              "requestedHa": "other-cluster",
+              "multiAz": true,
+              "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+              "availabilityVerified": false,
+              "nativeGroupReplicationConfigured": false,
+              "readReplicaConfigured": false,
+              "actualSpecification": {
+                "engine": "mariadb",
+                "version": "11.4",
+                "instanceClass": "db.r7i.large",
+                "licenseModel": "general-public-license",
+                "storageType": "gp3",
+                "allocatedStorageGiB": 24,
+                "iamDatabaseAuthentication": false
+              }
+            }
+          ]
+        }
+      ],
+      "databaseService": "aws-rds",
+      "engine": "mariadb"
+    },
+    "roots": [
+      {
+        "env": "dev",
+        "files": [
+          "migration-plan/apps/aws/dev/01-databases.tf",
+          "migration-plan/apps/aws/dev/02-synthetic-new-mariadb-service-context.tf",
+          "migration-plan/apps/aws/dev/03-synthetic-new-mariadb-service-monitoring.tf",
+          "migration-plan/apps/aws/dev/outputs.tf",
+          "migration-plan/apps/aws/dev/providers.tf",
+          "migration-plan/apps/aws/dev/variables.tf",
+          "migration-plan/apps/aws/dev/versions.tf"
+        ]
+      },
+      {
+        "env": "prod",
+        "files": [
+          "migration-plan/apps/aws/prod/01-databases.tf",
+          "migration-plan/apps/aws/prod/02-synthetic-new-mariadb-service-context.tf",
+          "migration-plan/apps/aws/prod/03-synthetic-new-mariadb-service-monitoring.tf",
+          "migration-plan/apps/aws/prod/outputs.tf",
+          "migration-plan/apps/aws/prod/providers.tf",
+          "migration-plan/apps/aws/prod/variables.tf",
+          "migration-plan/apps/aws/prod/versions.tf"
+        ]
+      }
+    ],
+    "initialDatabaseId": "d:synthetic-new-mariadb-service-data",
+    "initialPlanImported": false,
+    "derivedDefaultsOnly": true,
+    "unrelatedPublicLoadRetention": true,
+    "requestedHa": "other-cluster",
+    "productionManagedStandby": true,
+    "developmentSingleAzByPolicy": true,
+    "nativeGaleraOrRecoveryVerified": false,
+    "actualPublicSaveReload": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "pageErrors": []
+  },
+  "loadRetention": ".work/tmp/aws-new-mariadb-ui-c8TvCM/load-retention-values.json",
+  "entryBoundary": "Fresh homepage NEW Database and public Foundation; no initial Plan import or internal writes.",
+  "checks": [
+    "Existing engine grid derives community edition/mariadb11.4/community licence once; individual derived fields are not marked user-edited.",
+    "Explicit other-cluster request and defaults survive unrelated public Load peakRps+1, Save and reload with stable database identity.",
+    "Actual production RDS Multi-AZ and development Single-AZ reflect managed availability only, not Galera/native Group Replication, replicas or verified recovery.",
+    "MariaDB11.4 GPL/x86mr7i resources, encryption and RDS-managed master credentials; require_secure_transport=ON and IAM DB authentication omitted in this finite profile.",
+    "No guest/source/image runner, SQL calls, customer payload, credentials or live AWS activity."
+  ],
+  "limitations": [
+    "No licensing-rights, running database, application-user/schema/client, TLS handshake, failover, recovery or cost acceptance.",
+    "This profile omits IAM DB auth; it does not claim the AWS service cannot support it."
+  ],
+  "independentSourceAndProvider": "Owned by disposition; append actual source/provider receipts when supplied.",
+  "registryEdited": false,
+  "awsCalls": 0
+}

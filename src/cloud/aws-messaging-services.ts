@@ -4,6 +4,7 @@ import {asRootModule} from '../terraform/layout.ts';
 import {placementRegionOptions} from '../kit/placement-regions.ts';
 import{awsServicePartition}from'./aws-service-module.ts';
 import{validRegionalKmsReference}from'./aws-kms-reference.ts';
+import{withSqsExistingDlq}from'./aws-sqs-existing-dlq.ts';
 const quote=(value:unknown)=>JSON.stringify(String(value??'')).replace(/\$\{/g,'$${').replace(/%\{/g,'%%{');
 const region:BlueprintInput={id:'aws_region',label:'AWS region',control:'select',options:placementRegionOptions('aws'),blankLabel:'Select a region'};
 const booleanOptions=[{value:'true',label:'Enabled'},{value:'false',label:'Disabled'}];
@@ -12,7 +13,7 @@ function checkRegion(values:BlueprintValues,findings:Finding[]):void{if(!placeme
 function name(value:unknown,fifo:boolean):string{const text=String(value??'');return fifo&&!text.endsWith('.fifo')?text+'.fifo':text;}
 function checkName(value:string,fifo:boolean,max:number,findings:Finding[]):void{const base=fifo?value.replace(/\.fifo$/,''):value;if(!base||value.length>max||!/^[a-zA-Z0-9_-]+$/.test(base))findings.push(error('aws.messaging.name','Use letters, digits, underscores or hyphens; the selected FIFO type appends .fifo.',{path:'name'}));}
 const flag=(values:BlueprintValues,key:string,prefix:string,findings:Finding[]):boolean=>{const value=values[key];if(value!==true&&value!==false&&value!=='true'&&value!=='false')findings.push(error(prefix+'.'+key,'Choose Enabled or Disabled.',{path:key}));return value===true||value==='true';};
-export const AWS_SQS_SERVICE:Blueprint={
+const SQS_BASE_SERVICE:Blueprint={
  id:'aws_service_sqs',label:'Set up an SQS queue',description:'Configure a standard or FIFO queue, message handling, encryption and an optional new dead-letter queue.',emits:['aws_sqs_queue','aws_sqs_queue_redrive_allow_policy'],
  inputs:[region,
   {id:'name',label:'Queue name',control:'text'},
@@ -52,6 +53,7 @@ export const AWS_SQS_SERVICE:Blueprint={
   return {...result,files:{...result.files,'versions.tf':result.files['versions.tf']!.replace('~> 5.0','>= 6.20.0, < 7.0.0')}};
  },
 };
+export const AWS_SQS_SERVICE:Blueprint=withSqsExistingDlq(SQS_BASE_SERVICE);
 export const AWS_SNS_SERVICE:Blueprint={
  id:'aws_service_sns',label:'Set up an SNS topic',description:'Configure a standard or FIFO notification topic, encryption and an optional subscription to an existing endpoint.',emits:['aws_sns_topic','aws_sns_topic_subscription'],
  inputs:[region,

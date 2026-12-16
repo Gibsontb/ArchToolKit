@@ -1,0 +1,183 @@
+{
+  "kind": "archtoolkit.aws-microservices-eks-msk-rds",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_EXPLICIT_KAFKA_COMPOSITION_INFRASTRUCTURE",
+  "scope": "Existing Microservices template with the explicitly selected managed-kafka alternative; private EKS bootstrap, Standard IAM/TLS MSK and homogeneous managed RDS per selected environment. The unchanged default Rabbit EKS/RDS path is preserved.",
+  "normalEntry": {
+    "genuinePriorPublicArchive": ".work/tmp/aws-managed-container-working-report-83fPMM/managed-container-review.zip",
+    "actualPublicUi": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/report.json",
+    "explicitExistingMessagingTierDropdown": true,
+    "twoAppAzHold": true,
+    "publicThirdAppAzEachEnvironment": true,
+    "existingDbAzsPreserved": true,
+    "explicitKafkaVersionClassStorage": true,
+    "publicSaveReload": true,
+    "internalStateWrites": false,
+    "newInitialWizardReplay": false
+  },
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-eks-rds-kafka-ui-GGyV4C\\eks-rds-kafka-project.zip",
+  "projectSha256": "a1d87ef30b6acb0d85f715f10b090c281cde641403c888d6a58fdb461576b774",
+  "currentSourceAll135FilesExact": true,
+  "artifact": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/evidence/independent-artifact.json",
+  "rootIndependentReview": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/root-independent-review.json",
+  "actualServiceTargets": [
+    {
+      "item": "w:synthetic-new-managed-container-service-platform",
+      "component": "c:synthetic-new-managed-container-service:platform",
+      "kind": "eks-cluster",
+      "env": "dev",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_eks_cluster.synthetic_new_managed_container_service_platform_app",
+      "supportingTerraformResources": [
+        "aws_eks_node_group.synthetic_new_managed_container_service_platform_app",
+        "aws_ecr_repository.synthetic_new_managed_container_service_platform_app"
+      ],
+      "actualResourceSha256": "07c5087ac5bb6e45381ab7ccf45e839cf3ed927783b589c26096d07c8979fe9d",
+      "actualFoundationNetwork": "synthetic-linux-nonprod",
+      "privateResource": true
+    },
+    {
+      "item": "w:synthetic-new-managed-container-service-messaging",
+      "component": "c:synthetic-new-managed-container-service:messaging",
+      "kind": "msk-cluster",
+      "env": "dev",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_msk_cluster.app",
+      "actualSpecification": {
+        "version": "3.9.x",
+        "brokerClass": "kafka.m7g.large",
+        "storageGiB": 1000,
+        "brokerCount": 3,
+        "topicsCreated": false,
+        "clientIdentityConfigured": false,
+        "readinessVerified": false
+      },
+      "supportingTerraformResources": [
+        "aws_cloudwatch_log_group.kafka",
+        "aws_msk_configuration.app",
+        "aws_security_group.kafka_clients"
+      ],
+      "actualResourceSha256": "902942bf553e125dd3e39997ea89bf0210392d2505363a0134d1d0761317b3fb",
+      "actualFoundationNetwork": "synthetic-linux-nonprod",
+      "privateResource": true
+    },
+    {
+      "item": "d:synthetic-new-managed-container-service-data",
+      "component": "c:synthetic-new-managed-container-service:data",
+      "kind": "database",
+      "env": "dev",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_db_instance.synthetic_new_managed_container_service_data_dev",
+      "supportingTerraformResources": [],
+      "actualResourceSha256": "b0583951880eef403233b74f9fe5a2fe6b0e04b8ac16bf45768fbde6846c646f",
+      "actualFoundationNetwork": "synthetic-linux-nonprod",
+      "privateResource": true
+    },
+    {
+      "item": "w:synthetic-new-managed-container-service-platform",
+      "component": "c:synthetic-new-managed-container-service:platform",
+      "kind": "eks-cluster",
+      "env": "prod",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_eks_cluster.synthetic_new_managed_container_service_platform_app",
+      "supportingTerraformResources": [
+        "aws_eks_node_group.synthetic_new_managed_container_service_platform_app",
+        "aws_ecr_repository.synthetic_new_managed_container_service_platform_app"
+      ],
+      "actualResourceSha256": "2ee1a838bb796e94e5cb0d6634a9aa02d68e600c4b205f058b1ad69f29a80c39",
+      "actualFoundationNetwork": "synthetic-linux-prod",
+      "privateResource": true
+    },
+    {
+      "item": "w:synthetic-new-managed-container-service-messaging",
+      "component": "c:synthetic-new-managed-container-service:messaging",
+      "kind": "msk-cluster",
+      "env": "prod",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_msk_cluster.app",
+      "actualSpecification": {
+        "version": "3.9.x",
+        "brokerClass": "kafka.m7g.large",
+        "storageGiB": 1000,
+        "brokerCount": 3,
+        "topicsCreated": false,
+        "clientIdentityConfigured": false,
+        "readinessVerified": false
+      },
+      "supportingTerraformResources": [
+        "aws_cloudwatch_log_group.kafka",
+        "aws_msk_configuration.app",
+        "aws_security_group.kafka_clients"
+      ],
+      "actualResourceSha256": "dee86b43fb7d6e6d08fa6b01e39410f2e7289cf4f6a8f9db8345a1346318b1a5",
+      "actualFoundationNetwork": "synthetic-linux-prod",
+      "privateResource": true
+    },
+    {
+      "item": "d:synthetic-new-managed-container-service-data",
+      "component": "c:synthetic-new-managed-container-service:data",
+      "kind": "database",
+      "env": "prod",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_db_instance.synthetic_new_managed_container_service_data",
+      "supportingTerraformResources": [],
+      "actualResourceSha256": "6e2a2fc3db5698baf0c648bdb1b39263185c2688a553c29c71f281c488d397be",
+      "actualFoundationNetwork": "synthetic-linux-prod",
+      "privateResource": true
+    }
+  ],
+  "sixUniqueKindEnvironmentPairs": true,
+  "foundationBeforeApplications": true,
+  "sourceRetirementRows": 0,
+  "backupOwners": [
+    "terraform/aws"
+  ],
+  "verification": {
+    "actualProvider": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/evidence/provider-validation/report.json",
+    "provider": "hashicorp/aws6.74.0",
+    "validatedRoots": [
+      "apps/aws/dev/",
+      "apps/aws/prod/",
+      "terraform/aws/"
+    ],
+    "zeroDiagnostics": true,
+    "rootComparison": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/evidence/root-validation-selection.json",
+    "backendReused": true,
+    "changedFoundationOnce": true,
+    "reason": "Third app AZ changes Foundation versus prior EKS; actual root also differs from standalone Kafka. Only this unmatched Foundation plus two new app roots were validated. Accepted backend exact reuse retained.",
+    "rabbitAllFilesPreservation": ".work/tmp/eks-kafka-rabbit-preservation/report.json",
+    "newFocusedTests": "src/multicloud/plan/aws-eks-kafka-composition.test.ts",
+    "newTestsPassed": 2,
+    "retainedRabbitTestsPassed": 6,
+    "typecheck": ".work/tmp/aws-eks-kafka-typecheck-delta-dec16.json",
+    "baselineDiagnostics": 77,
+    "newDiagnostics": 0,
+    "globalPass": false
+  },
+  "contract": {
+    "privateEksApi": true,
+    "existingEksBootstrapEndpointsAndNodeDependenciesPreserved": true,
+    "exactThreeAppSubnetsAndAzsPerEnvironment": true,
+    "distinctNewEnvironmentVpcs": true,
+    "actualMskDedicatedSecurityGroup": true,
+    "actualMskConfigurationAndLogSupportRefs": true,
+    "iamOnlyTls9098": true,
+    "requiredOwnerPrivateClientCidrNoDefault": true,
+    "topicsCreated": false,
+    "clientIamBindingCreated": false,
+    "applicationDeployed": false,
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "executionPerformed": false
+  },
+  "limits": [
+    "The actual composed UI case uses PostgreSQL16. Existing homogeneous MySQL8.4 RDS authoring is reused by the adapter; a new composed MySQL UI journey is not claimed here.",
+    "No client role/policy, Pod Identity association, application image/manifests, topic, schema, producer/consumer, data, trigger binding or application acceptance is fabricated or executed.",
+    "Pod Identity addon/ECR/cluster administration do not establish Kafka client authorization. Owner must review real IAM principal/resource policies, supported client libraries, private routing/DNS/TLS and required client CIDR independently.",
+    "MSK has three actual Standard brokers per selected environment with actual version/class/per-broker storage; VM dimensions and nonproduction percentages are not broker capacity, price, availability or recovery proof.",
+    "Service versions/regional offerings/account quotas, workload identity, topic/data contracts and operational recovery/live acceptance remain unresolved. No whole MSK/EKS/RDS/AWS completion or registry write."
+  ],
+  "registryWrites": false,
+  "liveAwsCalls": 0
+}

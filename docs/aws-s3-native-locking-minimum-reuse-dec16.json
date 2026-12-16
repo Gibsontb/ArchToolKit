@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-16",
+  "status": "PASS_S3_MINIMUM_METADATA_ONLY_REUSE",
+  "evidence": ".work/tmp/aws-s3-minimum-core-reuse-XoGnjA/report.json",
+  "tool": "tools/check-aws-s3-minimum-core-reuse.mjs",
+  "scope": "Only original12 previously accepted actual Reports inputs from tools/check-aws-core-project-integration.mjs, excluding newly qualified FileShare. Current generated Terraform compared to original downloaded archives.",
+  "cases": [
+    {
+      "name": "linux",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-linux-final-report-jfOKGd\\report.json",
+      "originalArchiveSha256": "d0c1b4548e485a5ba245b6658c02963795802b44033aa658bbc0f032cc8d7704",
+      "terraformFiles": 26,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 124,
+      "otherTerraformFilesUnchanged": 23,
+      "unexpected": []
+    },
+    {
+      "name": "windows",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-windows-ui-ERKdyJ\\report.json",
+      "originalArchiveSha256": "a0feec8890df17bf10c0937b8a8f41423a547f42fd4798833d9cc7a39cf9bb16",
+      "terraformFiles": 26,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 124,
+      "otherTerraformFilesUnchanged": 23,
+      "unexpected": []
+    },
+    {
+      "name": "postgres",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-postgres-canonical-report-EUoTvV\\report.json",
+      "originalArchiveSha256": "00d6b88f7657cfe9198f6f9caad071cfee09927264470104bb58cae0b7f028b8",
+      "terraformFiles": 24,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 110,
+      "otherTerraformFilesUnchanged": 21,
+      "unexpected": []
+    },
+    {
+      "name": "mysql",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mysql-final-report-4XRKnK\\report.json",
+      "originalArchiveSha256": "7839936e8250c856737280597a527fc383063976077f77ca19c97f433722684a",
+      "terraformFiles": 24,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 110,
+      "otherTerraformFilesUnchanged": 21,
+      "unexpected": []
+    },
+    {
+      "name": "linux-rds",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-linux-rds-final-ui-wP3LZD\\report.json",
+      "originalArchiveSha256": "91e99544ff52da3eb5e889a43632fcc48520a962ed97fa4cd3fdb8f4c4674883",
+      "terraformFiles": 28,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 148,
+      "otherTerraformFilesUnchanged": 25,
+      "unexpected": []
+    },
+    {
+      "name": "eks",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-managed-container-working-report-83fPMM\\report.json",
+      "originalArchiveSha256": "365f7142beab0ecc70b9c2eee093cb5cafaf1c1d40a78742aac44e97ea0ffefb",
+      "terraformFiles": 28,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 170,
+      "otherTerraformFilesUnchanged": 25,
+      "unexpected": []
+    },
+    {
+      "name": "web",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-webapp-working-report-oJSFPA\\report.json",
+      "originalArchiveSha256": "bb77942779ad4c24fb19e79e3a4f711e832708cfabac5f7b4099c91c4be1a4d9",
+      "terraformFiles": 28,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 196,
+      "otherTerraformFilesUnchanged": 25,
+      "unexpected": []
+    },
+    {
+      "name": "event",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-event-working-report-fLUJZS\\report.json",
+      "originalArchiveSha256": "7306ad17f25d5f53760d27342595e7e637ce26efd10cc9954f17f20aba453e0f",
+      "terraformFiles": 28,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 126,
+      "otherTerraformFilesUnchanged": 25,
+      "unexpected": []
+    },
+    {
+      "name": "api",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-api-working-report-83ELXA\\report.json",
+      "originalArchiveSha256": "ef3d4608d059187e50b0da39adf358172ab009f0a75c3631f737ec4d578899d7",
+      "terraformFiles": 26,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 160,
+      "otherTerraformFilesUnchanged": 23,
+      "unexpected": []
+    },
+    {
+      "name": "batch",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-batch-working-report-npFsAf\\report.json",
+      "originalArchiveSha256": "646ffc4007296dab65c60f74fbe0e144f3526e896f219e3f65cc9c2407dc5842",
+      "terraformFiles": 28,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 166,
+      "otherTerraformFilesUnchanged": 25,
+      "unexpected": []
+    },
+    {
+      "name": "messaging",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-messaging-working-report-LaPEYo\\report.json",
+      "originalArchiveSha256": "49f6fb9dc3224e22f6922f83f4000f3c68a90d76b1e804bb86736284522ddd2d",
+      "terraformFiles": 24,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 128,
+      "otherTerraformFilesUnchanged": 21,
+      "unexpected": []
+    },
+    {
+      "name": "static",
+      "originalReport": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-static-working-report-SP722O\\report.json",
+      "originalArchiveSha256": "6433ee06d9ec878e60bfefebc30bec32c0c22726dd59173c2b004c006d3e9af5",
+      "terraformFiles": 24,
+      "exactVersionOnlyChanges": [
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "originalConstraint": ">= 1.7.0",
+          "newConstraint": ">= 1.7.0, >= 1.10.0",
+          "ownerConstraintPreserved": true,
+          "originalTfSha256": "577a480e2969be031e2ecbc90734b9684e7ac3c186ec3e2d9fad5ce23f1a26f7",
+          "currentTfSha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41"
+        }
+      ],
+      "resourceAndProviderBlocksByteCompared": 148,
+      "otherTerraformFilesUnchanged": 21,
+      "unexpected": []
+    }
+  ],
+  "totals": {
+    "previouslyAcceptedInputs": 12,
+    "terraformFiles": 314,
+    "s3VersionsOnlyChanges": 36,
+    "allOtherTerraformFilesExact": 278,
+    "resourceAndProviderBlocksByteCompared": 1710,
+    "addedTerraformFiles": 0,
+    "removedTerraformFiles": 0,
+    "unexpectedDelta": 0
+  },
+  "claim": "Existing provider/schema qualification is reused for exact unchanged resources/providers; only native S3 state-locking minimum version metadata changed. This is not new normal UI, Terraform plan/apply, cloud deployment or live acceptance.",
+  "ownerConstraints": "Original requested constraint text is retained literally and conjuncted with >=1.10.0; incompatible owner constraints are not silently replaced. Non-S3 roots are unchanged.",
+  "normalUiRepeated": false,
+  "providerRepeated": false,
+  "semanticIntegrationMatrixRepeated": false,
+  "originalArchivesModified": false,
+  "liveAwsCalls": 0,
+  "sourceSha256": {
+    "src/terraform/backend-version.ts": "1f3b9a5e9a1217369ba3b0bb178c87baf264e915fc4cd12184fd5cd07b7edb23",
+    "tools/check-aws-s3-minimum-core-reuse.mjs": "5963424750651cafc1f87a20b150ce517c87bd3ed74ccae44152f260002ed063",
+    "tools/check-aws-core-project-integration.mjs": "b6698f72129916e0a5eaa468125716ea49bcc51cf0cd888d050507efce42d118"
+  },
+  "qualificationEditedProduction": false,
+  "implementation": {
+    "normalNewFileShareReport": ".work/tmp/aws-default-file-share-working-report-ZonuZp/report.json",
+    "primaryRelease": "https://raw.githubusercontent.com/hashicorp/terraform/v1.10.0/CHANGELOG.md",
+    "focusedChecks": "Two backend-version helper/scaffold/stack cases +two existing stack version/backend cases +ten existing scaffold/planner feature-minimum cases passed.",
+    "normalNewFileShareProvider": ".work/tmp/aws-default-file-share-working-report-ZonuZp/provider-validation/report.json",
+    "primaryBackend": "https://developer.hashicorp.com/terraform/language/backend/s3",
+    "sources": [
+      "src/terraform/backend-version.ts",
+      "src/terraform/scaffold.ts",
+      "src/terraform/stack.ts",
+      "src/terraform/map-aws.ts"
+    ],
+    "problem": "Generated S3 lockfile backends advertised Terraform1.7 support although native locking was introduced in1.10."
+  }
+}

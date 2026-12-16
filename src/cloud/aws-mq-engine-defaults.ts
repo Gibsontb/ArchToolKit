@@ -1,0 +1,8 @@
+export const AWS_ACTIVEMQ_M5_CLASSES:readonly string[]=['mq.m5.large','mq.m5.xlarge','mq.m5.2xlarge','mq.m5.4xlarge'];
+import type{BlueprintValues}from'../kit/blueprint.ts';
+/** Presentation/generation baselines only. An absent field is not a recorded owner declaration. */
+export function awsMqEngineDefaults(engine:unknown):Readonly<{engine:'RabbitMQ'|'ActiveMQ';engine_version:string;instance_type:string}>|undefined{const selected=engine===undefined||engine===''?'RabbitMQ':engine;return selected==='RabbitMQ'?{engine:'RabbitMQ',engine_version:'3.13',instance_type:'mq.m7g.large'}:selected==='ActiveMQ'?{engine:'ActiveMQ',engine_version:'5.19',instance_type:'mq.m5.large'}:undefined;}
+export function awsMqEffectiveSettings(settings:BlueprintValues):BlueprintValues{const defaults=awsMqEngineDefaults(settings.engine);if(!defaults)return{...settings};return{...settings,queues:settings.queues===undefined?'':settings.queues,engine:defaults.engine,engine_version:settings.engine_version===undefined||settings.engine_version===''?defaults.engine_version:settings.engine_version,instance_type:settings.instance_type===undefined||settings.instance_type===''?defaults.instance_type:settings.instance_type};}
+
+/** Standalone finite engine compatibility; no regional availability/capacity promise. */
+export function awsMqStandaloneCompatible(settings:BlueprintValues):boolean{const v=awsMqEffectiveSettings(settings);if(typeof v.engine_version!=='string'||!/^\d+\.\d+$/.test(v.engine_version)||typeof v.instance_type!=='string'||!/^mq\.[a-z0-9]+\.[a-z0-9]+$/.test(v.instance_type))return false;return v.engine==='RabbitMQ'||v.engine==='ActiveMQ'&&v.engine_version==='5.19'&&AWS_ACTIVEMQ_M5_CLASSES.includes(v.instance_type);}

@@ -1,0 +1,58 @@
+{
+  "status": "INDEPENDENT_SYNTHETIC_ENGINE_AND_FULL_TCO_CHECKS_PASSED",
+  "command": "node --experimental-strip-types .work/tmp/ri-independent-check.mjs",
+  "result": ".work/tmp/ri-independent-check-result.json",
+  "sourceHashes": ".work/tmp/ri-independent-source-hashes.json",
+  "inputs": "Synthetic strict current OD assignment and matching Linux m5.large target; OD USD0.10/hour, RI USD0.06/hour. No actual rates, purchase, credentials or AWS calls.",
+  "cases": [
+    {
+      "case": "idle before July wave",
+      "riComputeUsd": "525.60",
+      "sameActivityOdComputeUsd": "441.60",
+      "unusedReservedInstanceHours": 4344
+    },
+    {
+      "case": "two reservations, one active UID",
+      "riComputeUsd": "1051.20",
+      "sameActivityOdComputeUsd": "876.00",
+      "unusedReservedInstanceHours": 8760
+    },
+    {
+      "case": "leap-year fixed 365-day expiry",
+      "riComputeUsd": "528.00",
+      "sameActivityOdComputeUsd": "878.40"
+    },
+    {
+      "case": "February purchase, January project start",
+      "riComputeUsd": "555.36",
+      "sameActivityOdComputeUsd": "876.00",
+      "remainingAfterHorizonHours": 744,
+      "remainingAfterHorizonUsd": "44.64"
+    },
+    {
+      "case": "activity stops April 1; commitment persists",
+      "riComputeUsd": "525.60",
+      "sameActivityOdComputeUsd": "216.00",
+      "unusedReservedInstanceHours": 6600
+    },
+    {
+      "case": "one-year reservation, two-year horizon, year-two OD growth 10%",
+      "riComputeUsd": "1491.84",
+      "sameActivityOdComputeUsd": "1842.24"
+    },
+    {
+      "case": "three-year reservation, two-year horizon, year-two OD growth 10%",
+      "riComputeUsd": "1052.64",
+      "sameActivityOdComputeUsd": "1842.24",
+      "month13FixedRiUsd": "44.64",
+      "fullTermCommitmentUsd": "1576.80",
+      "remainingAfterHorizonUsd": "524.16"
+    }
+  ],
+  "preservation": "For every case and every month, source operating/capital, retained source, destination noncompute/capital and migration cash fields equal the original phased result. Independently recomputed 5% present value using existing operating/end-month and capital/start-month timestamps matches the replacement result.",
+  "reviewFinding": "Quadratic cohort UID matching was reported to the owner and replaced with indexed UID/wave lookup before these runs.",
+  "limits": "Hour-aligned continuous cohorts only. This verifies the finite synthetic calculation and its full-TCO replacement; it does not verify actual AWS billing, quote eligibility, capacity, GUI integration, purchase or authorization. Base-rate cohort ledger savings and grown full-TCO savings must be labelled separately. Whole-platform completion is not claimed.",
+  "actualUiExportReview": ".work/tmp/ri-phased-tco-browser-wsZwJy/independent-export-review.json",
+  "actualUiReviewCommand": "node --experimental-strip-types .work/tmp/ri-actual-independent.mjs",
+  "actualUiScope": "Actual public UI JSON and CSV: one of two matched UIDs selected, other OD retained; original quote and assignment UTF8 hashes verified; independent calendar-month ledger and full replacement arithmetic, all preserved source/noncompute/capital/oneoffs and PV checked; CSV exact current exporter including actual USD FX1 and remaining obligation; reloaded result deep-equal. Commitment1401.6/fullterm4204.8/remaining2803.2. No AWS calls or billing/authorization claim."
+}

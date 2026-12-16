@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_SOURCE_FREE_PROCEDURE_SCOPE_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Qualified source-free new-service report instructions and exactly two source-only communication-template filters. No deployment/release expansion.",
+  "priorAudit": ".work/tmp/new-service-procedure-audit-idcswu/report.json",
+  "actualReportsDelta": ".work/tmp/new-service-procedure-reports-ui-OLkhc4/report.json",
+  "currentAcceptedCoreComparison": ".work/tmp/new-service-core-output-reconciliation-4tPsfE/report.json",
+  "migrationDefaultCommsReuse": ".work/tmp/migration-comms-default-reuse-cS3OY1/report.json",
+  "focusedTests": {
+    "newServiceProcedures": 3,
+    "windowsAndManagedRds": 12,
+    "passed": true
+  },
+  "expectedChanges": {
+    "removed": "Only governance/comms/wave-0 and wave-1 t-21-replication and decommission-notice .md/.txt (8 files per accepted profile).",
+    "changed": [
+      "README.md governance count72→64",
+      "governance/comms/wave-0/README.md schedule",
+      "governance/comms/wave-1/README.md schedule",
+      "reports/generated-code-index.json path/count",
+      "reports/migration-project-plan.md applicable sequence/procedureindex",
+      "reports/migration-project-plan.html derived report"
+    ],
+    "allOtherCurrentSourceFilesExact": true,
+    "allActualReportTerraformFilesExact": true
+  },
+  "limitations": [
+    "Uses supported prior genuine UI Plan imports for bounded Reports delta; no wizard replay.",
+    "No Terraform provider rerun because all actual .tf paths and bytes are exact prior validated archives.",
+    "Source-only notices are unsent templates, not executed actions; only replication-start and source-decommission templates are omitted.",
+    "Existing remaining templates/checklists, migration directory naming, zero counters and broader/live gates unchanged."
+  ],
+  "sha256": {
+    "src/ui/multicloud/project.ts": "3769490352348bdddce6de55e310bd4a2a0220ea5cdb853b40375cdf9545d62b",
+    "src/multicloud/plan/governance/comms.ts": "658e7dfda840bed858f687a365f6fd810c4a7ed582833a458fc9e65ae412710c",
+    "src/multicloud/plan/new-service-procedures.test.ts": "a5d5db0ee85f5a4a700304049aac9abfaa8577ed5f9f8c0d5f905d4446d8eb49",
+    "tools/check-new-service-procedure-reports-ui.mjs": "43b9d87f0d566ea1e30f3f41c87235ef3ccd2d792d0d46b7613a0bb3c5c5b4cc",
+    "tools/check-new-service-core-output-reconciliation.mjs": "b29dbaef5db8afc59488145cf9e604a62b27efb6c5864df4d48a118571606516",
+    "tools/check-migration-comms-default-reuse.mjs": "b2f4c7e8a56871c4c59f61c9bce04d6692e4a73f9dbddcc2e7064bd742f76954"
+  }
+}

@@ -347,12 +347,12 @@ describe('generate/terraform: databases', () => {
     expect(itemOf(STACKS.perPlatform.google, '_mig_oracle_database')?.values.create_databases).toBe('no');
   });
 
-  it('needs Terraform 1.11 where a write-only password is used, else 1.7', () => {
+  it('retains write-only feature requirements and adds the S3 native-locking minimum', () => {
     expect(STACKS.perPlatform.google!.requiredVersion).toBe(REQUIRED_VERSION_WRITE_ONLY);
     expect(STACKS.perPlatform.azure!.requiredVersion).toBe(REQUIRED_VERSION_WRITE_ONLY);
     expect(STACKS.perPlatform.aws!.requiredVersion).toBe(REQUIRED_VERSION);
     expect(FILES.files['terraform/google/versions.tf']).toContain('required_version = ">= 1.11.0"');
-    expect(FILES.files['terraform/aws/versions.tf']).toContain('required_version = ">= 1.7.0"');
+    expect(FILES.files['terraform/aws/versions.tf']).toContain('required_version = ">= 1.7.0, >= 1.10.0"');
   });
 });
 
@@ -515,6 +515,27 @@ describe('generate/terraform: scopes', () => {
     const built = buildStack(aws.items, findTerraformBlueprint, { target: 'aws', requiredVersion: aws.requiredVersion });
     expect(built.findings.filter((f) => f.severity === 'error')).toEqual([]);
     expect(Object.values(built.files).join('\n')).toContain('variable "landing_zone"');
+    const sharedText = Object.values(built.files).join('\n');
+    expect(aws.items.some(i => i.blueprintId === 'aws_mig_backup')).toBe(false);
+    expect(sharedText).not.toContain('resource "aws_backup_vault"');
+    expect(sharedText).not.toContain('resource "aws_backup_plan"');
+    expect(sharedText).not.toContain('resource "aws_iam_role" "backup"');
+    expect(sharedText).toContain('atk_backup');
+    expect(aws.manual.join('\n')).toContain('do not delete vaults, recovery points or state automatically');
+  });
+
+  it('AWS Foundation and standalone included app roots retain their backup owner and tag selections', () => {
+    for (const options of [{scope:'landing-zone' as const}, {scope:'apps' as const,landingZone:'included' as const,apps:['shop']}]) {
+      const result = planToStacks(MIXED.plan,MIXED.decision,MIXED.design,options);
+      const aws = result.perPlatform.aws!;
+      expect(aws.items.filter(i=>i.blueprintId==='aws_mig_backup').length).toBe(1);
+      const built = buildStack(aws.items,findTerraformBlueprint,{target:'aws',requiredVersion:aws.requiredVersion});
+      const text = Object.values(built.files).join('\n');
+      expect(text).toContain('resource "aws_backup_vault"');
+      expect(text).toContain('resource "aws_backup_plan"');
+      expect(text).toContain('selection_tag');
+      expect(text).toContain('atk_backup');
+    }
   });
 
   it('apps with the landing zone included: only the platforms the apps land on, each with its landing zone', () => {

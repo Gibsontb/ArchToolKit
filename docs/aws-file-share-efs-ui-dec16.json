@@ -1,0 +1,225 @@
+{
+  "status": "NORMAL_FILE_SHARE_EXPLICIT_EFS_UI_AND_MANAGED_CMDB_PASS",
+  "build": {
+    "modules": 1256,
+    "assets": 16
+  },
+  "proof": ".work/tmp/aws-file-share-efs-ui-7FJpgI/report.json",
+  "actual": {
+    "status": "ACTUAL_PUBLIC_FILE_SHARE_EXPLICIT_EFS_UI_PASS",
+    "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-file-share-audit-rSxKdv\\actual-public-saved-plan.json",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-file-share-efs-ui-7FJpgI\\actual-public-efs-plan.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-file-share-efs-ui-7FJpgI\\efs-project.zip",
+    "scope": {
+      "kind": "archtoolkit.aws-new-private-efs",
+      "v": 1,
+      "planId": "bc75e702-d892-479a-bdfe-d38cf19807a9",
+      "sourceMigration": false,
+      "guestAutomation": false,
+      "capacityReserved": false,
+      "clientsConfigured": false,
+      "roleExclusivityVerified": false,
+      "clientAccessVerified": false,
+      "applicationDeploymentVerified": false,
+      "executionPerformed": false,
+      "targets": [
+        {
+          "item": "w:synthetic-default-file-share-service-file",
+          "component": "c:synthetic-default-file-share-service:file",
+          "env": "dev",
+          "kind": "efs-filesystem",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_efs_file_system.efs",
+          "supportingTerraformResources": [
+            "aws_efs_access_point.efs",
+            "aws_efs_mount_target.efs",
+            "aws_efs_file_system_policy.efs"
+          ],
+          "actualSpecification": {
+            "service": "Regional Amazon EFS",
+            "protocol": "NFS4.1 over TLS/IAM",
+            "performanceMode": "generalPurpose",
+            "throughputMode": "elastic",
+            "reservedCapacityGiB": false,
+            "ownerCapacityRequestGiB": "",
+            "ownerIamAndPosixInputsRequired": true,
+            "enforcedNonrootIdentity": true,
+            "backupOwner": "Foundation atk_backup selection",
+            "automaticBackupPlanCreated": false,
+            "clientMountPerformed": false,
+            "clientAccessVerified": false,
+            "roleExclusivityVerified": false,
+            "requestedRpo": "24h",
+            "requestedRto": "24h",
+            "recoveryObjectivesVerified": false
+          }
+        },
+        {
+          "item": "w:synthetic-default-file-share-service-file",
+          "component": "c:synthetic-default-file-share-service:file",
+          "env": "prod",
+          "kind": "efs-filesystem",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_efs_file_system.efs",
+          "supportingTerraformResources": [
+            "aws_efs_access_point.efs",
+            "aws_efs_mount_target.efs",
+            "aws_efs_file_system_policy.efs"
+          ],
+          "actualSpecification": {
+            "service": "Regional Amazon EFS",
+            "protocol": "NFS4.1 over TLS/IAM",
+            "performanceMode": "generalPurpose",
+            "throughputMode": "elastic",
+            "reservedCapacityGiB": false,
+            "ownerCapacityRequestGiB": "",
+            "ownerIamAndPosixInputsRequired": true,
+            "enforcedNonrootIdentity": true,
+            "backupOwner": "Foundation atk_backup selection",
+            "automaticBackupPlanCreated": false,
+            "clientMountPerformed": false,
+            "clientAccessVerified": false,
+            "roleExclusivityVerified": false,
+            "requestedRpo": "24h",
+            "requestedRto": "24h",
+            "recoveryObjectivesVerified": false
+          }
+        }
+      ],
+      "environmentPolicy": "One private Regional EFS filesystem/application access point per selected environment with actual app-AZ mount targets. Elastic capacity is not reserved GiB; client and recovery acceptance remain owner prerequisites."
+    },
+    "roots": [
+      {
+        "env": "dev",
+        "files": [
+          "migration-plan/apps/aws/dev/01-synthetic-default-file-share-service-context.tf",
+          "migration-plan/apps/aws/dev/02-synthetic-default-file-share-service-file.tf",
+          "migration-plan/apps/aws/dev/03-synthetic-default-file-share-service-monitoring.tf",
+          "migration-plan/apps/aws/dev/outputs.tf",
+          "migration-plan/apps/aws/dev/providers.tf",
+          "migration-plan/apps/aws/dev/variables.tf",
+          "migration-plan/apps/aws/dev/versions.tf"
+        ],
+        "noDefaultOwnerVariables": [
+          "synthetic_default_file_share_service_efs_client_cidrs",
+          "synthetic_default_file_share_service_efs_client_role_arns",
+          "synthetic_default_file_share_service_efs_access_path",
+          "synthetic_default_file_share_service_efs_posix_uid",
+          "synthetic_default_file_share_service_efs_posix_gid",
+          "synthetic_default_file_share_service_efs_permissions"
+        ]
+      },
+      {
+        "env": "prod",
+        "files": [
+          "migration-plan/apps/aws/prod/01-synthetic-default-file-share-service-context.tf",
+          "migration-plan/apps/aws/prod/02-synthetic-default-file-share-service-file.tf",
+          "migration-plan/apps/aws/prod/03-synthetic-default-file-share-service-monitoring.tf",
+          "migration-plan/apps/aws/prod/outputs.tf",
+          "migration-plan/apps/aws/prod/providers.tf",
+          "migration-plan/apps/aws/prod/variables.tf",
+          "migration-plan/apps/aws/prod/versions.tf"
+        ],
+        "noDefaultOwnerVariables": [
+          "synthetic_default_file_share_service_efs_client_cidrs",
+          "synthetic_default_file_share_service_efs_client_role_arns",
+          "synthetic_default_file_share_service_efs_access_path",
+          "synthetic_default_file_share_service_efs_posix_uid",
+          "synthetic_default_file_share_service_efs_posix_gid",
+          "synthetic_default_file_share_service_efs_permissions"
+        ]
+      }
+    ],
+    "nfsOnlyHeldArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-file-share-efs-ui-7FJpgI\\nfs-only-review.zip",
+    "explicitServiceOnlyDeclaration": true,
+    "noSilentServiceFallback": true,
+    "irrelevantAdSmbReservedCapacityFieldsHidden": true,
+    "ownerValuesNotFabricated": true,
+    "cmdbManagedReview": "migration-plan/governance/cmdb/managed-targets-review.csv",
+    "noFakeVmCiOrRelationshipRows": true,
+    "noUnresolvedManagedUpdater": true,
+    "actualPublicSaveReload": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "pageErrors": []
+  },
+  "entryBoundary": "Bounded continuation of genuine original rSx public File Share Plan and two-AZ Foundation; no new wizard or internal Plan writes.",
+  "regressionFixed": {
+    "failingUi": ".work/tmp/aws-file-share-efs-ui-enivc8/failure-page.json",
+    "failingStatus": ".work/tmp/aws-file-share-efs-ui-enivc8/failure.json",
+    "cause": "New FSx conditional visibility excluded blank/undeclared Service, hiding previously available default FSx protocol, capacity and shares.",
+    "sourceCorrection": "Only three local showWhen equality lists include the blank effective-default case; no generic renderer or persisted default materialization change.",
+    "finalUi": "7FJpgI explicitly asserts default protocol/capacity/shares visible before testing EFS."
+  },
+  "checks": [
+    "NFS declaration alone is held and does not silently select EFS; public reset removes that declaration.",
+    "Explicit Serviceefs only is saved; irrelevant FSx capacity/shares/protocol hide immediately, and EFS descriptor omits AD/SMB/reserved-capacity controls on reopen.",
+    "Public Save/reload retains exactly serviceefs, with no fabricated owner POSIX/IAM/client values.",
+    "Two actual Regional EFS environment targets with bound AP/mount/policy, elastic throughput and no reserved GiB; no FSx or AD resource.",
+    "All six required owner deployment variables have no defaults.",
+    "Managed-targets-review CSV exists; CI/assets/relationship CSVs have only headers, and unresolved managed updater script is absent.",
+    "Actual report lists EFS targets and elastic usage, links EFS guide, and explicitly withholds recovery/client readiness."
+  ],
+  "limitations": [
+    "No client mounts, IAM authorization verification, role exclusivity, consumed storage, throughput, recovery or live AWS acceptance.",
+    "No Terraform apply, AD/credential inputs, cloud calls, guest/source/image scripts or service catalog closure."
+  ],
+  "driver": "tools/check-file-share-efs-ui.mjs",
+  "driverSha256": "d18079d68e263249c7034ed5655f20d2283957fa0e6d3fdc837532aee691f769",
+  "independentSourceAndProvider": {
+    "status": "PASS_TAG_CORRECTION_STAGE",
+    "serviceEvidence": "docs/aws-new-efs-file-share-dec16.json",
+    "actualApps": ".work/tmp/efs-final-proof-dEPiok/provider-validation/report.json",
+    "foundationBackendReuse": ".work/tmp/efs-final-proof-dEPiok/foundation-backend-reuse.json",
+    "tagDeltaProviderReuse": ".work/tmp/efs-backup-final-proof-Gw0FO7/provider-reuse-tag-delta.json"
+  },
+  "backupTagCorrection": {
+    "proof": ".work/tmp/aws-efs-backup-report-ui-UaylSR/report.json",
+    "currentAtThatStage": ".work/tmp/aws-efs-backup-report-ui-UaylSR/efs-project.zip",
+    "sourceExact": ".work/tmp/efs-backup-final-proof-Gw0FO7/current-source-exact.json",
+    "independent": ".work/tmp/efs-backup-final-proof-Gw0FO7/independent-artifact.json",
+    "selectionPlanJoin": ".work/tmp/efs-backup-final-proof-Gw0FO7/backup-selection-plan-join.json",
+    "qualifiedPriorProvider": ".work/tmp/efs-final-proof-dEPiok/provider-validation/report.json",
+    "preciseTagDeltaReuse": ".work/tmp/efs-backup-final-proof-Gw0FO7/provider-reuse-tag-delta.json",
+    "limitation": "Historical tag-to-plan correction stage only; shared multi-rule plan semantics are superseded by currentBackupIsolationStage. Do not attribute current tier isolation to this earlier stage."
+  },
+  "currentBackupIsolationStage": {
+    "status": "PASS",
+    "proof": ".work/tmp/aws-efs-backup-isolation-ui-H0CQF8/report.json",
+    "actual": {
+      "status": "ACTUAL_EFS_PER_TIER_BACKUP_AND_CONDITIONS_PASS",
+      "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-file-share-efs-ui-7FJpgI\\actual-public-efs-plan.json",
+      "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-efs-backup-isolation-ui-H0CQF8\\current-public-efs-plan.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-efs-backup-isolation-ui-H0CQF8\\efs-project.zip",
+      "prior": ".work/tmp/aws-efs-backup-report-ui-UaylSR/efs-project.zip",
+      "terraformPathsExact": true,
+      "terraformCount": 24,
+      "allAppAndBackendTerraformExact": true,
+      "foundationChanges": [
+        "migration-plan/terraform/aws/03-backup.tf",
+        "migration-plan/terraform/aws/outputs.tf"
+      ],
+      "actualBackupJoins": [
+        {
+          "filesystemTag": "silver",
+          "selection": "aws_backup_selection.silver",
+          "filter": "Conditions.StringEquals aws:ResourceTag/atk_backup=silver",
+          "plan": "aws_backup_plan.silver",
+          "rules": 1,
+          "ruleName": "silver"
+        }
+      ],
+      "backupJobsOrRecoveryVerified": false,
+      "noOwnerFieldsOrWizardReplayed": true,
+      "providerRepeated": false,
+      "internalStateWrites": false,
+      "awsCalls": 0,
+      "pageErrors": []
+    },
+    "historicalInitialServiceProof": ".work/tmp/aws-file-share-efs-ui-7FJpgI/report.json",
+    "historicalTagJoinStage": ".work/tmp/aws-efs-backup-report-ui-UaylSR/report.json",
+    "distinction": "Current silver selection uses actual Conditions.StringEquals, no legacy selection_tag, and references a plan containing exactly one silver rule. This supersedes the shared multi-rule plan semantics of the earlier join-only stage.",
+    "appBackendTerraform": "Byte-exact UaylSR; only Foundation changed. No wizard/owner-input/app-provider replay.",
+    "backupJobsOrRecoveryVerified": false
+  }
+}

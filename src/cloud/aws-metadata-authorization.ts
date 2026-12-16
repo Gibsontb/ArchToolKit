@@ -1,7 +1,7 @@
 import {parseUniqueJson} from '../core/strict-json.ts';
 import type {BlueprintInput} from '../kit/blueprint.ts';
 
-export type MetadataReader = 'directory-data' | 'control-catalog' | 'free-tier' | 'recommended-actions';
+export type MetadataReader = 'marketplace-entitlement' | 'directory-data' | 'control-catalog' | 'free-tier' | 'recommended-actions' | 'sqs-existing-dlq' | 'sqs-redrive';
 type RecordValue = Record<string, unknown>;
 const object = (value: unknown): value is RecordValue => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exact = (value: unknown, keys: readonly string[]): value is RecordValue => object(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value,key));

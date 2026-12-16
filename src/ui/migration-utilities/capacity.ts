@@ -161,7 +161,7 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
       el('div', { class: 'btn-row' },
         el('button', {
           class: 'btn btn-small', text: 'Download fetch-quotas.sh', attrs: { type: 'button', 'data-control': 'capacity-fetch-quotas' },
-          on: { click: () => downloadFile('fetch-quotas.sh', fetchQuotasScript(v.plan), 'text/x-shellscript') },
+          on: { click: () => downloadFile('fetch-quotas.sh', fetchQuotasScript(v.plan, undefined, {plan:v.plan,design:v.design}), 'text/x-shellscript') },
         }),
         filePicker('Import quotas.json…', '.json,application/json', false, 'capacity-import-quotas', (files) => {
           void files[0]?.text().then((text) => {

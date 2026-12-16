@@ -1,0 +1,130 @@
+{
+  "kind": "archtoolkit.aws-new-rds-mariadb114",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_STANDALONE_MARIADB114_INFRASTRUCTURE",
+  "scope": "Truly owned NEW Database; explicit MariaDB11.4/community/GPL; none or RDS-managed standby only. No whole-product, operational or AWS completion claim.",
+  "trueHomepageProof": ".work/tmp/aws-new-mariadb-ui-c8TvCM/report.json",
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mariadb-ui-c8TvCM\\mariadb-project.zip",
+  "projectSha256": "b7a74427e20af0831669faaedeb3626f7bb57b2e1c757393497eb0ffe6279e51",
+  "currentSourceAllFilesExact": true,
+  "fileCount": 131,
+  "artifactProof": ".work/tmp/aws-new-mariadb-ui-c8TvCM/independent-artifact.json",
+  "actualTargets": [
+    {
+      "id": "d:synthetic-new-mariadb-service-data",
+      "env": "dev",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_db_instance.synthetic_new_mariadb_service_data_dev",
+      "requestedHa": "other-cluster",
+      "multiAz": false,
+      "managedAvailability": "SINGLE_AZ",
+      "availabilityVerified": false,
+      "nativeGroupReplicationConfigured": false,
+      "readReplicaConfigured": false,
+      "actualSpecification": {
+        "engine": "mariadb",
+        "version": "11.4",
+        "instanceClass": "db.r7i.large",
+        "licenseModel": "general-public-license",
+        "storageType": "gp3",
+        "allocatedStorageGiB": 24,
+        "iamDatabaseAuthentication": false
+      },
+      "resourceSha256": "149bbf2822b56fa6db30a7eb0ced6d088ca48b1722e13aff2ebc956327ef1a16"
+    },
+    {
+      "id": "d:synthetic-new-mariadb-service-data",
+      "env": "prod",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_db_instance.synthetic_new_mariadb_service_data",
+      "requestedHa": "other-cluster",
+      "multiAz": true,
+      "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+      "availabilityVerified": false,
+      "nativeGroupReplicationConfigured": false,
+      "readReplicaConfigured": false,
+      "actualSpecification": {
+        "engine": "mariadb",
+        "version": "11.4",
+        "instanceClass": "db.r7i.large",
+        "licenseModel": "general-public-license",
+        "storageType": "gp3",
+        "allocatedStorageGiB": 24,
+        "iamDatabaseAuthentication": false
+      },
+      "resourceSha256": "c6972e4c1c367083da913a5ca18343765d13f45d5b944e1ae7f5aab30b175ff0"
+    }
+  ],
+  "provider": {
+    "proof": ".work/tmp/aws-new-mariadb-ui-c8TvCM/evidence/provider-validation/report.json",
+    "provider": "hashicorp/aws6.74.0",
+    "roots": [
+      {
+        "root": "apps/aws/dev/",
+        "valid": true,
+        "diagnostics": 0
+      },
+      {
+        "root": "apps/aws/prod/",
+        "valid": true,
+        "diagnostics": 0
+      },
+      {
+        "root": "terraform/aws/",
+        "valid": true,
+        "diagnostics": 0
+      },
+      {
+        "root": "backend-bootstrap/aws/",
+        "valid": true,
+        "diagnostics": 0
+      }
+    ],
+    "rootSelection": ".work/tmp/aws-new-mariadb-ui-c8TvCM/evidence/root-selection.json",
+    "reason": "All four fresh actual roots differ from prior SQL names/prefixes; validated once, no claimed common-root reuse.",
+    "liveOperations": false
+  },
+  "controls": {
+    "ownedEngineDefaults": "community/mariadb-11.4/community only when switching owned NEW engine; later explicit intent retained",
+    "normalSetterLoadSaveReload": true,
+    "ha": "Existing other-cluster means RDS-managed Multi-AZ standby only in this profile; production retains standby, nonproduction Single-AZ; none preserved.",
+    "tls": "require_secure_transport=ON; owner CA/hostname/client validation required",
+    "iamDatabaseAuthentication": "omitted",
+    "masterCredential": "RDS-managed Secrets Manager; no password default",
+    "storage": "integer20–65536GiB; autoscale capped65536, omitted without10percent growth headroom",
+    "classes": "known x86 m7i/r7i; validate is not regional offering acceptance"
+  },
+  "verification": {
+    "focusedTests": [
+      "src/cloud/aws-new-mariadb-profile.test.ts",
+      "src/multicloud/plan/aws-new-mariadb.test.ts"
+    ],
+    "priorEngineAppResources": ".work/tmp/mariadb-preservation/report.json",
+    "preservationQualification": "PG/MySQL/SQL application resource bytes exact; older archives differ only by already-qualified Terraform>=1.10 minimum metadata.",
+    "retainedCore": ".work/tmp/aws-core-project-integration-qXxdzi/report.json",
+    "typecheck": ".work/tmp/aws-mariadb-typecheck-delta-dec16.json",
+    "typecheckQualification": "77 baseline diagnostics remain; no new diagnostics, not a global-clean claim."
+  },
+  "sources": {
+    "src/cloud/aws-new-mariadb-defaults.ts": "b9ed29a967d09a49ba394c10828bf0b69dad514a24d6548737e033fe5d9bba7b",
+    "src/cloud/aws-new-mariadb-profile.ts": "12c2e12e75f12211fdd518d5bbf34a446c669bb6bb1c1ce011b5df8c308cf295",
+    "src/multicloud/plan/aws-new-mariadb.ts": "9cce2657ea5e25a58c15ab05575ac455c5f00aae47e75f3d8608c1a4677f2e8a",
+    "src/multicloud/plan/aws-new-mariadb-environments.ts": "5946998340f741af5718d6beb43faab641a8fc318d09aa23140375b621b7db74",
+    "src/multicloud/plan/aws-new-mariadb-procedure.ts": "78d7d11f96715fdbcce5d1258c452a2bdb6dc4c15c40cc0246490b84b4f1dc4d",
+    "src/terraform/blueprints/migration/new-mariadb-context.ts": "2f5d95c3c30271c9b4c8e25f71cd8b6160caa7b80040124aad8ecd629b377efb"
+  },
+  "limits": [
+    "No native Galera/MySQL Group Replication, replicas or cross-region DR configuration.",
+    "Other explicit editions, versions, licence, features, pins and DR remain visible and held outside the finite contract.",
+    "No actual database session, schema/users/data, live deployment, licence entitlement, restore, failover, RPO/RTO or capacity acceptance.",
+    "Private client routing/TLS/least-privilege application credentials and recovery acceptance remain owner prerequisites."
+  ],
+  "primary": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MariaDB.Concepts.VersionMgmt.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/mariadb-ssl-connections.require-ssl.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateDBInstance.Settings.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZSingleStandby.html"
+  ]
+}
+

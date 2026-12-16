@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_COMMERCIAL_NEW_POSTGRESQL_CREATION_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Existing normal Add a service → AWS → Database pattern → managed PostgreSQL → Foundation → Reports creation workflow. Actual example is one synthetic logical PostgreSQL 16 database, default Single-AZ, in us-east-1, with distinct dev and prod RDS resources. This is empty managed-service creation, not database migration or completed application deployment.",
+  "fixed": [
+    "New database decisions now use deploy instead of AWS DMS/pg-logical source migration. Source-free managed PostgreSQL manifests contain no invented vSphere/source identity and retain stable logical database identity plus actual per-environment Terraform addresses.",
+    "Default new-app dev/prod load choices reach actual application roots. Explicit generation environments take precedence, then explicitly saved Governance choices; no saved owner choice is overwritten. Reports displays the chosen environments and their source.",
+    "Actual environment-transformed RDS network keys must match the current Foundation and declare DB subnets across at least two distinct AZs. An actionable finding appears in Reports and application Terraform/deployment manifests are withheld on missing networks/subnets; requested environments and original plan remain reviewable.",
+    "The source-free creation package has no DMS, source collectors/freeze/cutover, guest Ansible, Packer/image build or source-retirement records. It includes managed database creation, credentials/private TLS connectivity and backup/recovery prerequisites.",
+    "Shared AWS Backup resources have one Foundation owner rather than colliding names across Foundation/dev/prod states. RDS native automated backup settings remain in each database resource.",
+    "CI deploys protected Foundation before dev/prod application stages. The actual Foundation landing_zone output is retrieved from its exact state into a private ephemeral variable file, with current caller account/region checks before app planning/apply. No invented output or ambient TF_VAR assumption.",
+    "Recognized Foundation stacks now expose the real canonical landing_zone output as a backward-compatible alias while preserving prefixed outputs; actual ZIP and changed-root provider validation confirm the requested CI/manual interface exists."
+  ],
+  "evidence": {
+    "initialBugAudit": ".work/tmp/aws-new-postgres-ui-LKfzJm/report.json",
+    "genuineNormalUi": ".work/tmp/aws-new-postgres-ui-pNXOrj/report.json",
+    "normalUiScope": "Homepage → Application Migration → Initiative Add a service → AWS → new Database application/default dev+prod load → nine-step greenfield wizard → explicit production/nonproduction Foundation network rows → Save application plan → normal Reports. No initial Plan/inventory import or direct state writes.",
+    "historicalPackageLimit": "pNXOrj qualifies genuine normal entry and retained choices. Later independent review found shared Backup ownership and CI Foundation/input ordering defects; its old package is historical, not final code acceptance.",
+    "finalReport": ".work/tmp/aws-new-postgres-canonical-report-EUoTvV/report.json",
+    "finalArchive": ".work/tmp/aws-new-postgres-canonical-report-EUoTvV/new-postgres-project.zip",
+    "finalArchiveSha256": "00d6b88f7657cfe9198f6f9caad071cfee09927264470104bb58cae0b7f028b8",
+    "finalFiles": 135,
+    "finalDeltaScope": "One supported import of the genuine prior UI Plan and actual Reports download after canonical-output correction. Network-negative/restore behavior is reused from the earlier actual YBSR8Z delta, not claimed re-executed. A test-only mistaken historical-prefix expectation was corrected before clean EUoTvV proof; lWpz9A remains preserved historical driver evidence, no archive was edited.",
+    "independentArtifact": ".work/tmp/aws-new-postgres-canonical-report-EUoTvV/independent-artifact.json",
+    "finalChangedRootValidation": ".work/tmp/aws-new-postgres-canonical-report-EUoTvV/provider-validation/report.json",
+    "providerReuse": ".work/tmp/aws-new-postgres-canonical-report-EUoTvV/provider-reuse.json",
+    "unchangedBackendValidation": ".work/tmp/aws-new-postgres-ui-pNXOrj/provider-validation/report.json",
+    "providerScope": "Final actual canonical Foundation root validated with cached Terraform 1.17.2/hashicorp/aws 6.74.0, zero diagnostics. Two unchanged app roots and backend reused only after matching every actual final Terraform byte/hash to validated inputs. No plan/apply or AWS operations.",
+    "actualCiSourceExact": ".work/tmp/aws-new-postgres-final-report-YBSR8Z/source-ci-exact.json",
+    "ciComponentEvidence": "docs/aws-ci-foundation-handoff-dec15.json",
+    "ciNativeDoubles": ".work/tmp/ci-foundation-native-sWfGEK/report.json",
+    "ciYaml": ".work/tmp/ci-foundation-native-sWfGEK/yaml-validation.json",
+    "ciProofScope": "Actual final scripts match current generated source. Shared native-shell syntax and nine isolated Terraform/AWS/jq/chmod-double cases plus three parsed workflow DAGs support local code behavior; no real OIDC, Terraform state read, SQL session, Linux permission enforcement or cloud operation is claimed.",
+    "focusedTests": {
+      "file": "src/multicloud/plan/new-service-infrastructure.test.ts",
+      "passed": 6,
+      "checks": "Default deploy vs unchanged legacy DMS route; explicit generation/Governance precedence; default dev/prod identity/root mapping and source-free package; dev-only address correctness; missing network/one-AZ fail-closed behavior; GovCloud managed DB still withheld.",
+      "junit": ".work/tmp/aws-new-postgres-final-report-YBSR8Z/focused-tests.xml"
+    },
+    "appRootValidation": ".work/tmp/aws-new-postgres-final-report-YBSR8Z/provider-validation/report.json",
+    "actualNetworkNegative": ".work/tmp/aws-new-postgres-final-report-YBSR8Z/report.json",
+    "canonicalOutput": "Actual final Foundation exports output landing_zone and retains its historical landing-zone_landing_zone output, so the CI/manual handoff requests the real generated interface."
+  },
+  "remainingWork": [
+    "Availability/SLO variants remain separate: load.slo does not currently derive database HA, and this Single-AZ receipt does not meet or guarantee a selected SLO. Manual HA choices, Multi-AZ and other resilience configurations are not qualified by this case.",
+    "Other PostgreSQL versions, Aurora, other engines, multiple/mixed apps, arbitrary managed-service components and GovCloud database creation require separate qualification. The existing GovCloud VM-only boundary remains strict.",
+    "The first CI application plan requires existing approved remote Foundation state/output. Bootstrap Foundation through the approved process first; absent or incompatible output fails explicitly. Automatic cross-job handoff from local Foundation state is unsupported.",
+    "Operators must verify real account/region support, engine/class availability, network/client access, KMS/Secrets Manager permissions and actual provisioning. Create least-privilege application identities/schemas separately and verify PostgreSQL TLS/CA/hostname checks, backups/restores and application acceptance.",
+    "No source migration, data import, SQL operation, guest execution, real cloud deployment, ServiceNow update, client cryptographic validation, authorization or production readiness was performed or inferred.",
+    "No RDS price quote, billing result or savings is supplied by this creation proof; dev/prod managed database capacity and ancillary charges must be priced explicitly.",
+    "This is supplemental finite AWS core workflow evidence, not completion of the RDS catalog, all AWS services, other platforms or outer integration gates."
+  ],
+  "registryEditedByAuthor": false,
+  "catalogScopeChanged": false,
+  "rootRecordScript": "tools/record-aws-new-postgres-service-dec15.mjs",
+  "rootRecordedEvidence": {
+    "date": "2026-12-15",
+    "state": "FINITE_COMMERCIAL_NEW_POSTGRESQL_CREATION_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-new-postgres-service-dec15.json",
+    "actualProjectSha256": "00d6b88f7657cfe9198f6f9caad071cfee09927264470104bb58cae0b7f028b8",
+    "broaderGateClosed": false,
+    "authorizationGranted": false,
+    "liveAcceptanceVerified": false,
+    "sourceMigrationQualified": false,
+    "guestAutomationQualified": false,
+    "sloOrHaQualified": false,
+    "scope": "Normal Add a service/Database/AWS flow; one logical PostgreSQL16 Single-AZ database with distinct dev/prod RDS creation roots, real canonical Foundation output, private managed-credential/TLS/deletion/backup settings and source-free creation procedures. No live deployment, SQL/recovery acceptance, HA/SLO, GovCloud database or broad RDS/catalog qualification."
+  }
+}

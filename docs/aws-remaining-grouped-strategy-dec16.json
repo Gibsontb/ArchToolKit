@@ -1,0 +1,105 @@
+{
+  "kind": "archtoolkit.aws-remaining-execution-strategy",
+  "v": 1,
+  "date": "2026-12-16",
+  "snapshot": "docs/aws-completion-backlog.json",
+  "countsUnmodified": {
+    "catalogEntries": 702,
+    "reviewed": 293,
+    "locallyVerified": 186,
+    "open": 516,
+    "integrationOpen": 4
+  },
+  "meaning": "Open entries are evidence, interface, operational and identity work, not a count of absent implementations. Existing generic raw/native forms are executable authoring engines; qualification must establish their actual offered resource contract rather than repeat guided matrices.",
+  "groups": {
+    "closed-local-review": {
+      "count": 186,
+      "interpretation": "Current queue meaning retained."
+    },
+    "qualify-and-complete-existing-resource-forms": {
+      "count": 228,
+      "interpretation": "Existing forms; batch engine and family-specific corrections before bounded actual package qualification."
+    },
+    "follow-canonical-service": {
+      "count": 16,
+      "interpretation": "Current queue meaning retained."
+    },
+    "qualify-runtime-workflow": {
+      "count": 28,
+      "interpretation": "Real runtime clients/receivers/authorization/transport gaps remain distinct from provisioning authoring."
+    },
+    "qualify-reference-route": {
+      "count": 2,
+      "interpretation": "Current queue meaning retained."
+    },
+    "reconcile-recorded-variant-coverage": {
+      "count": 31,
+      "interpretation": "Recorded guided evidence; full currently offered raw/native/module surface requires exact reconciliation, not automatic closure."
+    },
+    "finish-reviewed-workflow-variants": {
+      "count": 23,
+      "interpretation": "Current queue meaning retained."
+    },
+    "review-and-implement-unwired-entry": {
+      "count": 126,
+      "interpretation": "Identity/availability/source workflow determination; do not invent APIs or infer retired from absent catalog support."
+    },
+    "qualify-uncovered-alias-interfaces": {
+      "count": 5,
+      "interpretation": "Current queue meaning retained."
+    },
+    "qualify-existing-workflow": {
+      "count": 57,
+      "interpretation": "Dedicated source exists; inspect explicit implemented contract and incomplete branches before adding new forms."
+    }
+  },
+  "nextConcreteBatch": {
+    "defect": "Eight equivalent resource/path schedule string contracts were misclassified as Terraform function expressions; SecretsManager also advertised sibling property names as values.",
+    "beforeExample": "aws_secretsmanager_secret_rotation rotation_rules.schedule_expression = rate(4 hours)",
+    "correctBehavior": "Quoted API string only for exact allowlisted resource/path and documented cron/rate kind; var/local/format expressions remain unchanged.",
+    "source": "src/terraform/schema-blueprints.ts",
+    "controlCorrection": "src/terraform/aws-raw-contracts.ts",
+    "localInventory": ".work/tmp/aws-schedule-field-audit-dec16.json",
+    "focusedTests": "src/terraform/aws-schedule-literals.test.ts",
+    "actualPublicUi": "tools/check-aws-schedule-string-browser.mjs (prepared; coordinated build required)",
+    "qualificationLimit": "No service/product operational closure from this engine fix; Backup restore-testing function scope not guessed."
+  },
+  "throughputPlan": [
+    {
+      "priority": 1,
+      "work": "Finish currently selected normal default FileShare path, then run root accepted-core saved-input generation smoke once. Keep actual user flow ahead of catalog accounting."
+    },
+    {
+      "priority": 2,
+      "work": "Use one source inventory of exact current interfaces/variants. Apply shared schema/sanitizer/serialization corrections once with representative public UI tests and exact changed-root validation."
+    },
+    {
+      "priority": 3,
+      "work": "Batch related small coverage-only families, beginning SecretsManager/KMS/ACM protected authoring. Reuse exact guided/native/module body receipts, qualify only uncovered current forms; keep unsupported imported-material/rotation/application semantics explicit."
+    },
+    {
+      "priority": 4,
+      "work": "For 31 coverage-only entries, require exact current builder list and emitted file hashes. Pure source-identical variants can share an existing engine proof; resource effects/dependencies and optional unsupported choices still need explicit findings."
+    },
+    {
+      "priority": 5,
+      "work": "Handle 16 canonical dependency entries after exact interface equality, not name matching. Uncovered alias extras and runtime client work remain separate backlog."
+    }
+  ],
+  "notRecommended": [
+    "516 independent service ceremony scripts or repeated old guided/provider matrices.",
+    "Treating raw form availability, passing provider syntax or a receiving-boundary hold as full live/operational implementation.",
+    "Closing actual offered unsupported options by hiding/removing them or relaxing frozen scope."
+  ],
+  "registryWrites": false,
+  "liveOperations": false,
+  "nextSharedCandidate": {
+    "status": "READ_ONLY_REPRO_NO_IMPLEMENTATION_YET",
+    "entryPoint": "awsCloudFormationBuild('AWS::IAM::Role')",
+    "field": "AssumeRolePolicyDocument",
+    "defect": "Generic JSON.parse silently retains the last duplicate key; duplicate Effect Deny/Allow becomes Allow with zero findings.",
+    "receipt": ".work/tmp/native-json-duplicate-readonly-dec16.json",
+    "proposedBoundedFix": "Reuse existing strict duplicate-aware bounded JSON parser centrally for structured native inputs, preserve valid intrinsic objects, avoid echoing malformed payloads. Verify one policy form plus nested/intrinsic controls rather than per-service wrappers.",
+    "liveOperations": false
+  }
+}

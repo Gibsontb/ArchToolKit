@@ -1,5 +1,5 @@
 /** Existing CA-managed WinRM path; this declaration is not cryptographic or agency approval. */
-                                  
+                                           
 export const GOV_WINRM_CA_ENV='ATK_GOV_WINRM_CA_BUNDLE';
                                                                                                                                                                                                                                                                                                                                                                                                                                                         
 const object=(v        )                            =>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -13,4 +13,11 @@ export function parseGovWindowsTransport(value        )                    {
 export function govWindowsTransport(plan                                  )                              {
  const boundary=plan.awsMigrationBoundary;if(!boundary||!['us-gov-east-1','us-gov-west-1'].includes(boundary.region)||!boundary.windowsTransport)return;
  return parseGovWindowsTransport(boundary.windowsTransport);
+}
+
+/** Matches the static source inventory's first IPv4 choice; never guesses a different NIC. */
+export function govWindowsSourceAddress(w         )                 {
+ const ip=(w.facts?.ipAddresses??[]).map(s=>s.trim()).find(s=>{const a=s.split('.');return a.length===4&&a.every(x=>/^(0|[1-9][0-9]{0,2})$/.test(x)&&Number(x)<=255);});
+ if(!ip||!w.facts?.ipAddresses?.includes(ip))return;
+ const a=ip.split('.').map(Number);return a[0]===10||a[0]===172&&a[1] >=16&&a[1] <=31||a[0]===192&&a[1]===168?ip:undefined;
 }

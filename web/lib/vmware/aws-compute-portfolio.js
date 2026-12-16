@@ -1,4 +1,4 @@
-import{parseAwsEc2RateObservation,                       }from'./aws-price-observation.js';
+import{computeRateIdentity,parseAwsComputeRateInput,                           }from'./aws-compute-rate-input.js';
 export const EC2_PORTFOLIO_SCOPE='REVIEWED_REGIONAL_EC2_LINUX_ONDEMAND_INSTANCE_GROUP_MAPPING';
 export const EC2_MIXED_OS_PORTFOLIO_SCOPE='REVIEWED_REGIONAL_EC2_LINUX_WINDOWS_LI_ONDEMAND_INSTANCE_GROUP_MAPPING';
 export function isEc2PortfolioScope(value        )        {return value===EC2_PORTFOLIO_SCOPE||value===EC2_MIXED_OS_PORTFOLIO_SCOPE;}
@@ -7,7 +7,7 @@ export function isEc2PortfolioScope(value        )        {return value===EC2_PO
                                    
                                
                                                                                                                                          
-                                                                                                                                                                           
+                                                                                                                                                                               
  
                                 
 function object(value        )    {if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Portfolio entries must be objects.');return value       ;}
@@ -22,8 +22,8 @@ export function calculateAwsComputePortfolio(value        )                    {
  if(!isEc2PortfolioScope(input.scope)||input.mappingReviewed!==true||input.currency!=='USD')throw Error('Review the explicit target group mapping and USD scope before calculating.');
  const mixed=input.scope===EC2_MIXED_OS_PORTFOLIO_SCOPE;
  if(!Array.isArray(input.observations)||!input.observations.length||input.observations.length>256||!Array.isArray(input.groups)||!input.groups.length||input.groups.length>1000)throw Error('Use1–256 observations and1–1000 explicitly reviewed groups.');
- const observations=new Map                           (),types=new Set        (),skus=new Set        ();let region='';
- for(const value of input.observations){const row=object(value),key=id(row.id);if(observations.has(key))throw Error('Duplicate observation ID.');const quote=parseAwsEc2RateObservation(row.report);if(!mixed&&quote.operatingSystem!=='Linux')throw Error('The legacy portfolio scope is Linux-only; use the reviewed mixed-OS scope for Windows license-included groups.');if(region&&region!==quote.region)throw Error('This portfolio must use one workload region; price other regions separately.');const typeKey=quote.operatingSystem+':'+quote.instanceType;if(types.has(typeKey)||skus.has(quote.sku))throw Error('Select one unambiguous observation per operating system, instance type and SKU.');types.add(typeKey);skus.add(quote.sku);region=quote.region;observations.set(key,quote);}
+ const observations=new Map                               (),types=new Set        (),skus=new Set        ();let region='';
+ for(const value of input.observations){const row=object(value),key=id(row.id);if(observations.has(key))throw Error('Duplicate observation ID.');const quote=parseAwsComputeRateInput(row.report);if(!mixed&&quote.operatingSystem!=='Linux')throw Error('The legacy portfolio scope is Linux-only; use the reviewed mixed-OS scope for Windows license-included groups.');if(region&&region!==quote.region)throw Error('This portfolio must use one workload region; price other regions separately.');const typeKey=quote.operatingSystem+':'+quote.instanceType;if(types.has(typeKey)||skus.has(computeRateIdentity(quote)))throw Error('Select one unambiguous observation per operating system, instance type and SKU.');types.add(typeKey);skus.add(computeRateIdentity(quote));region=quote.region;observations.set(key,quote);}
  const ids=new Set        (),used=new Set        ();let scale=0,instanceCount=0;
  const amounts=input.groups.map(value=>{
   const row=object(value),key=id(row.id),observationId=id(row.observationId);if(ids.has(key))throw Error('Duplicate target group ID; counts cannot be added twice.');ids.add(key);

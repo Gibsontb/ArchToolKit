@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_MANAGED_CMDB_REVIEW_ONLY_EXPORT",
+  "problem": "Owned synthetic managed-service sizing rows were exported as EC2 CIs and server relationships, allowing the optional updater to register fictitious VMs.",
+  "change": [
+    "Identify actual owned NEW managed pattern components and managed database rows.",
+    "Exclude those placeholders from actionable CI and relationship CSVs.",
+    "Emit managed-targets-review.csv and instance-specific mapping instructions without inventing managed-service CMDB classes.",
+    "Omit the optional updater while managed target mapping is unresolved.",
+    "Preserve actual VM/manual/migration CI and source-retirement behavior."
+  ],
+  "source": [
+    {
+      "path": "src/multicloud/plan/governance/cmdb.ts",
+      "sha256": "e8d3ec38d64a44b3ad1384495ea38c5e30f6528216a75b980985ae3028ff74f0"
+    },
+    {
+      "path": "src/multicloud/plan/governance/cmdb-new-service.test.ts",
+      "sha256": "47ffbfd81f416120d80c3918b2a866cb188a870d05e3d17234c260406b889261"
+    }
+  ],
+  "focusedTestsPassed": 4,
+  "retainedSourceIntegration": ".work/tmp/aws-core-project-integration-IC3Kmj/report.json",
+  "retainedCases": 12,
+  "fullDiagnosticDelta": ".work/tmp/aws-efs-cmdb-typecheck-fixed-delta-dec16.json",
+  "globalTypecheckPassed": false,
+  "normalGuiVerification": {
+    "actualUi": ".work/tmp/aws-file-share-efs-ui-7FJpgI/report.json",
+    "actualProject": ".work/tmp/aws-file-share-efs-ui-7FJpgI/efs-project.zip",
+    "rootReview": ".work/tmp/aws-file-share-efs-ui-7FJpgI/root-independent-review.json",
+    "managedReviewIncluded": true,
+    "actionableCiAndRelationshipRows": 0,
+    "updaterIncluded": false
+  },
+  "terraformSourceChangedByCmdbFix": false,
+  "providerReplayedForCmdbFix": false,
+  "serviceNowWrites": 0,
+  "liveAwsActions": 0,
+  "historicalArtifacts": "Earlier accepted archives retain historical CMDB content; this shared governance-only correction does not retroactively make those archives current-source identical. No older provider roots were replayed for the correction."
+}

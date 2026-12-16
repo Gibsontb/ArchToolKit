@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED",
+  "build": "1239 modules / 16 assets",
+  "scope": "New-origin AWS qualified pattern editor mappings; actual paired API gateway fixed contract and Lambda memory edit. No platform-completion claim.",
+  "actualUi": ".work/tmp/aws-paired-pattern-editor-ui-pN3hqp/report.json",
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-paired-pattern-editor-ui-pN3hqp\\api-gateway-contract-lambda-memory-project.zip",
+  "sha256": "8816a8954f5923f260ad4a8eb2e33e059e9cee0661fe27758bdb789dbfb58d53",
+  "checks": {
+    "gatewayZeroInputsNoOp": true,
+    "lambdaOnlyMemory1024": true,
+    "saveReload": true,
+    "actualTargets": 6,
+    "currentSourceAll133Files": ".work/tmp/api-qualified-editor-final-o1nROh/current-source-exact.json",
+    "artifact": ".work/tmp/api-qualified-editor-final-o1nROh/independent-artifact.json",
+    "onlyTwoChangedAppRootsProvider": ".work/tmp/api-qualified-editor-final-o1nROh/provider-validation/report.json",
+    "foundationBackendReuse": ".work/tmp/api-qualified-editor-final-o1nROh/foundation-backend-reuse.json",
+    "wholeDiagnosticDelta": ".work/tmp/aws-profile-editor-typecheck-delta-dec16.json"
+  },
+  "tests": [
+    "src/ui/application-migration/pattern-editor-model.test.ts",
+    "src/ui/application-migration/pattern-editor-event.test.ts",
+    "src/ui/application-migration/pattern-editor-profiles.test.ts"
+  ],
+  "limits": [
+    "No AWS or application execution",
+    "Required owner artifact, route, explicit AWS_IAM/caller roles and regional logging role remain deployment-time prerequisites",
+    "Other profile mapping coverage is focused component testing, not a new full UI journey for every service",
+    "Original 77 global diagnostic groups remain"
+  ]
+}

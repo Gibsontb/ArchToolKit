@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_GOV_GREENFIELD_LINUX_INFRASTRUCTURE_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Finite source-free GovCloud new Linux VM infrastructure workflow through the existing Initiative Add a service and Application Migration controls. One application, production only, one GovCloud account/region, UNCLASSIFIED or CUI owner declaration, exact approved existing Linux x86_64 HVM EBS AMI. Actual normal UI example is one synthetic Ubuntu 24.04 VM and CUI declaration.",
+  "implementation": {
+    "workflowDiscriminator": "GREENFIELD_LINUX_VM",
+    "existingMgnWorkflowPreserved": "MGN_VM",
+    "declaration": "Existing Constraints boundary declaration, explicit owner evidence, current snapshot review, durable save, dirty invalidation, local reload and portable import review clearing.",
+    "image": "Existing OS dropdown; exact AMI ID/owner/region/architecture and approval/provenance/baseline references. Terraform lookup requires matching owner, image ID, architecture, available state, HVM and EBS root. Actual EC2 instance-type supported_architectures is checked by lifecycle precondition. No commercial catalog default or image creation.",
+    "deployment": "Foundation then application Terraform, with retained GovCloud account/region/FIPS provider and backend binding. Source-free deploy manifest and deployment prerequisites; no MGN/source operations, guest bootstrap, Ansible baseline, Packer/image creation or fictional migration runner. Existing image access, hardening, cryptographic configuration and application deployment remain owner work."
+  },
+  "evidence": {
+    "normalEntry": ".work/tmp/gov-greenfield-ui-xRKbVY/report.json",
+    "normalEntryLimit": "Genuine homepage/Initiative/new-app/load/9-step greenfield wizard/Components VM/Foundation/Constraints flow, then dirty review, reload and portability checks. This earlier package exposed hidden image/Packer outputs and is historical, not final package acceptance.",
+    "finalReport": ".work/tmp/gov-greenfield-final-report-3jhmFL/report.json",
+    "finalArchive": ".work/tmp/gov-greenfield-final-report-3jhmFL/gov-greenfield-project.zip",
+    "finalArchiveSha256": "5403fe4f045d7de2830a6a2fd3d0208906e55d7fe7ae26a48a8561a50236919c",
+    "finalFiles": 129,
+    "finalDelta": "Supported import of the Plan produced by the genuine normal UI, review explicitly cleared, three current-scope owner review fields completed, then actual normal Reports CODE download. No preseeded initial Plan, no direct state writes, no 9-step wizard replay.",
+    "independentArtifact": ".work/tmp/gov-greenfield-final-report-3jhmFL/independent-artifact.json",
+    "providerReuse": ".work/tmp/gov-greenfield-final-report-3jhmFL/provider-reuse.json",
+    "actualAppAndBackendValidation": ".work/tmp/gov-greenfield-ui-xRKbVY/provider-validation/report.json",
+    "actualLandingValidation": ".work/tmp/gov-greenfield-ui-W3SEOW/provider-validation/report.json",
+    "providerScope": "All 19 final Terraform files match the previously validated actual outputs byte for byte. App/backend final actual roots validated with cached hashicorp/aws 6.74.0; landing exact byte reuse. No plan/apply, registry download or AWS operation.",
+    "focusedTests": {
+      "files": [
+        "src/multicloud/plan/aws-gov-greenfield.test.ts",
+        "src/multicloud/plan/gov-greenfield-export.test.ts"
+      ],
+      "passed": 5,
+      "checks": "Exact new-service app/VM scope, source/Windows/nonprod/app mismatch/duplicate-ID rejection, stale AMI review, MGN discriminator isolation, approved AMI/provider/architecture guard, retained stack settings, no unused SSH key, no source manifest, infrastructure-only outputs, ordinary migration runner preserved."
+    },
+    "existingWorkflowReuse": ".work/tmp/gov-greenfield-export-reuse-zLqVsR/report.json",
+    "reuseScope": "Final current shared generation function outputs after pipeline suppression compared with retained actual commercial 98-file and Gov MGN 87-file artifacts; all exact, no SDK/provider/browser rerun.",
+    "cmdbRetirementCorrection": "docs/aws-greenfield-cmdb-retirement-dec15.json",
+    "cmdbScope": "Final actual ZIP retire.csv is header-only; no fabricated discovered-source retirement. Existing target registration is retained, with no ServiceNow operations.",
+    "historicalPackages": [
+      ".work/tmp/gov-greenfield-ui-W3SEOW: execution-root mapping error; actual TF outputs separately validated.",
+      ".work/tmp/gov-greenfield-ui-xRKbVY: genuine normal entry/dirty/reload/portable proof, earlier hidden image artifacts.",
+      ".work/tmp/gov-greenfield-final-report-UiXu61: image/Packer suppression qualified, later fabricated CMDB source retirement found."
+    ]
+  },
+  "limitations": [
+    "All example evidence, AMI ID, rates and owner references are synthetic. No customer authority, availability, entitlement or billing claim.",
+    "No AWS credentials, calls, deployment, image lookup, AMI existence check, application task, POSIX/Ansible execution or live migration occurred.",
+    "Provider validation checks configuration schema, not the existence, current availability, correctness or authorization of the declared AMI and receiving boundary. Actual AMI owner/architecture/state checks occur when the owner runs Terraform plan.",
+    "No Windows, source migration, mixed existing/new estate, database, RDM/shared storage, DR, nonproduction environment, arbitrary managed service or multi-application greenfield qualification.",
+    "Existing Linux image/controller access, guest hardening, keys, host trust, cryptographic modules/modes, approvals, service installation and application/recovery acceptance remain explicit operational prerequisites.",
+    "FIPS endpoint selection and owner-declared references are not CMVP validation, APL approval, ATO or independent authorization.",
+    "This supplements finite AWS core integration evidence; it does not close outer integration gates or the AWS catalog.",
+    "This original archive predates the separately qualified account/FIPS-bound advisory helper in docs/aws-gov-quota-helper-dec15.json and the shared Foundation delta in docs/aws-gov-greenfield-shared-foundation-dec15.json. No live quota or capacity acceptance is established by this original profile proof."
+  ],
+  "registryEditedByAuthor": false,
+  "catalogScopeChanged": false,
+  "quotaReadAcceptanceQualified": false,
+  "rootRecordedEvidence": {
+    "date": "2026-12-15",
+    "state": "FINITE_GOV_GREENFIELD_LINUX_INFRASTRUCTURE_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-gov-greenfield-linux-dec15.json",
+    "actualProjectSha256": "5403fe4f045d7de2830a6a2fd3d0208906e55d7fe7ae26a48a8561a50236919c",
+    "broaderGateClosed": false,
+    "authorizationGranted": false,
+    "liveAcceptanceVerified": false,
+    "guestAutomationQualified": false,
+    "imageCreationQualified": false,
+    "quotaReadAcceptanceQualified": false,
+    "scope": "Existing normal Add a service flow; one production Linux VM application, exact owner-declared existing x86_64 HVM EBS AMI and GovCloud account/region; current Constraints review and actual Reports infrastructure CODE archive. No source migration, guest/image creation, Windows, databases, RDM, DR or other managed-service qualification."
+  },
+  "rootRecordScript": "tools/record-aws-gov-greenfield-linux-dec15.mjs"
+}

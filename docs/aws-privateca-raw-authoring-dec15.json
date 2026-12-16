@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-15",
+  "status": "FIVE_CANONICAL_RAW_AUTHORING_BASELINES_LOCALLY_VERIFIED_PKI_OPERATIONS_OPEN",
+  "canonical": "aws-private-certificate-authority",
+  "alias": "aws-certificate-manager-private-certificate-authority",
+  "build": {
+    "modules": 1174,
+    "assets": 16
+  },
+  "source": {
+    "src/cloud/aws-privateca-raw-expert.ts": "2073f8c851a6010cfab2d4e5c937c33bc736b6bdc156f40926c54f8da12d88e7",
+    "src/cloud/aws-privateca-raw-expert.test.ts": "0ac777372ffadd2578dfdc7770bab92fc331536713d3ad68091a75aa109ef2e8",
+    "src/terraform/aws-raw-contracts.ts": "32055448c058b31209ee1563a576efafd2b1152328d58d2f43d1db08c334fe4c",
+    "src/terraform/schema-blueprints.ts": "bf7a5e5ec2e78387c7ea164963248bb3f0e9afca38b858ed8d52c3a8a5e382b6",
+    "tools/privateca-raw-fixtures.mjs": "99ac06269c27c7880f71f9927052bb3e3d73d4a0bb16c6935cdc53e5f56055ab",
+    "tools/check-privateca-raw-source.mjs": "24f1a69d672f9fd58069e785465b530fd315b4589daca59d3cbbdeb8cad19f56",
+    "tools/check-privateca-raw-browser.mjs": "742ba036671cf80ee370a311a005be44d83a2793805d0ce55e755861c370e5de",
+    "tools/check-privateca-raw-current-reconciliation.mjs": "dc3862c92cece37bbf4f9d191aab71c3b05f959ab63645b0df4a714432a122df",
+    "tools/check-privateca-raw-validation.mjs": "d514d29e313bcc308d972740d3960c85477ecb3109cbb4d3733319437ac6eb92"
+  },
+  "beforeReproducer": ".work/tmp/privateca-raw-before-dbq2ed/report.json",
+  "sourceProof": ".work/tmp/privateca-raw-source-EACAKo/report.json",
+  "actualProof": ".work/tmp/privateca-raw-current-XYNyfd/report.json",
+  "actualGuiReports": [
+    ".work/tmp/privateca-raw-browser-naRWXn/report.json",
+    ".work/tmp/privateca-raw-browser-GyJqAh/report.json"
+  ],
+  "forms": [
+    "aws_acmpca_certificate",
+    "aws_acmpca_certificate_authority",
+    "aws_acmpca_certificate_authority_certificate",
+    "aws_acmpca_permission",
+    "aws_acmpca_policy"
+  ],
+  "tests": {
+    "focused": 3,
+    "strictHelperSchemaAndTestTsc": true
+  },
+  "changes": [
+    "Public PKI fields previously exported literal PEM private keys with zero errors; exact PCA-only guards now withhold export and scrub portable copies without editing source input values. Public file()/var references retained.",
+    "All five validity mode choices retained. Terraform6.74 END_DATE uses RFC3339 text, converted to GeneralizedTime by provider; API/native integer representation is explicitly distinguished. Bad calendar/format rejected, ordinary Terraform refs retained.",
+    "CA requires at least one X.500 subject attribute rather than emitting an empty identity. No forced CommonName or invented owner identity.",
+    "CA restoration7–30days/default30 retained;0blocked. Relevant CRL expiry control limits and supported ACL hints supplied.",
+    "ACM service permission/principal/action semantics distinguished from broader CA resource policy. Every form requires bounded non-secret PKI effect owner reference; not independently verified authority.",
+    "Resource-specific procedures distinguish issued-certificate destroy/replacement revoke, imported-CA-certificate destroy NO-OP, and CA provider disable+delete behavior from native CloudFormation Activation removal."
+  ],
+  "evidence": {
+    "requirements": "Exact five currently offered canonical raw resources preserved, also inherited by historical alias. Prior five-package no0g7q proof is guided only, not used as raw qualification.",
+    "implementation": "Real existing raw resource code plus resource-specific PKI procedures, exact input constraints and saved-copy sanitizer. No new service, SDK client, source metadata regeneration or Gov/auth/SQS changes.",
+    "input-validation": "Three targeted actual-factory tests cover all5validity options, RFC3339/calendar/API-unit error, public-key-reference retention, literal PEM rejection/no echo/saved copy immutability, CA7–30/subject, permission-versus-policy and provider deletion distinctions.",
+    "code-export": "Five actual build1174 raw package exports match every current builder file; disjoint3+2GUI checkpoints independently reconciled rather than replayed. Public CSR/cert/chain vars have no fabricated contents.",
+    "provider-validation": "All five exact actual ZIP Terraform roots use explicitly asserted cached AWS6.74.0 and validate valid=true with zero diagnostics. No plan/apply/provider download/live call; this does not verify IAM or PKI objects.",
+    "browser-flow": "Existing canonical service/engine/resource selectors and all five effect holds. Additional END_DATE integer, CSR/imported-cert private-key, actual Save copy/no mutation,0restoration/emptyDN and principal holds passed. Zero pageerrors/external requests.",
+    "procedures": "Pinned6.74 source-backed issue/revoke, pending CA/charges/CSR/sign/import, CA disable/delete/restoration, NO-OP imported-certificate removal, same-account ACM renewal vs cross-account resource policy/SLR, CRL/OCSP reachability/trust/retention/cost decision sequence.",
+    "cost-inputs": "Actual CA monthly and usage-mode charges start at creation, even pending. Issuance, revocation publication/storage/requests and infrastructure require actual rates/usage; no automatic prices, savings or free pending CA.",
+    "data-boundary": "Synthetic public object refs and synthetic rejected PEM markers only. No real private key/certificate/CSR fetch, signing, trust install, credential/API call, issuance/revocation/import/activation/deletion or recovery. Owner intent/reference grants no ATO/APL/FIPS validation."
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/privateca/latest/APIReference/API_Validity.html",
+    "https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html",
+    "https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-permission.html",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/internal/service/acmpca/certificate.go",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/internal/service/acmpca/certificate_authority_certificate.go",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/internal/service/acmpca/certificate_authority.go",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/acmpca_certificate_authority.html.markdown"
+  ],
+  "priorEvidence": {
+    "guided": "docs/aws-privateca-native-authoring-dec15.json:five current all-builder-file exact guided package reuses with no0g7q prior provider proof. No old matrix replay.",
+    "native": "docs/aws-privateca-native-authoring-dec15.json:four accepted finite native authoring baselines, explicit service-affiliation hold preserved."
+  },
+  "harnessCorrections": "Copied native driver fixture-name typo corrected before any UI export. Existing list-editor Actions adapter was missing after three successful source-exact packages; adapter added and only remaining two cases run. No product workaround or repeated successful three-case/provider/native matrix.",
+  "remainingWork": [
+    "Five raw authoring baselines now have their own actual GUI/provider proof; guided prior proof alone is still not their evidence. Canonical full PKI lifecycle/live review remains open.",
+    "SERVICE_AFFILIATED requires missing service-affiliation fields in shipped forms; native explicit hold and advanced raw workflow remain unimplemented, not hidden or silently substituted.",
+    "Actual hierarchy/root/external-parent signing, public CSR/key/chain identity verification, trust distribution, effective IAM/resource policies/cross-account renewal/SLR, all regional/key/algorithm combinations, recovery/revocation reachability and decommission/live acceptance remain outside local authoring validation.",
+    "FIPS request strings/intent refs do not establish independently validated modules/modes, federal ATO/APL status, classification/receiving/transfer/retention authorization or actual data migration."
+  ]
+}

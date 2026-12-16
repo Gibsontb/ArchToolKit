@@ -1,3 +1,4 @@
+import{webAppCacheContext,boundedWebName}from'../../../cloud/aws-new-webapp-profile.ts';
 /**
  * `<p>_app_managed_cache`, `<p>_app_managed_search` and `<p>_app_nosql`
  * (tier patterns `managed-cache` and `managed-search`, and the §A.4.9
@@ -93,7 +94,7 @@ function awsCache(values: BlueprintValues): HclBlock[] {
     secretVariable(token, `The AUTH token (16–128 characters) of ${app.name}'s cache.`),
     res('aws_elasticache_subnet_group', 'cache', { name: x(`"${pfx}-cache"`), subnet_ids: x(subnetsOf(lz, net, 'db')), tags }),
     res('aws_elasticache_replication_group', 'cache', {
-      replication_group_id: x(`substr("${pfx}-cache", 0, 40)`),
+      replication_group_id: x(webAppCacheContext(values)?boundedWebName(`"${pfx}-cache"`,40):`substr("${pfx}-cache", 0, 40)`),
       description: `${app.name} cache`,
       engine,
       engine_version: engine === 'valkey' ? '8.0' : '7.1',

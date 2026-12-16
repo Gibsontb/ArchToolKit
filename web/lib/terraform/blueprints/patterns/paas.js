@@ -1,3 +1,4 @@
+import{webAppArtifactContext,webArtifactBlocks,webArtifactVariables,boundedWebName}from'../../../cloud/aws-new-webapp-profile.js';
 /**
  * `<p>_app_paas_web` (tier pattern `paas-web`, addendum A.4.1): an app's web
  * tier on the platform's managed web runtime.
@@ -113,6 +114,7 @@ function awsPaas(values                 , findings           )             {
   const pfx = namePrefix(values, app);
   const net = rname(valueOf(values, 'network', 'prod'));
   const runtime = runtimeOf(values);
+  const profile=webAppArtifactContext(values),artifact=webArtifactVariables(app.id);
   const internal = valueOf(values, 'exposure', 'internal') !== 'public';
   const min = numberOf(values, 'instances', 2);
   const max = Math.max(min, numberOf(values, 'max_instances', 6));
@@ -121,28 +123,30 @@ function awsPaas(values                 , findings           )             {
   const setting = (namespace        , name        , value        ) => blk('setting', { namespace, name, value: x(value) });
   const blocks             = [
     ...preamble('aws', values),
+    ...(profile?webArtifactBlocks(app.id,pfx,tags,profile.waf,net,lz,profile.declaredFqdn):[]),
     dat('aws_elastic_beanstalk_solution_stack', 'paas', { most_recent: true, name_regex: EB_STACKS[runtime] }),
     res('aws_iam_role', 'paas_service', {
-      name: x(`"${pfx}-eb-service"`),
+      name: x(profile?boundedWebName(`"${pfx}-eb-service"`,64):`"${pfx}-eb-service"`),
       assume_role_policy: x(jsonencode({ Version: '2012-10-17', Statement: [{ Effect: 'Allow', Principal: { Service: 'elasticbeanstalk.amazonaws.com' }, Action: 'sts:AssumeRole', Condition: { StringEquals: { 'sts:ExternalId': 'elasticbeanstalk' } } }] })),
       tags,
     }),
     res('aws_iam_role_policy_attachment', 'paas_health', { role: x('aws_iam_role.paas_service.name'), policy_arn: 'arn:aws:iam::aws:policy/service-role/AWSElasticBeanstalkEnhancedHealth' }),
     res('aws_iam_role_policy_attachment', 'paas_updates', { role: x('aws_iam_role.paas_service.name'), policy_arn: 'arn:aws:iam::aws:policy/AWSElasticBeanstalkManagedUpdatesCustomerRolePolicy' }),
-    res('aws_elastic_beanstalk_application', 'paas', { name: x(`"${pfx}"`), description: `${app.name} (${runtime})`, tags }),
+    res('aws_elastic_beanstalk_application', 'paas', { name: x(profile?boundedWebName(`"${pfx}"`,100):`"${pfx}"`), description: `${app.name} (${runtime})`, tags }),
     res('aws_elastic_beanstalk_environment', 'paas', {
-      name: x(`"${pfx}-${valueOf(values, 'component') ? rname(valueOf(values, 'component')).slice(0, 12) : 'web'}"`),
+      name: x(profile?boundedWebName(`"${pfx}-${valueOf(values, 'component') ? rname(valueOf(values, 'component')).slice(0, 12) : 'web'}"`,40):`"${pfx}-${valueOf(values, 'component') ? rname(valueOf(values, 'component')).slice(0, 12) : 'web'}"`),
       application: x('aws_elastic_beanstalk_application.paas.name'),
       solution_stack_name: x('data.aws_elastic_beanstalk_solution_stack.paas.name'),
       tier: 'WebServer',
+      ...(profile?{version_label:x('aws_elastic_beanstalk_application_version.paas.name'),depends_on:x('[aws_iam_role_policy_attachment.paas_web_tier, aws_iam_role_policy.paas_artifact_read, aws_vpc_endpoint.paas_bootstrap]')}:{}),
       tags,
     }, [
       setting('aws:ec2:vpc', 'VPCId', `${lz}.network_ids[${q(net)}]`),
       setting('aws:ec2:vpc', 'Subnets', `join(",", ${subnetsOf(lz, net, 'app')})`),
-      setting('aws:ec2:vpc', 'ELBSubnets', `join(",", ${subnetsOf(lz, net, 'web')})`),
+      setting('aws:ec2:vpc', 'ELBSubnets', `join(",", ${subnetsOf(lz, net, profile&&!internal?'public':'web')})`),
       setting('aws:ec2:vpc', 'ELBScheme', q(internal ? 'internal' : 'public')),
       setting('aws:ec2:vpc', 'AssociatePublicIpAddress', '"false"'),
-      setting('aws:autoscaling:launchconfiguration', 'IamInstanceProfile', `${lz}.instance_profile`),
+      setting('aws:autoscaling:launchconfiguration', 'IamInstanceProfile', profile?'aws_iam_instance_profile.paas_instance.name':`${lz}.instance_profile`),
       setting('aws:autoscaling:launchconfiguration', 'SecurityGroups', `${lz}.security_group_ids[${q(`${net}/app`)}]`),
       setting('aws:autoscaling:launchconfiguration', 'DisableIMDSv1', '"true"'),
       setting('aws:ec2:instances', 'InstanceTypes', q(valueOf(values, 'instance_type', 'm7i.large'))),
@@ -150,6 +154,7 @@ function awsPaas(values                 , findings           )             {
       setting('aws:autoscaling:asg', 'MaxSize', q(String(max))),
       setting('aws:elasticbeanstalk:environment', 'EnvironmentType', '"LoadBalanced"'),
       setting('aws:elasticbeanstalk:environment', 'LoadBalancerType', '"application"'),
+      ...(profile?[setting('aws:elbv2:listener:default','ListenerEnabled','"false"'),setting('aws:elbv2:listener:443','ListenerEnabled','"true"'),setting('aws:elbv2:listener:443','Protocol','"HTTPS"'),setting('aws:elbv2:listener:443','SSLCertificateArns','var.'+artifact.certificate),setting('aws:elbv2:listener:443','SSLPolicy','"ELBSecurityPolicy-TLS13-1-2-2021-06"')]:[]),
       setting('aws:elasticbeanstalk:environment', 'ServiceRole', 'aws_iam_role.paas_service.name'),
       setting('aws:elasticbeanstalk:environment:process:default', 'HealthCheckPath', q(valueOf(values, 'health_path', '/health'))),
       setting('aws:elasticbeanstalk:healthreporting:system', 'SystemType', '"enhanced"'),
@@ -160,6 +165,7 @@ function awsPaas(values                 , findings           )             {
       setting('aws:elasticbeanstalk:cloudwatch:logs', 'RetentionInDays', '"90"'),
       setting('aws:autoscaling:updatepolicy:rollingupdate', 'RollingUpdateEnabled', '"true"'),
       setting('aws:autoscaling:updatepolicy:rollingupdate', 'RollingUpdateType', '"Health"'),
+      ...(profile?[blk('lifecycle',{},[blk('precondition',{condition:x('startswith(var.'+artifact.certificate+', format("arn:aws:acm:%s:%s:certificate/", data.aws_region.web_artifact.region, data.aws_caller_identity.web_artifact.account_id))'),error_message:'The application HTTPS certificate must belong to the actual deployment account and region.'}),blk('precondition',{condition:x('data.aws_ebs_encryption_by_default.web_artifact.enabled'),error_message:'Enable and review regional EBS encryption by default before creating Beanstalk instances. This project does not change the account setting.'})])]:[]),
     ]),
     output('endpoint', 'aws_elastic_beanstalk_environment.paas.endpoint_url', 'The environment\'s load balancer.'),
     output('application', 'aws_elastic_beanstalk_application.paas.name'),

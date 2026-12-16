@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-16",
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_FINITE_SCOPE",
+  "actualExistingUi": {
+    "fileShareServiceOptions": [
+      "fsx-windows",
+      "fsx-ontap"
+    ],
+    "protocolOptions": [
+      "smb",
+      "nfs",
+      "both"
+    ],
+    "efsOfferedHere": false,
+    "efsSizingOnly": "FILE_SERVICES.efs",
+    "separateQualifiedGuided": "aws_service_efs",
+    "danger": "fileSpec silently normalizes unrecognized service=efs back tofsx-windows; never infer EFS solely from NFS."
+  },
+  "source": [
+    "src/terraform/blueprints/patterns/file.ts:78-145",
+    "src/cloud/aws-new-file-share-profile.ts",
+    "src/multicloud/plan/aws-default-file-share.ts",
+    "src/cloud/aws-efs-service.ts",
+    "src/multicloud/plan/sizing/file.ts"
+  ],
+  "priorReuse": "docs/aws-efs-expert-authoring-dec15.json",
+  "concreteGaps": [
+    "No EFS AppComponents service option/IR branch currently exists; NFS alternative in current selector is FSxONTAP, not EFS.",
+    "Qualified newFileShare predicate and durable wrapper allow onlyFSxWindows/SMB; exact EFS identity/root/target/env mapping not implemented.",
+    "Separate guidedEFS accepts existing subnet/SGIDs and optionalAP with example UID/GID/path defaults; cannot present these as owner-approved newapp facts.",
+    "NewFoundation-aware profile needs dedicated2049private-client ingress, stable canonical appsubnet keys and actual mounttarget/VPC/AZ guards.",
+    "Newservice filesystem policy must require TLS/IAM/exactAP/explicitapprovedprincipal roles; guidedEFS deliberately leaves shared IAM policy review external.",
+    "EFS is elastic byte storage, not provisionedFSx capacity;2048GiB field must remain planning only, never actualreservation/capacity/SLOclaim."
+  ],
+  "smallestFiniteEfsContract": {
+    "requiresExplicitNewServiceOption": true,
+    "option": "efs",
+    "protocol": "nfs only",
+    "scope": "One newsourcefree commercial FileShare app/component, selected dev/prod, no Gov/DR/migration/data-copy.",
+    "storage": "Regional encrypted GeneralPurpose/Elastic EFS, Foundation same-regionKMS, noOneZone or provisionedthroughputvariant initially.",
+    "network": "One actual mounttarget per selected distinct appAZ in exactFoundationVPC, min2AZfinitepath; stable canonicalkeys, privateIPv4 and requiredownerclientCIDRset nodefault dedicatedNFS2049SG.",
+    "access": "One explicit application accesspoint, enforced nonroot POSIX identity, required no-default rootpath/UID/GID/permissions; no AD/SMB or guessed1000/corp defaults.",
+    "authorization": "Require existing approved same-account IAM clientroleARNset with no defaults. Exact filesystem policy binds roles+TLS+specificaccesspoint and mounttarget access; noClientRootAccess. Clientidentity policy prerequisites documented, no rolecreation or inferred ownerrights.",
+    "capacity": "Owner capacity request retained as planning evidence; actual storage elastic/usage-metered, not reservedGiB or guaranteedthroughput.",
+    "backup": "Explicit backup-management decision needed: reuse currentFoundation tag policy if actualEFSselection supported, or accurateEFSautomaticbackup setting; do not create competing backupplan or claimRPO/restore.",
+    "procedures": "Ordered ownerreview/Foundation→appapply→readonlydescribe filesystem/AP/mounttargets→approvedLinux amazon-efs-utils TLS+IAM+APmount→POSIXmetadata/accessverification→separatewrite/backuprestoreacceptance. No clients/guest/task execution or sampledata.",
+    "artifacts": "Actual perenvfilesystem/AP/mounttarget metadata, targetregistrationonly, noSource/retirement/Packer/guest/migrationrunners; normalPatternEdit→SaveReload→Reports; actualchangedrootsvalidateonce."
+  },
+  "choiceDecision": "Root authorizes explicit EFS option only in NEW File Share profile Service dropdown; legacy service builder/options remain unchanged. Never infer EFS from protocol=NFS.",
+  "primary": [
+    {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html",
+      "fact": "Regional mounttarget perAZ; samefilesystem access through targets."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/network-access.html",
+      "fact": "Client outbound and mounttarget inbound TCP2049 required."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/efs-access-points.html",
+      "fact": "TLS/IAM/AP mounthelper path and IAM mounttarget condition."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/enforce-identity-access-points.html",
+      "fact": "Enforced identity replaces clientUID/GID, root requiresClientRootAccess."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/enforce-root-directory-access-point.html",
+      "fact": "RootcreationneedsownerUID/GID+permissions; existingpermissionsnotrewritten."
+    }
+  ],
+  "operations": false,
+  "reuseSeam": "Existing guided aws-efs-service.ts inline resource HclBlocks can be extracted into pure typed helper and reused with exact-guided-byte regression. Newprofile passes Foundation references/required owner variables; no HCL string patching.",
+  "backupFinding": "Foundation AWSBackup selection resources[*] uses atk_backup tier filter; set exact EFS backup tier tag only with confirmed service/region selection, reuse soleFoundationplan, retain requested RPO/RTO unverified.",
+  "implementation": {
+    "sharedIr": "src/cloud/aws-efs-ir.ts",
+    "profile": "src/cloud/aws-new-efs-profile.ts",
+    "domain": "src/multicloud/plan/aws-new-efs.ts",
+    "procedure": "src/multicloud/plan/aws-new-efs-procedure.ts",
+    "guidedBefore": ".work/tmp/new-efs-guided-pre-extraction-dec16.json",
+    "guidedExactReuse": ".work/tmp/new-efs-guided-extraction-reuse-dec16.json",
+    "focusedTests": 11,
+    "nativeOwnerValidation24": ".work/tmp/efs-owner-input-native/report.json",
+    "scopedTypecheck": ".work/tmp/efs-scoped-typecheck-dec16.log",
+    "scopedResult": "NoEFS/newselectedproductiondiagnostics; sixexistingeditor/profiles/aws.ts void-push diagnostics remain.",
+    "ownerUidGidRange": "Explicit integers1..2147483647, no default, zero rejected",
+    "sourceFree": true,
+    "guestExecution": false,
+    "capacityReserved": false,
+    "roleExclusivityClaim": false,
+    "backup": "NoEFSautomaticbackupPolicy or plan generated; exactexistingFoundation atk_backup selection, requestedRPO/RTO and restoreunverified."
+  },
+  "initialActualUi": ".work/tmp/aws-file-share-efs-ui-7FJpgI/report.json",
+  "supersededBackupLimitation": ".work/tmp/efs-final-proof-dEPiok/backup-binding-limitation.json",
+  "backupCorrection": {
+    "sourceOnlyTfDelta": ".work/tmp/efs-final-proof-dEPiok/backup-binding-source-tf-delta.json",
+    "default": "silver viaexistingpolicy",
+    "explicitOverrides": [
+      "gold",
+      "silver",
+      "bronze"
+    ],
+    "unsupportedNone": "held withoutcoverageclaim",
+    "actualFoundationSelectionJoinEnforced": true,
+    "phantomComputeTarget": false,
+    "providerReplay": "notrequiredifactualdelta remains onlytagliterals; prioractualschema validation retained"
+  },
+  "finalEvidence": "docs/aws-new-efs-file-share-dec16.json",
+  "initialActualUiIsSupersededForBackupBinding": true,
+  "sharedBackupCorrection": "docs/aws-shared-backup-tier-isolation-dec16.json"
+}

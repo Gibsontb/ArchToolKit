@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-15",
+  "service": "amazon-simple-queue-service",
+  "resource": "aws_service_sqs",
+  "status": "qualified bounded standalone-root existing-DLQ extension; overall SQS workflow remains partial",
+  "build": "1163/16",
+  "contract": {
+    "selection": "One existing None/New/Existing dropdown; legacy boolean settings normalize before rendering and building",
+    "regions": ["us-east-1", "us-west-2", "eu-west-1", "us-gov-west-1"],
+    "queueTypes": ["standard", "fifo"],
+    "encryption": ["SSE-SQS", "SSE-KMS"],
+    "identity": "Distinct same-account, same-region and matching queue type; exact source and DLQ ARN",
+    "existingOwnership": "No existing DLQ resource, adoption, deletion or policy overwrite",
+    "metadataPreflight": "Explicit approved metadata handling before credentials; bounded STS/GetQueueUrl/GetQueueAttributes/DescribeKey only; repeated observable metadata and caller checks",
+    "kms": "Exact enabled symmetric canonical source/DLQ key ARNs; source alias/ID resolved and Terraform source pinned to expected canonical ARN",
+    "receipt": "Local 15-minute config-byte/identity/metadata-bound workflow receipt; Terraform preconditions reject absent, stale, mismatched or overlong receipt",
+    "authorization": "Caller/read success and operator references do not verify effective IAM, payload transfer authority, ATO/APL, client crypto, delivery or recovery",
+    "rootScope": "Standalone Add Service Terraform root; generic child-module receipt threading is not qualified"
+  },
+  "proof": {
+    "focusedTests": {
+      "command": "node --experimental-strip-types --test src/kit/blueprint-settings-context.test.ts src/cloud/aws-sqs-existing-dlq.test.ts",
+      "passed": 7
+    },
+    "old12AllBuilderFilesExact": ".work/tmp/sqs-expert-source-reuse-NH13xg/report.json",
+    "realSdkStubber": ".work/tmp/sqs-existing-dlq-tBvRHy/report.json",
+    "sdkCases": "8 regional standard/FIFO SSE-SQS successes plus2 commercial/Gov KMS successes;6 invalid queue/caller/drift cases plus2 disabled-key failures; approval-before-credentials and exclusive-output checks",
+    "sdkVersion": "boto3/botocore1.44.12",
+    "sdkNetwork": "Sockets and DNS blocked; no live AWS calls",
+    "currentExistingActualGui": ".work/tmp/sqs-existing-dlq-browser-7daELM/report.json",
+    "existingGuiCases": "Commercial standard SSE-SQS and Gov west FIFO source+DLQ KMS; exact assets, single selector, wrong-owner/absent-authority guards, no preapproved receipt",
+    "actualDownloadedProvider": ".work/tmp/sqs-existing-dlq-browser-ak07wa/provider-validation.json",
+    "providerResult": "Both actual downloaded roots cached AWS6.74 validate clean with zero diagnostics",
+    "currentExactReuse": ".work/tmp/sqs-existing-dlq-browser-7daELM/reuse.json",
+    "reuseBasis": "Both current actual packages' Terraform/runtime/config bytes exactly match provider-qualified packages; only guide phrase changed; no repeated provider run",
+    "terraformReceiptMock": ".work/tmp/sqs-existing-dlq-browser-ak07wa/receipt-mock.json",
+    "receiptMockCases": "6 native Terraform mock-provider plans: fresh succeeds; missing/wrong-config/expired/extended-TTL/wrong-encryption rejected. No real provider operations",
+    "legacyAndNoneNewActualGui": ".work/tmp/sqs-existing-dlq-browser-wCYsBH/legacy-report.json",
+    "legacyCases": "Actual normal settings-file loads for false/true/none/new display correct selector and export exact source builder files; zero page/external errors"
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+    "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/API_GetQueueUrl.html",
+    "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/sqs_queue"
+  ],
+  "remainingWork": [
+    "Preserve existing SQS policy/trigger integration requirements beyond authoring",
+    "Producer/consumer clients, fair-queue and batching/partial-failure requirements remain open",
+    "Bounded message-redrive operation remains open",
+    "Message migration/drain/cutover/rollback automation remains open",
+    "Other regions and unencrypted existing targets are outside this bounded extension",
+    "Child-module stacks need explicit receipt-variable threading; no automatic child auto.tfvars loading claim",
+    "Saved Terraform plans do not rerun fresh metadata preflight at apply; re-preflight/re-plan and owner review remain required"
+  ],
+  "liveAwsCalls": 0,
+  "liveDeployment": false,
+  "serviceClosureClaim": false
+}

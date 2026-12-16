@@ -94,7 +94,21 @@ export function deliveryStatus(scope,current,reviews={}){
   if(!evidence(reviews.integrations?.[id]))open.push('integration-evidence');
   if(requirements.invalid)open.push('invalid-remaining-requirements');
   if(requirements.items.length)open.push('explicit-remaining-requirements');
-  return {id,state:open.length?'open':'locally-verified',evidence:reviews.integrations?.[id]??null,open};
+  const progress=reviews.integrationProgress?.[id];
+  // Partial records remain visible without promoting them to accepted whole-gate evidence.
+  const partialProgress=progress&&typeof progress==='object'&&!Array.isArray(progress)?{
+   source:`integrationProgress.${id}`,
+   state:typeof progress.state==='string'?progress.state:null,
+   evidence:evidence(progress.evidence)?progress.evidence:null,
+   ...(evidence(progress.qualifiedScope)?{qualifiedScope:progress.qualifiedScope}:{}),
+   references:Object.entries(progress).flatMap(([key,value])=>value&&typeof value==='object'&&!Array.isArray(value)&&(evidence(value.evidence)||evidence(value.proof))?[{
+    key,...(evidence(value.evidence)?{evidence:value.evidence}:{}),...(evidence(value.proof)?{proof:value.proof}:{}),
+    ...(typeof value.broaderGateClosed==='boolean'?{broaderGateClosed:value.broaderGateClosed}:{}),
+   }]:[]),
+   remainingWork:requirements.items,
+   grantsWholeGateClosure:false,
+  }:undefined;
+  return {id,state:open.length?'open':'locally-verified',evidence:reviews.integrations?.[id]??null,open,...(partialProgress?{partialProgress}:{})};
  });
  const counts={catalogEntries:items.length,reviewed:items.filter(i=>i.disposition!=='unreviewed').length,locallyVerified:items.filter(i=>i.state==='locally-verified').length,open:items.filter(i=>i.state==='open').length,integrationOpen:integration.filter(i=>i.state==='open').length};
  return {platform:scope.platform,meaning:'Explicit review evidence, not a live deployment or authorization claim. Wiring and passing unrelated tests cannot close service or variant gates.',softwareComplete:!errors.length&&!counts.open&&!counts.integrationOpen,liveDeployment:'not-run-or-not-recorded',counts,scopeErrors:errors,services:items,integration};

@@ -1,0 +1,51 @@
+{
+  "status": "FINITE_COMMERCIAL_NEW_LINUX_VM_DEPLOYMENT_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Normal commercial Add a service → AWS → file-share component explicitly changed to VM → new Linux application with default dev/prod load → Foundation → Reports. Two planned synthetic workload identities, each emitted once only in its declared environment. This is new-resource/guest configuration authoring, not migration of a discovered VM or completed application deployment.",
+  "actualNormalUi": ".work/tmp/aws-new-linux-ui-46dFrQ/report.json",
+  "actualArchiveSha256": "d0c1b4548e485a5ba245b6658c02963795802b44033aa658bbc0f032cc8d7704",
+  "actualProviderProof": ".work/tmp/aws-new-linux-ui-46dFrQ/provider-validation/report.json",
+  "fixed": [
+    "Commercial new Linux deployment is separate from Gov/managed no-guest infrastructure scope; source absence is truthful and deploy no longer falls through to pending migration commands.",
+    "New-origin tier-pattern edits invoke the established synthetic sizing API on the current selected platform. Unchanged selections and migration-origin rows are retained. The normal VM dropdown now creates the actual planned environment rows before export rather than fabricating them at generation.",
+    "New VM sizing already creates separate environment rows; the environment adapter filters original generated grids by each planned row environment and preserves its exact name, size and stable resource key. It does not clone or rescale those rows again.",
+    "Selected default dev/prod environments and explicit Governance/generation precedence reach Reports and actual app roots. Deployment evidence binds actual generated resource addresses, plan/item/environment tags and environment-limited guest selectors.",
+    "Cloud-init key-only ansible user, public-key variable, guest baseline/site, dynamic inventory, host-key checking and optional image/Packer tooling remain. Source inventory, executable source collectors and migration wave/freeze/pending runners are absent.",
+    "New Linux guest environment membership requires the actual environment tag as well as stable planned item membership, avoiding dev/prod cross-assignment.",
+    "Existing catalog OS-kind classification identifies Linux; unsupported/non-Linux rows are not silently included through a negative Windows prefix check. Actual Ubuntu project bytes are unchanged by this failed-guard-only correction.",
+    "Per-app explicit cloud-IAM-only guests receive no AD join, AD-domain validation or AD credential requirement. Other applications retain explicit AD join membership. Global owner identity/DNS is not rewritten; nondefault global AD conflicts yield an actionable reconciliation error.",
+    "New Linux guest SSH requires independently approved known_hosts with StrictHostKeyChecking=yes, without first-key auto-trust. Legacy/migration behavior is unchanged. Ansible instructions use actual selected environment limits, not broad migration wave/app selectors or a false Foundation-root inventory fallback."
+  ],
+  "verification": "Five new focused tests plus existing design/RDS/Gov tests pass. Four actual downloaded Terraform roots (dev/prod apps, Foundation, backend) validate with cached AWS6.74 and zero diagnostics. No plan/apply/provider network, SSH, cloud-init, Ansible or image build ran. Original failed normal UI J9Ogif truthfully caught omitted synthetic regeneration before corrected actual 46dFrQ flow.",
+  "broaderGateClosed": false,
+  "liveAwsCalls": 0,
+  "sharedReviewsWritten": false,
+  "normalArchiveSha256": "84ceb46dd81fd4be1a8ebbb8a85178313711957d696c93a0331e9bfbb922e27b",
+  "finalGuestDelta": ".work/tmp/aws-new-linux-final-report-jfOKGd/report.json",
+  "historicalOsKindConformance": ".work/tmp/aws-new-linux-ui-46dFrQ/source-conformance.json",
+  "finalVerification": {
+    "actualDelta": "Supported prior genuine-normal Plan file input to Reports; not a second homepage journey or internal state seed.",
+    "allTerraformFilesExact": 26,
+    "newProviderRuns": 0,
+    "currentWholeProjectSource": "Root-only recorder regenerates actual final archived Plan and compares every current generated file byte-for-byte before recording.",
+    "scope": "No AD join/vault, strict host keys, actual dev/prod guest commands, two stable targets, baseline/cloud-init/SSH/image tooling retained; no actual guest commands or deployment."
+  },
+  "existingState": "Earlier wrongly cloned exports require explicit owner state/identity/backup/plan review; no automatic state movement or deletion. Keyed EC2 prevent_destroy remains enabled.",
+  "sha256": {
+    "src/multicloud/plan/aws-new-linux-deployment.ts": "27a20b59a5b29768a4e6eda764a2a4b70dabf0d4d7f7c858c98da56920f2c677",
+    "src/multicloud/plan/new-service-infrastructure.ts": "a7d7e95f1ff09162554dce161173543bd8e5f886cf15d38d803548728c92dea2",
+    "src/multicloud/plan/apps/recommend.ts": "dbd97e67f7d7698be7539b4c810092b3cfdc89ccc1d1825df411e4b92bc24adb",
+    "src/multicloud/plan/apps/generate.ts": "b8ab39543478e2648f338fda8b455f91bc2d8aafe4c6d35aca201a7febd7a57f",
+    "src/multicloud/plan/generate/inventory.ts": "3bd251d740bba61b8cb7148fd54c861bea8f02f8b34c21a19a6feae64a6fd992",
+    "src/multicloud/plan/generate/ansible.ts": "3e3d028ac8638828473974705b67a1d947be96ba3183996da18185eb9b3b163c",
+    "src/multicloud/plan/execute/kit.ts": "a35ab9d95468b762b845e1bded4aab4f83defb732cd33b0f3349709be6ccde21",
+    "src/multicloud/plan/execute/manifest.ts": "537bb44460ea7b45d195b65d8ab89544768562eb84db16d28d439f816436a53f",
+    "src/ui/multicloud/project.ts": "44578d1ca48c08704a2bba8db940d66a96c9073809ce1b1581a64c7a00c384b4",
+    "src/ui/migration-utilities/reports.ts": "c824bab96ec66269c1298bbda0485f155462b39b901945ddc08203aed923abfa",
+    "src/testing/aws-new-linux.ts": "8445c4e8f59c381624ebb11eb01f151fa8a28ad1be9c0d2ce550a4f0764dc4d5",
+    "src/multicloud/plan/aws-new-linux-deployment.test.ts": "2f5d467841cfd0caa2b05ab15ce30f4d17296f4871eb5170e04326becad33ad4",
+    ".work/tmp/aws-new-linux-ui-46dFrQ/report.json": "8fbf5378ecd699a62ae244b1cd65468c0ee85a102a281f1d6cb3c979edbc2684",
+    ".work/tmp/aws-new-linux-final-report-jfOKGd/report.json": "9649b4ba7df1a844269c7bdf6b001cca6abdcea6c2032ddd347000df9059eb4c",
+    ".work/tmp/aws-new-linux-ui-46dFrQ/provider-validation/report.json": "3f9799b14651a77b7bab38454c1f097f4b5033d8d4d7bb334df033ce1cc364bf"
+  }
+}

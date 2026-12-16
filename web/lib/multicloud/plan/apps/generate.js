@@ -1,3 +1,18 @@
+import{commercialNewTwoRdsParts}from'../aws-new-two-rds.js';
+import{commercialNewEfsParts}from'../aws-new-efs.js';
+import{commercialNewKafkaParts}from'../aws-new-kafka.js';
+import{commercialDefaultFileShareParts}from'../aws-default-file-share.js';
+import{commercialDefaultStaticParts}from'../aws-default-static-site.js';
+import{assertNewDefaultTemplateReleaseAllowed}from'../new-default-template-policy.js';
+import{commercialDefaultMessagingParts}from'../aws-default-messaging.js';
+import{commercialDefaultBatchParts}from'../aws-default-batch.js';
+import{commercialDefaultApiParts}from'../aws-default-api.js';
+import{commercialNewEventInfrastructure}from'../aws-new-event-infrastructure.js';
+import{commercialDefaultWebAppParts}from'../aws-default-webapp.js';
+import{commercialNewManagedContainerComposition}from'../aws-new-managed-container-composition.js';
+import{commercialNewLinuxRdsComposition}from'../aws-new-linux-rds-composition.js';
+import{assertNewManagedRdsCreationAllowed}from'../new-managed-rds-policy.js';
+import{isCommercialNewWindowsDeployment}from'../aws-new-windows-deployment.js';
 import {assertDependencyExportAllowed} from '../dependencies.js';
 import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.js';
 import{awsMigrationBoundaryFindings}from'../aws-migration-boundary.js';
@@ -34,6 +49,8 @@ import { writeSettings } from '../../../kit/settings-file.js';
                                                         
 import { designPlan } from '../design/index.js';
 import { ansibleFiles } from '../generate/ansible.js';
+import{isSourceFreeInfrastructure,infrastructureGuideFile,isCommercialNewManagedRds}from'../new-service-infrastructure.js';
+import{isCommercialNewLinuxDeployment}from'../aws-new-linux-deployment.js';
 import { terraformFiles } from '../generate/terraform.js';
 import { DEFAULT_GENERATE, PLATFORM_LABELS, PLATFORM_VALUES, slugName } from '../options.js';
 import { withPatternMappers } from '../patterns/index.js';
@@ -138,7 +155,7 @@ function readme(plan      , slice      , folder        , modes                  
     '## What is in it',
     '',
     ...platforms.map((p) => `- \`terraform/${p}/\`: one root module for ${PLATFORM_LABELS[p]}, holding every application here that lands on it. The landing zone is ${modes[p] === 'shared' ? 'shared: it comes from the landing-zone project' : 'included in the stack'}.`),
-    ...(Object.keys(files).some((f) => f.startsWith(`${folder}/ansible/`)) ? ['- `ansible/`: the configuration of these applications\' servers (`ansible-playbook site.yml`).'] : []),
+    ...(Object.hasOwn(files,`${folder}/ansible/site.yml`)?['- `ansible/`: the configuration of these applications\' servers (`ansible-playbook site.yml`).']:isSourceFreeInfrastructure(plan)?[isCommercialNewManagedRds(plan)?'- `ansible/README.md`: managed RDS creation, private TLS connectivity and recovery prerequisites; no guest playbook.':'- `ansible/README.md`: existing-image guest/access prerequisites only; no guest playbook is emitted.']:[]),
     '- `app-plan.json`: these applications as a plan, to open on Application Migration or Migration & Utilities.',
     '- `decision/app-record.md`: why each application lands where it does, compared across the platforms.',
     '',
@@ -158,10 +175,11 @@ function readme(plan      , slice      , folder        , modes                  
     '',
     '```sh',
     ...platforms.map((p) => `terraform -chdir=terraform/${p} init && terraform -chdir=terraform/${p} apply`),
-    ...(Object.keys(files).some((f) => f.startsWith(`${folder}/ansible/`)) ? ['cd ansible && ansible-galaxy install -r requirements.yml && ansible-playbook site.yml'] : []),
+    ...(Object.hasOwn(files,`${folder}/ansible/site.yml`) ? ['cd ansible && ansible-galaxy install -r requirements.yml && ansible-playbook site.yml'] : []),
     '```',
     '',
     'Each `terraform/<platform>/README.md` lists what to sign in with and the sensitive variables to export from your vault. Credentials are never written into these files.',
+    ...(commercialNewEfsParts(plan)?['','This provisions private encrypted Regional EFS infrastructure, not a source migration or preconfigured guest. Read AWS-NEW-EFS.md and the actual environment filesystem/access-point/mount resources. Owner IAM/POSIX inputs, client mount and backup/recovery acceptance remain prerequisites.']:commercialDefaultMessagingParts(plan)?['','This provisions private RabbitMQ infrastructure only. Follow AWS-NEW-MESSAGING.md and the actual environment broker targets; no source, guest, queue/user setup or message-delivery acceptance is supplied.']:isCommercialNewLinuxDeployment(plan)?['','This is a new commercial Linux VM deployment, not a source migration. Follow AWS-NEW-LINUX-DEPLOYMENT.md and the actual environment targets. Cloud-init, key-only guest access, Ansible and optional image tooling are retained; verify image compatibility, package/network reachability and actual host keys before configuration. Guest/application acceptance is not implied.']:isSourceFreeInfrastructure(plan)?['',isCommercialNewManagedRds(plan)?'This creates an empty managed RDS service, not a source migration. Read ansible/README.md for provisioning, managed credentials, private TLS connectivity and backup/recovery prerequisites. No guest/image/source automation is included.':isCommercialNewWindowsDeployment(plan)?'This creates stock LI Windows 2022 infrastructure only. Read AWS-NEW-WINDOWS-INFRASTRUCTURE.md: no guest automation, WinRM bootstrap, passwords or verified SSM access are provided.':'This is new-service infrastructure from an approved existing AMI only. Read ansible/README.md for existing guest/access/host-key/baseline prerequisites; no cloud-init ansible user, automatic guest/application deployment, source freeze, replication or migration rollback is included. Review a Terraform rollback/change plan for new resources and retained data independently.']:[]),
     '',
     ...(deploy.length > 0 ? ['## How each cloud takes it', '', ...deploy.flatMap((d) => d.readme)] : []),
   ];
@@ -214,7 +232,21 @@ function appRecord(plan      , slice      , options                 )         {
  * the same, and its rows in the shared grids are the same rows.
  */
 export function generateAppStack(plan      , appIds                   , options                  = {})                 {
+  if(commercialNewTwoRdsParts(plan))throw Error('Two independent new database apps require full Reports with both owned databases and all selected environment roots; standalone slices are not this finite workflow.');
   assertDependencyExportAllowed(plan);
+  assertNewDefaultTemplateReleaseAllowed(plan);
+  if(commercialDefaultFileShareParts(plan))throw Error('New File Share requires full Reports with selected-environment FSx filesystems, required owner directory/access and share/ACL procedures.');
+  if(commercialDefaultStaticParts(plan))throw Error('Use full Reports for actual static-origin/distribution environments and publishing prerequisites.');
+  if(commercialNewEfsParts(plan))throw Error('Use full Reports for actual selected-environment EFS/AP/mount identities; an unbound app slice is not this finite creation workflow.');
+  if(commercialNewKafkaParts(plan))throw Error('Use full Reports for actual selected-environment private MSK roots/targets; standalone app slices are not this finite workflow.');
+  if(commercialDefaultMessagingParts(plan))throw Error('Use the full Reports project for selected-environment Messaging brokers and verified target identities; an unbound single app slice is not this creation workflow.');
+  assertNewManagedRdsCreationAllowed(plan);
+  if(commercialDefaultApiParts(plan))throw Error('Default API requires full Reports with actual paired Lambda/REST/RDS environment resources and owner inputs; standalone slices cannot export a sample.');
+  if(commercialDefaultWebAppParts(plan))throw Error('Default web application creation requires the full Reports project with verified per-environment owner-artifact, relational database and cache resources. Standalone application slices are not exported.');
+  if(commercialDefaultBatchParts(plan))throw Error('Batch pipeline requires full Reports with exact environment job, queue, workflow, object-store and database targets; no standalone sample/source slice is exported.');
+  if(commercialNewEventInfrastructure(plan))throw Error('New event infrastructure requires the full Reports project with verified per-environment Lambda, RabbitMQ and object-store targets. No standalone sample/source slice is exported.');
+  if(commercialNewManagedContainerComposition(plan))throw Error('New EKS/RDS/RabbitMQ composition requires the full Reports project with verified per-environment managed resources. Standalone application slices are not exported.');
+  if(commercialNewLinuxRdsComposition(plan))throw Error('New Linux/RDS composition requires the full Reports project with verified per-environment VM and database roots. Standalone application slices are not exported for this composition.');
   const findings            = [];
   const folder = sliceFolder(plan, appIds);
   // A Gov review binds the original full scope. Do not silently mutate app
@@ -298,7 +330,7 @@ export function generateAppStack(plan      , appIds                   , options 
   return {
     files: sorted,
     findings,
-    handoffs: { terraform: envelopes, ansible: an.envelope },
+    handoffs: { terraform: envelopes, ...(!isSourceFreeInfrastructure(plan)?{ansible:an.envelope}:{}) },
     folder,
     slice,
     decision,

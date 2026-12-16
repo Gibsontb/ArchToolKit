@@ -298,6 +298,9 @@ export function landingZoneLocal(cloud          , entries                       
   const missing = landingZoneKeys(cloud).filter((k) => entries[k] === undefined);
   if (missing.length > 0) throw new Error(`landing_zone local is missing ${missing.join(', ')}`);
   const ordered = Object.fromEntries(landingZoneKeys(cloud).map((k) => [k, entries[k]          ]));
+  // Output provenance for guarded CI handoffs; legacy consumer inputs keep
+  // their existing shape and do not gain a new required attribute.
+  if (cloud === 'aws' && entries.account_id !== undefined) ordered.account_id = entries.account_id;
   return {
     type: 'locals',
     comment: 'The landing-zone contract: every other migration blueprint in this stack reads\nlocal.landing_zone, so there is one of it per stack.',

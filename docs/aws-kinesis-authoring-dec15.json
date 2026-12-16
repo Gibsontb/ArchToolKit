@@ -1,0 +1,46 @@
+{
+  "status": "FINITE_OFFERED_AUTHORING_ROOT_RECORDED",
+  "rootRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-kinesis-authoring-dec15.mjs --accept",
+  "actualExtras": ".work/tmp/kinesis-expert-browser-QooGSU/report.json",
+  "actualCanonicalRaw": ".work/tmp/kinesis-expert-browser-IZp3bB/report.json",
+  "actualModule8760": ".work/tmp/kinesis-expert-browser-2pfsYx/report.json",
+  "guidedReuse": ".work/tmp/kinesis-expert-browser-QooGSU/guided-three-browser-reuse.json",
+  "evidence": {
+    "requirements": "Current canonical guided1/raw2 and alias offeredunion guided1/raw4/native4/Ansible1 exact IDs inspected. Historical checkpoint924–928 explicitly authoring+metadata/migration procedures, not record producer/consumer IAM/application execution. No prior canonical review/serviceProgress requirement exists; alias remaining work is preserved by recorder.",
+    "implementation": "Original guided encrypted protected stream/consumer/expected owner/KMS/metadata inspector unchanged; new scoped7extra+2canonical resource guides and effect guards. Existing modes, encryption choices, module states, policies and destination options retained.",
+    "input-validation": "Five focused tests pass. NativeChannel exactlyone destination and deliberate delivery intent; rawbilling/policy/unencrypted/forceddelete and moduleabsent/encryptiondisable review; positivepresent shards; actual11.1source requires shards for allpresent but only checksretentionminimum24. Currentservice24–8760 guard preserves2555/8760, exactJinja references; stale168docs not used as ceiling.",
+    "code-export": "Actual9expert currentpackages allsourcefiles exact (2rawextras+2canonicalraw+4native+freshmodule8760). Prior guided3all8builderfiles exact including originalJSONconfiguration; separatePythonmutatedSDKfixture configsemantic-only not misrepresented asbyteexact.",
+    "provider-validation": "FouractualrawZIP roots cachedTerraform1.17.2/AWS6.74 valid0diagnostics; fouractualnative templates cfnlint1.61 clean. Finalactualmodule YAML/PyYAML types/choices againstofficialcommunity.aws11.1data; pinnedGitHubimplementation inspected, noactualAnsibleCLI. Guided3actualZIP exact reuses priorAWS5.100cleanresults; original29SDKdoubles and7Terraformmockplans retained, notnewexecutions.",
+    "browser-flow": "ActualexistingAddService dropdowns and9expertformdownloads; raw/nativeeffectintentnegatives, module1hour/delete negatives, fresh8760positive. Zero page/externalerrors; sourcepaths remainrealcurrentforms. Originalguided3browserpackages allsourceexact reused, no oldmatrixreplay.",
+    "procedures": "Specificbillingcommitment, resourcepolicyaccess/recovery, ChannelON_DEMANDsource/S3xorS3Tables/PassRole/key/destination/delivery, native/rawcapacity/retention/encryption/metrics/warmthroughput/consumerdeletion, modulepresent/absent/encryption/tag/collectionprerequisites. Actual applicationreplay/checkpoint/cutover/duplicatehandling prescribed separately, notfabricatedimplementedrecordAPI.",
+    "cost-inputs": "Regionalshards/onDemandingest/read, retention, fanout, warmthroughput, commitment, delivery/destinationstorage/KMS/transfer ownersupplied costs. No VM-derivedstreambill, automaticTCOsaving, eligibility or actualbillclaim.",
+    "data-boundary": "Syntheticlocalauthoring/offlinechecks only;0AWSoperations. Exactowner/region/policy/key/controller/receiving/transfer/retention/classification and civilian/DoD/StateAPL/crypto/ATO evidence ownerreviewedseparately. Intent/reference doesnotverifyauthority; TerraformcreationdefaultendpointnotclaimedFIPSbecausemetadataINSPECTusesit."
+  },
+  "sha256": {
+    ".work/tmp/kinesis-expert-browser-QooGSU/report.json": "f341bff864bd98733b3534bd05a8578980a6cdf2ef42a754f39527c715135624",
+    ".work/tmp/kinesis-expert-browser-IZp3bB/report.json": "3149c634866831a8d0657a51dc222f90456610e1c22fe2dfbce0b3540633a8f9",
+    ".work/tmp/kinesis-expert-browser-2pfsYx/report.json": "9535283c65f88c6ad1fbc52601087e20b1311989fff96f4ea1573c3e9d2f47cf",
+    ".work/tmp/kinesis-expert-browser-QooGSU/guided-three-browser-reuse.json": "85c5e9bd6796bb98478d2eb6a1ede96c805381da91c530c7b9625c38a9a2be24",
+    ".work/tmp/kinesis-expert-browser-QooGSU/official-kinesis_stream.py": "b0582740905916fed180746b7ace74aa3eae5c51c9c1afb8e1c91f155a1f6141",
+    ".work/tmp/kinesis-expert-browser-QooGSU/final-guide-reconciliation.json": "0ada18ab9edb7d46685d7f57089cd5ea8ec6532b731e05fd9d65a72f6a03a3fc",
+    ".work/tmp/kinesis-expert-browser-IZp3bB/raw-source-exact.json": "a0b5c937a69c87b4bae7db9541305e59eef81311422658d424a8dd313cc5cea5",
+    "src/cloud/aws-kinesis-expert.ts": "c198953dcb729db70bd8db8a49dc8a76ae7c044195a65a17b518bd3c7173c6ac",
+    "src/cloud/aws-kinesis-service.ts": "9a52ce557689b1b2fa94bec339762e23cc014c298a224210b91772bfc98fc98c",
+    "src/cloud/aws-kinesis-files.ts": "6abba05d6935b8b7e6fbd33952e88e46b68b42314f5d73b55f01f2db23861865",
+    "src/testing/aws-kinesis-expert-fixtures.ts": "07da1ddd9c48bc904b9245a0612fddf00ae824caa6dfd701279b888ba99a2583"
+  },
+  "scope": "Finite current offered authoring contracts, not whole Kinesis service or live deployment.",
+  "explicitLimits": [
+    "No real record read/write/subscribe/replay/copy/cutover, liveIAM/KMS/application/delivery/quotas/pricing/authority acceptance.",
+    "Arbitrary expert expression and nested dependency combinations require actual owner plan/change-set verification; local representative validation is not a combinatorial proof.",
+    "No all-region availability/FIPS crypto certification claim."
+  ],
+  "sources": [
+    "https://raw.githubusercontent.com/ansible-collections/community.aws/11.1.0/plugins/modules/kinesis_stream.py",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesis-channel.html",
+    "https://docs.aws.amazon.com/streams/latest/dev/service-sizes-and-limits.html"
+  ],
+  "liveAwsCalls": 0,
+  "sharedReviewWritten": true
+}

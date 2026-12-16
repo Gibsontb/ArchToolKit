@@ -1,0 +1,96 @@
+{
+  "status": "LOCALLY_VERIFIED_TRUE_HOME_NEW_ORACLE19C_SE2_LI",
+  "date": "2026-12-16",
+  "build": "1271 modules / 16 assets",
+  "actualUi": {
+    "report": ".work/tmp/aws-new-oracle-ui-Lx0v3n/report.json",
+    "zip": ".work/tmp/aws-new-oracle-ui-Lx0v3n/oracle-project.zip",
+    "sha256": "cd14c01d769958952fe3c7a12fc92154715e17f79a15743eaea6909e249fbadc",
+    "publicPlan": ".work/tmp/aws-new-oracle-ui-Lx0v3n/actual-public-oracle-plan.json",
+    "initialPlan": ".work/tmp/aws-new-oracle-ui-Lx0v3n/initial-homepage-new-database-plan.json",
+    "initialPlanImported": false,
+    "steps": [
+      "Homepage Add a service AWS",
+      "New Database template and existing nine-step public wizard",
+      "Public Foundation two app and two database AZ subnets per environment",
+      "Existing Databases Engine Oracle selection derives oracle-se2/oracle-19c/li",
+      "Unrelated public Load peakRps+1 retains engine defaults and database identity",
+      "Public Save settings and reload",
+      "One Reports ZIP"
+    ],
+    "defaultEditionVersionLicenceNotSeparatelyEdited": true,
+    "ha": "none"
+  },
+  "actualArtifact": {
+    "scopeKind": "archtoolkit.aws-new-oracle19c",
+    "workflow": "NEW_RDS_ORACLE19C",
+    "targets": 2,
+    "appRoots": [
+      "apps/aws/dev",
+      "apps/aws/prod"
+    ],
+    "singleAz": true,
+    "canonicalVersion": "oracle-19c",
+    "runtimeReleaseUpdate": "required owner-reviewed regional value, not supplied by export",
+    "requiredNoDefaultVariables": [
+      "_oracle_release_update",
+      "_oracle_sid",
+      "_oracle_client_security_group_ids"
+    ],
+    "attachedDatabaseSecurityGroup": "dedicated group with only TCP2484 ingress from owner client groups",
+    "sslOption": {
+      "port": 2484,
+      "protocol": "TCPS",
+      "serverDnMatch": true
+    },
+    "nativeDatabasePort1521": "present internally; not exposed through actual attached dedicated security group",
+    "unrelatedFoundation1521Rules": "not mistaken for attached Oracle access",
+    "noSourceGuestOrImageScaffolding": true
+  },
+  "harnessCorrection": {
+    "historicalFailure": ".work/tmp/aws-new-oracle-ui-Lx0v3n/failure.json",
+    "reason": "QA looked for unprefixed output label; existing stack correctly emits databases_ prefix",
+    "action": "corrected only output lookup, validated both environments against same captured ZIP; no product changes or wizard replay"
+  },
+  "limitations": [
+    "No runtime RU, SID, client SG identifiers, credentials or secret values were fabricated.",
+    "No AWS calls, Terraform plan/apply, database connection, licensing-rights, client readiness or recovery verification.",
+    "Finite non-CDB19c SE2 licence-included Single-AZ workflow; no EE/BYOL/CDB/other-version/HA claim."
+  ],
+  "independentSourceAndProvider": {
+    "sourceExact": ".work/tmp/oracle-final-proof-VvtT9f/current-source-exact.json",
+    "artifact": ".work/tmp/oracle-final-proof-VvtT9f/independent-oracle-artifact.json",
+    "twoApps": ".work/tmp/oracle-final-proof-VvtT9f/provider-validation/report.json",
+    "foundation": ".work/tmp/oracle-final-proof-VvtT9f/provider-foundation-validation/report.json",
+    "backendReuse": ".work/tmp/oracle-final-proof-VvtT9f/backend-provider-reuse.json",
+    "overall": "docs/aws-new-oracle-rds-dec16.json",
+    "status": "local cached validation and exact-byte reuse; no live deployment"
+  },
+  "toolSha256": {
+    "tools/check-new-oracle-normal-ui.mjs": "81852e85df78f4c333f4bc68062404f1b9a8c2e18d24d4dfe738754730804f91",
+    "tools/check-new-oracle-captured-archive.mjs": "f4bf7e52066ff459914ae159825a93cbbabf6a1f363e2fb2b77a49790dda0e68"
+  },
+  "oracleTopGuideCorrection": {
+    "status": "ACTUAL_PUBLIC_REPORT_REFRESH_TERRAFORM_EXACT",
+    "evidence": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/report.json",
+    "jsonMetadata": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/json-delta.json",
+    "behavior": "Top execution and Ansible README now reuse the qualified Oracle19c SE2/TCPS/required regional release-update and SID instructions. Previous PostgreSQL fallback prose was incorrect.",
+    "standaloneTerraformFilesExact": 22,
+    "pairTerraformFilesExact": 26,
+    "otherJsonChanges": "savedAt only",
+    "providerReplayed": false,
+    "liveExecution": false
+  },
+  "currentOracleGuideReportOnly": {
+    "report": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/report.json",
+    "jsonDelta": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/json-delta.json",
+    "standalone": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/standalone-oracle-project.zip",
+    "pair": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/oracle-efs-pair-project.zip",
+    "allTerraformPathsAndBytesExact": true,
+    "standaloneTerraformFiles": 22,
+    "pairTerraformFiles": 26,
+    "jsonChangesOnlySavedAt": true,
+    "otherChanges": "Oracle-specific guide/README/report prose; no file additions or removals",
+    "noWizardOrFieldOrProviderReplay": true
+  }
+}

@@ -4,14 +4,14 @@
   "scopeEntries": 702,
   "counts": {
     "catalogEntries": 702,
-    "reviewed": 288,
-    "locallyVerified": 179,
-    "open": 523,
+    "reviewed": 293,
+    "locallyVerified": 186,
+    "open": 516,
     "integrationOpen": 4
   },
   "actionGroups": {
     "closed-local-review": {
-      "count": 179,
+      "count": 186,
       "ids": [
         "access-analyzer",
         "agent-toolkit-for-aws",
@@ -59,6 +59,8 @@
         "amazon-honeycode",
         "amazon-keyspaces-for-apache-cassandra",
         "amazon-keyspaces-streams",
+        "amazon-kinesis",
+        "amazon-kinesis-firehose",
         "amazon-lex-model-building-service",
         "amazon-lex-runtime-service",
         "amazon-linux",
@@ -90,8 +92,10 @@
         "aws-amplifyios-aws-mobile-sdk-for-ios",
         "aws-app-mesh",
         "aws-app2container",
+        "aws-application-cost-profiler",
         "aws-arc-zonal-shift",
         "aws-billing-and-cost-management-recommended-actions",
+        "aws-blockchain-templates",
         "aws-business-support",
         "aws-cloud-development-kit-aws-cdk",
         "aws-cloud-digital-interface-sdk",
@@ -115,6 +119,7 @@
         "aws-enterprise-on-ramp",
         "aws-fargate",
         "aws-free-tier",
+        "aws-glue-elastic-views",
         "aws-govcloud-us",
         "aws-identity-and-access-management-access-analyzer",
         "aws-incident-detection-and-response",
@@ -183,6 +188,8 @@
         "taxonomy:healthdashboard",
         "taxonomy:iamaccessanalyzer",
         "taxonomy:iotroborunner",
+        "taxonomy:kinesisdatastreams",
+        "taxonomy:opensearchserverless",
         "taxonomy:personalhealthdashboard",
         "taxonomy:rdsonvmware",
         "taxonomy:resourcegroupstageditor",
@@ -481,11 +488,80 @@
         "route53-recovery-cluster"
       ]
     },
-    "review-and-implement-unwired-entry": {
-      "count": 131,
+    "qualify-reference-route": {
+      "count": 2,
       "ids": [
         "alexa-top-sites",
-        "alexa-web-information-service",
+        "alexa-web-information-service"
+      ]
+    },
+    "reconcile-recorded-variant-coverage": {
+      "count": 31,
+      "ids": [
+        "amazon-api-gateway",
+        "amazon-athena",
+        "amazon-bedrock",
+        "amazon-cloudfront",
+        "amazon-cloudwatch",
+        "amazon-cloudwatch-logs",
+        "amazon-cognito",
+        "amazon-documentdb-with-mongodb-compatibility",
+        "amazon-dynamodb",
+        "amazon-ec2-auto-scaling",
+        "amazon-elastic-compute-cloud",
+        "amazon-elastic-container-registry",
+        "amazon-elastic-container-service",
+        "amazon-elastic-kubernetes-service",
+        "amazon-elasticache",
+        "amazon-emr",
+        "amazon-guardduty",
+        "amazon-relational-database-service",
+        "amazon-route-53",
+        "amazon-simple-notification-service",
+        "amazon-simple-storage-service",
+        "amazon-virtual-private-cloud",
+        "aws-app-runner",
+        "aws-backup",
+        "aws-certificate-manager",
+        "aws-identity-and-access-management",
+        "aws-key-management-service",
+        "aws-lambda",
+        "aws-secrets-manager",
+        "aws-systems-manager",
+        "elastic-load-balancing"
+      ]
+    },
+    "finish-reviewed-workflow-variants": {
+      "count": 23,
+      "ids": [
+        "amazon-application-recovery-controller-arc",
+        "amazon-augmented-ai",
+        "amazon-chime-sdk",
+        "amazon-codeguru",
+        "amazon-elastic-file-system",
+        "amazon-gamelift",
+        "amazon-managed-blockchain-query",
+        "amazon-simple-queue-service",
+        "aws-appconfig-data",
+        "aws-application-discovery-service",
+        "aws-application-migration-service",
+        "aws-artifact",
+        "aws-cloudtrail",
+        "aws-health",
+        "aws-license-manager-linux-subscriptions",
+        "aws-migration-hub-orchestrator",
+        "aws-resource-access-manager",
+        "aws-resource-groups-tagging-api",
+        "aws-route53-recovery-control-config",
+        "aws-security-token-service",
+        "aws-service-catalog",
+        "service-quotas",
+        "tag-editor"
+      ]
+    },
+    "review-and-implement-unwired-entry": {
+      "count": 122,
+      "ids": [
         "amazon-bio-discovery",
         "amazon-connect-decisions",
         "amazon-connect-health",
@@ -504,11 +580,9 @@
         "amazon-workspaces-core",
         "amplifybackend",
         "aws-app-studio",
-        "aws-application-cost-profiler",
         "aws-backup-search",
         "aws-billing-and-cost-management",
         "aws-billing-and-cost-management-dashboards",
-        "aws-blockchain-templates",
         "aws-deepracer",
         "aws-elemental-mediapackage-vod",
         "aws-elemental-on-premises",
@@ -516,12 +590,10 @@
         "aws-end-user-messaging-social",
         "aws-end-user-messaging-third-party-fees",
         "aws-events-api",
-        "aws-glue-elastic-views",
         "aws-import-export",
         "aws-import-export-snowball",
         "aws-iot-expresslink",
         "aws-iot-jobs-data-plane",
-        "aws-license-manager-user-subscriptions",
         "aws-local-zones",
         "aws-marketplace",
         "aws-marketplace-agreement-service",
@@ -529,16 +601,13 @@
         "aws-marketplace-commerce-analytics",
         "aws-marketplace-deployment-service",
         "aws-marketplace-discovery",
-        "aws-marketplace-entitlement-service",
         "aws-marketplace-reporting-service",
         "aws-microservice-extractor-for-net",
         "aws-migration-hub",
-        "aws-migration-hub-config",
         "aws-modular-data-center",
         "aws-network-security-manager",
         "aws-parallelcluster",
         "aws-partner-central",
-        "aws-rds-dataservice",
         "aws-re-post-private",
         "aws-schema-conversion-tool",
         "aws-service-management-connector",
@@ -617,76 +686,10 @@
         "vmware-cloud-on-aws"
       ]
     },
-    "reconcile-recorded-variant-coverage": {
-      "count": 33,
-      "ids": [
-        "amazon-api-gateway",
-        "amazon-athena",
-        "amazon-bedrock",
-        "amazon-cloudfront",
-        "amazon-cloudwatch",
-        "amazon-cloudwatch-logs",
-        "amazon-cognito",
-        "amazon-documentdb-with-mongodb-compatibility",
-        "amazon-dynamodb",
-        "amazon-ec2-auto-scaling",
-        "amazon-elastic-compute-cloud",
-        "amazon-elastic-container-registry",
-        "amazon-elastic-container-service",
-        "amazon-elastic-file-system",
-        "amazon-elastic-kubernetes-service",
-        "amazon-elasticache",
-        "amazon-emr",
-        "amazon-guardduty",
-        "amazon-relational-database-service",
-        "amazon-route-53",
-        "amazon-simple-notification-service",
-        "amazon-simple-queue-service",
-        "amazon-simple-storage-service",
-        "amazon-virtual-private-cloud",
-        "aws-app-runner",
-        "aws-backup",
-        "aws-certificate-manager",
-        "aws-identity-and-access-management",
-        "aws-key-management-service",
-        "aws-lambda",
-        "aws-secrets-manager",
-        "aws-systems-manager",
-        "elastic-load-balancing"
-      ]
-    },
-    "finish-reviewed-workflow-variants": {
-      "count": 21,
-      "ids": [
-        "amazon-application-recovery-controller-arc",
-        "amazon-augmented-ai",
-        "amazon-chime-sdk",
-        "amazon-codeguru",
-        "amazon-gamelift",
-        "amazon-managed-blockchain-query",
-        "aws-appconfig-data",
-        "aws-application-discovery-service",
-        "aws-application-migration-service",
-        "aws-artifact",
-        "aws-cloudtrail",
-        "aws-health",
-        "aws-license-manager-linux-subscriptions",
-        "aws-migration-hub-orchestrator",
-        "aws-resource-access-manager",
-        "aws-resource-groups-tagging-api",
-        "aws-route53-recovery-control-config",
-        "aws-security-token-service",
-        "aws-service-catalog",
-        "service-quotas",
-        "tag-editor"
-      ]
-    },
     "qualify-uncovered-alias-interfaces": {
-      "count": 7,
+      "count": 5,
       "ids": [
         "amazon-cognito-identity-provider",
-        "amazon-kinesis",
-        "amazon-kinesis-firehose",
         "amazon-sagemaker",
         "amazon-simple-systems-manager-ssm",
         "aws-certificate-manager-private-certificate-authority",
@@ -694,7 +697,7 @@
       ]
     },
     "qualify-existing-workflow": {
-      "count": 59,
+      "count": 61,
       "ids": [
         "amazon-fsx",
         "amazon-inspector",
@@ -737,7 +740,11 @@
         "aws-glue",
         "aws-iam-identity-center",
         "aws-license-manager",
+        "aws-license-manager-user-subscriptions",
+        "aws-marketplace-entitlement-service",
+        "aws-migration-hub-config",
         "aws-private-certificate-authority",
+        "aws-rds-dataservice",
         "aws-resource-explorer",
         "aws-security-hub",
         "aws-storage-gateway",
@@ -749,8 +756,6 @@
         "taxonomy:fsxfornetappontap",
         "taxonomy:fsxforopenzfs",
         "taxonomy:kinesisdataanalytics",
-        "taxonomy:kinesisdatastreams",
-        "taxonomy:opensearchserverless",
         "taxonomy:privatelink",
         "taxonomy:rdsproxy",
         "taxonomy:systemsmanagerparameterstore",
@@ -758,14 +763,7 @@
       ]
     }
   },
-  "sourceImplementationsToReview": [
-    {
-      "id": "aws_service_sts_assume_role",
-      "export": "AWS_STS_ASSUME_ROLE_SERVICE",
-      "file": "src/cloud/aws-sts-assume-role-service.ts",
-      "action": "review-source-not-currently-wired"
-    }
-  ],
+  "sourceImplementationsToReview": [],
   "integrationGates": [
     {
       "id": "inventory-once-and-units",
@@ -780,7 +778,69 @@
       "open": [
         "integration-evidence",
         "explicit-remaining-requirements"
-      ]
+      ],
+      "partialProgress": {
+        "source": "integrationProgress.inventory-to-sizing",
+        "state": "partial-open",
+        "evidence": "Stable scoped VM UUID, falling back to managed-object ID, now flows through planner workloads, inferred databases, affinity links and tracker reconciliation. Reordered same-name VMs and renames retain row IDs/edited cells, duplicate UUIDs merge once, distinct sources do not bind by name. Legacy unique identities upgrade; ambiguous old identities block refresh visibly and persist in saved plans; unrelated imports do not clear conflicts. Executable migration package parts and quota script are withheld on identity errors, while plan/report exports remain reviewable.143focused intake/UI/tracker checks pass;11identity checks rerun with persistence/unrelated-intake assertions pass, including3000-row same-name refresh. ActualChromeQmzeXv waves/execution/Reports ZIP/index flow passes; build1051modules/16assets. Completed full typecheck retains older unrelated errors; changed production paths have no diagnostics. Original workbook/parser/TCO/VCF unchanged except pure inventory identity helper; no cloud operation. Additional synthetic XLSX-to-AWS checks December2: independently known running totals6vCPU/24GiB/300GiB versus all14/56/700, templates excluded, repeated import unchanged, actual AWS design m7i.large/xlarge and generated compute HCL retain correct instance/disks. Shared1024GiB raw LUN across2VMs costs capacity once(1324GiB total) and remains an explicit migration exception rather than duplicate EBS.2flow checks pass. ActualChrome complete cost-page import/scope/reimport/reset check passes; actualChromeRDGwJZ AWS gp3/EC2/portfolio exact costing/import/persistence/CSV checks pass. All observations synthetic/local; no current vendor quote or AWS provisioning. Cluster scope defect fixed: duplicate cluster names now have vCenter-qualified dropdown values; saved aggregate names remain explicitly labelled, missing saved scope cannot silently become the whole estate, folder host/cluster scoping uses vCenter identity.146focused checks/32suites and build1051/16 pass. Actual Sources browser check-inventory-scope-flow.mjs passes both vCenter-specific Replace imports, saved aggregate labelling and vanished-scope reselection. Initial completed scoped TS check no changed scope production diagnostics; latest UI missing-scope patch built/browser-tested, no newer TS claim. Final Replace-mode correction: duplicate modern sourceUid entries deduplicate once in Replace as in Merge, with inferred DB host relinked. Existing unresolved identity errors survive additional conflict batches.146focused checks pass; final build1051/16 and completed full TypeScript check no changed production diagnostics (older unrelated diagnostics remain). December4 bounded AWS identity assignment: stable scoped UUID/MoRef only, no name fallback; existing isDestinationVm scope excludes templates/SRM and running includes unknown power. One source VM maps to one explicit OS/quote/hours target or reasoned exclusion; full canonical UID/capacity/guestOS/scope signature and per-row provenance bind coverage. Same names across vCenters price separately once; UID rename retains decisions, source capacity/OS/new/missing/duplicate identity changes require explicit review. Removed/out-of-scope decisions remain historical and never add counts. Actual Chrome inventory-assignment-ui-dLEuxm passes: three source VMs, two assigned and one explicit retirement exclusion; Linux1x100x.12345+Windows1x100x.25=USD37.345 compute. Exact portable export independently recalculates; counts are VMs rather than vCPUs. Refresh/rename/capacity/running-scope/new/duplicate rejection, reduced-capacity fit warning, paging25/search pass. Four essential model tests pass. Inventory/shared-RDM storage/baseline and other-vendor state unchanged; all rates synthetic, no AWS calls. Initial source build1070/16; root scoped TypeScript no changed assignment production diagnostics. Session restore and standalone TCO report coverage context remain separate required continuation, not claimed complete. Earlier December4 mixed-OS exact portfolio GUI wi6IeI and manual dropdown editor Ro1GIn also passed: Linux24.69+Windows558=582.69compute, separate250storage=832.69total, review/edit/remove/quote replacement/invalidation and no double licensing. Existing reader pricing and module boundaries preserved. Final actual Chrome inventory-assignment-ui-OM67Oo under build1075/16 validates explicit Select all matching VMs across60 guest-OS-filtered records while rendering25rows only; OS remainsblank until manual selection, no OS/licensing inference. Bulk changes leave TCO unchanged while any source remains unresolved. Standard downloaded current-coverage.csv includes selected3/assigned2/excluded1/unresolved0/stalefalse, independent editable whole-estate onprem baseline/subset and separate shared-RDM storage disclosure. stale-coverage.csv sets stale=true after sourcecapacity change. Reload with no currentinventory forces retained assignment evidence stale while keeping prior arithmetic. Original same-name/rename/scope/new/duplicate/exclusion/portableexport checks also pass. Source manualgroup and other providers preserved; no AWS requests. Runtime upgraded to26.1204.10027; earlier oldruntime resolution attempt failed before browser and is not counted as a test run. December4 strict assignment restore locally verified: restoreInventoryAssignment checks exact full canonical current selected UID/capacity/guestOS/scope signature, exhaustive unique source rows/fingerprints, supported explicit decisions/exclusion reasons, original strict quotes and recomputed per-identity one-VM target groups/counts/OS/hours/coverage. No names fallback or automatic OS. Changes in current capacities/OS/scope/missing/duplicate identities reject before state mutation. Renames/reorder with same stable identities accepted; out-of-scope historical report rows never restored into current counts. Four essential pure validation tests pass including tampered counts/OS/quotes/rates/fingerprints/scope/name-only/duplicate records. Actual Chrome assignment-restore-ui-1of82y under build1076/16 exports current reviewed3row coverage, reloads, restores against sameUID renamedsource, leaves reviewunchecked/TCOunchanged, requires ownerreviewagain then applies2instances=37.3450000monthly (oneexcluded). Tampered count/OS/scope/fingerprint/duplicateJSON and changedcapacity restore reject without changing decisions, review state or TCO. Storage1000GiB/otherprovider preserved. Initial checker expected a persisted fallback storage value incorrectly; corrected to compare original saved state and actual1000GiB DOM, no product mutation. No AWS requests, all rates synthetic. December5 actual local browser assignment-scale-browser-vvNY06:16,794 synthetic VMs,2explicit8397OS cohorts,25DOMrows,46,864,406-byte actual portableexport→strictrestore→ownerre-review→samecost;browser settings2256characters instead of fullperVM evidence. No originalworkbook/APIcalls. Dedicated assignment limits128MiB/1MJSONnodes;rateobservationsremain16MiB,ordinaryJSONdefaults16MiB/100knodesunchanged.10focusedparser/summary/restorechecks passed. Syntheticfixtureprices only; no realestatecost/savings/fit inferred. Pure fullscopeparse+restore632ms,actualbrowser1528ms onthishost; not an ETA or performanceguarantee. December14 core pricing/identity/execution qualification: docs/aws-core-release.md; final actual Chrome combined archive project-pricing-ui-XRvzXG preserves two same-name scopedUID sources, immutable AWS keys and four exact pricing evidence files; stale sources/context and omitted canonicalprod withhold output. Repaired per-item apps/aws/prod routing for MGN output reads and adoption; nonprod copies separate. Native mgn-binding-native-teQ4DY passes two guards and six loader checks with mocked tools; core-shell-syntax-dec14 passes23 actual archived shell syntax checks. Build1086/16; changed-path TypeScript clear, unrelated global errors remain. No live AWS or migration. Current reviewed MGN batch inclusion in combined archive remains in progress; other operational/catalog requirements remain open.",
+        "references": [
+          {
+            "key": "normalEntryPointCoreEvidence",
+            "proof": ".work/tmp/aws-real-journey-ogArCG/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "currentTargetReconciliationScale",
+            "evidence": "December15 current full-size pricing-pipeline component proof .work/tmp/aws-wave-pricing-scale-om0uA2/report.json:16,794 synthetic scoped-UID VMs/13vCenters including a same-name pair, explicit8,397Linux+8,397WindowsLI cohorts. Actual emptyPlan→planModel decision/design yields16,794 current AWS targets plus one logical hostedDB; strict assignment→current-target reconciliation matches all VMs once and does not double-bill hostedDB. Exact synthetic compute313585.9650000, four fixed exports including59,042,841byte reconciliation, bounded evidence output. Indexed wave/excluded-item membership removes repeated scans; two wave-item collection reads. Nine focused negative/identity/target tests retained. No original workbook/import-restorematrix/browser/provider/SDK/live rerun; not actual costs, full-TCO, licensing/fit, RDM design or full-estate user-journey/project-code acceptance.",
+            "proof": ".work/tmp/aws-wave-pricing-scale-om0uA2/report.json"
+          },
+          {
+            "key": "sharedStorageCore",
+            "evidence": ".work/tmp/rdm-ledger-browser-1jWUA7/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "largeVmWorkflow",
+            "evidence": "docs/aws-large-vm-workflow-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "mixedOsCore",
+            "evidence": "docs/aws-mixed-os-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "normalEntryPointGovLinux",
+            "evidence": "docs/aws-gov-normal-entry-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "retainedSourceWizardReapply",
+            "evidence": "docs/aws-saved-wizard-reapply-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govWindowsCertificateProfile",
+            "evidence": "docs/aws-gov-windows-certificate-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "ownerSuppliedGovComputeQuote",
+            "evidence": "docs/aws-owner-gov-pricing-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govGreenfieldLinuxInfrastructure",
+            "evidence": "docs/aws-gov-greenfield-linux-dec15.json",
+            "broaderGateClosed": false
+          }
+        ],
+        "remainingWork": [
+          "Confirm multi-platform/large-estate scope and target sizing approval workflow, including unresolved shared-RDM destination design. AWS synthetic quantity propagation and unchanged source importer evidence are recorded; do not repeat those matrices.",
+          "Qualify larger multi-platform estate coverage, target suitability/licensing and additional pricing models without automatic OS inference. Strict portable assignment restore and standard TCO scope/stale disclosure now locally verified."
+        ],
+        "grantsWholeGateClosure": false
+      }
     },
     {
       "id": "region-and-platform-routing",
@@ -788,7 +848,103 @@
       "evidence": null,
       "open": [
         "integration-evidence"
-      ]
+      ],
+      "partialProgress": {
+        "source": "integrationProgress.region-and-platform-routing",
+        "state": "partial-open",
+        "evidence": "AWS service package manifest, IMPLEMENTATION.md and service-project Region/environment now follow the active generated blueprint Region, not the original page seed. Only declared blueprint input IDs are considered, so stale injected aws_region cannot override an edited raw p.region/r.region. Stack and other provider behavior retained. Seven focused placement/account tests pass; actual Chrome RJK1gs verifies canonical and Account SDK alias exports plus service-project download, including header af-south-1/form eu-south-1 with manifest/instructions/project all eu-south-1. Build1049/16; final scoped typecheck has no placement/account/add-service diagnostics; older unrelated errors remain. Account provider bytes previously validated P1jN89 unchanged; no extra provider runs claimed. Full region/platform/service offering, site, migration and authorization routing remains OPEN.",
+        "references": [
+          {
+            "key": "normalEntryPointCoreEvidence",
+            "proof": ".work/tmp/aws-real-journey-ogArCG/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "currentRegionGuard",
+            "evidence": "docs/aws-current-region-guard-dec15.json",
+            "proof": ".work/tmp/aws-current-region-browser-8mT2jY/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govMigrationWorkflow",
+            "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "normalEntryPointGovLinux",
+            "evidence": "docs/aws-gov-normal-entry-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govWindowsCertificateProfile",
+            "evidence": "docs/aws-gov-windows-certificate-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "ownerSuppliedGovComputeQuote",
+            "evidence": "docs/aws-owner-gov-pricing-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govBoundaryDurableExplicitSave",
+            "evidence": "docs/aws-gov-boundary-save-dec15.json",
+            "proof": ".work/tmp/owner-gov-quote-browser-E364zY/boundary-durability-report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govGreenfieldLinuxInfrastructure",
+            "evidence": "docs/aws-gov-greenfield-linux-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewPostgresService",
+            "evidence": "docs/aws-new-postgres-service-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewMysqlService",
+            "evidence": "docs/aws-new-mysql-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "newRdsDefaultAndReleasePolicy",
+            "evidence": "docs/aws-new-rds-default-policy-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialLinuxRdsComposition",
+            "evidence": "docs/aws-new-linux-rds-composition-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialManagedContainerComposition",
+            "evidence": "docs/aws-new-managed-container-composition-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialDefaultWebApp",
+            "evidence": "docs/aws-default-webapp-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialEventInfrastructure",
+            "evidence": "docs/aws-new-event-infrastructure-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialDefaultApi",
+            "evidence": "docs/aws-default-api-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialBatchPipeline",
+            "evidence": "docs/aws-new-batch-pipeline-dec16.json",
+            "broaderGateClosed": false
+          }
+        ],
+        "remainingWork": [],
+        "grantsWholeGateClosure": false
+      }
     },
     {
       "id": "onprem-destination-tco",
@@ -797,19 +953,281 @@
       "open": [
         "integration-evidence",
         "explicit-remaining-requirements"
-      ]
+      ],
+      "partialProgress": {
+        "source": "integrationProgress.onprem-destination-tco",
+        "state": "partial-open",
+        "evidence": "AWS gp3 monthly-rate JSON import in separate TCO module: exact decimal reconciliation of capacity/extra IOPS/throughput vendor units, region/product/term/date/provenance validation, editable rates, preserved RVTools/manual quantities and other provider profiles, explicit billable performance mode, no hourly multiplier and no double performance over monthly storage quote. Actual Chrome tco-aws-quote-BGhBIM verifies228.80monthly/2745.60annual synthetic comparison, repeated imports, CSV, hours, malformed input, region/provider changes, last-file-wins and persistence. Existing complete cost-page sizing browser check passes. 116 inventory/core-unit/estate-bar tests24suites all pass. Fresh realSDK botocore1.44.12 Stubber CbTaNr133cases writes48reports: actual production TCO parser accepts22complete and rejects26unpriced/ambiguous reports across4UScommercial regions, with network disabled and all rates synthetic. No live AWS/account/invoice/quote/deployment or inventory upload. Broader all-vendor/full-cost-model and compute quote integration remain open; this partial evidence does not close the gate. Bundled Linux/shared EC2 On-Demand hourly import additionally validated November30: parseAwsEc2RateObservation validates exact rate×hours, product/platform/specs/dates/provenance; applies rate/region only under explicit AWS/hourly/On-demand selection, preserves destination instance count/current hours/storage/inventory/other providers and never derives instances from vCPUs. Actual Chrome uKEONw combined storage/compute checks PASS with stale reads/provider changes, repeated imports, CSV, manual edit/reload and basis/term/region guards. RealSDK Stubber bJuGGZ125cases/72configs writes92reports:79accepted/13rejected by actual production TCO importer across4UScommercialregions; no network/cloud calls, all rates synthetic. 118inventory/coreunits/estate-bar tests24suites allPASS; eight focused pricing/delivery testsPASS; shared Chrome GMccD7 fifteen exact-source exports with updated import guides PASS. Full heterogeneous estate sizing, other rates/purchase models and all-vendor/full-TCO gate remain open. Regional multi-type EC2portfolio implemented and locallyverifiedNovember30: explicit reviewed counts/hours, exactdecimal bundledsums and strictduplicateJSON rejection; realCLI and actualChromeJh8gpI portfolio import/CSV/edit/persistence/no doublebilling checksPASS.124inventory/core/CLItestsPASS; actualSDK nkEG8F3readerreports feed6instances/540.7407358200syntheticmonthly. Fullmulti-vendor/rightsizing/completeTCOgate remainsopen. Reviewed full-month gp3volume layouts locallyverified: pervolumeincludedbaselines/limits/exactdecimalcalc; explicittargetstoragecounts/rates update while sourceinventory/compute/vendors preserved; realCLI128tests/browserTl7okpCSV/edit/reset/rate-only/inclusivestorage guardsPASS. ActualSDK2ovwnJfourregionalreaderreports feedproductionlayout. Fullintegrationgate remainsopen. December4 bounded AWS identity assignment: stable scoped UUID/MoRef only, no name fallback; existing isDestinationVm scope excludes templates/SRM and running includes unknown power. One source VM maps to one explicit OS/quote/hours target or reasoned exclusion; full canonical UID/capacity/guestOS/scope signature and per-row provenance bind coverage. Same names across vCenters price separately once; UID rename retains decisions, source capacity/OS/new/missing/duplicate identity changes require explicit review. Removed/out-of-scope decisions remain historical and never add counts. Actual Chrome inventory-assignment-ui-dLEuxm passes: three source VMs, two assigned and one explicit retirement exclusion; Linux1x100x.12345+Windows1x100x.25=USD37.345 compute. Exact portable export independently recalculates; counts are VMs rather than vCPUs. Refresh/rename/capacity/running-scope/new/duplicate rejection, reduced-capacity fit warning, paging25/search pass. Four essential model tests pass. Inventory/shared-RDM storage/baseline and other-vendor state unchanged; all rates synthetic, no AWS calls. Initial source build1070/16; root scoped TypeScript no changed assignment production diagnostics. Session restore and standalone TCO report coverage context remain separate required continuation, not claimed complete. Earlier December4 mixed-OS exact portfolio GUI wi6IeI and manual dropdown editor Ro1GIn also passed: Linux24.69+Windows558=582.69compute, separate250storage=832.69total, review/edit/remove/quote replacement/invalidation and no double licensing. Existing reader pricing and module boundaries preserved. Final actual Chrome inventory-assignment-ui-OM67Oo under build1075/16 validates explicit Select all matching VMs across60 guest-OS-filtered records while rendering25rows only; OS remainsblank until manual selection, no OS/licensing inference. Bulk changes leave TCO unchanged while any source remains unresolved. Standard downloaded current-coverage.csv includes selected3/assigned2/excluded1/unresolved0/stalefalse, independent editable whole-estate onprem baseline/subset and separate shared-RDM storage disclosure. stale-coverage.csv sets stale=true after sourcecapacity change. Reload with no currentinventory forces retained assignment evidence stale while keeping prior arithmetic. Original same-name/rename/scope/new/duplicate/exclusion/portableexport checks also pass. Source manualgroup and other providers preserved; no AWS requests. Runtime upgraded to26.1204.10027; earlier oldruntime resolution attempt failed before browser and is not counted as a test run. December4 strict assignment restore locally verified: restoreInventoryAssignment checks exact full canonical current selected UID/capacity/guestOS/scope signature, exhaustive unique source rows/fingerprints, supported explicit decisions/exclusion reasons, original strict quotes and recomputed per-identity one-VM target groups/counts/OS/hours/coverage. No names fallback or automatic OS. Changes in current capacities/OS/scope/missing/duplicate identities reject before state mutation. Renames/reorder with same stable identities accepted; out-of-scope historical report rows never restored into current counts. Four essential pure validation tests pass including tampered counts/OS/quotes/rates/fingerprints/scope/name-only/duplicate records. Actual Chrome assignment-restore-ui-1of82y under build1076/16 exports current reviewed3row coverage, reloads, restores against sameUID renamedsource, leaves reviewunchecked/TCOunchanged, requires ownerreviewagain then applies2instances=37.3450000monthly (oneexcluded). Tampered count/OS/scope/fingerprint/duplicateJSON and changedcapacity restore reject without changing decisions, review state or TCO. Storage1000GiB/otherprovider preserved. Initial checker expected a persisted fallback storage value incorrectly; corrected to compare original saved state and actual1000GiB DOM, no product mutation. No AWS requests, all rates synthetic. December5 actual local browser assignment-scale-browser-vvNY06:16,794 synthetic VMs,2explicit8397OS cohorts,25DOMrows,46,864,406-byte actual portableexport→strictrestore→ownerre-review→samecost;browser settings2256characters instead of fullperVM evidence. No originalworkbook/APIcalls. Dedicated assignment limits128MiB/1MJSONnodes;rateobservationsremain16MiB,ordinaryJSONdefaults16MiB/100knodesunchanged.10focusedparser/summary/restorechecks passed. Syntheticfixtureprices only; no realestatecost/savings/fit inferred. Pure fullscopeparse+restore632ms,actualbrowser1528ms onthishost; not an ETA or performanceguarantee.",
+        "references": [
+          {
+            "key": "normalEntryPointCoreEvidence",
+            "proof": ".work/tmp/aws-real-journey-ogArCG/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "currentTargetReconciliationScale",
+            "evidence": "December15 current full-size pricing-pipeline component proof .work/tmp/aws-wave-pricing-scale-om0uA2/report.json:16,794 synthetic scoped-UID VMs/13vCenters including a same-name pair, explicit8,397Linux+8,397WindowsLI cohorts. Actual emptyPlan→planModel decision/design yields16,794 current AWS targets plus one logical hostedDB; strict assignment→current-target reconciliation matches all VMs once and does not double-bill hostedDB. Exact synthetic compute313585.9650000, four fixed exports including59,042,841byte reconciliation, bounded evidence output. Indexed wave/excluded-item membership removes repeated scans; two wave-item collection reads. Nine focused negative/identity/target tests retained. No original workbook/import-restorematrix/browser/provider/SDK/live rerun; not actual costs, full-TCO, licensing/fit, RDM design or full-estate user-journey/project-code acceptance.",
+            "proof": ".work/tmp/aws-wave-pricing-scale-om0uA2/report.json"
+          },
+          {
+            "key": "phasedOnDemandCore",
+            "evidence": "docs/aws-phased-tco-dec15.json",
+            "proof": ".work/tmp/phased-tco-browser-oXS4ql/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "largeVmWorkflow",
+            "evidence": "docs/aws-large-vm-workflow-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "mixedOsCore",
+            "evidence": "docs/aws-mixed-os-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "ownerSuppliedGovComputeQuote",
+            "evidence": "docs/aws-owner-gov-pricing-dec15.json",
+            "broaderGateClosed": false
+          }
+        ],
+        "remainingWork": [
+          "Qualify larger multi-platform estate coverage, target suitability/licensing and additional pricing models without automatic OS inference. Strict portable assignment restore and standard TCO scope/stale disclosure now locally verified."
+        ],
+        "grantsWholeGateClosure": false
+      }
     },
     {
       "id": "waves-and-dependencies",
       "state": "locally-verified",
       "evidence": "December15 local AWS named-dependency/wave SOFTWARE integration qualified: .work/tmp/aws-integration-closure-dec15.json, normal UI journey ogArCG and current supported plan-file UI .work/tmp/dependency-export-browser-92LFti/report.json / .work/tmp/dependency-export-browser-gGqbcL/report.json. Unique case-alias endpoints canonicalize consistently; server Depends on contributes sync grouping. Cross-kind ambiguous/unknown names and wrong-case application FK fail closed with actionable review output, not arbitrary selection or dropped wave pins. Corrected alpha reference preserves declared wave4. Project, standalone execution and standalone application code exports share guards; current report/plan remains reviewable without executable files. Saved immutable-plan replacement now refreshes tracked view and first-click Reports works; actual context/user-review guards remain. O(N+E) endpoint indexing has no persistent stale cache. Focused dependency/save, wave/project and downstream consumer tests retained; one obsolete name-key test was corrected to immutable ItemId. New ItemId endpoint mode is deliberately unsupported/fails rather than partly wired. This closes the integration seam, not every catalog variant, large-estate project performance, receiving boundary, deployed replication/traffic/rollback or live wave acceptance.",
-      "open": []
+      "open": [],
+      "partialProgress": {
+        "source": "integrationProgress.waves-and-dependencies",
+        "state": "locally-qualified-aws-named-dependency-wave-integration",
+        "evidence": " December 5 focused local GUI .work/tmp/report-pricing-ui-IS97t5/report.json: two same-name/different scoped-UID VMs join to explicit AWS workload decisions and separate waves, with a database item not charged again. Recurring mapped compute is USD 37.3450000/month using synthetic Linux and Windows LI rates. Real IndexedDB persistence is read afresh at attachment and each download; direct persisted source changes while the page cache remains old withhold output. Source exclusion of a VM still scheduled as an AWS target withholds all wave totals. Plan/wave changes before click or during a pending read clear review and require current validation/re-review. Actual CSV and evidence ZIP contain four constant pricing/ paths, exact original assignment bytes and source/plan reconciliation. No AWS/network request, deployment, collection, source baseline/ratecard or wave execution change. Scope: pricing sidecard and actual evidencePack function; full Reports navigation not rerun. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim. December 5 current AWS target design binding: seven focused pure join tests pass. Actual local Chrome report-pricing-ui-JT6hcM on build1083/16 uses two scoped same-name VM identities, explicit Ubuntu/Windows Server LI selections and replicated target declarations. Current target region, exact instance type, vCPU/RAM, default CPU/shared-host scope and OS/licensing match the strict quotes; resulting recurring planned compute is synthetic USD37.3450000/month. Editing the target region clears owner review; validation yields targetDesignUnresolved=2 and all wave totals WITHHELD. Actual target-mismatch.csv retains quote/design regions and reasons. Existing current-estate, source-exclusion conflict, plan/wave race, original-file preservation and four-file evidence pack checks still pass. JSON explicitly declares DECLARED_PLANNING_CONSISTENCY and actualBillingVerified=false. No AWS/provider/SDK/deployment call or old navigation matrix repeated. December14 core pricing/identity/execution qualification: docs/aws-core-release.md; final actual Chrome combined archive project-pricing-ui-XRvzXG preserves two same-name scopedUID sources, immutable AWS keys and four exact pricing evidence files; stale sources/context and omitted canonicalprod withhold output. Repaired per-item apps/aws/prod routing for MGN output reads and adoption; nonprod copies separate. Native mgn-binding-native-teQ4DY passes two guards and six loader checks with mocked tools; core-shell-syntax-dec14 passes23 actual archived shell syntax checks. Build1086/16; changed-path TypeScript clear, unrelated global errors remain. No live AWS or migration. Current reviewed MGN batch inclusion in combined archive remains in progress; other operational/catalog requirements remain open. December14 MGN project delivery delta: project-mgn-ui-1CN6ug passes exact runtime/evidence binding bytes, originals, one-wave/other-wave pending coverage, current pricing, stale/invalid attachments and11 emitted procedure links. Real Reports mount/plan/wave/download handlers pass reports-mgn-pane-wjPV2u for combinedproject and evidence ZIPs; no generation errors in scoped fixture,6 warnings retained. Seven helpers and4 binding-helper tests pass; absent-to-requested export race now fails closed. Current MGN script/hash unchanged from native-teQ4DY, explicitly reused; no AWS/network/generatedscript execution. docs/aws-core-release.md records exact artifacts. Operational/government/sharedstorage/native-form requirements remain separate.",
+        "references": [
+          {
+            "key": "normalEntryPointCoreEvidence",
+            "proof": ".work/tmp/aws-real-journey-ogArCG/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "currentTargetReconciliationScale",
+            "evidence": "December15 current full-size pricing-pipeline component proof .work/tmp/aws-wave-pricing-scale-om0uA2/report.json:16,794 synthetic scoped-UID VMs/13vCenters including a same-name pair, explicit8,397Linux+8,397WindowsLI cohorts. Actual emptyPlan→planModel decision/design yields16,794 current AWS targets plus one logical hostedDB; strict assignment→current-target reconciliation matches all VMs once and does not double-bill hostedDB. Exact synthetic compute313585.9650000, four fixed exports including59,042,841byte reconciliation, bounded evidence output. Indexed wave/excluded-item membership removes repeated scans; two wave-item collection reads. Nine focused negative/identity/target tests retained. No original workbook/import-restorematrix/browser/provider/SDK/live rerun; not actual costs, full-TCO, licensing/fit, RDM design or full-estate user-journey/project-code acceptance.",
+            "proof": ".work/tmp/aws-wave-pricing-scale-om0uA2/report.json"
+          },
+          {
+            "key": "normalEntryPointGovLinux",
+            "evidence": "docs/aws-gov-normal-entry-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govWindowsCertificateProfile",
+            "evidence": "docs/aws-gov-windows-certificate-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govGreenfieldLinuxInfrastructure",
+            "evidence": "docs/aws-gov-greenfield-linux-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewPostgresService",
+            "evidence": "docs/aws-new-postgres-service-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewMysqlService",
+            "evidence": "docs/aws-new-mysql-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "newRdsDefaultAndReleasePolicy",
+            "evidence": "docs/aws-new-rds-default-policy-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialLinuxRdsComposition",
+            "evidence": "docs/aws-new-linux-rds-composition-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialManagedContainerComposition",
+            "evidence": "docs/aws-new-managed-container-composition-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialDefaultWebApp",
+            "evidence": "docs/aws-default-webapp-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialEventInfrastructure",
+            "evidence": "docs/aws-new-event-infrastructure-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialDefaultApi",
+            "evidence": "docs/aws-default-api-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialBatchPipeline",
+            "evidence": "docs/aws-new-batch-pipeline-dec16.json",
+            "broaderGateClosed": false
+          }
+        ],
+        "remainingWork": [],
+        "grantsWholeGateClosure": false
+      }
     },
     {
       "id": "plan-procedures-code-report",
       "state": "locally-verified",
       "evidence": "December15 AWS local plan/procedure/code/report SOFTWARE integration qualified: docs/aws-core-release.md and normal homepage→RVTools→wizard→TCO→actual Reports download proof aws-real-journey-ogArCG/report.json, exact three-root Terraform validation glI15R and32shell/2Python syntax checks. Report/archive links retain current original pricing/MGN evidence, stable source/target identities and current derived waves; earlier stale/current-context and actual Reports handler proofs are retained in the release doc. Supported plan-file delta .work/tmp/dependency-export-browser-92LFti/report.json proves canonical case-named dependency grouping and reviewable report/plan with executable files withheld for unknown/ambiguous dependencies; standalone kit also rejects. Track saved-object replacement now refreshes the view, so Reports downloads on first click while strict current-plan/tracker and owner-review guards remain. This closes the integration seam, not every catalog variant, waves scheduling correctness, full-estate sizing/TCO, federal authorization or live execution.",
-      "open": []
+      "open": [],
+      "partialProgress": {
+        "source": "integrationProgress.plan-procedures-code-report",
+        "state": "locally-qualified-aws-plan-code-report-integration",
+        "evidence": "Shared service-stack provider requirements now retain all AND constraints; numeric contradictions and source conflicts block deployable files/references/downloads instead of silently selecting the first version. Provider source shorthand normalized; unknown/prerelease syntax preserved for Terraform. 23 focused tests/6 suites pass; 219 Terraform/application-migration tests/50 suites pass plus final focused source-normalization tests. Actual Chrome mfahXR verifies incompatible EBS6/ASG5 stacks cannot download in either order; compatible EBS roots export. Actual downloaded compatible stack directly init/validates under Terraform1.17.2/AWS6.74 in .work/tmp/provider-stack-validation-lgMWhx/report.json. No manifest fabricated, plan/apply or AWS calls. This is one export-integrity safeguard, not full plan/procedures/report or platform integration completion. EKS owner propagation now follows the cluster-role account, which its Terraform caller precondition enforces; STANDARD admin may be cross-account. Eight focused EKS/placement tests and pzIo4w34GUI/4project checks pass, RYEBqx34provider modules and EyCajO16mock plans pass. This remains partial; complete cross-service estate/report integration is not closed. December2 user-facing delivery: combined project plan Markdown/HTML with workload routing/method/wave, selected target sizing/regions, per-wave reports, upstream decision/design/wave/part findings and exact included procedure/code index. Direct Reports HTML and ZIP downloads reuse same assembly; README removes unqualified apply claim. nlsybd actual Chrome HTML/ZIP download and every indexed code/procedure/report link pass, with existing synthetic RVTools-to-waves/execution flow. Focused19 UI tests/build1045-16 pass. No cloud operations. This fixes report delivery, not all AWS service/authorization/TCO integration gates. December2 shared AWS IMPLEMENTATION.md now links every actual included setup guide/procedure/build-config artifact before generic deployment steps; names/path URLs escaped and no execution claim. Five focused wiring/placement tests and actual Chrome vYCdBO account canonical+alias packages verify exported setup/preflight/main links, generated Region and project download. Build1049/16. No Terraform change or extra provider run. Full integration remains open. December2 ECS export owner now derives only from cluster ARN whose account the generated Terraform caller precondition enforces. Header conflict rejected via shared placement guard; freeform reference retained. Twelve focused ECS/placement tests and ak538k11 actual Chrome source-exact exports verify owner123456789012 including GovCloud/default/LB/zero/autoscaling fixtures. Build1049/16. Project/implementation use the same resolver; no separate new project/conflict browser case claimed, no HCL change or extra native/provider run. Integration still partial-open. December 5 focused local GUI .work/tmp/report-pricing-ui-IS97t5/report.json: two same-name/different scoped-UID VMs join to explicit AWS workload decisions and separate waves, with a database item not charged again. Recurring mapped compute is USD 37.3450000/month using synthetic Linux and Windows LI rates. Real IndexedDB persistence is read afresh at attachment and each download; direct persisted source changes while the page cache remains old withhold output. Source exclusion of a VM still scheduled as an AWS target withholds all wave totals. Plan/wave changes before click or during a pending read clear review and require current validation/re-review. Actual CSV and evidence ZIP contain four constant pricing/ paths, exact original assignment bytes and source/plan reconciliation. No AWS/network request, deployment, collection, source baseline/ratecard or wave execution change. Scope: pricing sidecard and actual evidencePack function; full Reports navigation not rerun. December5 recorded MGN linkage:4essential pure tests and actual IndexedDB/ZIP GUI .work/tmp/mgn-binding-ui-z3AEpy pass for2same-name sources acrossvCenters. Explicit SMBIOS→stableUID→planAWS/MGN/wave/account matching, originalconfig hash/bytes, ownerreview/context/snapshot guards,4fixed mgn/ outputfiles. No live source/AWS/installer action or runtime binding consumer claim. December 5 current AWS target design binding: seven focused pure join tests pass. Actual local Chrome report-pricing-ui-JT6hcM on build1083/16 uses two scoped same-name VM identities, explicit Ubuntu/Windows Server LI selections and replicated target declarations. Current target region, exact instance type, vCPU/RAM, default CPU/shared-host scope and OS/licensing match the strict quotes; resulting recurring planned compute is synthetic USD37.3450000/month. Editing the target region clears owner review; validation yields targetDesignUnresolved=2 and all wave totals WITHHELD. Actual target-mismatch.csv retains quote/design regions and reasons. Existing current-estate, source-exclusion conflict, plan/wave race, original-file preservation and four-file evidence pack checks still pass. JSON explicitly declares DECLARED_PLANNING_CONSISTENCY and actualBillingVerified=false. No AWS/provider/SDK/deployment call or old navigation matrix repeated. December14 core pricing/identity/execution qualification: docs/aws-core-release.md; final actual Chrome combined archive project-pricing-ui-XRvzXG preserves two same-name scopedUID sources, immutable AWS keys and four exact pricing evidence files; stale sources/context and omitted canonicalprod withhold output. Repaired per-item apps/aws/prod routing for MGN output reads and adoption; nonprod copies separate. Native mgn-binding-native-teQ4DY passes two guards and six loader checks with mocked tools; core-shell-syntax-dec14 passes23 actual archived shell syntax checks. Build1086/16; changed-path TypeScript clear, unrelated global errors remain. No live AWS or migration. Current reviewed MGN batch inclusion in combined archive remains in progress; other operational/catalog requirements remain open. December14 MGN project delivery delta: project-mgn-ui-1CN6ug passes exact runtime/evidence binding bytes, originals, one-wave/other-wave pending coverage, current pricing, stale/invalid attachments and11 emitted procedure links. Real Reports mount/plan/wave/download handlers pass reports-mgn-pane-wjPV2u for combinedproject and evidence ZIPs; no generation errors in scoped fixture,6 warnings retained. Seven helpers and4 binding-helper tests pass; absent-to-requested export race now fails closed. Current MGN script/hash unchanged from native-teQ4DY, explicitly reused; no AWS/network/generatedscript execution. docs/aws-core-release.md records exact artifacts. Operational/government/sharedstorage/native-form requirements remain separate.",
+        "references": [
+          {
+            "key": "normalEntryPointCoreEvidence",
+            "proof": ".work/tmp/aws-real-journey-ogArCG/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govMigrationWorkflow",
+            "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "largeVmWorkflow",
+            "evidence": "docs/aws-large-vm-workflow-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "mixedOsCore",
+            "evidence": "docs/aws-mixed-os-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "normalEntryPointGovLinux",
+            "evidence": "docs/aws-gov-normal-entry-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "retainedSourceWizardReapply",
+            "evidence": "docs/aws-saved-wizard-reapply-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govWindowsCertificateProfile",
+            "evidence": "docs/aws-gov-windows-certificate-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "ownerSuppliedGovComputeQuote",
+            "evidence": "docs/aws-owner-gov-pricing-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "sharedAwsModuleCredentialSafety",
+            "evidence": "docs/aws-module-credential-safety-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govBoundaryDurableExplicitSave",
+            "evidence": "docs/aws-gov-boundary-save-dec15.json",
+            "proof": ".work/tmp/owner-gov-quote-browser-E364zY/boundary-durability-report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govGreenfieldLinuxInfrastructure",
+            "evidence": "docs/aws-gov-greenfield-linux-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govAdvisoryQuotaHelper",
+            "evidence": "docs/aws-gov-quota-helper-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "foundationFirstCiHandoff",
+            "evidence": "docs/aws-ci-foundation-handoff-dec15.json",
+            "proof": ".work/tmp/ci-foundation-native-sWfGEK/report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govGreenfieldSharedFoundation",
+            "evidence": "docs/aws-gov-greenfield-shared-foundation-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewPostgresService",
+            "evidence": "docs/aws-new-postgres-service-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewLinuxDeployment",
+            "evidence": "docs/aws-new-linux-deployment-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewMysqlService",
+            "evidence": "docs/aws-new-mysql-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "newRdsDefaultAndReleasePolicy",
+            "evidence": "docs/aws-new-rds-default-policy-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialNewWindowsInfrastructure",
+            "evidence": "docs/aws-new-windows-deployment-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialLinuxRdsComposition",
+            "evidence": "docs/aws-new-linux-rds-composition-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "sourceFreeProcedureScope",
+            "evidence": "docs/aws-new-service-procedures-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialManagedContainerComposition",
+            "evidence": "docs/aws-new-managed-container-composition-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialDefaultWebApp",
+            "evidence": "docs/aws-default-webapp-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialEventInfrastructure",
+            "evidence": "docs/aws-new-event-infrastructure-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialDefaultApi",
+            "evidence": "docs/aws-default-api-service-dec16.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "commercialBatchPipeline",
+            "evidence": "docs/aws-new-batch-pipeline-dec16.json",
+            "broaderGateClosed": false
+          }
+        ],
+        "remainingWork": [],
+        "grantsWholeGateClosure": false
+      }
     },
     {
       "id": "classification-and-authorization",
@@ -817,13 +1235,62 @@
       "evidence": null,
       "open": [
         "integration-evidence"
-      ]
+      ],
+      "partialProgress": {
+        "source": "integrationProgress.classification-and-authorization",
+        "state": "partial-open-current-reader-task-qualified",
+        "evidence": "Reader output flags and guides explicitly separate server-endpoint selection from client cryptographic validation and agency authorization. December14 metadata-boundary delta:11 current unit tests,56 generatedPython precredential/provenance cases metadata-authorization-dpA9Pf and2 current actualGUI packages metadata-authorization-ui-dlYFDQ pass. Shared TS/Python schema requires exact reader/account/region/receivingboundary, UNCLASSIFIED or CUI declaration, owner/transfer/retention references and authority-declared crypto/product/architecture applicability. Unsupportedclassification, boundarymismatch, missing/malformed/duplicate records fail before credentials. Output preserves declaredrecord/hash with independentlyVerified=false and authorizationGranted=false; endpoints never count as approval. Source-exact current GUI packages replace prior sourcehash qualification only for this common guard delta; unchanged endpoint/operation evidence is explicitly reused. No liveAWS/network/credentials. Old configs without record intentionally fail closed; reusable tools now carry explicit synthetic fixture declarations, old matrices not rerun.",
+        "qualifiedScope": "Current DirectoryData and ControlCatalog read workflows only; platform-wide classification gate remains open pending coverage reconciliation. No production approval is granted.",
+        "references": [
+          {
+            "key": "unresolvedTargetGuard",
+            "evidence": "docs/aws-declaration-target-guard-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govMigrationWorkflow",
+            "evidence": "docs/aws-gov-mgn-workflow-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "normalEntryPointGovLinux",
+            "evidence": "docs/aws-gov-normal-entry-core-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govWindowsCertificateProfile",
+            "evidence": "docs/aws-gov-windows-certificate-dec15.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govBoundaryDurableExplicitSave",
+            "evidence": "docs/aws-gov-boundary-save-dec15.json",
+            "proof": ".work/tmp/owner-gov-quote-browser-E364zY/boundary-durability-report.json",
+            "broaderGateClosed": false
+          },
+          {
+            "key": "govGreenfieldLinuxInfrastructure",
+            "evidence": "docs/aws-gov-greenfield-linux-dec15.json",
+            "broaderGateClosed": false
+          }
+        ],
+        "remainingWork": [],
+        "grantsWholeGateClosure": false
+      }
     },
     {
       "id": "module-isolation-and-navigation",
       "state": "locally-verified",
       "evidence": "December15 actual normal-use module isolation: module-isolation-pXXC6D/report.json against real host-context start.bat loopbackserver checks8pagevisits including actualhomepagecardclicks forInventory/TCO/ApplicationMigration/VCFsizing/VCFspec and deliberatelegacywizardredirect plusReportsanchor. Correcttitles/roots, exactsharedsyntheticestate+savedAt unchanged, independentAWS/AzureTCOrates preserved, zero pageerrors/externalrequests. Earlier interceptedpage proof module-isolation-y2TPwq agrees. This qualifies navigation/source-and-rate isolation, not allmodulefeatures or livecloudworkflows. start.bat-isolated-HBFtRQ4mockcases separately qualify missingNode/fakeWinGet/discovery/absolutePowerShell andexistingNode/no-openport; no realinstallation. Actualstart.bat hostbuild1095/16 served successfully; sandboxloopback failure was isolated and not treated asproductfailure.",
-      "open": []
+      "open": [],
+      "partialProgress": {
+        "source": "integrationProgress.module-isolation-and-navigation",
+        "state": "local-module-navigation-and-isolation-qualified",
+        "evidence": "December15 actual normal-use module isolation: module-isolation-pXXC6D/report.json against real host-context start.bat loopbackserver checks8pagevisits including actualhomepagecardclicks forInventory/TCO/ApplicationMigration/VCFsizing/VCFspec and deliberatelegacywizardredirect plusReportsanchor. Correcttitles/roots, exactsharedsyntheticestate+savedAt unchanged, independentAWS/AzureTCOrates preserved, zero pageerrors/externalrequests. Earlier interceptedpage proof module-isolation-y2TPwq agrees. This qualifies navigation/source-and-rate isolation, not allmodulefeatures or livecloudworkflows. start.bat-isolated-HBFtRQ4mockcases separately qualify missingNode/fakeWinGet/discovery/absolutePowerShell andexistingNode/no-openport; no realinstallation. Actualstart.bat hostbuild1095/16 served successfully; sandboxloopback failure was isolated and not treated asproductfailure.",
+        "references": [],
+        "remainingWork": [],
+        "grantsWholeGateClosure": false
+      }
     }
   ],
   "completionCriteria": [
@@ -1020,8 +1487,8 @@
       "id": "alexa-top-sites",
       "name": "Alexa Top Sites",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
+      "action": "qualify-reference-route",
+      "wiring": "reference-route",
       "reviewDisposition": "unreviewed",
       "state": "open",
       "canonical": null,
@@ -1032,6 +1499,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -1042,8 +1510,8 @@
       "id": "alexa-web-information-service",
       "name": "Alexa Web Information Service",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
+      "action": "qualify-reference-route",
+      "wiring": "reference-route",
       "reviewDisposition": "unreviewed",
       "state": "open",
       "canonical": null,
@@ -1054,6 +1522,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -2592,6 +3061,7 @@
       "nativeForms": 18,
       "reviewedVariants": [],
       "openGates": [
+        "explicit-remaining-requirements",
         "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
@@ -3426,7 +3896,7 @@
       "id": "amazon-elastic-file-system",
       "name": "Amazon Elastic File System",
       "domain": "storage",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
@@ -3442,9 +3912,14 @@
         {
           "id": "regional-ipv4-three-throughput-modes-and-posix-access-points-four-regions",
           "missingEvidence": []
+        },
+        {
+          "id": "twelve-existing-expert-authoring-interfaces-dec15",
+          "missingEvidence": []
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Regional encrypted General Purpose EFS setup, three throughput modes and optional preserved/enforced POSIX access points are locally qualified. Full One Zone, IPv6/dual-stack, lifecycle/replication/backup recovery, effective client policy, operations, migration and live variants remain open.",
@@ -4321,10 +4796,10 @@
       "id": "amazon-kinesis",
       "name": "Amazon Kinesis",
       "domain": "other-catalog-services",
-      "action": "qualify-uncovered-alias-interfaces",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "alias",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": "taxonomy:kinesisdatastreams",
       "availability": null,
       "dedicatedBuilds": [
@@ -4333,11 +4808,14 @@
       "otherTerraformForms": 4,
       "ansibleForms": 1,
       "nativeForms": 4,
-      "reviewedVariants": [],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
+      "reviewedVariants": [
+        {
+          "id": "kinesis-complete-offered-authoring-union",
+          "missingEvidence": []
+        }
       ],
-      "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
+      "openGates": [],
+      "rationale": "Same Data Streams setup shares exact guided/canonical raw contracts; all seven additional offered interfaces independently qualified. No automatic alias inheritance for uncovered extras.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -4367,10 +4845,10 @@
       "id": "amazon-kinesis-firehose",
       "name": "Amazon Kinesis Firehose",
       "domain": "other-catalog-services",
-      "action": "qualify-uncovered-alias-interfaces",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "alias",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": "amazon-data-firehose",
       "availability": null,
       "dedicatedBuilds": [
@@ -4379,11 +4857,22 @@
       "otherTerraformForms": 1,
       "ansibleForms": 0,
       "nativeForms": 1,
-      "reviewedVariants": [],
-      "openGates": [
-        "canonical-service-open-or-alias-cycle-or-uncovered-interface"
+      "reviewedVariants": [
+        {
+          "id": "extended-s3-source-buffer-producer-guards",
+          "missingEvidence": []
+        },
+        {
+          "id": "expert-nine-destination-source-and-backup-mode-resource-contract",
+          "missingEvidence": []
+        },
+        {
+          "id": "native-delivery-stream-topology-protected-auth-effects-and-settings",
+          "missingEvidence": []
+        }
       ],
-      "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
+      "openGates": [],
+      "rationale": "Explicitly shares qualified unchanged canonical setup/raw contracts, and independently qualifies the one additional current native authoring interface. Retained removed/unsupported choices are disclosed and gated rather than hidden.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -6357,14 +6846,15 @@
       "id": "amazon-simple-queue-service",
       "name": "Amazon Simple Queue Service",
       "domain": "other-catalog-services",
-      "action": "reconcile-recorded-variant-coverage",
+      "action": "finish-reviewed-workflow-variants",
       "wiring": "dedicated-workflow",
       "reviewDisposition": "workflow",
       "state": "open",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
-        "aws_service_sqs"
+        "aws_service_sqs",
+        "aws_service_sqs_redrive"
       ],
       "otherTerraformForms": 4,
       "ansibleForms": 2,
@@ -6373,9 +6863,22 @@
         {
           "id": "standard-fifo-payload-throughput-encryption-and-new-dlq-four-regions",
           "missingEvidence": []
+        },
+        {
+          "id": "supplemental-nine-sqs-authoring-contracts",
+          "missingEvidence": []
+        },
+        {
+          "id": "guided-existing-dlq-standalone-preflight",
+          "missingEvidence": []
+        },
+        {
+          "id": "bounded-sqs-dlq-redrive-sdk",
+          "missingEvidence": []
         }
       ],
       "openGates": [
+        "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
       "rationale": "Standard/FIFO queue configuration with current payload size, FIFO throughput, encryption and matching new DLQ is locally qualified. Full existing DLQs, policies/triggers, clients/fair queues/batching/redrive, operations/migration and live variants remain open.",
@@ -7655,21 +8158,19 @@
       "id": "aws-application-cost-profiler",
       "name": "AWS Application Cost Profiler",
       "domain": "cost-governance",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "retired",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
-      "availability": null,
+      "availability": "retired",
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Primary-established vendor discontinuation; finite preserved historical product entry only. AWS Application Cost Profiler ended service September 30, 2024. The current AWS Japanese and French product notices establish discontinuation, even though historical CLI/SDK operations remain documented. Preserve existing tenant-usage exports, allocation rules and cost reports according to the owner retention policy, and design a separately supported allocation/reporting workflow. This toolkit does not import usage into the retired service or treat ordinary billing reports as equivalent tenant metering.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -7696,6 +8197,7 @@
         }
       ],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
@@ -7733,13 +8235,17 @@
         {
           "id": "recorded-bootstrap-handoff-current-smbios-sourceuid-plan-wave-linkage",
           "missingEvidence": []
+        },
+        {
+          "id": "native-multi-account-network-definition-authoring-and-core-reconciliation",
+          "missingEvidence": []
         }
       ],
       "openGates": [
         "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
-      "rationale": "Existing one-source pilot/cutover/target/decision workflow and separate guarded Windows/Linux VMware enrollment/private-replication bootstrap are locally qualified within their explicit scopes. Full service, source-to-plan/wave integration, other offered native forms and operational/government/shared-storage acceptance remain open.",
+      "rationale": "Three existing guided workflows and bounded native setup remain locally qualified in their stated scopes. Actual source-to-plan, waves, Reports and code/pricing delivery now have retained large-estate, mixed-OS commercial and reviewed existing-source GovCloud Linux evidence. Multi-account native definition authoring is implemented with explicit prerequisites, not organization setup or network execution. Direct bootstrap expansion, live installer/source validation, shared RDM/cluster consistency and advanced native variants remain OPEN.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8147,21 +8653,19 @@
       "id": "aws-blockchain-templates",
       "name": "AWS Blockchain Templates",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "retired",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
-      "availability": null,
+      "availability": "retired",
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Primary-established vendor discontinuation; finite preserved historical product entry only. AWS Blockchain Templates was discontinued April 30, 2019; AWS makes no further template or documentation updates. Preserve and assess existing chain data, identities, applications and dependent EC2/ECS/VPC resources before a separately reviewed migration; no resource deletion or automatic ledger conversion occurs here. The historical recommendation of Amazon Managed Blockchain is not new-customer eligibility: AMB closed to new customers October 29, 2026 and existing access ends September 29, 2027.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -8256,6 +8760,7 @@
       "nativeForms": 4,
       "reviewedVariants": [],
       "openGates": [
+        "explicit-remaining-requirements",
         "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
@@ -10045,21 +10550,19 @@
       "id": "aws-glue-elastic-views",
       "name": "AWS Glue Elastic Views",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "action": "closed-local-review",
+      "wiring": "retired",
+      "reviewDisposition": "not-deployable",
+      "state": "locally-verified",
       "canonical": null,
-      "availability": null,
+      "availability": "retired",
       "dedicatedBuilds": [],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
-      ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Primary-established vendor discontinuation; finite preserved historical product entry only. AWS states that Glue Elastic Views is no longer available as of April 2022; the exact retirement date has not been established beyond that month. The original preview cannot be a new deployment destination. Inventory any application dependencies, source/target stores and materialized-view semantics; design and validate a separately supported replication or query workflow. Ordinary AWS Glue remains separate. No migration, deletion or replacement is performed here.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -10997,18 +11500,21 @@
       "id": "aws-license-manager-user-subscriptions",
       "name": "AWS License Manager User Subscriptions",
       "domain": "cost-governance",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
+      "action": "qualify-existing-workflow",
+      "wiring": "dedicated-workflow",
       "reviewDisposition": "unreviewed",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_user_subscriptions_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -11235,18 +11741,21 @@
       "id": "aws-marketplace-entitlement-service",
       "name": "AWS Marketplace Entitlement Service",
       "domain": "other-catalog-services",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
+      "action": "qualify-existing-workflow",
+      "wiring": "dedicated-workflow",
       "reviewDisposition": "unreviewed",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_marketplace_entitlement_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -11313,6 +11822,7 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -11323,18 +11833,21 @@
       "id": "aws-migration-hub-config",
       "name": "AWS Migration Hub Config",
       "domain": "migration-operations",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
+      "action": "qualify-existing-workflow",
+      "wiring": "dedicated-workflow",
       "reviewDisposition": "unreviewed",
       "state": "open",
       "canonical": null,
-      "availability": null,
-      "dedicatedBuilds": [],
+      "availability": "existing-customers-only",
+      "dedicatedBuilds": [
+        "aws_service_migrationhub_home_read"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -11851,7 +12364,8 @@
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
-        "disposition-review"
+        "disposition-review",
+        "explicit-remaining-requirements"
       ],
       "rationale": null,
       "effortEstimate": null,
@@ -11901,18 +12415,21 @@
       "id": "aws-rds-dataservice",
       "name": "AWS RDS DataService",
       "domain": "database",
-      "action": "review-and-implement-unwired-entry",
-      "wiring": "unwired",
+      "action": "qualify-existing-workflow",
+      "wiring": "dedicated-workflow",
       "reviewDisposition": "unreviewed",
       "state": "open",
       "canonical": null,
       "availability": null,
-      "dedicatedBuilds": [],
+      "dedicatedBuilds": [
+        "aws_service_rds_data_statement"
+      ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
       "nativeForms": 0,
       "reviewedVariants": [],
       "openGates": [
+        "catalog-wiring-changed-review-required",
         "disposition-review"
       ],
       "rationale": null,
@@ -12581,7 +13098,8 @@
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
-        "aws_service_sts_identity"
+        "aws_service_sts_identity",
+        "aws_service_sts_assume_role"
       ],
       "otherTerraformForms": 0,
       "ansibleForms": 0,
@@ -12590,13 +13108,21 @@
         {
           "id": "regional-existing-assumed-role-identity-only-read",
           "missingEvidence": []
+        },
+        {
+          "id": "commercial-reviewed-assume-role-one-shot-partial",
+          "missingEvidence": []
+        },
+        {
+          "id": "native-windows-ntfs-sensitive-credential-receiver",
+          "missingEvidence": []
         }
       ],
       "openGates": [
         "explicit-remaining-requirements",
         "variant-coverage-review"
       ],
-      "rationale": "Partial identity-only runtime read and explicit separate configuration prerequisites; credential issuance, authorization and broader integration workflows remain open.",
+      "rationale": "Existing identity read and one-shot commercial AssumeRole acquisition now include a real native Windows protected local NTFS receiver, explicit secure directory preparation and exact generated GUI packages. Broader STS credential refresh/federation/application integration, genuine POSIX receiver execution and live authorization remain OPEN. Local identity and owner records are not ATO or permission guarantees.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -14995,6 +15521,7 @@
       "nativeForms": 9,
       "reviewedVariants": [],
       "openGates": [
+        "explicit-remaining-requirements",
         "canonical-service-open-or-alias-cycle-or-uncovered-interface"
       ],
       "rationale": "Curated canonical setup mapping in src/cloud/aws-service-setup-aliases.ts; identity and absence of cycles verified by src/cloud/aws-retired-delivery.test.ts. Canonical variant gates still apply.",
@@ -16634,10 +17161,10 @@
       "id": "taxonomy:kinesisdatastreams",
       "name": "Amazon Kinesis Data Streams",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -16646,11 +17173,14 @@
       "otherTerraformForms": 2,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "kinesis-canonical-authoring",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Existing encrypted stream setup retained and current raw pair independently qualified. Requirements follow the established authoring/metadata-inspection contract; application data-plane code is explicitly outside this builder.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },
@@ -16724,10 +17254,10 @@
       "id": "taxonomy:opensearchserverless",
       "name": "Amazon OpenSearch Serverless",
       "domain": "other-catalog-services",
-      "action": "qualify-existing-workflow",
+      "action": "closed-local-review",
       "wiring": "dedicated-workflow",
-      "reviewDisposition": "unreviewed",
-      "state": "open",
+      "reviewDisposition": "workflow",
+      "state": "locally-verified",
       "canonical": null,
       "availability": null,
       "dedicatedBuilds": [
@@ -16736,11 +17266,18 @@
       "otherTerraformForms": 7,
       "ansibleForms": 0,
       "nativeForms": 0,
-      "reviewedVariants": [],
-      "openGates": [
-        "disposition-review"
+      "reviewedVariants": [
+        {
+          "id": "guided-collection-setup-existing-two-exact-receipts",
+          "missingEvidence": []
+        },
+        {
+          "id": "seven-raw-resource-authoring-current-gui-provider",
+          "missingEvidence": []
+        }
       ],
-      "rationale": null,
+      "openGates": [],
+      "rationale": "Locally qualified offered setup/resource authoring only: one guided composite configures collection encryption/network/data access and existing-role IAM, plus seven independent raw resources. No index creation, dataset migration, effective access, service availability, deployment or whole-product completion is claimed. Alias additional native CollectionIndex semantics remain explicitly open.",
       "effortEstimate": null,
       "estimateStatus": "not-estimated-from-entry-counts"
     },

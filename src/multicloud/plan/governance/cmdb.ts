@@ -73,11 +73,31 @@ function landing(plan: Plan, design: TargetDesign | undefined, id: string): { pl
   return chosen ? { platform: chosen, region: plan.requirements.regions[chosen]?.primary ?? '' } : undefined;
 }
 
+/** A synthetic service sizing row is not a discovered or deployed VM CI. */
+function managedNewOwner(plan:Plan,item:Workload|Database,kind:'workload'|'database'): {platform:Platform;component:string;tier:string}|undefined {
+  if(plan.mode!=='new'||item.source!=='manual'||item.sourceUid)return;
+  if(kind==='workload') {const w=item as Workload;if(!w.synthetic||w.disposition!=='new'||w.sourceRef)return;}
+  else {const d=item as Database;if(d.hosts.length||d.sourceKey||d.inferred)return;}
+  const apps=plan.apps.filter(a=>a.name===item.app&&a.route==='new');if(apps.length!==1)return;
+  const owners=plan.appPlans?.filter(a=>a.app===apps[0]!.id&&a.origin==='new'&&a.platform)??[];if(owners.length!==1)return;
+  const owner=owners[0]!,platform=owner.platform!;
+  const components=(owner.variants[platform]??[]).filter(c=>c.kind==='pattern'&&c.tierPattern&&c.tierPattern!=='vm'&&(kind==='workload'?c.servers:c.databases).includes(item.name));
+  if(components.length!==1||components[0]!.kind!=='pattern')return;
+  return{platform,component:components[0]!.id,tier:components[0]!.tierPattern!};
+}
+
+export function managedNewCiReview(plan:Plan):Row[] {
+  return [...plan.workloads.map(item=>({item,kind:'workload' as const})),...plan.databases.map(item=>({item,kind:'database' as const}))].flatMap(({item,kind})=>{
+    const owner=managedNewOwner(plan,item,kind);return owner?[{item:item.id,name:item.name,app:item.app,platform:owner.platform,component:owner.component,target_kind:owner.tier,reason:'Requires actual environment/resource and instance-specific CMDB class mapping; no VM CI inferred.'}]:[];
+  });
+}
+
 /** The target CIs. A keep-IP server keeps its addresses; a re-IP one gets them at build. */
 export function newCis(plan: Plan, design?: TargetDesign): Row[] {
   const owner = (app: string) => plan.apps.find((a) => a.name === app)?.owner ?? '';
   const rows: Row[] = [];
   for (const w of plan.workloads) {
+    if(managedNewOwner(plan,w,'workload'))continue;
     const at = landing(plan, design, w.id);
     if (!at || w.disposition === 'retire') continue;
     const keep = w.ipStrategy === 'keep-ip-l2-extension' || w.ipStrategy === 'keep-ip-cloud' || at.platform === 'vmware';
@@ -87,6 +107,7 @@ export function newCis(plan: Plan, design?: TargetDesign): Row[] {
     });
   }
   for (const d of plan.databases) {
+    if(managedNewOwner(plan,d,'database'))continue;
     const at = landing(plan, design, d.id);
     if (!at) continue;
     rows.push({ name: d.name, class: dbClass(d), platform: at.platform, region: at.region, ip_addresses: '', app: d.app, environment: '', owner: owner(d.app) });
@@ -99,6 +120,9 @@ export function retireCis(plan: Plan, tracker?: Pick<Tracker, 'decommissions'>):
   const done = new Map((tracker?.decommissions ?? []).map((d) => [d.item, d.at.slice(0, 10)]));
   const rows: Row[] = [];
   for (const w of plan.workloads) {
+    // Mirrors the domain's new/synthetic deploy distinction: these targets
+    // have no existing source CI to retire, even if a tracker row was supplied.
+    if (w.synthetic || w.disposition === 'new' || plan.decision?.items[w.id]?.disposition === 'new') continue;
     if (w.disposition === 'retain') continue;
     if (tracker && !done.has(w.id)) continue;
     const cls = (w.origin ?? 'vsphere') === 'vsphere' ? 'cmdb_ci_vmware_instance' : osServerClass(w);
@@ -111,10 +135,11 @@ export function retireCis(plan: Plan, tracker?: Pick<Tracker, 'decommissions'>):
 export function relationships(plan: Plan, design?: TargetDesign): Row[] {
   const rows: Row[] = [];
   for (const w of plan.workloads) {
+    if(managedNewOwner(plan,w,'workload'))continue;
     const at = landing(plan, design, w.id);
     rows.push({ parent: w.app, parent_class: APP_CLASS, type: 'Depends on::Used by', child: w.rename ?? w.name, child_class: at ? serverClass(w, at.platform) : osServerClass(w) });
   }
-  for (const d of plan.databases) rows.push({ parent: d.app, parent_class: APP_CLASS, type: 'Depends on::Used by', child: d.name, child_class: dbClass(d) });
+  for (const d of plan.databases) if(!managedNewOwner(plan,d,'database'))rows.push({ parent: d.app, parent_class: APP_CLASS, type: 'Depends on::Used by', child: d.name, child_class: dbClass(d) });
   return rows.sort((a, b) => `${a.parent}${a.child}`.localeCompare(`${b.parent}${b.child}`));
 }
 
@@ -188,12 +213,17 @@ export interface CmdbFiles { readonly files: Record<string, string>; readonly fi
 
 export function cmdbFiles(plan: Plan, options: { readonly design?: TargetDesign; readonly tracker?: Pick<Tracker, 'decommissions'>; readonly script?: boolean } = {}): CmdbFiles {
   const assets = assetRegister(plan);
+  const managed=managedNewCiReview(plan);
   const files: Record<string, string> = {
     'governance/cmdb/new-cis.csv': rowsCsv(NEW_CI_COLUMNS, newCis(plan, options.design)),
     'governance/cmdb/retire.csv': rowsCsv(RETIRE_COLUMNS, retireCis(plan, options.tracker)),
     'governance/cmdb/relationships.csv': rowsCsv(RELATIONSHIP_COLUMNS, relationships(plan, options.design)),
     'governance/cmdb/asset-register.csv': rowsCsv(ASSET_COLUMNS, assets.rows),
   };
-  if (options.script !== false) files['governance/cmdb/update-cmdb.sh'] = updateCmdbScript();
-  return { files, findings: assets.findings };
+  if(managed.length){
+    files['governance/cmdb/managed-targets-review.csv']=rowsCsv(['item','name','app','platform','component','target_kind','reason'],managed);
+    files['governance/cmdb/README.md']='# Managed target CMDB mapping\n\nSynthetic managed-service sizing rows are not EC2 or other VM instances. Their CI creation and relationships are withheld. Match the actual per-environment resources in migration/execute/manifest/deployment-scope.json to your CMDB instance schema and identifiers before preparing an import. No managed-service class or successful registration is inferred. The automatic updater is omitted while this mapping is unresolved. Existing VM/source CSV rows retain their original classification.\n';
+  }
+  if (options.script !== false&&!managed.length) files['governance/cmdb/update-cmdb.sh'] = updateCmdbScript();
+  return { files, findings: [...assets.findings,...(managed.length?[warning('cmdb.managed-target-mapping-required','Managed new-service CIs and relationships require actual per-environment CMDB mapping. Review-only rows are included; the updater is withheld to avoid registering synthetic services as VMs.',{path:'governance/cmdb/managed-targets-review.csv'})]:[])] };
 }

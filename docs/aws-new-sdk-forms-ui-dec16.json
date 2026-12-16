@@ -1,0 +1,320 @@
+{
+  "status": "THREE_CURRENT_SDK_FORMS_LOCAL_UI_SOURCE_EXPORT_AND_SETTINGS_VERIFIED",
+  "build": {
+    "modules": 1229,
+    "assets": 16
+  },
+  "proof": ".work/tmp/new-sdk-settings-browser-KOpcbw/report.json",
+  "packages": {
+    "aurora-pg-us-east-1-0.zip": "6ca0c699608b011f02f75d0452a9930bf834ebea0cd4157283979217e9526825",
+    "aurora-mysql-us-west-2-1.zip": "9780a655752306249ea3760920a9253f3036ba7809cb0cbcf117096293f47933",
+    "user-subscriptions-2.zip": "9fd68e3e2a0f85fd2c9770c2f537b0643dfccf3b06d544c7be69459fd02de848"
+  },
+  "publicEntry": "Homepage header Migration & Utilities → Add a new service initiative → Platform AWS → Region → existing service/resource; owner fields entered through ordinary rendered controls.",
+  "checks": {
+    "allExportedFilesMatchedCurrentBuilders": true,
+    "sdkOnlyNoTerraform": true,
+    "allExplicitFieldsSaveReopenPreserved": true,
+    "rdsExactScopedSecretArnRetained": true,
+    "editingValuesUnmutated": true,
+    "requestAndConfigSchemaChecked": true,
+    "authorizationAndIndependentVerificationFalse": true,
+    "invalidInputHeldAndEditInvalidated": true,
+    "pgServiceProjectExportMatched": true
+  },
+  "results": [
+    {
+      "id": "aurora-pg-us-east-1-0",
+      "service": "aws-rds-dataservice",
+      "blueprint": "aws_service_rds_data_statement",
+      "zip": "aurora-pg-us-east-1-0.zip",
+      "sourceFiles": [
+        "DATA-API-CONTEXT.json",
+        "DATA-API.py",
+        "SERVICE-SETUP.md",
+        "requirements.txt",
+        "IMPLEMENTATION.md"
+      ],
+      "account": "123456789012",
+      "region": "us-east-1",
+      "sdkOnly": true,
+      "invalidField": "clusterArn",
+      "settingsFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\new-sdk-settings-browser-KOpcbw\\aurora-pg-us-east-1-0-settings.json",
+      "settingsReopen": [
+        {
+          "field": "aws_region",
+          "expected": "us-east-1",
+          "saved": "us-east-1",
+          "reopened": "us-east-1",
+          "preserved": true
+        },
+        {
+          "field": "account",
+          "expected": "123456789012",
+          "saved": "123456789012",
+          "reopened": "123456789012",
+          "preserved": true
+        },
+        {
+          "field": "clusterArn",
+          "expected": "arn:aws:rds:us-east-1:123456789012:cluster:synthetic-reviewed",
+          "saved": "arn:aws:rds:us-east-1:123456789012:cluster:synthetic-reviewed",
+          "reopened": "arn:aws:rds:us-east-1:123456789012:cluster:synthetic-reviewed",
+          "preserved": true
+        },
+        {
+          "field": "secretArn",
+          "expected": "arn:aws:secretsmanager:us-east-1:123456789012:secret:synthetic-reviewed-AbCd12",
+          "saved": "arn:aws:secretsmanager:us-east-1:123456789012:secret:synthetic-reviewed-AbCd12",
+          "reopened": "arn:aws:secretsmanager:us-east-1:123456789012:secret:synthetic-reviewed-AbCd12",
+          "preserved": true
+        },
+        {
+          "field": "engine",
+          "expected": "aurora-postgresql",
+          "saved": "aurora-postgresql",
+          "reopened": "aurora-postgresql",
+          "preserved": true
+        },
+        {
+          "field": "engineVersion",
+          "expected": "16.4",
+          "saved": "16.4",
+          "reopened": "16.4",
+          "preserved": true
+        },
+        {
+          "field": "requestSha256",
+          "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "saved": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reopened": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "preserved": true
+        },
+        {
+          "field": "classification",
+          "expected": "UNCLASSIFIED",
+          "saved": "UNCLASSIFIED",
+          "reopened": "UNCLASSIFIED",
+          "preserved": true
+        },
+        {
+          "field": "receivingBoundary",
+          "expected": "SYNTHETIC approved application boundary",
+          "saved": "SYNTHETIC approved application boundary",
+          "reopened": "SYNTHETIC approved application boundary",
+          "preserved": true
+        },
+        {
+          "field": "decisionReference",
+          "expected": "SYNTHETIC owner decision",
+          "saved": "SYNTHETIC owner decision",
+          "reopened": "SYNTHETIC owner decision",
+          "preserved": true
+        },
+        {
+          "field": "cryptoReference",
+          "expected": "SYNTHETIC crypto applicability",
+          "saved": "SYNTHETIC crypto applicability",
+          "reopened": "SYNTHETIC crypto applicability",
+          "preserved": true
+        },
+        {
+          "field": "effectsReviewed",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        }
+      ],
+      "project": {
+        "zip": "aurora-pg-us-east-1-0-project.zip",
+        "folder": "001-aws/"
+      }
+    },
+    {
+      "id": "aurora-mysql-us-west-2-1",
+      "service": "aws-rds-dataservice",
+      "blueprint": "aws_service_rds_data_statement",
+      "zip": "aurora-mysql-us-west-2-1.zip",
+      "sourceFiles": [
+        "DATA-API-CONTEXT.json",
+        "DATA-API.py",
+        "SERVICE-SETUP.md",
+        "requirements.txt",
+        "IMPLEMENTATION.md"
+      ],
+      "account": "123456789012",
+      "region": "us-west-2",
+      "sdkOnly": true,
+      "invalidField": "effectsReviewed",
+      "settingsFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\new-sdk-settings-browser-KOpcbw\\aurora-mysql-us-west-2-1-settings.json",
+      "settingsReopen": [
+        {
+          "field": "aws_region",
+          "expected": "us-west-2",
+          "saved": "us-west-2",
+          "reopened": "us-west-2",
+          "preserved": true
+        },
+        {
+          "field": "account",
+          "expected": "123456789012",
+          "saved": "123456789012",
+          "reopened": "123456789012",
+          "preserved": true
+        },
+        {
+          "field": "clusterArn",
+          "expected": "arn:aws:rds:us-west-2:123456789012:cluster:synthetic-reviewed",
+          "saved": "arn:aws:rds:us-west-2:123456789012:cluster:synthetic-reviewed",
+          "reopened": "arn:aws:rds:us-west-2:123456789012:cluster:synthetic-reviewed",
+          "preserved": true
+        },
+        {
+          "field": "secretArn",
+          "expected": "arn:aws:secretsmanager:us-west-2:123456789012:secret:synthetic-reviewed-AbCd12",
+          "saved": "arn:aws:secretsmanager:us-west-2:123456789012:secret:synthetic-reviewed-AbCd12",
+          "reopened": "arn:aws:secretsmanager:us-west-2:123456789012:secret:synthetic-reviewed-AbCd12",
+          "preserved": true
+        },
+        {
+          "field": "engine",
+          "expected": "aurora-mysql",
+          "saved": "aurora-mysql",
+          "reopened": "aurora-mysql",
+          "preserved": true
+        },
+        {
+          "field": "engineVersion",
+          "expected": "8.0.mysql_aurora.3.08.0",
+          "saved": "8.0.mysql_aurora.3.08.0",
+          "reopened": "8.0.mysql_aurora.3.08.0",
+          "preserved": true
+        },
+        {
+          "field": "requestSha256",
+          "expected": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "saved": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "reopened": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "preserved": true
+        },
+        {
+          "field": "classification",
+          "expected": "CUI",
+          "saved": "CUI",
+          "reopened": "CUI",
+          "preserved": true
+        },
+        {
+          "field": "receivingBoundary",
+          "expected": "SYNTHETIC approved application boundary",
+          "saved": "SYNTHETIC approved application boundary",
+          "reopened": "SYNTHETIC approved application boundary",
+          "preserved": true
+        },
+        {
+          "field": "decisionReference",
+          "expected": "SYNTHETIC owner decision",
+          "saved": "SYNTHETIC owner decision",
+          "reopened": "SYNTHETIC owner decision",
+          "preserved": true
+        },
+        {
+          "field": "cryptoReference",
+          "expected": "SYNTHETIC crypto applicability",
+          "saved": "SYNTHETIC crypto applicability",
+          "reopened": "SYNTHETIC crypto applicability",
+          "preserved": true
+        },
+        {
+          "field": "effectsReviewed",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        }
+      ],
+      "project": null
+    },
+    {
+      "id": "user-subscriptions-2",
+      "service": "aws-license-manager-user-subscriptions",
+      "blueprint": "aws_service_user_subscriptions_read",
+      "zip": "user-subscriptions-2.zip",
+      "sourceFiles": [
+        "USER-SUBSCRIPTIONS-CONFIG.json",
+        "LIST-INSTANCES-REQUEST.json",
+        "READ-USER-SUBSCRIPTIONS.py",
+        "SERVICE-SETUP.md",
+        "requirements.txt",
+        "IMPLEMENTATION.md"
+      ],
+      "account": "123456789012",
+      "region": "us-east-1",
+      "sdkOnly": true,
+      "invalidField": "approved",
+      "settingsFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\new-sdk-settings-browser-KOpcbw\\user-subscriptions-2-settings.json",
+      "settingsReopen": [
+        {
+          "field": "aws_region",
+          "expected": "us-east-1",
+          "saved": "us-east-1",
+          "reopened": "us-east-1",
+          "preserved": true
+        },
+        {
+          "field": "account",
+          "expected": "123456789012",
+          "saved": "123456789012",
+          "reopened": "123456789012",
+          "preserved": true
+        },
+        {
+          "field": "instance",
+          "expected": "i-0123456789abcdef0",
+          "saved": "i-0123456789abcdef0",
+          "reopened": "i-0123456789abcdef0",
+          "preserved": true
+        },
+        {
+          "field": "directory",
+          "expected": "d-0123456789",
+          "saved": "d-0123456789",
+          "reopened": "d-0123456789",
+          "preserved": true
+        },
+        {
+          "field": "approved",
+          "expected": "true",
+          "saved": "true",
+          "reopened": "true",
+          "preserved": true
+        }
+      ],
+      "project": null
+    }
+  ],
+  "limitations": [
+    "Synthetic public ARNs/IDs/digests and owner declarations only; no legitimate credentials/SQL payloads supplied.",
+    "Export and settings QA only; generated programs were never executed and no AWS operations occurred.",
+    "Actual API availability, caller permissions, resource readiness, licensing/entitlement and data effects remain owner prerequisites; local declarations are not authorization."
+  ],
+  "pageErrors": [],
+  "sdkProofByteLinks": [
+    {
+      "zip": "aurora-pg-us-east-1-0.zip",
+      "programSha256": "cca1345867d4c5463b8b06c83353b90225e3dacd477dcef63453b4b46ab6a9c1",
+      "exactSdkModelProof": ".work/tmp/rds-data-sdk-REGcqy/report.json"
+    },
+    {
+      "zip": "aurora-mysql-us-west-2-1.zip",
+      "programSha256": "cca1345867d4c5463b8b06c83353b90225e3dacd477dcef63453b4b46ab6a9c1",
+      "exactSdkModelProof": ".work/tmp/rds-data-sdk-REGcqy/report.json"
+    },
+    {
+      "zip": "user-subscriptions-2.zip",
+      "allFiveFilesExactBaseline": ".work/tmp/user-subscriptions-source-baseline-dec16.json",
+      "sdkProof": ".work/tmp/user-subscriptions-sdk-CkizZM/report.json"
+    }
+  ]
+}

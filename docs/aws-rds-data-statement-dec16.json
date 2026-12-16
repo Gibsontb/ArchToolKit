@@ -1,0 +1,146 @@
+{
+  "kind": "archtoolkit.aws-rds-data-execute-statement",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_FINITE_SDK_WORKFLOW",
+  "service": "aws-rds-dataservice",
+  "blueprint": "aws_service_rds_data_statement",
+  "scope": "Existing same-account/region compatible Aurora PostgreSQL/MySQL cluster with Data API already enabled; offline preparation and explicitly owner-run one nontransactional ExecuteStatement. Commercial us-east-1/us-west-2 only. No cluster creation, guessed engine version, endpoint enablement or ordinary RDS inference.",
+  "software": {
+    "files": [
+      "DATA-API-CONTEXT.json",
+      "DATA-API.py",
+      "SERVICE-SETUP.md",
+      "requirements.txt"
+    ],
+    "sqlPayloadIncluded": false,
+    "secretValuesIncluded": false,
+    "requestExternalFile": "Exact database/sql/parameters/continueAfterTimeout; independently reviewed SHA256 binding",
+    "preparationDefault": "Local validation; no SDK import, credentials or network",
+    "execution": "Explicit --execute-reviewed or owner_execute=True library invocation; one total attempt",
+    "preflight": [
+      "Current STS caller account",
+      "Exact existing Aurora cluster ARN/engine/version/available state/HttpEndpointEnabled",
+      "Exact nondeleted Secrets Manager secret metadata; no GetSecretValue"
+    ],
+    "endpointScope": "Regional FIPS STS/RDS/SecretsManager/rds-data, modeled both offered regions. Endpoint selection is not validated client crypto/ATO/authorization proof.",
+    "results": "Unmodified SDK response returned to library owner; ordered record rows/typed fields not collapsed by column name. CLI prints/persists no SQL/parameters/results/raw errors.",
+    "authorizationGranted": false,
+    "independentlyVerified": false
+  },
+  "verification": {
+    "factoryAndSettingsTests": "src/cloud/aws-rds-data-service.test.ts",
+    "testsPassed": 4,
+    "modelStubber": ".work/tmp/rds-data-sdk-REGcqy/report.json",
+    "modeledEndpointCount": 8,
+    "modelCases": [
+      {
+        "region": "us-east-1",
+        "engine": "aurora-postgresql",
+        "modelConformance": true,
+        "stubbedOperations": [
+          "sts",
+          "rds",
+          "secretsmanager",
+          "rds-data"
+        ],
+        "orderedDuplicateColumnResultsPreserved": true
+      },
+      {
+        "region": "us-west-2",
+        "engine": "aurora-mysql",
+        "modelConformance": true,
+        "stubbedOperations": [
+          "sts",
+          "rds",
+          "secretsmanager",
+          "rds-data"
+        ],
+        "orderedDuplicateColumnResultsPreserved": true
+      },
+      {
+        "negative": "caller",
+        "noStatementCall": true
+      },
+      {
+        "negative": "ordinary",
+        "noStatementCall": true
+      },
+      {
+        "negative": "disabled",
+        "noStatementCall": true
+      },
+      {
+        "negative": "duplicate",
+        "beforeCredentials": true
+      },
+      {
+        "negative": "arrayParameter",
+        "beforeCredentials": true
+      },
+      {
+        "offlinePreparation": true,
+        "noPayloadOutput": true
+      }
+    ],
+    "sourceProgramSha256": "cca1345867d4c5463b8b06c83353b90225e3dacd477dcef63453b4b46ab6a9c1",
+    "actualPublicTwoRegionExportsAndSaveReload": ".work/tmp/new-sdk-settings-browser-KOpcbw/report.json",
+    "normalEntry": "Homepage -> Add Service -> AWS RDS DataService -> own SDK builder -> real form -> generate/export/project and public Save/reopen",
+    "allExplicitFieldsRetainedIncludingPublicSecretArn": true,
+    "actualBoundRequestUi": ".work/tmp/sdk-service-browser-PHbNde/report.json",
+    "actualUnchangedExportedContextOfflinePrepare": ".work/tmp/sdk-service-browser-PHbNde/offline-prepare/report.json",
+    "actualPositiveAndChangedByteHold": true,
+    "noSdkImportsOrSocketsInActualPreparation": true,
+    "actualDownloadedProgramMatchesModelProof": true,
+    "fullBaselineTypecheck": "Root combined full baseline comparison owns final acceptance; no global typecheck success claimed."
+  },
+  "publicReferenceSettingsFix": {
+    "helper": "src/cloud/aws-rds-data-settings.ts",
+    "scope": "Exact new blueprint/secretArn only; validates full ARN suffix against saved account/offered aws_region after generic secret stripping",
+    "genericSecretFilterUnchanged": true,
+    "literalSecretValuesNeverRestored": true,
+    "otherBlueprintsNeverRestored": true
+  },
+  "remainingWork": [
+    "BeginTransaction/CommitTransaction/RollbackTransaction, BatchExecuteStatement and transaction lifecycles are not implemented by this finite client.",
+    "Array/blob parameter modes, schema and formatted JSON results are not offered here.",
+    "Cross-account/region, GovCloud and unknown/restricted classifications remain withheld; no whole Data API or migration completion claim.",
+    "Actual operator IAM/database/secret/KMS permissions, engine/region eligibility, request effects/autocommit/DDL timeout behavior and live execution/response acceptance remain owner checks.",
+    "CUI/UNCLASSIFIED declarations and decision references do not approve data or cryptography; independent source/request/result boundary, client cryptographic module, retention and authorization remain required.",
+    "No protected result receiver/application integration is created. Owner library caller must supply its independently approved receiving handling."
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/rdsdataservice/latest/APIReference/API_ExecuteStatement.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.enabling.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.regions.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusters.html"
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/cloud/aws-rds-data-service.ts",
+      "sha256": "d7ac4d574b3ed6959e59a5697ce37539d04ef96d4b07a74e575aa5ddfd760a3a"
+    },
+    {
+      "path": "src/cloud/aws-rds-data-files.ts",
+      "sha256": "d651f731cbe0a3343a09bf4cb557e0056c19159d76ff7db2671ded194c91a38c"
+    },
+    {
+      "path": "src/cloud/aws-rds-data-settings.ts",
+      "sha256": "5026400701ebb883cc1e5dc5fdc7648d981d8b29cee5f9e872b3647c7a6f62d6"
+    },
+    {
+      "path": "src/cloud/add-service-catalog.ts",
+      "sha256": "fcde8c98d10ca277d3f03693d18818c4ca92a38d822a7ec648e5b23c76a7e8be"
+    },
+    {
+      "path": "src/ui/generator-page.ts",
+      "sha256": "230ebe55a07e12fc931c8466fcf8783f23ce5a5c68604d51438dc3bd0388f983"
+    }
+  ],
+  "registryWrites": false,
+  "catalogScopeIdsPreserved": true,
+  "wholeServiceComplete": false,
+  "awsCalls": 0,
+  "sqlExecuted": false
+}

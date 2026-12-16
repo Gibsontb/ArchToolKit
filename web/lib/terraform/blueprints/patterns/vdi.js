@@ -171,7 +171,7 @@ function azureVdi(values                 , findings           )             {
   return blocks;
 }
 
-function awsVdi(values                 , findings           )             {
+export function awsVdi(values                 , findings           )             {
   const app = appOf(values);
   const lz = lzRef(values);
   const pfx = namePrefix(values, app);

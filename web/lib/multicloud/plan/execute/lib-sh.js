@@ -754,7 +754,8 @@ export function renderLibSh(govWindows=false)       {
  const before='  python3 "$ATK_HOME/lib/resolve-host.py" --snapshot "$1.json" --manifest "$ATK_HOME/manifest/items.json" --selector "$2"';
  const after=`  local resolved phase=target
   resolved="$(python3 "$ATK_HOME/lib/resolve-host.py" --snapshot "$1.json" --manifest "$ATK_HOME/manifest/items.json" --selector "$2")" || return 3
-  case "$2" in src_*|*_sources) printf '%s\\n' "$resolved"; return 0 ;; *aws_test_*|*_test) phase=test ;; esac
+  case "$2" in src_*|*_sources) phase=source ;; *aws_test_*|*_test) phase=test ;; esac
+  python3 "$ATK_HOME/lib/check-gov-winrm-dependencies.py" >&2 || return 3
   python3 "$ATK_HOME/lib/verify-gov-winrm.py" --config "$ATK_HOME/manifest/gov-windows-transport.json" --manifest "$ATK_HOME/manifest/items.json" --inventory "$1.json" --hosts "$resolved" --phase "$phase" >&2 || return 3
   printf '%s\\n' "$resolved"`;
  if(!text.includes(before))throw Error('Gov Windows inventory preflight hook is missing');return text.replace(before,after);

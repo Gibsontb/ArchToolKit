@@ -1,0 +1,33 @@
+{
+  "status": "OWNED_NEW_RDS_DEFAULT_AND_RELEASE_GUARDS_LOCALLY_VERIFIED",
+  "rootRecordExecutedOnce": true,
+  "date": "2026-12-16",
+  "scope": "Owned new commercial managed-RDS engine default and fail-closed unsupported creation release; existing migrations/expert raw builders unchanged.",
+  "defaultProof": ".work/tmp/aws-new-mysql-default-ui-B69TK9/report.json",
+  "guardProof": ".work/tmp/aws-new-mysql-release-guard-ui-MXFo9W/report.json",
+  "providerReuse": ".work/tmp/aws-new-mysql-release-guard-ui-MXFo9W/provider-reuse.json",
+  "tests": [
+    "src/ui/multicloud/new-managed-db-engine.test.ts",
+    "src/multicloud/plan/new-managed-rds-policy.test.ts"
+  ],
+  "source": [
+    "src/ui/multicloud/new-managed-db-engine.ts",
+    "src/ui/multicloud/databases.ts",
+    "src/multicloud/plan/new-managed-rds-policy.ts"
+  ],
+  "assertions": [
+    "Public engine change on unique canonical owned new managed DB defaultsMySQL8.4; no globalversion order change.",
+    "Save/reload/load125/Reports retains choices.",
+    "Explicit5.7/8.0 preserved in Plan with actionable error and no executable/code/pending/collector fallback.",
+    "Release policy also covers noncanonical customID with actual managedcomponent ownership; duplicateownedidentities error rather than bypass.",
+    "Direct executionKit/ansibleFiles/generateAppStack guard same policy.",
+    "Restored8.4 Save/reload and dev/prod creation output returns, allTF bytesexact accepted4XRKnK; no provider rerun."
+  ],
+  "limits": [
+    "Finite supported managed-only scope; currentmixedVM/RDS creation withheld until qualifiedcomposition.",
+    "No changes to standalone expert/legacyRDS resources, existing/inferred/migrating database versions or globalversionorder.",
+    "UI proof uses supported prior genuineUIPlan; no internalstatewrites/liveAWS/SQL/CI/license/HAacceptance.",
+    "Earlierdraftdriver navigatedbeforedebouncedsave; finaldriver waitspersistedpublicedit. No productchange used to mask it."
+  ],
+  "proposedRecorder": "tools/record-aws-new-rds-default-policy-dec16.mjs"
+}

@@ -9,7 +9,8 @@ import { fill, note, rowsTable } from './multicloud/pane-kit.js';
 import { HOSTED_VMWARE_COST_SOURCES, PROXMOX_EUR_PER_SOCKET_YEAR, VENDOR_COST_DRIVERS } from '../vmware/vendor-cost-drivers.js';
 import { cloudReferenceCost } from '../vmware/cloud-reference-cost.js';
 import { formatCapacityGib, formatDecimalCapacity } from '../core/units.js';
-import { parseAwsEbsRateObservation, parseAwsEc2RateObservation, provisionedPerformanceMonthly,                                                  } from '../vmware/aws-price-observation.js';
+import { parseAwsEbsRateObservation, provisionedPerformanceMonthly,                         } from '../vmware/aws-price-observation.js';
+import{captureComputeRateText,parseAwsComputeRateInput,isOwnerGovQuote,                           }from'../vmware/aws-compute-rate-input.js';
 import{calculateAwsComputePortfolio,isEc2PortfolioScope,                        }from'../vmware/aws-compute-portfolio.js';
 import{parseUniqueJson}from'../core/strict-json.js';
 import{calculateAwsGp3Layout,GP3_LAYOUT_SCOPE,              }from'../vmware/aws-gp3-layout.js';
@@ -103,7 +104,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
   const quoteNumber = (id        , label        , fallback = '', integer = false) =>
     number(id, label, fallback, integer, providerSave);
   const termInput = select([
-    { value: 'on-demand', label: 'On-demand' }, { value: 'discount', label: 'Reserved or committed' },
+    { value: 'on-demand', label: 'On-demand' }, { value: 'discount', label: 'Manual reserved/committed what-if discount' },
   ], 'on-demand');
   termInput.id = 'tco-term';
   const cloudTerm = { input: termInput, control: field('Pricing term', termInput) };
@@ -197,13 +198,13 @@ export function estateTcoPanel(estimate                       , lifeYears       
     const revision=++computeQuoteRevision;
     try{
       if(file.size>16*1024*1024)throw Error('The quote file exceeds the 16 MiB limit.');
-      let data        ;try{data=parseUniqueJson(await file.text());}catch{throw Error('Choose a valid JSON compute report with unique object keys.');}
+      let data        ;try{data=captureComputeRateText(new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer()));}catch{throw Error('Choose a valid JSON compute report with unique object keys.');}
       if(revision!==computeQuoteRevision)return;
       if(data&&typeof data==='object'&&!Array.isArray(data)&&isEc2PortfolioScope((data                          ).scope)){
         const portfolio=calculateAwsComputePortfolio(data);
         applyComputePortfolio(portfolio);computeQuoteStatus.textContent='Imported monthly compute for '+portfolio.instanceCount+' explicitly mapped instances across '+portfolio.groups.length+' groups. Inventory, storage and single-type count/hour fields were preserved.';return;
       }
-      const quote=parseAwsEc2RateObservation(data);
+      const quote=parseAwsComputeRateInput(data);
       if(selected.input.value!=='aws'||basis.value!=='hourly'||termInput.value!=='on-demand')throw Error('Select AWS, Hourly instance rate and On-demand before importing this bundled rate.');
       if(region.value.trim()&&region.value.trim()!==quote.region)throw Error('The report is for '+quote.region+'. Set Region or quote reference to that region before importing.');
       for(const [id,value] of [['hourly',quote.usdPerInstanceHour],['region',quote.region],['ec2-rate-observation',JSON.stringify(quote)]]         )save(providerKey('aws',id),value);
@@ -272,8 +273,8 @@ export function estateTcoPanel(estimate                       , lifeYears       
   const importedObservation=()                        =>{
     try{const value=JSON.parse(get('aws','ebs-rate-observation'));return value&&typeof value.region==='string'&&typeof value.observedAt==='string'&&value.rates&&Array.isArray(value.sources)?value                      :null;}catch{return null;}
   };
-  const importedComputeObservation=()                        =>{
-    try{const value=JSON.parse(get('aws','ec2-rate-observation'));return value&&typeof value.region==='string'&&typeof value.observedAt==='string'&&typeof value.instanceType==='string'&&typeof value.usdPerInstanceHour==='string'?value                      :null;}catch{return null;}
+  const importedComputeObservation=()                            =>{
+    try{const value=JSON.parse(get('aws','ec2-rate-observation'));return value&&typeof value.region==='string'&&typeof value.observedAt==='string'&&typeof value.instanceType==='string'&&typeof value.usdPerInstanceHour==='string'?value                          :null;}catch{return null;}
   };
   const importedComputePortfolio=()                         =>{
     try{const value=JSON.parse(get('aws','ec2-portfolio-observation'));return value&&typeof value.region==='string'&&typeof value.monthlyComputeUsd==='string'&&Array.isArray(value.groups)?value                       :null;}catch{return null;}
@@ -369,7 +370,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
         region.value.trim()!==computeObservation.region?note('The current region differs from this observation; retained compute rates are manual assumptions.'):null,
         computeObservation.windowsServerLicenseIncluded?note('The matched hourly rate also includes Windows Server licensing. Do not add a separate Windows Server license charge. SQL Server and custom CPU configurations are not covered.'):null,
         note('Compute = instance count × current billable hours × bundled hourly rate. CPU and RAM are included. Report hours ('+computeObservation.reportHours+') were not applied. This one instance type does not establish a full estate sizing plan.'),
-        el('details',{},el('summary',{text:'Imported compute provenance'}),rowsTable(['SKU','Version','Effective time','Dimension'],[[computeObservation.sku,computeObservation.version,computeObservation.effectiveAt,computeObservation.dimension]])));
+        el('details',{},el('summary',{text:'Imported compute provenance'}),isOwnerGovQuote(computeObservation)?rowsTable(['Source','Owner evidence','Line ID','Region / account'],[['Owner-supplied Gov quote; not AWS API verified',computeObservation.quote.reference,computeObservation.quote.id,computeObservation.region+' / '+computeObservation.account]]):rowsTable(['SKU','Version','Effective time','Dimension'],[[computeObservation.sku,computeObservation.version,computeObservation.effectiveAt,computeObservation.dimension]])));
     }else if(provider==='aws'&&basis.value==='monthly'&&computePortfolio){
       fill(computeQuoteProvenance,note('Imported regional compute portfolio: '+computePortfolio.region+' · '+computePortfolio.instanceCount+' explicitly mapped instances.'),
         settings('aws-inventory-target-evidence')&&settings('aws-inventory-target-stale')==='true'?note('RVTools target coverage is stale after source or decision changes. Retained monthly compute is a prior assumption; review and apply current identities again.'):null,
@@ -559,7 +560,7 @@ export function estateTcoPanel(estimate                       , lifeYears       
         ...(scenario&&showPerformance?{storagePriceRegion:'Region: '+region.value,storageBillableCapacityGiB:get('aws','disk'),storageUSDPerGiBMonth:get('aws','disk-rate'),storagePerformanceMode:performanceMode.value,billableExtraIops:performanceMode.value==='rates'?get('aws','storage-iops','0'):'0',usdPerExtraIopsMonth:get('aws','storage-iops-rate'),billableExtraMiBps:performanceMode.value==='rates'?get('aws','storage-mibps','0'):'0',usdPerExtraMiBpsMonth:get('aws','storage-mibps-rate'),priceObservation:observation?'Observation: '+observation.region+' '+observation.observedAt:'Manual rates'}:{}),
         ...(scenario&&provider==='aws'&&hourlyBasis?{computeInstanceType:computeObservation?'Instance: '+computeObservation.instanceType:'Manual instance rate',computeUnits:get('aws','units','1'),computeHours:get('aws','hours','730'),computeUSDPerInstanceHour:get('aws','hourly'),computePriceObservation:computeObservation?'Observation: '+computeObservation.region+' '+computeObservation.observedAt:'Manual rates'}:{}),
         ...(scenario&&showPerformance&&observation?{storageImportedUSDPerGiBMonth:observation.rates.capacityGiBMonth,storageRateFieldsEdited:get('aws','disk-rate')!==observation.rates.capacityGiBMonth||get('aws','storage-iops-rate')!==observation.rates.extraIopsMonth||get('aws','storage-mibps-rate')!==observation.rates.extraMiBpsMonth,storageRegionMatchesObservation:region.value.trim()===observation.region,storageImportedRateProvenance:'Provenance: '+JSON.stringify(observation.sources)}:{}),
-        ...(scenario&&provider==='aws'&&hourlyBasis&&computeObservation?{computeImportedUSDPerInstanceHour:computeObservation.usdPerInstanceHour,computeRateEdited:get('aws','hourly')!==computeObservation.usdPerInstanceHour,computeRegionMatchesObservation:region.value.trim()===computeObservation.region,computePriceEffectiveAt:'Effective: '+computeObservation.effectiveAt,computePriceListVersion:'Version: '+computeObservation.version,computePricingTerm:termInput.value}:{}),
+        ...(scenario&&provider==='aws'&&hourlyBasis&&computeObservation?{computeImportedUSDPerInstanceHour:computeObservation.usdPerInstanceHour,computeRateEdited:get('aws','hourly')!==computeObservation.usdPerInstanceHour,computeRegionMatchesObservation:region.value.trim()===computeObservation.region,computePriceEffectiveAt:'Effective: '+computeObservation.effectiveAt,computePriceListVersion:isOwnerGovQuote(computeObservation)?'Owner quote: '+computeObservation.quote.reference:'Version: '+computeObservation.version,computePricingTerm:termInput.value}:{}),
         ...(scenario&&provider==='aws'&&basis.value==='monthly'&&computePortfolio?{computePortfolioImportedMonthlyUsd:computePortfolio.monthlyComputeUsd,computePortfolioEnteredMonthlyUsd:get('aws','compute'),computePortfolioMonthlyEdited:get('aws','compute')!==computePortfolio.monthlyComputeUsd,computePortfolioRegionMatches:region.value.trim()===computePortfolio.region,computePortfolioInstances:computePortfolio.instanceCount,computePortfolioGroups:'Portfolio: '+JSON.stringify(computePortfolio.groups)}:{}),
         ...(scenario&&provider==='aws'&&basis.value==='monthly'&&computePortfolio?inventoryAssignmentReportMetadata(settings('aws-inventory-target-evidence'),settings('aws-inventory-target-stale')==='true'):{}),
         ...(scenario&&showPerformance&&volumeLayout?{targetGp3LayoutVolumeCount:volumeLayout.volumeCount,targetGp3LayoutCapacityGiB:volumeLayout.capacityGiB,targetGp3LayoutExtraIops:volumeLayout.billableExtraIops,targetGp3LayoutExtraMiBps:volumeLayout.billableExtraMiBps,targetGp3LayoutImportedMonthlyUsd:volumeLayout.monthlyStorageUsd,targetGp3LayoutQuantitiesEdited:layoutQuantitiesEdited(volumeLayout),targetGp3LayoutRegionMatches:region.value.trim()===volumeLayout.region,targetGp3LayoutGroups:'Target layout: '+JSON.stringify(volumeLayout.groups)}:{}),

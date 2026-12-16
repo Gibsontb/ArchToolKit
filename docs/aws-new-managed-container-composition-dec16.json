@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_COMMERCIAL_DEFAULT_EKS_RDS_MQ_COMPOSITION_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Current default commercial new Microservices EKS managed nodegroup/ECR + PostgreSQL16 RDS + RabbitMQ AmazonMQ infrastructure; default dev/prod. No Fargate/SQS reinterpretation, workloads/pods/application/image/message deployment or live acceptance.",
+  "initialNormalJourney": ".work/tmp/aws-managed-container-audit-wbtQ6J/report.json",
+  "publicOriginalPlan": ".work/tmp/aws-managed-container-audit-wbtQ6J/actual-public-saved-plan.json",
+  "firstWorkingReport": ".work/tmp/aws-managed-container-working-report-XHu3Rs/report.json",
+  "finalReport": ".work/tmp/aws-managed-container-working-report-0y6S2t/report.json",
+  "actualProviderProof": ".work/tmp/aws-managed-container-working-report-XHu3Rs/provider-validation/report.json",
+  "firstIndependentArtifact": ".work/tmp/aws-managed-container-working-report-XHu3Rs/independent-artifact.json",
+  "guideAndSavedAtDelta": ".work/tmp/aws-managed-container-working-report-0y6S2t/guide-delta-reuse.json",
+  "currentSourceExact": ".work/tmp/aws-managed-container-working-report-0y6S2t/current-source-exact.json",
+  "portableSettings": ".work/tmp/managed-component-settings-ui-lGKjQQ/report.json",
+  "portableCustomAppAndInvalid": ".work/tmp/managed-component-custom-settings-ui-NqElan/report.json",
+  "actualOutcome": {
+    "logicalEnvironmentTargets": 6,
+    "environmentKinds": [
+      "eks-cluster",
+      "mq-broker",
+      "database"
+    ],
+    "environments": [
+      "dev",
+      "prod"
+    ],
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "allTerraformExactPriorValidated": 28,
+    "currentSourceAllFilesExact": 135,
+    "guideDelta": {
+      "addedExistingStatePhysicalNamesCautionCopies": 7,
+      "actualPublicSavedAtOnlyFiles": 7,
+      "arbitraryTimestampNormalization": false
+    }
+  },
+  "concreteFixes": [
+    "Explicit durable import-only EKS/MQ wrappers retain environment/network/profile and use ephemeral validated context; ordinary builders unchanged.",
+    "Environment suffix after physical app truncation prevents cross-environment EKS/MQ collisions, actual selected Foundation network binds all targets.",
+    "Terraformpage exact wrapper ID resolver preserves portable forms; missing/false/DR/invalid network withholds whole stack.",
+    "No fictional EC2/source/guest/image runners; private EKS creator-admin, workload authorization, MQ secret/state and application prerequisites remain explicit."
+  ],
+  "limitations": [
+    "Only declared finite current default composition; other engines/orchestration/HA/mixed variations require their actual guards/qualification.",
+    "Normal public saved Plan from genuine UI is reused for bounded Reports continuation; no hidden state writes or repeated nine-step claim.",
+    "Final seven guide copies changed only approved existing-state naming caution; seven metadata/report files differ only public SaveSettings savedAt clock. No original hashes overwritten.",
+    "All28Terraform files exact four validated actual XHu3Rs roots; no provider rerun or plan/apply.",
+    "Protected MQ password variable remains sensitive state/plan material; no real secret supplied.",
+    "Private Kubernetes endpoint requires actual approved network/authorization; addon/role/repository presence does not deploy or authorize workloads.",
+    "No application image build/push, pods, queue/vhost/client setup, data transfer, guest automation, price/availability guarantee or live acceptance."
+  ],
+  "sha256": {
+    "src/cloud/aws-new-managed-component-profile.ts": "2380a8e4be13e1eec831bc3469c97b5c7fabb0e2dc2cacaef25972ea9925e743",
+    "src/multicloud/plan/aws-new-managed-container-composition.ts": "a80e12d62793f2920c26915aa4482c008d17aa06cd0feb44a0b0cac748465141",
+    "src/multicloud/plan/aws-managed-container-procedure.ts": "12c5aaa3b8d24842b60f6cf8abc3cea2ca70c35c39f61cbbc73d634e2f42920f",
+    "src/terraform/blueprints/patterns/managed-environment-context.ts": "2fb903ff0d5d2445fe1e611d6b52d4f0e08e733ac852ce6d34b96c2dfc791698",
+    "src/ui/terraform-page.ts": "20e0794c1d8e82e8f693f80c153f6c16af47bdc63e6c092631bae77aaae8ccea",
+    "src/ui/multicloud/project.ts": "73964f66cffbdc261904dd61716e35a527c03ef8c8dd0b35af86f7748a5098aa",
+    "src/multicloud/plan/execute/kit.ts": "76373bb6d4b9ea61b9b07208dd303424c9bff739f16a707a51379ac2f9763229",
+    "src/multicloud/plan/generate/ansible.ts": "1ea2bae27f494cb28704b49a87c48592a7f06de1e81911e4afe72618cdf6179d"
+  },
+  "provider": ".work/tmp/aws-managed-container-working-report-XHu3Rs/provider-validation/report.json",
+  "providerReuse": ".work/tmp/aws-managed-container-working-report-0y6S2t/guide-delta-reuse.json",
+  "customPortableSettings": ".work/tmp/managed-component-custom-settings-ui-NqElan/report.json",
+  "independentArtifact": ".work/tmp/aws-managed-container-working-report-0y6S2t/independent-artifact.json",
+  "finalArchiveSha256": "5a93a1dcca8e4b625513333b9dcfb9e0806d5160f1065101049941ca07a15182",
+  "source": [
+    {
+      "path": "src/multicloud/plan/aws-new-managed-container-composition.ts",
+      "sha256": "a80e12d62793f2920c26915aa4482c008d17aa06cd0feb44a0b0cac748465141"
+    },
+    {
+      "path": "src/cloud/aws-new-managed-component-profile.ts",
+      "sha256": "2380a8e4be13e1eec831bc3469c97b5c7fabb0e2dc2cacaef25972ea9925e743"
+    },
+    {
+      "path": "src/terraform/blueprints/patterns/managed-environment-context.ts",
+      "sha256": "2fb903ff0d5d2445fe1e611d6b52d4f0e08e733ac852ce6d34b96c2dfc791698"
+    },
+    {
+      "path": "src/multicloud/plan/aws-managed-container-procedure.ts",
+      "sha256": "12c5aaa3b8d24842b60f6cf8abc3cea2ca70c35c39f61cbbc73d634e2f42920f"
+    }
+  ],
+  "rootIndependentArtifact": {
+    "path": ".work/tmp/aws-managed-container-working-report-0y6S2t/independent-artifact.json",
+    "reportedBy": "root",
+    "currentAll135FilesExact": true,
+    "archiveSha256": "5a93a1dcca8e4b625513333b9dcfb9e0806d5160f1065101049941ca07a15182"
+  },
+  "remaining": [
+    "Only declared finite current default composition; other engines/orchestration/HA/mixed variations require their actual guards/qualification.",
+    "Normal public saved Plan from genuine UI is reused for bounded Reports continuation; no hidden state writes or repeated nine-step claim.",
+    "Final seven guide copies changed only approved existing-state naming caution; seven metadata/report files differ only public SaveSettings savedAt clock. No original hashes overwritten.",
+    "All28Terraform files exact four validated actual XHu3Rs roots; no provider rerun or plan/apply.",
+    "Protected MQ password variable remains sensitive state/plan material; no real secret supplied.",
+    "Private Kubernetes endpoint requires actual approved network/authorization; addon/role/repository presence does not deploy or authorize workloads.",
+    "No application image build/push, pods, queue/vhost/client setup, data transfer, guest automation, price/availability guarantee or live acceptance."
+  ]
+}

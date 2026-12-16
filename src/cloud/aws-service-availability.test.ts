@@ -15,7 +15,7 @@ test('Managed Blockchain Access and Query require existing eligibility before th
   const availability=rows.find(row=>row.id===id)!.availability!;assert.equal(availability.status,'existing-customers-only');assert.equal(availability.effective,'2026-10-29');assert.match(availability.message,/September29,2027/);assert.match(availability.message,/Query is a separate public-chain data API/);
  }
  for(const type of ['aws_managedblockchain_node','AWS::ManagedBlockchain::Accessor','AWS::ManagedBlockchain::Member','AWS::ManagedBlockchain::Node'])assert.equal(awsAvailabilityForResource(type),AWS_SERVICE_AVAILABILITY['amazon-managed-blockchain']);
- assert.equal(awsAvailabilityForResource('AWS::EC2::Instance'),undefined);assert.equal(awsAvailabilityForResource('AWS::QLDB::Ledger')?.status,'retired');assert.equal(rows.find(row=>row.id==='aws-blockchain-templates')?.availability,undefined);
+ assert.equal(awsAvailabilityForResource('AWS::EC2::Instance'),undefined);assert.equal(awsAvailabilityForResource('AWS::QLDB::Ledger')?.status,'retired');assert.equal(rows.find(row=>row.id==='aws-blockchain-templates')?.availability?.status,'retired');
 });
 
 test('retired Mobile Analytics does not recommend deploying its also-retired Pinpoint successor',()=>{

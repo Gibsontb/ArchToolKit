@@ -1,0 +1,828 @@
+{
+  "status": "GENUINE_NORMAL_AZURE_ENTRY_CAPTURE_WITH_CONCRETE_OPEN_CODE_GAPS",
+  "date": "2026-12-16",
+  "platformOrder": "Shared actual PLATFORM_ORDER: AWS then Azure; AWS secondary backlog remains open.",
+  "actualUi": {
+    "status": "GENUINE_NORMAL_AZURE_MAIN_READ_ONLY_AUDIT_CAPTURE",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\azure-main-audit-s3XXP5\\actual-public-azure-plan.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\azure-main-audit-s3XXP5\\azure-project.zip",
+    "projectSha256": "65ac38907a5205b54cd112d05714eb0a2f0be7f497212d2d3875bec14e3ae5d1",
+    "sourceVms": 2,
+    "uniqueSourceUids": 2,
+    "target": "azure",
+    "offering": "commercial",
+    "region": "eastus",
+    "initialPlanImported": false,
+    "actualHomepageInventoryWizardContinue": true,
+    "actualFoundationPublicControls": true,
+    "actualSaveReload": true,
+    "actualWavesAndReports": true,
+    "captured": {
+      "reports/generated-code-index.json": {
+        "planId": "5ae12a18-66d6-436b-938f-2567ae431511",
+        "savedAt": "2026-12-16T12:49:04.004Z",
+        "platforms": [
+          "azure"
+        ],
+        "executionStatus": "not-executed",
+        "findings": [
+          {
+            "code": "wizard.handoff.notes",
+            "message": "Compliance notes are retained verbatim for review; free text is not interpreted as a framework, certificate or approval.",
+            "severity": "warning",
+            "path": "appPlans.a:synthetic-estate-migration.design.answers"
+          },
+          {
+            "code": "wizard.handoff.notes",
+            "message": "Compliance notes are retained verbatim for review; free text is not interpreted as a framework, certificate or approval.",
+            "severity": "warning",
+            "path": "migration:setup:wizard-receipt"
+          },
+          {
+            "code": "design.identity.not-extended",
+            "message": "azure: Active Directory is not extended into this cloud (Extend AD into this cloud is not \"yes\"), so no domain controller is built; sign-in is Microsoft Entra ID, and domain-joined VMs reach the domain over the link to the data centre.",
+            "severity": "info",
+            "path": "azure:identity:extend-ad"
+          },
+          {
+            "code": "design.backup.adjusted",
+            "message": "azure gold: Azure Enhanced policies back up every 4, 6, 8 or 12 hours at most; 1h becomes 4h.",
+            "severity": "info"
+          },
+          {
+            "code": "design.backup.no-dr-region",
+            "message": "azure gold: copies to a DR region, but no DR region is set, so backups stay in eastus.",
+            "severity": "warning",
+            "path": "requirements.regions.azure.dr"
+          },
+          {
+            "code": "design.net.azure-bastion-subnet",
+            "message": "Azure: Bastion is Azure Bastion (cloud-native), which needs an AzureBastionSubnet (/26 or larger) in azure-pilot-prod: add one, or choose another bastion; no Bastion host is built until then.",
+            "severity": "warning",
+            "path": "net:azure:",
+            "source": "https://learn.microsoft.com/azure/bastion/configuration-settings#subnet"
+          },
+          {
+            "code": "plan.tf.identity-no-dc-addresses",
+            "message": "Azure: DNS forwarding to the domain controllers needs their addresses, and no ad-dc workload has one, so the identity item is left out.",
+            "severity": "warning",
+            "remediation": "Give the domain controllers' addresses in the inventory (or add the Identity item on the Terraform page with them)."
+          },
+          {
+            "code": "tf.mig.azure-network-watcher",
+            "message": "Landing zone: VNet flow logs are written through NetworkWatcher_eastus in NetworkWatcherRG, which Azure creates with the first virtual network in a region.",
+            "severity": "info",
+            "path": "terraform/azure/networks"
+          },
+          {
+            "code": "tf.mig.azure-no-bastion-subnet",
+            "message": "Landing zone: Administrative access is Azure Bastion, but azure-pilot-prod has no AzureBastionSubnet row, so no Bastion host is built.",
+            "severity": "warning",
+            "path": "terraform/azure/subnets"
+          },
+          {
+            "code": "tf.mig.azure-ipv6-gateway",
+            "message": "Landing zone: Azure's platform subnets (GatewaySubnet, AzureFirewallSubnet, AzureBastionSubnet) and the delegated ones are IPv4 only; the others are dual-stack where their row says so.",
+            "severity": "info",
+            "path": "terraform/azure/subnets"
+          },
+          {
+            "code": "tf.gov.azure-ids",
+            "message": "Governance: The built-in policy and initiative ids are data here: verify them in the policy definitions list before applying (Azure renames and versions initiatives).",
+            "severity": "info",
+            "source": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-initiatives",
+            "path": "terraform/azure"
+          },
+          {
+            "code": "tf.mig.azure-cutover-ids",
+            "message": "Compute: Adopting a replicated VM takes three ids in cutover_instance_ids: the VM, its network interface and its OS disk (Azure cannot look the last two up from the VM). Empty adopts nothing.",
+            "severity": "info",
+            "path": "apps/azure/prod/vms"
+          },
+          {
+            "code": "tf.app.monitoring-azure-db",
+            "message": "Synthetic estate migration monitoring: Database alerts (CPU, storage, replica lag) are metric alerts on each database resource, whose metric names differ by service: add them per database (the landing zone's workspace already has the diagnostics).",
+            "severity": "info",
+            "path": "apps/azure/prod/vms_from"
+          },
+          {
+            "code": "tf.app.monitoring-azure-geo",
+            "message": "Synthetic estate migration monitoring: Standard web tests run from Azure's points of presence, so they check public names only; the location ids (emea-nl-ams-azr …) are from the Application Insights list (verify).",
+            "severity": "info",
+            "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability-standard-tests",
+            "path": "apps/azure/prod"
+          },
+          {
+            "code": "ansible.site.hoisted",
+            "message": "Join Linux to the domain and Validate all answer domain with corp.example.com; it is now domain in group_vars/all/main.yml, and they reference it.",
+            "severity": "info",
+            "path": "ansible/inventory/group_vars/all/main.yml"
+          },
+          {
+            "code": "ansible.migration.lockdown",
+            "message": "Linux baseline: cis-l1 applies the ansible-lockdown role for each host's release, installed from GitHub by `ansible-galaxy install -r requirements.yml`. Read the role's README before running it on production: some controls change SSH, mounts and services.",
+            "severity": "info",
+            "source": "https://github.com/ansible-lockdown"
+          },
+          {
+            "code": "ansible.migration.cis-level",
+            "message": "Linux baseline: The lockdown roles choose the CIS level by tag: run this playbook with --skip-tags level2-server to apply level 1 only.",
+            "severity": "info",
+            "source": "https://github.com/ansible-lockdown/RHEL9-CIS"
+          },
+          {
+            "code": "plan.ansible.bastion-reach",
+            "message": "Azure: the managed bastion does not proxy Ansible's SSH or WinRM, so run Ansible from where the private addresses are reachable (a VM in the management subnet, or over the VPN or circuit).",
+            "severity": "info"
+          },
+          {
+            "code": "exec.dns.no-zone",
+            "message": "2 server name(s) are in no DNS zone of the execution settings, so dns/records.csv has no row for them: same-name, same-name-2.",
+            "severity": "warning",
+            "remediation": "Add the zone (with its provider) in Execute › Settings, or add the rows to dns/records.csv by hand."
+          },
+          {
+            "code": "exec.waves.landing-zone-gate",
+            "message": "1 production wave(s) (1) wait for the landing-zone gate: their pre-check needs status/gates/programme-landing-zone.json with decision go.",
+            "severity": "info",
+            "remediation": "Record the landing-zone gate in the tracker once the foundation items F01–F14 are green."
+          }
+        ],
+        "parts": [
+          {
+            "part": "plan",
+            "files": [
+              "plan/plan.json"
+            ],
+            "findings": []
+          },
+          {
+            "part": "landing-zones",
+            "files": [
+              "terraform/azure/01-landing-zone.tf",
+              "terraform/azure/02-governance.tf",
+              "terraform/azure/README.md",
+              "terraform/azure/archtoolkit-terraform-settings.json",
+              "terraform/azure/cutover.auto.tfvars.example",
+              "terraform/azure/outputs.tf",
+              "terraform/azure/providers.tf",
+              "terraform/azure/terraform.tfvars.example",
+              "terraform/azure/variables.tf",
+              "terraform/azure/versions.tf"
+            ],
+            "findings": [
+              {
+                "code": "plan.tf.identity-no-dc-addresses",
+                "message": "Azure: DNS forwarding to the domain controllers needs their addresses, and no ad-dc workload has one, so the identity item is left out.",
+                "severity": "warning",
+                "remediation": "Give the domain controllers' addresses in the inventory (or add the Identity item on the Terraform page with them)."
+              },
+              {
+                "code": "tf.mig.azure-network-watcher",
+                "message": "Landing zone: VNet flow logs are written through NetworkWatcher_eastus in NetworkWatcherRG, which Azure creates with the first virtual network in a region.",
+                "severity": "info",
+                "path": "terraform/azure/networks"
+              },
+              {
+                "code": "tf.mig.azure-no-bastion-subnet",
+                "message": "Landing zone: Administrative access is Azure Bastion, but azure-pilot-prod has no AzureBastionSubnet row, so no Bastion host is built.",
+                "severity": "warning",
+                "path": "terraform/azure/subnets"
+              },
+              {
+                "code": "tf.mig.azure-ipv6-gateway",
+                "message": "Landing zone: Azure's platform subnets (GatewaySubnet, AzureFirewallSubnet, AzureBastionSubnet) and the delegated ones are IPv4 only; the others are dual-stack where their row says so.",
+                "severity": "info",
+                "path": "terraform/azure/subnets"
+              },
+              {
+                "code": "tf.gov.azure-ids",
+                "message": "Governance: The built-in policy and initiative ids are data here: verify them in the policy definitions list before applying (Azure renames and versions initiatives).",
+                "severity": "info",
+                "source": "https://learn.microsoft.com/en-us/azure/governance/policy/samples/built-in-initiatives",
+                "path": "terraform/azure"
+              }
+            ]
+          },
+          {
+            "part": "app-stacks",
+            "files": [
+              "apps/azure/prod/01-compute.tf",
+              "apps/azure/prod/02-synthetic-estate-migration-context.tf",
+              "apps/azure/prod/03-backup.tf",
+              "apps/azure/prod/04-monitoring.tf",
+              "apps/azure/prod/05-synthetic-estate-migration-monitoring.tf",
+              "apps/azure/prod/README.md",
+              "apps/azure/prod/archtoolkit-terraform-settings.json",
+              "apps/azure/prod/outputs.tf",
+              "apps/azure/prod/providers.tf",
+              "apps/azure/prod/terraform.tfvars.example",
+              "apps/azure/prod/variables.tf",
+              "apps/azure/prod/versions.tf"
+            ],
+            "findings": [
+              {
+                "code": "tf.mig.azure-cutover-ids",
+                "message": "Compute: Adopting a replicated VM takes three ids in cutover_instance_ids: the VM, its network interface and its OS disk (Azure cannot look the last two up from the VM). Empty adopts nothing.",
+                "severity": "info",
+                "path": "apps/azure/prod/vms"
+              },
+              {
+                "code": "tf.app.monitoring-azure-db",
+                "message": "Synthetic estate migration monitoring: Database alerts (CPU, storage, replica lag) are metric alerts on each database resource, whose metric names differ by service: add them per database (the landing zone's workspace already has the diagnostics).",
+                "severity": "info",
+                "path": "apps/azure/prod/vms_from"
+              },
+              {
+                "code": "tf.app.monitoring-azure-geo",
+                "message": "Synthetic estate migration monitoring: Standard web tests run from Azure's points of presence, so they check public names only; the location ids (emea-nl-ams-azr …) are from the Application Insights list (verify).",
+                "severity": "info",
+                "source": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/availability-standard-tests",
+                "path": "apps/azure/prod"
+              }
+            ]
+          },
+          {
+            "part": "ansible",
+            "files": [
+              "ansible/README.md",
+              "ansible/ansible.cfg",
+              "ansible/archtoolkit-ansible-settings.json",
+              "ansible/inventory/azure_rm.yml",
+              "ansible/inventory/group_vars/all/main.yml",
+              "ansible/inventory/group_vars/all/security_agents.yml",
+              "ansible/inventory/group_vars/all/vault.yml.example",
+              "ansible/inventory/group_vars/linux.yml",
+              "ansible/inventory/group_vars/sources_linux.yml",
+              "ansible/inventory/hosts.yml",
+              "ansible/inventory/sources.yml",
+              "ansible/playbooks/00-wait-for-the-hosts.yml",
+              "ansible/playbooks/10-linux-baseline.yml",
+              "ansible/playbooks/12-remove-vmware-tools.yml",
+              "ansible/playbooks/13-cloud-guest-agents.yml",
+              "ansible/playbooks/14-source-platform-tools.yml",
+              "ansible/playbooks/21-join-linux-to-the-domain.yml",
+              "ansible/playbooks/50-monitoring-agents.yml",
+              "ansible/playbooks/60-validate.yml",
+              "ansible/playbooks/templates/splunk-deploymentclient.conf.j2",
+              "ansible/playbooks/templates/splunk-outputs.conf.j2",
+              "ansible/requirements.yml",
+              "ansible/roles/cloud_agents/defaults/main.yml",
+              "ansible/roles/cloud_agents/tasks/main.yml",
+              "ansible/roles/linux_ad_join/defaults/main.yml",
+              "ansible/roles/linux_ad_join/handlers/main.yml",
+              "ansible/roles/linux_ad_join/tasks/main.yml",
+              "ansible/roles/linux_ad_join/templates/sssd.conf.j2",
+              "ansible/roles/linux_baseline/defaults/main.yml",
+              "ansible/roles/linux_baseline/handlers/main.yml",
+              "ansible/roles/linux_baseline/tasks/main.yml",
+              "ansible/roles/linux_baseline/templates/chrony.conf.j2",
+              "ansible/roles/source_tools/defaults/main.yml",
+              "ansible/roles/source_tools/handlers/main.yml",
+              "ansible/roles/source_tools/tasks/main.yml",
+              "ansible/roles/validate/defaults/main.yml",
+              "ansible/roles/validate/tasks/main.yml",
+              "ansible/roles/vmware_tools_removal/defaults/main.yml",
+              "ansible/roles/vmware_tools_removal/tasks/main.yml",
+              "ansible/site.yml"
+            ],
+            "findings": [
+              {
+                "code": "ansible.site.hoisted",
+                "message": "Join Linux to the domain and Validate all answer domain with corp.example.com; it is now domain in group_vars/all/main.yml, and they reference it.",
+                "severity": "info",
+                "path": "ansible/inventory/group_vars/all/main.yml"
+              },
+              {
+                "code": "ansible.migration.lockdown",
+                "message": "Linux baseline: cis-l1 applies the ansible-lockdown role for each host's release, installed from GitHub by `ansible-galaxy install -r requirements.yml`. Read the role's README before running it on production: some controls change SSH, mounts and services.",
+                "severity": "info",
+                "source": "https://github.com/ansible-lockdown"
+              },
+              {
+                "code": "ansible.migration.cis-level",
+                "message": "Linux baseline: The lockdown roles choose the CIS level by tag: run this playbook with --skip-tags level2-server to apply level 1 only.",
+                "severity": "info",
+                "source": "https://github.com/ansible-lockdown/RHEL9-CIS"
+              },
+              {
+                "code": "plan.ansible.bastion-reach",
+                "message": "Azure: the managed bastion does not proxy Ansible's SSH or WinRM, so run Ansible from where the private addresses are reachable (a VM in the management subnet, or over the VPN or circuit).",
+                "severity": "info"
+              }
+            ]
+          },
+          {
+            "part": "execution",
+            "files": [
+              "migration/execute/README.md",
+              "migration/execute/ansible/baseline.yml",
+              "migration/execute/ansible/freeze.yml",
+              "migration/execute/ansible/identity.yml",
+              "migration/execute/ansible/unfreeze.yml",
+              "migration/execute/ansible/validate.yml",
+              "migration/execute/ansible/windows-dns.yml",
+              "migration/execute/controller-check.sh",
+              "migration/execute/dns/dns.sh",
+              "migration/execute/dns/records.csv",
+              "migration/execute/hooks/README.md",
+              "migration/execute/lb/lb.sh",
+              "migration/execute/lb/members.csv",
+              "migration/execute/lib/Atk.psm1",
+              "migration/execute/lib/atk.sh",
+              "migration/execute/lib/resolve-host.py",
+              "migration/execute/manifest/items.json",
+              "migration/execute/manifest/items.tsv",
+              "migration/execute/manifest/waves.json",
+              "migration/execute/paths/azure-migrate/README.md",
+              "migration/execute/paths/azure-migrate/azmigrate.ps1",
+              "migration/execute/paths/azure-migrate/servers.json",
+              "migration/execute/rightsize-after.sh",
+              "migration/execute/source/vsphere.ps1",
+              "migration/execute/status.schema.json",
+              "migration/execute/waves/wave-1/commit.sh",
+              "migration/execute/waves/wave-1/cutover.sh",
+              "migration/execute/waves/wave-1/decommission.sh",
+              "migration/execute/waves/wave-1/gates.md",
+              "migration/execute/waves/wave-1/precheck.sh",
+              "migration/execute/waves/wave-1/replicate.sh",
+              "migration/execute/waves/wave-1/rollback.sh",
+              "migration/execute/waves/wave-1/runbook.md",
+              "migration/execute/waves/wave-1/test.sh",
+              "migration/execute/waves/wave-1/validate.sh",
+              "migration/execute/waves/wave-1/wave.json"
+            ],
+            "findings": [
+              {
+                "code": "exec.dns.no-zone",
+                "message": "2 server name(s) are in no DNS zone of the execution settings, so dns/records.csv has no row for them: same-name, same-name-2.",
+                "severity": "warning",
+                "remediation": "Add the zone (with its provider) in Execute › Settings, or add the rows to dns/records.csv by hand."
+              },
+              {
+                "code": "exec.waves.landing-zone-gate",
+                "message": "1 production wave(s) (1) wait for the landing-zone gate: their pre-check needs status/gates/programme-landing-zone.json with decision go.",
+                "severity": "info",
+                "remediation": "Record the landing-zone gate in the tracker once the foundation items F01–F14 are green."
+              }
+            ]
+          },
+          {
+            "part": "waves",
+            "files": [
+              "migration/move-groups.csv",
+              "migration/waves.csv"
+            ],
+            "findings": []
+          },
+          {
+            "part": "governance",
+            "files": [
+              "governance/changes/change-requests.csv",
+              "governance/changes/wave-0.md",
+              "governance/changes/wave-1.md",
+              "governance/checklists/day-2.md",
+              "governance/checklists/decommission.md",
+              "governance/checklists/governance.md",
+              "governance/checklists/hypercare.md",
+              "governance/checklists/meetings-and-escalation.md",
+              "governance/cmdb/asset-register.csv",
+              "governance/cmdb/new-cis.csv",
+              "governance/cmdb/relationships.csv",
+              "governance/cmdb/retire.csv",
+              "governance/cmdb/update-cmdb.sh",
+              "governance/comms/wave-0/README.md",
+              "governance/comms/wave-0/cutover-complete.md",
+              "governance/comms/wave-0/cutover-complete.txt",
+              "governance/comms/wave-0/cutover-start.md",
+              "governance/comms/wave-0/cutover-start.txt",
+              "governance/comms/wave-0/decommission-notice.md",
+              "governance/comms/wave-0/decommission-notice.txt",
+              "governance/comms/wave-0/freeze-start.md",
+              "governance/comms/wave-0/freeze-start.txt",
+              "governance/comms/wave-0/hypercare-end.md",
+              "governance/comms/wave-0/hypercare-end.txt",
+              "governance/comms/wave-0/rollback-notice.md",
+              "governance/comms/wave-0/rollback-notice.txt",
+              "governance/comms/wave-0/t-1-go-no-go.md",
+              "governance/comms/wave-0/t-1-go-no-go.txt",
+              "governance/comms/wave-0/t-14-announce.md",
+              "governance/comms/wave-0/t-14-announce.txt",
+              "governance/comms/wave-0/t-2-reminder.md",
+              "governance/comms/wave-0/t-2-reminder.txt",
+              "governance/comms/wave-0/t-21-replication.md",
+              "governance/comms/wave-0/t-21-replication.txt",
+              "governance/comms/wave-0/t-28-commit.md",
+              "governance/comms/wave-0/t-28-commit.txt",
+              "governance/comms/wave-0/t-7-readiness.md",
+              "governance/comms/wave-0/t-7-readiness.txt",
+              "governance/comms/wave-0/user-access-change.md",
+              "governance/comms/wave-0/user-access-change.txt",
+              "governance/comms/wave-1/README.md",
+              "governance/comms/wave-1/cutover-complete.md",
+              "governance/comms/wave-1/cutover-complete.txt",
+              "governance/comms/wave-1/cutover-start.md",
+              "governance/comms/wave-1/cutover-start.txt",
+              "governance/comms/wave-1/decommission-notice.md",
+              "governance/comms/wave-1/decommission-notice.txt",
+              "governance/comms/wave-1/freeze-start.md",
+              "governance/comms/wave-1/freeze-start.txt",
+              "governance/comms/wave-1/hypercare-end.md",
+              "governance/comms/wave-1/hypercare-end.txt",
+              "governance/comms/wave-1/rollback-notice.md",
+              "governance/comms/wave-1/rollback-notice.txt",
+              "governance/comms/wave-1/t-1-go-no-go.md",
+              "governance/comms/wave-1/t-1-go-no-go.txt",
+              "governance/comms/wave-1/t-14-announce.md",
+              "governance/comms/wave-1/t-14-announce.txt",
+              "governance/comms/wave-1/t-2-reminder.md",
+              "governance/comms/wave-1/t-2-reminder.txt",
+              "governance/comms/wave-1/t-21-replication.md",
+              "governance/comms/wave-1/t-21-replication.txt",
+              "governance/comms/wave-1/t-28-commit.md",
+              "governance/comms/wave-1/t-28-commit.txt",
+              "governance/comms/wave-1/t-7-readiness.md",
+              "governance/comms/wave-1/t-7-readiness.txt",
+              "governance/comms/wave-1/user-access-change.md",
+              "governance/comms/wave-1/user-access-change.txt",
+              "governance/raci.csv",
+              "governance/raci.md",
+              "runbooks/ops/sla-restatement.md",
+              "runbooks/ops/synthetic-estate-migration.md",
+              "runbooks/ops/training-plan.md"
+            ],
+            "findings": []
+          },
+          {
+            "part": "reports",
+            "files": [
+              "capacity/fetch-quotas.sh",
+              "reports/capacity/by-app.csv",
+              "reports/capacity/by-platform.csv",
+              "reports/executive-summary.html",
+              "reports/executive-summary.md",
+              "reports/waves/wave-0.html",
+              "reports/waves/wave-0.md",
+              "reports/waves/wave-1.html",
+              "reports/waves/wave-1.md"
+            ],
+            "findings": []
+          },
+          {
+            "part": "pipeline",
+            "files": [
+              ".github/workflows/infra.yml",
+              "backend-bootstrap/azure/README.md",
+              "backend-bootstrap/azure/main.tf",
+              "backend-bootstrap/azure/outputs.tf",
+              "backend-bootstrap/azure/terraform.tfvars.example",
+              "backend-bootstrap/azure/variables.tf",
+              "backend-bootstrap/azure/versions.tf",
+              "ci/README.md",
+              "ci/scripts/ansible.sh",
+              "ci/scripts/cloud-auth.sh",
+              "ci/scripts/install-tools.sh",
+              "ci/scripts/terraform.sh"
+            ],
+            "findings": []
+          },
+          {
+            "part": "collectors",
+            "files": [
+              "coupling/README.md",
+              "coupling/coupling-linux.sh",
+              "coupling/coupling-windows.ps1",
+              "coupling/discover-coupling.yml",
+              "discovery/README.md",
+              "discovery/collect-ahv.sh",
+              "discovery/collect-aws.sh",
+              "discovery/collect-azure.sh",
+              "discovery/collect-gcp.sh",
+              "discovery/collect-hyperv.ps1",
+              "discovery/collect-k8s.sh",
+              "discovery/collect-libvirt.sh",
+              "discovery/collect-linux.sh",
+              "discovery/collect-oci.sh",
+              "discovery/collect-ovirt.sh",
+              "discovery/collect-proxmox.sh",
+              "discovery/collect-scvmm.ps1",
+              "discovery/collect-windows.ps1",
+              "discovery/collect-xen.sh",
+              "discovery/discover.yml"
+            ],
+            "findings": []
+          }
+        ],
+        "procedures": [
+          "ansible/README.md",
+          "apps/azure/prod/README.md",
+          "governance/changes/wave-0.md",
+          "governance/changes/wave-1.md",
+          "governance/checklists/day-2.md",
+          "governance/checklists/decommission.md",
+          "governance/checklists/governance.md",
+          "governance/checklists/hypercare.md",
+          "governance/checklists/meetings-and-escalation.md",
+          "governance/comms/wave-0/README.md",
+          "governance/comms/wave-0/cutover-complete.md",
+          "governance/comms/wave-0/cutover-start.md",
+          "governance/comms/wave-0/decommission-notice.md",
+          "governance/comms/wave-0/freeze-start.md",
+          "governance/comms/wave-0/hypercare-end.md",
+          "governance/comms/wave-0/rollback-notice.md",
+          "governance/comms/wave-0/t-1-go-no-go.md",
+          "governance/comms/wave-0/t-14-announce.md",
+          "governance/comms/wave-0/t-2-reminder.md",
+          "governance/comms/wave-0/t-21-replication.md",
+          "governance/comms/wave-0/t-28-commit.md",
+          "governance/comms/wave-0/t-7-readiness.md",
+          "governance/comms/wave-0/user-access-change.md",
+          "governance/comms/wave-1/README.md",
+          "governance/comms/wave-1/cutover-complete.md",
+          "governance/comms/wave-1/cutover-start.md",
+          "governance/comms/wave-1/decommission-notice.md",
+          "governance/comms/wave-1/freeze-start.md",
+          "governance/comms/wave-1/hypercare-end.md",
+          "governance/comms/wave-1/rollback-notice.md",
+          "governance/comms/wave-1/t-1-go-no-go.md",
+          "governance/comms/wave-1/t-14-announce.md",
+          "governance/comms/wave-1/t-2-reminder.md",
+          "governance/comms/wave-1/t-21-replication.md",
+          "governance/comms/wave-1/t-28-commit.md",
+          "governance/comms/wave-1/t-7-readiness.md",
+          "governance/comms/wave-1/user-access-change.md",
+          "governance/raci.md",
+          "migration/execute/README.md",
+          "migration/execute/hooks/README.md",
+          "migration/execute/paths/azure-migrate/README.md",
+          "migration/execute/waves/wave-1/gates.md",
+          "migration/execute/waves/wave-1/runbook.md",
+          "terraform/azure/README.md"
+        ],
+        "code": [
+          ".github/workflows/infra.yml",
+          "ansible/archtoolkit-ansible-settings.json",
+          "ansible/inventory/azure_rm.yml",
+          "ansible/inventory/group_vars/all/main.yml",
+          "ansible/inventory/group_vars/all/security_agents.yml",
+          "ansible/inventory/group_vars/linux.yml",
+          "ansible/inventory/group_vars/sources_linux.yml",
+          "ansible/inventory/hosts.yml",
+          "ansible/inventory/sources.yml",
+          "ansible/playbooks/00-wait-for-the-hosts.yml",
+          "ansible/playbooks/10-linux-baseline.yml",
+          "ansible/playbooks/12-remove-vmware-tools.yml",
+          "ansible/playbooks/13-cloud-guest-agents.yml",
+          "ansible/playbooks/14-source-platform-tools.yml",
+          "ansible/playbooks/21-join-linux-to-the-domain.yml",
+          "ansible/playbooks/50-monitoring-agents.yml",
+          "ansible/playbooks/60-validate.yml",
+          "ansible/requirements.yml",
+          "ansible/roles/cloud_agents/defaults/main.yml",
+          "ansible/roles/cloud_agents/tasks/main.yml",
+          "ansible/roles/linux_ad_join/defaults/main.yml",
+          "ansible/roles/linux_ad_join/handlers/main.yml",
+          "ansible/roles/linux_ad_join/tasks/main.yml",
+          "ansible/roles/linux_baseline/defaults/main.yml",
+          "ansible/roles/linux_baseline/handlers/main.yml",
+          "ansible/roles/linux_baseline/tasks/main.yml",
+          "ansible/roles/source_tools/defaults/main.yml",
+          "ansible/roles/source_tools/handlers/main.yml",
+          "ansible/roles/source_tools/tasks/main.yml",
+          "ansible/roles/validate/defaults/main.yml",
+          "ansible/roles/validate/tasks/main.yml",
+          "ansible/roles/vmware_tools_removal/defaults/main.yml",
+          "ansible/roles/vmware_tools_removal/tasks/main.yml",
+          "ansible/site.yml",
+          "apps/azure/prod/01-compute.tf",
+          "apps/azure/prod/02-synthetic-estate-migration-context.tf",
+          "apps/azure/prod/03-backup.tf",
+          "apps/azure/prod/04-monitoring.tf",
+          "apps/azure/prod/05-synthetic-estate-migration-monitoring.tf",
+          "apps/azure/prod/archtoolkit-terraform-settings.json",
+          "apps/azure/prod/outputs.tf",
+          "apps/azure/prod/providers.tf",
+          "apps/azure/prod/variables.tf",
+          "apps/azure/prod/versions.tf",
+          "backend-bootstrap/azure/main.tf",
+          "backend-bootstrap/azure/outputs.tf",
+          "backend-bootstrap/azure/variables.tf",
+          "backend-bootstrap/azure/versions.tf",
+          "capacity/fetch-quotas.sh",
+          "ci/scripts/ansible.sh",
+          "ci/scripts/cloud-auth.sh",
+          "ci/scripts/install-tools.sh",
+          "ci/scripts/terraform.sh",
+          "coupling/coupling-linux.sh",
+          "coupling/coupling-windows.ps1",
+          "coupling/discover-coupling.yml",
+          "discovery/collect-ahv.sh",
+          "discovery/collect-aws.sh",
+          "discovery/collect-azure.sh",
+          "discovery/collect-gcp.sh",
+          "discovery/collect-hyperv.ps1",
+          "discovery/collect-k8s.sh",
+          "discovery/collect-libvirt.sh",
+          "discovery/collect-linux.sh",
+          "discovery/collect-oci.sh",
+          "discovery/collect-ovirt.sh",
+          "discovery/collect-proxmox.sh",
+          "discovery/collect-scvmm.ps1",
+          "discovery/collect-windows.ps1",
+          "discovery/collect-xen.sh",
+          "discovery/discover.yml",
+          "governance/cmdb/update-cmdb.sh",
+          "migration/execute/ansible/baseline.yml",
+          "migration/execute/ansible/freeze.yml",
+          "migration/execute/ansible/identity.yml",
+          "migration/execute/ansible/unfreeze.yml",
+          "migration/execute/ansible/validate.yml",
+          "migration/execute/ansible/windows-dns.yml",
+          "migration/execute/controller-check.sh",
+          "migration/execute/dns/dns.sh",
+          "migration/execute/lb/lb.sh",
+          "migration/execute/lib/atk.sh",
+          "migration/execute/lib/resolve-host.py",
+          "migration/execute/manifest/items.json",
+          "migration/execute/manifest/waves.json",
+          "migration/execute/paths/azure-migrate/azmigrate.ps1",
+          "migration/execute/paths/azure-migrate/servers.json",
+          "migration/execute/rightsize-after.sh",
+          "migration/execute/source/vsphere.ps1",
+          "migration/execute/status.schema.json",
+          "migration/execute/waves/wave-1/commit.sh",
+          "migration/execute/waves/wave-1/cutover.sh",
+          "migration/execute/waves/wave-1/decommission.sh",
+          "migration/execute/waves/wave-1/precheck.sh",
+          "migration/execute/waves/wave-1/replicate.sh",
+          "migration/execute/waves/wave-1/rollback.sh",
+          "migration/execute/waves/wave-1/test.sh",
+          "migration/execute/waves/wave-1/validate.sh",
+          "migration/execute/waves/wave-1/wave.json",
+          "terraform/azure/01-landing-zone.tf",
+          "terraform/azure/02-governance.tf",
+          "terraform/azure/archtoolkit-terraform-settings.json",
+          "terraform/azure/outputs.tf",
+          "terraform/azure/providers.tf",
+          "terraform/azure/variables.tf",
+          "terraform/azure/versions.tf"
+        ]
+      },
+      "migration/execute/manifest/items.json": {
+        "kind": "archtoolkit.migration-manifest",
+        "v": 1,
+        "planId": "5ae12a18-66d6-436b-938f-2567ae431511",
+        "planId8": "5ae12a18",
+        "items": [
+          {
+            "id": "w:same-name",
+            "name": "same-name",
+            "kind": "workload",
+            "app": "Synthetic estate migration",
+            "wave": 1,
+            "moveGroup": "mg-synthetic-estate-migration",
+            "path": "azure-migrate",
+            "method": "azure-migrate-agentless",
+            "resource": "atk-5ae12a18-1-same-name",
+            "criticality": "tier1",
+            "os": "ubuntu-22.04",
+            "source": {
+              "platform": "vsphere",
+              "sourceUid": "vc-0.example.test|uuid:11111111-2222-3333-4444-555555555550",
+              "ips": [
+                "192.0.2.10"
+              ],
+              "powerState": "poweredOn"
+            },
+            "target": {
+              "platform": "azure",
+              "exec": "azure",
+              "region": "eastus",
+              "size": "Standard_D2s_v5",
+              "vcpu": 2,
+              "ramGib": 8,
+              "disks": [
+                {
+                  "gib": 100,
+                  "type": "Premium_LRS"
+                }
+              ],
+              "network": "azure-pilot-prod",
+              "tier": "app",
+              "zone": "2",
+              "image": "replicated"
+            },
+            "dns": [
+              {
+                "fqdn": "same-name.corp.example.com"
+              }
+            ],
+            "lb": [],
+            "services": [],
+            "checks": [],
+            "script": "paths/azure-migrate/azmigrate.ps1"
+          },
+          {
+            "id": "w:same-name-2",
+            "name": "same-name-2",
+            "kind": "workload",
+            "app": "Synthetic estate migration",
+            "wave": 1,
+            "moveGroup": "mg-synthetic-estate-migration",
+            "path": "azure-migrate",
+            "method": "azure-migrate-agentless",
+            "resource": "atk-5ae12a18-1-same-name-2",
+            "criticality": "tier1",
+            "os": "ubuntu-22.04",
+            "source": {
+              "platform": "vsphere",
+              "sourceUid": "vc-1.example.test|uuid:11111111-2222-3333-4444-555555555551",
+              "ips": [
+                "192.0.2.11"
+              ],
+              "powerState": "poweredOn"
+            },
+            "target": {
+              "platform": "azure",
+              "exec": "azure",
+              "region": "eastus",
+              "size": "Standard_D2s_v5",
+              "vcpu": 2,
+              "ramGib": 8,
+              "disks": [
+                {
+                  "gib": 100,
+                  "type": "Premium_LRS"
+                }
+              ],
+              "network": "azure-pilot-prod",
+              "tier": "app",
+              "zone": "3",
+              "image": "replicated"
+            },
+            "dns": [
+              {
+                "fqdn": "same-name-2.corp.example.com"
+              }
+            ],
+            "lb": [],
+            "services": [],
+            "checks": [],
+            "script": "paths/azure-migrate/azmigrate.ps1"
+          }
+        ]
+      }
+    },
+    "files": 218,
+    "errors": [],
+    "external": [],
+    "internalStateWrites": false,
+    "awsOrAzureCalls": 0,
+    "providerOrRuntimeExecuted": false,
+    "notQualification": "Current behavior audit; generated code may contain real defects/holds and is not live migration acceptance."
+  },
+  "profile": {
+    "source": "Two synthetic same-name Ubuntu22.04 VMware VMs, distinctvCenter-scopedUUIDs,UEFI/nonRDM",
+    "target": "Azurecommercial/eastus,plannedreplication",
+    "prodNetwork": "PublicFoundationprodspoke10.62.0.0/16/app10.62.1.0/24regional",
+    "identity": "Explicitappcloud-iam-only and publicExtendADno",
+    "pricing": "No Azurequote/rate or TCO savings claimed"
+  },
+  "gaps": [
+    {
+      "id": "guest-identity-lost",
+      "actual": "Savedappcloud-iam-only +ExtendADno still emits active21-join-linux-to-the-domain play, samplecorp.example.com andADcredentialexamples.",
+      "owner": "iot",
+      "fix": "ScopedcurrentAzureLinuxper-appjoineligibility, preserveunrelatedAD; nondefaultglobalcontradictionhold; actualpostbuildrefreshpending."
+    },
+    {
+      "id": "unsafe-source-name-resolution",
+      "actual": "Originalsame-namepair becomes planneraliases same-name/same-name-2 inservers.json. DiscoveredlookupusesDisplayName andfirstmatch[0], withoutscopedsourceUIDbinding.",
+      "owner": "root",
+      "fix": "AuthoritativeregisteredsourceID/currentownercontextbinding, ambiguityrejection andstabletargetresourceidentity."
+    },
+    {
+      "id": "test-network-is-prod",
+      "actual": "InitialprodonlyplannedtestNetwork/testSubnet reuseproduction. Mainpathneedsdistinctexplicitnonprodtestnetwork andlifecycletargetreceipt.",
+      "owner": "coverage/root",
+      "fix": "PublicFoundationtestVNetrepairprepared; nativeAPI/lifecyclecontractguardworkseparate."
+    },
+    {
+      "id": "guest-ssh-prerequisite-copy",
+      "actual": "Groupvarheaderclaimscloud-initcreatesansibleaccount whileAzureMigrateadoptssourceguestdisk. OwnerexistingSSHuser/key/pinnedhostsnotestablished.",
+      "owner": "iot/coverage",
+      "fix": "ScopedREADME/groupvartruthfulprerequisites +ownerexistingcredential/privateIPtarget-validationinput,strictknownhosts; no fabricatedaccountinstallation."
+    }
+  ],
+  "qualifiedBehavior": [
+    "ActualhomepageInventoryfile→four-pagewizard→Azurecommercial/eastus→reviewContinue→Save/reload retains39answers,2scopedUIDs,4vCPU/16GiB/200GiB.",
+    "ActualpublicFoundationregionalVNet/subnet andWaves/Reportsproduce218fileswithnopageerrors/externalrequests.",
+    "Regional/app/b and/app/c references are valid aliases to the singleactualregionalAzureappsubnet; not a missing-subnetdefect.",
+    "Backup1h→4hadjustment/noDR andmissingBastionSubnetremainvisiblefindings; noRPOoradministrativeaccesssuccessclaim."
+  ],
+  "nextBoundedContract": "CommercialUbuntu22.04 existingVMware→AzureMigrateagentless→currenttarget/adoption onownerexplicitprod/testFoundation, authoritativeper-scopedUIDsourcebinding, actualtestVM/cleanup receipt, stabletargetkeys andownerexistingSSH/knownhosts. Localgeneratedworkflowproofonly; noappliance/cloud/source/migration/guestliveexecution.",
+  "verification": "Read-only actualUI/sourceartifact audit. No product completion, provider schema validation, AzureAPI execution, deployment, transferreddata or operational acceptance is established.",
+  "actualInputPreparedForContinuation": ".work/tmp/azure-main-audit-s3XXP5/actual-public-azure-plan.json",
+  "refreshDriver": "tools/check-azure-identity-report-ui.mjs",
+  "refreshStatus": "Awaiting atomicownerbuild; no duplicatehomepagewizardrequired."
+}

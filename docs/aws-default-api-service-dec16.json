@@ -1,0 +1,77 @@
+{
+  "status": "FINITE_CURRENT_DEFAULT_API_OWNER_ARTIFACT_IAM_WORKFLOW_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "date": "2026-12-16",
+  "scope": "Current commercial default API: owner-existing Python3.12 arm64 app.handler Lambda ZIP + REGIONAL REST API with TLS1.2/WAF and explicit deploy-time IAM route authorization + PostgreSQL16 managed RDS. Actual selected dev/prod Foundation; no replacement of default component choices.",
+  "initialGenuineJourney": ".work/tmp/aws-default-api-audit-hymv7l/report.json",
+  "finalReport": ".work/tmp/aws-default-api-working-report-RB3Tkp/report.json",
+  "finalArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-api-working-report-RB3Tkp\\default-api-project.zip",
+  "finalArchiveSha256": "e1289677982f3a4b05a4bf107471172f1e57d38f62d5bcf453a8ff3a98e3a708",
+  "currentSourceExact": ".work/tmp/aws-default-api-working-report-RB3Tkp/current-source-exact.json",
+  "actualBindings": ".work/tmp/aws-default-api-working-report-RB3Tkp/actual-bindings.json",
+  "provider": ".work/tmp/aws-default-api-working-report-RB3Tkp/provider-validation/report.json",
+  "portable": ".work/tmp/default-api-settings-ui-bEtkrc/report.json",
+  "independentArtifact": ".work/tmp/aws-default-api-working-report-RB3Tkp/independent-artifact.json",
+  "sdkModel": ".work/tmp/new-api-logging-model-3gJcOL/report.json",
+  "sourceOnlyPairedProvider": ".work/tmp/new-api-source-root-LDbQHo/report.json",
+  "scopedTypecheck": ".work/tmp/api-paired-scoped-typecheck-dec16.log",
+  "source": [
+    "src/cloud/aws-new-api-profile.ts",
+    "src/cloud/aws-new-api-rest-blocks.ts",
+    "src/cloud/aws-new-api-logging-prerequisite.ts",
+    "src/multicloud/plan/aws-default-api.ts",
+    "src/multicloud/plan/aws-default-api-environments.ts",
+    "src/multicloud/plan/aws-default-api-procedure.ts"
+  ],
+  "tests": [
+    "src/cloud/aws-new-api-profile.test.ts",
+    "src/cloud/aws-new-api-rest-blocks.test.ts",
+    "src/multicloud/plan/aws-default-api.test.ts",
+    "src/multicloud/plan/aws-default-api-environments.test.ts",
+    "src/multicloud/plan/aws-default-api-project.test.ts"
+  ],
+  "checks": {
+    "focusedTests": 10,
+    "sourceFilesExact": 133,
+    "actualTargets": 6,
+    "logicalItems": 3,
+    "ownerRequiredVariablesPerEnvironment": 8,
+    "actualProviderRootsValid": 4,
+    "sourceFree": true,
+    "applicationPayloadIncluded": false,
+    "authorizationInferred": false,
+    "regionalAccountResource": false,
+    "readOnlyLoggingSdkCases": 6,
+    "plainAndEventLambdaBytesUnchanged": true
+  },
+  "workflowProvenance": "Initial genuine homepage new-service/API public Save/reload captured hymv7l while Reports was truthfully held. After implementation, supported import of that exact public Plan, public Save/reload and actual Reports export RB3Tkp. No internal state/Plan seeding, no nine-step rerun claim. Portable profiles separately reopened through actual Terraform UI.",
+  "loggingBoundary": "Required existing regional CloudWatch role variable and a separate read-only STS/GetAccount preflight. Owner must execute it immediately before plan/apply under the same protected credentials and review trust/permissions/log delivery. This is an explicit manual prerequisite, not an automatically executed CI check. No API Gateway Account resource per environment. Optional fresh-account setup is separate coordinated regional-owner manual operation, with GetAccount first and no overwrite or state adoption inference.",
+  "limitations": [
+    "No application code, deployment, effective IAM/caller trust/SCP/permissions boundary, live logging, API invocation, DNS, cost, availability or recovery acceptance proven.",
+    "Required existing S3 bucket/key/object version and caller/logging-role values have no defaults; actual artifact ownership/existence/provenance/arm64 runtime compatibility, decryption and object permissions require owner validation.",
+    "The Lambda execution role does not automatically grant DB/secret/application-data access; application-specific identity/schema/configuration and least-privilege private TLS connectivity remain explicit owner prerequisites.",
+    "Finite route is one concrete non-parameterized path and listed method, IAM SigV4 same-account reviewed roles. JWT/NONE, wildcard/path parameters/CORS exemptions, custom domain, private API, other runtimes/images, GovCloud and DR remain held.",
+    "Current default PostgreSQL16 is the actual UI/package proof. MySQL8.4 shared helper is supported by existing bounded RDS evidence and source tests, not a second actual defaultAPI database-engine journey.",
+    "Existing selected Foundation app/db network used; no source/migration/guest/image automation. Quota/bootstrap prerequisites remain separate advisory/live owner checks.",
+    "Outer integration gates, catalog counts, all AWS services and live platform completion are not closed by this finite workflow."
+  ],
+  "primary": [
+    "https://docs.aws.amazon.com/apigateway/latest/api/API_CreateRestApi.html",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/api_gateway_rest_api.html.markdown",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-known-issues.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html"
+  ],
+  "rootRecordedEvidence": {
+    "date": "2026-12-16",
+    "state": "FINITE_CURRENT_DEFAULT_API_OWNER_ARTIFACT_IAM_WORKFLOW_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-default-api-service-dec16.json",
+    "actualProjectSha256": "e1289677982f3a4b05a4bf107471172f1e57d38f62d5bcf453a8ff3a98e3a708",
+    "broaderGateClosed": false,
+    "liveAcceptanceVerified": false,
+    "ownerArtifactPayloadIncluded": false,
+    "authorizationInferred": false,
+    "regionalLoggingPrerequisite": "Explicit owner-run read-only check; no Account resource or automatic overwrite",
+    "scope": "Current commercial default API: owner-existing Python3.12 arm64 app.handler Lambda ZIP + REGIONAL REST API with TLS1.2/WAF and explicit deploy-time IAM route authorization + PostgreSQL16 managed RDS. Actual selected dev/prod Foundation; no replacement of default component choices."
+  }
+}

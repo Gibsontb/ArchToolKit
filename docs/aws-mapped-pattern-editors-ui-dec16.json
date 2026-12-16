@@ -1,0 +1,671 @@
+{
+  "status": "FIVE_QUALIFIED_MAIN_PROFILES_ACTUAL_EDITOR_UI_VERIFIED",
+  "build": {
+    "modules": 1239,
+    "assets": 16
+  },
+  "apiAndEventUiProof": ".work/tmp/aws-paired-pattern-editor-ui-pN3hqp/report.json",
+  "apiAndEventTfProof": ".work/tmp/aws-paired-pattern-editor-ui-pN3hqp/terraform-delta.json",
+  "eventIndependentArtifact": ".work/tmp/aws-paired-pattern-editor-ui-pN3hqp/event-independent/independent-artifact.json",
+  "threeAdditionalProfilesProof": ".work/tmp/aws-mapped-pattern-noop-ui-w8WNzy/report.json",
+  "actualPair": {
+    "status": "ACTUAL_PAIRED_PATTERN_EDITOR_UI_PASS",
+    "results": [
+      {
+        "id": "event-fixed-object-store",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-event-working-report-fLUJZS\\actual-public-saved-plan.json",
+        "component": "c:synthetic-default-event-driven-service:storage",
+        "priorArchive": ".work/tmp/aws-default-event-working-report-fLUJZS/default-event-infrastructure-project.zip",
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-paired-pattern-editor-ui-pN3hqp\\event-fixed-object-store-public-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-paired-pattern-editor-ui-pN3hqp\\event-fixed-object-store-project.zip",
+        "scope": {
+          "kind": "archtoolkit.aws-new-event-infrastructure",
+          "v": 1,
+          "planId": "7efdd90e-8fda-4be7-be7e-c9a0f399eacd",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "applicationPayloadIncluded": false,
+          "ownerVersionedS3ArtifactRequired": true,
+          "eventProcessingReady": false,
+          "applicationDeploymentVerified": false,
+          "executionPerformed": false,
+          "readinessUnresolved": [
+            "MQ queue/vhost and least-privilege application user",
+            "Secrets Manager authentication reference and TLS/network prerequisites",
+            "Explicit Lambda/MQ event-source mapping or other reviewed trigger direction",
+            "Application payload/runtime compatibility and live message/recovery acceptance"
+          ],
+          "targets": [
+            {
+              "item": "w:synthetic-default-event-driven-service-functions",
+              "component": "c:synthetic-default-event-driven-service:functions",
+              "env": "dev",
+              "kind": "lambda-function",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_lambda_function.synthetic_default_event_driven_service_functions_function"
+            },
+            {
+              "item": "w:synthetic-default-event-driven-service-bus",
+              "component": "c:synthetic-default-event-driven-service:bus",
+              "env": "dev",
+              "kind": "mq-broker",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_mq_broker.synthetic_default_event_driven_service_bus_app"
+            },
+            {
+              "item": "w:synthetic-default-event-driven-service-storage",
+              "component": "c:synthetic-default-event-driven-service:storage",
+              "env": "dev",
+              "kind": "object-store",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_s3_bucket.objects"
+            },
+            {
+              "item": "w:synthetic-default-event-driven-service-functions",
+              "component": "c:synthetic-default-event-driven-service:functions",
+              "env": "prod",
+              "kind": "lambda-function",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_lambda_function.synthetic_default_event_driven_service_functions_function"
+            },
+            {
+              "item": "w:synthetic-default-event-driven-service-bus",
+              "component": "c:synthetic-default-event-driven-service:bus",
+              "env": "prod",
+              "kind": "mq-broker",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_mq_broker.synthetic_default_event_driven_service_bus_app"
+            },
+            {
+              "item": "w:synthetic-default-event-driven-service-storage",
+              "component": "c:synthetic-default-event-driven-service:storage",
+              "env": "prod",
+              "kind": "object-store",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_s3_bucket.objects"
+            }
+          ],
+          "environmentPolicy": "Selected environments get distinct actual Lambda/MQ/S3 resources. Runtime limits and broker class retain explicit settings or existing defaults, with no VM proportional capacity/cost inference."
+        },
+        "noOpSettingsUnchanged": true,
+        "fixedContract": true,
+        "meaningfulEdit": null,
+        "formtext": "storage: service settings\n\nPrivate encrypted/versioned application object store for the finite new event infrastructure profile; no code objects, event notifications or data copy.\n\nThis deployment profile has no editable service settings. Review its fixed contract here; opening or saving this view does not add settings or change deployment ownership.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nDone\nReset declared service fields",
+        "actualSaveReload": true,
+        "internalStateWrites": false
+      },
+      {
+        "id": "api-gateway-contract-lambda-memory",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-api-working-report-83ELXA\\actual-public-saved-plan.json",
+        "component": "c:synthetic-default-api-service:gateway",
+        "priorArchive": ".work/tmp/aws-default-api-working-report-83ELXA/default-api-project.zip",
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-paired-pattern-editor-ui-pN3hqp\\api-gateway-contract-lambda-memory-public-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-paired-pattern-editor-ui-pN3hqp\\api-gateway-contract-lambda-memory-project.zip",
+        "scope": {
+          "kind": "archtoolkit.aws-new-default-api",
+          "v": 1,
+          "planId": "c7208b2f-55e6-4fe0-89a1-b312862fc5c2",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "applicationPayloadIncluded": false,
+          "sampleApplication": false,
+          "ownerVersionedS3ArtifactRequired": true,
+          "authorizationInferred": false,
+          "ownerRouteMethodIamRolesRequired": true,
+          "regionalLoggingPrerequisite": true,
+          "regionalAccountMutated": false,
+          "applicationDeploymentVerified": false,
+          "executionPerformed": false,
+          "targets": [
+            {
+              "item": "w:synthetic-default-api-service-api",
+              "component": "c:synthetic-default-api-service:api",
+              "env": "dev",
+              "kind": "lambda-function",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_lambda_function.function",
+              "supportingTerraformResources": []
+            },
+            {
+              "item": "w:synthetic-default-api-service-gateway",
+              "component": "c:synthetic-default-api-service:gateway",
+              "env": "dev",
+              "kind": "rest-api",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_api_gateway_rest_api.api",
+              "supportingTerraformResources": [
+                "aws_api_gateway_rest_api_policy.api",
+                "aws_api_gateway_deployment.api",
+                "aws_api_gateway_stage.api",
+                "aws_lambda_permission.api",
+                "aws_wafv2_web_acl_association.api"
+              ]
+            },
+            {
+              "item": "d:synthetic-default-api-service-data",
+              "component": "c:synthetic-default-api-service:data",
+              "env": "dev",
+              "kind": "rds-database",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_db_instance.synthetic_default_api_service_data_dev",
+              "supportingTerraformResources": []
+            },
+            {
+              "item": "w:synthetic-default-api-service-api",
+              "component": "c:synthetic-default-api-service:api",
+              "env": "prod",
+              "kind": "lambda-function",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_lambda_function.function",
+              "supportingTerraformResources": []
+            },
+            {
+              "item": "w:synthetic-default-api-service-gateway",
+              "component": "c:synthetic-default-api-service:gateway",
+              "env": "prod",
+              "kind": "rest-api",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_api_gateway_rest_api.api",
+              "supportingTerraformResources": [
+                "aws_api_gateway_rest_api_policy.api",
+                "aws_api_gateway_deployment.api",
+                "aws_api_gateway_stage.api",
+                "aws_lambda_permission.api",
+                "aws_wafv2_web_acl_association.api"
+              ]
+            },
+            {
+              "item": "d:synthetic-default-api-service-data",
+              "component": "c:synthetic-default-api-service:data",
+              "env": "prod",
+              "kind": "rds-database",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_db_instance.synthetic_default_api_service_data",
+              "supportingTerraformResources": []
+            }
+          ]
+        },
+        "noOpSettingsUnchanged": true,
+        "fixedContract": true,
+        "meaningfulEdit": {
+          "component": "c:synthetic-default-api-service:api",
+          "field": "memory_mb",
+          "value": "1024"
+        },
+        "formtext": "gateway: service settings\n\nThe gateway is generated by the paired Lambda/REGIONAL REST profile with this exact gateway component identity. Route, method, explicit AWS_IAM authorization, approved caller roles and existing regional logging role are required no-default Terraform inputs, supplied and reviewed at deployment time. This form cannot invent authorization, a sample payload, HTTP API, custom domain or a separate competing gateway.\n\nThis deployment profile has no editable service settings. Review its fixed contract here; opening or saving this view does not add settings or change deployment ownership.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nDone\nReset declared service fields",
+        "actualSaveReload": true,
+        "internalStateWrites": false
+      }
+    ],
+    "pageErrors": [],
+    "awsCalls": 0
+  },
+  "actualAdditional": {
+    "status": "ACTUAL_MAPPED_PATTERN_NOOP_UI_AND_TF_REUSE_PASS",
+    "results": [
+      {
+        "id": "web-eb-cache",
+        "priorArchive": ".work/tmp/aws-default-webapp-working-report-oJSFPA/default-webapp-project.zip",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\web-eb-cache-original-public-plan.json",
+        "forms": [
+          {
+            "tierPattern": "paas-web",
+            "component": "c:synthetic-default-web-application:web",
+            "blueprint": "aws_new_existing_artifact_web",
+            "actualInputIds": [
+              "instances",
+              "max_instances",
+              "health_path",
+              "instance_type"
+            ],
+            "noOpSettingsUnchanged": true,
+            "text": "web: service settings\n\nQualified owner-existing S3 application bundle on the fixed .NET8/AL2023 Beanstalk platform. Capacity, health path and instance class are service declarations; exposure/TLS/WAF remain in Application design. Owner artifact, certificate/FQDN and deployment prerequisites remain required.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nINSTANCES (MINIMUM)\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nINSTANCES (MAXIMUM)\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nHEALTH CHECK PATH\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nINSTANCE TYPE\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\na1.medium\na1.large\na1.xlarge\na1.2xlarge\na1.4xlarge\na1.metal\nm1.small\nm1.medium\nm1.large\nm1.xlarge\nm3.medium\nm3.large\nm3.xlarge\nm3.2xlarge\nm4.large\nm4.xlarge\nm4.2xlarge\nm4.4xlarge\nm4.10xlarge\nm4.16xlarge\nm5.large\nm5.xlarge\nm5.2xlarge\nm5.4xlarge\nm5.8xlarge\nm5.12xlarge\nm5.16xlarge\nm5.24xlarge\nm5.metal\nm5a.large\nm5a.xlarge\nm5a.2xlarge\nm5a.4xlarge\nm5a.8xlarge\nm5a.12xlarge\nm5a.16xlarge\nm5a.24xlarge\nm5ad.large\nm5ad.xlarge\nm5ad.2xlarge\nm5ad.4xlarge\nm5ad.8xlarge\nm5ad.12xlarge\nm5ad.16xlarge\nm5ad.24xlarge\nm5d.large\nm5d.xlarge\nm5d.2xlarge\nm5d.4xlarge\nm5d.8xlarge\nm5d.12xlarge\nm5d.16xlarge\nm5d.24xlarge\nm5d.metal\nm5dn.large\nm5dn.xlarge\nm5dn.2xlarge\nm5dn.4xlarge\nm5dn.8xlarge\nm5dn.12xlarge\nm5dn.16xlarge\nm5dn.24xlarge\nm5dn.metal\nm5n.large\nm5n.xlarge\nm5n.2xlarge\nm5n.4xlarge\nm5n.8xlarge\nm5n.12xlarge\nm5n.16xlarge\nm5n.24xlarge\nm5n.metal\nm5zn.large\nm5zn.xlarge\nm5zn.2xlarge\nm5zn.3xlarge\nm5zn.6xlarge\nm5zn.12xlarge\nm5zn.metal\nm6a.large\nm6a.xlarge\nm6a.2xlarge\nm6a.4xlarge\nm6a.8xlarge\nm6a.12xlarge\nm6a.16xlarge\nm6a.24xlarge\nm6a.32xlarge\nm6a.48xlarge\nm6a.metal\nm6g.medium\nm6g.large\nm6g.xlarge\nm6g.2xlarge\nm6g.4xlarge\nm6g.8xlarge\nm6g.12xlarge\nm6g.16xlarge\nm6g.metal\nm6gd.medium\nm6gd.large\nm6gd.xlarge\nm6gd.2xlarge\nm6gd.4xlarge\nm6gd.8xlarge\nm6gd.12xlarge\nm6gd.16xlarge\nm6gd.metal\nm6i.large\nm6i.xlarge\nm6i.2xlarge\nm6i.4xlarge\nm6i.8xlarge\nm6i.12xlarge\nm6i.16xlarge\nm6i.24xlarge\nm6i.32xlarge\nm6i.metal\nm6id.large\nm6id.xlarge\nm6id.2xlarge\nm6id.4xlarge\nm6id.8xlarge\nm6id.12xlarge\nm6id.16xlarge\nm6id.24xlarge\nm6id.32xlarge\nm6id.metal\nm6idn.large\nm6idn.xlarge\nm6idn.2xlarge\nm6idn.4xlarge\nm6idn.8xlarge\nm6idn.12xlarge\nm6idn.16xlarge\nm6idn.24xlarge\nm6idn.32xlarge\nm6idn.metal\nm6in.large\nm6in.xlarge\nm6in.2xlarge\nm6in.4xlarge\nm6in.8xlarge\nm6in.12xlarge\nm6in.16xlarge\nm6in.24xlarge\nm6in.32xlarge\nm6in.metal\nm7a.medium\nm7a.large\nm7a.xlarge\nm7a.2xlarge\nm7a.4xlarge\nm7a.8xlarge\nm7a.12xlarge\nm7a.16xlarge\nm7a.24xlarge\nm7a.32xlarge\nm7a.48xlarge\nm7a.metal-48xl\nm7g.medium\nm7g.large\nm7g.xlarge\nm7g.2xlarge\nm7g.4xlarge\nm7g.8xlarge\nm7g.12xlarge\nm7g.16xlarge\nm7g.metal\nm7gd.medium\nm7gd.large\nm7gd.xlarge\nm7gd.2xlarge\nm7gd.4xlarge\nm7gd.8xlarge\nm7gd.12xlarge\nm7gd.16xlarge\nm7gd.metal\nm7i.large\nm7i.xlarge\nm7i.2xlarge\nm7i.4xlarge\nm7i.8xlarge\nm7i.12xlarge\nm7i.16xlarge\nm7i.24xlarge\nm7i.48xlarge\nm7i.metal-24xl\nm7i.metal-48xl\nm7i-flex.large\nm7i-flex.xlarge\nm7i-flex.2xlarge\nm7i-flex.4xlarge\nm7i-flex.8xlarge\nm7i-flex.12xlarge\nm7i-flex.16xlarge\nm8a.medium\nm8a.large\nm8a.xlarge\nm8a.2xlarge\nm8a.4xlarge\nm8a.8xlarge\nm8a.12xlarge\nm8a.16xlarge\nm8a.24xlarge\nm8a.48xlarge\nm8a.metal-24xl\nm8a.metal-48xl\nm8azn.medium\nm8azn.large\nm8azn.xlarge\nm8azn.3xlarge\nm8azn.6xlarge\nm8azn.12xlarge\nm8azn.24xlarge\nm8azn.metal-12xl\nm8azn.metal-24xl\nm8g.medium\nm8g.large\nm8g.xlarge\nm8g.2xlarge\nm8g.4xlarge\nm8g.8xlarge\nm8g.12xlarge\nm8g.16xlarge\nm8g.24xlarge\nm8g.48xlarge\nm8g.metal-24xl\nm8g.metal-48xl\nm8gb.medium\nm8gb.large\nm8gb.xlarge\nm8gb.2xlarge\nm8gb.4xlarge\nm8gb.8xlarge\nm8gb.12xlarge\nm8gb.16xlarge\nm8gb.24xlarge\nm8gb.48xlarge\nm8gb.metal-24xl\nm8gb.metal-48xl\nm8gd.medium\nm8gd.large\nm8gd.xlarge\nm8gd.2xlarge\nm8gd.4xlarge\nm8gd.8xlarge\nm8gd.12xlarge\nm8gd.16xlarge\nm8gd.24xlarge\nm8gd.48xlarge\nm8gd.metal-24xl\nm8gd.metal-48xl\nm8gn.medium\nm8gn.large\nm8gn.xlarge\nm8gn.2xlarge\nm8gn.4xlarge\nm8gn.8xlarge\nm8gn.12xlarge\nm8gn.16xlarge\nm8gn.24xlarge\nm8gn.48xlarge\nm8gn.metal-24xl\nm8gn.metal-48xl\nm8i.large\nm8i.xlarge\nm8i.2xlarge\nm8i.4xlarge\nm8i.8xlarge\nm8i.12xlarge\nm8i.16xlarge\nm8i.24xlarge\nm8i.32xlarge\nm8i.48xlarge\nm8i.96xlarge\nm8i.metal-48xl\nm8i.metal-96xl\nm8i-flex.large\nm8i-flex.xlarge\nm8i-flex.2xlarge\nm8i-flex.4xlarge\nm8i-flex.8xlarge\nm8i-flex.12xlarge\nm8i-flex.16xlarge\nm8ib.large\nm8ib.xlarge\nm8ib.2xlarge\nm8ib.4xlarge\nm8ib.8xlarge\nm8ib.12xlarge\nm8ib.16xlarge\nm8ib.24xlarge\nm8ib.32xlarge\nm8ib.48xlarge\nm8ib.96xlarge\nm8ib.metal-48xl\nm8ib.metal-96xl\nm8id.large\nm8id.xlarge\nm8id.2xlarge\nm8id.4xlarge\nm8id.8xlarge\nm8id.12xlarge\nm8id.16xlarge\nm8id.24xlarge\nm8id.32xlarge\nm8id.48xlarge\nm8id.96xlarge\nm8id.metal-48xl\nm8id.metal-96xl\nm8idb.large\nm8idb.xlarge\nm8idb.2xlarge\nm8idb.4xlarge\nm8idb.8xlarge\nm8idb.12xlarge\nm8idb.16xlarge\nm8idb.24xlarge\nm8idb.32xlarge\nm8idb.48xlarge\nm8idb.96xlarge\nm8idb.metal-48xl\nm8idb.metal-96xl\nm8idn.large\nm8idn.xlarge\nm8idn.2xlarge\nm8idn.4xlarge\nm8idn.8xlarge\nm8idn.12xlarge\nm8idn.16xlarge\nm8idn.24xlarge\nm8idn.32xlarge\nm8idn.48xlarge\nm8idn.96xlarge\nm8idn.metal-48xl\nm8idn.metal-96xl\nm8in.large\nm8in.xlarge\nm8in.2xlarge\nm8in.4xlarge\nm8in.8xlarge\nm8in.12xlarge\nm8in.16xlarge\nm8in.24xlarge\nm8in.32xlarge\nm8in.48xlarge\nm8in.96xlarge\nm8in.metal-48xl\nm8in.metal-96xl\nm8ine.large\nm8ine.xlarge\nm8ine.2xlarge\nm8ine.4xlarge\nm8ine.8xlarge\nm8ine.12xlarge\nm9g.medium\nm9g.large\nm9g.xlarge\nm9g.2xlarge\nm9g.4xlarge\nm9g.8xlarge\nm9g.12xlarge\nm9g.16xlarge\nm9g.24xlarge\nm9g.48xlarge\nm9g.metal-24xl\nm9g.metal-48xl\nm9gd.large\nm9gd.xlarge\nm9gd.2xlarge\nm9gd.4xlarge\nm9gd.8xlarge\nm9gd.12xlarge\nm9gd.16xlarge\nm9gd.24xlarge\nm9gd.48xlarge\nm9gd.metal-24xl\nm9gd.metal-48xl\nmac-m3ultra.metal\nmac-m4.metal\nmac-m4max.metal\nmac-m4pro.metal\nmac1.metal\nmac2.metal\nmac2-m1ultra.metal\nmac2-m2.metal\nmac2-m2pro.metal\nt1.micro\nt2.nano\nt2.micro\nt2.small\nt2.medium\nt2.large\nt2.xlarge\nt2.2xlarge\nt3.nano\nt3.micro\nt3.small\nt3.medium\nt3.large\nt3.xlarge\nt3.2xlarge\nt3a.nano\nt3a.micro\nt3a.small\nt3a.medium\nt3a.large\nt3a.xlarge\nt3a.2xlarge\nt4g.nano\nt4g.micro\nt4g.small\nt4g.medium\nt4g.large\nt4g.xlarge\nt4g.2xlarge\nc1.medium\nc1.xlarge\nc3.large\nc3.xlarge\nc3.2xlarge\nc3.4xlarge\nc3.8xlarge\nc4.large\nc4.xlarge\nc4.2xlarge\nc4.4xlarge\nc4.8xlarge\nc5.large\nc5.xlarge\nc5.2xlarge\nc5.4xlarge\nc5.9xlarge\nc5.12xlarge\nc5.18xlarge\nc5.24xlarge\nc5.metal\nc5a.large\nc5a.xlarge\nc5a.2xlarge\nc5a.4xlarge\nc5a.8xlarge\nc5a.12xlarge\nc5a.16xlarge\nc5a.24xlarge\nc5ad.large\nc5ad.xlarge\nc5ad.2xlarge\nc5ad.4xlarge\nc5ad.8xlarge\nc5ad.12xlarge\nc5ad.16xlarge\nc5ad.24xlarge\nc5d.large\nc5d.xlarge\nc5d.2xlarge\nc5d.4xlarge\nc5d.9xlarge\nc5d.12xlarge\nc5d.18xlarge\nc5d.24xlarge\nc5d.metal\nc5n.large\nc5n.xlarge\nc5n.2xlarge\nc5n.4xlarge\nc5n.9xlarge\nc5n.18xlarge\nc5n.metal\nc6a.large\nc6a.xlarge\nc6a.2xlarge\nc6a.4xlarge\nc6a.8xlarge\nc6a.12xlarge\nc6a.16xlarge\nc6a.24xlarge\nc6a.32xlarge\nc6a.48xlarge\nc6a.metal\nc6g.medium\nc6g.large\nc6g.xlarge\nc6g.2xlarge\nc6g.4xlarge\nc6g.8xlarge\nc6g.12xlarge\nc6g.16xlarge\nc6g.metal\nc6gd.medium\nc6gd.large\nc6gd.xlarge\nc6gd.2xlarge\nc6gd.4xlarge\nc6gd.8xlarge\nc6gd.12xlarge\nc6gd.16xlarge\nc6gd.metal\nc6gn.medium\nc6gn.large\nc6gn.xlarge\nc6gn.2xlarge\nc6gn.4xlarge\nc6gn.8xlarge\nc6gn.12xlarge\nc6gn.16xlarge\nc6i.large\nc6i.xlarge\nc6i.2xlarge\nc6i.4xlarge\nc6i.8xlarge\nc6i.12xlarge\nc6i.16xlarge\nc6i.24xlarge\nc6i.32xlarge\nc6i.metal\nc6id.large\nc6id.xlarge\nc6id.2xlarge\nc6id.4xlarge\nc6id.8xlarge\nc6id.12xlarge\nc6id.16xlarge\nc6id.24xlarge\nc6id.32xlarge\nc6id.metal\nc6in.large\nc6in.xlarge\nc6in.2xlarge\nc6in.4xlarge\nc6in.8xlarge\nc6in.12xlarge\nc6in.16xlarge\nc6in.24xlarge\nc6in.32xlarge\nc6in.metal\nc7a.medium\nc7a.large\nc7a.xlarge\nc7a.2xlarge\nc7a.4xlarge\nc7a.8xlarge\nc7a.12xlarge\nc7a.16xlarge\nc7a.24xlarge\nc7a.32xlarge\nc7a.48xlarge\nc7a.metal-48xl\nc7g.medium\nc7g.large\nc7g.xlarge\nc7g.2xlarge\nc7g.4xlarge\nc7g.8xlarge\nc7g.12xlarge\nc7g.16xlarge\nc7g.metal\nc7gd.medium\nc7gd.large\nc7gd.xlarge\nc7gd.2xlarge\nc7gd.4xlarge\nc7gd.8xlarge\nc7gd.12xlarge\nc7gd.16xlarge\nc7gd.metal\nc7gn.medium\nc7gn.large\nc7gn.xlarge\nc7gn.2xlarge\nc7gn.4xlarge\nc7gn.8xlarge\nc7gn.12xlarge\nc7gn.16xlarge\nc7gn.metal\nc7i.large\nc7i.xlarge\nc7i.2xlarge\nc7i.4xlarge\nc7i.8xlarge\nc7i.12xlarge\nc7i.16xlarge\nc7i.24xlarge\nc7i.48xlarge\nc7i.metal-24xl\nc7i.metal-48xl\nc7i-flex.large\nc7i-flex.xlarge\nc7i-flex.2xlarge\nc7i-flex.4xlarge\nc7i-flex.8xlarge\nc7i-flex.12xlarge\nc7i-flex.16xlarge\nc8a.medium\nc8a.large\nc8a.xlarge\nc8a.2xlarge\nc8a.4xlarge\nc8a.8xlarge\nc8a.12xlarge\nc8a.16xlarge\nc8a.24xlarge\nc8a.48xlarge\nc8a.metal-24xl\nc8a.metal-48xl\nc8g.medium\nc8g.large\nc8g.xlarge\nc8g.2xlarge\nc8g.4xlarge\nc8g.8xlarge\nc8g.12xlarge\nc8g.16xlarge\nc8g.24xlarge\nc8g.48xlarge\nc8g.metal-24xl\nc8g.metal-48xl\nc8gb.medium\nc8gb.large\nc8gb.xlarge\nc8gb.2xlarge\nc8gb.4xlarge\nc8gb.8xlarge\nc8gb.12xlarge\nc8gb.16xlarge\nc8gb.24xlarge\nc8gb.48xlarge\nc8gb.metal-24xl\nc8gb.metal-48xl\nc8gd.medium\nc8gd.large\nc8gd.xlarge\nc8gd.2xlarge\nc8gd.4xlarge\nc8gd.8xlarge\nc8gd.12xlarge\nc8gd.16xlarge\nc8gd.24xlarge\nc8gd.48xlarge\nc8gd.metal-24xl\nc8gd.metal-48xl\nc8gn.medium\nc8gn.large\nc8gn.xlarge\nc8gn.2xlarge\nc8gn.4xlarge\nc8gn.8xlarge\nc8gn.12xlarge\nc8gn.16xlarge\nc8gn.24xlarge\nc8gn.48xlarge\nc8gn.metal-24xl\nc8gn.metal-48xl\nc8i.large\nc8i.xlarge\nc8i.2xlarge\nc8i.4xlarge\nc8i.8xlarge\nc8i.12xlarge\nc8i.16xlarge\nc8i.24xlarge\nc8i.32xlarge\nc8i.48xlarge\nc8i.96xlarge\nc8i.metal-48xl\nc8i.metal-96xl\nc8i-flex.large\nc8i-flex.xlarge\nc8i-flex.2xlarge\nc8i-flex.4xlarge\nc8i-flex.8xlarge\nc8i-flex.12xlarge\nc8i-flex.16xlarge\nc8ib.large\nc8ib.xlarge\nc8ib.2xlarge\nc8ib.4xlarge\nc8ib.8xlarge\nc8ib.12xlarge\nc8ib.16xlarge\nc8ib.24xlarge\nc8ib.32xlarge\nc8ib.48xlarge\nc8ib.96xlarge\nc8ib.metal-48xl\nc8ib.metal-96xl\nc8id.large\nc8id.xlarge\nc8id.2xlarge\nc8id.4xlarge\nc8id.8xlarge\nc8id.12xlarge\nc8id.16xlarge\nc8id.24xlarge\nc8id.32xlarge\nc8id.48xlarge\nc8id.96xlarge\nc8id.metal-48xl\nc8id.metal-96xl\nc8in.large\nc8in.xlarge\nc8in.2xlarge\nc8in.4xlarge\nc8in.8xlarge\nc8in.12xlarge\nc8in.16xlarge\nc8in.24xlarge\nc8in.32xlarge\nc8in.48xlarge\nc8in.96xlarge\nc8in.metal-48xl\nc8in.metal-96xl\nc8ine.large\nc8ine.xlarge\nc8ine.2xlarge\nc8ine.4xlarge\nc8ine.8xlarge\nc8ine.12xlarge\nc9g.medium\nc9g.large\nc9g.xlarge\nc9g.2xlarge\nc9g.4xlarge\nc9g.8xlarge\nc9g.12xlarge\nc9g.16xlarge\nc9g.24xlarge\nc9g.48xlarge\nc9g.metal-48xl\nc9gd.medium\nc9gd.large\nc9gd.xlarge\nc9gd.2xlarge\nc9gd.4xlarge\nc9gd.8xlarge\nc9gd.12xlarge\nc9gd.16xlarge\nc9gd.24xlarge\nc9gd.48xlarge\nc9gd.metal-48xl\ncc1.4xlarge\ncc2.8xlarge\ncr1.8xlarge\nm2.xlarge\nm2.2xlarge\nm2.4xlarge\nr3.large\nr3.xlarge\nr3.2xlarge\nr3.4xlarge\nr3.8xlarge\nr4.large\nr4.xlarge\nr4.2xlarge\nr4.4xlarge\nr4.8xlarge\nr4.16xlarge\nr5.large\nr5.xlarge\nr5.2xlarge\nr5.4xlarge\nr5.8xlarge\nr5.12xlarge\nr5.16xlarge\nr5.24xlarge\nr5.metal\nr5a.large\nr5a.xlarge\nr5a.2xlarge\nr5a.4xlarge\nr5a.8xlarge\nr5a.12xlarge\nr5a.16xlarge\nr5a.24xlarge\nr5ad.large\nr5ad.xlarge\nr5ad.2xlarge\nr5ad.4xlarge\nr5ad.8xlarge\nr5ad.12xlarge\nr5ad.16xlarge\nr5ad.24xlarge\nr5b.large\nr5b.xlarge\nr5b.2xlarge\nr5b.4xlarge\nr5b.8xlarge\nr5b.12xlarge\nr5b.16xlarge\nr5b.24xlarge\nr5b.metal\nr5d.large\nr5d.xlarge\nr5d.2xlarge\nr5d.4xlarge\nr5d.8xlarge\nr5d.12xlarge\nr5d.16xlarge\nr5d.24xlarge\nr5d.metal\nr5dn.large\nr5dn.xlarge\nr5dn.2xlarge\nr5dn.4xlarge\nr5dn.8xlarge\nr5dn.12xlarge\nr5dn.16xlarge\nr5dn.24xlarge\nr5dn.metal\nr5n.large\nr5n.xlarge\nr5n.2xlarge\nr5n.4xlarge\nr5n.8xlarge\nr5n.12xlarge\nr5n.16xlarge\nr5n.24xlarge\nr5n.metal\nr6a.large\nr6a.xlarge\nr6a.2xlarge\nr6a.4xlarge\nr6a.8xlarge\nr6a.12xlarge\nr6a.16xlarge\nr6a.24xlarge\nr6a.32xlarge\nr6a.48xlarge\nr6a.metal\nr6g.medium\nr6g.large\nr6g.xlarge\nr6g.2xlarge\nr6g.4xlarge\nr6g.8xlarge\nr6g.12xlarge\nr6g.16xlarge\nr6g.metal\nr6gd.medium\nr6gd.large\nr6gd.xlarge\nr6gd.2xlarge\nr6gd.4xlarge\nr6gd.8xlarge\nr6gd.12xlarge\nr6gd.16xlarge\nr6gd.metal\nr6i.large\nr6i.xlarge\nr6i.2xlarge\nr6i.4xlarge\nr6i.8xlarge\nr6i.12xlarge\nr6i.16xlarge\nr6i.24xlarge\nr6i.32xlarge\nr6i.metal\nr6id.large\nr6id.xlarge\nr6id.2xlarge\nr6id.4xlarge\nr6id.8xlarge\nr6id.12xlarge\nr6id.16xlarge\nr6id.24xlarge\nr6id.32xlarge\nr6id.metal\nr6idn.large\nr6idn.xlarge\nr6idn.2xlarge\nr6idn.4xlarge\nr6idn.8xlarge\nr6idn.12xlarge\nr6idn.16xlarge\nr6idn.24xlarge\nr6idn.32xlarge\nr6idn.metal\nr6in.large\nr6in.xlarge\nr6in.2xlarge\nr6in.4xlarge\nr6in.8xlarge\nr6in.12xlarge\nr6in.16xlarge\nr6in.24xlarge\nr6in.32xlarge\nr6in.metal\nr7a.medium\nr7a.large\nr7a.xlarge\nr7a.2xlarge\nr7a.4xlarge\nr7a.8xlarge\nr7a.12xlarge\nr7a.16xlarge\nr7a.24xlarge\nr7a.32xlarge\nr7a.48xlarge\nr7a.metal-48xl\nr7g.medium\nr7g.large\nr7g.xlarge\nr7g.2xlarge\nr7g.4xlarge\nr7g.8xlarge\nr7g.12xlarge\nr7g.16xlarge\nr7g.metal\nr7gd.medium\nr7gd.large\nr7gd.xlarge\nr7gd.2xlarge\nr7gd.4xlarge\nr7gd.8xlarge\nr7gd.12xlarge\nr7gd.16xlarge\nr7gd.metal\nr7i.large\nr7i.xlarge\nr7i.2xlarge\nr7i.4xlarge\nr7i.8xlarge\nr7i.12xlarge\nr7i.16xlarge\nr7i.24xlarge\nr7i.48xlarge\nr7i.metal-24xl\nr7i.metal-48xl\nr7iz.large\nr7iz.xlarge\nr7iz.2xlarge\nr7iz.4xlarge\nr7iz.8xlarge\nr7iz.12xlarge\nr7iz.16xlarge\nr7iz.32xlarge\nr7iz.metal-16xl\nr7iz.metal-32xl\nr8a.medium\nr8a.large\nr8a.xlarge\nr8a.2xlarge\nr8a.4xlarge\nr8a.8xlarge\nr8a.12xlarge\nr8a.16xlarge\nr8a.24xlarge\nr8a.48xlarge\nr8a.metal-24xl\nr8a.metal-48xl\nr8g.medium\nr8g.large\nr8g.xlarge\nr8g.2xlarge\nr8g.4xlarge\nr8g.8xlarge\nr8g.12xlarge\nr8g.16xlarge\nr8g.24xlarge\nr8g.48xlarge\nr8g.metal-24xl\nr8g.metal-48xl\nr8gb.medium\nr8gb.large\nr8gb.xlarge\nr8gb.2xlarge\nr8gb.4xlarge\nr8gb.8xlarge\nr8gb.12xlarge\nr8gb.16xlarge\nr8gb.24xlarge\nr8gb.metal-24xl\nr8gd.medium\nr8gd.large\nr8gd.xlarge\nr8gd.2xlarge\nr8gd.4xlarge\nr8gd.8xlarge\nr8gd.12xlarge\nr8gd.16xlarge\nr8gd.24xlarge\nr8gd.48xlarge\nr8gd.metal-24xl\nr8gd.metal-48xl\nr8gn.medium\nr8gn.large\nr8gn.xlarge\nr8gn.2xlarge\nr8gn.4xlarge\nr8gn.8xlarge\nr8gn.12xlarge\nr8gn.16xlarge\nr8gn.24xlarge\nr8gn.48xlarge\nr8gn.metal-24xl\nr8gn.metal-48xl\nr8i.large\nr8i.xlarge\nr8i.2xlarge\nr8i.4xlarge\nr8i.8xlarge\nr8i.12xlarge\nr8i.16xlarge\nr8i.24xlarge\nr8i.32xlarge\nr8i.48xlarge\nr8i.96xlarge\nr8i.metal-48xl\nr8i.metal-96xl\nr8i-flex.large\nr8i-flex.xlarge\nr8i-flex.2xlarge\nr8i-flex.4xlarge\nr8i-flex.8xlarge\nr8i-flex.12xlarge\nr8i-flex.16xlarge\nr8ib.large\nr8ib.xlarge\nr8ib.2xlarge\nr8ib.4xlarge\nr8ib.8xlarge\nr8ib.12xlarge\nr8ib.16xlarge\nr8ib.24xlarge\nr8ib.32xlarge\nr8ib.48xlarge\nr8ib.96xlarge\nr8ib.metal-48xl\nr8ib.metal-96xl\nr8id.large\nr8id.xlarge\nr8id.2xlarge\nr8id.4xlarge\nr8id.8xlarge\nr8id.12xlarge\nr8id.16xlarge\nr8id.24xlarge\nr8id.32xlarge\nr8id.48xlarge\nr8id.96xlarge\nr8id.metal-48xl\nr8id.metal-96xl\nr8idb.large\nr8idb.xlarge\nr8idb.2xlarge\nr8idb.4xlarge\nr8idb.8xlarge\nr8idb.12xlarge\nr8idb.16xlarge\nr8idb.24xlarge\nr8idb.32xlarge\nr8idb.48xlarge\nr8idb.96xlarge\nr8idb.metal-48xl\nr8idb.metal-96xl\nr8idn.large\nr8idn.xlarge\nr8idn.2xlarge\nr8idn.4xlarge\nr8idn.8xlarge\nr8idn.12xlarge\nr8idn.16xlarge\nr8idn.24xlarge\nr8idn.32xlarge\nr8idn.48xlarge\nr8idn.96xlarge\nr8idn.metal-48xl\nr8idn.metal-96xl\nr8in.large\nr8in.xlarge\nr8in.2xlarge\nr8in.4xlarge\nr8in.8xlarge\nr8in.12xlarge\nr8in.16xlarge\nr8in.24xlarge\nr8in.32xlarge\nr8in.48xlarge\nr8in.96xlarge\nr8in.metal-48xl\nr8in.metal-96xl\nr9g.medium\nr9g.large\nr9g.xlarge\nr9g.2xlarge\nr9g.4xlarge\nr9g.8xlarge\nr9g.12xlarge\nr9g.16xlarge\nr9g.24xlarge\nr9g.48xlarge\nr9g.metal-48xl\nr9gd.medium\nr9gd.large\nr9gd.xlarge\nr9gd.2xlarge\nr9gd.4xlarge\nr9gd.8xlarge\nr9gd.12xlarge\nr9gd.16xlarge\nr9gd.24xlarge\nr9gd.48xlarge\nr9gd.metal-48xl\nu-12tb1.112xlarge\nu-12tb1.metal\nu-18tb1.112xlarge\nu-18tb1.metal\nu-24tb1.112xlarge\nu-24tb1.metal\nu-3tb1.56xlarge\nu-6tb1.56xlarge\nu-6tb1.112xlarge\nu-6tb1.metal\nu-9tb1.112xlarge\nu-9tb1.metal\nu7i-12tb.224xlarge\nu7i-6tb.112xlarge\nu7i-8tb.112xlarge\nu7ib-12tb.224xlarge\nu7in-16tb.224xlarge\nu7in-24tb.224xlarge\nu7in-32tb.224xlarge\nu7inh-32tb.480xlarge\nx1.16xlarge\nx1.32xlarge\nx1e.xlarge\nx1e.2xlarge\nx1e.4xlarge\nx1e.8xlarge\nx1e.16xlarge\nx1e.32xlarge\nx2gd.medium\nx2gd.large\nx2gd.xlarge\nx2gd.2xlarge\nx2gd.4xlarge\nx2gd.8xlarge\nx2gd.12xlarge\nx2gd.16xlarge\nx2gd.metal\nx2idn.16xlarge\nx2idn.24xlarge\nx2idn.32xlarge\nx2idn.metal\nx2iedn.xlarge\nx2iedn.2xlarge\nx2iedn.4xlarge\nx2iedn.8xlarge\nx2iedn.16xlarge\nx2iedn.24xlarge\nx2iedn.32xlarge\nx2iedn.metal\nx2iezn.2xlarge\nx2iezn.4xlarge\nx2iezn.6xlarge\nx2iezn.8xlarge\nx2iezn.12xlarge\nx2iezn.metal\nx8aedz.large\nx8aedz.xlarge\nx8aedz.3xlarge\nx8aedz.6xlarge\nx8aedz.12xlarge\nx8aedz.24xlarge\nx8aedz.metal-12xl\nx8aedz.metal-24xl\nx8g.medium\nx8g.large\nx8g.xlarge\nx8g.2xlarge\nx8g.4xlarge\nx8g.8xlarge\nx8g.12xlarge\nx8g.16xlarge\nx8g.24xlarge\nx8g.48xlarge\nx8g.metal-24xl\nx8g.metal-48xl\nx8i.large\nx8i.xlarge\nx8i.2xlarge\nx8i.4xlarge\nx8i.8xlarge\nx8i.12xlarge\nx8i.16xlarge\nx8i.24xlarge\nx8i.32xlarge\nx8i.48xlarge\nx8i.64xlarge\nx8i.96xlarge\nx8i.metal-48xl\nx8i.metal-96xl\nz1d.large\nz1d.xlarge\nz1d.2xlarge\nz1d.3xlarge\nz1d.6xlarge\nz1d.12xlarge\nz1d.metal\nd2.xlarge\nd2.2xlarge\nd2.4xlarge\nd2.8xlarge\nd3.xlarge\nd3.2xlarge\nd3.4xlarge\nd3.8xlarge\nd3en.xlarge\nd3en.2xlarge\nd3en.4xlarge\nd3en.6xlarge\nd3en.8xlarge\nd3en.12xlarge\nh1.2xlarge\nh1.4xlarge\nh1.8xlarge\nh1.16xlarge\nhi1.4xlarge\nhs1.8xlarge\ni2.xlarge\ni2.2xlarge\ni2.4xlarge\ni2.8xlarge\ni3.large\ni3.xlarge\ni3.2xlarge\ni3.4xlarge\ni3.8xlarge\ni3.16xlarge\ni3.metal\ni3en.large\ni3en.xlarge\ni3en.2xlarge\ni3en.3xlarge\ni3en.6xlarge\ni3en.12xlarge\ni3en.24xlarge\ni3en.metal\ni4g.large\ni4g.xlarge\ni4g.2xlarge\ni4g.4xlarge\ni4g.8xlarge\ni4g.16xlarge\ni4i.large\ni4i.xlarge\ni4i.2xlarge\ni4i.4xlarge\ni4i.8xlarge\ni4i.12xlarge\ni4i.16xlarge\ni4i.24xlarge\ni4i.32xlarge\ni4i.metal\ni7i.large\ni7i.xlarge\ni7i.2xlarge\ni7i.4xlarge\ni7i.8xlarge\ni7i.12xlarge\ni7i.16xlarge\ni7i.24xlarge\ni7i.48xlarge\ni7i.metal-24xl\ni7i.metal-48xl\ni7ie.large\ni7ie.xlarge\ni7ie.2xlarge\ni7ie.3xlarge\ni7ie.6xlarge\ni7ie.12xlarge\ni7ie.18xlarge\ni7ie.24xlarge\ni7ie.48xlarge\ni7ie.metal-24xl\ni7ie.metal-48xl\ni8g.large\ni8g.xlarge\ni8g.2xlarge\ni8g.4xlarge\ni8g.8xlarge\ni8g.12xlarge\ni8g.16xlarge\ni8g.24xlarge\ni8g.48xlarge\ni8g.metal-24xl\ni8ge.large\ni8ge.xlarge\ni8ge.2xlarge\ni8ge.3xlarge\ni8ge.6xlarge\ni8ge.12xlarge\ni8ge.18xlarge\ni8ge.24xlarge\ni8ge.48xlarge\ni8ge.metal-24xl\ni8ge.metal-48xl\nim4gn.large\nim4gn.xlarge\nim4gn.2xlarge\nim4gn.4xlarge\nim4gn.8xlarge\nim4gn.16xlarge\nis4gen.medium\nis4gen.large\nis4gen.xlarge\nis4gen.2xlarge\nis4gen.4xlarge\nis4gen.8xlarge\ncg1.4xlarge\ndl1.24xlarge\ndl2q.24xlarge\nf1.2xlarge\nf1.4xlarge\nf1.16xlarge\nf2.6xlarge\nf2.12xlarge\nf2.48xlarge\ng2.2xlarge\ng2.8xlarge\ng3.4xlarge\ng3.8xlarge\ng3.16xlarge\ng3s.xlarge\ng4ad.xlarge\ng4ad.2xlarge\ng4ad.4xlarge\ng4ad.8xlarge\ng4ad.16xlarge\ng4dn.xlarge\ng4dn.2xlarge\ng4dn.4xlarge\ng4dn.8xlarge\ng4dn.12xlarge\ng4dn.16xlarge\ng4dn.metal\ng5.xlarge\ng5.2xlarge\ng5.4xlarge\ng5.8xlarge\ng5.12xlarge\ng5.16xlarge\ng5.24xlarge\ng5.48xlarge\ng5g.xlarge\ng5g.2xlarge\ng5g.4xlarge\ng5g.8xlarge\ng5g.16xlarge\ng5g.metal\ng6.xlarge\ng6.2xlarge\ng6.4xlarge\ng6.8xlarge\ng6.12xlarge\ng6.16xlarge\ng6.24xlarge\ng6.48xlarge\ng6e.xlarge\ng6e.2xlarge\ng6e.4xlarge\ng6e.8xlarge\ng6e.12xlarge\ng6e.16xlarge\ng6e.24xlarge\ng6e.48xlarge\ng6f.large\ng6f.xlarge\ng6f.2xlarge\ng6f.4xlarge\ng7.2xlarge\ng7.4xlarge\ng7.8xlarge\ng7.12xlarge\ng7.24xlarge\ng7.48xlarge\ng7e.2xlarge\ng7e.4xlarge\ng7e.8xlarge\ng7e.12xlarge\ng7e.24xlarge\ng7e.48xlarge\ngr6.4xlarge\ngr6.8xlarge\ngr6f.4xlarge\ninf1.xlarge\ninf1.2xlarge\ninf1.6xlarge\ninf1.24xlarge\ninf2.xlarge\ninf2.8xlarge\ninf2.24xlarge\ninf2.48xlarge\np2.xlarge\np2.8xlarge\np2.16xlarge\np3.2xlarge\np3.8xlarge\np3.16xlarge\np3dn.24xlarge\np4d.24xlarge\np4de.24xlarge\np5.4xlarge\np5.48xlarge\np5e.48xlarge\np5en.48xlarge\np6-b200.48xlarge\np6-b300.48xlarge\np6e-gb200.36xlarge\ntrn1.2xlarge\ntrn1.32xlarge\ntrn1n.32xlarge\ntrn2.3xlarge\ntrn2.48xlarge\nvt1.3xlarge\nvt1.6xlarge\nvt1.24xlarge\nhpc6a.48xlarge\nhpc6id.32xlarge\nhpc7a.12xlarge\nhpc7a.24xlarge\nhpc7a.48xlarge\nhpc7a.96xlarge\nhpc7g.4xlarge\nhpc7g.8xlarge\nhpc7g.16xlarge\nhpc8a.96xlarge\nOther — type a value…\n\nSave service settings\nCancel\nReset declared service fields"
+          },
+          {
+            "tierPattern": "managed-cache",
+            "component": "c:synthetic-default-web-application:cache",
+            "blueprint": "aws_new_default_web_cache",
+            "actualInputIds": [
+              "size"
+            ],
+            "noOpSettingsUnchanged": true,
+            "text": "cache: service settings\n\nQualified single-shard Valkey8.0 cache with the generated private encrypted profile. Only its supported cache class is editable here; no Redis substitution or unreviewed topology is inferred.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nNODE SIZE\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\ncache.r7g.large\ncache.r7g.xlarge\ncache.r7g.2xlarge\ncache.m7g.large\ncache.t4g.medium\nOther — type a value…\n\nSave service settings\nCancel\nReset declared service fields"
+          }
+        ],
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\web-eb-cache-public-saved-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\web-eb-cache-project.zip",
+        "actualSaveReload": true,
+        "unchangedAllComponentDeclarations": true,
+        "terraformPathsExact": true,
+        "terraformCount": 28,
+        "terraformChanges": [
+          {
+            "path": "migration-plan/apps/aws/dev/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          },
+          {
+            "path": "migration-plan/apps/aws/prod/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          },
+          {
+            "path": "migration-plan/terraform/aws/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          }
+        ],
+        "scope": {
+          "kind": "archtoolkit.aws-new-default-webapp",
+          "v": 1,
+          "planId": "d4f58388-d5ff-4dc1-958e-7773e81e7d44",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "applicationPayloadIncluded": false,
+          "sampleApplication": false,
+          "ownerS3ArtifactRequired": true,
+          "applicationDeploymentVerified": false,
+          "executionPerformed": false,
+          "targets": [
+            {
+              "item": "w:synthetic-default-web-application-web",
+              "component": "c:synthetic-default-web-application:web",
+              "kind": "beanstalk-environment",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_elastic_beanstalk_environment.synthetic_default_web_application_web_paas",
+              "supportingTerraformResources": [
+                "aws_elastic_beanstalk_application_version.synthetic_default_web_application_web_paas",
+                "aws_wafv2_web_acl_association.synthetic_default_web_application_web_paas",
+                "aws_elastic_beanstalk_application.synthetic_default_web_application_web_paas"
+              ],
+              "actualSpecification": {
+                "runtime": "dotnet-8",
+                "instanceType": "m7i.large",
+                "minimumInstances": 2,
+                "maximumInstances": 6,
+                "ownerArtifactRequired": true,
+                "sampleApplication": false,
+                "frontdoorTls": "ALB termination; private HTTP backend",
+                "exposure": "public",
+                "waf": true
+              }
+            },
+            {
+              "item": "d:synthetic-default-web-application-cache",
+              "component": "c:synthetic-default-web-application:cache",
+              "kind": "valkey-cache",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_elasticache_replication_group.synthetic_default_web_application_cache_cache",
+              "supportingTerraformResources": [],
+              "actualSpecification": {
+                "engine": "valkey",
+                "engineVersion": "8.0",
+                "nodeType": "cache.r7g.large",
+                "replicasPerNodeGroup": 1,
+                "multiAz": true,
+                "shards": 1,
+                "planningEngine": "redis",
+                "planningVersion": "other",
+                "recommendationIsNotDeployment": true
+              }
+            },
+            {
+              "item": "d:synthetic-default-web-application-data",
+              "component": "c:synthetic-default-web-application:data",
+              "kind": "rds-database",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_db_instance.synthetic_default_web_application_data_dev",
+              "supportingTerraformResources": [],
+              "actualSpecification": {
+                "engine": "postgres",
+                "engineVersion": "16",
+                "class": "db.r7i.large"
+              }
+            },
+            {
+              "item": "w:synthetic-default-web-application-web",
+              "component": "c:synthetic-default-web-application:web",
+              "kind": "beanstalk-environment",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_elastic_beanstalk_environment.synthetic_default_web_application_web_paas",
+              "supportingTerraformResources": [
+                "aws_elastic_beanstalk_application_version.synthetic_default_web_application_web_paas",
+                "aws_wafv2_web_acl_association.synthetic_default_web_application_web_paas",
+                "aws_elastic_beanstalk_application.synthetic_default_web_application_web_paas"
+              ],
+              "actualSpecification": {
+                "runtime": "dotnet-8",
+                "instanceType": "m7i.large",
+                "minimumInstances": 2,
+                "maximumInstances": 6,
+                "ownerArtifactRequired": true,
+                "sampleApplication": false,
+                "frontdoorTls": "ALB termination; private HTTP backend",
+                "exposure": "public",
+                "waf": true
+              }
+            },
+            {
+              "item": "d:synthetic-default-web-application-cache",
+              "component": "c:synthetic-default-web-application:cache",
+              "kind": "valkey-cache",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_elasticache_replication_group.synthetic_default_web_application_cache_cache",
+              "supportingTerraformResources": [],
+              "actualSpecification": {
+                "engine": "valkey",
+                "engineVersion": "8.0",
+                "nodeType": "cache.r7g.large",
+                "replicasPerNodeGroup": 1,
+                "multiAz": true,
+                "shards": 1,
+                "planningEngine": "redis",
+                "planningVersion": "other",
+                "recommendationIsNotDeployment": true
+              }
+            },
+            {
+              "item": "d:synthetic-default-web-application-data",
+              "component": "c:synthetic-default-web-application:data",
+              "kind": "rds-database",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_db_instance.synthetic_default_web_application_data",
+              "supportingTerraformResources": [],
+              "actualSpecification": {
+                "engine": "postgres",
+                "engineVersion": "16",
+                "class": "db.r7i.large"
+              }
+            }
+          ],
+          "environmentPolicy": "Actual per-environment resources are recorded. Relational RDS follows selected load scaling; Beanstalk and cache retain explicit settings or current builder defaults, not inferred proportional capacity or savings."
+        },
+        "internalStateWrites": false
+      },
+      {
+        "id": "static-site",
+        "priorArchive": ".work/tmp/aws-default-static-working-report-SP722O/default-static-site-project.zip",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\static-site-original-public-plan.json",
+        "forms": [
+          {
+            "tierPattern": "static-site",
+            "component": "c:synthetic-default-static-site-service:site",
+            "blueprint": "aws_new_static_site",
+            "actualInputIds": [
+              "price_class"
+            ],
+            "noOpSettingsUnchanged": true,
+            "text": "site: service settings\n\nPrivate KMS-encrypted S3 origin with OAC and public CloudFront viewers. Owner public-content release remains unresolved; no sample site/custom domain is supplied.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nEDGE LOCATIONS\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\nNorth America and Europe\nMost regions\nAll edge locations\n\nSave service settings\nCancel\nReset declared service fields"
+          }
+        ],
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\static-site-public-saved-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\static-site-project.zip",
+        "actualSaveReload": true,
+        "unchangedAllComponentDeclarations": true,
+        "terraformPathsExact": true,
+        "terraformCount": 24,
+        "terraformChanges": [
+          {
+            "path": "migration-plan/apps/aws/dev/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          },
+          {
+            "path": "migration-plan/apps/aws/prod/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          },
+          {
+            "path": "migration-plan/terraform/aws/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          }
+        ],
+        "scope": {
+          "kind": "archtoolkit.aws-new-static-site",
+          "v": 1,
+          "planId": "407f6837-a5f8-4977-85fd-8db84d9e11ec",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "publicViewerAccess": true,
+          "contentPublicationAuthorized": false,
+          "contentPublished": false,
+          "applicationReadinessVerified": false,
+          "executionPerformed": false,
+          "targets": [
+            {
+              "item": "w:synthetic-default-static-site-service-site",
+              "component": "c:synthetic-default-static-site-service:site",
+              "env": "dev",
+              "kind": "static-origin",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_s3_bucket.synthetic_default_static_site_service_site_site",
+              "supportingTerraformResources": [
+                "aws_kms_key.synthetic_default_static_site_service_site_static"
+              ],
+              "actualSpecification": {
+                "publicViewerAccess": true,
+                "privateOrigin": true,
+                "originEncryption": "dedicated-customer-managed-KMS",
+                "hostname": "actual CloudFront distribution hostname",
+                "customViewerMinimumTlsEnforced": false,
+                "contentPublicationAuthorized": false,
+                "contentPublished": false,
+                "applicationReadinessVerified": false
+              }
+            },
+            {
+              "item": "w:synthetic-default-static-site-service-site",
+              "component": "c:synthetic-default-static-site-service:site",
+              "env": "dev",
+              "kind": "static-distribution",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_cloudfront_distribution.synthetic_default_static_site_service_site_site",
+              "supportingTerraformResources": [
+                "aws_cloudfront_origin_access_control.synthetic_default_static_site_service_site_site"
+              ],
+              "actualSpecification": {
+                "publicViewerAccess": true,
+                "privateOrigin": true,
+                "originEncryption": "dedicated-customer-managed-KMS",
+                "hostname": "actual CloudFront distribution hostname",
+                "customViewerMinimumTlsEnforced": false,
+                "contentPublicationAuthorized": false,
+                "contentPublished": false,
+                "applicationReadinessVerified": false
+              }
+            },
+            {
+              "item": "w:synthetic-default-static-site-service-site",
+              "component": "c:synthetic-default-static-site-service:site",
+              "env": "prod",
+              "kind": "static-origin",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_s3_bucket.synthetic_default_static_site_service_site_site",
+              "supportingTerraformResources": [
+                "aws_kms_key.synthetic_default_static_site_service_site_static"
+              ],
+              "actualSpecification": {
+                "publicViewerAccess": true,
+                "privateOrigin": true,
+                "originEncryption": "dedicated-customer-managed-KMS",
+                "hostname": "actual CloudFront distribution hostname",
+                "customViewerMinimumTlsEnforced": false,
+                "contentPublicationAuthorized": false,
+                "contentPublished": false,
+                "applicationReadinessVerified": false
+              }
+            },
+            {
+              "item": "w:synthetic-default-static-site-service-site",
+              "component": "c:synthetic-default-static-site-service:site",
+              "env": "prod",
+              "kind": "static-distribution",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_cloudfront_distribution.synthetic_default_static_site_service_site_site",
+              "supportingTerraformResources": [
+                "aws_cloudfront_origin_access_control.synthetic_default_static_site_service_site_site"
+              ],
+              "actualSpecification": {
+                "publicViewerAccess": true,
+                "privateOrigin": true,
+                "originEncryption": "dedicated-customer-managed-KMS",
+                "hostname": "actual CloudFront distribution hostname",
+                "customViewerMinimumTlsEnforced": false,
+                "contentPublicationAuthorized": false,
+                "contentPublished": false,
+                "applicationReadinessVerified": false
+              }
+            }
+          ]
+        },
+        "internalStateWrites": false
+      },
+      {
+        "id": "eks-mq",
+        "priorArchive": ".work/tmp/aws-managed-container-working-report-83fPMM/managed-container-review.zip",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\eks-mq-original-public-plan.json",
+        "forms": [
+          {
+            "tierPattern": "containers",
+            "component": "c:synthetic-new-managed-container-service:platform",
+            "blueprint": "aws_new_managed_eks_component",
+            "actualInputIds": [
+              "kubernetes_version",
+              "node_size",
+              "nodes_min",
+              "nodes_max",
+              "registry"
+            ],
+            "noOpSettingsUnchanged": true,
+            "text": "platform: service settings\n\nAn EKS cluster (private endpoint, API access entries, the IPv6 family on a dual-stack network, control-plane logs), a managed AL2023 node group in the app tier, the VPC CNI, kube-proxy, CoreDNS and Pod Identity add-ons, and an ECR repository with scan on push.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nKUBERNETES VERSION\nBlank: the service's current default. Undeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\n1.33\n1.32\n1.31\n1.30\n1.29\nOther — type a value…\nNODE SIZE\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\nm7i.large\nm7i.xlarge\nm7i.2xlarge\nc7i.xlarge\nr7i.xlarge\nOther — type a value…\nNODES (MINIMUM)\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nNODES (MAXIMUM)\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nIMAGE REGISTRY\nUndeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\nCreate one for the app\nNone (use an existing registry)\n\nSave service settings\nCancel\nReset declared service fields"
+          },
+          {
+            "tierPattern": "managed-messaging",
+            "component": "c:synthetic-new-managed-container-service:messaging",
+            "blueprint": "aws_new_managed_mq_component",
+            "actualInputIds": [
+              "queues",
+              "engine",
+              "engine_version",
+              "instance_type"
+            ],
+            "noOpSettingsUnchanged": true,
+            "text": "messaging: service settings\n\nThis qualified parent composition retains a private RabbitMQ broker. Version and broker class declarations remain owner-reviewed service inputs; ActiveMQ belongs to the separate standalone Messaging profile. No queue/user/client or message-processing readiness is inferred.\n\nOnly edited service declarations are saved. Application ownership, Foundation networking and deployment context stay in their existing panes. Blank/reset fields use the generated deployment profile. Existing declarations not offered here are retained for review.\n\nQUEUES\nSpace-separated. Undeclared values are resolved by the deployment profile; opening this form records no defaults.\nENGINE\nRabbitMQ only in this parent composition; standalone Messaging has its own ActiveMQ profile. Undeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\nRabbitMQ: qualified parent composition\nOther — type a value…\nENGINE VERSION\nExact owner-reviewed RabbitMQ version. Default3.13 retained; actual regional compatibility must be checked. Undeclared values are resolved by the deployment profile; opening this form records no defaults.\nBROKER SIZE\nAmazon MQ broker type, not an EC2 instance class; verify actual version/region support. Undeclared values are resolved by the deployment profile; opening this form records no defaults.\nUse generated deployment default\nmq.m7g.large (existing baseline; verify region/version)\nOther — type a value…\n\nSave service settings\nCancel\nReset declared service fields"
+          }
+        ],
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\eks-mq-public-saved-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mapped-pattern-noop-ui-w8WNzy\\eks-mq-project.zip",
+        "actualSaveReload": true,
+        "unchangedAllComponentDeclarations": true,
+        "terraformPathsExact": true,
+        "terraformCount": 28,
+        "terraformChanges": [
+          {
+            "path": "migration-plan/apps/aws/dev/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          },
+          {
+            "path": "migration-plan/apps/aws/prod/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          },
+          {
+            "path": "migration-plan/terraform/aws/versions.tf",
+            "kind": "S3_NATIVE_LOCKING_MINIMUM_ONLY"
+          }
+        ],
+        "scope": {
+          "kind": "archtoolkit.aws-new-managed-containers",
+          "v": 1,
+          "planId": "c8f0f558-5513-436d-bf17-d8c1e7d9bf9d",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "applicationDeploymentVerified": false,
+          "executionPerformed": false,
+          "databaseEngine": "postgres",
+          "environmentPolicy": "RDS applies selected load scaling; EKS node limits and MQ broker class retain explicit settings or existing builder defaults, without inferred proportional scaling.",
+          "targets": [
+            {
+              "item": "w:synthetic-new-managed-container-service-platform",
+              "component": "c:synthetic-new-managed-container-service:platform",
+              "kind": "eks-cluster",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_eks_cluster.synthetic_new_managed_container_service_platform_app",
+              "supportingTerraformResources": [
+                "aws_eks_node_group.synthetic_new_managed_container_service_platform_app",
+                "aws_ecr_repository.synthetic_new_managed_container_service_platform_app"
+              ]
+            },
+            {
+              "item": "w:synthetic-new-managed-container-service-messaging",
+              "component": "c:synthetic-new-managed-container-service:messaging",
+              "kind": "mq-broker",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_mq_broker.synthetic_new_managed_container_service_messaging_app",
+              "supportingTerraformResources": []
+            },
+            {
+              "item": "d:synthetic-new-managed-container-service-data",
+              "component": "c:synthetic-new-managed-container-service:data",
+              "kind": "database",
+              "env": "dev",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_db_instance.synthetic_new_managed_container_service_data_dev",
+              "supportingTerraformResources": []
+            },
+            {
+              "item": "w:synthetic-new-managed-container-service-platform",
+              "component": "c:synthetic-new-managed-container-service:platform",
+              "kind": "eks-cluster",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_eks_cluster.synthetic_new_managed_container_service_platform_app",
+              "supportingTerraformResources": [
+                "aws_eks_node_group.synthetic_new_managed_container_service_platform_app",
+                "aws_ecr_repository.synthetic_new_managed_container_service_platform_app"
+              ]
+            },
+            {
+              "item": "w:synthetic-new-managed-container-service-messaging",
+              "component": "c:synthetic-new-managed-container-service:messaging",
+              "kind": "mq-broker",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_mq_broker.synthetic_new_managed_container_service_messaging_app",
+              "supportingTerraformResources": []
+            },
+            {
+              "item": "d:synthetic-new-managed-container-service-data",
+              "component": "c:synthetic-new-managed-container-service:data",
+              "kind": "database",
+              "env": "prod",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_db_instance.synthetic_new_managed_container_service_data",
+              "supportingTerraformResources": []
+            }
+          ]
+        },
+        "internalStateWrites": false
+      }
+    ],
+    "pageErrors": [],
+    "awsCalls": 0
+  },
+  "entryBoundary": "Supported exact genuine prior public Plans/actual accepted artifact Plans through normal file input. Bounded Components and Reports continuations, not new homepage/wizard journeys.",
+  "checks": [
+    "Fixed Event object-store and paired REST gateway contracts expose no fabricated controls; Done leaves settings unchanged.",
+    "Paired API Lambda memory1024 edit alone persists through Save/reload, retains six actual target bindings; changed app roots qualified separately.",
+    "Web EB/cache, Static and EKS/MQ actual editor input IDs match exact qualified wrappers; derived/context and known unsupported controls absent.",
+    "No-op saves do not materialize defaults or mutate declarations; public saved Plan reload preserves all component settings.",
+    "Three additional profile Terraform paths and bytes match accepted archives except exact previously-qualified native S3 minimum-version metadata strings.",
+    "Event Terraform differs only by those version strings; API Terraform adds only exact two memory512→1024 changes plus version metadata."
+  ],
+  "limitations": [
+    "No application payload, authorization, runtime service readiness, deployment, cloud API or failover validation performed.",
+    "Owner inputs, secret references, endpoint/TLS/IAM prerequisites and existing product holds retained."
+  ],
+  "registryEdited": false,
+  "awsCalls": 0
+}

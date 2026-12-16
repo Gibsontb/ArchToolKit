@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_COMMERCIAL_EVENT_INFRASTRUCTURE_LOCALLY_QUALIFIED_BINDING_UNRESOLVED",
+  "scope": "Current default commercial new Event-driven Lambda + RabbitMQ Amazon MQ + application S3 object store infrastructure only; no working event pipeline or application payload.",
+  "genuineDefaultInput": ".work/tmp/aws-default-event-driven-audit-UJojMw/report.json",
+  "genuinePublicSavedPlan": ".work/tmp/aws-default-event-driven-audit-UJojMw/actual-public-saved-plan.json",
+  "inputLimitation": "Original audit blank final app subnet AZ was corrected through actual public Foundation edit and publicSave/reload (wXMaap), without repeating wizard or internal Plan writes.",
+  "sourceOnlyProof": ".work/tmp/new-event-source-root-Y3WUd7/report.json",
+  "tests": [
+    "src/cloud/aws-new-event-driven-profile.test.ts (5 focused pass)",
+    "src/multicloud/plan/aws-new-event-infrastructure.test.ts (6 pass)"
+  ],
+  "strictSelectedTypecheck": ".work/tmp/event-isolated-typecheck-dec16.log",
+  "source": [
+    {
+      "path": "src/cloud/aws-new-event-driven-profile.ts",
+      "sha256": "8ae94987f120e79319d2f4d17a9dec70d8c8d53688cb4fa721ba92fdb1c8c183"
+    },
+    {
+      "path": "src/multicloud/plan/aws-new-event-infrastructure.ts",
+      "sha256": "7fe8eda77e33296eb6d7d645bc34dbe647bcc1f94d1f63f14a8114f052dd6123"
+    },
+    {
+      "path": "src/multicloud/plan/aws-event-infrastructure-procedure.ts",
+      "sha256": "9d3a95ce4328fd875618c8c43ddf8b08a43c6f78473b58f6849d5750b584462f"
+    }
+  ],
+  "requiredArtifact": "No-default existing same-region S3 ZIP bucket/key/object-version variables; actual datasource bucket_region precondition, handler/runtime/arm64 compatibility owner-reviewed.",
+  "actualResources": [
+    "aws_lambda_function",
+    "aws_mq_broker",
+    "aws_s3_bucket with ownership/public-block/versioning/KMS/TLS policy"
+  ],
+  "importedProfileIds": [
+    "aws_new_event_lambda",
+    "aws_new_event_mq",
+    "aws_new_event_objects"
+  ],
+  "fatalCode": "aws.new-event.profile",
+  "durableContext": [
+    "atk_new_event_infrastructure=true",
+    "atk_event_environment=dev|test|preprod|prod",
+    "exact current Foundation network"
+  ],
+  "unresolvedReadiness": [
+    "No MQ queue/vhost/application user or Secrets Manager authentication reference",
+    "No Lambda MQ event-source mapping or S3 event notification; trigger direction not inferred",
+    "No code build/upload/sample, object copy, application/data/restore acceptance",
+    "Application IAM grants, TLS/private networking, real permissions/versions/quotas and managed prices remain owner/live requirements",
+    "GovCloud/DR/image-package variants not qualified"
+  ],
+  "normalCompiledFlowVerified": true,
+  "commonHooksIntegrated": true,
+  "registryMutated": false,
+  "liveAwsCalls": 0,
+  "genuineRepairedInput": ".work/tmp/event-foundation-repair-ui-wXMaap/report.json",
+  "genuineRepairedPublicPlan": ".work/tmp/event-foundation-repair-ui-wXMaap/actual-public-saved-plan.json",
+  "currentCommonTypecheck": {
+    "path": ".work/tmp/event-common-typecheck-dec16.log",
+    "scope": "Selected Event paths had no new diagnostics. The sibling Web EB-service DBconsumer type regression discovered in this batch was reported and corrected before build1205; no whole-project clean assertion is made here."
+  },
+  "scopeKind": "archtoolkit.aws-new-event-infrastructure",
+  "targetKinds": [
+    "lambda-function",
+    "mq-broker",
+    "object-store"
+  ],
+  "targetField": "deploymentService (aws-lambda/aws-mq/aws-s3), separate from DB service",
+  "rootRecordExecutedOnce": true,
+  "implementationSourceSnapshot": [
+    {
+      "path": "src/cloud/aws-new-event-driven-profile.ts",
+      "sha256": "a0a2574e854a29d379444e22008bfb39d1e026f1806d21216a22b16961205821"
+    },
+    {
+      "path": "src/multicloud/plan/aws-new-event-infrastructure.ts",
+      "sha256": "f6e3d1ca024a0d8adb8924160bd1245630b3db30ff138ecd35197debd6f5e43a"
+    },
+    {
+      "path": "src/terraform/blueprints/patterns/serverless.ts",
+      "sha256": "1275477b5a92db81f26f4597148b4551c16d66eb78fac841e500c8b0deff68b9"
+    }
+  ],
+  "initialNormalJourney": ".work/tmp/aws-default-event-driven-audit-UJojMw/report.json",
+  "repairedInput": ".work/tmp/event-foundation-repair-ui-wXMaap/report.json",
+  "finalReport": ".work/tmp/aws-default-event-working-report-fLUJZS/report.json",
+  "independentArtifact": ".work/tmp/aws-default-event-working-report-fLUJZS/independent-artifact.json",
+  "provider": ".work/tmp/aws-default-event-working-report-fLUJZS/provider-validation/report.json",
+  "portableSettings": ".work/tmp/event-infrastructure-settings-ui-LalGRn/report.json",
+  "finalArchiveSha256": "7306ad17f25d5f53760d27342595e7e637ce26efd10cc9954f17f20aba453e0f",
+  "currentGeneratedAll137FilesExact": true,
+  "actualProviderRoots": [
+    "apps/aws/dev",
+    "apps/aws/prod",
+    "terraform/aws",
+    "backend-bootstrap/aws"
+  ],
+  "actualProvider": "hashicorp/aws6.74.0",
+  "actualProviderDiagnostics": 0,
+  "eventProcessingReady": false,
+  "applicationDeploymentVerified": false,
+  "rootIndependentArtifact": {
+    "path": ".work/tmp/aws-default-event-working-report-fLUJZS/independent-artifact.json",
+    "reportedBy": "root",
+    "currentAll137FilesExact": true,
+    "actualSixResourceBindingsVerified": true,
+    "archiveSha256": "7306ad17f25d5f53760d27342595e7e637ce26efd10cc9954f17f20aba453e0f"
+  },
+  "provenance": {
+    "initialHomepageAndWizard": ".work/tmp/aws-default-event-driven-audit-UJojMw/report.json",
+    "actualPublicFoundationAzRepair": ".work/tmp/event-foundation-repair-ui-wXMaap/report.json",
+    "boundedSupportedPlanReportsContinuation": ".work/tmp/aws-default-event-working-report-fLUJZS/report.json",
+    "noInitialWizardRepeated": true,
+    "noInternalPlanStateWrites": true,
+    "originalAzDiagnosticPreserved": true
+  },
+  "rootRecordedEvidence": {
+    "date": "2026-12-16",
+    "state": "FINITE_COMMERCIAL_EVENT_INFRASTRUCTURE_LOCALLY_QUALIFIED_BINDING_UNRESOLVED",
+    "evidence": "docs/aws-new-event-infrastructure-dec16.json",
+    "actualProjectSha256": "7306ad17f25d5f53760d27342595e7e637ce26efd10cc9954f17f20aba453e0f",
+    "eventProcessingReady": false,
+    "applicationDeploymentVerified": false,
+    "broaderGateClosed": false,
+    "liveAcceptanceVerified": false,
+    "scope": "Current default commercial new Event-driven Lambda + RabbitMQ Amazon MQ + application S3 object store infrastructure only; no working event pipeline or application payload."
+  }
+}

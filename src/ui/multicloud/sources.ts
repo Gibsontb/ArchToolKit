@@ -28,6 +28,11 @@ import { el, append, clear, downloadFile } from '../dom.ts';
 import { card, field, findingsList, select, stat, statGrid, verificationBadge } from '../components.ts';
 import { tableEditor } from '../multi-editors.ts';
 import { mountEstateBar } from '../estate-bar.ts';
+import{readStoredInventoryFresh}from'../../kit/estate-store.ts';
+import{loadPlan}from'../../multicloud/plan/store.ts';
+import{storeWizardReapply}from'./wizard-reapply.ts';
+import{wizardFingerprint}from'./wizard-handoff.ts';
+import{WIZARD_UNASSIGNED_SOURCES_KEY}from'../../multicloud/plan/intake/wizard-handoff-policy.ts';
 import { portfolioImportCard } from '../legacy-portfolio.ts';
 import type { PaneContext } from '../plan-shell.ts';
 import { info, warning, type Finding } from '../../core/findings.ts';
@@ -83,6 +88,17 @@ function resultBlock(slot: HTMLElement, lines: readonly string[], findings: read
 export function mount(root: HTMLElement, ctx: PaneContext): void {
   const session = ctx.session;
   let estate: StoredEstate | null = null;
+  let reapplying=false;
+  const reapplyStatus=el('p',{class:'small',attrs:{role:'status','data-control':'wizard-reapply-status'}});
+  const reapplySaved=async()=>{
+    if(reapplying)return;reapplying=true;reapplyStatus.textContent='Saving the current assignments before reviewing saved wizard answers…';
+    try{
+      if(await session.save()!=='saved')throw Error('The current source assignments could not be saved without conflict. Resolve that conflict before review.');
+      const[stored,fresh]=await Promise.all([loadPlan(),readStoredInventoryFresh()]);
+      if(!stored||!fresh||await wizardFingerprint(stored)!==await wizardFingerprint(session.plan()))throw Error('The saved project or inventory is not current. Reload and review the assignments before continuing.');
+      const id=await storeWizardReapply(stored,fresh);ctx.go('vmware-exit:handoff='+encodeURIComponent(id));
+    }catch(cause){reapplyStatus.textContent=cause instanceof Error?cause.message:String(cause);}finally{reapplying=false;}
+  };
 
   const settings = (): IntakeSettings => intakeSettings(session.plan());
   const setSettings = (patch: Partial<IntakeSettings>) =>
@@ -553,6 +569,7 @@ export function mount(root: HTMLElement, ctx: PaneContext): void {
     append(planChecks, findingsList(validateScreen(plan, 'sources'), 'The plan has rows to work with.'));
     const pending=wizardHandoffPolicyFindings(plan).filter(f=>f.code==='wizard.handoff.unassigned-sources');
     if(pending.length)append(planChecks,el('div',{attrs:{'data-control':'wizard-unassigned-status'}},findingsList(pending)));
+    if(typeof plan.designOverrides[WIZARD_UNASSIGNED_SOURCES_KEY]==='string')append(planChecks,el('button',{class:'btn',text:'Review saved wizard answers for assigned sources',attrs:{type:'button','data-control':'wizard-reapply'},on:{click:()=>void reapplySaved()}}),reapplyStatus);
     if (document.activeElement !== nameInput && nameInput.value !== plan.name) nameInput.value = plan.name;
     if (modeSel.value !== intakeSettings(plan).mergeMode) modeSel.value = intakeSettings(plan).mergeMode;
   };

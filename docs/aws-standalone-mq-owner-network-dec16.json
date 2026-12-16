@@ -1,0 +1,180 @@
+{
+  "kind": "archtoolkit.aws-standalone-mq-owner-network",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_DEDICATED_OWNER_NETWORK_AUTHORING",
+  "scope": "Standalone Messaging only, RabbitMQ and ActiveMQ5.19; dedicated exact-Foundation-VPC SG replaces shared app SG. Existing plain/EKS/Event broker builders retain their prior networking.",
+  "actualPublicUi": ".work/tmp/aws-mq-network-ui-utz0A8/report.json",
+  "cases": [
+    {
+      "id": "rabbitmq",
+      "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\rabbitmq-network-project.zip",
+      "projectSha256": "de6f14dcaa57687cde238f9250443d98469c93b35f1c1bd6d2161bb5ebce7eeb",
+      "currentSourceAllFilesExact": true,
+      "fileCount": 129,
+      "actualTargets": [
+        {
+          "item": "w:synthetic-default-messaging-service-broker",
+          "component": "c:synthetic-default-messaging-service:broker",
+          "env": "dev",
+          "kind": "mq-broker",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+          "actualSpecification": {
+            "engine": "RabbitMQ",
+            "engineVersion": "3.13",
+            "brokerClass": "mq.m7g.large",
+            "deploymentMode": "SINGLE_INSTANCE",
+            "publiclyAccessible": false,
+            "ownerQueueDeclaration": "",
+            "queuesCreated": false,
+            "applicationUsersCreated": false,
+            "dedicatedClientIngressGenerated": true,
+            "clientTlsPort": "5671",
+            "administrationTlsPort": "443",
+            "ownerEgressRulesRequired": true,
+            "clientConnectivityVerified": false,
+            "readinessVerified": false
+          },
+          "securityGroup": "aws_security_group.synthetic_default_messaging_service_broker_atk_mq_access",
+          "clientPort": 5671,
+          "adminPort": 443,
+          "brokerSha256": "0a5ca19f758743f25e7db17529c1af8d4018b398b4bd40ab2bb2fd948893b662"
+        },
+        {
+          "item": "w:synthetic-default-messaging-service-broker",
+          "component": "c:synthetic-default-messaging-service:broker",
+          "env": "prod",
+          "kind": "mq-broker",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+          "actualSpecification": {
+            "engine": "RabbitMQ",
+            "engineVersion": "3.13",
+            "brokerClass": "mq.m7g.large",
+            "deploymentMode": "SINGLE_INSTANCE",
+            "publiclyAccessible": false,
+            "ownerQueueDeclaration": "",
+            "queuesCreated": false,
+            "applicationUsersCreated": false,
+            "dedicatedClientIngressGenerated": true,
+            "clientTlsPort": "5671",
+            "administrationTlsPort": "443",
+            "ownerEgressRulesRequired": true,
+            "clientConnectivityVerified": false,
+            "readinessVerified": false
+          },
+          "securityGroup": "aws_security_group.synthetic_default_messaging_service_broker_atk_mq_access",
+          "clientPort": 5671,
+          "adminPort": 443,
+          "brokerSha256": "4053fb4a6a5dc413929458c6cb11d98ef46a5d2cbe197c089878ff6b71207b54"
+        }
+      ],
+      "artifact": ".work/tmp/aws-mq-network-ui-utz0A8/rabbitmq-evidence/independent-artifact.json",
+      "changedApplicationProvider": ".work/tmp/aws-mq-network-ui-utz0A8/rabbitmq-evidence/provider-validation/report.json"
+    },
+    {
+      "id": "activemq-ha",
+      "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\activemq-ha-network-project.zip",
+      "projectSha256": "9c9867865531adf50061115356add622193be0cdbafe65038aaee4eaebb6561e",
+      "currentSourceAllFilesExact": true,
+      "fileCount": 129,
+      "actualTargets": [
+        {
+          "item": "w:synthetic-default-messaging-service-broker",
+          "component": "c:synthetic-default-messaging-service:broker",
+          "env": "dev",
+          "kind": "mq-broker",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+          "actualSpecification": {
+            "engine": "ActiveMQ",
+            "engineVersion": "5.19",
+            "brokerClass": "mq.m5.large",
+            "deploymentMode": "ACTIVE_STANDBY_MULTI_AZ",
+            "publiclyAccessible": false,
+            "ownerQueueDeclaration": "",
+            "queuesCreated": false,
+            "applicationUsersCreated": false,
+            "dedicatedClientIngressGenerated": true,
+            "clientTlsPort": "5671",
+            "administrationTlsPort": "8162",
+            "ownerEgressRulesRequired": true,
+            "clientConnectivityVerified": false,
+            "readinessVerified": false
+          },
+          "securityGroup": "aws_security_group.synthetic_default_messaging_service_broker_atk_mq_access",
+          "clientPort": 5671,
+          "adminPort": 8162,
+          "brokerSha256": "ac4c50dfe45344afa5fae1951de32aaa2bf5786b6f60bcdc5acb6df916a6862c"
+        },
+        {
+          "item": "w:synthetic-default-messaging-service-broker",
+          "component": "c:synthetic-default-messaging-service:broker",
+          "env": "prod",
+          "kind": "mq-broker",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+          "actualSpecification": {
+            "engine": "ActiveMQ",
+            "engineVersion": "5.19",
+            "brokerClass": "mq.m5.large",
+            "deploymentMode": "ACTIVE_STANDBY_MULTI_AZ",
+            "publiclyAccessible": false,
+            "ownerQueueDeclaration": "",
+            "queuesCreated": false,
+            "applicationUsersCreated": false,
+            "dedicatedClientIngressGenerated": true,
+            "clientTlsPort": "5671",
+            "administrationTlsPort": "8162",
+            "ownerEgressRulesRequired": true,
+            "clientConnectivityVerified": false,
+            "readinessVerified": false
+          },
+          "securityGroup": "aws_security_group.synthetic_default_messaging_service_broker_atk_mq_access",
+          "clientPort": 5671,
+          "adminPort": 8162,
+          "brokerSha256": "1ef42e931fd7d0352361624bba3b4a80112a3bb9996ccc5a6d4b859b953036d4"
+        }
+      ],
+      "artifact": ".work/tmp/aws-mq-network-ui-utz0A8/activemq-ha-evidence/independent-artifact.json",
+      "changedApplicationProvider": ".work/tmp/aws-mq-network-ui-utz0A8/activemq-ha-evidence/provider-validation/report.json"
+    }
+  ],
+  "ownerInputs": {
+    "clientCidrs": "Required no-default nonempty set(string), whole RFC1918 IPv4 CIDRs only; AMQPS TCP5671.",
+    "adminCidrs": "Required no-default nonempty set(string), whole RFC1918 IPv4 CIDRs only; RabbitHTTPS443 or ActiveHTTPS8162.",
+    "egress": "Required no-default list(object({cidr=string,port=number})); exact unique owner IPv4 destination/TCPsingleport1–65535 rules; /0/invalid ports rejected. Explicit[] declares no broker-initiated paths, not operational readiness."
+  },
+  "verification": {
+    "actualChangedApplicationRootsValidated": 4,
+    "provider": "hashicorp/aws6.74.0",
+    "allZeroDiagnostics": true,
+    "foundationBackendReuse": ".work/tmp/aws-mq-network-ui-utz0A8/foundation-backend-reuse.json",
+    "acceptedEksEventPreservation": ".work/tmp/mq-access-parent-preservation/report.json",
+    "actualEmittedConstraintEvaluation": ".work/tmp/mq-access-constraints-q5z7sO/report.json",
+    "constraintCases": 27,
+    "focusedTests": "src/multicloud/plan/aws-default-messaging.test.ts",
+    "tests": 9,
+    "plainContextIsolationAndCopiedFlagTest": true,
+    "typecheck": ".work/tmp/aws-kafka-mq-access-typecheck-delta-dec16.json",
+    "newDiagnostics": 0,
+    "existingDiagnostics": 77,
+    "globalPass": false
+  },
+  "limits": [
+    "Owner CIDRs/rules are declarations, not independent authorization, routing or actual client connectivity. No owner values were fabricated in UI proof.",
+    "RFC1918 IPv4 ingress is the initial finite profile; IPv6/routed public-source ingress and security-group source selection remain separate unsupported contracts, not universally invalid architectures.",
+    "Egress is feature-dependent. No guessed AWS ranges, HTTPS fallback, allow-all or arbitrary LDAP/Shovel/Federation/network-of-brokers features are inferred; owner must explicitly review every initiated path.",
+    "No queue/user/secret distribution, protocol client, TLS trust, message delivery, recovery, API operation or live broker acceptance was executed or established. Other encrypted ActiveMQ protocols remain closed in this finite profile.",
+    "No shared app/EKS/Event networking change, whole-service/platform completion, state import/removal or live resources."
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/using-amazon-mq-securely.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/general.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/private-networking.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/amazon-mq-creating-configuring-network-of-brokers.html"
+  ],
+  "registryWrites": false,
+  "liveOperations": false
+}

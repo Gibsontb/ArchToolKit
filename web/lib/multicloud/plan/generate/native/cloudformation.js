@@ -1,3 +1,5 @@
+import{commercialDefaultBatchParts,defaultBatchCreationFindings}from'../../aws-default-batch.js';
+import{commercialNewEventInfrastructure,newEventInfrastructureFindings}from'../../aws-new-event-infrastructure.js';
 /**
  * AWS CloudFormation from a decided, designed plan: the same design model the
  * Terraform stacks are built from (./../terraform.ts), written as a template
@@ -1614,6 +1616,9 @@ function readme(built       )         {
  */
 export function cloudFormationFiles(plan      , decision              , design              , options                = {})              {
   assertWizardHandoffExportAllowed(plan,design);
+  const batchErrors=defaultBatchCreationFindings(plan);if(batchErrors.length)return{files:{},findings:batchErrors};if(commercialDefaultBatchParts(plan))return{files:{},findings:[error('plan.native.batch-profile-unqualified','Use full Reports Terraform for the qualified Batch/Standard workflow infrastructure profile. Native CloudFormation for this composition is not qualified; no synthetic EC2 replacement is emitted.')]};
+  const eventErrors=newEventInfrastructureFindings(plan);if(eventErrors.length)return{files:{},findings:eventErrors};
+  if(commercialNewEventInfrastructure(plan))return{files:{},findings:[error('plan.native.event-profile-unqualified','Native CloudFormation for this new event infrastructure profile is not qualified. Use the full Reports Terraform environment roots; no synthetic EC2 replacement is generated.')]};
   const aws = design.platforms.find((p) => p.platform === 'aws');
   if (aws && builtIn(aws.networks, aws.region).length === 0) return { files: {}, findings: [noNetworkFinding('aws')] };
   if(aws&&plan.requirements.keys==='hsm')return{files:{},findings:[error('plan.native.cfn-hsm-unqualified','AWS CloudFormation files are withheld: this design requires an HSM-backed custom key store, which AWS::KMS::Key cannot create. Use the Terraform custom-key-store path with the separately prepared existing store ID; do not substitute a standard KMS key. This does not initialize the store or establish authorization.',{path:'requirements.keys'})]};

@@ -1,0 +1,2 @@
+import{metadataAuthorizationFixture}from'./metadata-authorization.ts';
+export function marketplaceEntitlementFixture(){return{aws_region:'us-east-1',account:'123456789012',customerAccount:'210987654321',productCode:'SYNTHETIC-product-code',sellerRegistered:'true',sellerRegistrationReference:'SYNTHETIC existing seller registration',productOwnershipReference:'SYNTHETIC product and customer query decision',fipsRequired:'false',authorization_record:JSON.stringify(metadataAuthorizationFixture('marketplace-entitlement'))};}

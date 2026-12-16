@@ -1,0 +1,287 @@
+{
+  "kind": "archtoolkit.aws-new-database-and-efs",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_TWO_OWNED_NEW_SERVICES_SHARED_FOUNDATION",
+  "scope": "Exactly one independently owned new Database(SQL2022SE/LI,PG16 orMySQL8.4) plus one privateRegionalEFSservice; no arbitrary mixed-app permission.",
+  "provenance": {
+    "actualUI": "docs/aws-add-service-sql-efs-ui-dec16.json",
+    "originalTrueHomepageSQL": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/report.json",
+    "originalCurrentSQL": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/report.json",
+    "continuation": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/report.json",
+    "route": "Existing New Application/Add Service card→FileShare→AWS→ComponentEditEFS→Save/publicfile/reload→Reports",
+    "noNewWizardReplay": true,
+    "noInternalStateWrites": true,
+    "originalSQLAppAndDatabasePreserved": true
+  },
+  "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-sql-efs-ui-C60MC3\\sql-efs-two-app-project.zip",
+  "projectSha256": "98e8d4c52d0d325cf4464f26aaee54a77ee98a19be251ac124182dd25ead0769",
+  "artifact": {
+    "proof": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/independent-artifact.json",
+    "currentSourceAllFilesExactAtBuild1271": true,
+    "fileCount": 136,
+    "actualTargets": [
+      {
+        "id": "d:synthetic-new-sql-server-service-data",
+        "env": "dev",
+        "terraformDir": "apps/aws/dev",
+        "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data_dev",
+        "requestedHa": "sql-ag",
+        "multiAz": false,
+        "managedAvailability": "SINGLE_AZ",
+        "availabilityVerified": false,
+        "nativeGroupReplicationConfigured": false,
+        "readReplicaConfigured": false,
+        "actualSpecification": {
+          "engine": "sqlserver-se",
+          "version": "16.00.4185.3.v1",
+          "instanceClass": "db.r7i.xlarge",
+          "licenseModel": "license-included",
+          "storageType": "gp3",
+          "allocatedStorageGiB": 24,
+          "storageAutoscalingEnabled": true,
+          "nativeAvailabilityGroupConfigured": false
+        }
+      },
+      {
+        "item": "w:synthetic-shared-files-file",
+        "component": "c:synthetic-shared-files:file",
+        "env": "dev",
+        "kind": "efs-filesystem",
+        "terraformDir": "apps/aws/dev",
+        "terraformResource": "aws_efs_file_system.efs",
+        "supportingTerraformResources": [
+          "aws_efs_access_point.efs",
+          "aws_efs_mount_target.efs",
+          "aws_efs_file_system_policy.efs"
+        ],
+        "actualSpecification": {
+          "service": "Regional Amazon EFS",
+          "protocol": "NFS4.1 over TLS/IAM",
+          "performanceMode": "generalPurpose",
+          "throughputMode": "elastic",
+          "reservedCapacityGiB": false,
+          "ownerCapacityRequestGiB": "",
+          "ownerIamAndPosixInputsRequired": true,
+          "enforcedNonrootIdentity": true,
+          "backupOwner": "Foundation per-tier one-rule plan and Conditions AND selection",
+          "backupPlanResource": "aws_backup_plan.silver",
+          "backupFilter": "Resources[*] AND Conditions.StringEquals aws:ResourceTag/atk_backup",
+          "backupBindingBasis": "existing BACKUP_TIER_BY_CRITICALITY managed-service policy",
+          "backupSelectionTag": "silver",
+          "automaticBackupPlanCreated": false,
+          "clientMountPerformed": false,
+          "clientAccessVerified": false,
+          "roleExclusivityVerified": false,
+          "requestedRpo": "4h",
+          "requestedRto": "4h",
+          "recoveryObjectivesVerified": false
+        }
+      },
+      {
+        "id": "d:synthetic-new-sql-server-service-data",
+        "env": "prod",
+        "terraformDir": "apps/aws/prod",
+        "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data",
+        "requestedHa": "sql-ag",
+        "multiAz": true,
+        "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+        "availabilityVerified": false,
+        "nativeGroupReplicationConfigured": false,
+        "readReplicaConfigured": false,
+        "actualSpecification": {
+          "engine": "sqlserver-se",
+          "version": "16.00.4185.3.v1",
+          "instanceClass": "db.r7i.xlarge",
+          "licenseModel": "license-included",
+          "storageType": "gp3",
+          "allocatedStorageGiB": 24,
+          "storageAutoscalingEnabled": true,
+          "nativeAvailabilityGroupConfigured": false
+        }
+      },
+      {
+        "item": "w:synthetic-shared-files-file",
+        "component": "c:synthetic-shared-files:file",
+        "env": "prod",
+        "kind": "efs-filesystem",
+        "terraformDir": "apps/aws/prod",
+        "terraformResource": "aws_efs_file_system.efs",
+        "supportingTerraformResources": [
+          "aws_efs_access_point.efs",
+          "aws_efs_mount_target.efs",
+          "aws_efs_file_system_policy.efs"
+        ],
+        "actualSpecification": {
+          "service": "Regional Amazon EFS",
+          "protocol": "NFS4.1 over TLS/IAM",
+          "performanceMode": "generalPurpose",
+          "throughputMode": "elastic",
+          "reservedCapacityGiB": false,
+          "ownerCapacityRequestGiB": "",
+          "ownerIamAndPosixInputsRequired": true,
+          "enforcedNonrootIdentity": true,
+          "backupOwner": "Foundation per-tier one-rule plan and Conditions AND selection",
+          "backupPlanResource": "aws_backup_plan.silver",
+          "backupFilter": "Resources[*] AND Conditions.StringEquals aws:ResourceTag/atk_backup",
+          "backupBindingBasis": "existing BACKUP_TIER_BY_CRITICALITY managed-service policy",
+          "backupSelectionTag": "silver",
+          "automaticBackupPlanCreated": false,
+          "clientMountPerformed": false,
+          "clientAccessVerified": false,
+          "roleExclusivityVerified": false,
+          "requestedRpo": "4h",
+          "requestedRto": "4h",
+          "recoveryObjectivesVerified": false
+        }
+      }
+    ],
+    "uiContract": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/ui-archive-contract.json"
+  },
+  "provider": {
+    "proof": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/evidence/provider-validation/report.json",
+    "provider": "hashicorp/aws6.74.0",
+    "validatedRoots": [
+      {
+        "root": "apps/aws/dev/",
+        "valid": true,
+        "diagnostics": 0
+      },
+      {
+        "root": "apps/aws/prod/",
+        "valid": true,
+        "diagnostics": 0
+      }
+    ],
+    "noPlanApplyOrLiveOperations": true
+  },
+  "exactReuse": {
+    "proof": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/evidence/root-selection.json",
+    "priorActual": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/restored-current-sqlserver-project.zip",
+    "sharedFoundationAndBackend": [
+      {
+        "root": "terraform/aws/",
+        "wholeTerraformExact": true
+      },
+      {
+        "root": "backend-bootstrap/aws/",
+        "wholeTerraformExact": true
+      }
+    ],
+    "sqlResourceAndSupportBlocks": [
+      {
+        "env": "dev",
+        "actualSQLResourceAndSupportBlocksExact": true,
+        "count": 4,
+        "noDoubleScalingAgainstOriginalActualSQL": true
+      },
+      {
+        "env": "prod",
+        "actualSQLResourceAndSupportBlocksExact": true,
+        "count": 4,
+        "noDoubleScalingAgainstOriginalActualSQL": true
+      }
+    ],
+    "qualification": "Only two changed combined application roots validated. Shared Foundation/backend entirely byte-identical; SQL DBinstance/parameter/option/subnet blocks perenv exact original, no double scaling."
+  },
+  "contract": {
+    "ownership": "Strict2apps/2appPlans/1DB/1EFSsynthetictrackingrow; exactcomponents andnames, no source/thirdapp/unknownitems",
+    "environment": "Matching saved environment sets and nonproduction percentages; originalstack passed separately toexistingadapters; merge onlyownedtransformeditems, neverrescalecopies",
+    "targets": "ActualRDS+EFS perenvironment,2manifesttrackingitems; nofakeEC2",
+    "foundation": "Generatedonce; EFSemittedbackuptagboundtoactualsingle-tierplan/selection",
+    "monitoring": "Generic app_monitoring templates omitted for thepair; noRDS/EFSservicehealthmonitoringreadinessclaim. Earlier genericVMalarm foreach was empty, not deployedfakeVMalarms.",
+    "cmdb": "Managedservice review-only, no inferredVMCI/updater orsource retirement",
+    "prerequisites": "ExistingEFS IAM/POSIX/client CIDRs and databaseTLS/applicationidentities/recovery remain independentownerprerequisites",
+    "binding": "No EFS mount on RDS, data movement or inferredapplicationdependency"
+  },
+  "verification": {
+    "tests": "src/multicloud/plan/aws-new-rds-efs.test.ts",
+    "sourceOnlyEngineCases": [
+      "PG16+EFS",
+      "MySQL8.4+EFS",
+      "SQL2022SE/LI+EFS"
+    ],
+    "actualGUIEngine": "SQL2022SE/LI+EFS only",
+    "negativeCases": [
+      "thirdapp",
+      "environmentmismatch",
+      "foreignsourceownership"
+    ],
+    "priorEngineAppResourcePreservation": ".work/tmp/mariadb-preservation/report.json",
+    "wholeDiagnostic": ".work/tmp/aws-rds-efs-pair-typecheck-delta-dec16.json",
+    "diagnosticQualification": "77→77 existingbaseline, no newdiagnostics; not globalclean."
+  },
+  "limits": [
+    "No liveAWS/service/client/SQL calls, deployments, restore/failover orapplicationacceptance.",
+    "No arbitrary multiapp/multiregion/DR orotherengine permission.",
+    "No inferredEFS/DBapplicationdata relationship."
+  ],
+  "extension": {
+    "status": "LOCALLY_VERIFIED_NORMAL_ADD_SERVICE_MARIADB_AND_ORACLE",
+    "build": 1277,
+    "engines": [
+      "mariadb11.4/GPL",
+      "oracle19c non-CDB SE2/license-included"
+    ],
+    "contract": "Same exact two-app adapter and independent per-engine environments/targets. Maria preserves managed standby policy; Oracle remains Single-AZ with no-default exact RU/SID/client SG inputs. EFS IAM/POSIX/client prerequisites remain separate; no mount/data binding.",
+    "productionChangedFiles": [
+      "src/multicloud/plan/aws-new-rds-efs.ts",
+      "src/ui/multicloud/project.ts"
+    ],
+    "focusedTests": {
+      "command": "node --test src/multicloud/plan/aws-new-rds-efs.test.ts",
+      "passed": 5
+    },
+    "scopedTypecheck": ".work/tmp/rds-efs-extension-typecheck.log",
+    "existingSqlPreservation": ".work/tmp/rds-efs-extension-sql-reuse-dec16.json",
+    "preservation": "All26Terraform files/code unchanged;133/136priorfiles exact,3report-only monitoring info changes from the separate accepted cleanup.",
+    "actualMaria": ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/report.json",
+    "actualOraclePending": false,
+    "providerPending": false,
+    "noNewFramework": true,
+    "noThirdAppOrBroaderEngineScope": true,
+    "actualUiDoc": "docs/aws-add-service-mariadb-oracle-efs-ui-dec16.json",
+    "actualOracle": ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/report.json",
+    "sourceReceipts": [
+      ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/independent-artifact.json",
+      ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/independent-artifact.json"
+    ],
+    "actualChangedAppProviders": [
+      ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/provider-validation/report.json",
+      ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/provider-validation/report.json"
+    ],
+    "providerResult": "Four actual changed app roots cached AWS6.74 valid/zero diagnostics, no plan/apply/API.",
+    "commonExactReuse": [
+      ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/foundation-backend-exact-reuse.json",
+      ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/foundation-backend-exact-reuse.json"
+    ],
+    "commonReuseScope": "All10Foundation/backendTerraform files in each capture byte-exact the respective previously validated actual standalone package. No common-root provider replay.",
+    "retainedSource": ".work/tmp/aws-core-project-integration-z2Wt8W/report.json",
+    "retainedSourceCases": 12,
+    "diagnosticDelta": ".work/tmp/aws-rds-efs-extension-typecheck-delta-dec16.json",
+    "diagnosticResult": "NO_NEW_DIAGNOSTICS77→77; old global failures remain.",
+    "ownerInputs": "Maria requires six EFS owner inputs per environment. Oracle requires those six plus exact OracleRU/SID/clientSG; all without defaults. Original authored database/app/appPlan deep exact. No automatic EFS-to-RDS binding.",
+    "executionPerformed": false,
+    "artifacts": [
+      {
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-mariadb-efs-ui-L4B2gC\\mariadb-efs-two-app-project.zip",
+        "projectSha256": "497f0de0013f572300fd0a49f56bc7b1b1862c265225799fe1ab45716669474f"
+      },
+      {
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-oracle-efs-ui-36mlZ9\\oracle-efs-two-app-project.zip",
+        "projectSha256": "e6a9c1406f233285f27471a543bcc68a5286abfa640c45d6d4c49f7529f11075"
+      }
+    ]
+  },
+  "oracleTopGuideCorrection": {
+    "status": "ACTUAL_PUBLIC_REPORT_REFRESH_TERRAFORM_EXACT",
+    "evidence": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/report.json",
+    "jsonMetadata": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/json-delta.json",
+    "behavior": "Top execution and Ansible README now reuse the qualified Oracle19c SE2/TCPS/required regional release-update and SID instructions. Previous PostgreSQL fallback prose was incorrect.",
+    "standaloneTerraformFilesExact": 22,
+    "pairTerraformFilesExact": 26,
+    "otherJsonChanges": "savedAt only",
+    "providerReplayed": false,
+    "liveExecution": false
+  }
+}

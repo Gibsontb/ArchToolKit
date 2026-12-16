@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_PROPOSAL",
+  "evidence": ".work/tmp/new-architecture-default-audit-GDKVLK/report.json",
+  "qualification": "Public constructors and current generator only; not normal GUI or provider qualification.",
+  "existingLegacyArchitectureValues": [
+    "web-api",
+    "microservices",
+    "batch",
+    "event-driven",
+    "legacy-vm",
+    "data-analytics"
+  ],
+  "existingNewPatterns": [
+    "web-app",
+    "api",
+    "microservices",
+    "batch-pipeline",
+    "database",
+    "file-share",
+    "vdi",
+    "messaging",
+    "static-site",
+    "event-driven",
+    "blank"
+  ],
+  "nextCandidate": {
+    "pattern": "event-driven",
+    "defaultComponents": [
+      "serverless",
+      "managed-messaging",
+      "object-storage"
+    ],
+    "actualBuilders": [
+      "aws_app_serverless",
+      "aws_app_managed_messaging"
+    ],
+    "missingBuilder": "aws_app_object_storage",
+    "actualProblems": [
+      "Sample S3 bucket/key used as Lambda package without an owner artifact declaration",
+      "Load dev/prod ignored by generic Reports: only prod root emitted",
+      "Literal prod network fallback instead of qualified actual Foundation env binding",
+      "Object-storage component omitted with informational pattern-not-generated",
+      "No Lambda MQ event-source mapping, queue or secret association",
+      "Generic pending/source/guest/image generation still present for new synthetic logical services"
+    ],
+    "doNotReinterpret": [
+      "RabbitMQ is not EventBridge/SQS",
+      "Serverless function artifact is owner supplied; no dummy HelloWorld/package creation",
+      "Application object store is distinct from existing external Lambda artifact bucket"
+    ]
+  },
+  "reuse": {
+    "foundationAndEnvironment": "Existing finite EKS/MQ context and network helpers; exact env suffix and no source/guest predicates only after qualified profile",
+    "mq": "Actual existing RabbitMQ builder and protected derived admin variable, no broker/queue/application acceptance implied",
+    "lambda": "Existing AWS serverless builder; profile-only required owner artifact and no sample fallback, same-region existing S3 package, runtime/handler/arm64 compatibility owner prerequisites",
+    "storage": "Current raw provider S3 primitives, not aws_s3_secure_bucket legacy inline-versioning~>5.0/provider builder"
+  },
+  "boundedProposal": [
+    "First capture one genuine default Event-driven UI input unchanged",
+    "Define isolated source-free commercial Lambda/RabbitMQ/object-storage creation profile preserving defaultchoices; reject unresolved ownership/DR/Gov/contradictory networks",
+    "Require existing owner-provided artifact location/version or explicit variables with no sample/default payload; preserve image choice visibly outside initialS3 profile",
+    "Generate actual service resource targetmaps and separate appstorage bucket; retain required MQ queue/secret/eventbinding prerequisites as explicit unfinished integration, never call infrastructure export a working event pipeline",
+    "Only then coordinate common integration and one changed actual2env archive/provider batch"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/lambda/latest/api/API_FunctionCode.html",
+    "https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html"
+  ],
+  "otherConcreteDefaults": {
+    "api": "serverless+api-gateway+managed-db; gateway builder absent, mixedRDS profile held",
+    "batch": "batch+object-storage+workflow+managed-db; first three pattern builders absent, mixedRDS held",
+    "web": "Owned by coverage current integration; untouched",
+    "microservices": "Root accepted finite EKS/RDS/RabbitMQ authoring; untouched"
+  },
+  "productionEdited": false,
+  "registryEdited": false,
+  "providerJobs": 0,
+  "liveAwsCalls": 0
+}

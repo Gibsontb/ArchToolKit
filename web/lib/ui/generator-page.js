@@ -1,3 +1,4 @@
+import{restoreRdsDataSecretArn}from'../cloud/aws-rds-data-settings.js';
 /**
  * The generator page, shared by Terraform and Ansible.
  *
@@ -38,6 +39,9 @@ import { blueprintField, fillOptions, labelledField, remember, renderBlueprintFo
                                                    
 import { fileBar, refreshFileBar,                  } from './file-bar.js';
 import { envelope, openEnvelope, SETTINGS_KINDS, stripSecrets } from '../kit/settings-file.js';
+import { restoreAwsModuleCredentialReferences } from '../ansible/aws-module-credentials.js';
+import { restoreCognitoPolicySettings } from '../cloud/aws-cognito-raw-expert.js';
+import { restoreApiKeyPolicySettings } from '../cloud/aws-api-key-policy-settings.js';
 import { isRecord,           } from '../editor/doc.js';
                                                                                    
 
@@ -231,6 +235,12 @@ function buildsPanel(builds                                    )              {
 const MARK = { yes: 'Created', no: 'Not created', depends: 'Depends' }         ;
 const order = (s                          )         => (s === 'yes' ? 0 : s === 'depends' ? 1 : 2);
 
+function portableValues(blueprint                    ,values                )     {
+ const sanitized=blueprint?.sanitizeSettings?.(values)??values;
+ const scrubbed=stripSecrets(sanitized                   )                             ;
+ return restoreRdsDataSecretArn(blueprint?.id,sanitized,restoreApiKeyPolicySettings(blueprint?.id,sanitized,restoreCognitoPolicySettings(blueprint?.id,sanitized,restoreAwsModuleCredentialReferences(blueprint?.id,sanitized,scrubbed))))                  ;
+}
+
 export function mountGeneratorPage(root             , options                  )       {
   const shared = options.sharedPlatform !== false;
   const ownKey = `${options.settingsKind}.platform`;
@@ -293,11 +303,11 @@ export function mountGeneratorPage(root             , options                  )
         envelope(options.settingsKind, {
           target,
           blueprint: blueprint?.id ?? null,
-          values: stripSecrets((blueprint?.sanitizeSettings?.(validateBlueprintSettingsContext(blueprint,values))??validateBlueprintSettingsContext(blueprint,values))                   ),
+          values: portableValues(blueprint,validateBlueprintSettingsContext(blueprint,values)),
           ...(options.stack
             ? {
                 stackName: stackName.value.trim(),
-                stack: stripSecrets(stackItems.map((i) => ({ id: i.id, blueprintId: i.blueprintId, label: i.label, values: blueprintById(i.blueprintId)?.sanitizeSettings?.(i.values)??i.values }))                   ),
+                stack: stackItems.map((i) => ({ id: i.id, blueprintId: i.blueprintId, label: i.label, values: portableValues(blueprintById(i.blueprintId),i.values) })),
               }
             : {}),
         })                   ,
@@ -453,7 +463,7 @@ export function mountGeneratorPage(root             , options                  )
 
   function addToBuild()       {
     if (!blueprint || !options.stack) return;
-    const label = String(values.__name ?? '').trim() || blueprint.label;
+    const label = String(values.__name ?? '').trim() || stackItems.find(item => item.id === editing)?.label || blueprint.label;
     const entry            = { id: editing ?? `i${Date.now().toString(36)}`, blueprintId: blueprint.id, label, values: { ...values } };
     const at = stackItems.findIndex((i) => i.id === entry.id);
     if (at >= 0) stackItems[at] = entry;

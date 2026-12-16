@@ -1002,7 +1002,7 @@ export type MovePath = 'hcx-bulk' | 'hcx-rav' | 'hcx-vmotion' | 'hcx-cold' | 'hc
   | 'rebuild' | 'with-db' | 'retire' | 'specialist' | 'deploy'
   | 'sap-hsr' | 'sap-backup-restore' | 'saas-exchange' | 'saas-sharepoint' | 'k8s-velero' | 'appliance-rebuild';
 /** A database's move path. */
-export type DbMovePath = 'with-vm' | 'oracle-zdm-physical' | 'oracle-zdm-logical' | 'oracle-dataguard' | 'oracle-rman' | 'oracle-datapump'
+export type DbMovePath = 'deploy' | 'with-vm' | 'oracle-zdm-physical' | 'oracle-zdm-logical' | 'oracle-dataguard' | 'oracle-rman' | 'oracle-datapump'
   | 'oci-dms' | 'aws-dms' | 'azure-dms' | 'azure-pg-migration' | 'gcp-dms'
   | 'sql-ag-seeding' | 'sql-log-shipping' | 'sql-backup-url' | 'sql-mi-link' | 'sql-mi-lrs' | 'sql-rds-native'
   | 'pg-logical' | 'pg-dump' | 'mysql-replication' | 'mysql-dump'

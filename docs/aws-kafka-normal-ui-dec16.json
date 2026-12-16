@@ -1,0 +1,140 @@
+{
+  "status": "GENUINE_HOME_MESSAGING_EXPLICIT_KAFKA_UI_AND_FINAL_REPORTS_PASS",
+  "build": {
+    "modules": 1245,
+    "assets": 16
+  },
+  "proof": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/report.json",
+  "actual": {
+    "status": "GENUINE_KAFKA_FINAL_PUBLIC_REPORTS_PASS",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-final-report-ui-pUU1MP\\managed-kafka-project.zip",
+    "projectSha256": "8c80b9ea6b1339bba509138c1ae76fe19a354102dd5266c1535ed9658494b664",
+    "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-foundation-prefix-7RcyG0\\actual-public-kafka-corrected-plan.json",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-final-report-ui-pUU1MP\\final-public-kafka-plan.json",
+    "scope": {
+      "kind": "archtoolkit.aws-new-private-kafka",
+      "v": 1,
+      "planId": "42bfeaf9-2efb-4237-8cb6-46e067f7d325",
+      "sourceMigration": false,
+      "guestAutomation": false,
+      "topicsCreated": false,
+      "clientsConfigured": false,
+      "messageDeliveryVerified": false,
+      "applicationDeploymentVerified": false,
+      "executionPerformed": false,
+      "targets": [
+        {
+          "item": "w:synthetic-managed-kafka-messaging-service-broker",
+          "component": "c:synthetic-managed-kafka-messaging-service:broker",
+          "env": "dev",
+          "kind": "msk-cluster",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_msk_cluster.app",
+          "actualSpecification": {
+            "version": "3.9.x",
+            "brokerClass": "kafka.m7g.large",
+            "brokers": 3,
+            "availabilityZones": 3,
+            "iamAuthentication": true,
+            "scramAuthentication": false,
+            "topicsCreated": false,
+            "clientsConfigured": false,
+            "readinessVerified": false
+          }
+        },
+        {
+          "item": "w:synthetic-managed-kafka-messaging-service-broker",
+          "component": "c:synthetic-managed-kafka-messaging-service:broker",
+          "env": "prod",
+          "kind": "msk-cluster",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_msk_cluster.app",
+          "actualSpecification": {
+            "version": "3.9.x",
+            "brokerClass": "kafka.m7g.large",
+            "brokers": 3,
+            "availabilityZones": 3,
+            "iamAuthentication": true,
+            "scramAuthentication": false,
+            "topicsCreated": false,
+            "clientsConfigured": false,
+            "readinessVerified": false
+          }
+        }
+      ],
+      "environmentPolicy": "One private IAM-only Standard MSK cluster with exactly three brokers/actual app AZs per selected environment. Topics/clients and live readiness are not configured or verified."
+    },
+    "roots": [
+      {
+        "env": "dev",
+        "files": [
+          "migration-plan/apps/aws/dev/01-synthetic-managed-kafka-messaging-service-context.tf",
+          "migration-plan/apps/aws/dev/02-synthetic-managed-kafka-messaging-service-broker.tf",
+          "migration-plan/apps/aws/dev/03-synthetic-managed-kafka-messaging-service-monitoring.tf",
+          "migration-plan/apps/aws/dev/outputs.tf",
+          "migration-plan/apps/aws/dev/providers.tf",
+          "migration-plan/apps/aws/dev/variables.tf",
+          "migration-plan/apps/aws/dev/versions.tf"
+        ]
+      },
+      {
+        "env": "prod",
+        "files": [
+          "migration-plan/apps/aws/prod/01-synthetic-managed-kafka-messaging-service-context.tf",
+          "migration-plan/apps/aws/prod/02-synthetic-managed-kafka-messaging-service-broker.tf",
+          "migration-plan/apps/aws/prod/03-synthetic-managed-kafka-messaging-service-monitoring.tf",
+          "migration-plan/apps/aws/prod/outputs.tf",
+          "migration-plan/apps/aws/prod/providers.tf",
+          "migration-plan/apps/aws/prod/variables.tf",
+          "migration-plan/apps/aws/prod/versions.tf"
+        ]
+      }
+    ],
+    "initialGenuineHomepage": ".work/tmp/aws-new-kafka-ui-WG919F",
+    "publicFoundationRepair": ".work/tmp/aws-kafka-foundation-prefix-7RcyG0/report.json",
+    "actualPublicSaveReload": true,
+    "noWizardReplayed": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "pageErrors": [],
+    "providerValidation": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-final-report-ui-pUU1MP\\provider-validation\\report.json",
+    "infrastructureProviderValidation": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-final-report-ui-pUU1MP\\provider-infrastructure-validation\\report.json"
+  },
+  "initialHomeInput": ".work/tmp/aws-new-kafka-ui-WG919F",
+  "initialDefaultMqPlan": ".work/tmp/aws-new-kafka-ui-WG919F/initial-default-mq-plan.json",
+  "twoAzHeldArchive": ".work/tmp/aws-new-kafka-ui-WG919F/two-az-review.zip",
+  "publicFoundationRepair": ".work/tmp/aws-kafka-foundation-prefix-7RcyG0/report.json",
+  "prefixCompletionInvestigation": {
+    "initialFailureInput": ".work/tmp/aws-new-kafka-ui-WG919F/actual-public-kafka-plan.json",
+    "freshNormalFocusAndExplicitSave": ".work/tmp/aws-network-prefix-action-compare-ueFpug/report.json",
+    "qualifiedConclusion": "Fresh isolated normal focused controls and explicit Save retained prefix24. Initial driver waited for zone only before navigation, not full prefix/base commitment; no reproducible normal saved-selection loss established. Intermediate second-mode same-ID import comparison is unqualified and does not prove a product defect.",
+    "noProductionFixMade": true
+  },
+  "checks": [
+    "No initial Plan imported: fresh homepage/new Messaging template; default MQ was retained until explicit managed-kafka tier selection.",
+    "Two-AZ selection withheld MSK code, then third actual app AZ was added through public Foundation controls in each environment.",
+    "Explicit3.9.x/kafka.m7g.large/1000GiB declarations saved/reloaded; final Reports continuation used only the genuine repaired public Plan.",
+    "Actual two MSK cluster targets, stable canonical subnet lookup keys, dedicated broker SG and required no-default owner client CIDR; no topics, clients, payloads or credentials supplied."
+  ],
+  "limitations": [
+    "Final positive Reports is a bounded continuation after public Foundation repair and source hardening, not a second homepage wizard.",
+    "No Terraform apply, cluster/client/topic creation, runtime PowerShell, message processing, availability or live AWS calls."
+  ],
+  "independentSourceAndProvider": {
+    "status": "PASS",
+    "qualifiedSource": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/current-source-exact.json",
+    "independent": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/independent-artifact.json",
+    "apps": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/provider-validation/report.json",
+    "foundationBackend": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/provider-infrastructure-validation/report.json",
+    "serviceEvidence": "docs/aws-standalone-kafka-dec16.json",
+    "scope": "These validate pUU1MP Terraform. Current2sCMRlreport-only artifact reuses every Terraform byte exactly; current report-copy metadata is not falsely attributed to the earlier independent file-set proof."
+  },
+  "currentStandaloneReport": {
+    "proof": ".work/tmp/aws-kafka-final-report-ui-2sCMRl/report.json",
+    "terraformExactReuse": ".work/tmp/aws-kafka-final-report-ui-2sCMRl/report-only-tf-reuse.json",
+    "qualifiedTerraformPrior": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/managed-kafka-project.zip",
+    "allTfPathsAndBytesExact": true,
+    "noProviderReplay": true,
+    "falseGovAmiCopyRemoved": true
+  }
+}

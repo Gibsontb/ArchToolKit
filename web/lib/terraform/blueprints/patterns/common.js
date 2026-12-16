@@ -27,6 +27,7 @@
  * and the objects they sit in by name.
  */
 
+import{managedEnvironmentOf,                       }from'./managed-environment-context.js';
 import { info,              } from '../../../core/findings.js';
                                                                                                
 import { str as valueOf } from '../../../kit/blueprint.js';
@@ -86,6 +87,7 @@ export function appInputs()                   {
                                       
                          
                               
+                                                     
  
 
 export function appOf(values                 )          {
@@ -99,6 +101,7 @@ export function appOf(values                 )          {
     criticality: (CRITICALITIES                     ).includes(crit) ? (crit                 ) : 'tier2',
     owner: valueOf(values, 'owner'),
     costCentre: valueOf(values, 'cost_centre'),
+    ...(managedEnvironmentOf(values)?{deploymentEnvironment:managedEnvironmentOf(values)}:{}),
   };
 }
 
@@ -111,6 +114,7 @@ export function appTagMap(app         , platform                 , extra        
   const raw                         = {
     atk_app: app.name,
     atk_component: app.component,
+    ...(app.deploymentEnvironment?{atk_env:app.deploymentEnvironment}:{}),
     atk_criticality: app.criticality,
     atk_owner: app.owner,
     atk_cost_centre: app.costCentre,
@@ -129,7 +133,7 @@ export const tagsExpr = (app         , platform                 , extra         
   hcl(appTagMap(app, platform, extra), depth);
 
 /** `${local.landing_zone.prefix}-<app>` (or var.), for resource names. */
-export const namePrefix = (values                 , app         )         => `\${${lzRef(values)}.prefix}-${app.slug}`;
+export const namePrefix = (values                 , app         )         => `\${${lzRef(values)}.prefix}-${app.slug}${app.deploymentEnvironment?'-'+app.deploymentEnvironment:''}`;
 
 /** The terraform block and, standalone, the landing-zone variable and provider. */
 export function preamble(cloud          , values                 )             {

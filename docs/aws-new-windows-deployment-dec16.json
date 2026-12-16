@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_COMMERCIAL_NEW_WINDOWS_2022_INFRASTRUCTURE_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "scope": "Commercial license-included stock Windows Server 2022 VM-only infrastructure, default dev/prod. No guest/SMB/application implementation, source migration, trusted transport or live acceptance.",
+  "actualNormalUi": ".work/tmp/aws-new-windows-ui-ERKdyJ/report.json",
+  "actualProviderProof": ".work/tmp/aws-new-windows-ui-ERKdyJ/provider-validation/report.json",
+  "currentAllFileExact": ".work/tmp/aws-new-windows-ui-ERKdyJ/current-source-exact.json",
+  "independentArtifact": ".work/tmp/aws-new-windows-ui-ERKdyJ/independent-artifact.json",
+  "projectSha256": "a0feec8890df17bf10c0937b8a8f41423a547f42fd4798833d9cc7a39cf9bb16",
+  "normalUi": {
+    "initialPlanImported": false,
+    "internalStateWrites": false,
+    "publicLoadEditAfterWindowsOsBulk": true,
+    "loadUsers": 240,
+    "retainedIdsAndLicenceAfterSaveReload": true,
+    "plannedIds": 2,
+    "actualTargets": 2
+  },
+  "focusedTests": {
+    "windows": 6,
+    "linuxRegression": 7,
+    "existingManagedRdsRegression": 6,
+    "allPassed": true
+  },
+  "limitations": [
+    "No Terraform plan/apply or AWS calls.",
+    "SSM role/endpoints and standard image lookup do not prove actual SSM agent/network/IAM readiness.",
+    "No launch keypair; GetPasswordData login not provided.",
+    "No WinRM/self-signed certificate/cert-ignore/bootstrap/AD/guest Ansible/Packer/file-share configuration.",
+    "Unsupported new Win2019/BYOL/mixed/custom/Gov selections withheld by actual project, kit and guest exports; review remains available.",
+    "Provider validator reused generic four-root tool with historical PostgreSQL console label; exact actual WindowsZIP paths/hashes are authoritative.",
+    "Global TypeScript baseline vendor/shim errors remain; root reports no selected changed production diagnostics.",
+    "One-line generic Edit fallback preserves existing imported labels when no explicit name supplied; nonblank rename remains intentional. One narrow stack fatal finding prevents partial Windows-profile archives."
+  ],
+  "sha256": {
+    "src/cloud/aws-new-windows-profile.ts": "1d060636968d53f37e73b9c851458a84ee11472cda429ea431ebab720b504755",
+    "src/multicloud/plan/source-free-vm.ts": "7819843a6c4d1b2730d2e78bf69ffa9e526b852e421357f54b72d8e0a4bb8244",
+    "src/multicloud/plan/aws-new-windows-deployment.ts": "1231a09a07193f5f9cf8235a40920a563aab3279335de6b98e0740bd4c13d3f1",
+    "src/multicloud/plan/aws-new-windows-deployment.test.ts": "6f8577e4a9834a3703e217bfcf11330459652f03881338cd2da6ddbfa687e1db",
+    "src/terraform/blueprints/migration/aws.ts": "1d3be6c0db14da57dc185ffc55ff1c85e6267ce9323e93ee7cc3a8cdd31acbf6",
+    "src/multicloud/plan/generate/terraform.ts": "abece1c53f824a6f14eb729798bd0ed93f49b76ca8ff40d7c4e54a35655a3f42",
+    "src/ui/terraform-page.ts": "4368b7ac47e279faf497883263e2455447c633cede49a6147b49871b5e63a83c",
+    "src/multicloud/plan/new-service-infrastructure.ts": "d94323655f33d8cbdad5c8d022e504ba5ff892f4f63bd64249530fa661539b5e",
+    "src/multicloud/plan/execute/manifest.ts": "25fcb23ff5eaea03135746cd74f7576f53b0faa0a1cc818037fd8c764104af9f",
+    "src/multicloud/plan/generate/inventory.ts": "12f861a708fc98121ce93ac4d7bae6c1245dffcdda2857557cac5c58b082f4ca",
+    "src/ui/multicloud/project.ts": "409d799d961e6c5d00d76e8a8a7c37b4ef2624b2475257cba798acc1f4456cb3",
+    "src/multicloud/plan/execute/kit.ts": "034797edf8e03454a77c18df84c8cccafa1866ebec9d79c92c733dfefdcf40b3",
+    "src/multicloud/plan/generate/ansible.ts": "1a649e3e3c9e91ef6213a27cfb4b8f272a5c3d93743b679503d1d07745394222",
+    "src/multicloud/plan/apps/generate.ts": "9191166991ed18bf89192f0187325aff264876dc2554fd7ff8746ab5db650915",
+    "src/ui/migration-utilities/reports.ts": "482d2065b7c24d816b07428a77c6ed543c0cdcbb9bf726e56879e7416aca333b",
+    "src/ui/generator-page.ts": "3a93a639a2c1380ccab2e124814bedf428bdc7cec8aeeca1008d1a0b05f0ab55",
+    "src/terraform/stack.ts": "d5fa63f536e67bc910c772399a7934c7d2112fd64913d7a0ba3cda20d8d5df93",
+    "tools/check-aws-new-windows-ui.mjs": "6798ea765fbe1d5967e784edee3b870f1e5826f84ef7be5008f52864a6e92c93",
+    "tools/check-windows-infrastructure-settings-browser.mjs": "135611f567edeae701670a336cbabf30dbf0216a3ffe774d508c2b90d420533e",
+    "tools/check-aws-new-windows-source-exact.mjs": "60cf4e6ecf6fd2cd1f736027d5e8634546213aea58a611b907c28850189f83ff"
+  },
+  "actualSettingsReopen": ".work/tmp/windows-infrastructure-settings-XUvFTq/report.json",
+  "settingsContract": {
+    "defaultAndCustomLabelsPreserved": true,
+    "explicitRenameRespected": true,
+    "allTerraformBytesStableOnNoChangeEdit": true,
+    "missingOrFalseFlagsWithholdWholeStack": true,
+    "sharedGenericEditFallbackPreservesExistingLabel": true
+  }
+}

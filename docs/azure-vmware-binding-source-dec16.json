@@ -1,0 +1,21 @@
+{
+  "status": "SOURCE_FROZEN_LOCAL_NATIVE_POWERSHELL_MODELED_CHECKS_PASSED",
+  "proof": ".work/tmp/azure-vmware-binding-source-proof.json",
+  "module": "src/multicloud/plan/execute/paths/azure-vmware-binding.ts",
+  "api": [
+    "Read-AtkAzureVmwareBindings -Path -PlanId -Servers",
+    "Get-AtkAzureVmwareScope -Bindings -LandingZone",
+    "Get-AtkBoundAzureVmwareDiscovered -Binding -Scope [-Refresh]",
+    "Get-AtkAzureVmwareNetworks -Server -Binding -Scope",
+    "Get-AtkBoundAzureVmwareReplication -Discovered -Server -Binding -Scope",
+    "Get-AtkAzureVmwareTarget -Server -Binding -Scope [-Test]"
+  ],
+  "qualifiedLocalContract": "Strict duplicate/unknown-field-free owner binding JSON for existing commercial tenant/subscription/Migrate project, explicitly declared VMware Ubuntu22.04 UUID provenance, source manager/native discovery identity and sole native disk. Fresh actual replication association, owner-selected distinct test VNet/subnet and native VNet ownership, target ARM ID plus VM GUID incarnation, Linux/Succeeded/region/plan-item tags, one NIC and one IPv4 configuration in the expected subnet.",
+  "refresh": "Discovery enumeration and UUID/manager indexes are refreshed explicitly per read cycle. Target and replication lookups are fresh. No atomicity against concurrent administrators is claimed.",
+  "checks": "Actual PowerShell runtime with synthetic cmdlet metadata: BIOS and instance UUID provenance positives, unknown/duplicate JSON, wrong tenant/source/deleted/native disk count/replication association/OS/tags/subnet, production test-network fallback, cloned source UUID ambiguity and recreated target GUID. Strict scoped TypeScript check passed.",
+  "primaryContract": "docs/azure-migrate-native-metadata-review-dec16.json",
+  "limits": "Distinct network IDs and native subnet membership do not prove routing isolation. Owner review reference is required and grants no approval. Sole disk UUID is not a new native boot detector. Hyper-V/agent/GovCloud/multidisk/Windows and live migration remain outside this first contract. No Azure module or cloud operation was invoked in tests.",
+  "azureCalls": 0,
+  "mainSourceEdited": false,
+  "liveMigrationVerified": false
+}

@@ -1,3 +1,5 @@
+import{managedCommercialBlocks}from'./managed-environment-context.ts';
+import{eksPrivateBootstrap}from'./eks-private-bootstrap.ts';
 /**
  * `<p>_app_containers` (tier pattern `containers`, addendum A.4.1, A.4.7):
  * the Kubernetes cluster an app's containers move to, its node pool and its
@@ -91,6 +93,7 @@ function awsContainers(values: BlueprintValues, findings: Finding[]): HclBlock[]
   const { min, max } = nodeCounts(values);
   const version = valueOf(values, 'kubernetes_version');
   const assume = (service: string) => x(jsonencode({ Version: '2012-10-17', Statement: [{ Effect: 'Allow', Principal: { Service: service }, Action: 'sts:AssumeRole' }] }));
+  const privateBootstrap=eksPrivateBootstrap(values);
   const blocks: HclBlock[] = [
     ...preamble('aws', values),
     res('aws_iam_role', 'eks_cluster', { name: x(`"${pfx}-eks-cluster"`), assume_role_policy: assume('eks.amazonaws.com'), tags }),
@@ -127,6 +130,7 @@ function awsContainers(values: BlueprintValues, findings: Finding[]): HclBlock[]
       blk('kubernetes_network_config', { ip_family: x(`${v6} ? "ipv6" : "ipv4"`) }),
       blk('upgrade_policy', { support_type: 'STANDARD' }),
     ]),
+    ...privateBootstrap.blocks,
     res('aws_eks_node_group', 'app', {
       cluster_name: x('aws_eks_cluster.app.name'),
       node_group_name: 'app',
@@ -136,7 +140,7 @@ function awsContainers(values: BlueprintValues, findings: Finding[]): HclBlock[]
       instance_types: [valueOf(values, 'node_size', 'm7i.large')],
       capacity_type: 'ON_DEMAND',
       tags,
-      depends_on: x('[aws_iam_role_policy_attachment.eks_nodes_eksworkernodepolicy, aws_iam_role_policy_attachment.eks_nodes_cni, aws_eks_addon.vpc_cni]'),
+      depends_on: x('[aws_iam_role_policy_attachment.eks_nodes_eksworkernodepolicy, aws_iam_role_policy_attachment.eks_nodes_cni, aws_eks_addon.vpc_cni'+privateBootstrap.nodeDependencies.map(d=>', '+d).join('')+']'),
     }, [
       blk('scaling_config', { min_size: min, desired_size: min, max_size: max }),
       blk('update_config', { max_unavailable: 1 }),
@@ -162,7 +166,7 @@ function awsContainers(values: BlueprintValues, findings: Finding[]): HclBlock[]
   }
   blocks.push(output('cluster_name', 'aws_eks_cluster.app.name'), output('cluster_endpoint', 'aws_eks_cluster.app.endpoint'));
   findings.push(info('tf.app.eks-ip-family', 'The cluster\'s IP family is fixed when it is created: IPv6 on a dual-stack network (pods and services get IPv6; IPv4 egress goes through the node\'s address).', { source: 'https://docs.aws.amazon.com/eks/latest/userguide/cni-ipv6.html' }));
-  return blocks;
+  return managedCommercialBlocks(values,blocks);
 }
 
 function azureContainers(values: BlueprintValues): HclBlock[] {

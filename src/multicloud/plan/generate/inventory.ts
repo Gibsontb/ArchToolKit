@@ -1,4 +1,6 @@
 import {govWindowsTransport} from '../aws-gov-windows.ts';
+import{isCommercialNewLinuxDeployment}from'../aws-new-linux-deployment.ts';
+import{isSourceFreeNewWorkload}from'../source-free-vm.ts';
 /**
  * The Ansible inventory for a decided, designed plan (base design 2.7.4 and
  * addendum A.12.3): who the hosts are, which groups they are in, and how
@@ -199,6 +201,7 @@ export interface InventoryModel {
   /** The atk_plan tag this plan's VMs carry: what the dynamic inventories filter on. */
   readonly planTag: string;
   readonly planIdentity?: string;
+  readonly sourceFreeNewLinux?:boolean;
   /** Only some apps (the app slice): the dynamic inventories also filter on atk_app. */
   readonly sliced: boolean;
   readonly findings: readonly Finding[];
@@ -518,10 +521,11 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
 
   // Source machines: every moved workload of the plan, by its current address, never in a target group.
   const sources: InventoryHost[] = [];
+  const sourceFreeNewLinux=isCommercialNewLinuxDeployment(plan);
   const planWorkloadIds=new Set(plan.workloads.map(w=>w.id));
   for (const h of hosts) {
     const w = h.platform === 'aws' ? byId.get(h.id) : byName.get(h.workload);
-    if (!w || !planWorkloadIds.has(w.id)) continue;
+    if (!w || !planWorkloadIds.has(w.id)||sourceFreeNewLinux||isSourceFreeNewWorkload(plan,w)) continue;
     const address = addressOf(w);
     const groups = ['sources', `sources_${h.kind}`, ...(h.wave !== undefined ? [`wave_${h.wave}_sources`] : [])].sort();
     sources.push({ ...h, name: h.platform === 'aws' ? awsAnsibleIdentity(plan.id,h.id).source : `src-${w.name}`, route: 'static', ...(address ? { address } : {}), groups });
@@ -551,7 +555,7 @@ export function inventoryModel(plan: Plan, decision: PlanDecision, design: Targe
   return {
     hosts, sources, platforms, dbHosts, ags: agsOut, components,
     apps: [...new Set(hosts.map((h) => h.app).filter(Boolean))].sort(),
-    testWaves, wavesFromPlan: !!options.waves, planTag: planId, planIdentity:plan.id, sliced: wanted !== null, findings,
+    testWaves, wavesFromPlan: !!options.waves, planTag: planId, planIdentity:plan.id, ...(sourceFreeNewLinux?{sourceFreeNewLinux:true}:{}), sliced: wanted !== null, findings,
   };
 }
 
@@ -639,7 +643,7 @@ export function conditionalGroups(model: InventoryModel, platform: DynamicPlatfo
     for (const [group,groupIds] of members) {
       const ids = [...groupIds];
       const membership = tagIn('atk_item',ids);
-      out[group] = /^wave_\d+$/.test(group) || group.startsWith('aws_target_') ? {op:'and',of:[membership,normal]} : membership;
+      out[group] = model.sourceFreeNewLinux&&group.startsWith('env_')?{op:'and',of:[membership,tagIn('atk_env',[group.slice(4)]),normal]}:/^wave_\d+$/.test(group) || group.startsWith('aws_target_') ? {op:'and',of:[membership,normal]} : membership;
     }
     for(const h of here){const names=awsAnsibleIdentity(model.planIdentity??model.planTag,h.id);out[names.target]={op:'and',of:[tagIn('atk_item',[h.id]),normal]};out[names.test]={op:'and',of:[tagIn('atk_item',[h.id]),tagIn('atk_phase',['test'])]};}
     for(const n of model.testWaves.aws??[])out[`wave_${n}_test`]={op:'and',of:[tagIn('atk_item',here.filter(h=>h.wave===n).map(h=>h.id)),tagIn('atk_phase',['test'])]};
@@ -1106,8 +1110,8 @@ export function vaultNamesIn(files: Readonly<Record<string, string>>): string[] 
 }
 
 /** group_vars/all/vault.yml.example: every name, empty. */
-export function vaultExample(names: readonly string[]): string {
-  const all = [...new Set([...names, ...KNOWN_VAULT_NAMES])].sort();
+export function vaultExample(names: readonly string[],includeKnown=true): string {
+  const all = [...new Set([...names, ...(includeKnown?KNOWN_VAULT_NAMES:[])])].sort();
   const describe = (n: string): string =>
     VAULT_DESCRIPTIONS[n] ?? (/^vault_agent_\w+_token$/.test(n) ? `registration token or customer id for the ${n.slice(12, -6).replace(/_/g, ' ')} agent (%TOKEN% in security_agents.yml)` : 'a secret a playbook here reads');
   const lines = [
@@ -1154,11 +1158,11 @@ export function groupVars({ plan, design, model }: GroupVarsInput, findings: Fin
   if (hasGroup('linux')) {
     put('linux', [
       'Linux targets: the ansible user cloud-init creates (key only, sudo).',
-      "A new VM's host key is accepted the first time and checked from then on.",
+      model.sourceFreeNewLinux?'Verify and populate approved existing host keys before connecting; no first-key auto-trust.':"A new VM's host key is accepted the first time and checked from then on.",
     ].join('\n'), {
       ansible_user: 'ansible',
       ansible_become: true,
-      ansible_ssh_extra_args: '-o StrictHostKeyChecking=accept-new',
+      ansible_ssh_extra_args: model.sourceFreeNewLinux?'-o StrictHostKeyChecking=yes':'-o StrictHostKeyChecking=accept-new',
     });
   }
   if (hasGroup('windows')) {
@@ -1265,7 +1269,14 @@ export function groupVars({ plan, design, model }: GroupVarsInput, findings: Fin
     put('sources_linux', 'Linux source machines: the account Ansible uses on premises (key only, sudo).', { ansible_user: 'ansible', ansible_become: true });
   }
   if (model.sources.some((s) => s.kind === 'windows')) {
-    put('sources_windows', 'Windows source machines: WinRM over HTTPS with the account in the vault. Their certificates are validated.', {
+    if(govWindowsTransport(plan))put('sources_windows','Gov Windows sources: existing HTTPS listener, trusted IP SAN and reviewed client certificate/local-account mapping. Same reviewed controller bundle and protected key as targets; no password/NTLM fallback.',{
+      ansible_connection:'winrm',ansible_port:5986,ansible_winrm_scheme:'https',
+      ansible_winrm_transport:'certificate',ansible_winrm_server_cert_validation:'validate',
+      ansible_winrm_ca_trust_path:"{{ lookup('ansible.builtin.env', 'ATK_GOV_WINRM_CA_BUNDLE', default=undef()) }}",
+      ansible_winrm_cert_pem:"{{ lookup('ansible.builtin.env', 'ATK_GOV_WINRM_CLIENT_CERT', default=undef()) }}",
+      ansible_winrm_cert_key_pem:"{{ lookup('ansible.builtin.env', 'ATK_GOV_WINRM_CLIENT_KEY', default=undef()) }}",
+    });
+    else put('sources_windows', 'Windows source machines: WinRM over HTTPS with the account in the vault. Their certificates are validated.', {
       ansible_connection: 'winrm',
       ansible_port: 5986,
       ansible_winrm_transport: 'ntlm',
@@ -1302,3 +1313,4 @@ export function groupVars({ plan, design, model }: GroupVarsInput, findings: Fin
   }
   return files;
 }
+

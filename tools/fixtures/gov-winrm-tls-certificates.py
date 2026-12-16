@@ -24,9 +24,14 @@ def fixtures(directory):
         cert_file.write_bytes(cert.public_bytes(serialization.Encoding.PEM));key_file.write_bytes(server_key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
         records[label]={'cert':str(cert_file),'key':str(key_file)}
     clients={}
-    for label,start,end,purpose in [('valid',-1,1,ExtendedKeyUsageOID.CLIENT_AUTH),('expired',-3,-2,ExtendedKeyUsageOID.CLIENT_AUTH),('future',1,2,ExtendedKeyUsageOID.CLIENT_AUTH),('wrong-purpose',-1,1,ExtendedKeyUsageOID.SERVER_AUTH)]:
+    for label,start,end,purpose in [('valid',-1,1,ExtendedKeyUsageOID.CLIENT_AUTH),('expired',-3,-2,ExtendedKeyUsageOID.CLIENT_AUTH),('future',1,2,ExtendedKeyUsageOID.CLIENT_AUTH),('wrong-purpose',-1,1,ExtendedKeyUsageOID.SERVER_AUTH),*[(name,-1,1,ExtendedKeyUsageOID.CLIENT_AUTH)for name in['missing-upn','empty-upn','duplicate-upn','wrong-upn-type']]]:
         client_key=key();upn=b'local-test@localhost'
-        cert=(x509.CertificateBuilder().subject_name(name('local-test@localhost')).issuer_name(ca_name).public_key(client_key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(now+timedelta(days=start)).not_valid_after(now+timedelta(days=end)).add_extension(x509.SubjectAlternativeName([x509.OtherName(x509.ObjectIdentifier('1.3.6.1.4.1.311.20.2.3'),bytes([12,len(upn)])+upn)]),critical=False).add_extension(x509.ExtendedKeyUsage([purpose]),critical=False).sign(ca_key,hashes.SHA256()))
+        builder=(x509.CertificateBuilder().subject_name(name('local-test@localhost')).issuer_name(ca_name).public_key(client_key.public_key()).serial_number(x509.random_serial_number()).not_valid_before(now+timedelta(days=start)).not_valid_after(now+timedelta(days=end)).add_extension(x509.ExtendedKeyUsage([purpose]),critical=False))
+        if label!='missing-upn':
+            value=b'\x0c\x00'if label=='empty-upn'else bytes([22 if label=='wrong-upn-type'else 12,len(upn)])+upn
+            names=[x509.OtherName(x509.ObjectIdentifier('1.3.6.1.4.1.311.20.2.3'),value)]*(2 if label=='duplicate-upn'else 1)
+            builder=builder.add_extension(x509.SubjectAlternativeName(names),critical=False)
+        cert=builder.sign(ca_key,hashes.SHA256())
         cert_file=directory/('client-'+label+'.pem');key_file=directory/('client-'+label+'.key')
         cert_file.write_bytes(cert.public_bytes(serialization.Encoding.PEM));key_file.write_bytes(client_key.private_bytes(serialization.Encoding.PEM,serialization.PrivateFormat.PKCS8,serialization.NoEncryption()))
         clients[label]={'cert':str(cert_file),'key':str(key_file)}

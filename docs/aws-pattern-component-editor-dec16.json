@@ -1,0 +1,43 @@
+{
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "date": "2026-12-16",
+  "problem": "Pattern components offered only Remove while resource components offered Edit, blocking normal service engine/version/class declarations.",
+  "priorActualEvidence": ".work/tmp/aws-messaging-activemq-public-audit-SAV12A/report.json",
+  "source": [
+    "src/ui/application-migration/pattern-editor-model.ts",
+    "src/ui/application-migration/components.ts"
+  ],
+  "scope": {
+    "renderer": "Existing renderBlueprintForm",
+    "lookup": "Exact platform prefix plus explicit pattern builder or platform tier pattern; new standalone Messaging and FileShare reuse their qualified profile inputs",
+    "changes": "Local staged field patches; explicit Save merges touched service declarations into latest exact app/platform/component owner. Cancel/no-op writes nothing.",
+    "defaults": "No materialization of blueprint defaults. Exact standalone Messaging uses shared engine-aware presentation only; plain migration/EKS/Event not assigned standalone defaults.",
+    "retention": "Unknown/unsupported declarations preserved and named for review; explicit reset/removal available without displaying credential values.",
+    "derived": "Application, component, owner, criticality, Foundation/network and atk_/provider internals excluded",
+    "identity": "Duplicate ownership or changed pattern cannot silently overwrite; stable synthetic identities regenerated through existing helper for new applications",
+    "credentials": "Literal credential fields cannot be saved; existing protected references remain supported. Summary credential values redacted."
+  },
+  "evidence": {
+    "focusedTests": "src/ui/application-migration/pattern-editor-model.test.ts",
+    "focusedPassed": 2,
+    "scopedTypecheck": ".work/tmp/pattern-editor-scoped-typecheck-dec16.log",
+    "actualPublicMain": ".work/tmp/aws-messaging-activemq-working-P2s0UA/report.json",
+    "actualPublicResetAndHolds": ".work/tmp/aws-messaging-activemq-guards-97Wriv/report.json",
+    "normalJourney": "Supported import of prior genuinely created aVkymy public Messaging Plan → Components pattern Edit → unchanged RabbitMQ Save with settings{} → engine-only ActiveMQ Save/reload → derived5.19/mq.m5.large displayed but undeclared → explicit three-field Save/reload → Reports with two actual broker targets. No internal state writes.",
+    "assertions": {
+      "unchangedSaveDoesNotMaterializeDefaults": true,
+      "engineOnlyPersistsWithoutVersionOrClass": true,
+      "explicitThreeFieldChoicesSurviveReload": true,
+      "resetRemovesOnlyVersionAndClass": true,
+      "incompatibleVersionOrClassRetainedAndCodeHeld": true,
+      "pageErrors": 0,
+      "awsCalls": 0
+    }
+  },
+  "limits": [
+    "No new service authorization, deployment or runtime selection framework. Existing export guards still apply.",
+    "Grid-carried VM/database tiers use their existing Servers/Databases controls when there is no service blueprint; no raw substitute is invented.",
+    "Actual editor UI qualification is the AWS Messaging path; other platform forms share the renderer but have not all been independently exercised. ActiveMQ infrastructure/provider qualification is maintained by the separate service lane."
+  ],
+  "qualifiedProfileSupplement": "docs/aws-profile-aware-component-editor-dec16.json"
+}

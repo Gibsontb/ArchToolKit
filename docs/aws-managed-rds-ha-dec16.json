@@ -1,0 +1,253 @@
+{
+  "kind": "archtoolkit.aws-managed-rds-ha",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_MANAGED_MULTI_AZ_AUTHORING",
+  "scope": "Existing PostgreSQL16 and MySQL8.4 new-service profiles; actual public database HA selection retained after Load edit/Save/reload. Production RDS Multi-AZ standby; development Single-AZ.",
+  "actualPublicUi": ".work/tmp/aws-managed-rds-ha-ui-OSpwos/report.json",
+  "independentArtifact": ".work/tmp/aws-managed-rds-ha-ui-OSpwos/independent-ha-artifact.json",
+  "cases": [
+    {
+      "id": "postgres16",
+      "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-managed-rds-ha-ui-OSpwos\\postgres16-ha-project.zip",
+      "projectSha256": "d59ec6c4963df546a0bf42fdcbd42373487c742feec128b281df5e72a1593c5c",
+      "currentSourceAllFilesExact": true,
+      "fileCount": 127,
+      "changedTerraform": [
+        {
+          "path": "apps/aws/prod/01-databases.tf",
+          "oldSha256": "36593020a0ea165b717c79fe5753be746fca1e99c409855831ed5a9920789367",
+          "sha256": "e72f1d07424ace4f94ad143e67b34e12e9a879f865ee60ea418e8b74e0b02580"
+        }
+      ],
+      "unchangedOrExactMinimumMetadata": [
+        {
+          "path": "apps/aws/dev/01-databases.tf",
+          "sha256": "ef536c3d2155f274053ba0e992c7b006a5e6ef1de9ad37258e8b387df93eea33"
+        },
+        {
+          "path": "apps/aws/dev/02-synthetic-new-postgresql-service-context.tf",
+          "sha256": "b970aac0fbf6cc39cd58cf186ea3319298bafeca382c899855594abb4bffaaf6"
+        },
+        {
+          "path": "apps/aws/dev/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc"
+        },
+        {
+          "path": "apps/aws/dev/outputs.tf",
+          "sha256": "083a932b59632408aad8db494ec34f7bd53ab7c289e47becf57f9cebddec8584"
+        },
+        {
+          "path": "apps/aws/dev/providers.tf",
+          "sha256": "01218e6c49f7ecf30e3d2667895aae421a7ab45a141b243e4100c0f06b953f36"
+        },
+        {
+          "path": "apps/aws/dev/variables.tf",
+          "sha256": "ef55ae42d0152d07ad036717974b9d51a29a139812d0e351fb573189be72a21d"
+        },
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "sha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41",
+          "exactMinimumOnlyDelta": true,
+          "qualifiedBy": "docs/aws-s3-native-locking-minimum-reuse-dec16.json"
+        },
+        {
+          "path": "apps/aws/prod/02-synthetic-new-postgresql-service-context.tf",
+          "sha256": "b970aac0fbf6cc39cd58cf186ea3319298bafeca382c899855594abb4bffaaf6"
+        },
+        {
+          "path": "apps/aws/prod/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc"
+        },
+        {
+          "path": "apps/aws/prod/outputs.tf",
+          "sha256": "c837b897d42cc1768e2a177ebd8e54d47feb0e21795271e4c411165befc77bdb"
+        },
+        {
+          "path": "apps/aws/prod/providers.tf",
+          "sha256": "01218e6c49f7ecf30e3d2667895aae421a7ab45a141b243e4100c0f06b953f36"
+        },
+        {
+          "path": "apps/aws/prod/variables.tf",
+          "sha256": "ef55ae42d0152d07ad036717974b9d51a29a139812d0e351fb573189be72a21d"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "sha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41",
+          "exactMinimumOnlyDelta": true,
+          "qualifiedBy": "docs/aws-s3-native-locking-minimum-reuse-dec16.json"
+        },
+        {
+          "path": "backend-bootstrap/aws/main.tf",
+          "sha256": "5791496ec69015674d3546b07d352fe4ee4307c3a775517880489eb42eb505b9"
+        },
+        {
+          "path": "backend-bootstrap/aws/outputs.tf",
+          "sha256": "ab5193d76c7d0d7b125639803c248eb6eb9aebb0be6cd158828233f6ce41ba76"
+        },
+        {
+          "path": "backend-bootstrap/aws/variables.tf",
+          "sha256": "e1ecf8db69830fd83f71295c6b788fbf8ce84e8487240705baeaa6e3a4d2da5f"
+        },
+        {
+          "path": "backend-bootstrap/aws/versions.tf",
+          "sha256": "e34dee4e90748c510dcf96d2ef60b25dd2cebaab7832b7da36fe3b23766dc079"
+        },
+        {
+          "path": "terraform/aws/01-landing-zone.tf",
+          "sha256": "d2c12e0a282bfbc9df6e0096451bd22a9b4fea4dcdc5e15392d82d981d4fcd37"
+        },
+        {
+          "path": "terraform/aws/02-governance.tf",
+          "sha256": "be91e0c424e3999cb8a416800f430649e08293a6949ac1a6ceb7ea68eae9791b"
+        },
+        {
+          "path": "terraform/aws/03-backup.tf",
+          "sha256": "50b35319d9871cde5da1a88883d6661740272ccc35f95d3d69a23c6d5b3307b4"
+        },
+        {
+          "path": "terraform/aws/outputs.tf",
+          "sha256": "be09b73d0d9e41e2fa593a7c79f208e38b7586a734a790fa626e4e77b53e87f5"
+        },
+        {
+          "path": "terraform/aws/providers.tf",
+          "sha256": "74d16c80799b0da903dc24305ae6184c0f10b61fe0c59b39977cd74df908d348"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "sha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41",
+          "exactMinimumOnlyDelta": true,
+          "qualifiedBy": "docs/aws-s3-native-locking-minimum-reuse-dec16.json"
+        }
+      ],
+      "provider": ".work\\tmp\\aws-managed-rds-ha-ui-OSpwos\\postgres16-evidence/provider-validation/report.json"
+    },
+    {
+      "id": "mysql84",
+      "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-managed-rds-ha-ui-OSpwos\\mysql84-ha-project.zip",
+      "projectSha256": "393f4315683f4d3a7602dfaf35ba41a3fe3c77dc5ce2f0f9a8221971b8678da2",
+      "currentSourceAllFilesExact": true,
+      "fileCount": 127,
+      "changedTerraform": [
+        {
+          "path": "apps/aws/prod/01-databases.tf",
+          "oldSha256": "1b31d83596a22278824407a3f8204e1b5ada7a7c6be8f56efbbf293af56b36bc",
+          "sha256": "e7eb5eff07ef523ae9298f15316641ef4d3ecb9e1520f7573d75d172227ef1e3"
+        }
+      ],
+      "unchangedOrExactMinimumMetadata": [
+        {
+          "path": "apps/aws/dev/01-databases.tf",
+          "sha256": "2f499ebf94fbccb54f0cd9ce2512b0814730c435eac77f58a9641dc2792a6e79"
+        },
+        {
+          "path": "apps/aws/dev/02-synthetic-new-postgresql-service-context.tf",
+          "sha256": "b970aac0fbf6cc39cd58cf186ea3319298bafeca382c899855594abb4bffaaf6"
+        },
+        {
+          "path": "apps/aws/dev/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc"
+        },
+        {
+          "path": "apps/aws/dev/outputs.tf",
+          "sha256": "083a932b59632408aad8db494ec34f7bd53ab7c289e47becf57f9cebddec8584"
+        },
+        {
+          "path": "apps/aws/dev/providers.tf",
+          "sha256": "01218e6c49f7ecf30e3d2667895aae421a7ab45a141b243e4100c0f06b953f36"
+        },
+        {
+          "path": "apps/aws/dev/variables.tf",
+          "sha256": "ef55ae42d0152d07ad036717974b9d51a29a139812d0e351fb573189be72a21d"
+        },
+        {
+          "path": "apps/aws/dev/versions.tf",
+          "sha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41",
+          "exactMinimumOnlyDelta": true,
+          "qualifiedBy": "docs/aws-s3-native-locking-minimum-reuse-dec16.json"
+        },
+        {
+          "path": "apps/aws/prod/02-synthetic-new-postgresql-service-context.tf",
+          "sha256": "b970aac0fbf6cc39cd58cf186ea3319298bafeca382c899855594abb4bffaaf6"
+        },
+        {
+          "path": "apps/aws/prod/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc"
+        },
+        {
+          "path": "apps/aws/prod/outputs.tf",
+          "sha256": "c837b897d42cc1768e2a177ebd8e54d47feb0e21795271e4c411165befc77bdb"
+        },
+        {
+          "path": "apps/aws/prod/providers.tf",
+          "sha256": "01218e6c49f7ecf30e3d2667895aae421a7ab45a141b243e4100c0f06b953f36"
+        },
+        {
+          "path": "apps/aws/prod/variables.tf",
+          "sha256": "ef55ae42d0152d07ad036717974b9d51a29a139812d0e351fb573189be72a21d"
+        },
+        {
+          "path": "apps/aws/prod/versions.tf",
+          "sha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41",
+          "exactMinimumOnlyDelta": true,
+          "qualifiedBy": "docs/aws-s3-native-locking-minimum-reuse-dec16.json"
+        },
+        {
+          "path": "backend-bootstrap/aws/main.tf",
+          "sha256": "5791496ec69015674d3546b07d352fe4ee4307c3a775517880489eb42eb505b9"
+        },
+        {
+          "path": "backend-bootstrap/aws/outputs.tf",
+          "sha256": "ab5193d76c7d0d7b125639803c248eb6eb9aebb0be6cd158828233f6ce41ba76"
+        },
+        {
+          "path": "backend-bootstrap/aws/variables.tf",
+          "sha256": "e1ecf8db69830fd83f71295c6b788fbf8ce84e8487240705baeaa6e3a4d2da5f"
+        },
+        {
+          "path": "backend-bootstrap/aws/versions.tf",
+          "sha256": "e34dee4e90748c510dcf96d2ef60b25dd2cebaab7832b7da36fe3b23766dc079"
+        },
+        {
+          "path": "terraform/aws/01-landing-zone.tf",
+          "sha256": "d2c12e0a282bfbc9df6e0096451bd22a9b4fea4dcdc5e15392d82d981d4fcd37"
+        },
+        {
+          "path": "terraform/aws/02-governance.tf",
+          "sha256": "be91e0c424e3999cb8a416800f430649e08293a6949ac1a6ceb7ea68eae9791b"
+        },
+        {
+          "path": "terraform/aws/03-backup.tf",
+          "sha256": "50b35319d9871cde5da1a88883d6661740272ccc35f95d3d69a23c6d5b3307b4"
+        },
+        {
+          "path": "terraform/aws/outputs.tf",
+          "sha256": "be09b73d0d9e41e2fa593a7c79f208e38b7586a734a790fa626e4e77b53e87f5"
+        },
+        {
+          "path": "terraform/aws/providers.tf",
+          "sha256": "74d16c80799b0da903dc24305ae6184c0f10b61fe0c59b39977cd74df908d348"
+        },
+        {
+          "path": "terraform/aws/versions.tf",
+          "sha256": "36fdf5eb715b90c1da7b1ec1af55668d5b2856cfd164cad492e6a117eba6cb41",
+          "exactMinimumOnlyDelta": true,
+          "qualifiedBy": "docs/aws-s3-native-locking-minimum-reuse-dec16.json"
+        }
+      ],
+      "provider": ".work\\tmp\\aws-managed-rds-ha-ui-OSpwos\\mysql84-evidence/provider-validation/report.json"
+    }
+  ],
+  "verification": {
+    "provider": "hashicorp/aws6.74.0",
+    "changedProductionRootsValidated": 2,
+    "devFoundationBackendValidationReused": true,
+    "minimumMetadataQualification": "docs/aws-s3-native-locking-minimum-reuse-dec16.json",
+    "noPlanApplyOrAwsCalls": true
+  },
+  "limits": [
+    "Managed standby mapping is not native PostgreSQL streaming/MySQL Group Replication configuration, read replicas, verified failover or recovery objectives.",
+    "No resources, backups, migrations, SQL or application actions were executed. Owner availability/region/capacity/cost/authority and operational acceptance remain unresolved.",
+    "No whole RDS or AWS completion claim; no registry writes."
+  ]
+}

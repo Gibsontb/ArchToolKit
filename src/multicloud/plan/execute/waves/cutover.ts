@@ -244,8 +244,8 @@ step_adopt() {
       val="$(adopt_value "$id" "$p")"
       if [[ -z "$val" ]]; then item_event "$id" adopt skipped "the cutover reported no target id to adopt"; continue; fi
       key="\${ATK_NAME[$id]}"
-      # AWS planner ResourceKey and Manifest.target.terraformKey are the immutable item ID.
-      [[ "$p" != aws ]] || key="$id"
+      # AWS/Azure planner ResourceKey and manifest adoption keys are immutable item IDs.
+      case "$p" in aws|azure) key="$id" ;; esac
       add="$(jq -c --arg k "$key" --argjson v "$val" '.[$k] = $v' <<< "$add")"
     done
     [[ "$add" != '{}' ]] || continue

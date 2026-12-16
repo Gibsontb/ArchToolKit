@@ -1,0 +1,128 @@
+{
+  "status": "TRUE_HOME_NEW_PERSONAL_VDI_LOCAL_UI_PASS",
+  "compiledModules": 1239,
+  "compiledAssets": 16,
+  "proof": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/report.json",
+  "actual": {
+    "status": "TRUE_HOMEPAGE_NEW_VDI_PERSONAL_INFRASTRUCTURE_UI_PASS",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-vdi-personal-ui-ZyWiH9\\vdi-personal-project.zip",
+    "projectSha256": "cdda70363c00411ab2f0f41a95d9dcedbf0fba88d578f3035c36cc07164360f1",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-vdi-personal-ui-ZyWiH9\\actual-public-personal-plan.json",
+    "scope": {
+      "kind": "archtoolkit.aws-new-workspaces-personal",
+      "v": 1,
+      "planId": "ce460f5f-6b2c-41f3-b359-dedc4b4c26a2",
+      "sourceMigration": false,
+      "guestAutomation": false,
+      "usersCreated": false,
+      "loginVerified": false,
+      "recoveryVerified": false,
+      "executionPerformed": false,
+      "targets": [
+        {
+          "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_usera",
+          "component": "c:synthetic-personal-vdi-service:desktops",
+          "env": "dev",
+          "kind": "personal-desktop",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_workspaces_workspace.ws_synthetic_usera",
+          "directoryResource": "aws_workspaces_directory.app",
+          "actualSpecification": {
+            "mode": "PERSONAL",
+            "directoryUser": "SYNTHETIC.userA",
+            "existingUserVerified": false,
+            "bundleCompatibilityVerified": false,
+            "loginVerified": false,
+            "readinessVerified": false
+          }
+        },
+        {
+          "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_userb",
+          "component": "c:synthetic-personal-vdi-service:desktops",
+          "env": "dev",
+          "kind": "personal-desktop",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_workspaces_workspace.ws_synthetic_userb",
+          "directoryResource": "aws_workspaces_directory.app",
+          "actualSpecification": {
+            "mode": "PERSONAL",
+            "directoryUser": "SYNTHETIC.userB",
+            "existingUserVerified": false,
+            "bundleCompatibilityVerified": false,
+            "loginVerified": false,
+            "readinessVerified": false
+          }
+        },
+        {
+          "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_usera",
+          "component": "c:synthetic-personal-vdi-service:desktops",
+          "env": "prod",
+          "kind": "personal-desktop",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_workspaces_workspace.ws_synthetic_usera",
+          "directoryResource": "aws_workspaces_directory.app",
+          "actualSpecification": {
+            "mode": "PERSONAL",
+            "directoryUser": "SYNTHETIC.userA",
+            "existingUserVerified": false,
+            "bundleCompatibilityVerified": false,
+            "loginVerified": false,
+            "readinessVerified": false
+          }
+        },
+        {
+          "item": "w:synthetic-personal-vdi-service-desktops:user_synthetic_userb",
+          "component": "c:synthetic-personal-vdi-service:desktops",
+          "env": "prod",
+          "kind": "personal-desktop",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_workspaces_workspace.ws_synthetic_userb",
+          "directoryResource": "aws_workspaces_directory.app",
+          "actualSpecification": {
+            "mode": "PERSONAL",
+            "directoryUser": "SYNTHETIC.userB",
+            "existingUserVerified": false,
+            "bundleCompatibilityVerified": false,
+            "loginVerified": false,
+            "readinessVerified": false
+          }
+        }
+      ]
+    },
+    "defaultPoolsHeld": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-vdi-personal-ui-ZyWiH9\\default-pools-review.zip",
+    "emptyUsersHeld": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-vdi-personal-ui-ZyWiH9\\personal-empty-users-review.zip",
+    "syntheticScenarioUsers": [
+      "SYNTHETIC.userA",
+      "SYNTHETIC.userB"
+    ],
+    "initialPlanImported": false,
+    "internalStateWrites": false,
+    "actualPublicSaveReload": true,
+    "awsCalls": 0,
+    "pageErrors": []
+  },
+  "driver": "tools/check-vdi-personal-normal-ui.mjs",
+  "driverSha256": "9038a45c25dbb73967cbc73261b01d6bbe8789bc5d9360feff946ddbbd8e3c2c",
+  "entryBoundary": "Fresh homepage → Add a service → AWS → Virtual desktops template → public wizard and Foundation. No initial Plan import or state writes.",
+  "checks": [
+    "Default nonpersistent Pools retained and code held; no automatic mode substitution.",
+    "Explicit Personal selection with no users remains held.",
+    "Two deliberately synthetic scenario usernames explicitly entered, saved and reloaded.",
+    "Four actual Personal-desktop targets across dev/prod, matched two-AZ app Foundation networks.",
+    "Existing directory and bundle IDs required as per-environment Terraform variables with no defaults; no fabricated directory, AD users or bundle values.",
+    "No source migration, guest/image automation or pending runner emitted."
+  ],
+  "limitations": [
+    "Exported infrastructure is not a running desktop, verified account eligibility, AD join, user existence, licensing, login or recovery qualification.",
+    "No actual credentials or existing AD values supplied; synthetic scenario names are not real identities.",
+    "No cloud or AD API calls, Terraform apply, desktop creation or guest execution performed."
+  ],
+  "independentSourceAndProvider": {
+    "status": "PASS",
+    "source": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/independent-artifact.json",
+    "provider": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/provider-validation/report.json",
+    "rootReview": ".work/tmp/aws-vdi-personal-ui-ZyWiH9/root-independent-review.json",
+    "serviceEvidence": "docs/aws-new-vdi-personal-dec16.json",
+    "scope": "All129currentfiles source-exact;four actualroots locally validated withoutplan/apply/AWScalls."
+  }
+}

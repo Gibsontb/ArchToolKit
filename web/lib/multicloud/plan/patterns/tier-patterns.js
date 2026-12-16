@@ -158,7 +158,7 @@ const TIER                                                             = {
       oci: t('OCI Secure Desktops', ['oci_desktops_desktop_pool']),
       vmware: t('Omnissa Horizon on VCF (session-host VMs)', ['vsphere_virtual_machine'], { note: 'Horizon is an Omnissa product; the desktops are VMs.' }),
     },
-    facts: [fact('AWS maps persistent desktops to WorkSpaces Personal and non-persistent ones to WorkSpaces Pools.', 'https://docs.aws.amazon.com/workspaces/latest/adminguide/managing-wsp-pools.html')],
+    facts: [fact('AWS maps persistent desktops to WorkSpaces Personal. WorkSpaces Pools is restricted to eligible existing customers after July 31, 2026 and ends support December 31, 2027; a nonpersistent selection does not establish account eligibility or a working POOLS directory/SAML configuration.', 'https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html')],
   },
   saas: {
     perPlatform: { aws: t('Vendor SaaS', [], { noTerraform: VENDOR_SAAS }), azure: t('Vendor SaaS', [], { noTerraform: VENDOR_SAAS }), google: t('Vendor SaaS', [], { noTerraform: VENDOR_SAAS }), oci: t('Vendor SaaS', [], { noTerraform: VENDOR_SAAS }), vmware: t('Vendor SaaS', [], { noTerraform: VENDOR_SAAS }) },

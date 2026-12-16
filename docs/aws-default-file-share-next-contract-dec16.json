@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-16",
+  "status": "IMPLEMENTATION_CONTRACT_FROM_GENUINE_DEFAULT_AND_PRIMARY_SOURCE_NOT_QUALIFIED",
+  "genuineInput": ".work/tmp/aws-default-file-share-audit-rSxKdv/report.json",
+  "genuineArchiveSha256": "0e700e90f232916ce5997674ce6f1d977425e41b8881c2798bc60e7350ec4511",
+  "source": "src/terraform/blueprints/patterns/file.ts",
+  "currentDefault": "One file-service component, settings empty, dev/prod, FSx Windows SSD2048GiB/128MBps/SINGLE_AZ_2 at tier2. Normal Reports currently exports pending.sh rather than a qualified source-free creation workflow.",
+  "concreteSourceDefectsForNewProfile": [
+    "Fake AD domain corp.example.com, DNS10.0.0.10, svc-filejoin and Domain Admins must not become actual new-service owner inputs.",
+    "zone_subnet_ids selects all-purpose zone rows; bind actual Foundation app-purpose subnet IDs, with exact environment and required distinct Availability Zones.",
+    "A shared Foundation app security group is not proof of SMB client access, AD connectivity, RPC or endpoint administration. Required actual client and AD paths need explicit owner inputs and setup checks.",
+    "The builder emits a filesystem but no declared data/home share configuration or ACL setup; filesystem creation is not complete SMB service readiness."
+  ],
+  "finiteProfileContract": [
+    "New dedicated source-free FSx Windows profile, preserving ordinary existing migration and expert builder behavior; explicit durable profile/environment/network settings and exact per-environment targets.",
+    "Required owner AD domain, DNS servers, approved OU, delegated administrators group and same-account/region Secrets Manager domain-join secret ARN; no secret value reads/defaults or literal join password in generated files. Verify actual pinned-provider support before selecting secret API field.",
+    "Distinct per-environment resource/log names and tags, encrypted SSD2048GiB baseline, actual128MBps throughput, seven-day backups/final backup retained; do not infer nonprod capacity reduction from planning percentages.",
+    "Use real app subnets and private owner-approved SMB client access plus required AD/DC/DNS connectivity. Routing, NACL, Windows firewall, AD sites and delegated account rights remain real preflight prerequisites; do not invent routes or opening approvals.",
+    "Generate owner-run share setup and verification procedure using actual filesystem DNS/remote administration endpoint outputs, FSxRemoteAdmin and explicit approved share paths/principals. Preserve SYSTEM Full Control on NTFS directories, review share and NTFS ACLs separately, verify SMB dialect/encryption and denied-user behavior.",
+    "No DataSync/source collectors/guest install/image/retirement path for new source-free service. No fake data, AD success, share creation, ACL verification or live readiness claim.",
+    "Expose unsupported ONTAP/NFS/custom capacity/HA declarations for review or qualify separately; never silently replace them with the initial Windows SMB default."
+  ],
+  "primarySources": [
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-file-shares.html"
+  ],
+  "primaryFacts": {
+    "ad": "Writable DC, reachable forest Global Catalog, domain/root DNS resolution, delegated computer-object account rights and actual network connectivity are required. AWS recommends a dedicated service account and Secrets Manager credentials.",
+    "directorySafety": "Do not move, disable or delete FSx computer objects or change the default OU after creation.",
+    "shareSafety": "SYSTEM must retain NTFS Full Control on every shared directory. Access-based enumeration is not an authorization control.",
+    "commands": "AWS documents New-FSxSmbShare/Get-FSxSmbShare/Grant-FSxSmbShareAccess through the actual FSx remote-management endpoint; the directory must exist before share creation."
+  },
+  "sourceOnlyAudit": true,
+  "normalJourneyRepeated": false,
+  "providerRepeated": false,
+  "liveAwsCalls": 0
+}

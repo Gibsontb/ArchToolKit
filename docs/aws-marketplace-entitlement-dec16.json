@@ -1,0 +1,132 @@
+{
+  "kind": "archtoolkit.aws-marketplace-entitlement-read",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_FINITE_SDK_WORKFLOW",
+  "service": "aws-marketplace-entitlement-service",
+  "blueprint": "aws_service_marketplace_entitlement_read",
+  "scope": "One existing registered seller/query account, exact existing product code and exact customer AWS account. Complete paginated GetEntitlements metadata read, standard published commercial us-east-1 endpoint only. No registration, purchase, metering, user lookup, prices or legal-rights inference.",
+  "software": {
+    "offlinePreparationDefault": true,
+    "explicitOwnerExecutionRequired": true,
+    "querySourceBinding": true,
+    "registeredSellerEvidenceRequired": true,
+    "callerAccountMatchNotSellerRegistrationProof": true,
+    "exactProductAndCustomerRowsChecked": true,
+    "paginationIncludesEmptyPages": true,
+    "repeatedTokensAndBoundsWithholdWholeSet": true,
+    "orderedRepeatedDimensionsAndExpirationsPreserved": true,
+    "typedZeroFalseValuesPreserved": true,
+    "opaqueLegacyCustomerIdentifierNotRetained": true,
+    "authorizationGranted": false,
+    "independentlyVerified": false,
+    "legalRightsVerified": false,
+    "pricesInferred": false
+  },
+  "boundaries": {
+    "classification": "UNCLASSIFIED nonpersonal entitlement metadata only; CUI/classified/unknown/Gov scope withheld",
+    "fips": "No published FIPS endpoint inferred from SDK hostname construction. fipsRequired=true or host AWS_USE_FIPS_ENDPOINT=true stops before SDK clients.",
+    "receiving": "Existing metadata owner/transfer/retention/crypto/product/architecture decision schema reused; declarations are not independently verified ATO/certificates.",
+    "outputs": "Library returns ordered typed records; CLI prints/persists no entitlements/customer IDs/tokens. Owner application must provide independent approved receiving handling."
+  },
+  "verification": {
+    "focusedTests": "src/cloud/aws-marketplace-entitlement-service.test.ts",
+    "testsPassed": 2,
+    "scopedStrictTypecheck": true,
+    "modelStubber": ".work/tmp/marketplace-entitlement-sdk-Xm5qKf/report.json",
+    "modelCases": [
+      {
+        "allPagesIncludingEmpty": true,
+        "orderedRepeatedDimensionsAndExpirations": true,
+        "typedZeroFalseValuesPreserved": true,
+        "legacyOpaqueIdentifierNotRetained": true,
+        "modelConformance": true
+      },
+      {
+        "negative": "caller",
+        "noSuccessfulPartialSet": true
+      },
+      {
+        "negative": "product",
+        "noSuccessfulPartialSet": true
+      },
+      {
+        "negative": "customer",
+        "noSuccessfulPartialSet": true
+      },
+      {
+        "negative": "legacy",
+        "noSuccessfulPartialSet": true
+      },
+      {
+        "negative": "token",
+        "noSuccessfulPartialSet": true
+      },
+      {
+        "negative": "changedSource",
+        "beforeClients": true
+      },
+      {
+        "negative": "fipsRequired",
+        "beforeClients": true
+      },
+      {
+        "negative": "noSeller",
+        "beforeClients": true
+      },
+      {
+        "hostFipsPolicyHeldBeforeClients": true
+      },
+      {
+        "offlinePreparationNoDataOutput": true
+      }
+    ],
+    "sourceProgramSha256": "413e9773873e7977dc462f9ac1675f8574bdf4b35fee119c673cf59b143c3e0a",
+    "actualPublicEntryExportProjectSaveReopen": ".work/tmp/new-sdk-settings-browser-bzbC65/report.json",
+    "actualZip": "existing-seller-product-customer-0.zip",
+    "allExplicitFieldsRetained": true,
+    "ordinarySellerPrerequisiteFalseHeld": true,
+    "actualPackageAndProgramOfflineProof": ".work/tmp/new-sdk-settings-browser-bzbC65/marketplace-offline-prepare/report.json",
+    "actualUnchangedContextPreparation": true,
+    "changedSourceAndHostFipsBeforeSdk": true,
+    "sourceProgramByteExactModelReuse": true,
+    "noLiveAwsRequests": true
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-entitlements_GetEntitlements.html",
+    "https://docs.aws.amazon.com/marketplace/latest/developerguide/entitlement-regions.html",
+    "https://docs.aws.amazon.com/marketplace/latest/userguide/checking-entitlements.html",
+    "https://docs.aws.amazon.com/marketplace/latest/userguide/seller-account-registering.html",
+    "https://docs.aws.amazon.com/general/latest/gr/aws-marketplace.html",
+    "https://docs.aws.amazon.com/service-authorization/latest/reference/list_marketplace-entitlement.html"
+  ],
+  "remaining": [
+    "No independent seller registration/product legal ownership or customer licensing-rights verification; source evidence and effective API permission remain owner prerequisites.",
+    "No GovCloud/CUI/FIPS-required endpoint qualification. Do not relabel data or declare a required decision nonapplicable to fit.",
+    "No result receiver/application entitlements enforcement, purchases, Marketplace metering/billing or prices.",
+    "Legacy customer identifiers, license/dimension filter variants and arbitrary broad seller catalog scans are not offered here.",
+    "Collection is not an atomic snapshot; changing rows during pagination require owner interpretation. Larger than1000pages/16MiB fails visibly without a successful partial set.",
+    "Live seller/API/application acceptance remains unverified."
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/cloud/aws-marketplace-entitlement-service.ts",
+      "sha256": "4781b7b082f612da6946c12f7bb2a2a45eefa926b5c82cd85c0f2dbe1a0243f8"
+    },
+    {
+      "path": "src/cloud/aws-marketplace-entitlement-files.ts",
+      "sha256": "d7e3f95cf8ad0b5a98ca5a41d182750ce310851d114a9c3c08000e37be02d650"
+    },
+    {
+      "path": "src/cloud/aws-metadata-authorization.ts",
+      "sha256": "632505ee4f4345b1540608188e742545b0c2e847c741e2a49adcbbc9663dd5ec"
+    },
+    {
+      "path": "src/cloud/add-service-catalog.ts",
+      "sha256": "98d0f116af1db55fce9b47573e67306d71f467263147c14cdac2ca0637a4ee6b"
+    }
+  ],
+  "registryWrites": false,
+  "wholeProductComplete": false,
+  "awsCalls": 0
+}

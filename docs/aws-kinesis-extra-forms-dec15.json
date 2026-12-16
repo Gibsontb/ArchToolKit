@@ -1,0 +1,30 @@
+{
+  "status": "finite seven-extra-form authoring contract locally verified; not whole Kinesis completion",
+  "service": "amazon-kinesis",
+  "canonical": "taxonomy:kinesisdatastreams",
+  "scope": ["aws_kinesis_account_settings", "aws_kinesis_resource_policy", "community.aws.kinesis_stream", "AWS::Kinesis::Channel", "AWS::Kinesis::ResourcePolicy", "AWS::Kinesis::Stream", "AWS::Kinesis::StreamConsumer"],
+  "sourceTests": "src/cloud/aws-kinesis-expert.test.ts and aws-kinesis-service.test.ts: five passed",
+  "actualSevenGuiExports": ".work/tmp/kinesis-expert-browser-QooGSU/report.json",
+  "actualFinalModule8760HourGui": ".work/tmp/kinesis-expert-browser-2pfsYx/report.json",
+  "finalSixUnchangedGuidesAndNativeArtifacts": ".work/tmp/kinesis-expert-browser-QooGSU/final-guide-reconciliation.json",
+  "offlineChecks": {
+    "terraform": "Two actual downloaded raw roots validated using cached AWS provider 6.74.0; zero diagnostics, no plan/apply or registry download",
+    "native": "Four actual downloaded templates validated by cached cfn-lint 1.61; zero diagnostics",
+    "ansible": "Actual downloaded YAML parsed with PyYAML and arguments/types/choices compared against shipped official community.aws 11.1.0 module data. Final 8760-hour package is current-source exact. No actual Ansible CLI or AWS invocation claimed."
+  },
+  "moduleImplementationEvidence": {
+    "source": "https://raw.githubusercontent.com/ansible-collections/community.aws/11.1.0/plugins/modules/kinesis_stream.py",
+    "local": ".work/tmp/kinesis-expert-browser-QooGSU/official-kinesis_stream.py",
+    "shards": "main requires shards whenever state=present, including updates; absent does not require shards",
+    "retention": "main validates minimum 24 only, retention_action forwards requested hours. Documentation saying maximum168 is stale. Guard permits current service range24–8760, including2555 and8760; no artificial168 cap."
+  },
+  "effects": "Explicit intent for account billing commitment, resource policy, native active delivery, module deletion/encryption disable. Native Channel requires exactly one S3/S3 Tables destination. Guide requires ON_DEMAND source, IAM PassRole/trust, destination/key ownership and actual delivery validation. Intent does not verify these dependencies or grant authority.",
+  "guidedReuse": ".work/tmp/kinesis-expert-browser-QooGSU/guided-reuse.json: configured branch Terraform files and INSPECT.py exact against retained prior artifacts; config object identical but retained test rewrote JSON whitespace, so no exact config-byte claim",
+  "remaining": [
+    "Canonical current raw stream/consumer full offered-form qualification is not established by this extra-form proof; missing canonical review must not be invented.",
+    "No record producer/consumer/replay/checkpoint/cutover operation, effective IAM/key authorization, live quota/availability or deployed delivery acceptance.",
+    "Arbitrary nested expressions/policies/destination combinations require actual owner plan/change-set and runtime verification; no combinatorial qualification claim."
+  ],
+  "liveAwsCalls": 0,
+  "sharedReviewWritten": false
+}

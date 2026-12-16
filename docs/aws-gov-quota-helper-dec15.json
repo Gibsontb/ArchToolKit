@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-15",
+  "scope": "Optional advisory capacity/fetch-quotas.sh for an already reviewed GovCloud migration or greenfield plan",
+  "status": "FINITE_GOV_QUOTA_HELPER_LOCALLY_QUALIFIED",
+  "rootSupplementalRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-gov-quota-helper-dec15.mjs",
+  "implementation": [
+    "Current complete Plan and actual TargetDesign pass the existing receiving-boundary snapshot validator before a runnable Gov helper is emitted; missing/stale/contradictory scope emits a held script before credentials, AWS calls or output.",
+    "Exact reviewed aws-us-gov account and one region; explicit modeled STS and Service Quotas FIPS endpoints; contradictory region, role and endpoint environment settings fail before authentication.",
+    "STS verifies actual caller account and partition, then the same existing five GetServiceQuota reads validate finite nonnegative numbers including zero. Any failed or unavailable read stops without partial output.",
+    "Private temporary output is published by an atomic no-overwrite hard link only after all reads succeed. Existing output is never replaced.",
+    "Both existing Capacity download controls and project assembly supply their already computed Plan/design; no new fields, pane or approval controls.",
+    "Ordinary commercial multi-provider helper output is byte-identical to the prior HEAD implementation."
+  ],
+  "evidence": {
+    "syntheticNativeShell": ".work/tmp/gov-quota-helper-8Nixfd/report.json",
+    "endpointModel": ".work/tmp/gov-quota-helper-8Nixfd/endpoint-model.json",
+    "cases": "Two Gov regions x success/zero/wrong-account/wrong-partition/read-failure/malformed/contradictory-environment/existing-output = 16 actual native-shell cases",
+    "priorRegression": "15 estate/capacity/fetch/estimate/transfer/check tests pass",
+    "typing": "Strict scoped tsc on new helper and fetch-quotas.ts passes",
+    "awsCalls": 0
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/general/latest/gr/servicequotas.html",
+    "https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-endpoints.html"
+  ],
+  "limits": [
+    "Native Bash was exercised with synthetic AWS, jq and ln command stubs; atomic publication used actual Node filesystem hard links. This is not real AWS CLI/jq/GNU-ln integration or live Gov acceptance.",
+    "Generated helper requires GNU/Linux Bash, AWS CLI, jq and GNU ln; no native Windows-shell support is claimed.",
+    "Endpoint model construction proves modeled endpoint selection only, not validated client cryptography, authority, quota increase approval, resource availability or capacity acceptance.",
+    "Quota import retains existing behavior; output provenance is descriptive and does not add import-time freshness or authorization enforcement.",
+    "Verification performed no service expansion, quota requests, live resource changes or credential operations. Root subsequently recorded the finite supplemental integration evidence once."
+  ],
+  "actualUiProof": ".work/tmp/gov-quota-helper-ui-43v7bs/report.json",
+  "actualUiScope": "Supported prior genuine Gov UI Plan imported, review cleared, actual Capacity download emits held script; current Constraints review then actual same Capacity download equals current source all bytes. Only one embedded snapshot literal differs from the native-tested west helper; executable body/account/region exactly identical.",
+  "source": {
+    "src/multicloud/plan/estate/gov-fetch-quotas.ts": "00d77f741b2313528a5b20a2f4d5b6c9187fbd3186c851d18f7413c7388fb682",
+    "src/multicloud/plan/estate/fetch-quotas.ts": "5232cc0d68e28d35e0dc40cffb0972ca69f4e8a90f90df08a16ac179e47b520a"
+  }
+}

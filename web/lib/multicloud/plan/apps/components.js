@@ -21,9 +21,9 @@
  * Pure: every function returns a new Plan and never touches storage.
  */
 
-import { info,              } from '../../../core/findings.js';
+import { error, info,              } from '../../../core/findings.js';
 import { tierOf } from '../intake/grouping.js';
-import { itemId, PLATFORM_VALUES, slugName } from '../options.js';
+import { itemId, PLATFORM_VALUES, slugName,versionsFor } from '../options.js';
 import { defaultTierPattern, GREENFIELD_INGRESS, PATTERN_CATALOG, workloadTypeOf,                        } from '../patterns/index.js';
 import { loadEngine } from '../sizing/load.js';
 import { sizeComponent } from '../sizing/index.js';
@@ -358,8 +358,16 @@ export function regenerateSynthetic(plan      , appRef        , platform        
   const ap = app ? appPlanOf(plan, app.id) : undefined;
   if (!app || !ap || ap.origin !== 'new') return { plan, findings: [] };
   const s = syntheticItems(plan, app.id, platform);
-  const keepW = plan.workloads.filter((w) => !(w.app === app.name && w.synthetic));
-  const keepD = plan.databases.filter((d) => !(d.app === app.name && d.source === 'manual' && d.hosts.length === 0 && isSyntheticDbName(app.name, d.name, ap)));
+  const intentFindings          =[];
+  const keepW = plan.workloads.filter((w) => !(w.app === app.name && w.synthetic && !w.sourceUid && w.id===itemId('workload',w.name) && Object.values(ap.variants).some(cs=>cs?.some(c=>c.kind==='pattern'&&c.servers.includes(w.name)))));
+  const owned=(d         )=>d.app===app.name&&d.source==='manual'&&!d.sourceUid&&!d.sourceKey&&d.hosts.length===0&&d.id===itemId('database',d.name)&&isSyntheticDbName(app.name,d.name,ap);
+  const previous=new Map                   ();for(const d of plan.databases)if(owned(d)){const rows=previous.get(d.id)??[];rows.push(d);previous.set(d.id,rows);}
+  const ambiguous=new Set([...previous].filter(([,rows])=>rows.length!==1).map(([id])=>id));
+  const selected=platform??(ap.platform&&ap.variants[ap.platform]?ap.platform:PLATFORM_VALUES.find(p=>ap.variants[p]));
+  const owners=new Map                         ();for(const c of selected?ap.variants[selected]??[]:[])if(c.kind==='pattern'&&c.tierPattern==='managed-db')for(const name of s.carried[c.id]?.databases??[])owners.set(itemId('database',name),c);
+  const databases=s.databases.filter(d=>!ambiguous.has(d.id)).map(fresh=>{const old=previous.get(fresh.id)?.[0],component=owners.get(fresh.id);return old&&component?retainDatabaseIntent(fresh,old,component,intentFindings):fresh;});
+  for(const id of ambiguous)intentFindings.push(error('apps.new.db-intent-ambiguous',`Generated database identity ${id} is shared by multiple rows. Their facts were retained; reconcile the duplicate identities before regenerating a deployable database.`,{path:id}));
+  const keepD = plan.databases.filter(d=>!owned(d)||ambiguous.has(d.id));
   const variants                                                     = {};
   for (const [p, list] of Object.entries(ap.variants)                                         ) {
     variants[p] = list.map((c) => {
@@ -368,8 +376,24 @@ export function regenerateSynthetic(plan      , appRef        , platform        
       return carried ? { ...c, servers: [...carried.servers], databases: [...carried.databases] } : { ...c, servers: [], databases: [] };
     });
   }
-  const next       = { ...plan, workloads: [...keepW, ...s.workloads], databases: [...keepD, ...s.databases] };
-  return { plan: withAppPlan(next, { ...ap, variants }), findings: [...s.findings] };
+  const vmOwners=new Map                         ();for(const c of selected?ap.variants[selected]??[]:[])if(c.kind==='pattern'&&c.tierPattern==='vm')for(const name of s.carried[c.id]?.servers??[])vmOwners.set(itemId('workload',name),c);
+  const oldVms=new Map                   ();for(const w of plan.workloads)if(w.app===app.name&&w.synthetic&&!w.sourceUid&&w.id===itemId('workload',w.name)){const list=oldVms.get(w.id)??[];list.push(w);oldVms.set(w.id,list);}
+  const workloads=s.workloads.map(fresh=>{const old=oldVms.get(fresh.id),c=vmOwners.get(fresh.id),prior=old?.length===1?old[0]:undefined;if(!prior||!c||!prior.edited?.includes('os')||(c.settings.os?.trim()&&c.settings.os.trim()!==prior.os))return fresh;const compatible=prior.os.startsWith('win')?['li','byol-sa','byol-perpetual'].includes(prior.licence):['free','rhel-byos','sles-byos'].includes(prior.licence);return{...fresh,os:prior.os,...(compatible?{licence:prior.licence}:{}),edited:[...new Set([...(fresh.edited??[]),'os'         ,...(compatible&&prior.edited?.includes('licence')?['licence'         ]:[])])]};});
+  const next       = { ...plan, workloads: [...keepW, ...workloads], databases: [...keepD, ...databases] };
+  return { plan: withAppPlan(next, { ...ap, variants }), findings: [...s.findings,...intentFindings] };
+}
+
+/** Target intent is not a load-sizing result. Copy only explicitly owned choices, never old capacity. */
+function retainDatabaseIntent(fresh         ,old         ,component                 ,findings          )         {
+ const edited=new Set(old.edited??[]),retained=new Set                (),configured=component.settings.engine?.trim();let result={...fresh};
+ // An explicit component engine supersedes a contradictory old row edit. A tier change never calls this helper.
+ if(edited.has('engine')&&(!configured||configured===old.engine)){result.engine=old.engine;result.edition=old.edition;result.version=old.version;retained.add('engine');if(edited.has('edition'))retained.add('edition');if(edited.has('version'))retained.add('version');}
+ else if(old.engine===fresh.engine){if(edited.has('edition')){result.edition=old.edition;retained.add('edition');}if(edited.has('version')){result.version=old.version;retained.add('version');}}
+ if((old.engine==='sqlserver'||old.engine==='mariadb'||old.engine==='oracle')&&result.engine===old.engine){if(edited.has('engine')||edited.has('licence')){result.licence=old.licence;if(edited.has('licence'))retained.add('licence');}if(edited.has('features')){result.features=old.features;retained.add('features');}if(edited.has('dr')){result.dr=old.dr;retained.add('dr');}}
+ if(edited.has('pinService')){result.pinService=old.pinService;retained.add('pinService');}
+ if(edited.has('ha')&&old.engine===result.engine){result.ha=old.ha;retained.add('ha');}
+ if(!versionsFor(result.engine).includes(result.version))findings.push(error('apps.new.db-intent-version',`${result.name}: the retained version ${result.version} does not belong to ${result.engine}. Select a compatible version; the explicit choice was not silently replaced.`,{path:result.id}));
+ if(retained.size)result.edited=[...retained];return result;
 }
 
 function isSyntheticDbName(appName        , dbName        , ap         )          {
@@ -413,3 +437,4 @@ export function withoutServiceSynthetics(plan                                   
   const findings = design.findings.filter((f) => f.code !== 'design.compute.no-subnet' || ![...names].some((n) => f.message.startsWith(`${n}:`)));
   return changed ? { ...design, platforms, findings } : design;
 }
+

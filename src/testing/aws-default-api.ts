@@ -1,0 +1,4 @@
+import{wavePlanFor}from'../ui/multicloud/wave-model.ts';
+/** Synthetic public-constructor fixture, not a normal browser journey. */
+import{emptyPlan}from'../multicloud/plan/store.ts';import{newApplication}from'../multicloud/plan/apps/components.ts';import{chooseAppPlatform}from'../multicloud/plan/apps/recommend.ts';import{userNetworks}from'./network-rows.ts';import{planModel}from'../ui/multicloud/plan-model.ts';
+export function defaultApiFixture(){const b=emptyPlan(),made=newApplication({...b,mode:'new',requirements:{...b.requirements,allowed:['aws'],regions:{aws:{primary:'us-east-1'}}},networks:{aws:userNetworks('aws','us-east-1',{zones:2,tiers:['app','db'],ipv6:false})}},{name:'SYNTHETIC API composition',pattern:'api',load:{environments:['dev','prod'],nonprodPct:25}}),plan=chooseAppPlatform(made.plan,made.app.id,'aws').plan,model=planModel(plan);return{plan,...model,waves:wavePlanFor(plan,model.decision)};}

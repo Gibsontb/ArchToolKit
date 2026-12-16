@@ -27,7 +27,7 @@ import { CLOSE_MARGIN, decidePlan, ENGINE_VERSION, type AnyRule, type EngineOpti
 import { PLATFORM_LABELS, PLATFORM_VALUES } from '../options.ts';
 import { PATTERN_CATALOG, PATTERN_RULES, defaultTierPattern, rankTierPatterns, type RankedTierPattern } from '../patterns/index.ts';
 import type { AppPlan, AppRecommendation, Disposition, ItemDecision, Option, PatternComponent, Plan, PlanDecision, Platform, RuleHit, TierPattern, Workload } from '../types.ts';
-import { appDatabases, appPlanOf, appWorkloads, defaultAppPlan, ensureVariant, findApp, regionsOf, templateFor, withAppPlan } from './components.ts';
+import { appDatabases, appPlanOf, appWorkloads, defaultAppPlan, ensureVariant, findApp, regionsOf, templateFor, withAppPlan,regenerateSynthetic } from './components.ts';
 import { switchPlatform } from './translate.ts';
 
 /** How many summed rule hits a platform's reasons show. */
@@ -241,16 +241,21 @@ export function setTierPattern(plan: Plan, appId: string, componentId: string, t
   if (!ap) return plan;
   const targets = platform ? [platform] : PLATFORM_VALUES.filter((p) => ap.variants[p]);
   const variants = { ...ap.variants };
+  let changed=false;
   for (const p of targets) {
     const list = variants[p];
     if (!list) continue;
     variants[p] = list.map((c) => {
       if (c.id !== componentId || c.kind !== 'pattern') return c;
+      if(c.tierPattern===tierPattern)return c;
+      changed=true;
       const { tierPattern: _t, ...rest } = c;
       return tierPattern ? { ...rest, tierPattern } : rest;
     });
   }
-  return withAppPlan(plan, { ...ap, variants });
+  if(!changed)return plan;
+  const next=withAppPlan(plan, { ...ap, variants });
+  return ap.origin==='new'?regenerateSynthetic(next,appId,ap.platform??platform).plan:next;
 }
 
 /**

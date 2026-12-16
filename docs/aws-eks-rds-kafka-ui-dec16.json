@@ -1,0 +1,147 @@
+{
+  "status": "PUBLIC_MICROSERVICES_COMPONENT_KAFKA_VARIANT_UI_PASS",
+  "build": {
+    "modules": 1247,
+    "assets": 16
+  },
+  "proof": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/report.json",
+  "actual": {
+    "status": "ACTUAL_PUBLIC_MICROSERVICES_EKS_RDS_KAFKA_UI_PASS",
+    "archive": ".work/tmp/aws-managed-container-working-report-83fPMM/managed-container-review.zip",
+    "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-eks-rds-kafka-ui-GGyV4C\\original-public-microservices-plan.json",
+    "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-eks-rds-kafka-ui-GGyV4C\\actual-public-eks-rds-kafka-plan.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-eks-rds-kafka-ui-GGyV4C\\eks-rds-kafka-project.zip",
+    "scope": {
+      "kind": "archtoolkit.aws-new-managed-containers",
+      "v": 1,
+      "planId": "c8f0f558-5513-436d-bf17-d8c1e7d9bf9d",
+      "sourceMigration": false,
+      "guestAutomation": false,
+      "applicationDeploymentVerified": false,
+      "executionPerformed": false,
+      "databaseEngine": "postgres",
+      "environmentPolicy": "RDS applies selected load scaling; EKS retains explicit node limits and Standard MSK has three brokers per environment with actual class/version/storage. No inferred proportional scaling or client/topic readiness.",
+      "targets": [
+        {
+          "item": "w:synthetic-new-managed-container-service-platform",
+          "component": "c:synthetic-new-managed-container-service:platform",
+          "kind": "eks-cluster",
+          "env": "dev",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_eks_cluster.synthetic_new_managed_container_service_platform_app",
+          "supportingTerraformResources": [
+            "aws_eks_node_group.synthetic_new_managed_container_service_platform_app",
+            "aws_ecr_repository.synthetic_new_managed_container_service_platform_app"
+          ]
+        },
+        {
+          "item": "w:synthetic-new-managed-container-service-messaging",
+          "component": "c:synthetic-new-managed-container-service:messaging",
+          "kind": "msk-cluster",
+          "env": "dev",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_msk_cluster.app",
+          "actualSpecification": {
+            "version": "3.9.x",
+            "brokerClass": "kafka.m7g.large",
+            "storageGiB": 1000,
+            "brokerCount": 3,
+            "topicsCreated": false,
+            "clientIdentityConfigured": false,
+            "readinessVerified": false
+          },
+          "supportingTerraformResources": [
+            "aws_cloudwatch_log_group.kafka",
+            "aws_msk_configuration.app",
+            "aws_security_group.kafka_clients"
+          ]
+        },
+        {
+          "item": "d:synthetic-new-managed-container-service-data",
+          "component": "c:synthetic-new-managed-container-service:data",
+          "kind": "database",
+          "env": "dev",
+          "terraformDir": "apps/aws/dev",
+          "terraformResource": "aws_db_instance.synthetic_new_managed_container_service_data_dev",
+          "supportingTerraformResources": []
+        },
+        {
+          "item": "w:synthetic-new-managed-container-service-platform",
+          "component": "c:synthetic-new-managed-container-service:platform",
+          "kind": "eks-cluster",
+          "env": "prod",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_eks_cluster.synthetic_new_managed_container_service_platform_app",
+          "supportingTerraformResources": [
+            "aws_eks_node_group.synthetic_new_managed_container_service_platform_app",
+            "aws_ecr_repository.synthetic_new_managed_container_service_platform_app"
+          ]
+        },
+        {
+          "item": "w:synthetic-new-managed-container-service-messaging",
+          "component": "c:synthetic-new-managed-container-service:messaging",
+          "kind": "msk-cluster",
+          "env": "prod",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_msk_cluster.app",
+          "actualSpecification": {
+            "version": "3.9.x",
+            "brokerClass": "kafka.m7g.large",
+            "storageGiB": 1000,
+            "brokerCount": 3,
+            "topicsCreated": false,
+            "clientIdentityConfigured": false,
+            "readinessVerified": false
+          },
+          "supportingTerraformResources": [
+            "aws_cloudwatch_log_group.kafka",
+            "aws_msk_configuration.app",
+            "aws_security_group.kafka_clients"
+          ]
+        },
+        {
+          "item": "d:synthetic-new-managed-container-service-data",
+          "component": "c:synthetic-new-managed-container-service:data",
+          "kind": "database",
+          "env": "prod",
+          "terraformDir": "apps/aws/prod",
+          "terraformResource": "aws_db_instance.synthetic_new_managed_container_service_data",
+          "supportingTerraformResources": []
+        }
+      ]
+    },
+    "defaultMqRetainedUntilExplicitTierChange": true,
+    "explicitManagedKafkaSelection": true,
+    "twoAzHeldArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-eks-rds-kafka-ui-GGyV4C\\two-az-review.zip",
+    "publicThirdAppAzAddedPreservingTwoDbAzs": true,
+    "actualPublicSaveReload": true,
+    "noInitialInternalStateWrites": true,
+    "awsCalls": 0,
+    "pageErrors": []
+  },
+  "entryBoundary": "Bounded continuation of genuine accepted83fPMM microservices public Plan artifact; not a new homepage/wizard.",
+  "checks": [
+    "Existing default RabbitMQ retained until explicit Components tier-pattern managed-kafka selection.",
+    "Two-AZ choice withheld MSK code; third app subnet/AZ added through public Foundation controls in both environment VPCs.",
+    "Noncolliding .5/24 app subnets preserve existing .3/.4 database subnets; normal focused controls and full committed-field checks used.",
+    "Explicit Kafka3.9.x/m7g.large/1000GiB declarations survive public Save/reload.",
+    "Six actual EKS/RDS/MSK targets across dev/prod, no fake EC2 or retained MQ resource and no source/guest/image runner."
+  ],
+  "limitations": [
+    "Owner client CIDR and EKS/RDS prerequisites remain no-default deployment inputs; none fabricated.",
+    "No topics, clients, application payloads, credentials, deployment, live AWS, processing or recovery acceptance."
+  ],
+  "independentSourceAndProvider": {
+    "status": "PASS",
+    "artifact": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/evidence/independent-artifact.json",
+    "provider": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/evidence/provider-validation/report.json",
+    "validatedRoots": [
+      "apps/aws/dev/",
+      "apps/aws/prod/",
+      "terraform/aws/"
+    ],
+    "rootSelectionAndReuse": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/evidence/root-validation-selection.json",
+    "rootReview": ".work/tmp/aws-eks-rds-kafka-ui-GGyV4C/root-independent-review.json",
+    "serviceEvidence": "docs/aws-eks-rds-kafka-composition-dec16.json"
+  }
+}

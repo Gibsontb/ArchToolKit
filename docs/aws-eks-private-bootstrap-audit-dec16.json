@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-16",
+  "status": "CONFIRMED_EXISTING_PROFILE_CODE_GAP_READ_ONLY",
+  "facts": ".work/tmp/eks-private-bootstrap-existing-archive-facts.json",
+  "actualAcceptedArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-managed-container-working-report-0y6S2t\\managed-container-review.zip",
+  "actualArchiveSha256": "5a93a1dcca8e4b625513333b9dcfb9e0806d5160f1065101049941ca07a15182",
+  "normalUiOrProviderReplayed": false,
+  "liveAwsCalls": 0,
+  "findings": [
+    {
+      "code": "eks.private-bootstrap.missing-service-paths",
+      "evidence": "Both app roots deploy private-only EKS managedAL2023 nodes, CNI/core addons and PodIdentity agent in appsubnets. Exact Foundation contains only gatewayS3 and interfaceSSM/SSMmessages/EC2messages/logs/monitoring; noECRAPI/DKR/EC2/EKSAuth/STSendpoints, noNAT/IGW/egressOnly/default-route.",
+      "impact": "No declared reachable ECR API/registry path for node/addon images and no EC2 API path for VPC CNI. PodIdentity requires EKSAuth path when used. Local provider validation cannot prove or repair missing service connectivity."
+    },
+    {
+      "code": "eks.private-bootstrap.actual-node-sg",
+      "evidence": "Cluster vpc_config adds FoundationappSG; managed nodegroup has no launchtemplate/customSG configuration. AWS documents that extra cluster SGs attach control-plane ENIs, not nodegroups. Auto clusterSG attaches managed nodes.",
+      "impact": "A new endpoint SG allowing only FoundationappSG would still omit actual node-origin traffic. Existing FoundationinterfaceendpointSGallowsVPCcidr443, so that specific SG does cover nodeIPs for its existing endpoints; missingservices remain the gap."
+    },
+    {
+      "code": "eks.application-network.prerequisite",
+      "evidence": "FoundationDBSGallows5432/3306etc fromFoundationappSG. Actualmanagednodegroup defaults toclusterSG; no securitygroups-for-pods or application networking resources are emitted. MQbroker usesFoundationappSG; it has ICMPingress but no5671/management443ingress.",
+      "impact": "Owner must establish real Pod/node→RDS/MQ rules with the actual node/pod SG. No application pods are emitted and existing finite EKS scope does not prove this connectivity. Do not falsely call clusterSG the appSG in guide or grant broad allVPCaccess as bootstrapfix."
+    }
+  ],
+  "minimalProfileOnlyProposal": {
+    "activation": "Existing scoped managed EKS wrapper context only; no new publicflag and no plaincontainers/EKSresourceauthoring changes.",
+    "resources": [
+      "One per-profile endpoint securitygroup in selectedFoundationVPC",
+      "TCP443 ingress from actual aws_eks_cluster.app.vpc_config[0].cluster_security_group_id",
+      "Four interfaceendpoints ecr.api,ecr.dkr,ec2,eks-auth with privateDNS in exactappsubnets; existingFoundationS3/logs/SSM reused"
+    ],
+    "dependencyOrder": "Cluster→actualclusterSG endpointingress→privateendpoints→managednodegroup. Explicit nodegroup depends_on endpoints plus existing nodeECRread/worker/CNI policies; preserve CNI/core addon behavior.",
+    "ownership": "Selected environments must use distinctactualnewFoundationVPCs, or reconcile pre-existing/privateDNS endpoint ownership explicitly beforeexport. No secondper-env privateDNSowner in sameVPC.",
+    "guide": "Explain approvedprivatecontroller access, actualnodeclusterSG versusFoundationappSG, PodIdentity app-association/usercode prerequisites, reviewed applicationRDS/MQ ingress; no liveReadyorapplicationclaim.",
+    "tests": "One focused IR topology/dependency regression +plainbuilderbyteparity; bounded supportedacceptedPlan→Reports delta; validateonly2changedapp roots, reuseexactFoundation/backend; noSDK/fulljourneymatrix."
+  },
+  "primary": [
+    {
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/private-clusters.html",
+      "claim": "Private clusters need ECRAPI/DKR+S3 for ECR pulls, EC2 API paths for relevantservices and EKSAuth endpoint for PodIdentity withoutoutboundinternet."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html",
+      "claim": "DefaultclusterSG attaches managednodeinterfaces; optionaladditionalclusterSGs do not attach managednodegroups."
+    }
+  ],
+  "noProductionChanges": true
+}

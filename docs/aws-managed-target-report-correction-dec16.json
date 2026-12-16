@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-16",
+  "status": "ACTUAL_DOWNLOADED_REPORT_CORRECTION_LOCALLY_VERIFIED",
+  "problem": "Default API and Messaging main project reports fell through to generic planning-server tables despite exporting actual managed service resources.",
+  "change": "Show actual environment-scoped Lambda/REGIONAL REST/RDS or private RabbitMQ targets, Terraform roots/resource addresses and relevant supporting resources or actual broker specifications. Keep owner artifact, authorization, queue, network and live acceptance prerequisites explicit.",
+  "source": "src/ui/multicloud/project.ts",
+  "buildModules": 1216,
+  "api": {
+    "finalReport": ".work/tmp/aws-default-api-working-report-83ELXA/report.json",
+    "finalArchiveSha256": "ef3d4608d059187e50b0da39adf358172ab009f0a75c3631f737ec4d578899d7",
+    "proof": ".work/tmp/aws-default-api-working-report-83ELXA/managed-target-report-delta.json",
+    "currentSourceFilesExact": 133,
+    "actualTargets": 6,
+    "terraformPathsAndBytesExactPriorAccepted": 26,
+    "priorReport": ".work/tmp/aws-default-api-working-report-RB3Tkp/report.json"
+  },
+  "messaging": {
+    "finalReport": ".work/tmp/aws-default-messaging-working-report-LaPEYo/report.json",
+    "proof": ".work/tmp/aws-default-messaging-working-report-LaPEYo/managed-target-report-delta.json",
+    "independentArtifact": ".work/tmp/aws-default-messaging-working-report-LaPEYo/independent-artifact.json",
+    "currentSourceFilesExact": 129,
+    "actualTargets": 2,
+    "terraformPathsAndBytesExactPriorValidated": 24,
+    "priorReport": ".work/tmp/aws-default-messaging-working-report-l689l1/report.json"
+  },
+  "normalFlow": "Previously captured genuine homepage input, supported public plan import, explicit public Save/reload and actual Reports download; no internal state injection or claim of a new full wizard run.",
+  "verificationTool": "tools/check-managed-report-target-delta.mjs",
+  "providerRepeated": false,
+  "acceptedRecordersReplayed": false,
+  "catalogOrBroaderGatesClosed": false,
+  "liveAwsCalls": 0
+}

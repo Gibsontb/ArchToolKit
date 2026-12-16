@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_CANONICAL_GUIDED_AND_RAW_AUTHORING_LOCALLY_QUALIFIED",
+  "canonical": "taxonomy:opensearchserverless",
+  "alias": "opensearch-service-serverless",
+  "guided": [
+    "aws_service_opensearch_serverless"
+  ],
+  "raw": [
+    "aws_opensearchserverless_access_policy",
+    "aws_opensearchserverless_collection",
+    "aws_opensearchserverless_collection_group",
+    "aws_opensearchserverless_lifecycle_policy",
+    "aws_opensearchserverless_security_config",
+    "aws_opensearchserverless_security_policy",
+    "aws_opensearchserverless_vpc_endpoint"
+  ],
+  "actualProof": ".work/tmp/opensearch-raw-current-5QJ8pi/report.json",
+  "sourceBaseline": ".work/tmp/opensearch-raw-source-7ofceU/report.json",
+  "guidedReuse": ".work/tmp/opensearch-canonical-audit-907BeT/guided-reuse.json",
+  "expressionDelta": ".work/tmp/opensearch-raw-browser-Z7IS1Y/report.json",
+  "source": {
+    "src/cloud/aws-opensearch-raw-expert.ts": "180b8115331b640a0af3848624257721d1e012ac9367591a7088d9b52ac1cb3f",
+    "src/cloud/aws-opensearch-raw-expert.test.ts": "52cb4a7bad87e889f57a08aad3e990300595cdb73cef69077da35d71825fd70b",
+    "src/terraform/aws-raw-contracts.ts": "ff8e62264e8a86b751253da2d2955c78fa8fa576c0629e844583e48f701fee84",
+    "src/cloud/aws-opensearch-serverless-service.ts": "3d39e4883f6ae8c52a7b8e7377b72dfe3b261ba83fb117243d52f837db79b3c8"
+  },
+  "focusedTests": 3,
+  "proposal": "Accept the complete finite currently offered canonical guided setup and seven raw authoring interfaces on their explicit resource/setup contract; this is not whole-product, effective policy, data-plane or live operations completion. Preserve alias native9 evidence separately; CollectionIndex unknown operational semantics remains explicit.",
+  "evidence": {
+    "requirements": "Exact canonical offered surface is one composite guided builder plus seven raw resources. Guided builds a collection, encryption/network/data policies, scoped policies on approved existing same-account roles and an example mapping file; it does not create an index or move documents. Raw resources are independent authoring interfaces with existing dependency references.",
+    "implementation": "Isolated raw helper enforces bounded duplicate-aware literal policy JSON, preserves genuine variables/functions/resource attributes/heredocs, corrects all six federation claim-name fields to freeform and retains every type/generation/network/retention option. Three policy editors are multiline and exact data/retention options suggested. Seven Terraform-specific procedures distinguish real provider delete behavior from native Retain.",
+    "input-validation": "Three focused tests pass. Actual7 UI retains intent holds, malformed/duplicate/primitive JSON noecho guards and all six claim-name controls across conditional federation-mode sections; selected mode/values restored before final export. Compiled1186 extra resource-reference delta confirms preservation without claiming undefined external resource validity.",
+    "code-export": "All seven actual downloaded baseline ZIPs match current builder file sets and all bytes. Guided two previous normal UI ZIPs match all seven current builder files (including procedure/mapping); exact receipts and archive hashes retained.",
+    "provider-validation": "Seven actual baseline roots pass AWS6.74 offline init/validate with zero diagnostics, no registry download/plan/apply. Two unchanged guided roots reuse actual valid AWS5.100 receipts (~>5.0 matches unchanged module constraint); no guided/provider matrix replay.",
+    "browser-flow": "Existing canonical Service/Build with/Service resource flow used for seven actual raw exports; normal guided receipts retained exactly. Initial harness assumed inactive conditional claim controls were always rendered, then correctly selected each mode/block and restored original state; first four successful ZIPs retained, only remaining forms continued.",
+    "procedures": "Guided existing setup order, role precondition, network/data/IAM combination, index-mapping and signed-client instructions retained exactly. Raw guides cover seven distinct setup/lifecycle/dependency/retention contracts, reviewed plan/apply and recovery limits. No index/datacopy client added; raw standalone resources do not inherit CloudFormation Retain.",
+    "cost-inputs": "Guided/raw actual OCU/standby/storage/endpoint/KMS/transfer/log operations and regional terms must be supplied/reviewed by owner; no fabricated quotes, capacity reservation or savings.",
+    "data-boundary": "Synthetic IDs/names/invalid example domains only, no credentials/documents/users/AWS calls. Owner account/region/reference, state ownership, retention and applicable boundary/crypto/APL/ATO requirements are explicit prerequisites; generated intent does not independently verify them."
+  },
+  "fixtureNotes": [
+    "Collection encryption_config accurately advertises HCL expression/list placeholder. Test fixture initially used an object, then omitted an object-type key; final accepted fixture is [{aws_owned_key:true,kms_key_arn:null}]. Failures retained and only Collection GUI/export/provider root repeated; no product shape coercion/guard added.",
+    "First four successful UI exports plus later three are bound by exact per-ZIP source hashes. All final7 code matches current source; only the separately tested expression compatibility predicate changed after baseline build, affecting no baseline bytes."
+  ],
+  "limits": [
+    "No arbitrary nested policy/HCL semantic combinations, effective IAM/data/network access, regional availability, FIPS module/ATO/production authorization, live service creation, index/query/ingest, re-encryption, actual retention or recovery verified.",
+    "CollectionIndex native operational semantics remain unknown in current primary reference; canonical raw/guided evidence does not resolve that separate alias-native gap.",
+    "No data migration, index API client, backup/copy, new platform service, native schema regeneration or main VM/MySQL project changes."
+  ],
+  "awsCalls": 0,
+  "sharedReviewWrites": true,
+  "rootRecordExecutedOnce": true
+}

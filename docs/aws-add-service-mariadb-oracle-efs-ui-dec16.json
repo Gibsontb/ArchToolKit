@@ -1,0 +1,57 @@
+{
+  "status": "ACTUAL_EXISTING_ADD_SERVICE_TWO_ENGINE_CONTINUATIONS_PASS",
+  "date": "2026-12-16",
+  "build": "1277 modules / 16 assets",
+  "journey": "Supported prior genuine database public Plan → existing New application card → one File Share app → AWS → explicit EFS Service → matching dev/prod25 → Save/reload → one combined Reports ZIP",
+  "proofs": [
+    {
+      "engine": "mariadb",
+      "ui": ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/report.json",
+      "publicPlan": ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/actual-public-two-app-plan.json",
+      "artifact": ".work/tmp/aws-add-service-mariadb-efs-ui-L4B2gC/ui-archive-contract.json",
+      "zip": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-mariadb-efs-ui-L4B2gC\\mariadb-efs-two-app-project.zip",
+      "sha256": "497f0de0013f572300fd0a49f56bc7b1b1862c265225799fe1ab45716669474f",
+      "originalDatabaseAppAndIntentDeepEqual": true,
+      "ownerInputsNotFabricated": true
+    },
+    {
+      "engine": "oracle",
+      "ui": ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/report.json",
+      "publicPlan": ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/actual-public-two-app-plan.json",
+      "artifact": ".work/tmp/aws-add-service-oracle-efs-ui-36mlZ9/ui-archive-contract.json",
+      "zip": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-oracle-efs-ui-36mlZ9\\oracle-efs-two-app-project.zip",
+      "sha256": "e6a9c1406f233285f27471a543bcc68a5286abfa640c45d6d4c49f7529f11075",
+      "originalDatabaseAppAndIntentDeepEqual": true,
+      "ownerInputsNotFabricated": true
+    }
+  ],
+  "scope": {
+    "actualTargetsPerZip": 4,
+    "manifestItemsPerZip": 2,
+    "sharedFoundationPerZip": 1,
+    "sharedBackendPerZip": 1,
+    "mariaAvailability": "prod RDS-managed standby / dev Single-AZ",
+    "oracleAvailability": "Single-AZ",
+    "noSourceGuestImagesPendingOrVmMonitoring": true,
+    "noEfsDatabaseMountOrApplicationBinding": true
+  },
+  "limits": [
+    "No new homepage wizard replay; prior genuine database input provenance is preserved.",
+    "No internal writes or ZIP stitching.",
+    "Owner EFS IAM/POSIX/client and Oracle RU/SID/client-SG variables have no defaults and no fabricated values.",
+    "No AWS calls, Terraform plan/apply, database connection, EFS client mount or recovery verification."
+  ],
+  "independentVerification": "Coverage owns current-source and cached provider receipts; link when complete.",
+  "currentOracleGuideReportOnly": {
+    "report": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/report.json",
+    "jsonDelta": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/json-delta.json",
+    "standalone": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/standalone-oracle-project.zip",
+    "pair": ".work/tmp/aws-oracle-guide-report-ui-qp8iQZ/oracle-efs-pair-project.zip",
+    "allTerraformPathsAndBytesExact": true,
+    "standaloneTerraformFiles": 22,
+    "pairTerraformFiles": 26,
+    "jsonChangesOnlySavedAt": true,
+    "otherChanges": "Oracle-specific guide/README/report prose; no file additions or removals",
+    "noWizardOrFieldOrProviderReplay": true
+  }
+}

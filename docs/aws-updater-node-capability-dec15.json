@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "status": "UPDATER_NODE_CAPABILITY_GUARD_LOCALLY_QUALIFIED",
+  "changedProductionFile": "update.bat",
+  "defect": "Updater accepted Node22.6 although mandatory final tools/build.mjs requires module.stripTypeScriptTypes introduced22.13. A user could finish lengthy refreshes then fail rebuilding on a version accepted by the updater.",
+  "fix": "Require Node22.13+ and execute the actual stripTypeScriptTypes capability probe before showing any update selections; missing/unsupported runtime errors consistently state capable22.13+/prefer current LTS. Existing update version-stamp/refresh/Git flow unchanged.",
+  "proof": ".work/tmp/updater-node-probe-35Af1d/report.json",
+  "verification": "Exact updater prefix in isolated workspace fixture, real Windows CMD/actual Node executable with child-only version/API mocks. Node22.6/22.12 rejected;22.13 capability accepted; newer missing/throwing API rejected; actual host Node accepted; missing child-only PATH rejected.",
+  "fixtureCases": 7,
+  "versionMocksAreActualInstalledVersions": false,
+  "realUpdaterRefreshExecuted": false,
+  "installerExecuted": false,
+  "networkCalls": 0,
+  "gitOperations": 0,
+  "systemPathOrRegistryChanges": 0,
+  "versionStampFlowPreserved": true,
+  "broaderGateClosed": false
+}

@@ -1,6 +1,6 @@
 import{inventoryVmSourceUid,type Inventory,type InventoryVm}from'./inventory.ts';
 import{isDestinationVm,type DestinationScope}from'./estate-cost.ts';
-import{parseAwsEc2RateObservation,type Ec2RateObservation}from'./aws-price-observation.ts';
+import{parseAwsComputeRateInput,type ComputeRateObservation}from'./aws-compute-rate-input.ts';
 import{calculateAwsComputePortfolio,EC2_MIXED_OS_PORTFOLIO_SCOPE}from'./aws-compute-portfolio.ts';
 import{INVENTORY_ASSIGNMENT_QUOTE_MAX_BYTES}from'./aws-assignment-json.ts';
 export interface AssignmentSource{readonly uid:string;readonly fingerprint:string;readonly vm:InventoryVm}
@@ -22,8 +22,8 @@ export function calculateInventoryAssignment(snapshot:AssignmentSnapshot,decisio
  const coverage=assignmentCoverage(snapshot,decisions);if(!reviewed||!coverage.complete)throw Error('Review every selected VM once or record an exclusion; resolve changed/missing/duplicate identities first.');
  if(!coverage.assigned)throw Error('At least one selected VM needs an explicit target; no all-excluded compute price.');
  const quoteMap=new Map<string,unknown>();for(const row of quotes){if(quoteMap.has(row.id))throw Error('Duplicate quote ID.');quoteMap.set(row.id,row.report);}
- const groups=new Map<string,{id:string;platform:string;observationId:string;hours:string;instances:number}>(),used=new Set<string>(),parsed=new Map<string,Ec2RateObservation>();
- for(const row of snapshot.rows){const d=decisions.get(row.uid)!;if(d.action==='exclude')continue;if(d.platform!=='LINUX'&&d.platform!=='WINDOWS_LI')throw Error('Each target requires explicit supported OS/licensing.');const report=quoteMap.get(d.quoteId??'');if(!report)throw Error('The selected VM references a missing quote.');let quote=parsed.get(d.quoteId!);if(!quote){quote=parseAwsEc2RateObservation(report);parsed.set(d.quoteId!,quote);}if(d.platform!==(quote.operatingSystem==='Windows'?'WINDOWS_LI':'LINUX'))throw Error('Target OS/licensing does not match the quote.');
+ const groups=new Map<string,{id:string;platform:string;observationId:string;hours:string;instances:number}>(),used=new Set<string>(),parsed=new Map<string,ComputeRateObservation>();
+ for(const row of snapshot.rows){const d=decisions.get(row.uid)!;if(d.action==='exclude')continue;if(d.platform!=='LINUX'&&d.platform!=='WINDOWS_LI')throw Error('Each target requires explicit supported OS/licensing.');const report=quoteMap.get(d.quoteId??'');if(!report)throw Error('The selected VM references a missing quote.');let quote=parsed.get(d.quoteId!);if(!quote){quote=parseAwsComputeRateInput(report);parsed.set(d.quoteId!,quote);}if(d.platform!==(quote.operatingSystem==='Windows'?'WINDOWS_LI':'LINUX'))throw Error('Target OS/licensing does not match the quote.');
   const key=JSON.stringify([d.platform,d.quoteId,d.hours]);let group=groups.get(key);if(!group){group={id:'mapped-'+(groups.size+1),platform:d.platform,observationId:d.quoteId!,hours:d.hours??'',instances:0};groups.set(key,group);}group.instances++;used.add(d.quoteId!);
  }
  const mapping={scope:EC2_MIXED_OS_PORTFOLIO_SCOPE,currency:'USD',mappingReviewed:true,observations:quotes.filter(q=>used.has(q.id)),groups:[...groups.values()]};const result=calculateAwsComputePortfolio(mapping);

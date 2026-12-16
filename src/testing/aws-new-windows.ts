@@ -1,0 +1,3 @@
+import{newLinuxFixture}from'./aws-new-linux.ts';import{afterWorkloadEdit}from'../ui/multicloud/grid-model.ts';import{planModel}from'../ui/multicloud/plan-model.ts';import{wavePlanFor}from'../ui/multicloud/wave-model.ts';
+/** Pure supported Servers-OS edit equivalent; not a normal UI proof. */
+export async function newWindowsFixture(){const f=await newLinuxFixture(),plan={...f.plan,name:'Synthetic commercial Windows',workloads:f.plan.workloads.map(w=>afterWorkloadEdit(w,{...w,os:'win-2022',edited:[...(w.edited??[]),'os']},f.plan.workloads))},m=planModel(plan);return{plan,decision:m.decision,design:m.design,waves:wavePlanFor(plan,m.decision)};}

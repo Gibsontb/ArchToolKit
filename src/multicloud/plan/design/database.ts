@@ -1,3 +1,4 @@
+import{newSqlServerPlanClass}from'../aws-new-sqlserver.ts';
 /**
  * Databases: each database placed on a service becomes a `DbTarget`: class
  * or shape, storage, HA, licence model in the provider's spelling, backup
@@ -362,7 +363,7 @@ export const databaseMapper: DesignMapper = {
           classOrShape = fit?.type ?? '';
         }
       } else {
-        classOrShape = classFor(service, db);
+        classOrShape = service==='aws-rds'?newSqlServerPlanClass(ctx.plan,classFor(service,db)):classFor(service, db);
         if (!classOrShape) {
           findings.push(warning('design.db.no-class', `${db.name}: no ${DB_SERVICES[service].label} class fits ${db.vcpu} vCPU / ${db.ramGib} GiB; set one by hand.`, {
             path: overrideKey('db', db.id, 'class'),

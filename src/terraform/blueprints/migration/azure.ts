@@ -12,6 +12,7 @@
  */
 
 import { error, info, warning, type Finding } from '../../../core/findings.ts';
+import { azureItemResourceName as itemResourceName } from '../../../multicloud/plan/execute/contract.ts';
 import { familyOf } from '../../../core/ip.ts';
 import type { Blueprint, BlueprintValues } from '../../../kit/blueprint.ts';
 import { num as numberOf, str as valueOf } from '../../../kit/blueprint.ts';
@@ -71,6 +72,7 @@ import {
   variable,
   vmColumns,
   vmLocalEntry,
+  VM_COLUMN_NAMES,
   PLAN_ID_INPUT,
   ansibleInventoryOutput,
   vmSource,
@@ -701,6 +703,15 @@ const LICENCE_TYPE: Readonly<Record<string, string>> = { ahb: 'Windows_Server', 
 /** The dedicated host SKU that fits a size's family, for the rare dedicated-host row. */
 const hostSku = (size: string): string => (/^Standard_E/.test(size) ? 'Esv5-Type1' : /^Standard_F/.test(size) ? 'Fsv2-Type2' : 'Dsv5-Type1');
 
+const AZURE_COMPUTE_KEY_UPGRADE = `# Azure compute identity and existing state
+
+Planner-generated compute grids now carry each immutable workload ResourceKey. Display names, renames, row order and migration waves do not change that key. Legacy standalone grids with a blank ResourceKey retain their Name key.
+
+Before adopting this export into an existing state, compare the old state addresses and cutover map against the new grid. A previous Name key and a new workload ResourceKey are different Terraform addresses. Review every VM, NIC, disk, backup and monitoring reference. Do not apply a plan that unexpectedly destroys, recreates or imports an existing resource twice. This package does not move state, import resources or delete anything automatically; state transitions require the owner's explicit reviewed mapping and protected state backup.
+
+The cutover map is keyed by ResourceKey and contains explicitly observed vm_id, nic_id and os_disk_id ARM IDs. Obtain those IDs from the actual migrated VM and its native network/OS-disk metadata, not names alone. Empty cutover maps adopt no VMs. Inspect the resulting plan before applying; local schema validation does not establish live ownership, migration success or safe state adoption.
+`;
+
 function azureCompute(): Blueprint {
   return {
     id: 'azure_mig_compute',
@@ -708,7 +719,7 @@ function azureCompute(): Blueprint {
     group: MIGRATION_GROUP,
     description: 'A Linux or Windows VM per rebuild row (Trusted Launch, platform patching, Azure Hybrid Benefit or BYOS from the licence column, dual-stack NIC, customer-managed disk encryption), data disks, and the replicated rows adopted after cutover with import blocks. Writes local.mig_vms.',
     inputs: [
-      gridInput('vms', 'VMs', vmColumns(SIZES, ['Premium_LRS', 'PremiumV2_LRS', 'StandardSSD_LRS']), DEFAULT_VMS, 'One row per VM. Image: mkt:<publisher>:<offer>:<sku> or var:<name>. Disks: type:GiB, the first is the OS disk.'),
+      gridInput('vms', 'VMs', [...vmColumns(SIZES, ['Premium_LRS', 'PremiumV2_LRS', 'StandardSSD_LRS']), { name: 'ResourceKey' }], DEFAULT_VMS, 'One row per VM. ResourceKey is an optional immutable workload identity; planner exports supply it. Blank legacy keys retain Name. Image: mkt:<publisher>:<offer>:<sku> or var:<name>. Migration boot-disk identity must be independently verified.'),
       { id: 'ssh_public_key_var', label: 'SSH key variable', control: 'text', default: 'ssh_public_key' },
       { id: 'windows_admin_password_var', label: 'Windows admin password variable', control: 'text', default: 'windows_admin_password', hint: 'Azure requires one at create: a sensitive variable, set as TF_VAR_… and never written.' },
       PLAN_ID_INPUT,
@@ -718,7 +729,15 @@ function azureCompute(): Blueprint {
     build: (values: BlueprintValues) => {
       const findings: Finding[] = [];
       const lz = lzRef(values);
-      const vms = parseVms(valueOf(values, 'vms'), 'Premium_LRS', findings, valueOf(values, 'plan_id'));
+      const vmText = valueOf(values, 'vms'), seenKeys = new Set<string>();
+      for (const row of parseGrid(vmText, [...VM_COLUMN_NAMES, 'ResourceKey'])) {
+        if (!row.Name) continue;
+        const key = row.ResourceKey || row.Name;
+        if (seenKeys.has(key)) findings.push(error('tf.mig.azure-duplicate-resource-key', 'Duplicate Azure compute resource identity. Supply distinct immutable ResourceKey values; no row is silently removed.', { path: 'vms' }));
+        seenKeys.add(key);
+      }
+      if (findings.some(f => f.severity === 'error')) return { files: {} as Record<string, string>, findings };
+      const vms = parseVms(vmText, 'Premium_LRS', findings, valueOf(values, 'plan_id'), true);
       const sshVar = ident(valueOf(values, 'ssh_public_key_var', 'ssh_public_key'));
       const pwVar = ident(valueOf(values, 'windows_admin_password_var', 'windows_admin_password'));
       const anyWindows = vms.some((v) => v.kind === 'windows' && v.method === 'rebuild');
@@ -727,7 +746,11 @@ function azureCompute(): Blueprint {
       for (const vm of vms) if (hostKey(vm)) hosts.set(hostKey(vm), { sku: hostSku(vm.size), zoneIndex: vm.zoneIndex });
       const imageVars: HclBlock[] = [];
       const entries: Record<string, string> = {};
+      const physicalNames = new Set<string>();
       for (const vm of vms) {
+        const physicalName=vm.resourceKey?itemResourceName(valueOf(values,'plan_id'),vm.resourceKey):vm.name;
+        if(physicalNames.has(physicalName.toLowerCase())) findings.push(error('tf.mig.azure-native-name-collision','Azure native VM names collide. Export is withheld; no source is removed or silently renamed.',{path:'vms'}));
+        physicalNames.add(physicalName.toLowerCase());
         const img = vm.image;
         let image = 'null';
         let imageId = 'null';
@@ -742,6 +765,7 @@ function azureCompute(): Blueprint {
         const dataType = vm.data.some((d) => d.type === 'PremiumV2_LRS');
         if (dataType && vm.zone === '') findings.push(warning('tf.mig.azure-premiumv2-zone', `${vm.name}: Premium SSD v2 needs a zone.`, { path: 'vms' }));
         entries[vm.key] = vmLocalEntry(vm, {
+          resource_name: q(physicalName),
           subnet: `${lz}.subnet_ids[${q(`${vm.network}/${vm.tier}/${vm.zone}`)}]`,
           resource_group: `${lz}.resource_group[${q(vm.network)}]`,
           image,
@@ -753,10 +777,11 @@ function azureCompute(): Blueprint {
         });
         if (vm.cores) findings.push(info('tf.mig.azure-cores', `${vm.name}: Azure limits active cores with a constrained size (e.g. Standard_E16-8ds_v5) rather than a core count; use one in the Size column.`, { path: 'vms' }));
       }
+      if(findings.some(f=>f.severity==='error'))return{files:{} as Record<string,string>,findings};
       const disks: Record<string, unknown> = {};
       for (const vm of vms.filter((v) => v.method === 'rebuild')) {
         vm.data.forEach((d, i) => {
-          disks[`${vm.key}-data${i + 1}`] = { vm: vm.key, type: d.type, gib: d.gib, lun: i, caching: d.type === 'PremiumV2_LRS' || d.type.startsWith('Ultra') ? 'None' : 'ReadOnly' };
+          disks[`${vm.key}-data${i + 1}`] = { vm: vm.key, resource_name: `${vm.resourceKey ? itemResourceName(valueOf(values, 'plan_id'), vm.resourceKey) : vm.name}-data${i + 1}`, type: d.type, gib: d.gib, lun: i, caching: d.type === 'PremiumV2_LRS' || d.type.startsWith('Ultra') ? 'None' : 'ReadOnly' };
         });
       }
       const blocks: (HclBlock | string)[] = [
@@ -764,17 +789,17 @@ function azureCompute(): Blueprint {
         ...consumerPreamble('azure', values),
         sshKeyVariable(sshVar),
         ...(anyWindows ? [secretVariable(pwVar, 'The local administrator password of the Windows VMs (Azure requires one at create; Ansible replaces it with the domain\'s).')] : []),
-        // Azure cannot look a VM's NIC or OS disk up from the VM, so each adopted VM brings all three ids.
+        // Require the explicitly observed VM, NIC and OS-disk identities for adoption.
         variable(
           'cutover_instance_ids',
           'map(object({\n    vm_id      = string\n    nic_id     = string\n    os_disk_id = string\n  }))',
-          'Replicated VMs to adopt after cutover: name (as in the grid) to the resource ids Azure Migrate created (the VM, its network interface and its OS disk). Fill cutover.auto.tfvars once they are running, and apply again. Empty adopts nothing.',
+          'Replicated VMs to adopt after owner review: immutable ResourceKey (legacy blank-key grids use Name) to explicitly observed VM, NIC and OS-disk ARM IDs. Reconcile existing state before changing old name keys. Empty adopts nothing.',
           { default: '{}' },
         ),
         ...imageVars,
         {
           type: 'locals',
-          comment: 'Every VM in the grid, by name: the compute contract (local.mig_vms) the backup and monitoring blueprints read.',
+          comment: 'Every VM by immutable ResourceKey (legacy blank-key rows use Name). Guest/display names remain separate.',
           attributes: [
             { name: 'mig_vms', value: x(hcl(Object.fromEntries(Object.entries(entries).map(([k, v]) => [k, e(v)])), 1)) },
             { name: 'mig_rebuild', value: x('{ for k, v in local.mig_vms : k => v if v.method == "rebuild" }') },
@@ -811,7 +836,7 @@ function azureCompute(): Blueprint {
       }
       const nic = res('azurerm_network_interface', 'vm', {
         for_each: x('local.mig_rebuild'),
-        name: x('"${each.key}-nic"'),
+        name: x('"${each.value.resource_name}-nic"'),
         location: x(`${lz}.location`),
         resource_group_name: x('each.value.resource_group'),
         accelerated_networking_enabled: true,
@@ -843,16 +868,16 @@ function azureCompute(): Blueprint {
         nic,
         res('azurerm_linux_virtual_machine', 'vm', {
           for_each: x('{ for k, v in local.mig_rebuild : k => v if v.kind == "linux" }'),
-          name: x('each.key'),
+          name: x('each.value.resource_name'),
           ...vmCommon,
           admin_username: 'ansible',
           disable_password_authentication: true,
-          custom_data: x(`base64encode(${withHost('local.mig_bootstrap_linux')})`),
+          custom_data: x(`base64encode(${withHost('local.mig_bootstrap_linux', 'each.value.name')})`),
         }, [blk('admin_ssh_key', { username: 'ansible', public_key: x(`var.${sshVar}`) }), osDisk, imageRef, identity, ignoreChanges(['custom_data', 'source_image_reference', 'admin_ssh_key'])]),
         ...(anyWindows ? [res('azurerm_windows_virtual_machine', 'vm', {
           for_each: x('{ for k, v in local.mig_rebuild : k => v if v.kind == "windows" }'),
-          name: x('each.key'),
-          computer_name: x('substr(each.key, 0, 15)'),
+          name: x('each.value.resource_name'),
+          computer_name: x('substr(each.value.name, 0, 15)'),
           ...vmCommon,
           admin_username: 'azureadmin',
           admin_password: x(`var.${pwVar}`),
@@ -871,7 +896,7 @@ function azureCompute(): Blueprint {
         }, [ignoreChanges(['protected_settings'])], 'WinRM over HTTPS for Ansible, from the management ranges only.')] : []),
         res('azurerm_managed_disk', 'data', {
           for_each: x('local.mig_data_disks'),
-          name: x('each.key'),
+          name: x('each.value.resource_name'),
           location: x(`${lz}.location`),
           resource_group_name: x('local.mig_vms[each.value.vm].resource_group'),
           storage_account_type: x('each.value.type'),
@@ -889,7 +914,7 @@ function azureCompute(): Blueprint {
           caching: x('each.value.caching'),
         }),
       );
-      // Adopting what Azure Migrate launched.
+      // Adopting explicitly observed resources Azure Migrate launched.
       const replicated = (kind: 'linux' | 'windows') => `{ for k, v in var.cutover_instance_ids : k => v if local.mig_vms[k].kind == "${kind}" }`;
       const adoptCommon = (kind: 'linux' | 'windows') => ({
         for_each: x(replicated(kind)),
@@ -919,8 +944,8 @@ function azureCompute(): Blueprint {
           if (vm.image?.kind === 'azure-marketplace') findings.push(info('tf.mig.azure-byos-plan', `${vm.name}: a BYOS marketplace image needs its plan terms accepted once per subscription (az vm image terms accept).`, { path: 'vms' }));
         }
       }
-      findings.push(info('tf.mig.azure-cutover-ids', 'Adopting a replicated VM takes three ids in cutover_instance_ids: the VM, its network interface and its OS disk (Azure cannot look the last two up from the VM). Empty adopts nothing.', { path: 'vms' }));
-      return { files: { 'main.tf': mainTf(blocks, `Azure compute: ${vms.length} VM(s)`) }, findings };
+      findings.push(info('tf.mig.azure-cutover-ids', 'Adopting a replicated VM requires explicitly observed VM, NIC and OS-disk ARM IDs in cutover_instance_ids, keyed by immutable ResourceKey (legacy blank-key grids use Name). Empty adopts nothing; review existing state before changing keys.', { path: 'vms' }));
+      return { files: { 'main.tf': mainTf(blocks, `Azure compute: ${vms.length} VM(s)`), ...(vms.some(vm => vm.resourceKey) ? { 'AZURE-COMPUTE-IDENTITY-UPGRADE.md': AZURE_COMPUTE_KEY_UPGRADE } : {}) }, findings };
     },
   };
 }

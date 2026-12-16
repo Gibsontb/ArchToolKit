@@ -168,10 +168,10 @@ function infraWorkflow(model: CiModel): string {
   ];
 
   let previous: string | undefined;
-  for (const wave of model.waves) {
+  for (const wave of model.phases) {
     const env = wave.env;
     const platforms = [...new Set(wave.stacks.map((s) => s.platform))];
-    const apply = `apply-${env}`;
+    const apply = `apply-${wave.id}`;
     L.push(
       '',
       `  ${apply}:`,
@@ -189,7 +189,7 @@ function infraWorkflow(model: CiModel): string {
       ...terraformSteps(model, platforms, ['apply']),
     );
     previous = apply;
-    if (model.ansible) {
+    if (model.ansible&&wave.configure) {
       const configure = `configure-${env}`;
       L.push(
         '',

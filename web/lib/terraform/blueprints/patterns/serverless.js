@@ -1,3 +1,6 @@
+import{ eventBindingLambdaBlocks }from'../../../cloud/aws-event-binding-ir.js';
+import{eventArtifactContext,eventArtifactBlocks,eventCodeRegionGuard}from'../../../cloud/aws-new-event-driven-profile.js';
+import{managedCommercialBlocks}from'./managed-environment-context.js';
 /**
  * `<p>_app_serverless` (tier pattern `serverless`, addendum A.2.10): an app's
  * functions on the platform's functions service, inside the landing zone.
@@ -81,8 +84,8 @@ const splitUri = (uri        , scheme        )                                  
   return m ? { bucket: m[1]          , key: m[2]           } : null;
 };
 
-function awsServerless(values                 , findings           )             {
-  const app = appOf(values);
+export function awsServerless(values                 , findings           )             {
+  const app = appOf(values), code = eventArtifactContext(values);
   const lz = lzRef(values);
   const pfx = namePrefix(values, app);
   const net = rname(valueOf(values, 'network', 'prod'));
@@ -90,9 +93,9 @@ function awsServerless(values                 , findings           )            
   const image = valueOf(values, 'package', 's3') === 'image';
   const artifact = valueOf(values, 'artifact');
   const s3 = splitUri(artifact, 's3');
-  if (!image && !s3) findings.push(error('tf.app.serverless-artifact', `"${artifact}" is not s3://bucket/key.`, { path: 'artifact' }));
-  return [
-    ...preamble('aws', values),
+  if (!image && !s3 && !code) findings.push(error('tf.app.serverless-artifact', `"${artifact}" is not s3://bucket/key.`, { path: 'artifact' }));
+  return managedCommercialBlocks(values,eventBindingLambdaBlocks(values,[
+    ...preamble('aws', values),...eventArtifactBlocks(values),
     res('aws_iam_role', 'function', {
       name: x(`"${pfx}-function"`),
       assume_role_policy: x(jsonencode({ Version: '2012-10-17', Statement: [{ Effect: 'Allow', Principal: { Service: 'lambda.amazonaws.com' }, Action: 'sts:AssumeRole' }] })),
@@ -100,14 +103,15 @@ function awsServerless(values                 , findings           )            
     }),
     res('aws_iam_role_policy_attachment', 'function_vpc', { role: x('aws_iam_role.function.name'), policy_arn: 'arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole' }),
     res('aws_iam_role_policy_attachment', 'function_xray', { role: x('aws_iam_role.function.name'), policy_arn: 'arn:aws:iam::aws:policy/AWSXRayDaemonWriteAccess' }),
-    res('aws_cloudwatch_log_group', 'function', { name: x(`"/aws/lambda/${pfx}"`), retention_in_days: 90, tags }),
+    res('aws_cloudwatch_log_group', 'function', { name: x(`"/aws/lambda/${pfx}"`), retention_in_days: 90, ...(code?{kms_key_id:x(lz+'.kms_key_id')}:{}), tags }),
     res('aws_lambda_function', 'function', {
       function_name: x(`"${pfx}"`),
       role: x('aws_iam_role.function.arn'),
       package_type: image ? 'Image' : 'Zip',
       image_uri: image ? artifact : undefined,
-      s3_bucket: !image ? s3?.bucket ?? '' : undefined,
-      s3_key: !image ? s3?.key ?? '' : undefined,
+      s3_bucket: code?x('var.'+code.bucket):!image ? s3?.bucket ?? '' : undefined,
+      s3_key: code?x('var.'+code.key):!image ? s3?.key ?? '' : undefined,
+      s3_object_version:code?x('var.'+code.version):undefined,
       runtime: image ? undefined : valueOf(values, 'runtime', 'python3.12'),
       handler: image ? undefined : valueOf(values, 'handler', 'app.handler'),
       architectures: ['arm64'],
@@ -116,13 +120,13 @@ function awsServerless(values                 , findings           )            
       reserved_concurrent_executions: numberOf(values, 'max_instances', 20),
       tags,
       depends_on: x('[aws_cloudwatch_log_group.function, aws_iam_role_policy_attachment.function_vpc]'),
-    }, [
+    }, [...eventCodeRegionGuard(values),
       blk('vpc_config', { subnet_ids: x(subnetsOf(lz, net, 'app')), security_group_ids: x(`[${securityGroupOf(lz, net, 'app')}]`), ipv6_allowed_for_dual_stack: x(ipv6Of(lz, net)) }),
       blk('tracing_config', { mode: 'Active' }),
       blk('logging_config', { log_format: 'JSON', log_group: x('aws_cloudwatch_log_group.function.name') }),
     ]),
     output('function_arn', 'aws_lambda_function.function.arn'),
-  ];
+  ]));
 }
 
 function azureServerless(values                 , findings           )             {

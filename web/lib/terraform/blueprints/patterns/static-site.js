@@ -1,3 +1,4 @@
+import{staticSiteContext,staticSiteBlocks,staticSiteCommercialBlocks}from'../../../cloud/aws-new-static-site-profile.js';
 /**
  * `<p>_app_static_site` (tier pattern `static-site`, addendum A.2.10): a
  * static web front end served from object storage.
@@ -45,23 +46,23 @@ function staticInputs(platform          )                   {
 }
 
 function awsStatic(values                 , findings           )             {
-  const app = appOf(values);
+  const app = appOf(values), profile = staticSiteContext(values);
   const lz = lzRef(values);
   const pfx = namePrefix(values, app);
   const tags = x(tagsExpr(app, 'aws'));
   const fqdns = listOf(values, 'fqdns');
   const zone = valueOf(values, 'dns_zone');
   const cert = valueOf(values, 'certificate');
-  const blocks             = [...preamble('aws', values)];
+  const blocks             = [...preamble('aws', values),...staticSiteBlocks(values)];
   if (fqdns.length > 0 && !cert) blocks.push(variable(`${app.id}_site_certificate`, 'string', `The ACM certificate ARN (us-east-1) for ${fqdns.join(', ')}.`));
   const certRef = cert ? q(cert) : `var.${app.id}_site_certificate`;
   blocks.push(
-    res('aws_s3_bucket', 'site', { bucket_prefix: x(`substr("${pfx}-site-", 0, 37)`), force_destroy: false, tags }),
+    res('aws_s3_bucket', 'site', { bucket_prefix: profile?x(`format("%s-%s-${profile.environment}-", substr(${lz}.prefix, 0, 10), substr(sha256(${JSON.stringify(app.name+'|'+app.component+'|'+profile.environment)}), 0, 12))`):x(`substr("${pfx}-site-", 0, 37)`), force_destroy: false, tags }, profile?[blk('lifecycle',{prevent_destroy:true})]:[]),
     res('aws_s3_bucket_public_access_block', 'site', { bucket: x('aws_s3_bucket.site.id'), block_public_acls: true, block_public_policy: true, ignore_public_acls: true, restrict_public_buckets: true }),
     res('aws_s3_bucket_ownership_controls', 'site', { bucket: x('aws_s3_bucket.site.id') }, [blk('rule', { object_ownership: 'BucketOwnerEnforced' })]),
     res('aws_s3_bucket_versioning', 'site', { bucket: x('aws_s3_bucket.site.id') }, [blk('versioning_configuration', { status: 'Enabled' })]),
-    res('aws_s3_bucket_server_side_encryption_configuration', 'site', { bucket: x('aws_s3_bucket.site.id') }, [blk('rule', { bucket_key_enabled: true }, [blk('apply_server_side_encryption_by_default', { sse_algorithm: 'AES256' })])]),
-    res('aws_cloudfront_origin_access_control', 'site', { name: x(`substr("${pfx}-site", 0, 64)`), origin_access_control_origin_type: 's3', signing_behavior: 'always', signing_protocol: 'sigv4' }),
+    res('aws_s3_bucket_server_side_encryption_configuration', 'site', { bucket: x('aws_s3_bucket.site.id') }, [blk('rule', { bucket_key_enabled: true }, [blk('apply_server_side_encryption_by_default', { sse_algorithm: profile?'aws:kms':'AES256',...(profile?{kms_master_key_id:x('aws_kms_key.static.arn')}:{}) })])]),
+    res('aws_cloudfront_origin_access_control', 'site', { name: profile?x(`format("%s-${profile.environment}-oac", substr("\${${lz}.prefix}-${app.slug}", 0, ${64-profile.environment.length-5}))`):x(`substr("${pfx}-site", 0, 64)`), origin_access_control_origin_type: 's3', signing_behavior: 'always', signing_protocol: 'sigv4' }),
     dat('aws_cloudfront_cache_policy', 'optimized', { name: 'Managed-CachingOptimized' }),
     dat('aws_cloudfront_response_headers_policy', 'security', { name: 'Managed-SecurityHeadersPolicy' }),
     res('aws_cloudfront_distribution', 'site', {
@@ -77,14 +78,15 @@ function awsStatic(values                 , findings           )             {
       blk('origin', { domain_name: x('aws_s3_bucket.site.bucket_regional_domain_name'), origin_id: 's3', origin_access_control_id: x('aws_cloudfront_origin_access_control.site.id') }),
       blk('default_cache_behavior', {
         target_origin_id: 's3',
-        viewer_protocol_policy: 'redirect-to-https',
+        viewer_protocol_policy: profile?'https-only':'redirect-to-https',
         allowed_methods: ['GET', 'HEAD', 'OPTIONS'],
         cached_methods: ['GET', 'HEAD'],
         compress: true,
         cache_policy_id: x('data.aws_cloudfront_cache_policy.optimized.id'),
         response_headers_policy_id: x('data.aws_cloudfront_response_headers_policy.security.id'),
       }),
-      blk('custom_error_response', { error_code: 404, response_code: 404, response_page_path: '/404.html', error_caching_min_ttl: 60 }),
+      ...(profile?[]:[blk('custom_error_response', { error_code: 404, response_code: 404, response_page_path: '/404.html', error_caching_min_ttl: 60 })]),
+      ...(profile?[blk('lifecycle',{prevent_destroy:true})]:[]),
       blk('restrictions', {}, [blk('geo_restriction', { restriction_type: 'none' })]),
       fqdns.length > 0
         ? blk('viewer_certificate', { acm_certificate_arn: x(certRef), ssl_support_method: 'sni-only', minimum_protocol_version: 'TLSv1.2_2021' })
@@ -94,7 +96,7 @@ function awsStatic(values                 , findings           )             {
       bucket: x('aws_s3_bucket.site.id'),
       policy: x(jsonencode({
         Version: '2012-10-17',
-        Statement: [{
+        Statement: [...(profile?[{Sid:'DenyInsecureTransport',Effect:'Deny',Principal:'*',Action:'s3:*',Resource:[e('aws_s3_bucket.site.arn'),e('"${aws_s3_bucket.site.arn}/*"')],Condition:{Bool:{'aws:SecureTransport':'false'}}},{Sid:'RequireDedicatedKmsOnPublishedWrites',Effect:'Deny',Principal:'*',Action:'s3:PutObject',Resource:e('"${aws_s3_bucket.site.arn}/*"'),Condition:{StringNotEquals:{'s3:x-amz-server-side-encryption':'aws:kms'}}},{Sid:'RequireDedicatedKeyOnPublishedWrites',Effect:'Deny',Principal:'*',Action:'s3:PutObject',Resource:e('"${aws_s3_bucket.site.arn}/*"'),Condition:{StringNotEquals:{'s3:x-amz-server-side-encryption-aws-kms-key-id':e('aws_kms_key.static.arn')}}}]:[]),{
           Sid: 'CloudFrontRead',
           Effect: 'Allow',
           Principal: { Service: 'cloudfront.amazonaws.com' },
@@ -115,9 +117,9 @@ function awsStatic(values                 , findings           )             {
       res('aws_route53_record', 'site_aaaa', { for_each: x(`toset(${hcl(names)})`), zone_id: x('data.aws_route53_zone.site.zone_id'), name: x('each.value'), type: 'AAAA' }, [alias]),
     );
   }
-  findings.push(info('tf.app.static-sse', 'The bucket uses S3-managed encryption: CloudFront reads a KMS-encrypted origin only when the key policy grants it.', { source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html' }));
+  if(!profile)findings.push(info('tf.app.static-sse', 'The bucket uses S3-managed encryption: CloudFront reads a KMS-encrypted origin only when the key policy grants it.', { source: 'https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html' }));
   blocks.push(output('bucket', 'aws_s3_bucket.site.id', 'Where the pipeline syncs the build output.'), output('distribution_domain', 'aws_cloudfront_distribution.site.domain_name'));
-  return blocks;
+  return staticSiteCommercialBlocks(values,blocks);
 }
 
 function azureStatic(values                 )             {

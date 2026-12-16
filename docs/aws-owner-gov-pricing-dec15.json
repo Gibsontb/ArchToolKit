@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_GOV_OWNER_QUOTE_PRICED_PROJECT_LOCALLY_QUALIFIED",
+  "build": "1165/16",
+  "contract": "Explicit OWNER_SUPPLIED_GOV_EC2_ONDEMAND_USD/version1, distinct from AWS Price List API reports. Owner-evidenced same-region/account Gov shared/default-CPU bundled Linux or Windows Server license-included OnDemand USD compute only.",
+  "formatGuide": "docs/aws-owner-gov-quote-format.md",
+  "implementation": [
+    "New explicit dispatch/parser/type; original commercial parser source untouched and normalized commercial objects byte-exact",
+    "Strict Gov west/east region, aws-us-gov partition,12-digit quoted account, instance type/dimensions, OS/licensing, shared/defaultCPU/NA software, USD per-instance-hour and explicit validity/owner evidence fields",
+    "Exact original supported UTF-8 quote text and SHA-256 retained and checked in original inventory assignment; no invented AWS SKU/version/API source",
+    "Existing quote inputs/group mapping/identity assignment/restore/current target/wave/Reports paths reused; no pane or live API added",
+    "Current supplied Gov boundary account/region/partition conflict withholds totals and is part of export freshness signature",
+    "Unpriced blank template; importing quotes never infers source OS, target count, entitlement, availability, full TCO or authorization",
+    "USD quote arithmetic remains exact; existing explicit display FX remains a separate assumption"
+  ],
+  "proof": {
+    "focusedNewTests": 5,
+    "relatedTestsPassed": 25,
+    "command": "node --experimental-strip-types --test src/vmware/aws-compute-rate-input.test.ts src/vmware/aws-wave-pricing.test.ts src/vmware/aws-inventory-assignment-restore.test.ts src/vmware/aws-price-observation.test.ts src/vmware/aws-price-windows.test.ts",
+    "unitScope": "Both Gov regions/Linux and Windows LI; quote original bytes/hash, invalid kind/scope/units/BYOL/currency/expiry/body/hash, exact mixed portfolio,2UID assignment/restore/current target reconciliation, DB not double billed, current account/region mismatch withholds",
+    "actualGui": ".work/tmp/owner-gov-quote-browser-s4J3oB/report.json",
+    "actualScope": "Tiny2Linux VM normal RVTools input, supported previously qualified Gov Plan-file import, actual Constraints current-scope owner review and committed reload, TCO original owner quote file/identity assignment/apply/export, Reports current reconciliation and actual priced code ZIP. This is a bounded Plan-import regression, not another39question or large-estate/original-workbook journey.",
+    "syntheticComputeMonthlyUsd": "180.2370000",
+    "syntheticRateOnly": true,
+    "originalQuoteUtf8AndShaExact": true,
+    "originalAssignmentBytesExact": true,
+    "noFakeVendorSkuOrApiObservation": true,
+    "generationErrors": 0,
+    "pageErrors": 0,
+    "terraformReuse": ".work/tmp/owner-gov-quote-browser-s4J3oB/terraform-reuse.json",
+    "terraformReuseScope": "All20 actual Terraform files exactly match prior full normal Gov Linux project; reuse prior three-root cached AWS6.74 clean validation. No new provider run.",
+    "priorProviderProof": ".work/tmp/aws-gov-normal-journey-2FxbJV/provider-validation/report.json",
+    "commercialNormalizedBytes": ".work/tmp/owner-gov-quote-browser-s4J3oB/commercial-reuse.json",
+    "commercialReuseScope": "Eight region/Linux-Windows normalized objects exactly match untouched commercial parser bytes; no old SDK/provider matrix replay",
+    "typecheck": ".work/tmp/aws-owner-gov-quote-typecheck-final.log",
+    "typecheckScope": "No diagnostics on changed Gov quote/compute/assignment/TCO/editor paths; unrelated global diagnostics remain"
+  },
+  "qualificationLimits": [
+    "Owner quotes are planning assumptions, not authenticated Gov API prices, invoices, bills, eligibility, capacity or availability",
+    "Actual priced GUI project is Gov west/Linux; Gov east and Windows LI parser/reconciliation paths have focused local unit coverage, not another full GUI/runtime deployment proof",
+    "Compute run-rate alone is not total destination cost or full TCO; storage/shared RDM/backup/network/managed services/operations and source baseline remain separate",
+    "No commercial credential/API profile is enabled for Gov data; no new metadata export or remote call",
+    "No automatic savings, service purchase, live source binding, migration execution, ATO/APL/FedRAMP/clientcrypto or independent authorization claim",
+    "Read-only stage snapshots caught harness reload-before-debounced-save; final proof polls committed review before reload. Existing global header exposes unsaved changes; local Save/Review pending-state usability was reported separately"
+  ],
+  "liveAwsCalls": 0,
+  "broaderGateClosed": false,
+  "platformComplete": false
+}

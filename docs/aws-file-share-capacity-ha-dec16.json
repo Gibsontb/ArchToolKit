@@ -1,0 +1,75 @@
+{
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "date": "2026-12-16",
+  "scope": {
+    "service": "New source-free FSx Windows SMB",
+    "capacity": "Explicit SSD integer32–65536GiB; undeclared2048GiB; identical across selected environments, never VM/nonproduction scaling",
+    "throughput": "Existing fixed128MBps baseline, not performance or SLO acceptance",
+    "availability": "Tier2/3 SINGLE_AZ_2; tier0/1 MULTI_AZ_1, exactlytwo actual app subnets in distinct AZs of the exact Foundation VPC; first selected subnet preferred",
+    "regionalPrerequisite": "Runtime datasource/lifecycle precondition requires at least3available standard AZs; not evaluated against AWS locally",
+    "ownerPrerequisites": "Same8no-default AD/secret/private-access variables; no directory creation, SecretString retrieval, client setup or live share/ACL execution",
+    "recovery": "Requested RPO/RTO retained as unverified; Multi-AZ replication/failover is not a backup/restore proof"
+  },
+  "source": [
+    "src/cloud/aws-file-share-spec.ts",
+    "src/cloud/aws-new-file-share-profile.ts",
+    "src/multicloud/plan/aws-default-file-share.ts",
+    "src/multicloud/plan/aws-default-file-share-procedure.ts",
+    "src/ui/application-migration/app-model.ts"
+  ],
+  "verification": {
+    "actualUi": ".work/tmp/aws-core-variant-batch-ckg1v9/report.json",
+    "actualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-core-variant-batch-ckg1v9\\file-share-ha4096-project.zip",
+    "sha256": "75d0ab2a2f05b810d9f0c9b856199c5f3c5111e872ac70c0691b64f5080a24fb",
+    "currentSource": ".work/tmp/fsx-capacity-ha-final-KWZXTn/current-source-exact.json",
+    "allFilesExact": 131,
+    "changedActualAppRoots": ".work/tmp/fsx-capacity-ha-final-KWZXTn/provider-validation/report.json",
+    "provider": "hashicorp/aws6.74.0",
+    "validRoots": 2,
+    "diagnostics": 0,
+    "foundationBackendExactReuse": ".work/tmp/fsx-capacity-ha-final-KWZXTn/unchanged-foundation-backend-reuse.json",
+    "defaultAndOrdinaryByteParity": ".work/tmp/fsx-capacity-ha-byte-reuse-dec16.json",
+    "invalidCapacityUi": ".work/tmp/aws-file-share-capacity-guards-7u28NT/report.json",
+    "invalidChoices": [
+      "31",
+      "65537",
+      "4096.5"
+    ],
+    "invalidBehavior": "Choices retained in review archive; executable filesystem output withheld",
+    "focusedChecks": [
+      "src/cloud/aws-file-share-spec.test.ts",
+      "src/cloud/aws-new-file-share-profile.test.ts",
+      "src/ui/application-migration/app-criticality.test.ts"
+    ],
+    "focusedTestsPassed": 6,
+    "additionalPolicyTestPassed": 1,
+    "scopedTypecheck": ".work/tmp/fsx-capacity-ha-scoped-typecheck-dec16.log"
+  },
+  "criticalityIntent": {
+    "change": "Only new-origin app criticality edits regenerate owned synthetic rows through existing helper; same-value valid edits are no-op. Existing migration rows unchanged. Explicit row recovery retained by stable-ID index; settings and unrelated source rows preserved.",
+    "actualUiRecovery": "Genuine rSx App authored RPO/RTO24h remained unchanged. Its stale logical row4h reconciled to24h during capacity regeneration before criticality edit. This proof does not claim stale4h metadata was preserved.",
+    "unitRecovery": "Controlled row-only explicit1h RPO/RTO retained over criticality regeneration, with stableUIDs/settings and unrelated inventory object unchanged."
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/fsx/latest/APIReference/API_CreateFileSystem.html",
+    "https://docs.aws.amazon.com/fsx/latest/APIReference/API_CreateFileSystemWindowsConfiguration.html",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/high-availability-multiAZ.html",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/performance.html"
+  ],
+  "limits": [
+    "No plan/apply, AWS provisioning, live AZ/AD/secret/SMB access, failover or recovery test.",
+    "This is new-service provisioning; deployment-mode replacement or existing data migration requires separate owner procedure.",
+    "ONTAP/NFS, HDD, custom throughput and other deployment modes remain outside this finite profile.",
+    "No service registry/count/gate changes or old recorder replays."
+  ],
+  "finalReportDelta": {
+    "actualUi": ".work/tmp/aws-core-variant-batch-ZGv5AX/report.json",
+    "project": ".work/tmp/aws-core-variant-batch-ZGv5AX/file-share-ha4096-project.zip",
+    "sha256": "df561c645fe6db63fdfcf8bf153d8771c4ff80a03dfbe26632d6053d2bc7bc6e",
+    "delta": ".work/tmp/aws-core-variant-batch-ZGv5AX/report-only-delta.json",
+    "all24TerraformFilesByteExact": true,
+    "providerProofReused": ".work/tmp/fsx-capacity-ha-final-KWZXTn/provider-validation/report.json",
+    "currentSourceAll131Files": ".work/tmp/fsx-capacity-ha-report-final-4pasx7/current-source-exact.json",
+    "meaning": "Corrected stale2048/SingleAZ paragraph; onlytwoMD/HTMLreportchanges plusfiveexact savedAt-onlyJSONdifferences. No ownercapacity/criticalityreedit orproviderrepeat."
+  }
+}

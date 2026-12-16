@@ -1,0 +1,76 @@
+{
+  "status": "FINITE_COMMERCIAL_LINUX_VM_RDS_COMPOSITION_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "date": "2026-12-16",
+  "scope": "Commercial source-free one-application explicit Linux VM components plus homogeneous managed PostgreSQL16 or MySQL8.4 RDS. Genuine normal browser proof is PostgreSQL16; MySQL8.4 composition currently focused local generator coverage.",
+  "initialNormalJourney": ".work/tmp/aws-new-linux-rds-ui-YWNmBi/report.json",
+  "finalReport": ".work/tmp/aws-new-linux-rds-final-ui-wP3LZD/report.json",
+  "finalArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-linux-rds-final-ui-wP3LZD\\new-linux-rds-project.zip",
+  "finalArchiveSha256": "91e99544ff52da3eb5e889a43632fcc48520a962ed97fa4cd3fdb8f4c4674883",
+  "provider": ".work/tmp/aws-new-linux-rds-final-ui-wP3LZD/provider-validation/report.json",
+  "rootChangeAssessment": ".work/tmp/aws-new-linux-rds-final-ui-wP3LZD/root-change-assessment.json",
+  "source": [
+    "src/multicloud/plan/aws-new-linux-rds-composition.ts",
+    "src/multicloud/plan/new-managed-rds-policy.ts",
+    "src/ui/multicloud/project.ts",
+    "src/multicloud/plan/execute/kit.ts",
+    "src/multicloud/plan/generate/ansible.ts"
+  ],
+  "tests": {
+    "file": "src/multicloud/plan/aws-new-linux-rds-composition.test.ts",
+    "passed": 3,
+    "scope": "Both database engines, exact separate VM/DB ownership projections, per-environment counts, actual generated resource binding, dev-only scope and missing Foundation negative."
+  },
+  "normalUi": {
+    "homepageNewService": true,
+    "pattern": "web-app",
+    "explicitTierChoices": {
+      "web": "vm",
+      "cache": "vm",
+      "data": "managed-db"
+    },
+    "defaultPaaSQualified": false,
+    "nineStepDesign": true,
+    "foundationNetworks": 2,
+    "foundationSubnets": 8,
+    "initialPlanImport": false,
+    "initialInventoryImport": false,
+    "internalStateWrites": false,
+    "saveReload": "Bounded supported actual-UI Plan import followed by real Save settings/reload and final Reports; exact workloads/databases/appPlans retained.",
+    "vmRows": 4,
+    "perEnvironmentVmRows": {
+      "dev": 2,
+      "prod": 2
+    },
+    "logicalDatabaseRows": 1,
+    "manifestItems": 5,
+    "providerRoots": 4,
+    "liveAwsCalls": 0
+  },
+  "assertions": [
+    "Actual generated per-environment VM membership and tagged resource addresses; planning VM rows are not cloned into another environment.",
+    "Managed RDS root addresses form a source-free union manifest with VM targets; both dev/prod resources remain distinct.",
+    "Guest Ansible receives only exact Linux VM rows and no managed database hosts; cloud-IAM-only choice removes AD join/credential requirements from this guest scope.",
+    "Shared Foundation precedes application environment roots and protected landing_zone input handoff.",
+    "Source collectors, migration source/wave/pending runners and fake source retirement are not applicable. VM guest/image tooling remains legitimate and requires separate operational approval.",
+    "Existing newRDS release guard permits only this specifically validated composition; unsupported PaaS/container, Windows, mixed engine, source/RDM/DR/Gov scopes are not broadly approved."
+  ],
+  "limitations": [
+    "No live AWS/SSH/SQL, application/cache installation acceptance, private-network or secret retrieval, backup/restore, CI/OIDC, license/crypto/ATO or savings claim.",
+    "Component names web/cache do not install their application/cache software; owner application code and workload tests remain required.",
+    "Default web-app PaaS/cache composition is not silently approved. Browser user explicitly selected both VM alternatives.",
+    "Standalone application slices are explicitly withheld for this composition; use full Reports with verified environment roots.",
+    "Actual browser composition proof is PostgreSQL16. MySQL8.4 composition is focused generator coverage pending a separately bounded normal UI variant check."
+  ],
+  "independentArtifact": ".work/tmp/aws-new-linux-rds-final-ui-wP3LZD/independent-artifact.json",
+  "proposedRootRecorder": "tools/record-aws-new-linux-rds-composition-dec16.mjs",
+  "rootRecordedEvidence": {
+    "date": "2026-12-16",
+    "state": "FINITE_COMMERCIAL_LINUX_VM_RDS_COMPOSITION_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-new-linux-rds-composition-dec16.json",
+    "actualProjectSha256": "91e99544ff52da3eb5e889a43632fcc48520a962ed97fa4cd3fdb8f4c4674883",
+    "broaderGateClosed": false,
+    "liveAcceptanceVerified": false,
+    "scope": "Commercial source-free one-application explicit Linux VM components plus homogeneous managed PostgreSQL16 or MySQL8.4 RDS. Genuine normal browser proof is PostgreSQL16; MySQL8.4 composition currently focused local generator coverage."
+  }
+}

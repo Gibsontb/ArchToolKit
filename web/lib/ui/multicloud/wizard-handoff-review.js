@@ -10,6 +10,7 @@ import {loadPlan} from '../../multicloud/plan/store.js';
 import {allFields} from '../../multicloud/wizard/steps.js';
 import {PLATFORM_LABELS} from '../../multicloud/plan/options.js';
 import {applyWizardHandoffPolicy} from '../../multicloud/plan/intake/wizard-handoff-policy.js';
+import{previewWizardReapply}from'./wizard-reapply.js';
 import {
  pendingWizardHandoff,assertWizardHandoffCurrent,previewWizardInventory,wizardFingerprint,
  applyWizardIntent,wizardAppConflicts,handoffPlatform,consumeWizardHandoff,WIZARD_RECEIPT_KEY,
@@ -41,18 +42,20 @@ export async function mountWizardHandoffReview(root            ,ctx            ,
   if(!currentEstate){status.textContent='Import the intended RVTools snapshot here. The pending wizard answers are preserved; no empty project was generated.';return;}
   const source=value.source==='vcf'?'vsphere':value.source;if(source!=='vsphere')throw Error('This bridge requires the selected VMware source. No alternative source was silently substituted.');
   const current=ctx.session.plan();const initialHash=await wizardFingerprint(current);if(version!==revision)return;
-  const candidate=previewWizardInventory(current,currentEstate);
+  const candidate=value.reapply?await previewWizardReapply(current,currentEstate,value):previewWizardInventory(current,currentEstate);
   const snapshot=await wizardFingerprint({savedAt:currentEstate.savedAt,inventory:currentEstate.inventory});if(version!==revision)return;
   preview=candidate;estate=currentEstate;sessionHash=initialHash;reviewInventoryHash=snapshot;
-  const title=el('h3',{text:'Imported application scope'}),items=el('div',{class:'stack'});
+  const title=el('h3',{text:'Imported application scope'}),items=el('div',{class:'stack'}),appById=new Map(candidate.plan.apps.map(app=>[app.id,app]));
+  const recoveryScope=candidate.reapply?{workloadIds:new Set(candidate.reapply.sourceRows.map(row=>row.workload)),applicationIds:new Set(candidate.reapply.fullyScopedAppIds),inheritAppConstraints:true}:undefined;
   for(const appId of candidate.appIds){
-   const app=candidate.plan.apps.find(a=>a.id===appId) ;
-   const conflicts=wizardAppConflicts(current,value,appId),box=el('input',{attrs:{type:'checkbox','data-app-id':appId}});
+   const app=appById.get(appId) ;
+   const conflicts=wizardAppConflicts(current,value,appId,recoveryScope),box=el('input',{attrs:{type:'checkbox','data-app-id':appId}});
    box.checked=!conflicts.length;if(box.checked)selected.add(appId);
    box.addEventListener('change',()=>{if(box.checked)selected.add(appId);else selected.delete(appId);selectionChanged();});
    append(items,el('label',{},box,' '+app.name+(conflicts.length?' — existing choices: '+conflicts.join(', '):'')));
   }
   fill(scope,title,note(candidate.workloadIds.length+' source workloads · '+candidate.appIds.length+' applications. Source identities and edited intake fields are retained by the existing merge.'),items);
+  if(candidate.reapply){const workloadById=new Map(candidate.plan.workloads.map(w=>[w.id,w]));append(scope,note('Only the marked, now-assigned source rows below are in this review. Unmarked servers and their recovery settings remain unchanged. Existing applications containing other servers keep their shared saved design; conflicting shared choices require separate workspace or grouping review.'),rowsTable(['Source workload','Stable source UID','Explicit application'],candidate.reapply.sourceRows.map(row=>[workloadById.get(row.workload)?.name??row.workload,row.sourceUid,appById.get(row.app)?.name??row.app])));}
   if(candidate.unassignedSources.length)append(scope,note(candidate.unassignedSources.length+' unassigned source workloads will also be retained unchanged. They have no imported application assignment; selected application answers will not be applied to them. Assign and review them before executable export.'));
   const target=handoffPlatform(value.target) ;
   const mapped=applyWizardHandoffPolicy(candidate.plan,{answers:value.answers,target,offering:value.offering,region:value.region});
@@ -69,7 +72,7 @@ export async function mountWizardHandoffReview(root            ,ctx            ,
    if(version!==revision||!fresh||await wizardFingerprint({savedAt:fresh.savedAt,inventory:fresh.inventory})!==reviewInventoryHash||await wizardFingerprint(ctx.session.plan())!==sessionHash)throw Error('The source, project or reviewed scope changed. Pending intent remains unapplied; review it again.');
    const next=applyWizardIntent(ctx.session.plan(),preview,baseline,chosen,replaceChoices,useName),target=handoffPlatform(baseline.target) ;
    const mapped=applyWizardHandoffPolicy(next,{answers:baseline.answers,target,offering:baseline.offering,region:baseline.region});
-   const receipt={kind:'archtoolkit.wizard-selection',v:1,handoffId:baseline.id,appliedAt:new Date().toISOString(),name:baseline.name,description:baseline.description,source:baseline.source,target,requestedTarget:baseline.target,offering:baseline.offering,region:baseline.region,mode:baseline.mode,answers:baseline.answers,appIds:chosen,policyFindings:mapped.findings};
+   const receipt={kind:'archtoolkit.wizard-selection',v:1,handoffId:baseline.id,appliedAt:new Date().toISOString(),name:baseline.name,description:baseline.description,source:baseline.source,target,requestedTarget:baseline.target,offering:baseline.offering,region:baseline.region,mode:baseline.mode,answers:baseline.answers,appIds:chosen,policyFindings:mapped.findings,...(baseline.reapply?{reapply:baseline.reapply}:{})};
    const applied={...mapped.plan,designOverrides:{...mapped.plan.designOverrides,[WIZARD_RECEIPT_KEY]:JSON.stringify(receipt)}};
    ctx.session.update(()=>applied);
    const saved=await ctx.session.save();if(saved!=='saved')throw Error('The project could not be saved without conflict. Pending intent is preserved; resolve the project conflict before continuing.');

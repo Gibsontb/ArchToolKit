@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_OWNER_SUPPLIED_NO_UPFRONT_RI_FULL_TCO_LOCALLY_VERIFIED",
+  "build": 1282,
+  "implementation": [
+    "src/vmware/aws-ri-quote.ts",
+    "src/vmware/aws-ri-ledger.ts",
+    "src/vmware/estate-phased-tco.ts"
+  ],
+  "scope": "Commercial one-account/region, owner-supplied Standard regional Linux/Shared/default-CPU exact-type NoUpfront RI, explicit fixed count and unique continuous UTC-clock-hour UID cohort. Exact1/3year duration seconds and timestamps are evidenced, not calendar-added. No extra purchase model or live operation.",
+  "quoteEvidence": "Strict versioned owner JSON, exact originalUTF8/hash and quote issuer/reference/line/validity/review; not authenticated AWS pricing or invoice. Exact original OD assignment bytes retained and current inventory/UID/type/OS/licence/dimensions/region/wave checks reused. Owner account is declared, not discovered or authorized.",
+  "activity": "Explicit reviewed cohort windows equal existing wave billing start and exclusive stop/horizon; no730-hour activity inference. One shared exact-metadata eligibility predicate powers engine/UI; no sizing/name inference, no automatic selection, nonselected UIDs remainOD.",
+  "arithmetic": "Full fixed commitment charged through term even idle; expiry/uncovered windows use matchingOD. Full RITCO and same-activityOD counterfactual replace only selectedUID originalOD, preserving source/noncompute/oneoff/growth/discount timing. Fixed RI rate does not grow; existing owner growth remains on applicableOD/noncompute. NominalUSD arithmetic exact; PV approximate. Remaining obligation outside horizon disclosed, not silently waived.",
+  "actualUi": ".work/tmp/ri-phased-tco-browser-wsZwJy/report.json",
+  "json": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ri-phased-tco-browser-wsZwJy\\ri-phased-tco.json",
+  "jsonSha256": "d86adcc19b5cdb5edc84bf281af6bef375b7389c8c5bd6bef22646a9a55e4c47",
+  "csv": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ri-phased-tco-browser-wsZwJy\\ri-phased-tco.csv",
+  "tests": {
+    "command": "node --test src/vmware/aws-ri-ledger.test.ts src/vmware/estate-phased-tco.test.ts",
+    "passed": 18,
+    "scopedTypecheck": ".work/tmp/aws-ri-scoped-typecheck.log"
+  },
+  "independentArithmetic": "docs/aws-ri-independent-arithmetic-review-dec16.json",
+  "independentCases": 7,
+  "originalOnDemandExactReuse": ".work/tmp/ri-legacy-on-demand-exact-reuse-dec16.json",
+  "retainedCore": ".work/tmp/aws-core-project-integration-R1m2yP/report.json",
+  "retainedCases": 12,
+  "wholeDiagnosticDelta": ".work/tmp/aws-ri-typecheck-delta-dec16.json",
+  "diagnosticResult": "NO_NEW_DIAGNOSTICS77→77; old global diagnostics remain, not a clean global typecheck.",
+  "actualAssertions": {
+    "supportedFileInputsOnly": true,
+    "selectedUidCount": 1,
+    "otherAssignedUidRetainedOnDemand": true,
+    "emptyCohortHeld": true,
+    "earlyStopRetained": true,
+    "accountChangeClearsReview": true,
+    "reloadRequiresOriginalQuoteAssignmentAndReview": true,
+    "reimportReReviewTotalsExact": true,
+    "sourceAndNoncomputePreserved": true
+  },
+  "actualSyntheticResults": {
+    "riFullTcoUsd": "12267.115999999996",
+    "sameActivityOdFullTcoUsd": "11040.321199999996",
+    "riComparedWithOnPremSavingsUsd": "-1082.9035",
+    "baseQuoteIncrementalRiBenefitUsd": "-1226.7948",
+    "remainingAfterHorizonUsd": "2803.2",
+    "interpretation": "This syntheticRI scenario costs more; the software does not force a cloud/RI savings result or recommend purchase."
+  },
+  "export": "JSON retains original quote/assignment and source/FX evidence. CSV distinguishes base quote ledger figures from grown full scenarios and includes idle/remaining obligation. Source baselines/FX remain owner assumptions.",
+  "limitations": [
+    "No actual purchase, invoice, AWS capacity/licence/organization-sharing verification, or entitlement/authorization",
+    "Exact-type allocation is planning only; AWS regionalLinux sizeflexibility is not denied",
+    "Convertible/zonal/Marketplace/Partial-or-AllUpfront/Windows/Gov/SavingsPlans/Spot not qualified by this finite workflow",
+    "No partialhour pooling or otherRI/SP portfolio allocation",
+    "Existing generic percent/upfront what-if remains a separate manual mode"
+  ],
+  "ratesFetched": 0,
+  "awsCalls": 0,
+  "providerReplay": false,
+  "noNewFramework": true,
+  "actualUiDoc": "docs/aws-ri-phased-tco-ui-dec16.json",
+  "independentActualExport": ".work/tmp/ri-phased-tco-browser-wsZwJy/independent-export-review.json"
+}

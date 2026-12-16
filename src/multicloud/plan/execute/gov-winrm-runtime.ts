@@ -3,6 +3,8 @@ export function govWinrmRuntime():string{return String.raw`#!/usr/bin/env python
 """Verify the reviewed CA bundle and exact discovered GovCloud Windows TLS endpoint."""
 import argparse, hashlib, ipaddress, json, os, pathlib, re, socket, ssl, stat, sys
 
+CERTIFICATE_PEM_MARKER = b'-----' + b'BEGIN CERTIFICATE' + b'-----'
+
 class GuardError(Exception):
     def __init__(self, stage, message):
         self.stage, self.message = stage, message
@@ -74,7 +76,7 @@ def ca_context(config):
         fail('ca-file', 'The reviewed controller CA bundle is not readable')
     if hashlib.sha256(data).hexdigest() != config['transport']['caBundleSha256']:
         fail('ca-digest', 'Controller CA bundle digest differs from the reviewed scope')
-    if b'PRIVATE KEY' in data or b'-----BEGIN CERTIFICATE-----' not in data:
+    if b'PRIVATE KEY' in data or CERTIFICATE_PEM_MARKER not in data:
         fail('ca-file', 'The CA bundle must contain public certificates, not private keys')
     try:
         context = ssl.create_default_context(cadata=data.decode('ascii'))
@@ -111,16 +113,29 @@ def client_credentials(config, context):
     keypath, keystat, keybytes = paths[1]
     if hashlib.sha256(certbytes).hexdigest() != config['transport']['clientCertificateSha256']:
         fail('client-digest', 'Public client certificate digest differs from the reviewed scope')
-    if b'PRIVATE KEY' in certbytes or certbytes.count(b'-----BEGIN CERTIFICATE-----') != 1:
+    if b'PRIVATE KEY' in certbytes or certbytes.count(CERTIFICATE_PEM_MARKER) != 1:
         fail('client-credential', 'Use exactly one public client certificate without private material')
     try:
         cert = x509.load_pem_x509_certificate(certbytes)
-        key = serialization.load_pem_private_key(keybytes,password=None)
+        key = serialization.load_pem_private_key(keybytes,None)
         now = datetime.now(timezone.utc)
         if not cert.not_valid_before_utc <= now <= cert.not_valid_after_utc:
             fail('client-credential', 'The public client certificate is not currently valid')
         if ExtendedKeyUsageOID.CLIENT_AUTH not in cert.extensions.get_extension_for_class(x509.ExtendedKeyUsage).value:
             fail('client-credential', 'The client certificate must explicitly permit client authentication')
+        upns = [name.value for name in cert.extensions.get_extension_for_class(x509.SubjectAlternativeName).value.get_values_for_type(x509.OtherName) if name.type_id.dotted_string == '1.3.6.1.4.1.311.20.2.3']
+        if len(upns) != 1:
+            fail('client-credential', 'Client certificate requires one explicit WinRM userPrincipalName SAN for the reviewed local-account mapping')
+        encoded = upns[0]
+        if len(encoded) < 3 or encoded[0] != 0x0c:
+            fail('client-credential', 'WinRM userPrincipalName SAN must be a bounded UTF8 string')
+        width = 0 if encoded[1] < 128 else encoded[1] & 0x7f
+        if width > 2 or (encoded[1] >= 128 and width == 0):
+            fail('client-credential', 'WinRM userPrincipalName SAN length is not supported')
+        start = 2 + width
+        size = encoded[1] if width == 0 else int.from_bytes(encoded[2:start],'big')
+        if size != len(encoded) - start or not text(encoded[start:].decode('utf-8')):
+            fail('client-credential', 'WinRM userPrincipalName SAN must match the reviewed local-account certificate mapping')
         fmt = (serialization.Encoding.DER,serialization.PublicFormat.SubjectPublicKeyInfo)
         if cert.public_key().public_bytes(*fmt) != key.public_key().public_bytes(*fmt):
             fail('client-credential', 'Client certificate and protected private key do not match')
@@ -148,7 +163,7 @@ def controller_permissions(paths):
             fail('client-permissions', 'Credential files must remain owner-controlled; private-key permissions must be 0600 or stricter')
 
 def selected_hosts(inventory, hosts, phase, config, scope, items):
-    if phase not in ('test','cutover','target'):
+    if phase not in ('source','test','cutover','target'):
         fail('inventory', 'Use the exact test or cutover target phase')
     values = inventory.get('_meta',{}).get('hostvars',{})
     selected = hosts.split(',')
@@ -156,6 +171,25 @@ def selected_hosts(inventory, hosts, phase, config, scope, items):
         fail('inventory', 'Select unambiguous current EC2 instance IDs')
     endpoints = []
     for host in selected:
+        if phase == 'source':
+            h = values.get(host,{})
+            item_id = h.get('atk_item')
+            item = items.get(item_id,{})
+            if not host.startswith('src_') or h.get('atk_plan') != config['planId'] or str(h.get('atk_source','false')).lower() != 'true' or h.get('atk_phase') != 'source' or h.get('atk_source_uid') != item.get('source',{}).get('sourceUid') or item.get('target',{}).get('platform') != 'aws' or item.get('target',{}).get('region') != config['region']:
+                fail('inventory', 'Source identity is outside the exact reviewed manifest scope')
+            if item_id not in scope:
+                continue
+            address = h.get('ansible_host')
+            if address not in item.get('source',{}).get('ips',[]):
+                fail('endpoint', 'Source HTTPS endpoint is not an exact reviewed source inventory IP')
+            try:
+                ip = ipaddress.ip_address(address)
+                if not isinstance(ip,ipaddress.IPv4Address) or not ip.is_private or ip.is_unspecified or ip.is_multicast or ip.is_link_local:
+                    raise ValueError()
+            except (ValueError,TypeError):
+                fail('endpoint', 'Use the exact reviewed private source IPv4 endpoint')
+            endpoints.append((host,str(ip)))
+            continue
         if not re.fullmatch(r'i-(?:[a-f0-9]{8}|[a-f0-9]{17})',host) or host not in values:
             fail('inventory', 'A selected host is not a current EC2 instance identity')
         h = values[host]; tags = h.get('ec2_tags',{})

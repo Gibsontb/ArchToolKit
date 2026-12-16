@@ -1,0 +1,138 @@
+{
+  "status": "FINITE_LOCAL_OWNER_RI_PHASED_TCO_NORMAL_CONTROLS_PASS",
+  "date": "2026-12-16",
+  "build": "1282 modules / 16 assets; final shared riEligibleCohort hook",
+  "actualUi": {
+    "status": "ACTUAL_NORMAL_RI_FULL_TCO_RELOAD_CHANGE_PASS",
+    "inputProvenance": "Supported synthetic phased RVTools/Plan files derived from prior genuine core; public file inputs only",
+    "json": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ri-phased-tco-browser-wsZwJy\\ri-phased-tco.json",
+    "csv": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ri-phased-tco-browser-wsZwJy\\ri-phased-tco.csv",
+    "quoteFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\ri-phased-tco-browser-wsZwJy\\SYNTHETIC_RI_NOT_VENDOR_QUOTE.json",
+    "sha256": "d86adcc19b5cdb5edc84bf281af6bef375b7389c8c5bd6bef22646a9a55e4c47",
+    "selectedUidCount": 1,
+    "otherAssignedUidRetainedOnDemand": true,
+    "emptyCohortHeld": true,
+    "explicitOwnerContinuousUse": true,
+    "earlyStopRetained": true,
+    "remainingCommitmentDisclosed": true,
+    "sourceAndNoncomputePreserved": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "errors": [],
+    "reloadRequiresOriginalQuoteAssignmentAndReview": true,
+    "reimportReReviewTotalsExact": true,
+    "accountChangeClearsReviewAndHoldsTotals": true
+  },
+  "provenance": {
+    "kind": "Supported synthetic RVTools/Plan-file continuation through normal existing TCO controls",
+    "noNewHomepageWizardQualification": true,
+    "originalNormalCore": ".work/tmp/aws-real-journey-ogArCG/report.json",
+    "syntheticPlan": ".work/tmp/ri-phased-tco-browser-wsZwJy/plan.json",
+    "syntheticRvtools": ".work/tmp/ri-phased-tco-browser-wsZwJy/rvtools.xlsx",
+    "originalStrictOdAssignment": ".work/tmp/aws-real-journey-ogArCG/reviewed-assignment.json",
+    "syntheticOwnerRiQuote": ".work/tmp/ri-phased-tco-browser-wsZwJy/SYNTHETIC_RI_NOT_VENDOR_QUOTE.json",
+    "notVendorQuoteOrPurchasedReservation": true
+  },
+  "scope": {
+    "commercialAccount": "123456789012",
+    "region": "us-west-2",
+    "os": "Linux, no additional licence",
+    "instanceType": "m7i.large",
+    "reservationCount": 2,
+    "selectedUidCount": 1,
+    "otherAssignedUidRetainedOnDemand": true,
+    "payment": "Standard Regional NoUpfront",
+    "durationSeconds": 94608000,
+    "termStart": "2027-01-01T00:00:00Z",
+    "termEnd": "2029-12-31T00:00:00Z",
+    "reviewedContinuousWindow": "2027-01-01T00:00:00Z through2027-03-01T00:00:00Z exclusive",
+    "projectHorizon": "2027-01 through2027-12",
+    "sourceAndNoncomputeDatedControlsPreserved": true
+  },
+  "syntheticResults": {
+    "riFullForecast": {
+      "baselineUsd": "11184.212499999996",
+      "migrationUsd": "12267.115999999996",
+      "savingsUsd": "-1082.9035",
+      "baselinePresentValueUsd": 11184.212499999996,
+      "migrationPresentValueUsd": 12267.115999999995
+    },
+    "sameActivityOnDemandFullForecast": {
+      "baselineUsd": "11184.212499999996",
+      "migrationUsd": "11040.321199999996",
+      "savingsUsd": "143.8913",
+      "baselinePresentValueUsd": 11184.212499999996,
+      "migrationPresentValueUsd": 11040.321199999998
+    },
+    "baseQuoteCohortLedger": {
+      "commitmentUsd": "1401.6",
+      "unusedCommitmentUsd": "1288.32",
+      "uncoveredOnDemandUsd": "0",
+      "comparisonOnDemandUsd": "174.8052",
+      "totalUsd": "1401.6",
+      "savingsUsd": "-1226.7948"
+    },
+    "fullTermFixedCommitmentUsd": "4204.8",
+    "remainingObligation": {
+      "beforeHorizonInstanceHours": 0,
+      "beforeHorizonUsd": "0",
+      "afterHorizonInstanceHours": 35040,
+      "afterHorizonUsd": "2803.2"
+    },
+    "warning": "Base quote cohort difference is not the full scenario comparison under growth; full forecasts independently preserve source/noncompute/one-time/PV."
+  },
+  "assertions": {
+    "emptyCohortInitiallyHeld": true,
+    "eligibleSelectionExplicitAndPaged25": true,
+    "sharedEngineEligibility": true,
+    "originalQuoteUtf8RetainedExact": true,
+    "originalOdAssignmentUtf8RetainedExact": true,
+    "explicitEarlyStopHonored": true,
+    "riStillBilledWhenIdle": true,
+    "noBlanket730HourMultiplier": true,
+    "noInferredDiscount": true,
+    "reviewerQuoteAndContinuousAcknowledgementMemoryOnly": true,
+    "reloadReimportReReviewRequired": true,
+    "reimportSameFullTotals": true,
+    "accountChangeClearsReviewAndHolds": true,
+    "legacyFlatSettingsUnchanged": true,
+    "noUiFinancialArithmetic": true
+  },
+  "harnessCorrection": {
+    "historicalFailure": ".work/tmp/ri-phased-tco-browser-uAYMjY/failure.json",
+    "reason": "Playwright check expected synchronous checkboxstate; existing review handler deliberately resets while rechecking freshness. Driver uses click then awaits checked state. No product change."
+  },
+  "verification": {
+    "focusedUiAndContextTests": 10,
+    "finalScopedProductionTypecheck": ".work/tmp/ri-ui-final-scoped-production-typecheck.log",
+    "typecheckScope": "No diagnostics in final three UI/context production paths; not a global TypeScript pass.",
+    "independentNumericalEvidenceReview": {
+      "receipt": ".work/tmp/ri-phased-tco-browser-wsZwJy/independent-export-review.json",
+      "scope": "Independent exact actual JSON/CSV/evidence review; no new GUI/provider/AWS run."
+    },
+    "sourceSha256": {
+      "src/ui/estate-ri-compute-controls.ts": "06976cabe3bd005bb17849933ddd0b41c40e0aec35cd2b0e4b857bb17546c298",
+      "src/ui/estate-phased-tco-panel.ts": "6cc3e743f27c2dd73849d6ef2b369021cb627529713fcf360ea62c621ff799db",
+      "src/ui/estate-phased-tco-context.ts": "5e8d2b9b23b66d68984648695bd97029de5598f6467e39502808ab41fcd82cbc",
+      "src/ui/estate-tco-panel.ts": "0cba427474b4c67f6c30a51c78a4b2c89489df862d1054b4681bab8306412f12",
+      "tools/check-ri-phased-tco-browser.mjs": "bf1d6edfb751eda4f30544f25504321459d96cfbc33bc995721f862e9a597636"
+    },
+    "rootFxComponent": {
+      "receipt": ".work/tmp/ri-phased-tco-browser-wsZwJy/root-ri-fx-component-review.json",
+      "scope": "Read-only actual exported result with synthetic EUR0.8 conversion; exact CSV conversion/immutable USD basis. Not another UI journey or live FX quote."
+    }
+  },
+  "limits": [
+    "Synthetic scenario rates/baseline/releases only; no authenticated quote, invoice, bill, offer or purchase.",
+    "Continuous-use windows are reviewed assumptions, not observed per-hour utilization.",
+    "Exact-type selected cohort allocation only; no inferred regional size flexibility or organization/other commitment allocation.",
+    "No RI purchase/renewal/modification, AWS calls, deployment, client or licensing/capacity/authorization acceptance.",
+    "Other RI models, Savings Plans, Spot and broad allregion/fullprice qualification remain explicit backlog."
+  ],
+  "runs": {
+    "awsCalls": 0,
+    "rateFetches": 0,
+    "purchases": 0,
+    "internalStateWrites": 0
+  }
+}

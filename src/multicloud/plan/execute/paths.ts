@@ -442,6 +442,7 @@ function dbCandidates(db: Database, plan: Plan, decision: PlanDecision): Candida
   if (!service) {
     return none('no target service', [warning('exec.path.no-target', `${db.name} has no target service, so it has no move path.`, { path: db.id, remediation: 'Resolve the eliminations in the decision, or pin a service.' })]);
   }
+  if(d.disposition==='new')return{default:'deploy',alternatives:[],invalid:new Map(),why:'A new database service: provision an empty target, not migrate a source.',findings:[],service};
   const iaas = isIaasService(service);
   const hosts = plan.workloads.filter((w) => db.hosts.includes(w.name));
   const hostsMove = hosts.length > 0 && hosts.every((h) => {

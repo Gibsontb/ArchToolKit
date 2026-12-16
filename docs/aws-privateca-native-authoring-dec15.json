@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-15",
+  "status": "FOUR_NATIVE_BASELINE_AUTHORING_LOCALLY_VERIFIED_PKI_SCOPE_OPEN",
+  "service": "aws-certificate-manager-private-certificate-authority",
+  "canonical": "aws-private-certificate-authority",
+  "build": {
+    "modules": 1172,
+    "assets": 16
+  },
+  "source": {
+    "src/cloud/aws-privateca-native-expert.ts": "0397ba11e032cfa19e3c00c25cd7732d45f14a8668107893fb69ddd4b44cec72",
+    "src/cloud/aws-privateca-native-expert.test.ts": "e501444b5493b04c6aebf93e5eb73f135c7d37c0ec220514d9010a2c97c6d423",
+    "src/cloud/aws-cloudformation-builds.ts": "c3e983ae63bc48cc1f8d09bf2f48e22c895a19fa532725bfe650008750de9a08",
+    "tools/privateca-native-fixtures.mjs": "bed3c9c0dcd5d978d4dc7669027b7a6cf4eaf63dea9df4dd11a03b0835d9d48e",
+    "tools/check-privateca-native-source.mjs": "46684855c129e9926de692c5fc103dc78704c4334f1b489042def6577406f93d",
+    "tools/check-privateca-native-browser.mjs": "6c1bf8dc8f92dce58631e6efdfb2660edaaaed3db2177bc6b5b9c24ea2bd1ff5",
+    "tools/check-privateca-native-validation.mjs": "34924649415027103e22c01429b9d3065cde1af6f4f13e66066441c0c0d5d4e1",
+    "tools/check-privateca-native-current-reconciliation.mjs": "0cbb79066b44bc2f6acf764e53005ac5c28e84456363ed836ad76b5307c7cad8"
+  },
+  "sourceProof": ".work/tmp/privateca-native-source-zwIIWn/report.json",
+  "actualGuiProof": ".work/tmp/privateca-native-browser-Ihy0nP/report.json",
+  "certificateGuideDelta": ".work/tmp/privateca-native-browser-oz5FHe/report.json",
+  "currentArtifactReconciliation": ".work/tmp/privateca-native-current-77VJ1k/report.json",
+  "offeredExtraForms": [
+    "AWS::ACMPCA::Certificate",
+    "AWS::ACMPCA::CertificateAuthority",
+    "AWS::ACMPCA::CertificateAuthorityActivation",
+    "AWS::ACMPCA::Permission"
+  ],
+  "scope": {
+    "actualBaseline": "Existing public CSR/certificate/chain SSM references; subordinate RSA2048/general-purpose/FIPS-requested/OCSP authoring, disabled activation, same-account ACM permission; no referenced object is fetched or cryptographically validated.",
+    "controls": "Root/subordinate, published key/signing/storage/usage options, ACTIVE/DISABLED and supported ACM principal preserved; optional intrinsic/reference custom authoring remains. SERVICE_AFFILIATED is retained but explicitly held for missing shipped ServiceAffiliation.",
+    "safety": "Explicit PKI effects review+owner reference required; no ATO grant. PEM private keys rejected without echo and scrubbed from saved copies while public references/editing values preserved. Known key/signing-family, permission principal/action and validity-type errors fail closed.",
+    "rootAndValidityCorrections": "Ordinary issuance needs active issuer; deliberate root self-signing uses newly created pending root plus root template. END_DATE validity is retained as UTC/GeneralizedTime integer expiration, distinct from ABSOLUTE epoch seconds; ValidityNotBefore remains ABSOLUTE."
+  },
+  "tests": {
+    "focused": 3,
+    "strictHelperTsc": true,
+    "changedHelperTestPathsNoDiagnostics": true,
+    "globalTscPass": false
+  },
+  "proofReuse": {
+    "guidedPackages": 5,
+    "currentAllBuilderFilesExact": true,
+    "priorProviderProof": ".work/tmp/service-package-validation-no0g7q/report.json",
+    "note": "These five packages are guided aws_service_privateca_subordinate fixtures XNLQrl, NOT raw5. Current canonical has no service review/progress. No raw resource qualification or all9 completion inferred.",
+    "nativeTemplates": 4,
+    "cachedLint": "1.61.0",
+    "socketBlocked": true,
+    "lintReplay": false,
+    "delta": "Only Certificate guide changed after initial four actual GUI/lint packages; one actual Certificate GUI delta and current four artifact/template-byte reconciliation binds original lint. No old provider/region matrix replay."
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-certificateauthority.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-certificate.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-certificateauthorityactivation.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-acmpca-permission.html",
+    "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-acmpca-certificate-validity.html",
+    "https://docs.aws.amazon.com/privateca/latest/APIReference/API_Validity.html",
+    "https://docs.aws.amazon.com/privateca/latest/userguide/create-CA.html"
+  ],
+  "evidence": {
+    "requirements": "Four exact currently offered native forms beyond canonical preserved. Existing canonical guided staging and raw five surfaces distinguished; no absent review fabricated.",
+    "implementation": "Real native templates plus PKI-SETUP.md and exact control/guard/saved-copy handling. One resource per package, no automatically wired hierarchy or new private-key generation/transfer client.",
+    "input-validation": "Three actual-factory tests cover root/subordinate, signing/key mismatch, service-affiliation hold, private-key refusal/copy scrub/public reference preservation, END_DATE retention and relative NotBefore rejection, activation effects and ACM principal/actions.",
+    "code-export": "Initial four actual build1172 GUI packages source-exact; changed Certificate guide independently re-exported once. Current four package file sets/bytes and unchanged template bytes reconciled exactly.",
+    "provider-validation": "Four exact actual native templates clean with cached cfn-lint1.61 under blocked sockets; current templates byte-identical to those linted. No live CloudFormation resource provider/PKI acceptance.",
+    "browser-flow": "Existing service/engine/resource selections, four PKI effect holds, family/service-affiliation/principal holds and actual private-key Save copy scrub/editing preservation. Zero browser errors/external requests.",
+    "procedures": "Ordered CA/CSR/authorized external-parent or deliberate root signing/chain verification/activation/permissions, issuer-vs-subject algorithm distinction, templates/passthrough/validity, CRL/OCSP ownership/reachability, disable-before-delete, renewal/deletion/trust-removal and protected metadata boundaries.",
+    "cost-inputs": "CA charges start at creation even pending activation; usage mode, certificate issuance, CRL/OCSP storage/requests and dependent infrastructure require actual prices/usage. No free pending CA or savings assumed.",
+    "data-boundary": "Synthetic public-object references only; no real key/certificate/CSR fetch, SDK credential call, PKI issuance/trust installation/signing/activation/revocation/deletion or live AWS operation. Owner references are not independently verified authorization."
+  },
+  "remainingWork": [
+    "Canonical guided subordinate CSR staging only is byte-reconciled; five exposed raw resource forms have not been qualified by the five-package guided provider report. Canonical full review remains absent/open.",
+    "SERVICE_AFFILIATED requires ServiceAffiliation absent from shipped native form schema; currently explicit hold, not implemented or hidden. No full native variant closure.",
+    "Actual root/subordinate hierarchy signing/trust distribution, external-parent chain/CSR key verification, effective grants/cross-account policy, all key/algorithm/Region combinations and immutable replacement/deletion behavior remain operational qualification.",
+    "Revocation reachability, certificate renewal, backup/recovery/decommission, independently validated FIPS module/mode, federal data/authorization boundaries and live acceptance are not established by authoring/lint."
+  ]
+}

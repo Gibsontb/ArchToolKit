@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-16",
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_FINITE_SCOPE",
+  "scope": "Existing standalone Messaging managed-kafka alternative, commercial source-free one app/component, selected dev/prod environments. No new runtime/catalog choice.",
+  "source": [
+    "src/terraform/blueprints/patterns/messaging.ts:175-243",
+    "src/multicloud/plan/aws-default-messaging.ts",
+    "src/multicloud/plan/patterns/tier-patterns.ts"
+  ],
+  "confirmedGaps": [
+    "Current standalone release predicate accepts only managed-messaging; managed-kafka remains withheld.",
+    "Legacy MSK builder sets broker count equal to app subnet count but fixed default replication factor3/minISR2; two-subnet Foundation yields only2brokers.",
+    "IAM and SCRAM are both enabled, but no Secrets Manager association or owner credential contract is emitted.",
+    "Legacy network=prod and shared app security group lack finite per-environment ownership/client ingress binding.",
+    "No qualified MSK environment wrapper, actual resource target mapper, source-free kit/guide and durable exact profile editor mapping.",
+    "Topics are declarations only: provider does not create them; no MirrorMaker deployment/application readiness is demonstrated."
+  ],
+  "smallestContract": [
+    "Reuse managed environment/naming/Foundation selection with a new isolated MSK wrapper; preserve ordinary builder bytes.",
+    "Explicit private Standard provisioned MSK, TLS in transit, Foundation KMS/logging; IAM-only initial finite path avoids pretending SCRAM works. Keep legacy SCRAM authoring outside profile.",
+    "Support actual two or three distinct app AZs; broker count balanced and enough for declared replication; either derive truthful factor2/minISR2 for2AZ or require3AZ for factor3. California2AZ exception must remain actionable.",
+    "Dedicated broker security group and required owner client security-group references for IAM9098 ingress; no default public access/secret material/topic/client readiness claim.",
+    "Validate offered version/class/storage compatibility against pinned schema and current AWS offerings; preserve explicit declarations or hold, no silent coercion.",
+    "Map actual MSK cluster resource and per-env names/metadata; source-free no guest/source/Packer/retirement, required owner topic and IAM-client procedures.",
+    "Actual public Components pattern selection/save/reload and two-env Reports, only changed app roots cached provider validation after source freeze."
+  ],
+  "primary": [
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-create-cluster.html",
+      "fact": "Standard accepts2or3distinctAZ subnets except us-west-1 requires2; brokers distributed evenly."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-default-configuration.html",
+      "fact": "AWS defaults replication factor2for2AZ and3for3AZ."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/create-cluster-console.html",
+      "fact": "SCRAM requires Secrets Manager sign-in credential setup; broker SG controls connectivity."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+      "fact": "3.9.x recommended;3.8.x remains supported."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/broker-instance-sizes.html",
+      "fact": "kafka.m7g.large Standard exists; regional availability must be checked."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/limits.html",
+      "fact": "Maximum EBS storage16384GiB per Standard broker."
+    }
+  ],
+  "operations": false,
+  "currentFiniteContract": {
+    "versionDefault": "3.9.x",
+    "supportedExplicitVersion": "3.8.x",
+    "brokerClass": "kafka.m7g.large",
+    "brokers": 3,
+    "appAvailabilityZones": 3,
+    "replicationFactor": 3,
+    "minInSyncReplicas": 2,
+    "volumeGiB": {
+      "default": 1000,
+      "min": 1,
+      "max": 16384
+    },
+    "auth": "IAM-only",
+    "requiredOwnerVariable": "kafka_client_ipv4_cidr",
+    "runtimeClientIngress": "private canonical RFC1918 IPv4 CIDR,9098only",
+    "brokerCoordination": "dedicated SG self ingress+egress only, cluster depends on installed rules",
+    "regionExclusion": "us-west-1 finite three-AZ profile unsupported",
+    "sourceFree": true
+  },
+  "implementation": {
+    "profile": "src/cloud/aws-new-kafka-profile.ts",
+    "defaults": "src/cloud/aws-kafka-profile-defaults.ts",
+    "domain": "src/multicloud/plan/aws-new-kafka.ts",
+    "guide": "src/multicloud/plan/aws-new-kafka-procedure.ts",
+    "focusedTestsPassed": 5,
+    "actualUi": false,
+    "provider": false,
+    "live": false,
+    "compiledBuild": "1245modules/16assets",
+    "scopedTypecheck": ".work/tmp/kafka-scoped-typecheck-dec16.log",
+    "wholeDiagnosticDelta": ".work/tmp/aws-kafka-mq-access-typecheck-delta-dec16.json",
+    "retainedCore12ActualPlans": ".work/tmp/aws-core-project-integration-gnWedD/report.json",
+    "nativeGeneratedCidrExpression": ".work/tmp/kafka-cidr-native/report.json",
+    "canonicalSubnetKeyCorrection": true,
+    "dedicatedBrokerSgBindingCorrection": true,
+    "procedureExpandedByRoot": true,
+    "finalCorrectedBuild": "1245modules/16assets"
+  },
+  "awaiting": [],
+  "finalEvidence": "docs/aws-standalone-kafka-dec16.json",
+  "confirmedGapsAreHistoricalBeforeImplementation": true
+}

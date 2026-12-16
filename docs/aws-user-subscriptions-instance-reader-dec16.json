@@ -1,0 +1,64 @@
+{
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "date": "2026-12-16",
+  "service": "aws-license-manager-user-subscriptions",
+  "blueprint": "aws_service_user_subscriptions_read",
+  "scope": {
+    "operation": "ListInstances",
+    "query": "One exact InstanceId eq, one querying/owner account and existing AWS Managed Microsoft AD directory",
+    "regions": [
+      "us-east-1",
+      "us-east-2",
+      "us-west-1",
+      "us-west-2"
+    ],
+    "defaultMode": "offline-preparation",
+    "futureExecution": "Explicit --execute --output fresh-report.json; existing approved credentials outside package",
+    "authorizationGranted": false,
+    "independentlyVerified": false
+  },
+  "implementation": {
+    "files": [
+      "src/cloud/aws-user-subscriptions-service.ts",
+      "src/cloud/aws-user-subscriptions-files.ts"
+    ],
+    "catalog": "Exact existing service row only; no generated catalog metadata or registry change",
+    "pagination": "All returned pages; repeated tokens/conflicting duplicates rejected; 10,000-page safety cap withholds entire report rather than returning partial success",
+    "privacy": "Only exact instance/owner/status/product/date fields retained; no users, status message, AD settings, credentials or raw response logs"
+  },
+  "evidence": {
+    "focusedTests": "src/cloud/aws-user-subscriptions-service.test.ts",
+    "testsPassed": 2,
+    "realModeledSdk": ".work/tmp/user-subscriptions-sdk-HRuZkG/report.json",
+    "sdkCases": 14,
+    "model": "botocore1.44.12",
+    "sourceBaseline": ".work/tmp/user-subscriptions-source-baseline-dec16.json",
+    "actualPublicUi": ".work/tmp/new-sdk-settings-browser-bzbC65/report.json",
+    "currentSourceAndActualOfflineCli": ".work/tmp/new-sdk-settings-browser-bzbC65/home-user-source-offline.json",
+    "actualZip": ".work\\tmp\\new-sdk-settings-browser-bzbC65\\user-subscriptions-current-fips-guard-2.zip",
+    "zipSha256": "1ae9a7cc23427a910e62da75cff6c12cf273eb3ed4951295ab4e35147183325a",
+    "publicJourney": "Normal homepage → Add a service → exact existing AWS service → finite SDK reader → unreviewed hold → synthetic owner declaration → request/code ZIP export → Save/reopen exact fields; no state seeding.",
+    "actualDownloadedOfflineCommand": "Actual downloaded program --config exact downloaded config, no --execute; AWS_USE_FIPS_ENDPOINT=true; exit0 offline/no clients. Future execution rejection separately tested with real SDK model/Stubber and factory-deny guard.",
+    "priorUiProofRemainsHistorical": true
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/license-manager-user-subscriptions/latest/APIReference/API_ListInstances.html",
+    "https://docs.aws.amazon.com/license-manager/latest/userguide/user-based-subscriptions.html",
+    "https://docs.aws.amazon.com/service-authorization/latest/reference/list_license-manager-user-subscriptions.html",
+    "https://docs.aws.amazon.com/general/latest/gr/licensemanager.html"
+  ],
+  "primaryNotes": [
+    "General Reference explicitly lists the four offered service endpoints; not inferred from SDK endpoint availability. Product/AMI eligibility remains an existing owner prerequisite.",
+    "Current user guide describes ActiveDirectoryId filtering beyond the bundled modeled Status/InstanceId documentation. This reader uses only InstanceId and rechecks returned directory; no claim that the service lacks additional filters."
+  ],
+  "remaining": [
+    "Broader directory/all-instance listing, self-managed AD and cross-account shared-directory workflows",
+    "User associations, purchases/mutations, license entitlement, pricing and live operational acceptance"
+  ],
+  "liveAwsCalls": 0,
+  "correction": {
+    "change": "Reject AWS_USE_FIPS_ENDPOINT=true before explicit future client creation; offline preparation unchanged. Precise finite endpoint/crypto boundary in guide.",
+    "newlineSuspicion": "Disproven by exact character inspection and actual run+Stubber writer JSON parse; no newline production edit.",
+    "currentExportPending": false
+  }
+}

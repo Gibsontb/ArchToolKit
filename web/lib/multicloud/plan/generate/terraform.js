@@ -1,3 +1,28 @@
+import{isSourceFreeInfrastructure}from'../new-service-infrastructure.js';
+import{resolveNewOracleProfile}from'../../../cloud/aws-new-oracle-profile.js';
+import{resolveNewMariaDbProfile}from'../../../cloud/aws-new-mariadb-profile.js';
+import{resolveNewSqlServerProfile}from'../../../cloud/aws-new-sqlserver-profile.js';
+import{resolveNewEfsProfile}from'../../../cloud/aws-new-efs-profile.js';
+import{resolveEksKafkaProfile}from'../../../cloud/aws-new-eks-kafka-profile.js';
+import{resolveNewKafkaProfile}from'../../../cloud/aws-new-kafka-profile.js';
+import{resolveVdiPersonalProfile}from'../../../cloud/aws-new-vdi-personal-profile.js';
+import{commercialVdiPersonalParts}from'../aws-vdi-personal.js';
+import{commercialDefaultFileShareParts}from'../aws-default-file-share.js';
+import{resolveDefaultFileShareProfile}from'../../../cloud/aws-new-file-share-profile.js';
+import{resolveNewStaticSite}from'../../../cloud/aws-new-static-site-profile.js';
+import{commercialDefaultStaticParts}from'../aws-default-static-site.js';
+import{resolveDefaultMessagingProfile}from'../../../cloud/aws-new-messaging-profile.js';
+import{commercialDefaultMessagingParts}from'../aws-default-messaging.js';
+import{assertNewDefaultTemplateReleaseAllowed}from'../new-default-template-policy.js';
+import{resolveBatchProfile}from'../../../cloud/aws-new-batch-profile.js';
+import{commercialDefaultBatchParts,defaultBatchCreationFindings}from'../aws-default-batch.js';
+import{commercialDefaultApiParts,defaultApiCreationFindings}from'../aws-default-api.js';
+import{resolveDefaultApiProfile}from'../../../cloud/aws-new-api-profile.js';
+import{resolveEventProfile}from'../../../cloud/aws-new-event-driven-profile.js';
+import{commercialNewEventInfrastructure,newEventInfrastructureFindings}from'../aws-new-event-infrastructure.js';
+import{commercialDefaultWebAppParts,defaultWebAppCreationFindings}from'../aws-default-webapp.js';
+import{resolveNewWebAppBlueprint,resolveNewWebCacheBlueprint}from'../../../cloud/aws-new-webapp-profile.js';
+import{resolveManagedComponentBlueprint}from'../../../cloud/aws-new-managed-component-profile.js';
 import { assertWizardHandoffExportAllowed } from '../intake/wizard-handoff-policy.js';
 import { hasRelocateBlocker } from '../decide/disposition.js';
                                           
@@ -56,6 +81,7 @@ import {
 } from '../../../terraform/blueprints/migration/common.js';
 import { findTerraformBlueprint } from '../../../terraform/blueprints/index.js';
 import{GOV_BINDING_INPUT,GOV_BLUEPRINT_PREFIX,resolveGovBoundBlueprint}from'../../../terraform/aws-gov-binding.js';
+import{COMMERCIAL_WINDOWS_PROFILE_PREFIX,COMMERCIAL_WINDOWS_PROFILE_FLAG,resolveCommercialWindowsBlueprint}from'../../../cloud/aws-new-windows-profile.js';import{isCommercialNewWindowsDeployment}from'../aws-new-windows-deployment.js';
 import{isGovMgnRegion}from'../../../cloud/aws-gov-endpoints.js';
 import{parseAwsMigrationBoundary}from'../aws-migration-boundary.js';
 import { renderFile } from '../../../terraform/hcl.js';
@@ -303,7 +329,7 @@ const LZ_VARIABLE_BLUEPRINTS                                 = new Map(
 /** A lookup that also knows the planner's own landing-zone contract items. */
 export function withPlanBlueprints(lookup                  = findTerraformBlueprint)                  {
   const base=(id       )=>LZ_VARIABLE_BLUEPRINTS.get(id)??lookup(id);
-  return (id) => resolveGovBoundBlueprint(id,base)??base(id);
+  return (id) => resolveNewOracleProfile(id,base)??resolveNewMariaDbProfile(id,base)??resolveNewSqlServerProfile(id,base)??resolveNewEfsProfile(id,base)??resolveEksKafkaProfile(id,base)??resolveNewKafkaProfile(id,base)??resolveVdiPersonalProfile(id,base)??resolveDefaultFileShareProfile(id,base)??resolveNewStaticSite(id,base)??resolveDefaultMessagingProfile(id,base)??resolveBatchProfile(id)??resolveDefaultApiProfile(id,base)??resolveEventProfile(id,base)??resolveNewWebAppBlueprint(id,base)??resolveNewWebCacheBlueprint(id,base)??resolveManagedComponentBlueprint(id,base)??resolveCommercialWindowsBlueprint(id,base)??resolveGovBoundBlueprint(id,base)??base(id);
 }
 
 /** `local.landing_zone` → `var.landing_zone`, for a resource component's values in a shared stack. */
@@ -903,6 +929,15 @@ function backupGrid(ctx     )         {
 function backupItem(ctx     , hasCompute         , hasDatabases         )                   {
   const { platform } = ctx;
   if (platform === 'vmware' || ctx.pd.backup.tiers.length === 0) return null;
+  // AWS Backup's tag selections are regional, not references to this root's VMs.
+  // The Foundation owns the vault/role/plan once; shared consumers retain their
+  // atk_backup tags and are selected by that existing policy automatically.
+  if (platform === 'aws' && ctx.shared) {
+    const note = 'Shared AWS backup infrastructure is owned by the Foundation root: apply and review its vault, role, plan and tag selections before workloads. This app stack retains workload backup tags and RDS native backup settings, and creates no duplicate shared backup resources. If an older app state already owns backup resources, stop and review Terraform state/ownership and retention with the backup owner before changing configuration; do not delete vaults, recovery points or state automatically.';
+    ctx.manual.push(note);
+    ctx.findings.push(info('plan.tf.shared-aws-backup-owner', note));
+    return null;
+  }
   const id = `${ctx.bp}_mig_backup`;
   const bp = ctx.lookup(id);
   const scoped = !!bp?.inputs.some((i) => i.id === 'scope');
@@ -1052,6 +1087,7 @@ function appItems(ctx     , options                     )                       
     }
     // The app's VMs are the compute item's rows in this stack; an app with none (PaaS, containers) watches no VMs.
     const hasVms = ctx.platform !== 'vmware' && ctx.compute.some((t) => ctx.workloadById.get(t.workload)?.app === app.name);
+    if(ctx.platform==='aws'&&!hasVms&&isSourceFreeInfrastructure(ctx.plan)){ctx.findings.push(info('plan.tf.managed-service-monitoring-unresolved',`${app.name}: generic per-app VM monitoring is omitted because this recognized managed-only service has no actual VM targets. Actual service alarms, thresholds and notification routing remain owner prerequisites; no monitoring readiness is implied.`,{path:app.id}));continue;}
     const mon = optional(ctx, `app:${slug}:monitoring`, `${ctx.bp}_app_monitoring`, `${app.name} monitoring`, { ...common, vms_from: hasVms ? 'stack' : 'none' });
     if (mon) monitoring.push(mon);
   }
@@ -1108,6 +1144,7 @@ function drStack(ctx     , backend                              )               
  */
 export function planToStacks(plan      , decision              , design              , options                      = {})             {
   assertWizardHandoffExportAllowed(plan,design);
+  assertNewDefaultTemplateReleaseAllowed(plan);
   const findings            = [];
   const perPlatform                                           = {};
   const dr                                           = {};
@@ -1161,10 +1198,11 @@ export function planToStacks(plan      , decision              , design         
       findings.push(info('plan.tf.empty-platform', `${PLATFORM_LABELS[platform]}: nothing in this plan is built by Terraform there, so there is no stack for it.`));
       continue;
     }
+    if(platform==='aws'&&isCommercialNewWindowsDeployment(plan))for(let n=0;n<items.length;n++){const original=items[n] ;if(original.blueprintId==='aws_mig_compute'){const{ssh_public_key_var:_unused,...values}=original.values;items[n]={...original,blueprintId:COMMERCIAL_WINDOWS_PROFILE_PREFIX+original.blueprintId,values:{...values,[COMMERCIAL_WINDOWS_PROFILE_FLAG]:'true'}};}}
     if(platform==='aws'&&isGovMgnRegion(pd.region)){
       const boundary=parseAwsMigrationBoundary(plan.awsMigrationBoundary);
       if(!boundary.review||boundary.region!==pd.region||(pd.scope&&pd.scope!==boundary.account))throw Error('Current GovCloud provider scope contradicts the reviewed migration boundary.');
-      const binding=JSON.stringify({v:1,partition:'aws-us-gov',region:pd.region,account:boundary.account,useFipsEndpoint:true,snapshot:boundary.review.snapshot});
+      const binding=JSON.stringify({v:1,partition:'aws-us-gov',region:pd.region,account:boundary.account,useFipsEndpoint:true,snapshot:boundary.review.snapshot,...(boundary.windowsTransport?{existingWindowsCertificateTransport:true}:{}),...(boundary.workflow==='GREENFIELD_LINUX_VM'?{greenfieldImage:boundary.greenfieldImage}:{})});
       for(let n=0;n<items.length;n++){const original=items[n] ;items[n]={...original,blueprintId:GOV_BLUEPRINT_PREFIX+original.blueprintId,values:{...original.values,[GOV_BINDING_INPUT]:binding,...(original.blueprintId==='aws_mig_landing_zone'?{scope:boundary.account}:{})}};}
     }
     const backend = backendFor(platform, plan.generate?.backend);
@@ -1337,6 +1375,17 @@ export function terraformFiles(
   options                      = {},
 )                                                                                                               {
   assertWizardHandoffExportAllowed(plan,design);
+  assertNewDefaultTemplateReleaseAllowed(plan);
+  if(commercialDefaultFileShareParts(plan)&&options.scope!=='landing-zone')throw Error('New File Share requires full Reports with exact environment filesystem identities and required owner AD/access/setup inputs. Foundation-only export remains available.');
+  if(commercialDefaultStaticParts(plan)&&options.scope!=='landing-zone')throw Error('Static-site creation requires the full Reports project with selected-environment origin/distribution targets and content-release procedures.');
+  if(commercialVdiPersonalParts(plan)&&options.scope!=='landing-zone')throw Error('Personal desktop creation requires full Reports with exact selected-environment per-user targets.');
+  if(commercialDefaultMessagingParts(plan)&&options.scope!=='landing-zone')throw Error('New Messaging broker creation requires the full Reports project with verified selected-environment roots and broker identities. Foundation-only export remains available.');
+  if(options.scope!=='landing-zone'){const batchErrors=defaultBatchCreationFindings(plan);if(batchErrors.length)return{files:{},envelopes:{},findings:batchErrors};if(commercialDefaultBatchParts(plan))return{files:{},envelopes:{},findings:[error('plan.new-batch.full-project','Batch pipeline requires full Reports with verified per-environment Fargate/job/Standard workflow/object-store/RDS roots and required owner image/job inputs. No generic or fake job fallback is exported.')]};}
+  if(options.scope!=='landing-zone'){const apiErrors=defaultApiCreationFindings(plan);if(apiErrors.length)return{files:{},envelopes:{},findings:apiErrors};if(commercialDefaultApiParts(plan))return{files:{},envelopes:{},findings:[error('plan.new-api.full-project','Default API export requires full Reports with paired Lambda/REST/RDS environment resources, required owner artifact/auth inputs and regional logging prerequisite.')]};}
+  if(options.scope!=='landing-zone'){const eventErrors=newEventInfrastructureFindings(plan);if(eventErrors.length)return{files:{},envelopes:{},findings:eventErrors};}
+  if(commercialNewEventInfrastructure(plan)&&options.scope!=='landing-zone')return{files:{},envelopes:{},findings:[error('plan.new-event.full-project','Event infrastructure requires the full Reports project with verified Foundation environment networks, actual Lambda/MQ/S3 targets and required owner artifact variables; no generic or sample fallback is exported.')]};
+  if(options.scope!=='landing-zone'){const webErrors=defaultWebAppCreationFindings(plan);if(webErrors.length)return{files:{},envelopes:{},findings:webErrors};}
+  if(commercialDefaultWebAppParts(plan)&&options.scope!=='landing-zone')return{files:{},envelopes:{},findings:[error('plan.new-webapp.full-project','Default web application export requires the full Reports project with verified Foundation network/environment and existing-artifact profile. Direct unsliced Terraform cannot fall back to a sample application.')]};
   const stacks = planToStacks(plan, decision, design, options);
   const lookup = withPlanBlueprints(options.lookup ?? findTerraformBlueprint);
   const findings            = [...stacks.findings];
@@ -1354,3 +1403,4 @@ export function terraformFiles(
   }
   return { files, findings, envelopes };
 }
+

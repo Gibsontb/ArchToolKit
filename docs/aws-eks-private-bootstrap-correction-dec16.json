@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCAL_CORRECTION_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "scope": "Correct the existing finite commercial default EKS/RDS/RabbitMQ profile private-node service paths. Four scoped interface endpoints, actual managed-node clusterSG ingress and explicit bootstrap dependencies, with unique new Foundation VPC ownership. No shared Foundation/plainbuilder/app-workload/network authorization expansion.",
+  "priorAcceptedEvidence": "docs/aws-new-managed-container-composition-dec16.json",
+  "priorActualReport": ".work/tmp/aws-managed-container-working-report-0y6S2t/report.json",
+  "audit": "docs/aws-eks-private-bootstrap-audit-dec16.json",
+  "finalReport": ".work/tmp/aws-managed-container-working-report-83fPMM/report.json",
+  "finalArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-managed-container-working-report-83fPMM\\managed-container-review.zip",
+  "finalArchiveSha256": "365f7142beab0ecc70b9c2eee093cb5cafaf1c1d40a78742aac44e97ea0ffefb",
+  "currentSourceExact": ".work/tmp/aws-managed-container-working-report-83fPMM/current-source-exact.json",
+  "independentArtifact": ".work/tmp/aws-managed-container-working-report-83fPMM/independent-artifact.json",
+  "independentPrivateBootstrap": ".work/tmp/aws-managed-container-working-report-83fPMM/independent-private-bootstrap.json",
+  "changedActualProvider": ".work/tmp/aws-managed-container-working-report-83fPMM/provider-validation/report.json",
+  "priorProvider": ".work/tmp/aws-managed-container-working-report-XHu3Rs/provider-validation/report.json",
+  "globalTypecheckDelta": ".work/tmp/aws-messaging-eks-core-typecheck-delta-dec16.json",
+  "scopedTypecheck": ".work/tmp/eks-private-bootstrap-scoped-typecheck-dec16.log",
+  "source": [
+    "src/terraform/blueprints/patterns/eks-private-bootstrap.ts",
+    "src/terraform/blueprints/patterns/containers.ts",
+    "src/multicloud/plan/aws-new-managed-container-composition.ts",
+    "src/multicloud/plan/aws-managed-container-procedure.ts"
+  ],
+  "focusedTests": 9,
+  "actual": {
+    "sourceFilesExact": 135,
+    "serviceTargets": 6,
+    "changedApplicationRootsValidated": 2,
+    "endpointServicesPerEnvironment": [
+      "ecr.api",
+      "ecr.dkr",
+      "ec2",
+      "eks-auth"
+    ],
+    "privateDns": true,
+    "sgSource": "Actual aws_eks_cluster vpc_config[0].cluster_security_group_id attached to managed nodes",
+    "nodeWaitsEndpointsAndEcrWorkerCniSsmPolicies": true,
+    "foundationAndBackendExactTfFilesReused": 10,
+    "plainBuilderSha256": "c9b847588ba1a2d6db0000bc366b302849cfb38448277dec64a3ad6d2b1614a5"
+  },
+  "normalFlow": "Bounded supported import of prior genuine public0y6savedPlan→actualpublicSave/reload→actualReportsZIP83fPMM; no rerun of original homepage/wizard and no internalstatewrite. Root independent checks real endpoint/SG/dependency/resource bindings and exact Foundation/backend reuse.",
+  "limits": [
+    "Provider validation is offline schema/reference conformance only; no AWS plan/apply/API, node registration, image pull, CNI health, PodIdentity credentials or live TLS acceptance.",
+    "No application containers, PodIdentity associations/IRSA, application IAM/secrets, DB/broker connectivity, ingress or external registries configured/accepted. Actual node/podSG differs from FoundationappSG; owner must review the real application access rules.",
+    "Foundation is byte-exact oldvalidated source. This fix does not silently add NAT/sharedVPC endpoints or adopt existing privateDNS/state owners. Existing/reusedVPC endpoint ownership is held separately.",
+    "No catalogcount/platformcompletion/outergate closure; original evidence remains historical and its recorder must not rerun."
+  ],
+  "implementation": "Complete for finite profile-only private service endpoints/nodeSG/dependencies; original accepted composition record retained.",
+  "localVerification": "Bounded real Reports ZIP,135source-exact files,9focused tests,2actualchangedapp roots6.74validate,root independent bootstrap artifact check; exact unchanged Foundation/backend provider proof reused.",
+  "liveDeployment": "Not performed; no node bootstrap/image pull/CNI/PodIdentity/application connectivity acceptance.",
+  "registration": "Evidence-only correction; no new registry record or gate closure."
+}

@@ -1,3 +1,4 @@
+import{efsFileSystemResource,efsMountTargetResource,efsAccessPointResource}from'./aws-efs-ir.ts';
 import { bool } from '../kit/blueprint.ts';
 import { error, type Finding } from '../core/findings.ts';
 import type { Blueprint } from '../kit/blueprint.ts';
@@ -68,7 +69,7 @@ export const AWS_EFS_SERVICE = {
     return awsServiceModule(location, [
       dat('aws_subnet', 'selected', { for_each: x('toset(' + JSON.stringify(subnets) + ')'), id: x('each.value') }),
       dat('aws_security_group', 'selected', { for_each: x('toset(' + JSON.stringify(groups) + ')'), id: x('each.value') }),
-      res('aws_efs_file_system', 'configured', {
+      efsFileSystemResource('configured', {
         encrypted: true, performance_mode: 'generalPurpose', throughput_mode: throughput,
         ...(provisioned ? { provisioned_throughput_in_mibps: mibps } : {}),
         ...(kms ? { kms_key_id: kms } : {}), tags: x('{ Name = ' + quote(name) + ' }'),
@@ -88,7 +89,7 @@ export const AWS_EFS_SERVICE = {
           }),
         ]),
       ]),
-      res('aws_efs_mount_target', 'configured', {
+      efsMountTargetResource('configured', {
         for_each: x('data.aws_subnet.selected'),
         file_system_id: x('aws_efs_file_system.configured.id'), subnet_id: x('each.value.id'), security_groups: groups,
       }),
@@ -98,11 +99,7 @@ export const AWS_EFS_SERVICE = {
       output('file_system_id', 'aws_efs_file_system.configured.id'),
       output('mount_target_ids', '[for target in aws_efs_mount_target.configured : target.id]'),
       ...(accesspoint !== 'NONE' ? [
-        res('aws_efs_access_point', 'configured', { file_system_id: x('aws_efs_file_system.configured.id') }, [
-          ...(accesspoint === 'ENFORCE' ? [blk('posix_user', { uid, gid })] : []),
-          blk('root_directory', { path: apPath }, [blk('creation_info', { owner_uid: uid, owner_gid: gid, permissions })]),
-          blk('lifecycle', { prevent_destroy: true }),
-        ]),
+        efsAccessPointResource('configured',x('aws_efs_file_system.configured.id'),{path:apPath,uid,gid,permissions},accesspoint==='ENFORCE'),
         output('access_point_id', 'aws_efs_access_point.configured.id'), output('access_point_arn', 'aws_efs_access_point.configured.arn'),
       ] : []),
     ], `# Regional EFS setup

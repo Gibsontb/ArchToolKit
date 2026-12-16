@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-16",
+  "status": "PRIMARY_SOURCE_CONFIRMED_DEFAULT_VDI_RELEASE_BLOCKER",
+  "normalJourney": ".work/tmp/aws-default-vdi-audit-xruOvR/report.json",
+  "source": "src/terraform/blueprints/patterns/vdi.ts",
+  "observedDefault": "Nonpersistent WorkSpaces Pools; builder creates a PERSONAL directory and references it from the pool.",
+  "primarySources": [
+    "https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-pools-end-of-support.html",
+    "https://docs.aws.amazon.com/workspaces/latest/adminguide/create-directory-pools.html"
+  ],
+  "newCustomerCutoff": "2026-07-31",
+  "endOfSupport": "2027-12-31",
+  "existingCustomerEligibility": "AWS describes continuing eligibility for customers that created Pools resources and desktops before June 30, 2026. Eligibility must be confirmed for the actual account; no inference from a platform selection.",
+  "requiredCorrections": [
+    "Keep default VDI executable export withheld while its complete workflow is unqualified; expose a specific Pools lifecycle and directory/SAML prerequisite explanation.",
+    "Do not silently replace a nonpersistent selection with Personal desktops or WorkSpaces Applications.",
+    "For an explicitly eligible existing Pools account, a future qualified path must reference the actual reviewed POOLS directory, approved bundle, SAML federation and region/network prerequisites; never create a PERSONAL directory for a pool.",
+    "Qualify an explicit supported alternative separately, including its image, identity, fleet/stack, networking, user entitlement, client access and operational procedures."
+  ],
+  "scope": "Primary-source and existing downloaded/default-source audit only. No normal UI replay, provider validation, AWS account eligibility verification, directory creation or live desktop operation.",
+  "catalogOrSelectionsChanged": false,
+  "liveAwsCalls": 0,
+  "implemented": [
+    "Exact Terraform aws_workspaces_pool and CloudFormation AWS::WorkSpaces::WorkspacesPool lifecycle metadata; Personal and Applications remain separate and available.",
+    "POOLS-only directory blueprint variant lifecycle; generic PERSONAL directories are not disabled.",
+    "Planner tier fact and held default report disclose lifecycle; persistent yes uses generic unqualified VDI explanation rather than false Pools classification.",
+    "Blocked project reports now contain review-only next steps rather than irrelevant replication or guest instructions."
+  ],
+  "focusedTests": "15 availability tests passed, including exact Pools resource/POOLS-only variant and active-sibling preservation; three genuine saved held VDI/file/static Plans source-generation checks passed.",
+  "heldReportRegression": "src/ui/multicloud/held-service-report.test.ts PASS: both default Pools and explicit persistent yes retain mode, withhold code and show review-only next steps; no false Pools restriction on persistent mode.",
+  "boundedActualUi": ".work/tmp/vdi-review-only-ui-1Cc8kw/report.json",
+  "boundedActualUiMeaning": "Supported genuine public saved Plan continuation through actual Reports; original desktop mode retained, precise lifecycle and review-only steps displayed, zero Terraform/guest/Python/PowerShell/shell/pending output. No new homepage run or account eligibility approval."
+}

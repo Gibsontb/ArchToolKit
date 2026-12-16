@@ -1,3 +1,4 @@
+import{isCommercialNewSqlServer,newSqlServerPlanClass}from'../aws-new-sqlserver.ts';
 /**
  * The `database` engine (addendum A.2.8.6): per database, the class or tier on
  * its service, the storage and IOPS, and the HA / replica shape.
@@ -95,7 +96,7 @@ export function sizeDatabase(db: Database, service: DbServiceId, platform: Platf
     reasons.push(reason('On IaaS: each host is sized by the server engine and its volumes by the storage engine (data, log and temp on separate volumes).'));
     detail['hosts'] = hosts.length;
   } else {
-    const cls = classFor(service, { vcpu, ramGib, ha: db.ha });
+    const computed = classFor(service, { vcpu, ramGib, ha: db.ha }),cls=service==='aws-rds'?newSqlServerPlanClass(plan,computed):computed;
     choice = cls ?? '';
     if ((service === 'azure-sqlmi' || service === 'azure-sqldb') && cls && (rpo === '0' || crit === 'tier0')) {
       choice = cls.replace(/^GP_/, 'BC_');
@@ -117,7 +118,7 @@ export function sizeDatabase(db: Database, service: DbServiceId, platform: Platf
     detail['iops'] = iops;
     if (service === 'aws-rds' || service === 'aws-rds-custom') {
       const [baseIops] = storageGib >= RDS_GP3.thresholdGib ? RDS_GP3.above : RDS_GP3.below;
-      const io2 = iops > RDS_GP3.maxIops || crit === 'tier0' || crit === 'tier1';
+      const io2 = !isCommercialNewSqlServer(plan)&&(iops > RDS_GP3.maxIops || crit === 'tier0' || crit === 'tier1');
       detail['storageType'] = io2 ? 'io2' : 'gp3';
       if (!io2 && iops > baseIops) detail['provisionedIops'] = iops;
       if (io2) detail['provisionedIops'] = Math.max(1000, iops);
@@ -176,3 +177,4 @@ export const databaseEngine: SizingEngine<DbInput> = {
     return rec('database', platform, rows, findings);
   },
 };
+

@@ -41,12 +41,12 @@ function signIn(platform: Platform, ind: string): string[] {
 
 const runnerTags = (platform: Platform, ind: string): string[] => (platform === 'vmware' ? [`${ind}tags: [vcf]`] : []);
 
-function stackJob(s: CiStack, kind: 'plan' | 'apply'): string[] {
+function stackJob(s: CiStack, kind: 'plan' | 'apply',phase:string=s.env): string[] {
   const actions = kind === 'plan' ? ['check', 'plan'] : ['apply'];
   return [
     `${kind}:${s.id}:`,
     '  extends: .terraform',
-    `  stage: ${kind === 'plan' ? 'plan' : `deploy-${s.env}`}`,
+    `  stage: ${kind === 'plan' ? 'plan' : `deploy-${phase}`}`,
     ...runnerTags(s.platform, '  '),
     ...idTokens(s.platform, '  '),
     ...(kind === 'apply'
@@ -69,7 +69,7 @@ function stackJob(s: CiStack, kind: 'plan' | 'apply'): string[] {
 function pipeline(model: CiModel): string {
   const { vars } = variablesFor(model);
   const images = imagePlatforms(model);
-  const stages = ['plan', ...(images.length > 0 ? ['images'] : []), ...model.waves.flatMap((w) => [`deploy-${w.env}`, ...(model.ansible ? [`configure-${w.env}`] : [])])];
+  const stages = ['plan', ...(images.length > 0 ? ['images'] : []), ...model.phases.flatMap((w) => [`deploy-${w.id}`, ...(model.ansible&&w.configure ? [`configure-${w.env}`] : [])])];
   const L: string[] = [
     '# Infrastructure: plan on merge requests; on main, deploy environment by environment,',
     '# each behind its protected environment. Signing in is OIDC (id_tokens) for AWS, Azure',
@@ -149,9 +149,9 @@ function pipeline(model: CiModel): string {
     }
   }
 
-  for (const wave of model.waves) {
-    for (const s of wave.stacks) L.push(...stackJob(s, 'apply'));
-    if (!model.ansible) continue;
+  for (const wave of model.phases) {
+    for (const s of wave.stacks) L.push(...stackJob(s, 'apply',wave.id));
+    if (!model.ansible||!wave.configure) continue;
     for (const p of [...new Set(wave.stacks.map((s) => s.platform))]) {
       L.push(
         `configure:${wave.env}:${p}:`,

@@ -1,0 +1,32 @@
+{
+  "kind": "archtoolkit.aws-managed-empty-monitoring-cleanup",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "COMPILED_AND_SOURCE_VERIFIED",
+  "scope": "Existing recognized source-free managed-only AWS apps with no actual VM targets; exact appItems generic aws_app_monitoring item only.",
+  "finding": "Generic VM alarms used an empty foreach map and dashboard metrics were empty. This was not a deployed alarm bound to a fabricated instance.",
+  "change": "Omit the empty per-app generic VM monitoring item and emit an explicit unresolved service-monitoring finding. Foundation monitoring is unchanged; no RDS/EFS/EKS/MQ/MSK service alarm thresholds or readiness are invented.",
+  "preserved": [
+    "Actual VM and mixed Linux/RDS app monitoring",
+    "Non-AWS behavior",
+    "Migration behavior",
+    "Expert aws_app_monitoring blueprint and controls",
+    "Foundation logging/monitoring"
+  ],
+  "verification": {
+    "focusedTests": "src/multicloud/plan/generate/managed-monitoring.test.ts",
+    "focusedChecks": 2,
+    "pairAndMixedCompositionChecks": 7,
+    "liveOperations": false,
+    "uiReplay": false,
+    "providerReplay": false
+  },
+  "sourceHashes": {
+    "src/multicloud/plan/generate/terraform.ts": "0de763a7d0d46ad84545afd0801db0f6772cec6f2051f450340163397b52c912",
+    "src/multicloud/plan/generate/managed-monitoring.test.ts": "1eab36d2a85a5bcbac9f034ef82bb365e6023c1905775858e1b594f7b3e6016b"
+  },
+  "compiledSnapshot": "build1271 / 16assets",
+  "retainedCore": ".work/tmp/aws-core-project-integration-Ubdqan/report.json",
+  "wholeDiagnostic": ".work/tmp/aws-oracle-monitoring-typecheck-delta-dec16.json",
+  "diagnosticQualification": "NO_NEW_DIAGNOSTICS77→77; existing global baseline remains."
+}

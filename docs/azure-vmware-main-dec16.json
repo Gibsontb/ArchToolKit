@@ -1,0 +1,37 @@
+{
+  "status": "implemented-awaiting-coordinated-build-and-corrected-normal-UI-artifact",
+  "scope": "Commercial Azure VMware agentless Ubuntu22.04, one explicitly identified disk; owner-existing Migrate project and distinct owner-reviewed test VNet/subnet",
+  "initialActualJourney": ".work/tmp/azure-main-audit-s3XXP5/report.json",
+  "initialArtifactStatus": "historical semantic audit; unsafe display-name binding and stale test receipts are not qualified behavior",
+  "implementation": {
+    "main": "src/multicloud/plan/execute/paths/azure-migrate.ts",
+    "receipt": "src/multicloud/plan/execute/paths/azure-test-receipt.ts",
+    "nativeBinding": "src/multicloud/plan/execute/paths/azure-vmware-binding.ts",
+    "binding": "Exact owner-declared source UID, explicit UUID provenance, discovered ARM ID, BIOS/instance UUID, vCenter and sole disk UUID; actual existing account/tenant/project verified before mutation",
+    "target": "Stable plan/item physical VM name, exact native ARM ID and VM incarnation GUID, plan/item ownership tags, single NIC/private IPv4/subnet, source-associated replication; existing target names held before launch",
+    "validation": "Legacy and typed receipts invalidated before test lookup/job; existing successful tests revalidated; receipt bound to configuration and actual target, then fresh native read must still match",
+    "ssh": "Protected Linux controller, existing owner SSH user/private key/pinned known-host file, strict host-key checking, private temporary single-target inventory and explicit atk_item_id/ansible_host; no account/key installation",
+    "cleanup": "Absent current test target or mismatched current binding cannot reuse historical passing flags",
+    "project": "No automatic project creation and no display-name selection fallback"
+  },
+  "localEvidence": {
+    "receiptModeled13": ".work/tmp/azure-test-receipt-YBmul1/report.json",
+    "emittedLifecycleModeled6": ".work/tmp/azure-migrate-lifecycle-hrt3eb/report.json",
+    "scopedTypecheck": "node .work/tmp/typescript-check/package/lib/tsc.js --project .work/tmp/azure-main-scoped-tsconfig.json --pretty false",
+    "scopedTypecheckResult": "PASS",
+    "nativePowerShellSyntax": "PASS on the actual assembled script",
+    "modeledBoundary": "Lifecycle checks model native Azure/controller/validation commands explicitly; no real Azure, SSH or Ansible calls"
+  },
+  "pending": [
+    "Coordinated compiled build and complete diagnostic comparison",
+    "Corrected genuine normal UI export with distinct test-network review",
+    "Independent full actual artifact/source/resource checks and minimal changed-root provider validation",
+    "Corrected normal artifact provider proof remains pending"
+  ],
+  "limitations": [
+    "No live Azure deployment, migration job, SSH/Ansible validation or cutover was executed",
+    "Different VNet IDs do not prove routing isolation; owner network review remains required",
+    "Hyper-V, agent-based, Government, other OS and multidisk choices remain visible with an explicit execution hold",
+    "No Azure-wide, platform-complete, recovery or cryptographic-module qualification claim"
+  ]
+}

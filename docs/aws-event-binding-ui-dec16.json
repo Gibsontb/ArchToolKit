@@ -1,0 +1,224 @@
+{
+  "status": "ACTUAL_EVENT_DEFAULT_OPT_OUT_EXPLICIT_STAGED_OPT_IN_PASS",
+  "date": "2026-12-16",
+  "build": "1279 modules / 16 assets",
+  "provenance": {
+    "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-paired-pattern-editor-ui-pN3hqp\\event-fixed-object-store-public-plan.json",
+    "kind": "bounded continuation of genuine Event public Plan, no homepage replay",
+    "previousActualUi": ".work/tmp/aws-paired-pattern-editor-ui-pN3hqp/report.json"
+  },
+  "actualUi": ".work/tmp/aws-event-binding-ui-g1aNp4/report.json",
+  "captures": [
+    {
+      "tag": "default-infrastructure-only",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-event-binding-ui-g1aNp4\\default-infrastructure-only-project.zip",
+      "sha256": "a174a931a936c55d31257fa7863a662064078be3b517b82e708f3cd5ff7a9181",
+      "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-event-binding-ui-g1aNp4\\default-infrastructure-only-public-plan.json",
+      "scope": {
+        "kind": "archtoolkit.aws-new-event-infrastructure",
+        "v": 1,
+        "planId": "7efdd90e-8fda-4be7-be7e-c9a0f399eacd",
+        "sourceMigration": false,
+        "guestAutomation": false,
+        "applicationPayloadIncluded": false,
+        "ownerVersionedS3ArtifactRequired": true,
+        "eventProcessingReady": false,
+        "applicationDeploymentVerified": false,
+        "executionPerformed": false,
+        "readinessUnresolved": [
+          "MQ queue/vhost and least-privilege application user",
+          "Secrets Manager authentication reference and TLS/network prerequisites",
+          "Explicit Lambda/MQ event-source mapping or other reviewed trigger direction",
+          "Application payload/runtime compatibility and live message/recovery acceptance"
+        ],
+        "targets": [
+          {
+            "item": "w:synthetic-default-event-driven-service-functions",
+            "component": "c:synthetic-default-event-driven-service:functions",
+            "env": "dev",
+            "kind": "lambda-function",
+            "terraformDir": "apps/aws/dev",
+            "terraformResource": "aws_lambda_function.synthetic_default_event_driven_service_functions_function"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-bus",
+            "component": "c:synthetic-default-event-driven-service:bus",
+            "env": "dev",
+            "kind": "mq-broker",
+            "terraformDir": "apps/aws/dev",
+            "terraformResource": "aws_mq_broker.synthetic_default_event_driven_service_bus_app"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-storage",
+            "component": "c:synthetic-default-event-driven-service:storage",
+            "env": "dev",
+            "kind": "object-store",
+            "terraformDir": "apps/aws/dev",
+            "terraformResource": "aws_s3_bucket.objects"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-functions",
+            "component": "c:synthetic-default-event-driven-service:functions",
+            "env": "prod",
+            "kind": "lambda-function",
+            "terraformDir": "apps/aws/prod",
+            "terraformResource": "aws_lambda_function.synthetic_default_event_driven_service_functions_function"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-bus",
+            "component": "c:synthetic-default-event-driven-service:bus",
+            "env": "prod",
+            "kind": "mq-broker",
+            "terraformDir": "apps/aws/prod",
+            "terraformResource": "aws_mq_broker.synthetic_default_event_driven_service_bus_app"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-storage",
+            "component": "c:synthetic-default-event-driven-service:storage",
+            "env": "prod",
+            "kind": "object-store",
+            "terraformDir": "apps/aws/prod",
+            "terraformResource": "aws_s3_bucket.objects"
+          }
+        ],
+        "environmentPolicy": "Selected environments get distinct actual Lambda/MQ/S3 resources. Runtime limits and broker class retain explicit settings or existing defaults, with no VM proportional capacity/cost inference."
+      },
+      "persistedComponentSettings": [
+        {
+          "id": "c:synthetic-default-event-driven-service:functions",
+          "settings": {}
+        },
+        {
+          "id": "c:synthetic-default-event-driven-service:bus",
+          "settings": {}
+        },
+        {
+          "id": "c:synthetic-default-event-driven-service:storage",
+          "settings": {}
+        }
+      ],
+      "actualPublicSaveReload": true
+    },
+    {
+      "tag": "explicit-staged-rabbitmq-to-lambda",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-event-binding-ui-g1aNp4\\explicit-staged-rabbitmq-to-lambda-project.zip",
+      "sha256": "660ac0434bce94c47d26f93e5266f6835db91c70c9725eacbd348f8e27554f27",
+      "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-event-binding-ui-g1aNp4\\explicit-staged-rabbitmq-to-lambda-public-plan.json",
+      "scope": {
+        "kind": "archtoolkit.aws-new-event-infrastructure",
+        "v": 1,
+        "planId": "7efdd90e-8fda-4be7-be7e-c9a0f399eacd",
+        "sourceMigration": false,
+        "guestAutomation": false,
+        "applicationPayloadIncluded": false,
+        "ownerVersionedS3ArtifactRequired": true,
+        "stagedBindingCodeExported": true,
+        "eventSourceMappingCreated": false,
+        "eventSourceMappingEnabled": false,
+        "runtimeConfigurationRequiresAppliedOutputs": true,
+        "eventProcessingReady": false,
+        "applicationDeploymentVerified": false,
+        "executionPerformed": false,
+        "readinessUnresolved": [
+          "MQ queue/vhost and least-privilege application user",
+          "Secrets Manager authentication reference and TLS/network prerequisites",
+          "Selected RabbitMQ queue to Lambda: staged mapping has not been created or enabled; separate owner actions remain required",
+          "Application payload/runtime compatibility and live message/recovery acceptance"
+        ],
+        "targets": [
+          {
+            "item": "w:synthetic-default-event-driven-service-functions",
+            "component": "c:synthetic-default-event-driven-service:functions",
+            "env": "dev",
+            "kind": "lambda-function",
+            "terraformDir": "apps/aws/dev",
+            "terraformResource": "aws_lambda_function.synthetic_default_event_driven_service_functions_function"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-bus",
+            "component": "c:synthetic-default-event-driven-service:bus",
+            "env": "dev",
+            "kind": "mq-broker",
+            "terraformDir": "apps/aws/dev",
+            "terraformResource": "aws_mq_broker.synthetic_default_event_driven_service_bus_app"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-storage",
+            "component": "c:synthetic-default-event-driven-service:storage",
+            "env": "dev",
+            "kind": "object-store",
+            "terraformDir": "apps/aws/dev",
+            "terraformResource": "aws_s3_bucket.objects"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-functions",
+            "component": "c:synthetic-default-event-driven-service:functions",
+            "env": "prod",
+            "kind": "lambda-function",
+            "terraformDir": "apps/aws/prod",
+            "terraformResource": "aws_lambda_function.synthetic_default_event_driven_service_functions_function"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-bus",
+            "component": "c:synthetic-default-event-driven-service:bus",
+            "env": "prod",
+            "kind": "mq-broker",
+            "terraformDir": "apps/aws/prod",
+            "terraformResource": "aws_mq_broker.synthetic_default_event_driven_service_bus_app"
+          },
+          {
+            "item": "w:synthetic-default-event-driven-service-storage",
+            "component": "c:synthetic-default-event-driven-service:storage",
+            "env": "prod",
+            "kind": "object-store",
+            "terraformDir": "apps/aws/prod",
+            "terraformResource": "aws_s3_bucket.objects"
+          }
+        ],
+        "environmentPolicy": "Selected environments get distinct actual Lambda/MQ/S3 resources. Runtime limits and broker class retain explicit settings or existing defaults, with no VM proportional capacity/cost inference."
+      },
+      "persistedComponentSettings": [
+        {
+          "id": "c:synthetic-default-event-driven-service:functions",
+          "settings": {
+            "event_binding_mode": "rabbitmq-to-lambda",
+            "event_queue": "SYNTHETIC_queue",
+            "event_vhost": "SYNTHETIC_vhost",
+            "event_consumer_identity": "SYNTHETIC_consumer"
+          }
+        },
+        {
+          "id": "c:synthetic-default-event-driven-service:bus",
+          "settings": {}
+        },
+        {
+          "id": "c:synthetic-default-event-driven-service:storage",
+          "settings": {}
+        }
+      ],
+      "actualPublicSaveReload": true
+    }
+  ],
+  "scope": "Six existing Lambda/MQ/S3 targets; opt-in exports staged owner setup, not an executed/ready mapping.",
+  "publicControls": "Only Lambda owns binding direction/queue/vhost/nonadmin identity; broker mode derived and hidden.",
+  "ownerValues": "Synthetic queue/vhost/consumer prefix declarations only. No passwords, credentials, real messages, consumer secret value or payload was supplied.",
+  "harnessCorrection": {
+    "historical": ".work/tmp/aws-event-binding-ui-fSM0PB/failure.json",
+    "reason": "Undeclared selector displays Use generated deployment default blank; both blank and none mean infrastructure-only. Fixed harness expectation only."
+  },
+  "assertions": {
+    "defaultNoOpDoesNotMaterializeSettings": true,
+    "defaultExportsNoStagedHelpers": true,
+    "explicitOptInSavedAndReloaded": true,
+    "brokerDeclarationsUnchanged": true,
+    "newOwnerVariablesNoDefaults": true,
+    "terraformMappingAbsent": true,
+    "mappingCreated": false,
+    "mappingEnabled": false,
+    "eventProcessingReady": false,
+    "noRuntimeOperations": true,
+    "internalStateWrites": false,
+    "awsCalls": 0
+  },
+  "independentSourceAndProvider": "Disposition owns separate source/model/provider receipts; link when complete."
+}

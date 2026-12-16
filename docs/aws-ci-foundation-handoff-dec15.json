@@ -1,0 +1,36 @@
+{
+  "status": "Local shared CI component verification; final normal Reports archive proof owned by core UI lane",
+  "rootRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-ci-foundation-dec15.mjs --accept",
+  "problem": "Application dev deployment previously preceded Foundation in the prod matrix, and app plans never received required landing_zone output.",
+  "implementation": "GitHub needs, GitLab stages and Azure DevOps dependencies deploy protected Foundation before application environments. Common Terraform script reads the exact included Foundation state under current credentials, validates actual output and passes an ephemeral private variable file. AWS output account and region must match current STS identity and AWS_REGION before any app plan. Existing GovCloud account, partition, FIPS, backend and directory guards remain active for both calls.",
+  "firstDeployment": "A pull-request application plan requires an existing approved Foundation state/output; bootstrap Foundation first through the approved process. Missing or denied output fails explicitly. No invented output, automatic credential grant or guessed cross-account network mapping. CI handoff from ephemeral local Foundation state is rejected.",
+  "tests": "ci-foundation.test.ts plus pipeline.test.ts:25 passed,3 pre-existing optional real-tool tests skipped",
+  "nativeRuntimeProof": ".work/tmp/ci-foundation-native-sWfGEK/report.json",
+  "yamlProof": ".work/tmp/ci-foundation-native-sWfGEK/yaml-validation.json",
+  "runtimeCases": [
+    "commercial success",
+    "missing Foundation output",
+    "malformed output",
+    "Foundation account mismatch",
+    "Foundation region mismatch",
+    "missing Foundation account identity",
+    "GovCloud success",
+    "wrong GovCloud caller",
+    "wrong GovCloud region"
+  ],
+  "proofBoundaries": "Native cached sh syntax for all three flavours and current scripts executed only with isolated Terraform/AWS/jq/chmod doubles. JSON parser double reproduces the two fixed jq expressions; actual jq execution and Linux permission enforcement are not claimed from Windows. Private directory/file permissions and cleanup commands are present, cleanup executed with real native rm. Workflow YAML independently parsed with PyYAML. No Terraform/provider/installation/OIDC/AWS command ran against real services.",
+  "accountOutputCompatibility": "Parent added account_id only to AWS Foundation output, without adding it to the required consumer landing_zone type; existing hand-authored consumer objects remain compatible. Old persisted Foundation outputs lacking account identity require a reviewed refresh before the new CI handoff.",
+  "liveAwsCalls": 0,
+  "sharedReviewsWritten": true,
+  "sha256": {
+    "src/multicloud/plan/pipeline/ci-common.ts": "6171441c6cadb33034e75322b280f07f18ba5a529bd93a6ab94656245af70333",
+    "src/multicloud/plan/pipeline/ci-github.ts": "e3883566cb445cd96e2bf2e7040b0ab86cebf46886c2a98f2e6636d8ffeb79e7",
+    "src/multicloud/plan/pipeline/ci-gitlab.ts": "28fe1a926b3d970372eacb92ac67dd46c36be6ebd5cc03158cb92d676355e111",
+    "src/multicloud/plan/pipeline/ci-azdo.ts": "c2055708e6e675fafb18f176467b8ba0f5a95edb711c25db1b7d084183e32dba",
+    ".work/tmp/ci-foundation-native-sWfGEK/report.json": "7a3b90a2e38514e2b9882e5d6b0831094badf41df9019ec9694b3b3dbf522638",
+    ".work/tmp/ci-foundation-native-sWfGEK/yaml-validation.json": "b246b694821640e4a9de1d96dc8120dab543ed4ecfd6a2ae7270823fb67d1dfb",
+    "tools/check-ci-foundation-native.mjs": "3428b6fc263f180749ec6f2e9ea1a90fd235781eeaf8f4011034cc651b10ac51"
+  },
+  "currentSourceConformance": "Root-only recorder regenerates commercial/Gov script bodies and all3workflow YAML; byte-compares against actual native/syntax proof files before any record."
+}

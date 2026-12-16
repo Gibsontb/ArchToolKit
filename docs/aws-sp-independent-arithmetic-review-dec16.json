@@ -1,0 +1,35 @@
+{
+  "status": "FINAL_FROZEN_SOURCE_INDEPENDENT_CHECKS_PASSED",
+  "command": "node --experimental-strip-types .work/tmp/sp-independent-check.mjs",
+  "result": ".work/tmp/sp-independent-check-result.json",
+  "sourceHashes": ".work/tmp/sp-independent-source-hashes.json",
+  "scope": "Synthetic EC2 Instance Savings Plan NoUpfront, exact-type Linux/Shared homogeneous original OD quote planning cohort. No actual AWS account-wide allocation, overlapping RI/SP benefit allocation, rates, purchase, billing or authorization verification.",
+  "checks": [
+    "Two UIDs, OD0.10/SP0.06 and commitment0.09 per hour: annual compute1226.40 versus same-activity OD1752.00.",
+    "Two UIDs, commitment0.15: annual compute1314.00; overcommit remains charged.",
+    "One UID, commitment0.03: annual compute700.80 versus OD876.00; fractional coverage is supported.",
+    "Two UIDs, commitment0.10/SP0.06: January744-hour compute99.20.",
+    "January idle then two UIDs active February, commitment0.06: January44.64 and February107.52; unused prior commitment is not carried forward.",
+    "Leap-year fixed365-day expiry: compute528.00 versus OD878.40.",
+    "Activity stops April1: annual compute525.60 versus same-activity OD216.00; commitment continues.",
+    "Three-year commitment with two-year horizon and10% year-two OD growth: compute1052.64 versus OD1842.24; month13 fixed commitment44.64; full term1576.80 and remaining524.16.",
+    "Mixed same-type OD observations are rejected by the existing strict original assignment before SP calculation. The SP engine's additional homogeneous source-quote/rate guard was reviewed; this check does not claim to have bypassed the earlier guard.",
+    "Exact forecast boundary positive and negative half-even ties verified at18fractional USD places. This is forecast precision, not an AWS invoice rule."
+  ],
+  "preservation": "Each economic case independently checks unchanged source/noncompute/capital/one-time monthly fields and recomputes present value with the established operating/end-month and capital/start-month timestamps at5%.",
+  "primarySources": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/purchase-sp-direct.html",
+    "https://aws.amazon.com/savingsplans/faqs/"
+  ],
+  "actualUiExportReview": ".work/tmp/sp-phased-tco-browser-M7U3yJ/independent-export-review.json",
+  "awsCalls": 0,
+  "wholePlatformComplete": false,
+  "actualUiReviewCommand": "node --experimental-strip-types .work/tmp/sp-actual-independent.mjs",
+  "actualUiScope": "Actual public JSON/CSV and reload independently checked: exact owner quote and assignment UTF8/hash bindings;1of2UID selected and other OD retained; per-month fractional coverage, used/unused USD and commitment, full compute replacement and preserved source/noncompute/capital/oneoffs/PV; CSV exact current exporter including actual FX columns; reloaded result deep-equal. Commitment350.4/fullterm1051.2/remaining700.8. No AWS calls/billing or authorization claim.",
+  "build": "1285/16",
+  "retainedCore": ".work/tmp/aws-core-project-integration-Yuyt8R/report.json",
+  "wholeDiagnosticDelta": ".work/tmp/aws-sp-typecheck-delta-dec16.json"
+}

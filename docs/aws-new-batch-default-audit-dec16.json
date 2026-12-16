@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_PROPOSAL_GENUINE_INPUT_PENDING",
+  "sourceOnlyEvidence": ".work/tmp/new-architecture-default-audit-GDKVLK/report.json",
+  "sourceOnlyPlan": ".work/tmp/new-architecture-default-audit-GDKVLK/batch-pipeline-plan.json",
+  "template": "batch-pipeline",
+  "defaultComponents": [
+    "batch",
+    "object-storage",
+    "workflow",
+    "managed-db"
+  ],
+  "settings": "All four defaults are empty saved settings; no implicit owner image, executable, task role or application data contract exists.",
+  "defaultDatabase": {
+    "engine": "postgres",
+    "version": "pg-16",
+    "dr": "none"
+  },
+  "defaultEnvironments": [
+    "dev",
+    "prod"
+  ],
+  "currentMissingPatternBuilders": [
+    "aws_app_batch",
+    "aws_app_object_storage",
+    "aws_app_workflow"
+  ],
+  "currentWholeProjectHold": "plan.new-rds.unsupported",
+  "existingReusableBuilders": {
+    "batch": {
+      "id": "aws_service_batch_fargate",
+      "source": "src/cloud/aws-batch-service.ts",
+      "actual": "ManagedFargate computeenvironment+queue+digest-pinnedLinuxX86_64jobdefinition+logs+submitJSON; no job submitted",
+      "defaults": {
+        "size": "1024:2048",
+        "actualVcpu": 1,
+        "actualMemoryMiB": 2048,
+        "maximumVcpu": 16,
+        "capacity": "FARGATE",
+        "publicIp": "DISABLED",
+        "attempts": 1,
+        "timeoutMinutes": 60
+      },
+      "requires": [
+        "Immutable existing image digest",
+        "Executable and explicit nonsecret arguments",
+        "Sameaccount task execution/application roles",
+        "Actual sameVPCsubnet/securitygroup bindings"
+      ]
+    },
+    "workflow": {
+      "id": "aws_service_stepfunctions",
+      "source": "src/cloud/aws-stepfunctions-service.ts",
+      "actual": "ExistingLambda task only, not Batchorchestration; cannot wireitunchanged toBatch"
+    },
+    "storage": "Existing Event6.74private encrypted/versioned objectstore IR can be extracted without changing Event outputs; do not copyEventprofileflags intoBatch.",
+    "database": "Existing exactRDSprojection/network/environment/resource helpers; no fakeDBor sourceworkload identities."
+  },
+  "smallestProfileProposal": [
+    "Capture one actual unchanged defaultBatch UI input first; no image/executable/data invented in the capture",
+    "Isolated strictcurrentfourcomponent commercial sourcefreeprofile; preserveactual workload/database ownership and allselectedenvs",
+    "Reuse/extract existingBatch HCL IR pre-render, actualFoundation appnetwork/SG and environmentname context, no new runtime selector",
+    "Require no-default immutableownerimage digest/executable/nonsecret argument list (explicitempty allowed)/sameaccountrole inputs; no sampleimage or dataset",
+    "Compose actual STANDARD StepFunctions batch:submitJob.sync tied to generatedqueue+revisionedjobdefinition and realtrackingpermissions; not Lambdaorchestration or fakeSucceed output",
+    "Define bounded explicit nonsecret Batchparameters execution-input contract; do not assume unknown pipeline data schema or grantmasterDBcredentials",
+    "Private encrypted/versioned appS3 and actualRDSemptydatabase; application schema/data/IAM/TLS/secretaccess remainownerintegration",
+    "Track fouractualservicekinds perenv (jobdefinition,objectstore,stateMachine,database) with queue/computeenvsupport addresses; suppressfictionalEC2cost/capacity interpretations",
+    "Export/applies createinfrastructure only. No jobsubmission/schedule/application/data transfer, JobSuccess or data-integrity acceptance claimed"
+  ],
+  "workflowPrimaryConstraints": [
+    "RunJob.sync is Standardonly; Expressdeclaration must remainvisiblebut held for thisfiniteprofile",
+    "SubmitJob queue/definition can be scoped; runtimejobIDs need reviewed DescribeJobs/TerminateJob permissions, potentiallytagconditions onlyif verifiedsupported",
+    "EventBridge StepFunctionsGetEventsForBatchJobsRule needs exactregionalaccount permissions",
+    "Abortedworkflow cancellation is best effort, not transactionalrollback; reruns requireidempotentjob behavior"
+  ],
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/step-functions/latest/dg/connect-batch.html",
+    "https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html",
+    "https://docs.aws.amazon.com/batch/latest/userguide/fargate-job-definitions.html"
+  ],
+  "qualified": false,
+  "productionEdited": false,
+  "registryEdited": false,
+  "guiRepeated": false,
+  "providerJobs": 0,
+  "liveAwsCalls": 0
+}

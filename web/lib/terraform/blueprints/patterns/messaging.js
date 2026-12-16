@@ -1,3 +1,8 @@
+import{ eventBindingBrokerBlocks }from'../../../cloud/aws-event-binding-ir.js';
+import{isStandaloneMq}from'./standalone-mq-context.js';
+import{standaloneMqAccessBlocks}from'./standalone-mq-access.js';
+import{AWS_ACTIVEMQ_M5_CLASSES,awsMqEngineDefaults,awsMqEffectiveSettings}from'../../../cloud/aws-mq-engine-defaults.js';
+import{managedCommercialBlocks}from'./managed-environment-context.js';
 /**
  * `<p>_app_managed_messaging` and `<p>_app_managed_kafka` (tier patterns
  * `managed-messaging` and `managed-kafka`, addendum A.4.2 Middleware): the
@@ -24,11 +29,11 @@
  *           in the app tier
  */
 
-import { info,              } from '../../../core/findings.js';
+import { error,info,              } from '../../../core/findings.js';
                                                                                             
 import { num as numberOf, str as valueOf } from '../../../kit/blueprint.js';
                                              
-import { LANDING_ZONE_SOURCE, blk, hcl, ident, lzRef, output, q, res, rname, secretVariable, x,               } from '../migration/common.js';
+import { LANDING_ZONE_SOURCE, blk,dat, hcl, ident, lzRef, output, q, res, rname, secretVariable, x,               } from '../migration/common.js';
 import { NETWORK_INPUT, PATTERN_GROUP, appInputs, appOf, ipv6Of, listOf, namePrefix, patternMainTf, preamble, securityGroupOf, subnetOf, subnetsOf, tagsExpr } from './common.js';
 
 const ha = (crit        )          => crit === 'tier0' || crit === 'tier1';
@@ -47,8 +52,8 @@ function messagingInputs(platform          )                   {
     ...(platform === 'aws'
       ? [
           { id: 'engine', label: 'Engine', control: 'select'         , default: 'RabbitMQ', options: [{ value: 'RabbitMQ', label: 'RabbitMQ' }, { value: 'ActiveMQ', label: 'ActiveMQ' }] },
-          { id: 'engine_version', label: 'Engine version', control: 'text'         , default: '3.13', hint: 'RabbitMQ 3.13 or 4.x; ActiveMQ 5.18.' },
-          { id: 'instance_type', label: 'Broker size', control: 'combo'         , default: 'mq.m7g.large', options: ['mq.m7g.medium', 'mq.m7g.large', 'mq.m7g.xlarge', 'mq.m5.large'].map((v) => ({ value: v, label: v })) },
+          { id: 'engine_version', label: 'Engine version', control: 'combo'         ,default:'',preserveControl:true,options:[{value:'3.13',label:'RabbitMQ3.13 baseline'},{value:'5.19',label:'ActiveMQ5.19 baseline'}],hint:'Blank uses the selected engine baseline. Preserve explicit versions for actual regional compatibility review.' },
+          { id: 'instance_type', label: 'Broker size', control: 'combo'         ,default:'',preserveControl:true, options: ['mq.m7g.medium', 'mq.m7g.large', 'mq.m7g.xlarge', ...AWS_ACTIVEMQ_M5_CLASSES].map((v) => ({ value: v, label: v })) },
         ]
       : platform === 'azure'
         ? [
@@ -61,6 +66,9 @@ function messagingInputs(platform          )                   {
 }
 
 function awsMessaging(values                 , findings           )             {
+  const defaults=awsMqEngineDefaults(values.engine);if(!defaults){findings.push(error('tf.app.mq-engine','Select the actual RabbitMQ or ActiveMQ engine without an unknown fallback.'));return [];}
+  const effective=awsMqEffectiveSettings(values);
+  if(effective.engine==='ActiveMQ'&&(typeof effective.instance_type!=='string'||!AWS_ACTIVEMQ_M5_CLASSES.includes(effective.instance_type)||typeof effective.engine_version!=='string'||!/^5\.\d+(?:\.\d+)?$/.test(effective.engine_version))){findings.push(error('tf.app.mq-engine','ActiveMQ requires a reviewed5.x version and mq.m5 broker class; m7g and RabbitMQ versions are not ActiveMQ defaults.'));return [];}
   const app = appOf(values);
   const lz = lzRef(values);
   const pfx = namePrefix(values, app);
@@ -69,31 +77,34 @@ function awsMessaging(values                 , findings           )             
   const engine = valueOf(values, 'engine', 'RabbitMQ') === 'ActiveMQ' ? 'ActiveMQ' : 'RabbitMQ';
   const multi = ha(app.criticality);
   const pw = `${app.id}_mq_admin_password`;
-  findings.push(info('tf.app.mq-queues', `The queues (${listOf(values, 'queues').join(', ')}) are created by the application or the Shovel / configuration import, not by Terraform (Amazon MQ has no queue resource).`, { path: 'queues' }));
+  findings.push(info('tf.app.mq-queues', engine==='ActiveMQ'?`The ActiveMQ queue/topic declarations (${listOf(values,'queues').join(', ')}) are not created by this broker resource. Owner application/configuration setup and actual delivery remain unresolved; no message migration is performed.`:`The queues (${listOf(values, 'queues').join(', ')}) are created by the application or the Shovel / configuration import, not by Terraform (Amazon MQ has no queue resource).`, { path: 'queues' }));
   if (engine === 'RabbitMQ' && multi) findings.push(info('tf.app.mq-rabbit-cluster', 'RabbitMQ on Amazon MQ is highly available as a three-node cluster (CLUSTER_MULTI_AZ).', { source: 'https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-broker-architecture.html' }));
-  return [
+  return managedCommercialBlocks(values,eventBindingBrokerBlocks(values,[
     ...preamble('aws', values),
+    ...(isStandaloneMq(values)?standaloneMqAccessBlocks(values,engine):[]),
+    ...(engine==='ActiveMQ'&&multi?[blk('locals',{atk_mq_app_subnet_keys:x(`[for key in sort(keys(${lz}.subnet_ids)) : key if startswith(key, ${q(net+'/app/')}) && length(trimprefix(key, ${q(net+'/app/')})) == 1]`),atk_mq_ha_subnet_keys:x('slice(local.atk_mq_app_subnet_keys, 0, min(2, length(local.atk_mq_app_subnet_keys)))'),atk_mq_ha_subnet_ids:x(`[for key in local.atk_mq_ha_subnet_keys : ${lz}.subnet_ids[key]]`)}),dat('aws_caller_identity','atk_mq_ha_current',{}),dat('aws_subnet','atk_mq_ha_selected',{for_each:x(`{ for key in local.atk_mq_ha_subnet_keys : key => ${lz}.subnet_ids[key] }`),id:x('each.value')})]:[]),
     secretVariable(pw, `The ${engine} admin password of ${app.name}'s broker.`),
     res('aws_mq_broker', 'app', {
       broker_name: x(`"${pfx}-mq"`),
       engine_type: engine,
-      engine_version: valueOf(values, 'engine_version', engine === 'RabbitMQ' ? '3.13' : '5.18'),
-      host_instance_type: valueOf(values, 'instance_type', 'mq.m7g.large'),
+      engine_version: valueOf(effective, 'engine_version', defaults.engine_version),
+      host_instance_type: valueOf(effective, 'instance_type', defaults.instance_type),
       deployment_mode: multi ? (engine === 'RabbitMQ' ? 'CLUSTER_MULTI_AZ' : 'ACTIVE_STANDBY_MULTI_AZ') : 'SINGLE_INSTANCE',
       publicly_accessible: false,
-      subnet_ids: x(multi ? (engine === 'RabbitMQ' ? subnetsOf(lz, net, 'app') : `slice(${subnetsOf(lz, net, 'app')}, 0, 2)`) : `[${subnetOf(lz, net, 'app')}]`),
-      security_groups: x(`[${securityGroupOf(lz, net, 'app')}]`),
+      subnet_ids: x(multi ? (engine === 'RabbitMQ' ? subnetsOf(lz, net, 'app') : 'local.atk_mq_ha_subnet_ids') : `[${subnetOf(lz, net, 'app')}]`),
+      security_groups: x(isStandaloneMq(values)?'[aws_security_group.atk_mq_access.id]':`[${securityGroupOf(lz, net, 'app')}]`),
       auto_minor_version_upgrade: true,
       apply_immediately: false,
       tags,
     }, [
       blk('encryption_options', { use_aws_owned_key: false, kms_key_id: x(`${lz}.kms_key_id`) }),
-      blk('logs', { general: true, audit: engine === 'ActiveMQ' ? 'true' : undefined }),
+      blk('logs', { general: true, audit: engine === 'ActiveMQ' ? true : undefined }),
       blk('maintenance_window_start_time', { day_of_week: 'SUNDAY', time_of_day: '03:00', time_zone: 'UTC' }),
       blk('user', { username: 'atkadmin', password: x(`var.${pw}`), console_access: engine === 'ActiveMQ' ? true : undefined }),
+      ...(engine==='ActiveMQ'&&multi?[blk('lifecycle',{},[blk('precondition',{condition:x('length(local.atk_mq_ha_subnet_ids) == 2 && length(distinct(local.atk_mq_ha_subnet_ids)) == 2'),error_message:'ActiveMQ active/standby requires exactly two selected broker subnet IDs; additional unused Foundation AZs are permitted.'}),blk('precondition',{condition:x('length(distinct([for subnet in data.aws_subnet.atk_mq_ha_selected : subnet.availability_zone_id])) == 2'),error_message:'Selected ActiveMQ broker subnets must resolve to two distinct actual Availability Zones.'}),blk('precondition',{condition:x(`alltrue([for subnet in data.aws_subnet.atk_mq_ha_selected : subnet.vpc_id == ${lz}.network_ids[${q(net)}] && subnet.owner_id == data.aws_caller_identity.atk_mq_ha_current.account_id])`),error_message:'Selected broker subnets must belong to the exact selected Foundation VPC and current owner account.'})])]:[]),
     ]),
     output('endpoints', 'aws_mq_broker.app.instances[*].endpoints'),
-  ];
+  ]));
 }
 
 function azureMessaging(values                 )             {
@@ -193,7 +204,7 @@ function kafkaInputs(platform          )                   {
   ];
 }
 
-function awsKafka(values                 , findings           )             {
+export function awsKafka(values                 , findings           , profile                                       )             {
   const app = appOf(values);
   const lz = lzRef(values);
   const pfx = namePrefix(values, app);
@@ -219,18 +230,18 @@ function awsKafka(values                 , findings           )             {
       blk('broker_node_group_info', {
         client_subnets: x(subnetsOf(lz, net, 'app')),
         instance_type: valueOf(values, 'broker_size', 'kafka.m7g.large'),
-        security_groups: x(`[${securityGroupOf(lz, net, 'app')}]`),
+        security_groups: profile ? x('[aws_security_group.kafka_clients.id]') : x(`[${securityGroupOf(lz, net, 'app')}]`),
       }, [
         blk('storage_info', {}, [blk('ebs_storage_info', { volume_size: numberOf(values, 'storage_gib', 1000) })]),
         blk('connectivity_info', { network_type: x(`${ipv6Of(lz, net)} ? "DUAL" : "IPV4"`) }),
       ]),
-      blk('client_authentication', { unauthenticated: false }, [blk('sasl', { iam: true, scram: true })]),
+      blk('client_authentication', { unauthenticated: false }, [blk('sasl', { iam: true, scram: !profile })]),
       blk('encryption_info', { encryption_at_rest_kms_key_arn: x(`${lz}.kms_key_id`) }, [blk('encryption_in_transit', { client_broker: 'TLS', in_cluster: true })]),
       blk('configuration_info', { arn: x('aws_msk_configuration.app.arn'), revision: x('aws_msk_configuration.app.latest_revision') }),
       blk('logging_info', {}, [blk('broker_logs', {}, [blk('cloudwatch_logs', { enabled: true, log_group: x('aws_cloudwatch_log_group.kafka.name') })])]),
     ]),
     output('bootstrap_brokers', 'aws_msk_cluster.app.bootstrap_brokers_sasl_iam'),
-    output('bootstrap_brokers_scram', 'aws_msk_cluster.app.bootstrap_brokers_sasl_scram', 'For MirrorMaker 2 with SCRAM (a Secrets Manager secret associated with the cluster).'),
+    ...(!profile ? [output('bootstrap_brokers_scram', 'aws_msk_cluster.app.bootstrap_brokers_sasl_scram', 'For MirrorMaker 2 with SCRAM (a Secrets Manager secret associated with the cluster).')] : []),
   ];
 }
 

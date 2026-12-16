@@ -1,0 +1,146 @@
+{
+  "kind": "archtoolkit.aws-core-default-static-site",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_FINITE_INFRASTRUCTURE_AND_OWNER_PUBLISH_COMMAND_REVIEW",
+  "scope": "Existing Static Site architecture default, explicit AWS commercial origin, default CloudFront hostname, private versioned dedicated-KMS S3/OAC origin per selected dev/prod environment. Generated infrastructure and owner publishing procedure only; not public-content approval or application acceptance.",
+  "normalUserProvenance": {
+    "genuineInitial": ".work/tmp/aws-default-static-site-audit-ZIBo0Z/report.json",
+    "publicSavedPlan": ".work/tmp/aws-default-static-site-audit-ZIBo0Z/actual-public-saved-plan.json",
+    "actualReports": ".work/tmp/aws-default-static-working-report-SP722O/report.json",
+    "initialWizardRepeated": false,
+    "internalStateWrites": false
+  },
+  "actualProject": {
+    "path": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-static-working-report-SP722O\\default-static-site-project.zip",
+    "sha256": "6433ee06d9ec878e60bfefebc30bec32c0c22726dd59173c2b004c006d3e9af5",
+    "currentSourceAllFilesExact": true,
+    "fileCount": 131,
+    "independentChecker": ".work/tmp/aws-default-static-working-report-SP722O/independent-artifact.json",
+    "targetCount": 4,
+    "targetKinds": [
+      "static-origin",
+      "static-distribution"
+    ],
+    "environments": [
+      "dev",
+      "prod"
+    ]
+  },
+  "verification": {
+    "focusedTests": {
+      "path": "src/multicloud/plan/aws-default-static-site.test.ts",
+      "passed": 5
+    },
+    "plainExistingBuilderBaseline": ".work/tmp/static-profile-baseline-wWQ7kw/baseline.json",
+    "portableCurrent1219": ".work/tmp/default-static-settings-ui-NIGPQJ/report.json",
+    "portableEarlierPreFatalFixHistorical": ".work/tmp/default-static-settings-ui-sTYklX/report.json",
+    "nativeSyntheticPublisherReview": ".work/tmp/static-command-review-proof/report.json",
+    "provider": {
+      "receipt": ".work/tmp/aws-default-static-working-report-SP722O/provider-validation/report.json",
+      "provider": "hashicorp/aws6.74.0",
+      "actualRoots": [
+        {
+          "root": "apps/aws/dev/",
+          "valid": true,
+          "diagnostics": 0
+        },
+        {
+          "root": "apps/aws/prod/",
+          "valid": true,
+          "diagnostics": 0
+        },
+        {
+          "root": "backend-bootstrap/aws/",
+          "valid": true,
+          "diagnostics": 0
+        }
+      ],
+      "planOrApply": false,
+      "registryDownloads": false
+    },
+    "foundationReuse": ".work/tmp/aws-default-static-working-report-SP722O/unchanged-foundation.json",
+    "fullTypecheck": "No new Static diagnostics in root full baseline delta; isolated FileShare diagnostics separately owned, global preexisting errors not claimed resolved."
+  },
+  "behavior": {
+    "publicViewerAccess": true,
+    "originPrivate": true,
+    "originKms": "Dedicated per-environment customer-managed key; exact distribution read grant",
+    "contentPublicationAuthorized": false,
+    "contentPublished": false,
+    "applicationReadinessVerified": false,
+    "customDomainSupported": false,
+    "customViewerMinimumTlsEnforced": false,
+    "samplePayload": false,
+    "ownerManifestCommandReview": true,
+    "uploadExecuted": false,
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "automaticInvalidationOrDeletion": false
+  },
+  "remainingOwnerPrerequisites": [
+    "Independent PUBLIC content release; saved internal/CUI/classified/private data is not authorized by this package or reference string.",
+    "Actual infrastructure plan/apply, account/region/IAM/KMS policy and state ownership review.",
+    "Real owner assets, explicit manifest file destinations/content type/SHA256, least-privilege publishing identity; script prints commands only after read checks.",
+    "Freeze reviewed files before separately authorized manual execution; script is not a race-proof signing/authorization service.",
+    "Actual HTTPS/cache/direct-origin denial, live content recovery and monitoring/retention acceptance.",
+    "Custom domains/certificates, private viewers, TLS-minimum requirements, restricted residency, GovCloud and DR remain separate contracts."
+  ],
+  "sourceFiles": [
+    {
+      "path": "src/cloud/aws-new-static-site-profile.ts",
+      "sha256": "973e21b2f3b9202faff2fa9e7d26933b4a886d268abfce2af7a441216399af38"
+    },
+    {
+      "path": "src/multicloud/plan/aws-default-static-site.ts",
+      "sha256": "ab6dc90c9c13c8af78551e3334b27c097f7ba9993929d7c6c3a40045513d6d94"
+    },
+    {
+      "path": "src/multicloud/plan/aws-static-site-procedure.ts",
+      "sha256": "f39f7f770ea14768488829347486bb93824637e2a5c12e9efa36ba193ea4247d"
+    },
+    {
+      "path": "src/terraform/blueprints/patterns/static-site.ts",
+      "sha256": "4cf8cffe75ddba83dba859ed81b4ff88f27af119d2ce2d8cb06c49179ecb05bd"
+    },
+    {
+      "path": "src/ui/multicloud/project.ts",
+      "sha256": "e623c95f110c0a5889e623aa2386aced949fdd273814cb66f1463509dd454fa2"
+    },
+    {
+      "path": "src/multicloud/plan/execute/kit.ts",
+      "sha256": "a071a4d14b3c45df2a2e5ab9947637c3eae9687c068969939c1567fba8aa690e"
+    },
+    {
+      "path": "src/multicloud/plan/generate/terraform.ts",
+      "sha256": "0ca762d0a729dd8376db9d5d06f07b3f26a6afb87ef1d1f0d390ca14ac79245e"
+    },
+    {
+      "path": "src/multicloud/plan/generate/ansible.ts",
+      "sha256": "324a35297b25944dde9d170d0ae88508eba15f61caa5839fdaa058da36138cc7"
+    },
+    {
+      "path": "src/multicloud/plan/new-service-infrastructure.ts",
+      "sha256": "c1011a6f7a5da71014dc7085ed44d1f8b8a0ac0c5f0c98e05dc19ca4827a263e"
+    },
+    {
+      "path": "src/multicloud/plan/new-default-template-policy.ts",
+      "sha256": "b244ab642f246efc7878a4941907b9462540043b337fce59f55cf01ccce3d448"
+    },
+    {
+      "path": "src/multicloud/plan/new-managed-rds-policy.ts",
+      "sha256": "3d5f630e0a802abd81f8bdbcceeaab61c52204c752953048f81e8c9433a3340e"
+    },
+    {
+      "path": "src/terraform/stack.ts",
+      "sha256": "1117eae64a6e80c403eda0ae66b94cce01e5f9d8f5b48ffc1a534b11aff728ea"
+    },
+    {
+      "path": "src/ui/terraform-page.ts",
+      "sha256": "48b2d7e44d6d71d48405add69db47fa13ccaef3c0469629c1249a98ed4ec5f75"
+    }
+  ],
+  "catalogOrOuterGatesClosed": false,
+  "liveAwsCalls": 0,
+  "registryWrites": false
+}

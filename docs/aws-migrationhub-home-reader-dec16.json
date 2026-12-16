@@ -1,0 +1,56 @@
+{
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "date": "2026-12-16",
+  "service": "aws-migration-hub-config",
+  "blueprint": "aws_service_migrationhub_home_read",
+  "scope": {
+    "operation": "GetHomeRegion",
+    "regions": [
+      "us-east-1",
+      "us-west-2"
+    ],
+    "existingCustomersOnly": true,
+    "default": "offline-preparation",
+    "executeBefore": "2027-03-31T00:00:00Z",
+    "expectedAccountAndHomeRegion": true,
+    "authorizationGranted": false,
+    "independentlyVerified": false
+  },
+  "implementation": {
+    "source": [
+      "src/cloud/aws-migrationhub-home-service.ts",
+      "src/cloud/aws-migrationhub-home-files.ts"
+    ],
+    "catalog": "Exact existing Config row only; no generated metadata or registry updates",
+    "lifecycle": "Exactly Migration Hub, home-region Config namespace and Application Discovery retirement metadata updated. Refactor Spaces/Orchestrator/Strategy/MGN/DMS/Transform unchanged.",
+    "guard": "Future explicit execution checks UTCdate before clients; no CreateHomeRegionControl or fallback region; absent/mismatched home region withheld.",
+    "hostPolicy": "Reject AWS_USE_FIPS_ENDPOINT=true before future clients; offline preparation remains available. No required endpoint policy override."
+  },
+  "evidence": {
+    "focusedTests": "src/cloud/aws-migrationhub-home-service.test.ts",
+    "focusedPassed": 2,
+    "modeledOfflineChecks": ".work/tmp/migrationhub-home-sdk-hHXxSi/report.json",
+    "sdkCases": 12,
+    "model": "botocore1.44.12",
+    "sourceBaseline": ".work/tmp/migrationhub-home-source-baseline-dec16.json",
+    "actualPublicUi": ".work/tmp/new-sdk-settings-browser-bzbC65/report.json",
+    "currentSourceAndActualOfflineCli": ".work/tmp/new-sdk-settings-browser-bzbC65/home-user-source-offline.json",
+    "actualZip": ".work\\tmp\\new-sdk-settings-browser-bzbC65\\existing-migrationhub-home-1.zip",
+    "zipSha256": "fd9720f44c00830b243e14fd2d4a0c71c067bbf08fbcb2efd1dcaf2b810544a7",
+    "actualDownloadedOfflineCommand": "Actual downloaded program --config exact downloaded config, no --execute; AWS_USE_FIPS_ENDPOINT=true; exit0 offline/no clients. Future execution rejection separately tested with real SDK model/Stubber and factory-deny guard."
+  },
+  "primary": {
+    "retirement": "https://docs.aws.amazon.com/migrationhub/latest/ug/getting-started.md",
+    "retirementDate": "2027-03-31",
+    "checked": "2026-12-16",
+    "newCustomerClosure": "https://docs.aws.amazon.com/migrationhub/latest/ug/migrationhub-availability-change.html",
+    "operation": "https://docs.aws.amazon.com/migrationhub-home-region/latest/APIReference/API_GetHomeRegion.html",
+    "endpoints": "https://docs.aws.amazon.com/migrationhub/latest/ug/api-reference.html"
+  },
+  "remaining": [
+    "Underlying discovery/project record export and transition design",
+    "Broader home-region control operations or migration APIs",
+    "Existing customer eligibility, IAM permissions and live operational acceptance"
+  ],
+  "liveAwsCalls": 0
+}

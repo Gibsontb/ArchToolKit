@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-15",
+  "status": "SOURCE_RETIREMENT_DISCRIMINATOR_FIXED_LOCAL_PROOF",
+  "source": {
+    "src/multicloud/plan/governance/cmdb.ts": "7bcb0c5446d595a3bdd449a27e23b1bf85bc58c7f5c8a88012c876ce7cf3f297",
+    "src/multicloud/plan/governance/cmdb-new-service.test.ts": "b5d7d6507c82260e6c5cd84dbe5b237548dfc6eacc616d9129b842bb1b337cef",
+    "tools/check-cmdb-greenfield-retirement.mjs": "5c37054194e96fce43ccc5e6970f1bdd9e77671c291071d7fcdf5d48210c6779"
+  },
+  "actualPriorGuiPlan": ".work/tmp/gov-greenfield-ui-xRKbVY/final-reviewed-plan.json",
+  "actualPriorZip": ".work/tmp/gov-greenfield-ui-xRKbVY/gov-greenfield-project.zip",
+  "beforeAfterProof": ".work/tmp/cmdb-greenfield-retirement-gXfuzs/report.json",
+  "bug": "The actual new-service ZIP emitted a fabricated VMware source retirement for its synthetic deployment target. Optional update-cmdb.sh applies retire.csv rows by default, so executing it could create/retire that fictitious source CI or collide with an existing same-name/class record.",
+  "fix": "retireCis excludes synthetic rows, explicit new workload dispositions and cached new decisions, following domain deploy semantics. It does not rely on the Gov profile and does not exclude all manually inventoried sources. Target registration remains separate.",
+  "verification": {
+    "focusedTests": 2,
+    "actualPriorSyntheticRetirementRows": 1,
+    "currentSyntheticRetirementRows": 0,
+    "currentRetireCsvHeaderOnly": true,
+    "targetNewCisCsvByteIdentical": true,
+    "ordinaryCommercialNewTargetsCovered": true,
+    "genuineTrackedMigrationRetirementPreserved": true,
+    "existingDateAndClassPreserved": true,
+    "untrackedLegacyFilteringPreserved": true,
+    "syntheticTrackerCannotCreateSource": true,
+    "changedTypecheckPathsNoDiagnostics": true,
+    "serviceNowCalls": 0,
+    "sourceOwnerDataInvented": false
+  },
+  "finalDownload": "Root build1174/16 includes fix; final actual Reports ZIP verification is owned by the overall Gov greenfield journey proof. This document does not claim a separate postbuild GUI run.",
+  "scope": "No user Plan, CMDB credential, ServiceNow record, original source, tracker or live cloud resource modified. All shared review/integration states remain root owned."
+}

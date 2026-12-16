@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-15",
+  "status": "FINITE_FULL_NORMAL_ENTRY_GOVCLOUD_LINUX_LOCALLY_QUALIFIED",
+  "build": {
+    "modules": 1160,
+    "assets": 16
+  },
+  "driver": "tools/check-aws-gov-normal-journey.mjs",
+  "providerDriver": "tools/check-aws-gov-normal-provider.mjs",
+  "actualProof": ".work/tmp/aws-gov-normal-journey-2FxbJV/report.json",
+  "providerProof": ".work/tmp/aws-gov-normal-journey-2FxbJV/provider-validation/report.json",
+  "project": {
+    "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-gov-normal-journey-2FxbJV\\gov-project.zip",
+    "sha256": "aafd468279e10c3370ff30ff6ecf4dd8c2ac1d5e84e5232cd73ac3c055930bd3"
+  },
+  "scope": "Two synthetic Ubuntu/UEFI/non-RDM VMs with the same display name and distinct vCenter/VM/SMBIOS identities: actual homepage and supported RVTools file input, existing 39-question wizard, reviewed intake, Foundation, Waves, explicit civilian CUI GovCloud owner declaration, current review and actual combined Reports code ZIP.",
+  "normalPath": [
+    "Homepage → VMware Inventory → one supported two-VM RVTools workbook import.",
+    "Existing multi-cloud wizard: source vSphere, target AWS, explicit visible primary region us-gov-west-1. The old separate environment control stays hidden; offering is derived from the actual region.",
+    "Regulated sensitivity and STIG baseline are retained. These labels do not infer a classification or authorization. All 39 submitted answers, initiative, source/target and Gov offering/region survive Continue and reload.",
+    "Actual application workspace Foundation VPC/two-subnet controls and Save; two source workloads remain distinct. Actual Waves shows two members in Wave 1.",
+    "Existing Constraints: explicit FedRAMP High applicability checkbox, CUI classification, receiving/source/controller/log/backup boundaries, owner/transfer/retention records, required crypto/product/APL/architecture references and explicit metadata acknowledgement. No approval is preselected or independently granted.",
+    "Explicit current-scope review role/date/reference; actual reload retains the bound review.",
+    "Normal Reports button downloads a combined code project containing two exact source UIDs, the owner-declared Gov boundary, regional/FIPS Terraform and MGN controller/source-binding guards."
+  ],
+  "assertions": {
+    "status": "PASS",
+    "actualHomepage": true,
+    "actualRvtoolsFileInput": true,
+    "syntheticLinuxVms": 2,
+    "sameNameDistinctSourceIdentities": true,
+    "importOnce": true,
+    "actual39QuestionWizard": true,
+    "submittedAnswerCount": 39,
+    "offering": "govcloud",
+    "region": "us-gov-west-1",
+    "dataSensitivity": "regulated",
+    "classification": "CUI",
+    "baseline": "stig",
+    "explicitFrameworks": [
+      "fedramp-high"
+    ],
+    "originalAnswersRetained": true,
+    "actualReviewedContinue": true,
+    "actualFoundation": true,
+    "actualWaves": true,
+    "actualConstraintsDeclarations": 35,
+    "metadataUncheckedInitially": true,
+    "currentBoundaryReviewSurvivesReload": true,
+    "actualReportsCombinedCodeZip": true,
+    "projectSha256": "aafd468279e10c3370ff30ff6ecf4dd8c2ac1d5e84e5232cd73ac3c055930bd3",
+    "manifestSourceUids": [
+      "vc-0.example.test|uuid:11111111-2222-3333-4444-555555555550",
+      "vc-1.example.test|uuid:11111111-2222-3333-4444-555555555551"
+    ],
+    "manifestBoundaryDeclaredOnly": true,
+    "providerNames": [
+      "synthetic-govcloud-linux-migration/apps/aws/prod/providers.tf",
+      "synthetic-govcloud-linux-migration/terraform/aws/providers.tf"
+    ],
+    "generationErrors": [],
+    "pageErrors": [],
+    "externalRequests": [],
+    "stateWritesInjected": false,
+    "planFileImported": false,
+    "liveAwsCalls": 0,
+    "registeredSourceBindingAttached": false,
+    "runtimePrerequisite": "Existing registered agent sources and exact source bindings must be supplied/reconciled before runtime; this authoring journey performs no enrollment or source/AWS operation."
+  },
+  "provider": {
+    "version": "hashicorp/aws6.74.0",
+    "roots": [
+      "apps/aws/prod/",
+      "terraform/aws/",
+      "backend-bootstrap/aws/"
+    ],
+    "allValid": true,
+    "diagnostics": [],
+    "exactActualZipBound": true,
+    "registryDownloads": false,
+    "planOrApply": false,
+    "liveOperations": false
+  },
+  "bindingScope": {
+    "attached": false,
+    "requirement": "Existing registered agent-based MGN sources and exact current source bindings must be supplied through the normal linkage controls before mutation. This journey does not install an agent, enroll a source, provide actual source identity or establish runtime readiness.",
+    "artifactGuard": "Generated mgn.sh refuses inventory-linked mutations without a complete reviewed source-binding file; legacy tags cannot authorize the operation."
+  },
+  "qualificationLimits": [
+    "One CUI-declared Linux case in us-gov-west-1, not all classifications, Gov regions, operating systems or service products.",
+    "Owner decisions and synthetic applicability references are declarations only: authorizationGranted=false and independentlyVerified=false. No actual ATO, certification, approved-product status or cryptographic validation is established.",
+    "GovCloud pricing/TCO, agent installation, actual source/network/key readiness, live role/API actions, shared RDM/cluster consistency and other operational gates remain open.",
+    "No Plan file import, internal Plan save/state seeding, hidden-control forcing or source module override was used.",
+    "Persisted-state predicates use an explicit awaited page.evaluate polling loop. The bundled Playwright waitForFunction resolves async false immediately; that harness behavior is not a product defect."
+  ],
+  "productionChanges": [],
+  "broaderGateClosed": false,
+  "liveAcceptanceVerified": false
+}

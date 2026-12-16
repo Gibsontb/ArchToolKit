@@ -1,0 +1,61 @@
+{
+  "status": "LOCALLY_VERIFIED_ACTUAL_EXISTING_ADD_SERVICE_SQL_EFS",
+  "date": "2026-12-16",
+  "build": "1271 modules / 16 assets",
+  "provenance": {
+    "kind": "bounded supported public Plan continuation",
+    "baseline": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/restored-current-sqlserver-public-plan.json",
+    "originalTrueHomeSql": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/report.json",
+    "notNewWizardReplay": true,
+    "noInternalStateWrites": true,
+    "noZipStitching": true
+  },
+  "actualUi": {
+    "report": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/report.json",
+    "publicPlan": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/actual-public-two-app-plan.json",
+    "originalSqlBindings": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/original-sql-bindings.json",
+    "newApplicationCard": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/new-application-card.json",
+    "steps": [
+      "Public SQL Plan file input",
+      "Existing Applications New application card",
+      "Explicit File Share name and tier2, matching dev/prod/nonprod25",
+      "Public Cloud AWS selection",
+      "Components Edit Service EFS",
+      "Save application plan and public settings, full reload",
+      "One combined Reports project ZIP"
+    ],
+    "originalSqlAppAndAppPlanAndDatabaseDeepEqual": true,
+    "exactlyOneApplicationAdded": true
+  },
+  "artifact": {
+    "zip": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/sql-efs-two-app-project.zip",
+    "sha256": "98e8d4c52d0d325cf4464f26aaee54a77ee98a19be251ac124182dd25ead0769",
+    "contractReceipt": ".work/tmp/aws-add-service-sql-efs-ui-C60MC3/ui-archive-contract.json",
+    "scopeKind": "archtoolkit.aws-new-database-and-efs",
+    "actualTargetCount": 4,
+    "manifestItemCount": 2,
+    "appRoots": [
+      "apps/aws/dev",
+      "apps/aws/prod"
+    ],
+    "sharedFoundationRoots": 1,
+    "sharedBackendRoots": 1,
+    "ec2OrCwAgentAlarms": false,
+    "noVmSourcePendingGuestOrImageScaffolding": true
+  },
+  "limits": [
+    "No AWS calls, Terraform plan/apply, SQL execution, EFS mount or application binding was performed.",
+    "Owner EFS IAM/POSIX/client declarations remain required no-default deployment variables.",
+    "Production SQL managed Multi-AZ and development Single-AZ describe generated configuration; availability and recovery are not verified.",
+    "Independent source/resource and provider checks are owned by the separate implementation verification lane."
+  ],
+  "verification": {
+    "guiDriver": {
+      "tools/check-add-service-sql-efs-ui.mjs": "67c940a8d79c5728bc8c6d827df4d9354eaa134f81e2c82f91fc102075f7e177",
+      "tools/check-add-service-sql-efs-ui-archive.mjs": "48ead924383f6f391c02999fc0b6290e66d440d4c7266ce8b06e28e4305dff16"
+    },
+    "archiveCheck": "passed",
+    "pageErrors": [],
+    "externalRequests": []
+  }
+}

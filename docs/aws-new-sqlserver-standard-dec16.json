@@ -1,0 +1,172 @@
+{
+  "kind": "archtoolkit.aws-new-rds-sqlserver-standard",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_STANDALONE_STANDARD2022_INFRASTRUCTURE",
+  "scope": "Standalone truly owned NEW Database, explicitly selected SQL Server2022 Standard/license-included; existing migrations and PG/MySQL preserved. No whole SQL Server product or AWS completion claim.",
+  "trueHomepageProof": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/report.json",
+  "originalActualProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-ui-Y9LPL7\\sqlserver-project.zip",
+  "originalProjectSha256": "abbf313a428a0f51780b5b860e9d028de18ee7d73da25c919b48ff43d438d5e0",
+  "currentSourceAllFilesExactAtPositiveCapture": true,
+  "positiveArtifact": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/independent-artifact.json",
+  "originalActualRdsTargets": [
+    {
+      "id": "d:synthetic-new-sql-server-service-data",
+      "env": "dev",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data_dev",
+      "requestedHa": "sql-ag",
+      "multiAz": false,
+      "managedAvailability": "SINGLE_AZ",
+      "availabilityVerified": false,
+      "nativeGroupReplicationConfigured": false,
+      "readReplicaConfigured": false,
+      "actualSpecification": {
+        "engine": "sqlserver-se",
+        "version": "16.00.4185.3.v1",
+        "instanceClass": "db.r7i.xlarge",
+        "licenseModel": "license-included",
+        "storageType": "gp3",
+        "allocatedStorageGiB": 24,
+        "storageAutoscalingEnabled": true,
+        "nativeAvailabilityGroupConfigured": false
+      },
+      "resourceSha256": "12d89784579f3c9de96e114e2b5b6ea2adea606b94d15dc9524c063a8b4b6929"
+    },
+    {
+      "id": "d:synthetic-new-sql-server-service-data",
+      "env": "prod",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data",
+      "requestedHa": "sql-ag",
+      "multiAz": true,
+      "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+      "availabilityVerified": false,
+      "nativeGroupReplicationConfigured": false,
+      "readReplicaConfigured": false,
+      "actualSpecification": {
+        "engine": "sqlserver-se",
+        "version": "16.00.4185.3.v1",
+        "instanceClass": "db.r7i.xlarge",
+        "licenseModel": "license-included",
+        "storageType": "gp3",
+        "allocatedStorageGiB": 24,
+        "storageAutoscalingEnabled": true,
+        "nativeAvailabilityGroupConfigured": false
+      },
+      "resourceSha256": "f828054b321b6a1276a7dee9f8bbc492ba4936eb5282b4bccdc6938708223b11"
+    }
+  ],
+  "unsupportedEditionVersionByomUi": ".work/tmp/aws-new-sqlserver-held-ui-yIYzJP/report.json",
+  "confirmedPinBypass": {
+    "before": "Source-only actual-plan clone with explicit aws-rds-custom or aws-ec2 pin skipped generic candidate and emitted pending.sh with no errors.",
+    "fix": "Detect owned new SQL intent before compatibility/pin filtering; preserve explicit choice, withhold generic code.",
+    "focusedTest": "src/multicloud/plan/aws-new-sqlserver.test.ts",
+    "postBuildPublicProofPending": false,
+    "publicCustomPinHoldAndRestore": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/report.json"
+  },
+  "verification": {
+    "focusedTests": 11,
+    "preservePgMysql": ".work/tmp/sqlserver-pg-mysql-preservation/report.json",
+    "typecheck": ".work/tmp/aws-backup-tier-isolation-typecheck-delta-dec16.json",
+    "baselineDiagnostics": 77,
+    "newDiagnostics": 0,
+    "globalPass": false
+  },
+  "limits": [
+    "Other SQL editions/versions including AWS-supported2025, BYOM, RDS Custom/EC2 pins, features and DR remain visible and held outside this initial standalone workflow; never described as universally AWS unsupported.",
+    "Required licensing/region/class offering, private client routing1433/TLS certificate+hostname, effective SQL identities/schema/permissions and recovery need independent owner review/live acceptance.",
+    "Actual RDS managed standby is not a configured native AG/listener/read-replica, DR/RPO/RTO, login or failover proof.",
+    "No db_name/IAM database authentication, source migration, SQL execution, plaintext password/default, guest/Packer/source collector or live AWS action is emitted or executed."
+  ],
+  "registryWrites": false,
+  "liveAwsOrSqlCalls": 0,
+  "currentFinalReport": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/report.json",
+  "currentFinalProject": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-sqlserver-held-ui-KtFexD\\restored-current-sqlserver-project.zip",
+  "currentFinalProjectSha256": "29dd858a0c798a993166cfb4553c7337fc3830eb2a6902209bc5fbd0f1a6421a",
+  "currentSourceAllFilesExact": true,
+  "currentSourceFileCount": 131,
+  "currentArtifact": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/evidence/independent-artifact.json",
+  "currentActualRdsTargets": [
+    {
+      "id": "d:synthetic-new-sql-server-service-data",
+      "env": "dev",
+      "terraformDir": "apps/aws/dev",
+      "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data_dev",
+      "requestedHa": "sql-ag",
+      "multiAz": false,
+      "managedAvailability": "SINGLE_AZ",
+      "availabilityVerified": false,
+      "nativeGroupReplicationConfigured": false,
+      "readReplicaConfigured": false,
+      "actualSpecification": {
+        "engine": "sqlserver-se",
+        "version": "16.00.4185.3.v1",
+        "instanceClass": "db.r7i.xlarge",
+        "licenseModel": "license-included",
+        "storageType": "gp3",
+        "allocatedStorageGiB": 24,
+        "storageAutoscalingEnabled": true,
+        "nativeAvailabilityGroupConfigured": false
+      },
+      "resourceSha256": "12d89784579f3c9de96e114e2b5b6ea2adea606b94d15dc9524c063a8b4b6929"
+    },
+    {
+      "id": "d:synthetic-new-sql-server-service-data",
+      "env": "prod",
+      "terraformDir": "apps/aws/prod",
+      "terraformResource": "aws_db_instance.synthetic_new_sql_server_service_data",
+      "requestedHa": "sql-ag",
+      "multiAz": true,
+      "managedAvailability": "RDS_MULTI_AZ_STANDBY",
+      "availabilityVerified": false,
+      "nativeGroupReplicationConfigured": false,
+      "readReplicaConfigured": false,
+      "actualSpecification": {
+        "engine": "sqlserver-se",
+        "version": "16.00.4185.3.v1",
+        "instanceClass": "db.r7i.xlarge",
+        "licenseModel": "license-included",
+        "storageType": "gp3",
+        "allocatedStorageGiB": 24,
+        "storageAutoscalingEnabled": true,
+        "nativeAvailabilityGroupConfigured": false
+      },
+      "resourceSha256": "f828054b321b6a1276a7dee9f8bbc492ba4936eb5282b4bccdc6938708223b11"
+    }
+  ],
+  "originalPositiveProvider": {
+    "evidence": ".work/tmp/aws-new-sqlserver-ui-Y9LPL7/evidence/provider-validation/report.json",
+    "version": "hashicorp/aws6.74.0",
+    "validRoots": [
+      "apps/aws/dev/",
+      "apps/aws/prod/",
+      "terraform/aws/",
+      "backend-bootstrap/aws/"
+    ],
+    "allValidZeroDiagnostics": true,
+    "reasonAllFour": "Fresh true-home Foundation/backend root names did not match prior PG/MySQL roots; all four were validated once.",
+    "originalFoundationSupersededBySharedBackupDelta": true
+  },
+  "finalValidation": {
+    "appAndBackendExactReuse": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/evidence/shared-backup-delta-reuse.json",
+    "sharedBackupRepresentativeFoundation": ".work/tmp/efs-backup-isolation-final-4Nkkfs/provider-foundation-validation/report.json",
+    "sharedBackupRepresentativeArtifact": ".work/tmp/efs-backup-isolation-final-4Nkkfs/independent-artifact.json",
+    "sharedContractNotWholeFoundationHashMatch": true,
+    "noAppBackendProviderReplay": true
+  },
+  "generalOwnedNewPinFix": {
+    "scope": "Pre-pin ownership detection for every actually owned NEW managed-DB engine, preserving explicit pins; no expert/migration filter change.",
+    "exactMariaOracleCustomEc2Tests": "src/multicloud/plan/new-managed-db-pin.test.ts",
+    "validPgMysqlSqlAppPreservation": ".work/tmp/new-managed-db-pin-preservation/report.json"
+  },
+  "primaryReferences": [
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.Licensing.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.VersionSupport.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.InstanceClasses.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/SQLServer.Concepts.General.SSL.Using.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_SQLServerMultiAZ.html",
+    "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Storage.html"
+  ],
+  "rootIndependentCurrentReview": ".work/tmp/aws-new-sqlserver-held-ui-KtFexD/root-independent-sql-review.json"
+}

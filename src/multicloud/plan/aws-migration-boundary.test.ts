@@ -1,3 +1,6 @@
+import {planToStacks,withPlanBlueprints,stackEnvelope} from './generate/terraform.ts';
+import {buildStack} from '../../terraform/stack.ts';
+import {GOV_BINDING_INPUT,parseGovTerraformBinding} from '../../terraform/aws-gov-binding.ts';
 import {executionKit} from './execute/kit.ts';
 import {ansibleFiles} from './generate/ansible.ts';
 import {govWinrmRuntime} from './execute/gov-winrm-runtime.ts';
@@ -25,7 +28,7 @@ const syntheticWindowsTransport={v:1 as const,mode:'EXISTING_WINRM_HTTPS_CA' as 
 test('reviewed Gov Win2022 certificate transport binds all new fields and other Windows remains held',async()=>{
  const{plan,design,record}=await fixture();
  for(const classification of ['UNCLASSIFIED','CUI']as const){
- const changed={...plan,workloads:plan.workloads.map((w,i)=>i?{...w,os:'win-2022' as const}:w)};
+ const changed={...plan,workloads:plan.workloads.map((w,i)=>i?{...w,os:'win-2022' as const,facts:{...w.facts,ipAddresses:['10.42.1.11']}}:w)};
  const declaration={...record,classification,windowsTransport:syntheticWindowsTransport};
  const reviewed={...changed,awsMigrationBoundary:reviewAwsMigrationBoundary(changed,design,declaration,{role:'Synthetic owner',date:'2026-12-15',reference:'Synthetic certificate scope'})};
  assert.deepEqual(awsMigrationBoundaryFindings(reviewed,design),[]);
@@ -34,6 +37,7 @@ test('reviewed Gov Win2022 certificate transport binds all new fields and other 
  const dirty={...reviewed,awsMigrationBoundary:{...reviewed.awsMigrationBoundary,windowsTransport:{...syntheticWindowsTransport,[key]:value}}};assert.ok(awsMigrationBoundaryFindings(dirty,design).length);
  }
  for(const os of ['win-2019','windows-client']as const){const unsupported={...changed,workloads:changed.workloads.map((w,i)=>i?{...w,os}:w)};const p={...unsupported,awsMigrationBoundary:reviewAwsMigrationBoundary(unsupported,design,declaration,{role:'Synthetic',date:'2026-12-15',reference:'Unsupported variant'})};assert.ok(awsMigrationBoundaryFindings(p,design).some(f=>/Windows guests/.test(f.message)));}
+ for(const ipAddresses of [[],['8.8.8.8'],['2001:db8::1']]){const missing={...changed,workloads:changed.workloads.map((w,i)=>i?{...w,facts:{...w.facts,ipAddresses}}:w)};const p={...missing,awsMigrationBoundary:reviewAwsMigrationBoundary(missing,design,declaration,{role:'Synthetic',date:'2026-12-15',reference:'Unsupported endpoint'})};assert.ok(awsMigrationBoundaryFindings(p,design).some(f=>/RFC1918 IPv4/.test(f.message)));}
  assert.throws(()=>parseAwsMigrationBoundary({...declaration,windowsTransport:{...syntheticWindowsTransport,authentication:'NTLM'}}),/certificate authentication/);
  assert.throws(()=>parseAwsMigrationBoundary({...declaration,windowsTransport:{...syntheticWindowsTransport,prerequisitesReviewed:false}}),/Complete and review/);
  }
@@ -41,17 +45,29 @@ test('reviewed Gov Win2022 certificate transport binds all new fields and other 
 
 test('Gov Windows code has certificate-only validated target transport, pinned config and existing-test retry hooks',async()=>{
  const f=await mgnBindingFixture(),{plan,design,record}=await fixture();
- const changed={...plan,workloads:plan.workloads.map((w,i)=>i?{...w,os:'win-2022' as const}:w)};
+ const changed={...plan,workloads:plan.workloads.map((w,i)=>i?{...w,os:'win-2022' as const,facts:{...w.facts,ipAddresses:['10.42.1.11']}}:w)};
  const reviewed={...changed,awsMigrationBoundary:reviewAwsMigrationBoundary(changed,design,{...record,windowsTransport:syntheticWindowsTransport},{role:'Synthetic owner',date:'2026-12-15',reference:'Synthetic certificate scope'})};
  const waves={settings:plan.waveSettings,groups:[{id:'g1',items:reviewed.workloads.map(w=>w.id),why:'Synthetic reviewed scope',wave:1,method:'replicate' as const}],waves:[{n:1,groups:['g1']}],findings:[]};
  const generated=ansibleFiles(reviewed,f.context.decision,{...design,findings:[]},{waves});
  const windows=Object.entries(generated.files).find(([p])=>p.endsWith('/group_vars/windows.yml'))?.[1];assert.ok(windows);assert.match(windows,/ansible_winrm_transport: certificate/);assert.match(windows,/ansible_winrm_server_cert_validation: validate/);assert.match(windows,/ATK_GOV_WINRM_CLIENT_KEY/);assert.match(windows,/default=undef/);assert.doesNotMatch(windows,/ansible_password|vault_windows|ntlm|ignore/);
- assert.ok(!Object.keys(generated.files).some(p=>p.endsWith('/group_vars/bootstrap_windows.yml')));
+ assert.ok(!Object.keys(generated.files).some(p=>p.endsWith('/files/bootstrap-winrm.ps1')));assert.ok(!generated.findings.some(f=>f.code==='ansible.migration.winrm-bootstrap'));
+ assert.ok(!Object.keys(generated.files).some(p=>p.endsWith('/group_vars/bootstrap_windows.yml')));const sourceWindows=Object.entries(generated.files).find(([p])=>p.endsWith('/group_vars/sources_windows.yml'))?.[1];assert.ok(sourceWindows);assert.match(sourceWindows,/ansible_winrm_transport: certificate/);assert.match(sourceWindows,/server_cert_validation: validate/);assert.doesNotMatch(sourceWindows,/ntlm|ansible_password|vault_source_windows/);
  const kit=executionKit(reviewed,f.context.decision,{...design,findings:[]},waves);
- assert.equal(kit.files['lib/verify-gov-winrm.py'],govWinrmRuntime());
+ assert.equal(kit.files['lib/verify-gov-winrm.py'],govWinrmRuntime());assert.deepEqual(kit.findings.filter(f=>f.code==='exec.kit.contract'),[]);
  const cfg=JSON.parse(kit.files['manifest/gov-windows-transport.json']!);assert.equal(cfg.items.length,1);assert.equal(cfg.items[0].sourceUid,reviewed.workloads[1]!.sourceUid);assert.deepEqual(cfg.transport,syntheticWindowsTransport);
- const lib=kit.files['lib/atk.sh']!;assert.match(lib,/resolved="\$\(python3.*resolve-host/);assert.ok(lib.indexOf('resolve-host.py')<lib.indexOf('verify-gov-winrm.py'));assert.match(lib,/--hosts "\$resolved" --phase "\$phase"/);
+ assert.match(kit.files['controller-check.sh']!,/verify-gov-winrm.py.*--check-config/);assert.ok(kit.files['controller-check.sh']!.indexOf('check-gov-winrm-dependencies.py')<kit.files['controller-check.sh']!.indexOf('verify-gov-winrm.py'));assert.ok(kit.needs.some(n=>n.name==='urllib3'&&n.min==='2.0.7'));assert.ok(kit.files['lib/check-gov-winrm-dependencies.py']);
+ const lib=kit.files['lib/atk.sh']!;assert.match(lib,/src_\*\|\*_sources\) phase=source/);assert.match(lib,/resolved="\$\(python3.*resolve-host/);assert.ok(lib.indexOf('resolve-host.py')<lib.indexOf('verify-gov-winrm.py'));assert.match(lib,/--hosts "\$resolved" --phase "\$phase"/);
  const mgn=Object.entries(kit.files).find(([p])=>p.endsWith('/mgn.sh'))?.[1];assert.ok(mgn);assert.match(mgn,/existing=1/);assert.match(mgn,/if \(\( ! existing \)\); then[\s\S]*start-test[\s\S]*fi\s+ip=/);assert.doesNotMatch(mgn,/\\\$\{data\[@\]\}/);
  const cutover=kit.files['waves/wave-1/cutover.sh']!;assert.match(cutover,/atk_inventory_snapshot "\$WAVE_INVENTORY" "\$snapshot"/);assert.match(cutover,/atk_inventory_limit "\$snapshot" "\$limit"/);
 });
 
+
+test('Gov Windows retained Terraform binding removes unused guest bootstrap and rejects rebuilt rows',async()=>{
+ const f=await mgnBindingFixture(),{plan,design,record}=await fixture(),changed={...plan,workloads:plan.workloads.map((w,i)=>i?{...w,os:'win-2022' as const,facts:{...w.facts,ipAddresses:['10.42.1.11']}}:w)},reviewed={...changed,awsMigrationBoundary:reviewAwsMigrationBoundary(changed,design,{...record,windowsTransport:syntheticWindowsTransport},{role:'Synthetic',date:'2026-12-15',reference:'Existing certificate targets'})},complete={...design,findings:[]};
+ const stacks=planToStacks(reviewed,f.context.decision,complete,{scope:'apps',landingZone:'shared'}),stack=stacks.perPlatform.aws!;assert.ok(stack);const compute=stack.items.find(i=>i.blueprintId.endsWith('aws_mig_compute'));assert.ok(compute);const binding=parseGovTerraformBinding(compute.values[GOV_BINDING_INPUT]);assert.equal(binding.existingWindowsCertificateTransport,true);
+ const result=buildStack(stack.items,withPlanBlueprints());assert.ok(!(result.findings??[]).some(f=>f.severity==='error'));const text=Object.values(result.files).join('\n');assert.doesNotMatch(text,/New-SelfSignedCertificate|mig_bootstrap_windows|mig_bootstrap_linux/);assert.match(text,/prevent_destroy = true/);assert.match(text,/user_data_base64/);
+ const restored=buildStack(stackEnvelope(reviewed,stack).stack,withPlanBlueprints());assert.deepEqual(restored.files,result.files);
+ const rebuilt={...compute,values:{...compute.values,vms:String(compute.values.vms).replace(/\breplicate\b/g,'rebuild')}};const blocked=withPlanBlueprints()(rebuilt.blueprintId)!.build(rebuilt.values,'this');assert.deepEqual(blocked.files,{});assert.ok((blocked.findings??[]).some(f=>f.code==='tf.mig.gov-existing-only'));
+ assert.throws(()=>parseGovTerraformBinding(JSON.stringify({...binding,existingWindowsCertificateTransport:false})),/Invalid exact/);
+ const{existingWindowsCertificateTransport,...ordinary}=binding;void existingWindowsCertificateTransport;const normal=buildStack([{...compute,values:{...compute.values,[GOV_BINDING_INPUT]:JSON.stringify(ordinary)}}],withPlanBlueprints());assert.match(Object.values(normal.files).join('\n'),/New-SelfSignedCertificate/);
+});

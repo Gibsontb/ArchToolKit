@@ -1,0 +1,16 @@
+import type{BlueprintValues}from'../kit/blueprint.ts';
+const stream='arn:aws:kinesis:us-east-1:123456789012:stream/reviewed-events';
+const policy=JSON.stringify({Version:'2012-10-17',Statement:[{Effect:'Allow',Principal:{AWS:'arn:aws:iam::123456789012:role/ReviewedReader'},Action:'kinesis:DescribeStreamSummary',Resource:stream}]});
+export const KINESIS_EXPERT_FIXTURES:readonly{type:string;resource:string;engine:'terraform'|'cloudformation'|'ansible';values:BlueprintValues}[]=[
+ {type:'aws_kinesis_account_settings',resource:'res_aws_kinesis_account_settings',engine:'terraform',values:{'p.region':'us-east-1','p.allowed_account_ids':'123456789012','r.region':'us-east-1','b.minimum_throughput_billing_commitment':true,'r.minimum_throughput_billing_commitment.status':'DISABLED',kinesis_effects_reviewed:'true'}},
+ {type:'aws_kinesis_resource_policy',resource:'res_aws_kinesis_resource_policy',engine:'terraform',values:{'p.region':'us-east-1','p.allowed_account_ids':'123456789012','r.region':'us-east-1','r.resource_arn':stream,'r.policy':policy,kinesis_effects_reviewed:'true'}},
+ {type:'AWS::Kinesis::ResourcePolicy',resource:'cfn:AWS::Kinesis::ResourcePolicy',engine:'cloudformation',values:{ResourceArn:stream,ResourcePolicy:policy,kinesis_effects_reviewed:'true'}},
+ {type:'AWS::Kinesis::Stream',resource:'cfn:AWS::Kinesis::Stream',engine:'cloudformation',values:{Name:'reviewed-events',RetentionPeriodHours:24,StreamModeDetails:'{"StreamMode":"ON_DEMAND"}',StreamEncryption:'{"EncryptionType":"KMS","KeyId":"alias/aws/kinesis"}'}},
+ {type:'AWS::Kinesis::StreamConsumer',resource:'cfn:AWS::Kinesis::StreamConsumer',engine:'cloudformation',values:{ConsumerName:'reviewed-consumer',StreamARN:stream}},
+ {type:'AWS::Kinesis::Channel',resource:'cfn:AWS::Kinesis::Channel',engine:'cloudformation',values:{ChannelName:'reviewed-delivery',ServiceExecutionRoleARN:'arn:aws:iam::123456789012:role/ReviewedChannel',StreamConfigurationList:JSON.stringify([{StreamARN:stream,RecordConfiguration:{RecordFormatType:'JSON'}}]),S3DestinationConfiguration:JSON.stringify({StorageConfiguration:{BucketARN:'arn:aws:s3:::reviewed-output',ExpectedBucketOwner:'123456789012',CompressionType:'GZIP'}}),kinesis_effects_reviewed:'true'}},
+ {type:'community.aws.kinesis_stream',resource:'mod_community_aws_kinesis_stream',engine:'ansible',values:{'r.name':'reviewed-events','r.region':'us-east-1','r.state':'present','r.shards':2,'r.retention_period':24,'r.encryption_state':'enabled','r.encryption_type':'KMS','r.key_id':'alias/aws/kinesis'}}
+];
+export const KINESIS_CANONICAL_FIXTURES:typeof KINESIS_EXPERT_FIXTURES=[
+ {type:'aws_kinesis_stream',resource:'res_aws_kinesis_stream',engine:'terraform',values:{'p.region':'us-east-1','p.allowed_account_ids':'123456789012','r.region':'us-east-1','r.name':'reviewed-events','r.encryption_type':'KMS','r.kms_key_id':'alias/aws/kinesis','r.retention_period':24,'b.stream_mode_details':true,'r.stream_mode_details.stream_mode':'ON_DEMAND','r.enforce_consumer_deletion':'false'}},
+ {type:'aws_kinesis_stream_consumer',resource:'res_aws_kinesis_stream_consumer',engine:'terraform',values:{'p.region':'us-east-1','p.allowed_account_ids':'123456789012','r.region':'us-east-1','r.name':'reviewed-reader','r.stream_arn':stream}}
+];

@@ -309,6 +309,7 @@ export function computeTargetFor(ctx: DesignContext, w: Workload, o: TargetOptio
     }
   }
 
+  if(platform==='aws'&&plan.awsMigrationBoundary?.workflow==='GREENFIELD_LINUX_VM'&&w.synthetic&&w.disposition==='new')image={kind:'custom',variable:'gov_approved_linux_ami',note:'Owner-reviewed existing GovCloud Linux AMI; exact owner/image/architecture filters are enforced by the bound Terraform blueprint.'};
   const policy = plan.designOverrides[overrideKey('vmware', 'lz', 'storage-policy')]?.trim() || undefined;
   const dedicatedHost = key === 'dedicated-host' && (platform === 'aws' || platform === 'google');
   const target: ComputeTarget = {

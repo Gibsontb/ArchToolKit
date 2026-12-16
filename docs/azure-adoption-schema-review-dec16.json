@@ -1,0 +1,26 @@
+{
+  "status": "ACTUAL_THREE_ROOTS_AZURERM_5_6_0_VALID_ZERO_DIAGNOSTICS",
+  "actualArtifact": ".work/tmp/azure-main-audit-s3XXP5/azure-project.zip",
+  "actualConstraints": {
+    "appAndFoundation": "hashicorp/azurerm ~> 5.6",
+    "backendBootstrap": "hashicorp/azurerm >= 4.0.0"
+  },
+  "pinnedSchemaReviewed": "5.6.0",
+  "finding": "os_managed_disk_id is a real supported argument for both Linux and Windows virtual machines in the pinned provider source. Removing it as an invented argument would be incorrect.",
+  "contract": "Existing managed OS disk ID is optional/computed and mutually exclusive with source images and administrator-profile configuration. The os_disk block and caching are required; storage_account_type may be omitted when an existing managed OS disk ID is supplied. Current adoption uses that minimal shape and import blocks for the existing VM resource IDs.",
+  "replacementLimit": "The OS disk argument has ForceNew semantics, but importing the matching existing VM/disk does not inherently mean replacement. Current ignore_changes covers this disk argument. Actual post-import no-change/resize/replacement behavior still requires a reviewed plan against owner resources; no such plan or Azure operation was run.",
+  "sources": [
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/v5.6.0/internal/services/compute/linux_virtual_machine_resource.go",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/v5.6.0/internal/services/compute/windows_virtual_machine_resource.go",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-azurerm/v5.6.0/internal/services/compute/virtual_machine.go"
+  ],
+  "cacheFinding": "Initial cache inventory found no provider. Subsequently authorized official5.6.0 dependency download verified against registry metadata and release SHA256SUMS; installed only in workspace cache.",
+  "foundationValidity": "Actual captured Foundation, appprod and backend-bootstrap roots each passed real5.6.0 init-backend=false/validate with zero errors/warnings. Only exact provider version pins changed in isolated copies;16otherTF files byte-exact.",
+  "proseCorrectionReported": "The source says Azure cannot look up a VM's NIC and OS disk. Native Get-AzVM exposes NetworkProfile.NetworkInterfaces[].Id and StorageProfile.OsDisk.ManagedDisk.Id; explicit observed binding is needed, not an assertion that lookup is impossible.",
+  "terraformPlanOrApply": false,
+  "azureCalls": 0,
+  "productionEdits": false,
+  "actualProviderReceipt": ".work/tmp/azure-provider-schema-5.6.0/report.json",
+  "binarySchemaReceipt": ".work/tmp/azure-provider-schema-5.6.0/provider-schema.json",
+  "officialPackageSha256": "e99f122ca5a3d7e8ec96d092d98f126dc0d02eb3a2e58624f158c3d9fb595c46"
+}

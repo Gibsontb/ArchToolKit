@@ -1,0 +1,220 @@
+{
+  "id": "aws-firehose-native-alias-dec15",
+  "date": "2026-12-15",
+  "status": "ACCEPTED_FINITE_LOCAL_OFFERED_CONTRACT",
+  "service": "amazon-kinesis-firehose",
+  "canonical": "amazon-data-firehose",
+  "currentOfferedSurface": {
+    "terraform": [
+      "aws_service_firehose_s3",
+      "res_aws_kinesis_firehose_delivery_stream"
+    ],
+    "native": [
+      "AWS::KinesisFirehose::DeliveryStream"
+    ],
+    "ansible": []
+  },
+  "proposedReview": {
+    "disposition": "workflow",
+    "inheritCanonical": "amazon-data-firehose",
+    "retainCanonicalVariantIds": [
+      "extended-s3-source-buffer-producer-guards",
+      "expert-nine-destination-source-and-backup-mode-resource-contract"
+    ],
+    "addedVariant": {
+      "id": "native-delivery-stream-topology-protected-auth-effects-and-settings",
+      "resources": [
+        "AWS::KinesisFirehose::DeliveryStream"
+      ],
+      "evidence": {
+        "requirements": "Exact offered alias union is two canonical Terraform builders plus AWS::KinesisFirehose::DeliveryStream, no Ansible. Native schema exposes4source values/10destinations; all remain visible. Current primary Firehose history removes DatabaseAsSource preview on2025-09-24 despite retained SDK/schema enum, so executable export is explicitly blocked. Iceberg literal AllData is also retained but explicitly withheld because current property prose supports only FailedDataOnly. Three current source types and10destination authoring branches retain fields/references; no claim that every nested configuration or external endpoint is operationally available.",
+        "implementation": "src/cloud/aws-firehose-native.ts exact one-type wrapper/delegate in aws-cloudformation-builds.ts. Header-only retained aws_region context, matching one source/config and one destination, creation/transfer-intent control, effects metadata, protected known credential leaves, endpoint credential checks including intrinsic branches, same-region secret reference validation, literal unsupported-Iceberg-region guard, targeted SaveSettings scrub and resource-specific procedure. No canonical/raw builder or catalog choices changed.",
+        "input-validation": "7focused tests pass:12valid baseline configurations, retained source/destination controls, removed source, cardinality/type/header/region/source conflicts, unique-key JSON, direct/secret-manager fallback, all5credential paths, protected refs/noecho, endpoint userinfo/query/port/private addresses and Fn::If/Sub/Join concealment, nonmutating settings scrub, current HTTP/Splunk backup pairs and the retained Iceberg AllData hold. Missing source/destination dependencies require owner resolution rather than fabricated resources.",
+        "code-export": ".work/tmp/firehose-native-browser-7BJu7o/report.json:13actual downloaded native packages (10destinations, Kinesis/MSK sources, protected direct HTTP reference), exact template/guide/effects source bytes. .work/tmp/firehose-backup-browser-LwoyGs/report.json adds2actual mode-field packages. Current reconciliation mR4IBl proves original13template/effects bytes unchanged, explicit Splunk one-way-backup and Iceberg literal-hold guide sentence deltas; one further actual Iceberg restore ZIP has the current guide and an unchanged already-linted template/effects. No SDK/provider matrix replay.",
+        "browser-flow": "Normal Add Service alias selection -> CloudFormation -> DeliveryStream schema -> public fields -> Generate -> deployment ZIP. All4source options and10configuration controls observed, removed Database source visibly blocks, effect intent and multiple-destination negatives hold. Actual normal SaveSettings strips rejected HTTP credential/URL leaves while preserving public fields/query and editing values. Both HTTP and Splunk documented backup mode pairs generate; cross-destination modes block. All actual browser page/external errors0. The single further actual Iceberg control test retains its configuration, blocks literal AllData and restores/exports FailedDataOnly with the current source-exact guide.",
+        "provider-validation": "Cached cfn-lint1.61 validates all13actual initial templates with0diagnostics, then only2new actual backup templates with0diagnostics. Template/effects current byte reconciliation reuses original13results; no original13lint rerun. Existing guided/raw provider proofs reused only after exact byte comparisons. Cached botocore1.44.12 CreateDeliveryStream model read records4source enum/10destinations/credential shapes, no client/call/serialization; SDK presence is not feature availability or CloudFormation-provider execution.",
+        "procedures": "RESOURCE-REVIEW.md identifies selected region/source/destination, ACTIVE creation and automatic source consumption, prerequisite IAM/PassRole/KMS/stream/topic/network/vendor/index/table/backup/log dependencies, unsupported retired database source, deprecated S3 compatibility, Iceberg region/preview/AllData-prose caveats, protected credential/secret fallback/rotation, HTTP TLS443/public reachability, civilian/DoD/State handling/APL/ATO/client-module responsibilities, reviewed change sets, bounded separately approved canary, retention/replacement/replay/rollback and one-way Splunk backup change. No producer, connector provisioning, source migration controller or live delivery test is claimed.",
+        "cost-inputs": "Existing canonical cost inputs retained. Native form preserves source/destination, throughput/buffering/retry/backup/processing/conversion/partition/catalog/table/network/log/key/secret properties; price actual regional input/request/source consumer and destination/vendor/storage/transfer/overlap/operations. No fixed charge, RVTools VM proxy, zero-cost assumption or savings inference; separate TCO/inventory/migration/VCF modules unchanged.",
+        "data-boundary": "All configuration and credential tests are synthetic/local. Native effects metadata states operationsExecuted=false, authorizationGranted=false and serviceAvailabilityVerified=false. No plaintext known credential leaf/credential URL exports or encoded SaveSettings leak; protected references do not prove effective permissions/rotation. No AWS/CloudFormation/record/vendor/authentication operation ran. Source/destination ownership, classification, transfer/receiving, retention, product/architecture/APL and CMVP-mode/ATO/live acceptance remain independently reviewed."
+      }
+    },
+    "rationale": "Explicitly shares qualified unchanged canonical setup/raw contracts, and independently qualifies the one additional current native authoring interface. Retained removed/unsupported choices are disclosed and gated rather than hidden.",
+    "variantCoverage": "Finite current authored package contract: guided Direct/Kinesis ExtendedS3 and raw9destinations retained; native10destination configurations with3available source kinds, removed DatabaseAsSource and Iceberg literal AllData negatives, exact protected credential references/settings/transfer effects and HTTP/Splunk mode constraints. Arbitrary expression/processor/source-destination combinations and actual regional service/data-plane/permission/authorization acceptance are not local claims.",
+    "noGateWaivers": true,
+    "registryEdited": true
+  },
+  "primarySources": [
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-kinesisfirehose-deliverystream.html",
+      "finding": "One destination, four retained source enum values, conditional source configurations, resource update/replacement contract."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/history.html",
+      "finding": "Database-as-source public preview removed September24,2025; retained API/schema does not imply availability."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/firehose/latest/APIReference/API_CreateDeliveryStream.html",
+      "finding": "Asynchronous creation becomes ACTIVE; one destination and source-specific configuration, no authoring Draft state."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-kinesisfirehose-deliverystream-secretsmanagerconfiguration.html",
+      "finding": "Enabled overrides credentials; false falls back. Same-region secret required, cross-account access supported with actual policies; Splunk requires explicit role."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/firehose/latest/APIReference/API_HttpEndpointConfiguration.html",
+      "finding": "HTTP URL uses HTTPS; AccessKey is an authentication credential."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/controlling-access.html",
+      "finding": "Firehose HTTP destinations inside a VPC unsupported; vendor credentials are distinct from IAM."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-kinesisfirehose-deliverystream-splunkdestinationconfiguration.html",
+      "finding": "Backup modes FailedEventsOnly/AllEvents and one-way switch to AllEvents; HECToken/SecretsManager configuration."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-kinesisfirehose-deliverystream-snowflakedestinationconfiguration.html",
+      "finding": "PrivateKey/KeyPassphrase are credentials; account URL can omit protocol; existing user/database/schema/table and role/storage dependencies."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-kinesisfirehose-deliverystream-icebergdestinationconfiguration.html",
+      "finding": "Actual CFN property is lowercase s3BackupMode; enum includes AllData while prose says only FailedDataOnly. Table/schema creation properties carry preview caveats."
+    },
+    {
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/apache-iceberg-considerations.html",
+      "finding": "Documented excluded regions preserved as literal header guard; actual catalog/table/record compatibility still needs owner verification."
+    }
+  ],
+  "evidence": {
+    "tests": {
+      "file": "src/cloud/aws-firehose-native.test.ts",
+      "passed": 7
+    },
+    "sourceBaseline": ".work/tmp/firehose-native-source-xPnhSW/report.json",
+    "actualInitialGuiAndLint": ".work/tmp/firehose-native-browser-7BJu7o/report.json",
+    "actualModeDeltaAndLint": ".work/tmp/firehose-backup-browser-LwoyGs/report.json",
+    "currentArtifactReconciliation": ".work/tmp/firehose-native-final-reconciliation-mR4IBl/report.json",
+    "canonicalByteReuse": ".work/tmp/firehose-canonical-reuse-mBMl90/report.json",
+    "cachedSdkShapeRead": ".work/tmp/firehose-native-sdk-shapes-dec15.json",
+    "actualInitialTemplates": 13,
+    "actualModeTemplates": 2,
+    "allNativeLintDiagnostics": 0,
+    "guidedPriorActualZipByteReuses": 33,
+    "rawPriorProviderSourceByteReuses": 27,
+    "actualRawJaiReuse": {
+      "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\raw-firehose-fsx-browser-JAI8L0\\res_aws_kinesis_firehose_delivery_stream.zip",
+      "sha256": "c86625eb890a061c9ddcbc5ef0f890ee08baf9b0afd5396a8b80ae36f105fbd6",
+      "currentResourceBodyExact": true,
+      "priorProvider": "AWS6.74valid0diagnostics"
+    },
+    "initialGuiResults": [
+      {
+        "id": "destination-01",
+        "sha256": "df21d6e4f5358892418a9efa1a9a6f2f2c9178c348c9f19ced4b6d0957f04ad2",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-01.zip"
+      },
+      {
+        "id": "destination-02",
+        "sha256": "4a4efda98a369c4ad9afc36f2296986b0d4198fcd38f1467f6e59a2de2e809dc",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-02.zip"
+      },
+      {
+        "id": "destination-03",
+        "sha256": "bef8b2137b571e523288dba232ced6673d73d00b3314b8a4a9b424c5056329f7",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-03.zip"
+      },
+      {
+        "id": "destination-04",
+        "sha256": "04a5cbc88822265aa2042835899f57c306ec4df20b80ad82395561968861e889",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-04.zip"
+      },
+      {
+        "id": "destination-05",
+        "sha256": "b9f546c84ffb53b86a560051b6705b2f30b7eaf161b2363d8fea5914a00ee2c5",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-05.zip"
+      },
+      {
+        "id": "destination-06",
+        "sha256": "810ff0d45b1d65e0218556b9ddd0e1788fe59140162d5b32b92b9e18fc40c9c0",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-06.zip"
+      },
+      {
+        "id": "destination-07",
+        "sha256": "6e381a7ec8eb7aef204a8b7dbeca71d1b43fe0a5b62ee79fb67ef25d0da8647c",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-07.zip"
+      },
+      {
+        "id": "http-protected-reference",
+        "sha256": "d96f764310a4f33922d4d089b1940e441021caa2c7d405085961d866eb488597",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\http-protected-reference.zip"
+      },
+      {
+        "id": "destination-08",
+        "sha256": "4f024c6d2c77de635ebdaf31e807a682f2537a9ef4fe6247c96cfe900e94c42f",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-08.zip"
+      },
+      {
+        "id": "destination-09",
+        "sha256": "7484303a6b5fd364b02c936b79127d087b7e2afd51e8682e9ae0fbd075e10c25",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-09.zip"
+      },
+      {
+        "id": "destination-10",
+        "sha256": "66ec559c296699a02c629b4533a5284b7659a094e85f884a349d40ca1419b756",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\destination-10.zip"
+      },
+      {
+        "id": "source-kinesis",
+        "sha256": "3b710ae083eee50cb506abe2a4e756fde47b2d83ddc225025bcb0a913d97bc35",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\source-kinesis.zip"
+      },
+      {
+        "id": "source-msk",
+        "sha256": "9313f4ce8a18c750c5cb7d50ec431a6287d6ec5cd5d8ecbb21d0184b968e180e",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-native-browser-7BJu7o\\source-msk.zip"
+      }
+    ],
+    "modeGuiResults": [
+      {
+        "id": "backup-destination-07",
+        "sha256": "c1e337d4ac20efab0ba91cdbd1727b0c175f9db86806965dd3a467c73acec0fb",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-backup-browser-LwoyGs\\backup-destination-07.zip",
+        "modes": [
+          "FailedEventsOnly",
+          "AllEvents"
+        ]
+      },
+      {
+        "id": "backup-destination-08",
+        "sha256": "ba32b9c66ace7730271ffb6b1914842516fd937f853b67cffb998f412976574c",
+        "file": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\firehose-backup-browser-LwoyGs\\backup-destination-08.zip",
+        "modes": [
+          "FailedDataOnly",
+          "AllData"
+        ]
+      }
+    ],
+    "icebergLiteralHold": {
+      "report": ".work/tmp/firehose-iceberg-hold-browser-HOtzpP/report.json",
+      "retainedConfigurationVisible": true,
+      "literalAllDataExecutableExportBlocked": true,
+      "failedDataOnlyRestoredAndExported": true,
+      "allCurrentSourceFilesExact": true,
+      "templateAndEffectsExactPrior": true,
+      "nativeLintReusedFromOriginal13": true
+    }
+  },
+  "limits": [
+    "No deployment, credentials/secret read, producer, source consumption, API method, vendor login, canary, payload, cutover or live acceptance.",
+    "No universal nested expression/processor/source-destination/API/provider transport coverage; existing dependency intrinsics need actual resolution and change-set review.",
+    "DatabaseAsSource remains visible but blocks executable native export. Generic schema/SDK still list this removed preview; old configuration requires independent redesign.",
+    "Deprecated S3 remains visible with compatibility warning. Iceberg literal AllData remains schema-visible but executable export is withheld; preview options need independent current offering compatibility. No live support is inferred.",
+    "Native proof is authored commercial us-east-1 configuration; specific literal unsupported Iceberg regions block, but no all-region or government/classification qualification inferred.",
+    "Root alone decides registry disposition/fingerprint and executes records. No broader integration gate, canonical SDK/provider matrix, other service or separate module was changed."
+  ],
+  "rootRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-firehose-native-alias-dec15.mjs",
+  "catalogScopeChanged": false,
+  "reviewRecordChanged": true,
+  "liveOperations": false
+}

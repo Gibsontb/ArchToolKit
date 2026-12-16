@@ -1,5 +1,8 @@
+import{AWS_MARKETPLACE_ENTITLEMENT_SERVICE}from'./aws-marketplace-entitlement-service.ts';
+import{AWS_RDS_DATA_SERVICE}from'./aws-rds-data-service.ts';
 import { AWS_ECS_SERVICE } from './aws-ecs-service.ts';
 import { AWS_EFS_SERVICE } from './aws-efs-service.ts';
+import{withEfsExpert}from'./aws-efs-expert.ts';
 import { AWS_EBS_SERVICE } from './aws-ebs-service.ts';
 import { AWS_ALB_SERVICE } from './aws-alb-service.ts';
 import { AWS_API_SERVICE } from './aws-api-service.ts';
@@ -79,6 +82,8 @@ import { AWS_IDENTITY_CENTER_SERVICE } from './aws-identity-center-service.ts';
 import { AWS_STS_IDENTITY_SERVICE } from './aws-sts-identity-service.ts';
 import { AWS_STS_ASSUME_ROLE_SERVICE } from './aws-sts-assume-role-service.ts';
 import { AWS_LINUX_SUBSCRIPTIONS_SERVICE } from './aws-linux-subscriptions-service.ts';
+import { AWS_USER_SUBSCRIPTIONS_SERVICE } from './aws-user-subscriptions-service.ts';
+import { AWS_MIGRATION_HUB_HOME_SERVICE } from './aws-migrationhub-home-service.ts';
 import { AWS_SERVICE_AVAILABILITY, type ServiceAvailability } from './aws-service-availability.ts';
 import { AWS_APPRUNNER_SERVICE } from './aws-apprunner-service.ts';
 import { AWS_PROMETHEUS_SERVICE } from './aws-prometheus-service.ts';
@@ -174,6 +179,7 @@ import {AWS_DYNAMODB_SERVICE,AWS_ECR_SERVICE} from './aws-data-services.ts';
 import {AWS_LAMBDA_SERVICE} from './aws-lambda-service.ts';
 import {vpcServiceForm} from './aws-vpc-service.ts';
 import {AWS_SQS_SERVICE,AWS_SNS_SERVICE} from './aws-messaging-services.ts';
+import {AWS_SQS_REDRIVE_SERVICE} from './aws-sqs-redrive-service.ts';
 import {AWS_RDS_SERVICE} from './aws-rds-service.ts';
 import {AWS_S3_SERVICE} from './aws-s3-service.ts';
 import {ec2ServiceForm} from './aws-ec2-service.ts';
@@ -525,7 +531,7 @@ export function addServicesFor(platform:string):readonly AddService[]{
     const ebs = merged.find(row => row.id === 'amazon-elastic-block-store');
     if (ebs) merged[merged.indexOf(ebs)] = { ...ebs, terraform: [AWS_EBS_SERVICE, ...ebs.terraform] };
     const efs = merged.find(row => row.id === 'amazon-elastic-file-system');
-    if (efs) merged[merged.indexOf(efs)] = { ...efs, terraform: [AWS_EFS_SERVICE, ...efs.terraform] };
+    if (efs) merged[merged.indexOf(efs)] = { ...efs, terraform: [AWS_EFS_SERVICE, ...efs.terraform],ansible:efs.ansible.map(b=>withEfsExpert(b,b.id.replace('mod_community_aws_','community.aws.'))) };
     for(const [id,form] of [['amazon-simple-queue-service',AWS_SQS_SERVICE],['amazon-simple-notification-service',AWS_SNS_SERVICE],['amazon-dynamodb',AWS_DYNAMODB_SERVICE],['amazon-elastic-container-registry',AWS_ECR_SERVICE],['aws-secrets-manager',AWS_SECRETS_SERVICE],['aws-key-management-service',AWS_KMS_SERVICE],['aws-identity-and-access-management',AWS_IAM_SERVICE],['amazon-cloudwatch',AWS_CLOUDWATCH_SERVICE],['amazon-cloudwatch-logs',AWS_CLOUDWATCH_LOGS_SERVICE],['amazon-route-53',AWS_ROUTE53_SERVICE],['amazon-elastic-container-service',AWS_ECS_SERVICE]] as const){const row=merged.find(row=>row.id===id);if(row)merged[merged.indexOf(row)]={...row,terraform:[form,...row.terraform]};}
     const dashboards = merged.find(row => row.id === 'amazon-cloudwatch');
     if (dashboards) merged[merged.indexOf(dashboards)] = { ...dashboards, terraform: [AWS_CLOUDWATCH_SERVICE, AWS_DASHBOARD_SERVICE, ...dashboards.terraform.filter(form => form !== AWS_CLOUDWATCH_SERVICE)] };
@@ -602,6 +608,8 @@ export function addServicesFor(platform:string):readonly AddService[]{
     if(artifact)merged[merged.indexOf(artifact)]={...artifact,terraform:[AWS_ARTIFACT_REPORT_SERVICE,AWS_ARTIFACT_DOWNLOAD_SERVICE,...artifact.terraform]};
     if(priceList)merged[merged.indexOf(priceList)]={...priceList,terraform:[AWS_PRICELIST_SERVICE,AWS_EBS_PRICELIST_SERVICE,...priceList.terraform]};
     const freeTier=merged.find(row=>row.id==='aws-free-tier');
+    const sqsRedrive=merged.find(row=>row.id==='amazon-simple-queue-service');
+    if(sqsRedrive)merged[merged.indexOf(sqsRedrive)]={...sqsRedrive,terraform:[...sqsRedrive.terraform,AWS_SQS_REDRIVE_SERVICE]};
     if(freeTier)merged[merged.indexOf(freeTier)]={...freeTier,terraform:[AWS_FREETIER_SERVICE,...freeTier.terraform]};
     const recommendedActions=merged.find(row=>row.id==='aws-billing-and-cost-management-recommended-actions');
     if(recommendedActions)merged[merged.indexOf(recommendedActions)]={...recommendedActions,terraform:[RECOMMENDED_ACTIONS_SERVICE,...recommendedActions.terraform]};
@@ -689,6 +697,14 @@ export function addServicesFor(platform:string):readonly AddService[]{
     }
     const linuxSubscriptions=merged.find(row=>row.id==='aws-license-manager-linux-subscriptions');
     if(linuxSubscriptions)merged[merged.indexOf(linuxSubscriptions)]={...linuxSubscriptions,terraform:[AWS_LINUX_SUBSCRIPTIONS_SERVICE,...linuxSubscriptions.terraform],description:'Inspect existing single-account commercial Linux subscription discovery for exact approved EC2 IDs. Separate from traditional license configurations and Windows/AD user subscriptions. No discovery enablement, provider secrets, subscription purchase or licensing/BYOL/migration-rights inference.'};
+    const userSubscriptions=merged.find(row=>row.id==='aws-license-manager-user-subscriptions');
+    if(userSubscriptions)merged[merged.indexOf(userSubscriptions)]={...userSubscriptions,terraform:[AWS_USER_SUBSCRIPTIONS_SERVICE,...userSubscriptions.terraform],description:'Prepare an offline exact-instance request and owner-run read-only inspection of one existing commercial user-subscription instance. Verify expected account and existing Managed Microsoft AD directory from returned metadata. No user records, subscription changes, credentials or licensing/entitlement inference.'};
+    const migrationHubHome=merged.find(row=>row.id==='aws-migration-hub-config');
+    if(migrationHubHome)merged[merged.indexOf(migrationHubHome)]={...migrationHubHome,terraform:[AWS_MIGRATION_HUB_HOME_SERVICE,...migrationHubHome.terraform],description:'Existing-customer-only offline preparation and owner-run read-only verification of an existing Migration Hub home region before March 31, 2027 retirement. No home-region creation, discovery collection, migration execution or service access grant.'};
+    const entitlement=merged.find(row=>row.id==='aws-marketplace-entitlement-service');
+    if(entitlement)merged[merged.indexOf(entitlement)]={...entitlement,terraform:[AWS_MARKETPLACE_ENTITLEMENT_SERVICE,...entitlement.terraform],description:'Read all matching entitlement rows for one existing registered seller product and exact customer AWS account, using the published commercial standard endpoint. Explicit metadata-boundary decisions and source binding required; no seller registration, purchase, metering, prices or legal-rights inference.'};
+    const rdsData=merged.find(row=>row.id==='aws-rds-dataservice');
+    if(rdsData)merged[merged.indexOf(rdsData)]={...rdsData,terraform:[AWS_RDS_DATA_SERVICE,...rdsData.terraform],description:'Prepare or explicitly owner-run one reviewed statement against an existing compatible Aurora cluster with Data API already enabled. Exact cluster/secret/account/region and external SQL request digest required; not ordinary RDS creation, transactions, batch execution or an authorization grant.'};
     const stsIdentity=merged.find(row=>row.id==='aws-security-token-service');
     if(stsIdentity)merged[merged.indexOf(stsIdentity)]={...stsIdentity,terraform:[AWS_STS_IDENTITY_SERVICE,AWS_STS_ASSUME_ROLE_SERVICE,...stsIdentity.terraform],description:'Choose an existing role-session identity check or a separate reviewed AssumeRole credential-acquisition package with protected local NTFS Windows or POSIX output. IAM role/trust and federation prerequisites remain separate. Exact caller identity does not prove permissions or authorization.',runtimeApi:{setupService:'aws-identity-and-access-management',setupEngine:'terraform',setupBlueprint:'aws_service_iam',message:'IAM role/trust configuration is a separate prerequisite. The identity reader issues no credentials. The separate AssumeRole package issues one reviewed session when run with supported protected local NTFS Windows or POSIX output; no automatic refresh or federation workflow is supplied.',reference:'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html'}};
     const qConnect=merged.find(row=>row.id==='amazon-q-connect'),qInConnect=merged.find(row=>row.id==='q-in-connect');

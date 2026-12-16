@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-16",
+  "status": "IMPLEMENTED_AND_LOCALLY_VERIFIED_NO_LIVE_DEPLOYMENT",
+  "scope": "Current commercial default File Share: one private FSx for Windows File Server SSD2048GiB/128MBps/SINGLE_AZ_2 per selected environment, explicit owner AD/secret/private-access inputs and owner-run share/ACL/encryption setup. Default component retained; no source migration or full live SMB readiness claim.",
+  "implementation": "Complete for finite filesystem authoring, explicit owner prerequisites, environment identity/root mapping, portable profile and manual share setup code. ONTAP/NFS/custom capacity/HA and GovCloud/DR remain review-only.",
+  "localVerification": "Actual supported genuine public Plan→Save/reload→Reports,131source-exact downloaded files,4actualTerraformroots cachedAWS6.74valid,portablebothenvpositive/customapp/missingcontext guards,4focusedprofile/domain/project tests plus5deny-policy tests,scopedtypechecks and nativePowerShellplan/component proof.",
+  "liveDeployment": "Not performed. No AWSplan/apply/API, secret retrieval, AD validation/join, credentials, WinRM, filesystem/share/ACL change, client access, backup or recovery test.",
+  "initialGenuineJourney": ".work/tmp/aws-default-file-share-audit-rSxKdv/report.json",
+  "initialArchiveWasUnqualified": true,
+  "finalReport": ".work/tmp/aws-default-file-share-working-report-ZonuZp/report.json",
+  "finalArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-file-share-working-report-ZonuZp\\default-file-share-project.zip",
+  "finalArchiveSha256": "550d4d91e7b7da9e2863b7ce63fee323918a62928572763bf6d6f555c481a0f5",
+  "currentSourceExact": ".work/tmp/aws-default-file-share-working-report-ZonuZp/current-source-exact.json",
+  "actualProvider": ".work/tmp/aws-default-file-share-working-report-ZonuZp/provider-validation/report.json",
+  "portable": ".work/tmp/default-file-share-settings-ui-RwPoHa/report.json",
+  "nativeSetup": ".work/tmp/file-share-setup-native-dec16/report.json",
+  "independentArtifact": ".work/tmp/aws-default-file-share-working-report-ZonuZp/independent-artifact.json",
+  "scopedTypecheck": ".work/tmp/file-share-scoped-typecheck-dec16.log",
+  "policyScopedTypecheck": ".work/tmp/file-share-policy-scoped-typecheck-dec16.log",
+  "source": [
+    "src/cloud/aws-new-file-share-profile.ts",
+    "src/multicloud/plan/aws-default-file-share.ts",
+    "src/multicloud/plan/aws-default-file-share-procedure.ts"
+  ],
+  "actual": {
+    "logicalItems": 1,
+    "environmentFilesystemTargets": 2,
+    "selectedEnvironments": [
+      "dev",
+      "prod"
+    ],
+    "capacityGiBEach": 2048,
+    "throughputMBpsEach": 128,
+    "deploymentType": "SINGLE_AZ_2",
+    "automaticBackupRetentionDays": 7,
+    "automaticBackupCadence": "daily",
+    "finalBackupRetained": true,
+    "ownerVariablesRequiredNoDefault": 8,
+    "joinSecretArnOnlyNoSecretStringRead": true,
+    "actualAppPurposeSubnets": true,
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "adJoinVerified": false,
+    "sharesConfigured": false,
+    "clientAccessVerified": false,
+    "recoveryObjectivesVerified": false,
+    "requestedRpoRetained": "4h",
+    "requestedRtoRetained": "4h",
+    "visibleRecoveryWarning": "plan.new-file-share.recovery-unverified"
+  },
+  "ownerContract": {
+    "directory": "Actual domain(max47),privateDNS/DCIPs,approvedOU,delegatedfilesystemadmingroup",
+    "secret": "Sameactualaccount/regionexistingSecretsManagerARN; CUSTOMER_MANAGED_ACTIVE_DIRECTORY_USERNAME/PASSWORD with reviewedFSxresourcepolicy/KMSgrants",
+    "access": "RequiredapprovedprivateSMBclient/admin/DC CIDRs; dedicatedSGfor445/5985 and explicitAD/DNS/RPC/ICMP paths. Routes/NACL/DCfirewalls/ADsites/delegation remain owner preflight.",
+    "setup": "Use actual applied filesystem DNS/remote-admin output and delegated domain operator. SETUP-SHARE.ps1 defaults PLAN_ONLY, -Apply explicit, KerberosFSxRemoteAdmin, no existingdirectory/share overwrite, explicitprotectednewfolderACL retainingSYSTEMFullControl and actual shareprincipals/encryption. Serverencryption/rejection reviewedfirst. NoautomaticCIexecution."
+  },
+  "limits": [
+    "Retention is not frequency/RPO compliance. Daily native backup does not establish requested4hrecovery; required additional backup cadence/recovery design and proven restore remain explicit production prerequisites.",
+    "Logical Ubuntu/server planning dimensions do not describe the managed FSx Windows operating system or actual filesystem capacity, price or performance. Actualspecification is explicit.",
+    "No fake corp.example.com/DC/serviceaccount/DomainAdmins owner defaults are deployed; required runtime values must come from the owner. IAM questionnaire does not approve or provision AD/SMB authentication.",
+    "PowerShell7.7 syntax/PLAN_ONLY and actual DirectorySecurity construction with synthetic builtin SIDs passed; no remoteFSx cmdlet, AD SID lookup, PS5.1 execution or Set-Acl was tested. Both actual downloaded scripts exactly match testedSHA109c88d3be6821863eb64676b5d5204a36377565ff69225f0ab1a80f24aa4bf4.",
+    "No automatic adoption, password creation, share data, DataSync, source collectors, guest installation/image work, retirement or queue/application setup.",
+    "No new registry recorder or outergate/catalog/platform completion. Parent maintains checkpoint; original accepted records are retained."
+  ],
+  "primary": [
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/fsx_windows_file_system.html.markdown",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/self-managed-AD.html",
+    "https://docs.aws.amazon.com/fsx/latest/APIReference/API_SelfManagedActiveDirectoryConfiguration.html",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/managing-file-shares.html",
+    "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/encryption-in-transit.html"
+  ],
+  "independentArtifactStatus": "PASS",
+  "sharedCoreSourceSmoke": ".work/tmp/aws-core-project-integration-e6UlZH/report.json",
+  "wholeTypecheckDelta": ".work/tmp/aws-native-json-core-typecheck-delta-dec16.json",
+  "globalTypecheckMeaning": "No new diagnostics compared with the existing77baseline groups; globaltypecheckstillhasoldfailures.",
+  "capacityHaSupplement": "docs/aws-file-share-capacity-ha-dec16.json"
+}

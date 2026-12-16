@@ -1,0 +1,48 @@
+{
+  "status": "ACTUAL_EXISTING_ADD_SERVICE_TWO_INDEPENDENT_RDS_PASS",
+  "date": "2026-12-16",
+  "build": "1279 modules / 16 assets; explicit fresh two-RDS common build",
+  "actualUi": ".work/tmp/aws-add-service-two-rds-efs-ui-ax48NY/report.json",
+  "publicPlan": ".work/tmp/aws-add-service-two-rds-efs-ui-ax48NY/actual-public-two-app-plan.json",
+  "originalBindings": ".work/tmp/aws-add-service-two-rds-efs-ui-ax48NY/original-database-bindings.json",
+  "inputProvenance": ".work/tmp/two-rds-input-provenance.json",
+  "archiveContract": ".work/tmp/aws-add-service-two-rds-efs-ui-ax48NY/ui-archive-contract.json",
+  "zip": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-two-rds-efs-ui-ax48NY\\two-rds-two-app-project.zip",
+  "sha256": "3eb3e04b17d162f5a0182e50e441091c5babc4f5d0bbb2e8eae7fea82cf41e23",
+  "journey": "Existing genuine accepted PG public Plan → existing New application card → Database/AWS/defaultPG16 → matching dev/prod25 → public Save/reload → one Reports ZIP",
+  "firstAppAppPlanAndDatabaseDeepUnchanged": true,
+  "newAppCount": 1,
+  "defaultDatabaseSettingsNotMaterialized": true,
+  "scopeKind": "archtoolkit.aws-new-independent-databases",
+  "actualDatabaseTargets": 4,
+  "manifestItems": 2,
+  "appRoots": [
+    "apps/aws/dev",
+    "apps/aws/prod"
+  ],
+  "sharedFoundationRoots": 1,
+  "sharedBackendRoots": 1,
+  "noEfsVmSourceGuestPendingImagesOrEc2Alarms": true,
+  "noCrossDatabaseDataOrApplicationBindingInferred": true,
+  "independentVerification": "Coverage owns current-source and actual changed-root validation; add receipt paths when supplied.",
+  "limits": [
+    "No new wizard replay, internal writes or ZIP stitching.",
+    "No database connections, schema/user creation, client configuration, runtime credentials or live AWS calls.",
+    "Independent databases share infrastructure only; application/dependency/data binding and recovery are not verified."
+  ],
+  "thirdApplicationContinuation": {
+    "report": ".work/tmp/aws-add-service-three-rds-efs-ui-PHCNyo/report.json",
+    "publicPlan": ".work/tmp/aws-add-service-three-rds-efs-ui-PHCNyo/actual-public-3-app-plan.json",
+    "originalBindings": ".work/tmp/aws-add-service-three-rds-efs-ui-PHCNyo/original-database-bindings.json",
+    "archiveContract": ".work/tmp/aws-add-service-three-rds-efs-ui-PHCNyo/ui-archive-contract.json",
+    "zip": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-add-service-three-rds-efs-ui-PHCNyo\\three-rds-project.zip",
+    "sha256": "ac6452e184d8cf73fa1cd369e46df40d489e31e80cb56786aff0656684d208d0",
+    "actualDatabaseTargets": 6,
+    "manifestItems": 3,
+    "allPreviousAppsAppPlansDatabasesNetworksDeepExact": true,
+    "sourceInput": ".work/tmp/aws-add-service-two-rds-efs-ui-ax48NY/actual-public-two-app-plan.json",
+    "sameExistingAddServiceControls": true,
+    "oneSharedFoundationAndBackend": true,
+    "noExtraWizardProviderOrRuntimeByUiAgent": true
+  }
+}

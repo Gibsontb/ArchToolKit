@@ -16,7 +16,8 @@
  */
 
 import { PLATFORM_VALUES } from '../options.ts';
-import type { Plan, Platform } from '../types.ts';
+import type { Plan, Platform, TargetDesign } from '../types.ts';
+import { govFetchQuotasScript } from './gov-fetch-quotas.ts';
 import { QUOTA_DEFAULTS, type QuotaDefault } from './quota-data.ts';
 
 export const FETCH_QUOTAS_PATH = 'capacity/fetch-quotas.sh';
@@ -96,7 +97,9 @@ function ociLines(qs: readonly QuotaDefault[], region: string): string[] {
  * The script's text. `platforms` limits it (default: the allowed platforms
  * with a region set).
  */
-export function fetchQuotasScript(plan: Pick<Plan, 'requirements'>, platforms?: readonly Platform[]): string {
+export function fetchQuotasScript(plan: Pick<Plan, 'requirements'>, platforms?: readonly Platform[], context?: {plan:Plan;design:TargetDesign}): string {
+  const gov = govFetchQuotasScript(plan, platforms, context);
+  if (gov !== undefined) return gov;
   const regions = quotaRegions(plan, platforms);
   const body: string[] = [];
   for (const p of PLATFORM_VALUES) {

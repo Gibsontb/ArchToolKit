@@ -1,0 +1,127 @@
+{
+  "status": "FINITE_LOCAL_OWNER_EC2_INSTANCE_SP_PHASED_TCO_PUBLIC_CONTROLS_PASS",
+  "date": "2026-12-16",
+  "build": "1285 modules / 16 assets",
+  "actualUi": {
+    "status": "ACTUAL_NORMAL_SP_FULL_TCO_RELOAD_CHANGE_PASS",
+    "inputProvenance": "Supported synthetic phased RVTools/Plan files derived from prior genuine core; public file inputs only",
+    "json": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sp-phased-tco-browser-M7U3yJ\\sp-phased-tco.json",
+    "csv": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sp-phased-tco-browser-M7U3yJ\\sp-phased-tco.csv",
+    "quoteFile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sp-phased-tco-browser-M7U3yJ\\SYNTHETIC_SP_NOT_VENDOR_QUOTE.json",
+    "sha256": "f2002e59b0b98bf769793a9b757f23e864c269fcc57879487f8c9c556385a51e",
+    "selectedUidCount": 1,
+    "otherAssignedUidRetainedOnDemand": true,
+    "emptyCohortHeld": true,
+    "explicitOwnerContinuousUse": true,
+    "earlyStopRetained": true,
+    "remainingCommitmentDisclosed": true,
+    "sourceAndNoncomputePreserved": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "errors": [],
+    "reloadRequiresOriginalQuoteAssignmentAndReview": true,
+    "reimportReReviewTotalsExact": true,
+    "accountChangeClearsReviewAndHoldsTotals": true
+  },
+  "provenance": {
+    "scope": "Existing supported synthetic2UID inventory/Plan-file continuation through normalTCO controls; not newhomepage/39answerqualification",
+    "syntheticPlan": ".work/tmp/sp-phased-tco-browser-M7U3yJ/plan.json",
+    "syntheticRvtools": ".work/tmp/sp-phased-tco-browser-M7U3yJ/rvtools.xlsx",
+    "originalStrictOdAssignment": ".work/tmp/aws-real-journey-ogArCG/reviewed-assignment.json",
+    "ownerQuote": ".work/tmp/sp-phased-tco-browser-M7U3yJ/SYNTHETIC_SP_NOT_VENDOR_QUOTE.json",
+    "rateKind": "Synthetic local fixture, not vendor quote/offer/purchasedplan"
+  },
+  "publicSelection": {
+    "model": "ec2-sp",
+    "mutuallyExclusiveRiAlternative": true,
+    "initialMembershipEmptyHeld": true,
+    "oneOdSourceShownReadOnly": true,
+    "multipleSourcesRequireExplicitGroupChoice": true,
+    "explicitEligibleGroupThenOneUidSelected": true,
+    "otherUidRemainsOnDemand": true,
+    "pagedMaximumRows": 25,
+    "continuousAssumptionExplicit": true,
+    "earlyStop": "2027-03-01T00:00:00Z",
+    "account": "123456789012",
+    "accountVerification": "Owner-declared quote/context consistency only, no STS/liveidentity"
+  },
+  "syntheticEconomics": {
+    "hourlyCommitmentUsd": "0.0400000",
+    "quotedEligibleInstanceHourUsd": "0.0800000",
+    "exactType": "m7i.large",
+    "region": "us-west-2",
+    "termDurationSeconds": 94608000,
+    "termStart": "2027-01-01T00:00:00Z",
+    "termEnd": "2029-12-31T00:00:00Z",
+    "fullSpForecast": {
+      "baselineUsd": "11184.212499999996",
+      "migrationUsd": "11303.318599999996",
+      "savingsUsd": "-119.1061",
+      "baselinePresentValueUsd": 11184.212499999996,
+      "migrationPresentValueUsd": 11303.318599999995
+    },
+    "sameActivityOnDemandFullForecast": {
+      "baselineUsd": "11184.212499999996",
+      "migrationUsd": "11040.321199999996",
+      "savingsUsd": "143.8913",
+      "baselinePresentValueUsd": 11184.212499999996,
+      "migrationPresentValueUsd": 11040.321199999998
+    },
+    "baseQuoteSelectedCohortLedger": {
+      "commitmentUsd": "350.4",
+      "usedCommitmentUsd": "56.64",
+      "unusedCommitmentUsd": "293.76",
+      "uncoveredOnDemandUsd": "87.4026",
+      "comparisonOnDemandUsd": "174.8052",
+      "totalUsd": "437.8026",
+      "savingsUsd": "-262.9974"
+    },
+    "remainingObligation": {
+      "beforeHorizonHours": 0,
+      "beforeHorizonUsd": "0",
+      "afterHorizonHours": 17520,
+      "afterHorizonUsd": "700.8"
+    },
+    "precision": "Allocation and aggregation use exact BigInt rational values. Forecast USD amounts are rounded at each monthly result boundary to18fractional places, ties-to-even; totals sum emitted monthly values. These are not AWS invoice rounding rules. Base-quote ledger figures exclude annual forecast growth; full-TCO comparisons apply existing owner growth/PV assumptions."
+  },
+  "assertions": {
+    "originalQuoteUtf8AndAssignmentUtf8RetainedExact": true,
+    "sourceNoncomputeCapitalAndOneTimeFieldsPreserved": true,
+    "fullForecastsComputedInPureEngine": true,
+    "noUiBudgetDivisionOrDiscountGuess": true,
+    "noReservationCountSubstitution": true,
+    "reloadRequiresOriginalFilesAndReviewer": true,
+    "reimportRereviewFullTotalsExact": true,
+    "accountChangeClearsReviewAndHoldsTotals": true,
+    "legacyFlatStateUnchanged": true,
+    "modelAccountDraftOnly": true,
+    "rawQuoteCohortReviewMemoryOnly": true
+  },
+  "limits": [
+    "Allocation is only within the selected exact-type, single original On-Demand source/rate cohort; compatible outside usage could consume benefits. Unallocated commitment is not proven account-wide unused spend.",
+    "Full scenario and base-quote cohort ledger differ under growth; cohort delta is not a full-TCO savings claim.",
+    "Synthetic source/rates/contract releases only; no AWS-authenticated bill, quote, offer, eligibility, license/crypto/authorization or capacity acceptance.",
+    "No actual Savings Plan purchase, modification, renewal, deployment or AWS calls.",
+    "Other Savings Plans, payment options, RI interaction/account-pool allocation, OS/type/region variants and Spot remain explicit separate work."
+  ],
+  "verification": {
+    "controlsTests": 4,
+    "scopedProductionTypecheck": ".work/tmp/sp-ui-final-scoped-production-typecheck.log",
+    "typecheckScope": "No diagnostics in finalUI/context production paths; not globalclean",
+    "independentMathReview": "docs/aws-sp-independent-arithmetic-review-dec16.json",
+    "actualExportReview": "Disposition owns completed actual JSON/CSV numerical/evidence receipt; add path when sent.",
+    "riSerializerReuse": ".work/tmp/sp-ri-export-source-reuse.json",
+    "riReuseScope": "Current pure RI serializers replay accepted actual result/evidence JSON and CSV byteexact; no RIUI or recalculation rerun.",
+    "sourceSha256": {
+      "src/ui/estate-ri-compute-controls.ts": "8e4e8cf93000e15aebcee1b69adfd99c454cd20af46397b15d5820ab8e9e21fe",
+      "src/ui/estate-phased-tco-panel.ts": "0878d5ac2aa4ebf68a18419034415b360581d2cdb92b2512e24c93a9533f2060",
+      "tools/check-ri-phased-tco-browser.mjs": "e7dfaaa8c1e0f442ce2575ad90302e782ac230c34d89b4f2a223d47922d9a77c"
+    }
+  },
+  "runs": {
+    "rateFetches": 0,
+    "awsCalls": 0,
+    "purchases": 0,
+    "internalStateWrites": 0
+  }
+}

@@ -1,7 +1,9 @@
+import{cognitoRawSettings,cognitoDetailsVariable}from'../cloud/aws-cognito-raw-expert.js';
 import{eventbridgeConnectionSettings,eventbridgeApiDestinationSettings}from'../cloud/aws-eventbridge-expert.js';
 import{codeStarHostSettings}from'../cloud/aws-codestar-expert.js';
 import{auroraSnapshotSettings}from'./aws-aurora-expert-contracts.js';
 import{acmPrivateKeySettings}from'./aws-acm-expert-contracts.js';
+import{PRIVATECA_RAW_TYPES,privateCaRawSettings}from'../cloud/aws-privateca-raw-expert.js';
 /**
  * One blueprint per resource, for every resource in the six VMware providers
  * and in the providers the Linux and Windows platforms build with (Active
@@ -39,6 +41,7 @@ import { OS_SCHEMA_DATA } from './os-schema-data.js';
 import { CLOUD_SCHEMA_INDEX } from './cloud-schema-index.js';
 import { DISCOVERED_RULES } from './resource-rules-data.js';
 import { rawAwsInputs, rawAwsFindings, rawAwsProcedure } from './aws-raw-contracts.js';
+import { awsJsonLiteralFindings } from './aws-json-literals.js';
 import{ebsImportSettings}from'./aws-ebs-expert-contracts.js';
 
 // ------------------------------------------------------------------ data ---
@@ -633,6 +636,14 @@ const AWS_API_SCHEDULE_LITERALS                                                 
   aws_dlm_lifecycle_policy:{'policy_details.schedule.create_rule.cron_expression':/^cron\([^\r\n]*\)$/},
   aws_scheduler_schedule:{schedule_expression:/^(?:cron|rate|at)\([^\r\n]*\)$/},
   aws_cloudwatch_event_rule:{schedule_expression:/^(?:cron|rate)\([^\r\n]*\)$/},
+  aws_secretsmanager_secret_rotation:{'rotation_rules.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
+  aws_datasync_task:{'schedule.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
+  aws_ssm_association:{schedule_expression:/^(?:cron|rate)\([^\r\n]*\)$/},
+  aws_imagebuilder_image_pipeline:{'schedule.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
+  aws_sagemaker_monitoring_schedule:{'monitoring_schedule_config.schedule_config.schedule_expression':/^cron\([^\r\n]*\)$/},
+  aws_timestreamquery_scheduled_query:{'schedule_configuration.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
+  aws_appintegrations_data_integration:{'schedule_config.schedule_expression':/^rate\([^\r\n]*\)$/},
+  aws_appflow_flow:{'trigger_config.trigger_properties.scheduled.schedule_expression':/^rate\([^\r\n]*\)$/},
 };
 
 function renderAttr(row         , raw         , path                   , indent        , out         )                {
@@ -1010,6 +1021,12 @@ function materialize(type        , schema                )               {
   const blocks = (schema.b ?? []).length;
   const { source, version } = info(provider);
   const resourceInputs=rawAwsInputs(type,inputs);
+  const jsonStringPaths = new Set        ();
+  const collectStringPaths = (block             , path                    = [])       => {
+    for (const row of block.a) if (row[1] === 's') jsonStringPaths.add(`r.${[...path, row[0]].join('.')}`);
+    for (const child of block.b ?? []) collectStringPaths(child[4], [...path, child[0]]);
+  };
+  if (type.startsWith('aws_')) collectStringPaths(schema);
   return {
     inputs: resourceInputs,
     description:
@@ -1017,7 +1034,7 @@ function materialize(type        , schema                )               {
       `${required} required up top, ${optional} optional${blocks > 0 ? `, and ${blocks} nested block${blocks === 1 ? '' : 's'}` : ''} in the sections below. ` +
       'Any field takes a reference — data.x.y.id, var.x — as well as a value.',
     build: (values                 , name        ) => {
-      const contractFindings = rawAwsFindings(type, values, resourceInputs);
+      const contractFindings = [...awsJsonLiteralFindings(type, values, jsonStringPaths), ...rawAwsFindings(type, values, resourceInputs)];
       if (contractFindings.length) return { files: {}, findings: contractFindings };
       const out          = { variables: new Map(), findings: [],resourceType:type };
       const filled                                          = { ...values };
@@ -1046,6 +1063,10 @@ function materialize(type        , schema                )               {
         }
       }
       const body = renderBlockBody(schema, filled, [], '  ', out, rules);
+      if(type==='aws_cognito_identity_provider'){
+        const token=cognitoDetailsVariable(filled['r.provider_details']);
+        if(token&&out.variables.has(token))out.variables.set(token,{...out.variables.get(token) ,sensitive:true});
+      }
       if(type.startsWith('aws_'))for(const input of resourceInputs){
         if(!input.id.startsWith('r.')||!/sensitive:/.test(input.hint??''))continue;
         const raw=String(filled[input.id]??'').trim(),reference=/^var\.([A-Za-z_][\w-]*)$/.exec(raw);
@@ -1098,12 +1119,14 @@ export function resourceBlueprint(type        , prefix = 'vmw')            {
     label: `${human} (${type})`,
     group: sectionOf(provider, type),
     emits: [type],
+    ...(type==='aws_cognito_identity_provider'?{sanitizeSettings:cognitoRawSettings}:{}),
     ...(type==='aws_ebs_snapshot_import'?{sanitizeSettings:ebsImportSettings}:{}),
     ...(type==='aws_cloudwatch_event_api_destination'?{sanitizeSettings:eventbridgeApiDestinationSettings}:{}),
     ...(type==='aws_cloudwatch_event_connection'?{sanitizeSettings:eventbridgeConnectionSettings}:{}),
     ...(['aws_codestarconnections_host','aws_codeconnections_host'].includes(type)?{sanitizeSettings:codeStarHostSettings}:{}),
     ...(type==='aws_rds_cluster_snapshot_copy'?{sanitizeSettings:auroraSnapshotSettings}:{}),
     ...(type==='aws_acm_certificate'?{sanitizeSettings:acmPrivateKeySettings}:{}),
+    ...(PRIVATECA_RAW_TYPES.includes(type)?{sanitizeSettings:(values                )=>privateCaRawSettings(type,values)}:{}),
     get inputs()                            {
       return ready()?.inputs ?? [];
     },

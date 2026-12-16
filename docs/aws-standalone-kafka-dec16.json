@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_FINITE_STANDALONE_KAFKA",
+  "compiledBuild": "1245modules/16assets (final corrections)",
+  "scope": "Existing normal Messaging tier managed-kafka, new source-free commercial standalone app, selected dev/prod. No new catalog/runtime selector; ordinary Kafka and MQ/EKS/Event paths preserved.",
+  "actual": {
+    "initialHomepage": ".work/tmp/aws-new-kafka-ui-WG919F",
+    "publicFoundationRepair": ".work/tmp/aws-kafka-foundation-prefix-7RcyG0/report.json",
+    "finalUi": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/report.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-final-report-ui-pUU1MP\\managed-kafka-project.zip",
+    "sha256": "8c80b9ea6b1339bba509138c1ae76fe19a354102dd5266c1535ed9658494b664",
+    "noWizardReplayed": true,
+    "internalStateWrites": false,
+    "awsCalls": 0,
+    "saveReload": true,
+    "logicalItems": 1,
+    "environmentClusters": 2
+  },
+  "finiteContract": {
+    "privateStandardBrokersPerCluster": 3,
+    "distinctActualAppAzs": 3,
+    "defaultKafkaVersion": "3.9.x",
+    "retainedSupportedExplicitVersion": "3.8.x",
+    "brokerClass": "kafka.m7g.large",
+    "storageGiBDefault": 1000,
+    "storageGiBIntegralRange": [
+      1,
+      16384
+    ],
+    "replicationFactor": 3,
+    "minInSyncReplicas": 2,
+    "authentication": "IAM-only",
+    "scram": false,
+    "publicAccess": false,
+    "requiredNoDefaultOwnerVariable": "kafka_client_ipv4_cidr",
+    "clientIngress": "Private canonical RFC1918 IPv4 only, TLS9098",
+    "coordination": "Dedicated broker security group self ingress/egress; explicit cluster rule dependencies",
+    "subnetIteration": "Canonical Foundation subnet keys mapped to actual IDs, not computed IDs as keys",
+    "usWest1": "Held: finite profile needs3AZ; region requires2forStandard"
+  },
+  "localEvidence": {
+    "current129FilesSourceExact": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/current-source-exact.json",
+    "independentActualArtifact": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/independent-artifact.json",
+    "twoActualAppsAws674": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/provider-validation/report.json",
+    "actualFoundationBackendAws674": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/provider-infrastructure-validation/report.json",
+    "whyNoPriorRootReuse": ".work/tmp/aws-kafka-final-report-ui-pUU1MP/foundation-backend-exact-comparison.json",
+    "fiveFocusedTests": true,
+    "nativeCidr13Cases": ".work/tmp/kafka-cidr-native/report.json",
+    "scopedTypecheck": ".work/tmp/kafka-scoped-typecheck-dec16.log",
+    "wholeDiagnosticDelta": ".work/tmp/aws-kafka-mq-access-typecheck-delta-dec16.json",
+    "retained12ActualCoreCases": ".work/tmp/aws-core-project-integration-gnWedD/report.json",
+    "rootProcedureSyntax": "Ordered guide includes nonexecuted read-only AWS CLI discovery/Java IAM configuration templates; root nativePowerShell AST syntax check"
+  },
+  "correctionsBeforeFinalAcceptance": [
+    "Stable Foundation keys for subnet data for_each",
+    "Actual broker security_groups binds dedicated SG",
+    "CIDR HCL regex escape corrected; actual Terraform HCLparse passed",
+    "Root expanded ordered review/apply/discovery/IAM/client/topic/recovery guide"
+  ],
+  "limits": [
+    "No AWS API/plan/apply, cluster creation, topic creation, MirrorMaker, IAM client authentication, producer/consumer or recovery execution",
+    "No application users/data/payload/sample included",
+    "Region/class offering, quotas and IAM/service-linked-role rights remain owner preflight requirements",
+    "Planning topic declarations do not create topics; no capacity/availability/RPO/RTO/readiness or cost acceptance",
+    "No GovCloud, two-AZ, SCRAM or other broker-class qualification",
+    "Global typecheck retains original77diagnostic groups; no-new delta is not globalpass"
+  ],
+  "registration": "No registry/count/outer gate updates or recorder execution",
+  "currentReportOnlyDelta": {
+    "report": ".work/tmp/aws-kafka-final-report-ui-2sCMRl/report.json",
+    "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-kafka-final-report-ui-2sCMRl\\managed-kafka-project.zip",
+    "sha256": "434f46f54fc7d77d854fbb6775c17c4dfb8f10a25ded6bd1e5f7550218e774b1",
+    "terraformReuse": ".work/tmp/aws-kafka-final-report-ui-2sCMRl/report-only-tf-reuse.json",
+    "allTerraformPathsAndBytesExactPrior": true,
+    "currentSourceAllFiles": ".work/tmp/aws-kafka-final-report-ui-2sCMRl/current-source-exact.json",
+    "change": "Only stale GovCloud AMI Packer-suppression finding copy corrected for commercial new service; other serialized report metadata as recorded.",
+    "wizardOrFieldsReplayed": false,
+    "providerRepeated": false,
+    "initialLineageRetained": true,
+    "priorActualFourRootProofsRetained": true
+  }
+}

@@ -1,7 +1,7 @@
 import {parseUniqueJson} from '../core/strict-json.js';
                                                         
 
-                                                                                                        
+                                                                                                                                                                         
                                            
 const object = (value         )                       => value !== null && typeof value === 'object' && !Array.isArray(value);
 const exact = (value         , keys                   )                       => object(value) && Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value,key));

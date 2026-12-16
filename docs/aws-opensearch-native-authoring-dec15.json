@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-16",
+  "status": "NINE_NATIVE_AUTHORING_BASELINES_LOCALLY_VERIFIED_OPERATIONS_OPEN",
+  "alias": "opensearch-service-serverless",
+  "canonical": "taxonomy:opensearchserverless",
+  "forms": [
+    "AWS::OpenSearchServerless::AccessPolicy",
+    "AWS::OpenSearchServerless::Collection",
+    "AWS::OpenSearchServerless::CollectionGroup",
+    "AWS::OpenSearchServerless::CollectionIndex",
+    "AWS::OpenSearchServerless::Index",
+    "AWS::OpenSearchServerless::LifecyclePolicy",
+    "AWS::OpenSearchServerless::SecurityConfig",
+    "AWS::OpenSearchServerless::SecurityPolicy",
+    "AWS::OpenSearchServerless::VpcEndpoint"
+  ],
+  "sourceBaseline": ".work/tmp/opensearch-native-source-DONRh7/report.json",
+  "beforeReproducer": ".work/tmp/opensearch-native-audit-cjqUDd/invalid-policy-repro.json",
+  "source": {
+    "src/cloud/aws-opensearch-native-expert.ts": "e7c6286624d0e11b2132467a1e3e552e9966b862da880255476004b5a3634c8b",
+    "src/cloud/aws-opensearch-native-expert.test.ts": "77e09a32a6af3917a98438f8746c28ed2e49706e3de1f3bea847a5eb2ce1ebba",
+    "src/cloud/aws-cloudformation-builds.ts": "e79176626aed63d81e4ef1be0d2718a844d14ee1b991ef4313b5671d847a4403"
+  },
+  "tests": 3,
+  "evidence": {
+    "requirements": "Exact additional nine native types are distinct from shared canonical guided1/raw7. Current primary CloudFormation references and cached schemas retain all current properties/enums; Collection supports direct encryption or existing matching policy, not an invented mandatory new policy.",
+    "implementation": "Isolated native wrapper adds duplicate-aware bounded JSON checks, JSON-string normalization and supported whole-policy intrinsic preservation, unchanged Retain policies, existing choices and no added encryption resources. Nine resource-specific guides distinguish prerequisites, index variants and effects.",
+    "input-validation": "Three focused tests cover malformed/duplicate/primitive policies with no payload echo, literal string preservation, Ref/Sub intrinsic preservation, no fabricated missing-encryption blocker, public SAML metadata and nested duplicate JSON; resource-effects intent is not authorization.",
+    "code-export": "Nine actual selector ZIPs match all current builder file sets/bytes. RESOURCE-REVIEW guide links, selected us-east-1 manifest and Retain policies verified; no Terraform/code client invented.",
+    "provider-validation": "Nine exact downloaded templates pass cached cfn-lint1.61 with zero findings and network/DNS sockets blocked. No Terraform/provider init, CloudFormation execution or API calls.",
+    "browser-flow": "Actual existing alias Service/Build with/Service resource flow covers all nine forms, three malformed/duplicate/primitive policy negative groups, intent holds and retained generation/federation choices, with no page errors or external requests. Intrinsic preservation is covered by focused unit tests, not a live CloudFormation evaluation.",
+    "procedures": "Nine guides cover policy access/privacy, collection encryption prerequisites/precedence, OCU groups, distinct index interfaces, automatic retention loss, SAML/IdentityCenter/IAM federation and managed VPC endpoints. No dataplane client or implicit trust/resource ownership is supplied.",
+    "cost-inputs": "Owner current collection OCU/standby/storage/index, endpoints/network, KMS, transfer, logs and operations terms required; no fabricated quote, capacity acceptance or savings.",
+    "data-boundary": "Synthetic names/ARNs/invalid example endpoints only; no AWS, documents, real identities or secrets. No FIPS/APL/ATO/crypto/classification or effective isolation claim. Existing-state ownership/deletion/backup decisions remain explicit owner review."
+  },
+  "remainingWork": [
+    "Canonical shared guided1/raw7 current offered workflow has no completed services/serviceProgress review in the current registry; native9 evidence cannot close that separate surface.",
+    "CollectionIndex current primary documentation lacks property semantics; generated cached-schema authoring baseline does not establish API equivalence, supported IndexSchema semantics, generation/region compatibility or live operations.",
+    "Actual resolved policy semantics/effective permissions, encryption and dependency ownership, identity federation/network access, index behavior/data retention/recovery and live CloudFormation acceptance remain unverified; no dataset migration or data-plane API is implemented by this resource-only package."
+  ],
+  "awsCalls": 0,
+  "sharedReviewWrites": true,
+  "actualProof": ".work/tmp/opensearch-native-browser-PgBJVc/report.json",
+  "rootRecordExecuted": true
+}

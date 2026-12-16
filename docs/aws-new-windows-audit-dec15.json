@@ -1,0 +1,21 @@
+{
+  "status": "READ_ONLY_AUDIT_NOT_QUALIFIED",
+  "actualNormalUi": ".work/tmp/aws-new-windows-audit-o2REKs/report.json",
+  "actualProjectSha256": "5eead2500ee6108b0c575e9cd153ce608a6b0d2af88ca8973a2adba9a6d56777",
+  "entry": "Homepage → Application Migration → Add a service → AWS → new file-share pattern → explicitly select VM → default dev/prod → Foundation → save → supported Servers bulk OS dropdown Windows Server 2022 → Reports. No initial Plan/inventory import or state injection.",
+  "findings": [
+    "Persisted two planned Windows Server 2022 rows (dev/prod) with automatic license-included selection, but only a production application root is generated.",
+    "Execution-kit generation fails because deploy targets have no canonical mapping. Generated guest source inventory nevertheless invents source hosts.",
+    "Generated Terraform WinRM user_data creates a self-signed listener; guest bootstrap group disables certificate validation. These are existing unqualified commercial behaviors, not inherited proof from GovCloud certificate authentication.",
+    "Explicit cloud-IAM-only application choice still emits a Windows AD join through inherited global defaults.",
+    "No EC2 key pair is configured, so an initial Administrator password retrieval path cannot be claimed. AWS GetPasswordData encrypts using the key pair supplied at launch."
+  ],
+  "proposal": "Smallest bounded safe Windows Server 2022 bare-VM infrastructure creation: reuse planned-environment projection, exact current target/root mapping and truthful source-free deployment evidence. Keep normal Terraform/CI/Foundation, but omit unverified WinRM user_data, automatic guest Ansible and image/Packer guest bootstrap for this profile. Describe owner-approved Systems Manager access/readiness or independently prepared trusted guest transport as prerequisites; no new PKI, automatic password retrieval, AD join or configured SMB/file-share claim. Preserve existing GovCloud certificate guards and all qualified Linux/RDS behavior. Any internal Terraform scope marker must survive settings reopen and reject incompatible rows, rather than reuse a Gov-only flag.",
+  "sources": [
+    "https://docs.aws.amazon.com/systems-manager/latest/userguide/manually-install-ssm-agent-windows.html",
+    "https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_GetPasswordData.html"
+  ],
+  "boundaries": "No product changes, provider validation, WinRM/SSM/SSH calls, password retrieval, AWS resources or live deployment. Audit driver and this dedicated evidence document only.",
+  "liveAwsCalls": 0,
+  "sharedReviewsWritten": false
+}

@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_CONFIRMED_MANAGED_ONLY_VM_MONITORING_TEMPLATES",
+  "cases": [
+    {
+      "report": ".work/tmp/aws-new-mariadb-ui-c8TvCM/report.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mariadb-ui-c8TvCM\\mariadb-project.zip",
+      "projectSha256": "b7a74427e20af0831669faaedeb3626f7bb57b2e1c757393497eb0ffe6279e51",
+      "affectedFiles": [
+        {
+          "file": "migration-plan/apps/aws/dev/03-synthetic-new-mariadb-service-monitoring.tf",
+          "sha256": "abbf7639436428b676c5338770174717aa360af431aa32a8dfa42fb9c3869483",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        },
+        {
+          "file": "migration-plan/apps/aws/prod/03-synthetic-new-mariadb-service-monitoring.tf",
+          "sha256": "abbf7639436428b676c5338770174717aa360af431aa32a8dfa42fb9c3869483",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        }
+      ]
+    },
+    {
+      "report": ".work/tmp/aws-efs-backup-isolation-ui-H0CQF8/report.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-efs-backup-isolation-ui-H0CQF8\\efs-project.zip",
+      "projectSha256": "dca2096c33580d1fabe058c9475dc8ac4f703259cd0cc597dc552343c975a61c",
+      "affectedFiles": [
+        {
+          "file": "migration-plan/apps/aws/dev/03-synthetic-default-file-share-service-monitoring.tf",
+          "sha256": "bf13d5058e803ae5d0fb34d65ded6d019ece84115a1892423c711284801a08aa",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        },
+        {
+          "file": "migration-plan/apps/aws/prod/03-synthetic-default-file-share-service-monitoring.tf",
+          "sha256": "bf13d5058e803ae5d0fb34d65ded6d019ece84115a1892423c711284801a08aa",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        }
+      ]
+    },
+    {
+      "report": ".work/tmp/aws-default-api-working-report-83ELXA/report.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-api-working-report-83ELXA\\default-api-project.zip",
+      "projectSha256": "ef3d4608d059187e50b0da39adf358172ab009f0a75c3631f737ec4d578899d7",
+      "affectedFiles": [
+        {
+          "file": "migration-plan/apps/aws/dev/04-synthetic-default-api-service-monitoring.tf",
+          "sha256": "54c45e7d127714235109d88cab0c80921c9d29f880dcfcbfbae83dc82afbc12d",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        },
+        {
+          "file": "migration-plan/apps/aws/prod/04-synthetic-default-api-service-monitoring.tf",
+          "sha256": "54c45e7d127714235109d88cab0c80921c9d29f880dcfcbfbae83dc82afbc12d",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        }
+      ]
+    },
+    {
+      "report": ".work/tmp/aws-default-webapp-working-report-oJSFPA/report.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-webapp-working-report-oJSFPA\\default-webapp-project.zip",
+      "projectSha256": "bb77942779ad4c24fb19e79e3a4f711e832708cfabac5f7b4099c91c4be1a4d9",
+      "affectedFiles": [
+        {
+          "file": "migration-plan/apps/aws/dev/05-synthetic-default-web-application-monitoring.tf",
+          "sha256": "85eb110f2c2c956c0f898c223957751d5352c1b6844d23597b14063a395601df",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        },
+        {
+          "file": "migration-plan/apps/aws/prod/05-synthetic-default-web-application-monitoring.tf",
+          "sha256": "85eb110f2c2c956c0f898c223957751d5352c1b6844d23597b14063a395601df",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        }
+      ]
+    },
+    {
+      "report": ".work/tmp/aws-new-postgres-canonical-report-EUoTvV/report.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-postgres-canonical-report-EUoTvV\\new-postgres-project.zip",
+      "projectSha256": "00d6b88f7657cfe9198f6f9caad071cfee09927264470104bb58cae0b7f028b8",
+      "affectedFiles": [
+        {
+          "file": "migration-plan/apps/aws/dev/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        },
+        {
+          "file": "migration-plan/apps/aws/prod/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        }
+      ]
+    },
+    {
+      "report": ".work/tmp/aws-new-mysql-final-report-4XRKnK/report.json",
+      "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-new-mysql-final-report-4XRKnK\\new-mysql-project.zip",
+      "projectSha256": "7839936e8250c856737280597a527fc383063976077f77ca19c97f433722684a",
+      "affectedFiles": [
+        {
+          "file": "migration-plan/apps/aws/dev/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        },
+        {
+          "file": "migration-plan/apps/aws/prod/03-synthetic-new-postgresql-service-monitoring.tf",
+          "sha256": "c3c3ea638d899ff41e063a2e4f07444f494a28151bd4707911aa33beded573bc",
+          "vmAlarmForEach": [
+            "{}",
+            "{}",
+            "{}"
+          ],
+          "ec2MetricTemplates": 3,
+          "cwAgentMetricTemplates": 2,
+          "emptyDashboardMetrics": true,
+          "snsTopicPresent": true,
+          "dashboardPresent": true
+        }
+      ]
+    }
+  ],
+  "interpretation": "All examined VM alarm for_each maps are empty: no claim that bogus EC2 alarms were instantiated. However unbound EC2/CWAgent templates, empty metric dashboards and unused notification topics remain; actual managed-service monitoring is not supplied.",
+  "sourceCause": "src/multicloud/plan/generate/terraform.ts appItems creates aws_app_monitoring unconditionally even when hasVms=false (vms_from:none).",
+  "smallestScopedFix": "After recognized source-free managed-only profile environment projection, omit only aws_app_monitoring items for applications with no actual generated EC2 targets; add an explicit actual-service monitoring unresolved note. Preserve ordinary migration and real Linux/Windows VM app monitoring, including mixed Linux+RDS. Do not change the raw monitoring Blueprint or invent RDS/EFS/Lambda alarms.",
+  "productionEdits": false,
+  "awsOperations": false
+}

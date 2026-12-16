@@ -1,0 +1,5 @@
+/** Shared EFS resource IR only: callers own qualification, network/IAM policy and exact identity decisions. */
+                                               import{blk,res,        }from'../terraform/blueprints/migration/common.js';
+export function efsFileSystemResource(name       ,attributes                                                         ,blocks                    )         {return res('aws_efs_file_system',name,attributes,blocks);}
+export function efsMountTargetResource(name       ,attributes                                                                                                        )         {return res('aws_efs_mount_target',name,attributes);}
+export function efsAccessPointResource(name       ,filesystem    ,root                                                                               ,enforce        ,tags     )         {return res('aws_efs_access_point',name,{file_system_id:filesystem,tags},[...(enforce?[blk('posix_user',{uid:root.uid,gid:root.gid})]:[]),blk('root_directory',{path:root.path},[blk('creation_info',{owner_uid:root.uid,owner_gid:root.gid,permissions:root.permissions})]),blk('lifecycle',{prevent_destroy:true})]);}

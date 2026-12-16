@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-15",
+  "build": "1166/16",
+  "status": "EXPLICIT_GOV_BOUNDARY_SAVE_REVIEW_DURABILITY_LOCALLY_QUALIFIED",
+  "changedProductionFile": "src/ui/multicloud/aws-migration-boundary.ts",
+  "behavior": [
+    "Explicit Save declaration and Review current scope await the existing session.save completion",
+    "Local Saving status stays visible and both actions remain disabled while committing",
+    "Saved-scope success is suppressed while saving or other plan changes remain unsaved",
+    "Persistence failure/conflict is stated accurately; failed saves never display saved-scope success",
+    "Draft edits still invalidate review immediately; portable imports still require a current review",
+    "No global autosave rewrite, navigation interception or automatic authority acceptance"
+  ],
+  "proof": ".work/tmp/owner-gov-quote-browser-E364zY/boundary-durability-report.json",
+  "normalUiScope": "Supported existing Gov Plan-file import; actual explicit Save/Review clicks with synchronous DOM observation of pending state, visible commit completion followed immediately by full TCO module navigation, return and reload. Persisted review remains exact.",
+  "componentFaultScope": "Separately labeled isolated transaction-abort injection on plan/current put; actual Save action shows failure, re-enables actions, withholds saved-scope success and retains prior persisted declaration/review. This is not represented as a normal user journey.",
+  "pageErrors": 0,
+  "externalRequests": 0,
+  "liveAwsCalls": 0,
+  "broaderGateClosed": false,
+  "sourceEvidence": ".work/tmp/gov-boundary-save-source-reuse-q87ro4/report.json"
+}

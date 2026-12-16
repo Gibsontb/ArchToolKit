@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-16",
+  "status": "ISOLATED_SOURCE_READY_PENDING_BATCH_CAPTURE",
+  "actualDefaultAudit": ".work/tmp/aws-default-messaging-audit-aVkymy/report.json",
+  "source": [
+    "src/multicloud/plan/aws-default-messaging.ts",
+    "src/cloud/aws-new-messaging-profile.ts",
+    "src/multicloud/plan/aws-default-messaging-procedure.ts",
+    "src/multicloud/plan/new-default-template-policy.ts"
+  ],
+  "tests": {
+    "focused": 5,
+    "command": "node --test src/multicloud/plan/aws-default-messaging.test.ts src/multicloud/plan/new-default-template-policy.test.ts",
+    "scopedTypecheck": ".work/tmp/messaging-isolated-typecheck-dec16.log",
+    "commonManagedMqHclExact": true
+  },
+  "contract": {
+    "brokerPerSelectedEnvironment": 1,
+    "initialDefaultEngine": "RabbitMQ",
+    "initialDefaultVersion": "3.13",
+    "initialDefaultClass": "mq.m7g.large",
+    "initialTier2Mode": "SINGLE_INSTANCE",
+    "actualTargetMetadata": true,
+    "proportionalVmCapacityInference": false,
+    "queueUserSecretConfigurationCreated": false,
+    "protectedAdministratorVariableNoDefault": true,
+    "sourceMigration": false,
+    "guestAutomation": false,
+    "readinessVerified": false
+  },
+  "denyPolicy": {
+    "state": "Prepared but NOT wired",
+    "scope": "Only actual owned source-free new default file-service/VDI/managed-messaging/static-site template intent; manual/synthetic/new workload and bound new app-plan facts. Denies output, never grants a profile. Existing source/migration/raw authoring/blank and known other templates preserved.",
+    "releaseMessagingOnlyAfter": "Dedicated profile whole-project integration/actual targets and protected context guards work; other proven defaults stay held pending own implementation."
+  },
+  "next": "Batch owner/root first capture/freeze, then coordinated common hooks/full project tests and one supported genuine aVkymy Plan→normal Reports+portable+new actual root validation. No repeated homepage audit, oldSDK/provider matrices or cloud operations.",
+  "limits": [
+    "Finite broker infrastructure and explicit owner queue/vhost/user/secret/TLS/delivery/recovery setup prerequisites; not a working application messaging-flow claim.",
+    "Actual version/region/class availability, credentials/IAM/KMS/network reachability, paid capacity and live acceptance unverified.",
+    "ActiveMQ/Kafka/GovCloud/DR variants remain distinct unqualified choices."
+  ],
+  "primary": [
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-management.html",
+    "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-broker-architecture.html"
+  ]
+}

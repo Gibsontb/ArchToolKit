@@ -21,6 +21,7 @@
 import { info, warning, type Finding } from '../core/findings.ts';
 import { renderFile, str, bool, raw, type HclBlock, type HclAttribute } from './hcl.ts';
 import { PROVIDERS, providerFor, type CloudTarget, type ProviderInfo } from './providers.ts';
+import { backendVersionConstraint } from './backend-version.ts';
 
 export type BackendKind = 'local' | 's3' | 'azurerm' | 'gcs' | 'oci' | 'none';
 
@@ -168,7 +169,7 @@ export function scaffold(options: ScaffoldOptions): ScaffoldOutput {
       {
         type: 'terraform',
         attributes: [
-          { name: 'required_version', value: str(options.requiredVersion ?? DEFAULT_REQUIRED_VERSION) },
+          { name: 'required_version', value: str(backendVersionConstraint(options.requiredVersion ?? DEFAULT_REQUIRED_VERSION,backend)) },
         ],
         blocks: terraformBlocks,
       },

@@ -1,3 +1,4 @@
+import{parseUniqueJson}from'../core/strict-json.js';
 /**
  * One blueprint per Ansible module, for every module in the Ansible package
  * (~90 collections) and oracle.oci — ~10,000 modules.
@@ -28,11 +29,13 @@
 
                                                                                                                     
 import{withAccessAnalyzerPolicy}from'../cloud/aws-access-analyzer-expert.js';
+import{withKinesisExpert}from'../cloud/aws-kinesis-expert.js';
 import{withSqsAnsible}from'../cloud/aws-sqs-expert.js';
 import { error, info,              } from '../core/findings.js';
 import { renderYaml,                } from './yaml.js';
 import { ANSIBLE_SCHEMA_INDEX } from './module-schema-index.js';
 import { DISCOVERED_MODULE_RULES } from './module-rules-data.js';
+import{isAwsModuleCredential,analyzeAwsModuleCredentials,withAwsModuleCredentialSettings,AWS_MODULE_CREDENTIAL_GUIDE}from'./aws-module-credentials.js';
 
 // ------------------------------------------------------------------ data ---
 
@@ -637,16 +640,19 @@ function groupInputs(schema              , path                   , section     
 const JINJA = /^\s*\{\{.*\}\}\s*$/s;
 
                      
+                                  
                                                                        
                                
  
 
-function parseFlow(text        )            {
-  try {
-    return JSON.parse(text)             ;
-  } catch {
-    return text;
-  }
+function parseFlow(text        ,out          ,path                  )                      {
+  if(!out.awsStructured){try{return JSON.parse(text)             ;}catch{return text;}}
+  // JSON-shaped quoted-key/quoted-value flow is explicit JSON, not a fallback YAML string.
+  // Plain/single-quoted YAML flow (including mixed numeric/plain arrays) retains its old contract.
+  const jsonPrefix=/^\{\s*(?:"|})/.test(text)||/^\[\s*(?:\[\s*)*(?:"|\{\s*"|])/.test(text)||(/^\[/.test(text)&&/^[\[\]\s,0-9.eE+\-]+$/.test(text));
+  let validJson=false;if(!jsonPrefix)try{JSON.parse(text);validJson=true;}catch{/* Preserve genuine YAML flow rather than relabeling it JSON. */}
+  if(!jsonPrefix&&!validJson)return text;
+  try{return parseUniqueJson(text)             ;}catch{out.findings.push(error('ansible.aws.structured-json','Supply bounded valid JSON with unique object keys, or the supported plain/single-quoted YAML flow or Jinja reference. Invalid JSON is not converted to an unvalidated string.',{path:'r.'+path.join('.')}));return undefined;}
 }
 
 function optionValue(row           , raw         , path                   , out           )                        {
@@ -672,22 +678,22 @@ function optionValue(row           , raw         , path                   , out 
     case 'ls':
     case 'ln': {
       if (JINJA.test(value)) return value;
-      if (value.startsWith('[')) return parseFlow(value);
+      if (value.startsWith('[')) return parseFlow(value,out,[...path,name]);
       const items = value.split(/[,\n]/).map((s) => s.trim()).filter(Boolean);
       return type === 'ln' ? items.map((s) => (Number.isFinite(Number(s)) ? Number(s) : s)) : items;
     }
     case 'm': {
-      if (value.startsWith('{')) return parseFlow(value);
+      if (value.startsWith('{')) return parseFlow(value,out,[...path,name]);
       const dict                            = {};
       for (const line of value.split('\n')) {
         const m = /^\s*([^=:]+?)\s*[=:]\s*(.*?)\s*$/.exec(line);
-        if (m) dict[m[1]          ] = m[2]          ;
+        if(m){const key=m[1]          ;if(out.awsStructured&&Object.prototype.hasOwnProperty.call(dict,key)){out.findings.push(error('ansible.aws.structured-json','Use unique map keys; repeated line-map keys are not overwritten.',{path:'r.'+[...path,name].join('.')}));return undefined;}dict[key]=m[2]          ;}
       }
       return dict;
     }
     case 'x':
     case 'h':
-      return parseFlow(value);
+      return parseFlow(value,out,[...path,name]);
     default:
       return value;
   }
@@ -871,6 +877,7 @@ const HOSTS_ID = 'hosts';
 
 function materialize(fqcn        , schema              )               {
   const collection = collectionOf(fqcn);
+  schema={...schema,a:schema.a.map((row)          =>isAwsModuleCredential(fqcn,row[0])?[row[0],row[1],row[2].includes('s')?row[2]:row[2]+'s',row[3],row[4],row[5]]:row)};
   const shape = playShape(collection);
   const rules = rulesOf(fqcn);
   if (rules.omit) {
@@ -913,13 +920,17 @@ function materialize(fqcn        , schema              )               {
       `${required} required up top, ${schema.a.length - required} optional${groups > 0 ? `, and ${groups} group${groups === 1 ? '' : 's'} of suboptions` : ''} below. ` +
       'Any field takes a Jinja expression — {{ var }} — as well as a value.',
     build: (values                 , name        ) => {
+      const effective=applyRules(schema,rules,values),auth=analyzeAwsModuleCredentials(fqcn,effective,new Set(schema.a.map(row=>row[0])));
+      if(auth.findings.length)return{files:{},findings:auth.findings};
       if (collection === 'amazon.aws' || collection === 'community.aws') {
-        const secretInputs = inputs.filter(input => /secret:/.test(input.hint ?? '') || (fqcn === 'amazon.aws.rds_instance' && input.id === 'r.master_user_password'));
+        const secretInputs = inputs.filter(input => !isAwsModuleCredential(fqcn,input.id.slice(2))&&(/secret:/.test(input.hint ?? '') || (fqcn === 'amazon.aws.rds_instance' && input.id === 'r.master_user_password')));
         const invalid = secretInputs.filter(input => { const raw = String(values[input.id] ?? '').trim(); return raw && !/^\{\{\s*[A-Za-z_][A-Za-z0-9_]*\s*\}\}$/.test(raw); });
         if (invalid.length) return { files: {}, findings: invalid.map(input => error('ansible.aws.secret', 'Secret fields require a simple Jinja variable reference, supplied through an encrypted vault. Literal secrets are not exported.', { path: input.id })) };
       }
-      const out            = { vars: new Map(), findings: [] };
-      const args = groupValue(schema, applyRules(schema, rules, values), [], out);
+      const out            = { vars: new Map(), findings: [],awsStructured:collection==='amazon.aws'||collection==='community.aws' };
+      const args = groupValue(schema, effective, [], out);
+      if(out.findings.some(f=>f.severity==='error'))return{files:{},findings:out.findings};
+      for(const ref of auth.refs)out.vars.set(ref.variable,{description:'AWS authentication variable; supply through approved encrypted vault/provider handling.',secret:true});
       if (fqcn === 'amazon.aws.rds_instance') {
         const ref = /^\{\{\s*([A-Za-z_][A-Za-z0-9_]*)\s*\}\}$/.exec(String(values['r.master_user_password'] ?? '').trim());
         if (ref) out.vars.set(ref[1] , { description: 'RDS master password; supply in an encrypted vault.', secret: true });
@@ -935,6 +946,7 @@ function materialize(fqcn        , schema              )               {
           {
             name: schema.d || fqcn,
             [fqcn]: Object.keys(args).length > 0 ? args : null,
+            ...(auth.refs.length?{no_log:true}:{}),
             ...(values.check_mode === true || values.check_mode === 'true' ? { check_mode: true } : {}),
           },
         ],
@@ -950,6 +962,7 @@ function materialize(fqcn        , schema              )               {
         'this playbook. Nothing here writes one.',
       ].join('\n');
       const files                         = { [playbook]: renderYaml([play]             , { header }) };
+      if(auth.refs.length)files['AWS-CREDENTIALS.md']=AWS_MODULE_CREDENTIAL_GUIDE;
       for (const [path, text] of Object.entries(rules.files ?? {})) files[path] = text;
       const requirements = requirementsYml(collection);
       if (requirements) files['requirements.yml'] = requirements;
@@ -995,7 +1008,8 @@ export function moduleBlueprint(fqcn        )            {
   };
   // Added, not spread in: a spread would read the getters once, while empty.
   Object.defineProperty(blueprint, 'load', { enumerable: true, value: () => loadModule(fqcn) });
-  return fqcn==='community.aws.accessanalyzer_validate_policy_info'?withAccessAnalyzerPolicy(blueprint             ):fqcn==='community.aws.sqs_queue'?withSqsAnsible(blueprint             ):blueprint             ;
+  const qualified=fqcn==='community.aws.accessanalyzer_validate_policy_info'?withAccessAnalyzerPolicy(blueprint             ):fqcn==='community.aws.sqs_queue'?withSqsAnsible(blueprint             ):blueprint             ;
+  return withAwsModuleCredentialSettings(fqcn==='community.aws.kinesis_stream'?withKinesisExpert(qualified,fqcn):qualified,fqcn);
 }
 
 /** Every module of every collection, grouped into the platforms they belong to. */

@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-16",
+  "status": "READ_ONLY_BOUNDED_CORE_EVIDENCE_RECONCILIATION_NO_NEW_DEFAULT_FLOW_DEFECT_REPRODUCED",
+  "method": "Existing source and Dec15/16 receipts only; no browser/provider/cloud replay and no review/counter writes.",
+  "reportingSeam": {
+    "source": "tools/platform-delivery.mjs",
+    "acceptedGateEvidence": "reviews.integrations[id] only; explicit remainingWork still blocks.",
+    "partialRecords": "reviews.integrationProgress[id] contains accepted finite component/journey evidence but cannot automatically qualify the whole gate.",
+    "correction": "Separate partialProgress now exposes those records without changing state, accepted evidence, requirements or counts.",
+    "proof": ".work/tmp/integration-progress-reporting/report.json"
+  },
+  "gates": [
+    {
+      "id": "region-and-platform-routing",
+      "currentState": "partial-open",
+      "verifiedSoftwareContract": [
+        "Actual wizard target/offering/region survives explicit reviewed handoff, save/reload and Reports.",
+        "Current explicit commercial region/network edits route manifest/Terraform/operations to the current region, not historical receipt or page seed.",
+        "Blank, unknown, unsupported or contradictory current regions/designs withhold executable output while preserving reviewable intent.",
+        "Finite Gov Linux and certificate-based Windows2022 profiles use explicit account/partition/region metadata and current snapshot-bound owner review; endpoint choice never grants authorization.",
+        "Qualified new-service and bounded multi-app roots retain current Foundation/account/environment and actual resource ownership."
+      ],
+      "evidence": [
+        "docs/aws-core-release.md",
+        "docs/aws-current-region-guard-dec15.json",
+        "docs/aws-gov-normal-entry-core-dec15.json",
+        "docs/aws-gov-windows-certificate-dec15.json",
+        "docs/aws-gov-boundary-save-dec15.json",
+        "docs/aws-new-rds-efs-composition-dec16.json",
+        "docs/aws-event-rabbit-lambda-binding-dec16.json"
+      ],
+      "remainingSoftwareBreadth": "Full service/offering/site/DR and cross-partition routing is not established by these finite core receipts. Unsupported visible variants remain named implementation/qualification backlog; withholding is not implementing them.",
+      "externalPrerequisites": "Actual account entitlement/regional capacity/service availability, source transport and operational acceptance require owner/live evidence."
+    },
+    {
+      "id": "classification-and-authorization",
+      "currentState": "partial-open-current-reader-task-qualified",
+      "remainingWorkPreserved": [],
+      "existingQualifiedScope": "Current DirectoryData and ControlCatalog read workflows only; platform-wide classification gate remains open pending coverage reconciliation. No production approval is granted.",
+      "verifiedSoftwareContract": [
+        "Explicit security/data declarations without a selected target cannot follow a recommendation into executable code.",
+        "Legacy requirements are checked against the actual AWS design; legitimate non-AWS and ordinary commercial legacy plans remain usable.",
+        "Gov declarations require exact supported classification/profile, source and receiving boundaries, identity/wave/design binding and current explicit owner review. Changes/imports invalidate review; committed local save/reload preserves only current evidence.",
+        "Native HSM requests no longer silently export standard KMS; the native route is withheld while the explicit Terraform custom-store route remains separate.",
+        "Generated declarations/receipts retain independentlyVerified=false/authorizationGranted=false; endpoints and review checkboxes never become an ATO."
+      ],
+      "evidence": [
+        "docs/aws-declaration-target-guard-dec15.json",
+        "docs/aws-legacy-boundary-guard-dec15.json",
+        "docs/aws-native-hsm-boundary-dec15.json",
+        "docs/aws-gov-migration-boundary-model-dec15.json",
+        "docs/aws-gov-mgn-workflow-dec15.json",
+        "docs/aws-gov-normal-entry-core-dec15.json",
+        "docs/aws-gov-windows-certificate-dec15.json",
+        "docs/aws-gov-boundary-save-dec15.json",
+        "docs/aws-reader-government-applicability-dec5.json"
+      ],
+      "remainingSoftwareBreadth": "SECRET/IL6/unknown and other unqualified receiving/crypto/OS/DR/native-HSM workflows remain explicitly withheld and unimplemented. DirectoryData/ControlCatalog reader qualification does not establish every service.",
+      "externalPrerequisites": "Owner data classification, cryptographic-module/mode, approved-product/architecture applicability, transfer/retention, authority authorization and live operational approval remain external; software must represent/enforce them without inventing approval."
+    }
+  ],
+  "inventoryAndTco": "docs/aws-core-inventory-tco-assessment-dec16.json",
+  "closureContract": {
+    "boundedCore": "The measured AWS inventory→review→current target/region→TCO/waves→Reports software seams have finite evidence. No new concrete defect was reproduced in this read-only audit.",
+    "wholeGates": "Do not promote partial records merely because null whole-gate evidence was stale. Root must explicitly approve exact whole-gate scope and disposition each inherited remainingWork item using existing proofs; preserve additional purchase-model/multi-platform and unsupported-profile software backlog separately from real owner/live constraints.",
+    "minimalNextWork": "Address a concrete remaining offered workflow or pricing-model implementation only after its existing normal input and missing behavior are identified. Do not rerun old 39-question, provider, source-quantity or assignment matrices for documentation.",
+    "noClaim": [
+      "No all-offering/all-region qualification",
+      "No independent sizing/licensing suitability approval",
+      "No federal authorization or deployment acceptance",
+      "No whole AWS or project completion"
+    ]
+  }
+}

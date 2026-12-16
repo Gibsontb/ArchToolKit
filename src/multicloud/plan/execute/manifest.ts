@@ -1,3 +1,7 @@
+import{isCommercialNewLinuxDeployment}from'../aws-new-linux-deployment.ts';
+import{assertAzureLinuxGuestIdentityAllowed}from'../azure-linux-guest-identity.ts';
+import{isSourceFreeNewWorkload}from'../source-free-vm.ts';
+import{ident}from'../../../terraform/blueprints/migration/common.ts';
 /**
  * The kit's manifest: every in-scope item with its path, its source and its
  * target (`manifest/items.json`, and `manifest/items.tsv` for the bash
@@ -15,7 +19,7 @@ import type {
   ItemId, ItemState, LbKind, OsId, Plan, PlanDecision, Platform, PlatformDesign, SmokeKind, SourcePlatform, TargetDesign, Tracker,
   WaveKind, WavePlan,
 } from '../types.ts';
-import { planId8, resourceName, itemResourceName, type ExecPath } from './contract.ts';
+import { planId8, resourceName, itemResourceName, azureItemResourceName, type ExecPath } from './contract.ts';
 import type { ExecTarget } from './matrix.ts';
 import type { PathResolution } from './paths.ts';
 import { MANIFEST_KIND } from './schema.ts';
@@ -24,6 +28,8 @@ import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,type AwsMigratio
 
 export interface ManifestSource {
   readonly platform: SourcePlatform;
+  /** Explicit absence of a discovered source for a reviewed new-service deployment. */
+  readonly description?: string;
   /** Stable scoped inventory identity; never a hostname or MGN source identifier. */
   readonly sourceUid?: string;
   readonly manager?: string;
@@ -37,8 +43,9 @@ export interface ManifestSource {
   readonly powerState?: string;
 }
 export interface ManifestTarget {
-  /** AWS compute for_each/adoption key; never the mutable display name. */
+  /** AWS/Azure compute for_each/adoption key; never the mutable display name. */
   readonly terraformKey?: string;
+  readonly terraformResource?:string;
   /** Exact project-relative compute root, supplied by combined project assembly. */
   readonly terraformDir?: string;
   readonly platform?: Platform;
@@ -53,6 +60,8 @@ export interface ManifestTarget {
   readonly zone?: string;
   readonly image?: string;
   readonly service?: DbServiceId;
+  /** Non-database managed service identity for the finite Event infrastructure profile. */
+  readonly deploymentService?: 'aws-efs' | 'aws-msk' | 'aws-lambda' | 'aws-mq' | 'aws-s3' | 'aws-elastic-beanstalk' | 'aws-api-gateway' | 'aws-batch' | 'aws-stepfunctions'|'aws-cloudfront' | 'aws-fsx-windows' | 'aws-workspaces' | 'aws-msk';
   readonly classOrShape?: string;
   readonly engineVersion?: string;
 }
@@ -70,7 +79,7 @@ export interface ManifestItem {
   readonly method: ExecutionMethod;
   /** The script implementing the verbs for this item's path, relative to migration/execute/ (set by the kit). */
   readonly script?: string;
-  /** AWS: stable plan/item identity token; other platforms retain their wave/name token. */
+  /** AWS/Azure: stable plan/item identity token; other platforms retain their wave/name token. */
   readonly resource: string;
   readonly criticality?: Criticality;
   readonly os?: OsId;
@@ -157,6 +166,7 @@ export function buildManifest(
   resolutions: readonly PathResolution<ExecPath>[],
   tracker?: Tracker,
 ): Manifest {
+  assertAzureLinuxGuestIdentityAllowed(plan,decision,design);
   const waveOf = waveOfItem(waves);
   const exec = plan.execution;
   const domain = plan.requirements.identity.domain?.trim().toLowerCase();
@@ -188,14 +198,16 @@ export function buildManifest(
     ];
     items.push(clean({
       id: w.id, name: w.name, kind: 'workload' as const, app: w.app, wave, moveGroup: group ?? w.moveGroup,
-      path: r.path, method: r.method!, resource: platform === 'aws' ? itemResourceName(plan.id, w.id) : resourceName(plan.id, wave, w.name),
+      path: r.path, method: r.method!, resource: platform === 'aws' ? itemResourceName(plan.id,w.id) : platform === 'azure' ? azureItemResourceName(plan.id,w.id) : resourceName(plan.id,wave,w.name),
       criticality: w.criticality, os: w.os,
-      source: clean({
+      source: (plan.awsMigrationBoundary?.workflow==='GREENFIELD_LINUX_VM'||isSourceFreeNewWorkload(plan,w)) && r.path==='deploy'
+        ? {platform:'other',description:'Not applicable: new service, no discovered source'}
+        : clean({
         platform: r.source ?? 'vsphere', sourceUid:w.sourceUid, manager: ref?.manager, id: ref?.id, host: ref?.host, cluster: ref?.cluster, region: ref?.region,
         bmc: ref?.bmc, ips: w.facts?.ipAddresses, powerState: w.facts?.powerState,
       }),
       target: clean({
-        platform, ...(platform === 'aws' ? { terraformKey: w.id } : {}), exec: r.target, region: pd?.region, size: c?.size, vcpu: c?.vcpu, ramGib: c?.ramGib, disks: c?.disks, network: c?.network,
+        platform, ...(platform === 'aws' || platform === 'azure' ? { terraformKey: w.id } : {}), exec: r.target, region: pd?.region, size: c?.size, vcpu: c?.vcpu, ramGib: c?.ramGib, disks: c?.disks, network: c?.network,
         tier: c?.tier, zone: c?.zone, image: c ? imageText(c.image) : undefined,
       }),
       dns: fqdn ? [clean({ fqdn, zone: zone?.zone, provider: zone?.provider, private: zone?.private })] : [],
@@ -218,8 +230,8 @@ export function buildManifest(
       id: db.id, name: db.name, kind: 'database' as const, app: db.app, wave, moveGroup: group ?? db.moveGroup,
       path: r.path, method: r.method!, resource: platform === 'aws' ? itemResourceName(plan.id, db.id) : resourceName(plan.id, wave, db.name),
       engine: db.engine, version: db.version, hosts: hosts.map((h) => h.id),
-      source: clean({ platform: hosts[0] ? (hosts[0].origin ?? hostRef?.platform ?? 'vsphere') : 'vsphere', host: hosts[0]?.name, cluster: hostRef?.cluster }),
-      target: clean({ platform, region: pd?.region, service: t?.service ?? r.service, classOrShape: t?.classOrShape, engineVersion: t?.engineVersion }),
+      source: r.path==='deploy'&&d?.disposition==='new'&&db.source==='manual'&&!db.sourceUid&&!db.hosts.length?{platform:'other' as const,description:'Not applicable: new service, no discovered source'}:clean({ platform: hosts[0] ? (hosts[0].origin ?? hostRef?.platform ?? 'vsphere') : 'vsphere', host: hosts[0]?.name, cluster: hostRef?.cluster }),
+      target: clean({ platform,...(r.path==='deploy'&&d?.disposition==='new'&&t?.service==='aws-rds'?{terraformResource:'aws_db_instance.'+ident(db.name)}:{}), region: pd?.region, service: t?.service ?? r.service, classOrShape: t?.classOrShape, engineVersion: t?.engineVersion }),
       dns: [],
       lb: [],
       services: [],

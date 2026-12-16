@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-16",
+  "status": "LOCALLY_VERIFIED_METADATA_CONTRACT_CORRECTION",
+  "rootIndependentlyVerified": true,
+  "scope": "Separate application deployment identifiers from database-only service identifiers without changing Terraform resources.",
+  "priorAcceptedWorkflow": "docs/aws-default-webapp-service-dec16.json",
+  "priorReport": ".work/tmp/aws-default-webapp-working-report-fNDAq5/report.json",
+  "currentReport": ".work/tmp/aws-default-webapp-working-report-oJSFPA/report.json",
+  "currentArchiveSha256": "bb77942779ad4c24fb19e79e3a4f711e832708cfabac5f7b4099c91c4be1a4d9",
+  "independentArtifact": ".work/tmp/aws-default-webapp-working-report-oJSFPA/independent-artifact.json",
+  "actualUiMetadataDelta": ".work/tmp/aws-default-webapp-working-report-oJSFPA/metadata-delta-reuse.json",
+  "currentSourceExact": ".work/tmp/aws-default-webapp-working-report-oJSFPA/current-source-exact.json",
+  "assertions": [
+    "Beanstalk uses target.deploymentService=aws-elastic-beanstalk and has no database target.service.",
+    "RDS and ElastiCache retain their correct database service identifiers.",
+    "All 28 Terraform paths and bytes match the four previously validated actual roots; no provider rerun.",
+    "Independent actual archive review still verifies six real resources, required owner artifacts, HTTPS/WAF references, private bootstrap endpoints and ordered Foundation deployment.",
+    "Whole-project diagnostic comparison finds no new diagnostic groups or occurrences against the original 77-group baseline; global pre-existing errors remain."
+  ],
+  "typecheckDelta": ".work/tmp/aws-api-core-typecheck-delta-dec16.json",
+  "providerRepeated": false,
+  "normalWizardRepeated": false,
+  "liveAwsCalls": 0,
+  "broaderGateClosed": false,
+  "originalAcceptanceRecorderMustNotReplay": true
+}

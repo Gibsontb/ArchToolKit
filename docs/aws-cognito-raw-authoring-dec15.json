@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-15",
+  "status": "THIRTEEN_RAW_AUTHORING_BASELINES_LOCALLY_VERIFIED_OPERATIONS_OPEN",
+  "rootRecordExecutedOnce": true,
+  "rootRecordScript": "tools/record-aws-cognito-raw-authoring-dec15.mjs",
+  "alias": "amazon-cognito-identity-provider",
+  "canonical": "amazon-cognito",
+  "forms": [
+    "aws_cognito_identity_provider",
+    "aws_cognito_log_delivery_configuration",
+    "aws_cognito_managed_login_branding",
+    "aws_cognito_managed_user_pool_client",
+    "aws_cognito_resource_server",
+    "aws_cognito_risk_configuration",
+    "aws_cognito_user",
+    "aws_cognito_user_group",
+    "aws_cognito_user_in_group",
+    "aws_cognito_user_pool",
+    "aws_cognito_user_pool_client",
+    "aws_cognito_user_pool_domain",
+    "aws_cognito_user_pool_ui_customization"
+  ],
+  "actualProof": ".work/tmp/cognito-raw-browser-aYKgJr/report.json",
+  "sourceBaseline": ".work/tmp/cognito-raw-source-UAzEqs/report.json",
+  "beforeReproducer": ".work/tmp/cognito-alias-audit-8GFMXm/synthetic-repro.json",
+  "pinnedManagedClientSource": ".work/tmp/cognito-alias-audit-8GFMXm/managed_user_pool_client-v6.74.0.go",
+  "source": {
+    "src/cloud/aws-cognito-raw-expert.ts": "a04c19a5f1a470a9b9f967ba0225bbba82dfabc888d0d06094715e9b1da13161",
+    "src/cloud/aws-cognito-raw-expert.test.ts": "ac1678913f49e5a13bce4703331b4a06d6ac3b97fc6e0f59d292b29f186630c8",
+    "src/terraform/aws-raw-contracts.ts": "22f62f5ff6d54a85ab2ae35e76160a7b4ac3299ebdc85c06f767bfd17387675e",
+    "src/terraform/schema-blueprints.ts": "2b24b940c6c6f671e72f977944306387e5aee3638d976811b1d2e50359f536c4"
+  },
+  "tests": 3,
+  "evidence": {
+    "requirements": "Exact thirteen extra raw resource forms are enumerated independently from canonical two guided and eighteen inherited native forms. Provider6.74 managed-client source verifies adoption by prefix/regex, optional update and WithNoOpDelete. Primary Cognito API verifies provider types/map secret keys and compromised-action enum.",
+    "implementation": "Resource-specific raw helper corrects four false name/CSS/image controls, exact compromised-credential action choices and provider-details secret handling. Secret-bearing details use one sensitive entire-map variable without default; public details remain. Existing user password guard retained; no guided/native implementation changed.",
+    "input-validation": "Three focused tests plus actual UI negative controls: client_secret/private_key Generate withheld/noecho and Save-copy scrub without editing input, conflicting adoption selectors held, wrong MFA compromised action held, all thirteen unreviewed intent controls held.",
+    "code-export": "Thirteen actual selector ZIPs match every current builder file SHA; resource wrapper regional manifest and RESOURCE-REVIEW guide links independently checked.",
+    "browser-flow": "Current alias Service/Build with/Service resource dropdowns preserved. Actual thirteen raw exports, corrected text/textarea/enum controls and save-download guards verified; no new pane.",
+    "provider-validation": "Thirteen exact actual GUI ZIPs independently pass Terraform/AWS6.74 init/validate with zero diagnostics, cached plugin-dir and blocked network; no plan/apply. Current source builder file sets/bytes rechecked after validation. No guided/native provider replay or live service qualification.",
+    "procedures": "Each raw resource explains prerequisites, actual account/region/user pool/client ownership, lifecycle, existing management/state decision, secrets, privacy, access and service-specific effects. Managed-client special no-create/no-delete adoption explicitly distinguished from new client. No effective sign-in/API authorization/recovery inferred.",
+    "cost-inputs": "Owner current MAU/tier, M2M, message, threat-protection, logging/storage and destination rates required as applicable; no live quotes, optimization or savings.",
+    "data-boundary": "Synthetic IDs and invalid example domains only; no credentials/users/tokens/AWS calls. Private provider-details maps remain protected deployment/state material even with sensitive variables. No FIPS/ATO/PIV/CAC/classification or live regional acceptance claim."
+  },
+  "remainingWork": [
+    "Canonical Cognito explicit classic/M2M/Identity/federation/custom email/domain/user migration, regional/cryptographic, API authorization and migration/TCO requirements remain open; raw authoring evidence does not satisfy those operational workflows.",
+    "Inherited canonical eighteen native forms are not qualified by this thirteen raw-only record.",
+    "Actual provider plan/apply, identity creation, sign-in/token/IdP trust validation, secret rotation, effective access, messaging/log delivery and recovery remain owner-run acceptance; no live behavior verified."
+  ],
+  "awsCalls": 0,
+  "sharedReviewWrites": false,
+  "pinnedManagedClientSha256": "2542c3b2291456ced44226c68cbb0f1c4e31c2706d2eb57c9594c95b4a4e6ede"
+}

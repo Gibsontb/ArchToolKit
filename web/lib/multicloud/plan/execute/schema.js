@@ -27,7 +27,7 @@ export const VALIDATION_KIND = 'archtoolkit.validation';
 export const DISCOVERY_KIND = 'archtoolkit.discovery';
 export const COUPLING_KIND = 'archtoolkit.coupling';
 
-const EVENT_PATHS                    = [...MOVE_PATH_VALUES, ...DB_MOVE_PATH_VALUES, ...STATUS_CHANNEL_VALUES];
+const EVENT_PATHS                    = [...new Set([...MOVE_PATH_VALUES, ...DB_MOVE_PATH_VALUES, ...STATUS_CHANNEL_VALUES])];
 const ISO_UTC = '^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$';
 
                                                 
@@ -109,7 +109,7 @@ export function statusSchema()         {
             kind: { enum: ['workload', 'database'] },
             app: { type: 'string' },
             wave: { type: ['integer', 'null'] },
-            path: { enum: [...MOVE_PATH_VALUES, ...DB_MOVE_PATH_VALUES] },
+            path: { enum: [...new Set([...MOVE_PATH_VALUES, ...DB_MOVE_PATH_VALUES])] },
             resource: { type: 'string', pattern: '^atk-[a-z0-9]{8}-[0-9]+-[a-z0-9-]+$', maxLength: 63 },
           },
         },

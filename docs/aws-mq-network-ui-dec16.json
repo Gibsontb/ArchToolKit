@@ -1,0 +1,257 @@
+{
+  "status": "ACTUAL_RABBIT_AND_ACTIVEMQ_NETWORK_REPORTS_UI_PASS",
+  "build": {
+    "modules": 1245,
+    "assets": 16
+  },
+  "proof": ".work/tmp/aws-mq-network-ui-utz0A8/report.json",
+  "actual": {
+    "status": "ACTUAL_MQ_OWNER_NETWORK_REPORTS_UI_PASS",
+    "results": [
+      {
+        "id": "rabbitmq",
+        "originalArchive": ".work/tmp/aws-default-messaging-working-report-LaPEYo/default-messaging-project.zip",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\rabbitmq-original-public-plan.json",
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\rabbitmq-public-saved-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\rabbitmq-network-project.zip",
+        "scope": {
+          "kind": "archtoolkit.aws-new-default-messaging",
+          "v": 1,
+          "planId": "7a5a6140-81ec-4163-a64b-74467539dd5b",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "queuesCreated": false,
+          "applicationUsersCreated": false,
+          "messageDeliveryVerified": false,
+          "applicationDeploymentVerified": false,
+          "executionPerformed": false,
+          "targets": [
+            {
+              "item": "w:synthetic-default-messaging-service-broker",
+              "component": "c:synthetic-default-messaging-service:broker",
+              "env": "dev",
+              "kind": "mq-broker",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+              "actualSpecification": {
+                "engine": "RabbitMQ",
+                "engineVersion": "3.13",
+                "brokerClass": "mq.m7g.large",
+                "deploymentMode": "SINGLE_INSTANCE",
+                "publiclyAccessible": false,
+                "ownerQueueDeclaration": "",
+                "queuesCreated": false,
+                "applicationUsersCreated": false,
+                "dedicatedClientIngressGenerated": true,
+                "clientTlsPort": "5671",
+                "administrationTlsPort": "443",
+                "ownerEgressRulesRequired": true,
+                "clientConnectivityVerified": false,
+                "readinessVerified": false
+              }
+            },
+            {
+              "item": "w:synthetic-default-messaging-service-broker",
+              "component": "c:synthetic-default-messaging-service:broker",
+              "env": "prod",
+              "kind": "mq-broker",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+              "actualSpecification": {
+                "engine": "RabbitMQ",
+                "engineVersion": "3.13",
+                "brokerClass": "mq.m7g.large",
+                "deploymentMode": "SINGLE_INSTANCE",
+                "publiclyAccessible": false,
+                "ownerQueueDeclaration": "",
+                "queuesCreated": false,
+                "applicationUsersCreated": false,
+                "dedicatedClientIngressGenerated": true,
+                "clientTlsPort": "5671",
+                "administrationTlsPort": "443",
+                "ownerEgressRulesRequired": true,
+                "clientConnectivityVerified": false,
+                "readinessVerified": false
+              }
+            }
+          ],
+          "environmentPolicy": "One private RabbitMQ broker per selected environment. Actual engine/version/class/mode are recorded; synthetic VM dimensions and nonproduction percentages do not determine broker capacity or price."
+        },
+        "roots": [
+          {
+            "env": "dev",
+            "files": [
+              "migration-plan/apps/aws/dev/01-synthetic-default-messaging-service-context.tf",
+              "migration-plan/apps/aws/dev/02-synthetic-default-messaging-service-broker.tf",
+              "migration-plan/apps/aws/dev/03-synthetic-default-messaging-service-monitoring.tf",
+              "migration-plan/apps/aws/dev/outputs.tf",
+              "migration-plan/apps/aws/dev/providers.tf",
+              "migration-plan/apps/aws/dev/variables.tf",
+              "migration-plan/apps/aws/dev/versions.tf"
+            ],
+            "ownerCidrVariables": [
+              "synthetic_default_messaging_service_mq_client_cidrs",
+              "synthetic_default_messaging_service_mq_admin_cidrs"
+            ],
+            "ownerEgressVariable": "synthetic_default_messaging_service_mq_egress_rules"
+          },
+          {
+            "env": "prod",
+            "files": [
+              "migration-plan/apps/aws/prod/01-synthetic-default-messaging-service-context.tf",
+              "migration-plan/apps/aws/prod/02-synthetic-default-messaging-service-broker.tf",
+              "migration-plan/apps/aws/prod/03-synthetic-default-messaging-service-monitoring.tf",
+              "migration-plan/apps/aws/prod/outputs.tf",
+              "migration-plan/apps/aws/prod/providers.tf",
+              "migration-plan/apps/aws/prod/variables.tf",
+              "migration-plan/apps/aws/prod/versions.tf"
+            ],
+            "ownerCidrVariables": [
+              "synthetic_default_messaging_service_mq_client_cidrs",
+              "synthetic_default_messaging_service_mq_admin_cidrs"
+            ],
+            "ownerEgressVariable": "synthetic_default_messaging_service_mq_egress_rules"
+          }
+        ],
+        "noOwnerFieldsEdited": true,
+        "unchangedComponentDeclarations": true,
+        "actualSaveReload": true,
+        "internalStateWrites": false
+      },
+      {
+        "id": "activemq-ha",
+        "originalArchive": ".work/tmp/aws-core-variant-batch-qzITof/activemq-ha-project.zip",
+        "input": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\activemq-ha-original-public-plan.json",
+        "planfile": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\activemq-ha-public-saved-plan.json",
+        "project": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-mq-network-ui-utz0A8\\activemq-ha-network-project.zip",
+        "scope": {
+          "kind": "archtoolkit.aws-new-default-messaging",
+          "v": 1,
+          "planId": "7a5a6140-81ec-4163-a64b-74467539dd5b",
+          "sourceMigration": false,
+          "guestAutomation": false,
+          "queuesCreated": false,
+          "applicationUsersCreated": false,
+          "messageDeliveryVerified": false,
+          "applicationDeploymentVerified": false,
+          "executionPerformed": false,
+          "targets": [
+            {
+              "item": "w:synthetic-default-messaging-service-broker",
+              "component": "c:synthetic-default-messaging-service:broker",
+              "env": "dev",
+              "kind": "mq-broker",
+              "terraformDir": "apps/aws/dev",
+              "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+              "actualSpecification": {
+                "engine": "ActiveMQ",
+                "engineVersion": "5.19",
+                "brokerClass": "mq.m5.large",
+                "deploymentMode": "ACTIVE_STANDBY_MULTI_AZ",
+                "publiclyAccessible": false,
+                "ownerQueueDeclaration": "",
+                "queuesCreated": false,
+                "applicationUsersCreated": false,
+                "dedicatedClientIngressGenerated": true,
+                "clientTlsPort": "5671",
+                "administrationTlsPort": "8162",
+                "ownerEgressRulesRequired": true,
+                "clientConnectivityVerified": false,
+                "readinessVerified": false
+              }
+            },
+            {
+              "item": "w:synthetic-default-messaging-service-broker",
+              "component": "c:synthetic-default-messaging-service:broker",
+              "env": "prod",
+              "kind": "mq-broker",
+              "terraformDir": "apps/aws/prod",
+              "terraformResource": "aws_mq_broker.synthetic_default_messaging_service_broker_app",
+              "actualSpecification": {
+                "engine": "ActiveMQ",
+                "engineVersion": "5.19",
+                "brokerClass": "mq.m5.large",
+                "deploymentMode": "ACTIVE_STANDBY_MULTI_AZ",
+                "publiclyAccessible": false,
+                "ownerQueueDeclaration": "",
+                "queuesCreated": false,
+                "applicationUsersCreated": false,
+                "dedicatedClientIngressGenerated": true,
+                "clientTlsPort": "5671",
+                "administrationTlsPort": "8162",
+                "ownerEgressRulesRequired": true,
+                "clientConnectivityVerified": false,
+                "readinessVerified": false
+              }
+            }
+          ],
+          "environmentPolicy": "One private ActiveMQ broker per selected environment. Actual engine/version/class/mode are recorded; synthetic VM dimensions and nonproduction percentages do not determine broker capacity or price."
+        },
+        "roots": [
+          {
+            "env": "dev",
+            "files": [
+              "migration-plan/apps/aws/dev/01-synthetic-default-messaging-service-context.tf",
+              "migration-plan/apps/aws/dev/02-synthetic-default-messaging-service-broker.tf",
+              "migration-plan/apps/aws/dev/03-synthetic-default-messaging-service-monitoring.tf",
+              "migration-plan/apps/aws/dev/outputs.tf",
+              "migration-plan/apps/aws/dev/providers.tf",
+              "migration-plan/apps/aws/dev/variables.tf",
+              "migration-plan/apps/aws/dev/versions.tf"
+            ],
+            "ownerCidrVariables": [
+              "synthetic_default_messaging_service_mq_client_cidrs",
+              "synthetic_default_messaging_service_mq_admin_cidrs"
+            ],
+            "ownerEgressVariable": "synthetic_default_messaging_service_mq_egress_rules"
+          },
+          {
+            "env": "prod",
+            "files": [
+              "migration-plan/apps/aws/prod/01-synthetic-default-messaging-service-context.tf",
+              "migration-plan/apps/aws/prod/02-synthetic-default-messaging-service-broker.tf",
+              "migration-plan/apps/aws/prod/03-synthetic-default-messaging-service-monitoring.tf",
+              "migration-plan/apps/aws/prod/outputs.tf",
+              "migration-plan/apps/aws/prod/providers.tf",
+              "migration-plan/apps/aws/prod/variables.tf",
+              "migration-plan/apps/aws/prod/versions.tf"
+            ],
+            "ownerCidrVariables": [
+              "synthetic_default_messaging_service_mq_client_cidrs",
+              "synthetic_default_messaging_service_mq_admin_cidrs"
+            ],
+            "ownerEgressVariable": "synthetic_default_messaging_service_mq_egress_rules"
+          }
+        ],
+        "noOwnerFieldsEdited": true,
+        "unchangedComponentDeclarations": true,
+        "actualSaveReload": true,
+        "internalStateWrites": false
+      }
+    ],
+    "pageErrors": [],
+    "awsCalls": 0
+  },
+  "entryBoundary": "Bounded public Plan artifact imports from qualified RabbitMQ and ActiveMQ HA journeys, public Save/reload and Reports; no owner field edits or wizard replay.",
+  "checks": [
+    "Dedicated broker SG bound in each app environment.",
+    "Required no-default nonempty client/admin CIDR sets; owner RFC1918 deployment values not fabricated.",
+    "AMQPS5671 plus Rabbit console443 or Active console8162.",
+    "Required no-default list(object{cidr:string,port:number}) owner TCP egress declaration; empty list is explicit owner choice, not inferred connectivity.",
+    "Connectivity verification remains false; no queues/users/clients claimed ready."
+  ],
+  "limitations": [
+    "No actual CIDR/egress owner values, credentials or deployment supplied.",
+    "Local export and schema validation cannot verify routing, DNS, TLS or broker connectivity.",
+    "No apply, AWS calls, queue setup or guest/source actions."
+  ],
+  "independentSourceAndProvider": {
+    "status": "PASS",
+    "rabbitIndependent": ".work/tmp/aws-mq-network-ui-utz0A8/rabbitmq-evidence/independent-artifact.json",
+    "rabbitApps": ".work/tmp/aws-mq-network-ui-utz0A8/rabbitmq-evidence/provider-validation/report.json",
+    "activeIndependent": ".work/tmp/aws-mq-network-ui-utz0A8/activemq-ha-evidence/independent-artifact.json",
+    "activeApps": ".work/tmp/aws-mq-network-ui-utz0A8/activemq-ha-evidence/provider-validation/report.json",
+    "commonReuse": ".work/tmp/aws-mq-network-ui-utz0A8/foundation-backend-reuse.json",
+    "serviceEvidence": "docs/aws-standalone-mq-owner-network-dec16.json"
+  }
+}

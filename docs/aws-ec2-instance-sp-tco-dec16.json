@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-16",
+  "status": "FINITE_OWNER_QUOTED_EC2_INSTANCE_SP_FULL_TCO_LOCALLY_VERIFIED",
+  "build": 1285,
+  "scope": "Commercial one-account/region EC2InstanceSavingsPlan NoUpfront, exact Linux/Shared/defaultCPU type and one homogeneous original OD source/rate planning cohort. Explicit alternative to OD/RI, not overlapping pool optimization.",
+  "implementation": [
+    "src/vmware/aws-sp-quote.ts",
+    "src/vmware/aws-sp-ledger.ts",
+    "src/vmware/commitment-phased-reprice.ts"
+  ],
+  "quote": "Owner originalUTF8/hash, issuer/reference/line/validity/review, positiveUSD/hourcommitment and separatepositiveSPusageUSD/instancehour, zeroNoUpfront payment, exact31536000/94608000second UTCterm. No realquote/rate/authentication/entitlement claim.",
+  "arithmetic": "Fixed dollar commitment charged every term clockhour including idle; usage consumes budget at quotedSP rate, excess at matchingOD, unused never carries. Fractionalallocation stays exactBigIntrational through month cost aggregation; forecast boundary rounding18dp ties-to-even is disclosed, not nativeAWSinvoice rounding. Same continuous activity OD counterfactual; full source/noncompute/capital/growth/PV policies preserved. FixedSP rate is not escalated; remaining obligation beyond horizon explicit.",
+  "allocationLimit": "Exact-type selection is a narrow planning allocation; actualEC2InstanceSP applicability is broader across sizes/OS/tenancy within family/region. MixedOD source-price bands held, including earlier strictportfolio duplicate-observation barrier. NonselectedUIDs remainOD in this modeled alternative; no actualaccount allocation/RIpriority/sharing optimization.",
+  "actualUi": ".work/tmp/sp-phased-tco-browser-M7U3yJ/report.json",
+  "actualUiDoc": "docs/aws-ec2-instance-sp-ui-dec16.json",
+  "json": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sp-phased-tco-browser-M7U3yJ\\sp-phased-tco.json",
+  "jsonSha256": "f2002e59b0b98bf769793a9b757f23e864c269fcc57879487f8c9c556385a51e",
+  "csv": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\sp-phased-tco-browser-M7U3yJ\\sp-phased-tco.csv",
+  "independentActualExport": ".work/tmp/sp-phased-tco-browser-M7U3yJ/independent-export-review.json",
+  "independentArithmetic": "docs/aws-sp-independent-arithmetic-review-dec16.json",
+  "independentOutcomes": "Eight arithmetic/fullforecast/PV cases plus actual earlier strictmixedOD hold; not9SPeconomiccases.",
+  "tests": {
+    "command": "node --test src/vmware/aws-sp-ledger.test.ts src/vmware/aws-ri-ledger.test.ts src/vmware/estate-phased-tco.test.ts",
+    "passed": 20,
+    "scopedTypecheck": ".work/tmp/aws-sp-scoped-typecheck.log"
+  },
+  "riPreservation": ".work/tmp/sp-ri-shared-seam-reuse-dec16.json",
+  "preservationScope": "FourRIcontrol fullJSON bytes and retained actualwsZwJy RIJSON/CSV exporter bytes exact, not a newRIUI/purchase replay.",
+  "nonUsdComponent": ".work/tmp/sp-phased-tco-browser-M7U3yJ/root-sp-fx-component-review.json",
+  "nonUsdScope": "SyntheticEUR0.8 pureexport component; exactUSD source/result unchanged. Not newGUI/liveFX.",
+  "retainedCore": ".work/tmp/aws-core-project-integration-Yuyt8R/report.json",
+  "retainedCases": 12,
+  "wholeDiagnosticDelta": ".work/tmp/aws-sp-typecheck-delta-dec16.json",
+  "diagnosticResult": "NO_NEW_DIAGNOSTICS77→77; existing globaldiagnostics remain.",
+  "actualBehavior": {
+    "explicitSourceCohortAndUidSelection": true,
+    "otherAssignedUidRetainedOnDemand": true,
+    "emptyCohortHeld": true,
+    "earlyStopRetained": true,
+    "reloadReReviewAndReimportExact": true,
+    "accountChangeHolds": true
+  },
+  "actualSyntheticValues": {
+    "horizonCommitmentUsd": "350.4",
+    "fullTermCommitmentUsd": "1051.2",
+    "remainingAfterHorizonUsd": "700.8",
+    "fullSpTcoUsd": "11303.318599999996",
+    "sameActivityOdFullTcoUsd": "11040.321199999996"
+  },
+  "primary": [
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/sp-applying.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/purchase-sp-direct.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html",
+    "https://docs.aws.amazon.com/savingsplans/latest/userguide/plan-types.html"
+  ],
+  "remaining": [
+    "Spot and otherpaymentmodels/Gov/Windows/ComputeSP/otherSPservices",
+    "Account-wide pools, rate-bandpriority allocation and overlappingRI/SPs",
+    "Actualbilling/prices/availability/rights/purchases/authorization"
+  ],
+  "ratesFetched": 0,
+  "awsCalls": 0,
+  "actualPurchase": false,
+  "noNewPanelOrFramework": true
+}

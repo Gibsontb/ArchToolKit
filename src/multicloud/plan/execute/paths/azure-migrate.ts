@@ -23,6 +23,8 @@
 import { info, warning, type Finding } from '../../../../core/findings.ts';
 import type { ExecPath } from '../contract.ts';
 import { psScript } from '../lib-ps.ts';
+import { AZURE_TEST_RECEIPT_PS } from './azure-test-receipt.ts';
+import { AZURE_VMWARE_BINDING_PS } from './azure-vmware-binding.ts';
 import { code } from '../lib-sh.ts';
 import type { ManifestItem } from '../manifest.ts';
 import type { PathContext, PathGenerator, ToolNeed } from '../registry.ts';
@@ -36,6 +38,7 @@ const PATHS: readonly ExecPath[] = ['azure-migrate', 'azure-migrate-hyperv', 'az
 export const SITE_RECOVERY_API_VERSION = '2024-10-01';
 
 export const AZMIGRATE_NEEDS: readonly ToolNeed[] = Object.freeze([
+  { kind: 'command', name: 'ansible-playbook', why: 'validating only the explicitly bound Azure test guest from a protected Linux controller' },
   { kind: 'pwsh-module', name: 'Az.Accounts', why: 'signing in to Azure' },
   { kind: 'pwsh-module', name: 'Az.Migrate', why: 'Azure Migrate replication, test migration and migration' },
   { kind: 'pwsh-module', name: 'Az.Compute', why: 'the migrated VMs (rollback, addresses)' },
@@ -52,6 +55,11 @@ type SourceType = 'VMware' | 'HyperV' | 'Physical';
 const SOURCE_TYPE: Readonly<Record<string, SourceType>> = { 'azure-migrate': 'VMware', 'azure-migrate-hyperv': 'HyperV', 'azure-migrate-agent': 'Physical' };
 
 interface ServerEntry {
+  readonly planId8: string;
+  readonly sourceUid: string;
+  readonly sourceOs: string;
+  readonly sourceVcenter: string;
+  readonly qualifiedScope: boolean;
   readonly name: string;
   readonly vmName: string;
   readonly sourceType: SourceType;
@@ -75,8 +83,13 @@ function serverEntry(item: ManifestItem, p: Placement, ctx: PathContext): Server
   const sqlHost = ctx.plan.databases.some((d) => d.engine === 'sqlserver' && d.hosts.includes(item.name));
   const ahb = p.licence === 'ahb';
   return {
+    planId8: ctx.manifest.planId8,
+    sourceUid: item.source.sourceUid ?? '',
+    sourceOs: item.os ?? '',
+    sourceVcenter: item.source.manager ?? p.workload?.sourceKey?.split('|')[0] ?? '',
+    qualifiedScope: item.path === 'azure-migrate' && item.os === 'ubuntu-22.04' && p.disks.length === 1 && !/usgov|china|germany/i.test(p.region),
     name: item.name,
-    vmName: vmName(item.name),
+    vmName: vmName(item.resource),
     sourceType: SOURCE_TYPE[item.path] ?? 'VMware',
     size: p.size,
     network: p.network,
@@ -97,12 +110,48 @@ const FUNCTIONS = (project: string, lagSeconds: number): string => code`
 $AtkKit = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $AtkRoot = if ($env:ATK_ROOT) { $env:ATK_ROOT } else { (Resolve-Path (Join-Path $AtkKit '../..')).Path }
 $Servers = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'servers.json') -Raw | ConvertFrom-Json -AsHashtable
-$Project = if ($env:AZ_MIGRATE_PROJECT) { $env:AZ_MIGRATE_PROJECT } else { '${project}' }
+$Project = $null # selected only from the strict owner binding; no generated/default project
 $ApiVersion = if ($env:AZ_SITE_RECOVERY_API_VERSION) { $env:AZ_SITE_RECOVERY_API_VERSION } else { @(${SITE_RECOVERY_API_VERSION.split('-').map((p) => `'${p}'`).join(', ')}) -join '-' }
 $LagSeconds = ${lagSeconds}
 $Inventory = if ($env:ATK_INVENTORY) { $env:ATK_INVENTORY } else { Join-Path $AtkRoot 'ansible/inventory' }
 $AtkPlan8 = (Get-Content -LiteralPath (Join-Path $AtkKit 'manifest/items.json') -Raw | ConvertFrom-Json).planId8
 $script:Lz = $null
+${AZURE_VMWARE_BINDING_PS}
+
+function Get-AtkAzureBindingContext {
+  param([string] $Id)
+  $manifest = Get-Content -LiteralPath (Join-Path $AtkKit 'manifest/items.json') -Raw | ConvertFrom-Json -AsHashtable
+  $path = $env:ATK_AZURE_VMWARE_BINDINGS
+  if (-not $path) { throw 'ATK_AZURE_VMWARE_BINDINGS must name the owner-reviewed source/project/test-network bindings JSON' }
+  $bindings = Read-AtkAzureVmwareBindings -Path $path -PlanId $manifest.planId -Servers $Servers
+  $binding = $bindings.itemsById[$Id]
+  if (-not $binding) { throw 'No exact owner-reviewed VMware binding for this item' }
+  $scope = Get-AtkAzureVmwareScope -Bindings $bindings -LandingZone (Get-AtkLandingZone)
+  return @{ binding = $binding; scope = $scope; planId = $manifest.planId }
+}
+
+function Get-AtkAzureCurrentTestBinding {
+  param([string] $Id)
+  $s = Get-AtkServer $Id
+  $context = Get-AtkAzureBindingContext -Id $Id
+  $d = Get-AtkBoundAzureVmwareDiscovered -Binding $context.binding -Scope $context.scope -Refresh
+  $r = Get-AtkBoundAzureVmwareReplication -Discovered $d -Server $s -Binding $context.binding -Scope $context.scope
+  if (-not $r -or $r.TestMigrateState -ne 'TestMigrationSucceeded') { throw 'No current successful test migration is available for verification' }
+  $target = Get-AtkAzureVmwareTarget -Server $s -Binding $context.binding -Scope $context.scope -Test
+  $networks = Get-AtkAzureVmwareNetworks -Server $s -Binding $context.binding -Scope $context.scope
+  return @{ planId = $context.planId; itemId = $Id; sourceUid = $s.sourceUid; discoveredMachineId = [string]$d.Id; replicationItemId = [string]$r.Id; targetVmId = $target.targetVmId; targetVmInstanceId = $target.targetVmInstanceId; targetIpv4 = $target.targetIpv4; targetSubnetId = $target.targetSubnetId; configuration = @{ server = $s; ownerBinding = $context.binding; networks = $networks } }
+}
+
+function Assert-AtkAzureTargetNameAbsent {
+  param([string] $Id, [switch] $Test)
+  $s = Get-AtkServer $Id
+  $context = Get-AtkAzureBindingContext -Id $Id
+  $n = Get-AtkAzureVmwareNetworks -Server $s -Binding $context.binding -Scope $context.scope
+  $name = $s.vmName
+  if ($Test) { $name += '-test' }
+  $rows = @(Get-AzVM -ResourceGroupName $n.targetResourceGroup -ErrorAction Stop | Where-Object { $_.Name -ieq $name })
+  if ($rows.Count) { throw 'The planned Azure target name already exists; owner review is required before migration can create or reuse it' }
+}
 
 # The Azure landing zone (the stack's landing_zone output, or <item>_landing_zone in a stack).
 function Get-AtkLandingZone {
@@ -142,6 +191,9 @@ function Get-AtkServer {
   param([string] $Id)
   $s = $Servers[$Id]
   if (-not $s) { Stop-Atk 5 "no settings for $Id in servers.json: the design has no Azure compute target for it; regenerate the kit" }
+  if (-not $s.qualifiedScope) { Stop-Atk 5 'This execution profile qualifies only commercial Azure VMware agentless Ubuntu22.04 with one disk; other declared choices remain review-only' }
+  if (-not $s.sourceUid -or -not $s.sourceVcenter) { Stop-Atk 5 'Scoped source UID and original vCenter manager are required; no display-name fallback' }
+  Assert-AtkAzureValidationController
   return $s
 }
 
@@ -156,15 +208,16 @@ function Get-AtkSubnetName {
 function Get-AtkDiscovered {
   param([string] $Id)
   $s = Get-AtkServer $Id
-  $found = Get-AzMigrateDiscoveredServer -ProjectName $Project -ResourceGroupName (Get-AtkMigrateGroup) -DisplayName $s.name -SourceMachineType $s.sourceType
-  return @($found | Where-Object { $_.DisplayName -ieq $s.name })[0]
+  $context = Get-AtkAzureBindingContext -Id $Id
+  return Get-AtkBoundAzureVmwareDiscovered -Binding $context.binding -Scope $context.scope -Refresh
 }
 
 function Get-AtkReplication {
   param([string] $Id)
   $d = Get-AtkDiscovered $Id
   if (-not $d) { return $null }
-  return Get-AzMigrateServerReplication -DiscoveredMachineId $d.Id -ErrorAction SilentlyContinue
+  $context = Get-AtkAzureBindingContext -Id $Id
+  return Get-AtkBoundAzureVmwareReplication -Discovered $d -Server (Get-AtkServer $Id) -Binding $context.binding -Scope $context.scope
 }
 
 # A job, polled until it ends; stops the item when it does not succeed.
@@ -178,19 +231,9 @@ function Wait-AtkJob {
 
 # The target VM's resource id and addresses, as event data.
 function Get-AtkVmData {
-  param([string] $Group, [string] $Name)
-  $vm = Get-AzVM -ResourceGroupName $Group -Name $Name -ErrorAction SilentlyContinue
-  if (-not $vm) { return @{} }
-  $data = @{ vmId = $vm.Id }
-  $nicId = @($vm.NetworkProfile.NetworkInterfaces)[0].Id
-  if ($nicId) {
-    $nic = Get-AzNetworkInterface -ResourceId $nicId
-    $v4 = @($nic.IpConfigurations | Where-Object { $_.PrivateIpAddressVersion -ne 'IPv6' })[0]
-    $v6 = @($nic.IpConfigurations | Where-Object { $_.PrivateIpAddressVersion -eq 'IPv6' })[0]
-    if ($v4) { $data.targetIpv4 = $v4.PrivateIpAddress }
-    if ($v6) { $data.targetIpv6 = $v6.PrivateIpAddress }
-  }
-  return $data
+  param([string] $Id)
+  $context = Get-AtkAzureBindingContext -Id $Id
+  return Get-AtkAzureVmwareTarget -Server (Get-AtkServer $Id) -Binding $context.binding -Scope $context.scope
 }
 
 function Get-AtkTargetGroup {
@@ -244,28 +287,77 @@ function Get-AtkItemProgress {
   return 0
 }
 
+${AZURE_TEST_RECEIPT_PS}
+
+function Assert-AtkAzureValidationController {
+  if (-not $IsLinux) { throw 'Azure validation requires a protected Linux controller with PowerShell and Ansible' }
+  foreach ($name in 'ATK_AZURE_SSH_USER','ATK_AZURE_SSH_PRIVATE_KEY','ATK_AZURE_SSH_KNOWN_HOSTS') {
+    $value = [Environment]::GetEnvironmentVariable($name)
+    if ([string]::IsNullOrWhiteSpace($value) -or $value -match '[\r\n\x00]') { throw "required owner SSH prerequisite is missing or invalid: $name" }
+  }
+  if ($env:ATK_AZURE_SSH_USER -notmatch '^[a-z_][a-z0-9_-]*[$]?$') { throw 'invalid existing SSH username' }
+  foreach ($name in 'ATK_AZURE_SSH_PRIVATE_KEY','ATK_AZURE_SSH_KNOWN_HOSTS') {
+    $path = [Environment]::GetEnvironmentVariable($name)
+    $file = Get-Item -LiteralPath $path -Force -ErrorAction Stop
+    if ($file.PSIsContainer -or $file.LinkType -or -not [IO.Path]::IsPathRooted($path) -or $path.Contains("'")) { throw "SSH prerequisite must be an absolute regular file without apostrophes: $name" }
+    $owner = & stat -c '%u:%a' -- $file.FullName
+    if ($LASTEXITCODE -or $owner -notmatch '^([0-9]+):(400|600)$') { throw "SSH prerequisite must be owner-only mode400/600: $name" }
+    $expectedUid = $Matches[1]
+    $uid = & id -u
+    if ($LASTEXITCODE -or $expectedUid -ne [string]$uid) { throw "SSH prerequisite must belong to the controller user: $name" }
+    $parent = $file.Directory
+    while ($parent) {
+      $entry = Get-Item -LiteralPath $parent.FullName -Force -ErrorAction Stop
+      if ($entry.LinkType) { throw "SSH prerequisite ancestors must not be symlinks: $name" }
+      $metadata = & stat -c '%u:%a' -- $parent.FullName
+      if ($LASTEXITCODE -or $metadata -notmatch '^([0-9]+):([0-7]{3,4})$') { throw 'Could not verify controller directory ownership' }
+      $directoryOwner = $Matches[1]; $mode = [Convert]::ToInt32($Matches[2],8)
+      if ($directoryOwner -ne '0' -and $directoryOwner -ne [string]$uid) { throw 'Controller credential ancestors must belong to root or the current user' }
+      $trustedSticky = $directoryOwner -eq '0' -and ($mode -band 512) -ne 0
+      if (($mode -band 18) -ne 0 -and -not $trustedSticky) { throw 'Controller credential ancestors allow untrusted replacement' }
+      $parent = $parent.Parent
+    }
+  }
+  $null = Get-Command ansible-playbook -ErrorAction Stop
+}
+
 function Invoke-AtkValidate {
   param([string] $Id, [string] $Address)
+  if ($script:Atk.DryRun) { return $false }
+  Assert-AtkAzureValidationController
+  if ($Address -notmatch '^[0-9.]+$') { throw 'validation requires the bound target IPv4' }
   $play = Join-Path $AtkKit 'ansible/validate.yml'
-  if (-not (Test-Path -LiteralPath $play -PathType Leaf)) { Write-AtkLog 'ansible/validate.yml is not in this kit: the test migration is not validated'; return 'failed' }
-  $ok = Invoke-AtkStep "validate the test migration of $Id" {
-    & ansible-playbook -i $Inventory $play --limit (Get-AtkItem -Id $Id).name -e validate_phase=test -e "validate_item=$Id" -e "validate_address=$Address" | Out-Host
-    $LASTEXITCODE -eq 0
+  if (-not (Test-Path -LiteralPath $play -PathType Leaf)) { throw 'ansible/validate.yml is missing' }
+  $dir = Join-Path ([IO.Path]::GetTempPath()) ('atk-azure-validation-' + [guid]::NewGuid().ToString('N'))
+  $null = New-Item -ItemType Directory -Path $dir
+  try {
+    & chmod 700 -- $dir
+    if ($LASTEXITCODE) { throw 'could not protect validation directory' }
+    $inventory = Join-Path $dir 'inventory.json'
+    $varsFile = Join-Path $dir 'vars.json'
+    @{ all = @{ hosts = @{ atk_azure_test_target = @{} } } } | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath $inventory -Encoding utf8NoBOM
+    @{ atk_kit = $AtkKit; atk_root = $AtkRoot; atk_status = $(if ($env:ATK_STATUS_DIR) { $env:ATK_STATUS_DIR } else { Join-Path $AtkRoot 'status' }); atk_wave = (Get-AtkServer $Id).wave; atk_item_id = $Id; validate_phase = 'test'; ansible_host = $Address; ansible_user = $env:ATK_AZURE_SSH_USER; ansible_ssh_private_key_file = $env:ATK_AZURE_SSH_PRIVATE_KEY; ansible_connection = 'ssh'; ansible_ssh_common_args = ("-o StrictHostKeyChecking=yes -o UserKnownHostsFile='" + $env:ATK_AZURE_SSH_KNOWN_HOSTS + "'") } | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $varsFile -Encoding utf8NoBOM
+    & chmod 600 -- $inventory $varsFile
+    if ($LASTEXITCODE) { throw 'could not protect validation input files' }
+    & ansible-playbook -i $inventory $play --limit atk_azure_test_target -e ("@$varsFile") | Out-Host
+    return ($LASTEXITCODE -eq 0)
+  } finally {
+    foreach ($leaf in 'inventory.json','vars.json') { $path = Join-Path $dir $leaf; if (Test-Path -LiteralPath $path) { Remove-Item -LiteralPath $path -Force } }
+    if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Force }
   }
-  if ($ok -eq $true) { return 'passed' }
-  return 'failed'
 }
 `;
 
 const V = {
   prepare: code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
-$rg = Get-AtkMigrateGroup
+Connect-AtkAzure
+$context = Get-AtkAzureBindingContext -Id $Id
+$Project = $context.scope.projectName
+$rg = $context.scope.projectResourceGroup
 $lz = Get-AtkLandingZone
-if (-not (Get-AzMigrateProject -Name $Project -ResourceGroupName $rg -ErrorAction SilentlyContinue)) {
-  Invoke-AtkStep "create the Azure Migrate project $Project" { $null = New-AzMigrateProject -Name $Project -ResourceGroupName $rg -Location $lz.location }
-}
+$d = Get-AtkDiscovered $Id
+if (-not $d) { Set-AtkOutcome failed 'No exact owner-bound source in the existing Migrate project'; return }
 if ($s.sourceType -eq 'Physical') {
   $ip = $env:AZ_MIGRATE_APPLIANCE_IP
   if (-not $ip) { Stop-Atk 3 'AZ_MIGRATE_APPLIANCE_IP is not set: the replication appliance the Mobility service registers with' }
@@ -286,8 +378,8 @@ if (-not $d) { Set-AtkOutcome failed "not discovered by the Azure Migrate applia
 Set-AtkOutcome succeeded '' -State prepared -Data @{ machineId = $d.Id }
 `,
   replicate: code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
+Connect-AtkAzure
 if ($s.sourceType -eq 'Physical') {
   $item = Get-AtkMigrationItem $Id
   if (-not $item) { Set-AtkOutcome failed 'replication is not enabled: enable it in the Azure Migrate portal (README, step 3)'; return }
@@ -301,28 +393,34 @@ if (-not $r) {
   $d = Get-AtkDiscovered $Id
   if (-not $d) { Set-AtkOutcome failed 'not discovered by the Azure Migrate appliance: run prepare'; return }
   $lz = Get-AtkLandingZone
+  $context = Get-AtkAzureBindingContext -Id $Id
+  $networks = Get-AtkAzureVmwareNetworks -Server $s -Binding $context.binding -Scope $context.scope
   $p = @{
     MachineId = $d.Id
     TargetVMName = $s.vmName
-    TargetResourceGroupId = "/subscriptions/$($lz.subscription_id)/resourceGroups/$(Get-AtkTargetGroup $s.network)"
-    TargetNetworkId = $lz.network_ids[$s.network]
-    TargetSubnetName = Get-AtkSubnetName $s.subnet
-    TestNetworkId = $lz.network_ids[$s.testNetwork]
-    TestSubnetName = Get-AtkSubnetName $s.testSubnet
+    TargetResourceGroupId = "/subscriptions/$($lz.subscription_id)/resourceGroups/$($networks.targetResourceGroup)"
+    TargetNetworkId = $networks.targetNetworkId
+    TargetSubnetName = $networks.targetSubnetName
+    TestNetworkId = $networks.testNetworkId
+    TestSubnetName = $networks.testSubnetName
     TargetVMSize = $s.size
     LicenseType = $s.licenseType
     PerformAutoResync = 'true'
   }
   if ($s.zone) { $p.TargetAvailabilityZone = $s.zone }
   $cmd = Get-Command -Name 'New-AzMigrateServerReplication'
+  if (-not $cmd.Parameters.ContainsKey('VMTag')) { throw 'Installed Az.Migrate must support VMTag for the qualified ownership binding' }
   $optional = @{ SqlServerLicenseType = $s.sqlServerLicenseType; LinuxLicenseType = $s.linuxLicenseType; TargetSecurityType = $s.securityType }
   foreach ($k in @($optional.Keys | Sort-Object)) {
     if (-not $optional[$k]) { continue }
     if ($cmd.Parameters.ContainsKey($k)) { $p[$k] = $optional[$k] } else { Write-AtkLog "this Az.Migrate has no -$k; it is left at the service default" }
   }
   $tags = @{ atk_plan = $AtkPlan8; atk_item = $Id; atk_wave = [string] $s.wave }
-  if ($cmd.Parameters.ContainsKey('VMTag')) { $p.VMTag = $tags }
+  $p.VMTag = $tags
   $disks = @($d.Disk)
+  if ($disks.Count -ne 1) { throw 'The qualified VMware profile requires exactly one owner-bound disk; no inferred boot-disk order' }
+  Assert-AtkAzureTargetNameAbsent -Id $Id
+  Assert-AtkAzureTargetNameAbsent -Id $Id -Test
   Invoke-AtkStep "enable replication of $($s.name)" {
     if ($disks.Count -gt 1) {
       $p.DiskToInclude = @(for ($i = 0; $i -lt $disks.Count; $i++) { New-AzMigrateDiskMapping -DiskID $disks[$i].Uuid -IsOSDisk $(if ($i -eq 0) { 'true' } else { 'false' }) -DiskType $s.diskType })
@@ -343,10 +441,13 @@ $pct = [int] $r.ProviderSpecificDetail.InitialSeedingProgressPercentage
 Set-AtkOutcome succeeded '' -State replicating -Data @{ progressPct = $pct; migrationState = $state }
 `,
   test: code`
-Connect-AtkAzure
+Clear-AtkAzureTestReceipt -Id $Id -DryRun:$script:Atk.DryRun
 $s = Get-AtkServer $Id
+Connect-AtkAzure
 $lz = Get-AtkLandingZone
 $group = Get-AtkTargetGroup $s.network
+$context = Get-AtkAzureBindingContext -Id $Id
+$networks = Get-AtkAzureVmwareNetworks -Server $s -Binding $context.binding -Scope $context.scope
 if ($s.sourceType -eq 'Physical') {
   $item = Get-AtkMigrationItem $Id
   if (-not $item) { Set-AtkOutcome failed 'replication is not enabled: enable it in the Azure Migrate portal'; return }
@@ -362,45 +463,48 @@ if ($s.sourceType -eq 'Physical') {
 } else {
   $r = Get-AtkReplication $Id
   if (-not $r) { Set-AtkOutcome failed 'not replicating: run replicate'; return }
-  if ($r.TestMigrateState -eq 'TestMigrationSucceeded') { Set-AtkOutcome skipped 'a test migration is already up' -State testing -Data (Get-AtkVmData $group "$($s.vmName)-test"); return }
-  if ($r.MigrationState -ne 'Replicating') { Set-AtkOutcome failed "a test migration needs Replicating; it is $($r.MigrationState)"; return }
-  $job = Invoke-AtkStep "test migration of $($s.name)" { Start-AzMigrateTestMigration -TargetObjectID $r.Id -TestNetworkID $lz.network_ids[$s.testNetwork] }
-  if (-not $job) { Set-AtkOutcome succeeded 'dry run: the test migration was printed' -State testing; return }
-  Wait-AtkJob $job 'test migration'
+  if ($r.TestMigrateState -ne 'TestMigrationSucceeded') {
+    if ($r.MigrationState -ne 'Replicating') { Set-AtkOutcome failed "a test migration needs Replicating; it is $($r.MigrationState)"; return }
+    Assert-AtkAzureTargetNameAbsent -Id $Id -Test
+    $job = Invoke-AtkStep "test migration of $($s.name)" { Start-AzMigrateTestMigration -TargetObjectID $r.Id -TestNetworkID $networks.testNetworkId }
+    if (-not $job) { if (-not $script:Atk.DryRun) { throw 'Azure Migrate returned no test job' }; Set-AtkOutcome skipped 'dry run: no test validation or passing receipt' -State testing; return }
+    Wait-AtkJob $job 'test migration'
+  }
 }
-$data = Get-AtkVmData $group "$($s.vmName)-test"
-$passed = Invoke-AtkValidate $Id ([string] $data.targetIpv4)
-Set-AtkId -Path azure-migrate -Key "test:$Id" -Value $passed
-$data.validated = $passed
+$binding = Get-AtkAzureCurrentTestBinding -Id $Id
+$passed = Invoke-AtkAzureBoundTestValidation -Id $Id -Binding $binding -Validate { param($itemId,$address) Invoke-AtkValidate $itemId $address } -ReadCurrentBinding { Get-AtkAzureCurrentTestBinding -Id $Id } -DryRun:$script:Atk.DryRun
+$data = @{ vmId = $binding.targetVmId; targetIpv4 = $binding.targetIpv4; validated = $passed }
+if (-not $passed) { Set-AtkOutcome failed 'Current bound test target did not pass validation' -State testing -Data $data; return }
 Set-AtkOutcome succeeded '' -State testing -Data $data
 `,
   'test-cleanup': code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
-$passed = [string] (Get-AtkId -Path azure-migrate -Key "test:$Id")
+Connect-AtkAzure
+$passed = $false
+try { $currentBinding = Get-AtkAzureCurrentTestBinding -Id $Id; $passed = Test-AtkAzureCurrentTestPassed -Id $Id -Binding $currentBinding -DryRun:$script:Atk.DryRun } catch { $passed = $false }
 if ($s.sourceType -eq 'Physical') {
   $item = Get-AtkMigrationItem $Id
   if (-not $item) { Set-AtkOutcome failed 'replication is not enabled'; return }
-  if ($item.properties.testMigrateState -in @('None', 'TestMigrationCleanupSucceeded', $null)) { Set-AtkOutcome skipped 'no test migration to clean up' -Data @{ passed = ($passed -eq 'passed') }; return }
+  if ($item.properties.testMigrateState -in @('None', 'TestMigrationCleanupSucceeded', $null)) { Set-AtkOutcome skipped 'no test migration to clean up' -Data @{ passed = $passed }; return }
   $done = Invoke-AtkStep "clean up the test migration of $($s.name)" { $null = Invoke-AtkAzRest POST "$($item.id)/testMigrateCleanup" @{ properties = @{ comments = 'atk test cleanup' } }; $true }
   if ($done) { $null = Wait-AtkUntil -Minutes 60 -IntervalSeconds 30 { (Get-AtkMigrationItem $Id).properties.testMigrateState -notin @('TestMigrationSucceeded', 'TestMigrationCleanupInProgress') } }
 } else {
   $r = Get-AtkReplication $Id
   if (-not $r) { Set-AtkOutcome failed 'not replicating'; return }
-  if ($r.TestMigrateState -in @('None', 'TestMigrationCleanupSucceeded', $null, '')) { Set-AtkOutcome skipped 'no test migration to clean up' -Data @{ passed = ($passed -eq 'passed') }; return }
+  if ($r.TestMigrateState -in @('None', 'TestMigrationCleanupSucceeded', $null, '')) { Set-AtkOutcome skipped 'no test migration to clean up' -Data @{ passed = $passed }; return }
   $job = Invoke-AtkStep "clean up the test migration of $($s.name)" { Start-AzMigrateTestMigrationCleanup -TargetObjectID $r.Id }
   Wait-AtkJob $job 'test migration clean-up'
 }
-Set-AtkOutcome succeeded '' -Data @{ passed = ($passed -eq 'passed') }
+Set-AtkOutcome succeeded '' -Data @{ passed = $passed }
 `,
   cutover: code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
+Connect-AtkAzure
 $group = Get-AtkTargetGroup $s.network
 if ($s.sourceType -eq 'Physical') {
   $item = Get-AtkMigrationItem $Id
   if (-not $item) { Set-AtkOutcome failed 'replication is not enabled'; return }
-  if ($item.properties.migrationState -eq 'MigrationSucceeded') { Set-AtkOutcome skipped 'already migrated' -State cut-over -Data (Get-AtkVmData $group $s.vmName); return }
+  if ($item.properties.migrationState -eq 'MigrationSucceeded') { Set-AtkOutcome skipped 'already migrated' -State cut-over -Data (Get-AtkVmData -Id $Id); return }
   if ($item.properties.migrationState -ne 'Replicating') { Set-AtkOutcome failed "migration needs Replicating; it is $($item.properties.migrationState)"; return }
   $body = @{ properties = @{ providerSpecificDetails = @{ instanceType = 'InMageRcm'; performShutdown = 'true' } } }
   $started = Invoke-AtkStep "migrate $($s.name), shutting the source down" { $null = Invoke-AtkAzRest POST "$($item.id)/migrate" $body; $true }
@@ -410,32 +514,34 @@ if ($s.sourceType -eq 'Physical') {
 } else {
   $r = Get-AtkReplication $Id
   if (-not $r) { Set-AtkOutcome failed 'not replicating'; return }
-  if ($r.MigrationState -eq 'MigrationSucceeded') { Set-AtkOutcome skipped 'already migrated' -State cut-over -Data (Get-AtkVmData $group $s.vmName); return }
+  if ($r.MigrationState -eq 'MigrationSucceeded') { Set-AtkOutcome skipped 'already migrated' -State cut-over -Data (Get-AtkVmData -Id $Id); return }
   if ($r.MigrationState -ne 'Replicating') { Set-AtkOutcome failed "migration needs Replicating; it is $($r.MigrationState)"; return }
+  Assert-AtkAzureTargetNameAbsent -Id $Id
   $job = Invoke-AtkStep "migrate $($s.name): final sync, then the source is turned off" { Start-AzMigrateServerMigration -TargetObjectID $r.Id -TurnOffSourceServer }
-  if (-not $job) { Set-AtkOutcome succeeded 'dry run: the migration was printed' -State cut-over; return }
+  if (-not $job) { if (-not $script:Atk.DryRun) { throw 'Azure Migrate returned no migration job' }; Set-AtkOutcome skipped 'dry run: migration was not performed' -State cut-over; return }
   Wait-AtkJob $job 'migration'
 }
-Set-AtkOutcome succeeded '' -State cut-over -Data (Get-AtkVmData $group $s.vmName)
+Set-AtkOutcome succeeded '' -State cut-over -Data (Get-AtkVmData -Id $Id)
 `,
   commit: code`
 $null = Get-AtkServer $Id
 Set-AtkOutcome skipped 'Azure Migrate stops replication at migration; complete it with finalize'
 `,
   rollback: code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
+Connect-AtkAzure
 $group = Get-AtkTargetGroup $s.network
+$boundTarget = Get-AtkVmData -Id $Id
 $vm = Get-AzVM -ResourceGroupName $group -Name $s.vmName -Status -ErrorAction SilentlyContinue
-if (-not $vm) { Set-AtkOutcome skipped 'no migrated VM: nothing to stop; restart the source through its adapter'; return }
+if (-not $vm -or $vm.Id -ine $boundTarget.targetVmId -or [string]$vm.VmId -ine $boundTarget.targetVmInstanceId) { throw 'Rollback target is missing or its native incarnation changed' }
 if (@($vm.Statuses | Where-Object { $_.Code -eq 'PowerState/running' }).Count -gt 0) {
   Invoke-AtkStep "stop the Azure VM $($s.vmName) (kept for analysis)" { $null = Stop-AzVM -ResourceGroupName $group -Name $s.vmName -Force }
 }
 Set-AtkOutcome succeeded 'the Azure VM is stopped and kept; the wave restarts the source through its adapter and reverts DNS' -Data @{ vmId = $vm.Id; replicationKept = $false }
 `,
   finalize: code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
+Connect-AtkAzure
 if ($s.sourceType -eq 'Physical') {
   $item = Get-AtkMigrationItem $Id
   if (-not $item) { Set-AtkOutcome skipped 'already complete'; return }
@@ -449,8 +555,8 @@ Invoke-AtkStep "complete the migration of $($s.name)" { $null = Remove-AzMigrate
 Set-AtkOutcome succeeded 'migration completed: replication removed'
 `,
   status: code`
-Connect-AtkAzure
 $s = Get-AtkServer $Id
+Connect-AtkAzure
 if ($s.sourceType -eq 'Physical') {
   $item = Get-AtkMigrationItem $Id
   if (-not $item) { Set-AtkOutcome skipped 'replication is not enabled yet'; return }
@@ -600,20 +706,24 @@ export const AZURE_MOBILITY_PLAYBOOK = `---
 function readme(project: string, hasAgent: boolean): string {
   return `# Azure Migrate (\`azure-migrate\`, \`azure-migrate-hyperv\`, \`azure-migrate-agent\`)
 
-\`azmigrate.ps1\` uses Az.Migrate (https://learn.microsoft.com/en-us/powershell/module/az.migrate/): azurerm has no Azure Migrate resource and \`az migrate\` covers Azure Local only. The Azure Migrate project is \`${project}\` (set AZ_MIGRATE_PROJECT to use another).
+\`azmigrate.ps1\` uses Az.Migrate (https://learn.microsoft.com/en-us/powershell/module/az.migrate/): azurerm has no Azure Migrate resource and \`az migrate\` covers Azure Local only. The existing Azure Migrate project/account is selected exclusively by the strict owner binding file; generated names and environment overrides do not select another project.
 
 ## Order of operations
 
-1. **The appliance** (runbook step): deploy the Azure Migrate appliance (OVA or VHD, then its configuration manager) and let it discover the sources. \`prepare\` checks each server is discovered and creates the project when it is missing.
+1. **Owner prerequisite:** register the VMware appliance in the existing, reviewed commercial Azure Migrate project and let it discover the sources. No project is created by this execution profile. Supply ATK_AZURE_VMWARE_BINDINGS pointing to the reviewed plan/account/tenant/project, exact discovered ARM ID, explicitly selected UUID provenance, vCenter, sole disk UUID and distinct test-network/subnet keys. Display names are never discovery identifiers. The review must address test-network routing and separation; differing VNet IDs alone do not prove isolation.
 2. \`azmigrate.ps1 prepare\` prepares the replication infrastructure (agentless VMware or Hyper-V) in the landing zone's region.
 ${hasAgent ? `3. **Agent-based servers** (\`azure-migrate-agent\`): \`prepare\` installs the Mobility service (\`ansible/azure-mobility.yml\`) and registers it with the replication appliance (AZ_MIGRATE_APPLIANCE_IP; the passphrase from the vault). Then enable replication for them in the Azure Migrate portal, at most ten servers a batch: the Az.Migrate cmdlets drive agentless VMware and Hyper-V only. From there the script reads, tests and migrates them through the Site Recovery REST API.\n` : ''}4. \`replicate\` enables replication (agentless) and reports the initial seeding until the server is Replicating.
-5. \`test\` runs a test migration into the test network, and validates it; \`test-cleanup\` removes it.
+5. \`test\` invalidates previous receipts before lookup or launch, then runs or revalidates the existing test guest. It binds source, replication, actual VM ARM ID and incarnation GUID, private IP, subnet and current configuration. Validation must pass and a fresh native target read must still match. DryRun never creates a passing receipt. \`test-cleanup\` accepts only a current matching receipt, then removes the test migration; absence of a current test VM cannot reuse an old pass.
 6. \`cutover\` migrates with **-TurnOffSourceServer** (agent: \`performShutdown\`): the final sync, then the source is shut down.
 7. \`finalize\` completes the migration (the replication is removed).
 
 \`rollback\` stops the Azure VM (kept for analysis); the wave restarts the source through its adapter. Azure Migrate has no reverse replication.
 
 ## Environment
+
+The locally qualified execution contract is VMware agentless, commercial Azure, Ubuntu22.04 and one explicitly identified disk. Hyper-V, agent-based, Government, other OS and multidisk declarations remain visible but execution is held pending their own qualification; no fallback path is selected.
+
+Use a protected Linux controller with PowerShell7, the declared Az modules, Terraform and Ansible. Adopted disks retain existing guest accounts: the tool does not install an ansible account or key. Set ATK_AZURE_SSH_USER to an existing authorized guest user, ATK_AZURE_SSH_PRIVATE_KEY and ATK_AZURE_SSH_KNOWN_HOSTS to absolute regular owner-owned mode400/600 files. The owner must obtain and pin the actual test endpoint host key through a trusted channel. Validation uses a private temporary single-target inventory, the verified target IP, strict host-key checking and the correct atk_item_id; source inventory addresses cannot substitute for the target. No SSH or Azure operation is run by local syntax/model checks.
 
 AZURE_FEDERATED_TOKEN_FILE with AZURE_CLIENT_ID and AZURE_TENANT_ID (a federated service principal), else the managed identity (Connect-AzAccount -Identity). ATK_TF_AZURE_DIR (default terraform/azure), AZ_MIGRATE_RESOURCE_GROUP (default the landing zone's shared group), AZ_MIGRATE_PROJECT, AZ_MIGRATE_VAULT and AZ_SITE_RECOVERY_API_VERSION (agent path), AZ_MIGRATE_APPLIANCE_IP, ATK_AZ_MOBILITY_LINUX and ATK_AZ_MOBILITY_WINDOWS (the installers), ATK_INVENTORY.
 
@@ -632,8 +742,8 @@ function files(items: readonly ManifestItem[], ctx: PathContext): Record<string,
   const script = psScript({
     file: AZMIGRATE_SCRIPT,
     paths: PATHS,
-    summary: 'Azure Migrate: agentless VMware and Hyper-V through Az.Migrate, agent-based through the Mobility service and the Site Recovery API.',
-    commands: ['terraform', ...(hasAgent ? ['ansible-playbook'] : [])],
+    summary: 'Azure Migrate: owner-bound commercial VMware agentless Ubuntu22.04 single-disk execution; other declared paths are review-only until qualified.',
+    commands: ['terraform', 'ansible-playbook'],
     modules: ['Az.Accounts', 'Az.Migrate', 'Az.Compute', 'Az.Network', 'Az.Resources'],
     functions: FUNCTIONS(project, ctx.settings.lagSeconds.server),
     verbs: V,

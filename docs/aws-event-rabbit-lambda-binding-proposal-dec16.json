@@ -1,0 +1,74 @@
+{
+  "kind": "archtoolkit.aws-event-rabbit-lambda-binding-proposal",
+  "v": 1,
+  "date": "2026-12-16",
+  "status": "READ_ONLY_CONTRACT_PROPOSAL",
+  "existingSource": [
+    "src/cloud/aws-new-event-driven-profile.ts",
+    "src/terraform/blueprints/patterns/serverless.ts",
+    "src/terraform/blueprints/patterns/messaging.ts",
+    "src/multicloud/plan/aws-new-event-infrastructure.ts"
+  ],
+  "confirmedGaps": [
+    "No explicit MQ-to-Lambda selection or event-source mapping",
+    "Broker administrator is the only generated broker user; never reuse as application identity",
+    "No queue/vhost/application secret provisioning",
+    "No broker-specific poller network or Lambda/STS/Secrets Manager private endpoints",
+    "Lambda role has ENI/logging/XRay policies but no exact broker/secret access"
+  ],
+  "primaryFacts": [
+    {
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/with-mq.html",
+      "facts": [
+        "MQ and Lambda must be in the same account.",
+        "RabbitMQ integration uses PLAIN via Secrets Manager and AMQP0-9-1 queue consumption.",
+        "Processing is at least once; duplicates and whole-batch retries require idempotent owner code.",
+        "MQ mapping function timeout is limited to14minutes."
+      ]
+    },
+    {
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/process-mq-messages-with-lambda.html",
+      "facts": [
+        "The source broker network determines poller access; the function VPC configuration alone does not establish it.",
+        "Verified initial on-demand private mode requires Lambda, STS and Secrets Manager interface endpoints or reviewed NAT connectivity.",
+        "Broker/poller5671 and endpoint443 ingress/egress, privateDNS and service-principal endpoint policies must be explicit.",
+        "Required function-role permissions include mq DescribeBroker, secret GetSecretValue, ENI describes/create/delete and logs; customer-key secrets also require Decrypt."
+      ]
+    },
+    {
+      "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-simple-auth-broker-users.html",
+      "facts": [
+        "RabbitMQ application users and vhost/queue permissions are managed through RabbitMQ management API/web console, not Amazon MQ Users API.",
+        "Initial broker credentials create an administrator; application consumer identity must be distinct.",
+        "Configure/write/read permissions require explicit queue-scoped owner intent; guest is not supported."
+      ]
+    },
+    {
+      "source": "https://docs.aws.amazon.com/lambda/latest/dg/services-mq-params.html",
+      "facts": [
+        "Mapping binds broker, function, queue, BASIC_AUTH secret and VIRTUAL_HOST.",
+        "Explicitly create disabled; API defaults otherwise enable processing."
+      ]
+    }
+  ],
+  "recommendedFiniteContract": {
+    "selection": "Existing Event component editor: explicit RabbitMQ queue to this Lambda; none preserves existing infrastructure-only behavior.",
+    "scope": "Same commercial account/region and exact existing generated environment broker/function. Initial on-demand polling only; no inferred S3 notification, producer or reverse direction.",
+    "ownerPrerequisites": "Exact existing queue/vhost, distinct nonadministrator consumer username, protected application Secrets Manager ARN and matching customer KMS ARN; no credentials in Plan/settings/Terraform defaults.",
+    "infrastructure": "Reuse current resources and names; add narrow source/poller network rules, private service endpoints and exact broker/secret role permissions only under explicit opt-in.",
+    "setup": "Prepare-default owner-run helper binds actual reviewed Terraform outputs and expected account/region/source snapshot. Explicit execution preflights DescribeBroker/GetFunction/secret metadata and queue/vhost application identity via private TLS management API; no secret logging. Create exact event-source mapping disabled, then separate explicit reviewed enable.",
+    "runtimeData": "No fabricated message, sample payload, producer, consumer success or readiness claim. Do not consume or send test messages during generation/local checks.",
+    "credentialHandling": "Administrator used only for separate explicit management operations, never copied into the Lambda authentication secret. No secret literal export or automatic privilege escalation.",
+    "identityProvisioning": "Initial recommendation requires existing owner queue/user/secret; optional later queue/vhost/user creation is a distinct variant, not silently implied."
+  },
+  "technicalSeam": "Lambda and MQ are separate scoped StackItems. Do not reference unscoped aws_mq_broker.app from Lambda IR. Preserve current resource addresses by using a narrow owner-run mapping helper bound to actual output ARNs, or exact parsed owned-address bridge IR; no HCL text replacement or silent state/resource renaming.",
+  "verificationPlan": [
+    "Focused pure validation and pinned SDK/HTTP modeled prepare/execute/held cases without AWS/SQL/messages",
+    "Source-only fixed existing infrastructure opt-out byte preservation",
+    "One real existing Event Component Edit/Save/reload/Reports opt-in journey",
+    "Validate only changed real Terraform roots; mapping readiness remains unverified"
+  ],
+  "notImplemented": true,
+  "awsCalls": 0,
+  "sharedSourceEdits": false
+}

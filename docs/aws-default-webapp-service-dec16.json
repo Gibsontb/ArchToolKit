@@ -1,0 +1,86 @@
+{
+  "status": "FINITE_CURRENT_DEFAULT_WEBAPP_OWNER_ARTIFACT_WORKFLOW_LOCALLY_QUALIFIED",
+  "rootRecordExecutedOnce": true,
+  "date": "2026-12-16",
+  "scope": "Current commercial default web-app: existing .NET8 AL2023 Elastic Beanstalk + PostgreSQL16 RDS + default Valkey8.0 cache, actual selected dev/prod Foundation, owner-existing S3 application artifact and HTTPS prerequisites. No replacement of default tier choices.",
+  "initialGenuineJourney": ".work/tmp/aws-default-webapp-audit-m282ze/report.json",
+  "publicFoundationUi": ".work/tmp/default-webapp-public-foundation-ui-jnP2bm/report.json",
+  "finalReport": ".work/tmp/aws-default-webapp-working-report-fNDAq5/report.json",
+  "finalArchive": "C:\\Users\\gibso\\OneDrive\\Documents\\GitHub\\ArchToolKit\\.work\\tmp\\aws-default-webapp-working-report-fNDAq5\\default-webapp-project.zip",
+  "finalArchiveSha256": "b175a6a217ed1f4dfe0e02e24e27008a329c40ba48be1b73e0e918ba9cfb4310",
+  "currentSourceExact": ".work/tmp/aws-default-webapp-working-report-fNDAq5/current-source-exact.json",
+  "provider": ".work/tmp/aws-default-webapp-working-report-fNDAq5/provider-validation/report.json",
+  "portable": ".work/tmp/default-webapp-settings-ui-KK6T4u/report.json",
+  "sourceOnlyEarlyProfile": ".work/tmp/webapp-artifact-source-provider-sClEvb/report.json",
+  "source": [
+    "src/multicloud/plan/aws-default-webapp.ts",
+    "src/multicloud/plan/aws-default-webapp-environments.ts",
+    "src/multicloud/plan/aws-default-webapp-procedure.ts",
+    "src/multicloud/plan/managed-foundation-network.ts",
+    "src/cloud/aws-new-webapp-profile.ts",
+    "src/terraform/blueprints/patterns/paas.ts",
+    "src/terraform/blueprints/patterns/data-services.ts"
+  ],
+  "tests": [
+    "src/cloud/aws-new-webapp-profile.test.ts",
+    "src/multicloud/plan/aws-default-webapp.test.ts",
+    "src/multicloud/plan/managed-foundation-network.test.ts",
+    "src/multicloud/plan/aws-default-webapp-project.test.ts"
+  ],
+  "actualFlow": {
+    "initialHomepageNewService": true,
+    "initialPlanImport": false,
+    "initialInventoryImport": false,
+    "defaultComponents": [
+      "paas-web",
+      "managed-db",
+      "managed-cache"
+    ],
+    "explicitVmReplacements": false,
+    "normalNineSteps": true,
+    "originalPrivateSubnets": 12,
+    "actualPublicSubnetUiAdditions": 4,
+    "finalSubnets": 16,
+    "finalStep": "Supported actual previously created UI Plan input, public Save/reload, normal Reports export; no internal state writes.",
+    "logicalTrackingItems": 3,
+    "actualPerEnvironmentTargets": 3,
+    "actualTargetCount": 6,
+    "artifactPayloadIncluded": false,
+    "actualAwsOperations": 0
+  },
+  "qualifiedSoftware": [
+    "Exact component/source-free ownership, selected environment policy and actual transformed RDS/Foundation network binding; public ALB uses actual public-purpose subnets while app/DB remain private.",
+    "Profile-only owner artifact bucket/key/version label, ACM ARN and owned FQDN required Terraform variables without defaults; actual ApplicationVersion resource is the environment version dependency.",
+    "Actual source bucket_region and SSE-S3 object metadata preconditions; object download_body=false. No artifact S3 object, source bundle or sample payload is generated.",
+    "Dedicated Beanstalk EC2 instance profile/WebTier plus exact object GetObject policy. Same-account bucket ownership is an explicit ExpectedBucketOwner preflight prerequisite, not an automatically verified fact.",
+    "HTTPS443 and disabled HTTP80 through Beanstalk option settings; actual account/region certificate ARN binding and actual EB-owned ALB WAF association. No second listener/ALB Terraform owner.",
+    "Four application-owned private interface endpoints for Beanstalk/health/CloudFormation/SQS; Foundation S3/logs reused. Regional EBS-encryption-by-default read/precondition, no automatic account change.",
+    "Actual runtime/class/min/max and Valkey engine/version/node class/replicas/MultiAZ recorded separately from generic planning recommendations; unsupported recorded cache engine/capacity/HA/licensing edits held.",
+    "Actual per-environment EB/RDS/cache resource addresses; no guest/source/collectors/Packer/pending/migration runner or synthetic VMware retirement.",
+    "Portable exact wrapper IDs, durable profile/env/network/exposure/TLS/WAF context; custom app update/save/reload retains actual Terraform and required variables. Missing/tampered context withholds the entire mixed ZIP.",
+    "Plain legacy EB/cache builder outputs retain captured pre-change hashes; existing EKS, Windows, Linux/RDS and managed-RDS focused regressions pass."
+  ],
+  "limits": [
+    "Local UI/schema/source qualification only: no live Terraform apply, AWS API execution, real artifact access, DNS/certificate ownership, private bootstrap, web app/SQL/cache functional acceptance, backup restore, CI/OIDC, licensing, CMVP/FIPS or agency authorization verified.",
+    "Frontdoor TLS terminates at ALB; backend is private HTTP. Passthrough/end-to-end trusted TLS declarations are held.",
+    "Owner must prepare a published reviewed .NET8 bundle including offline dependencies and separately approved application identity/configuration/secret access. The tool does not invent application code, users, schemas, grants or connection strings.",
+    "The artifact must be owner-existing same-region SSE-S3 with immutable object key; customer SSE-KMS artifact grant design is outside this finite contract.",
+    "Distinct new Foundation VPCs per selected environment provide one private-DNS endpoint owner; existing-VPC endpoint adoption/shared-network multi-environment ownership are held.",
+    "Actual cache defaults are Valkey8.0/cache.r7g.large/MultiAZ, distinct from the unedited Redis placeholder/model recommendation. No capacity, SLO/HA entitlement, linear nonproduction cost or savings promise.",
+    "Normal browser proof is PostgreSQL16/default.NET8/Valkey8.0; other runtimes/engines/cache topologies and GovCloud default web-app are outside qualification. Standalone unsliced Terraform/application slices are held; use full Reports.",
+    "Early source-only sClEvb provider receipt predates added endpoint/S3 metadata checks; final actual four-root provider/current-source receipts are authoritative."
+  ],
+  "proposedRootRecorder": "tools/record-aws-default-webapp-service-dec16.mjs",
+  "independentArtifact": ".work/tmp/aws-default-webapp-working-report-fNDAq5/independent-artifact.json",
+  "independentArtifactStatus": "ROOT_VERIFIED",
+  "rootRecordedEvidence": {
+    "date": "2026-12-16",
+    "state": "FINITE_CURRENT_DEFAULT_WEBAPP_OWNER_ARTIFACT_WORKFLOW_LOCALLY_QUALIFIED",
+    "evidence": "docs/aws-default-webapp-service-dec16.json",
+    "actualProjectSha256": "b175a6a217ed1f4dfe0e02e24e27008a329c40ba48be1b73e0e918ba9cfb4310",
+    "broaderGateClosed": false,
+    "liveAcceptanceVerified": false,
+    "ownerArtifactPayloadIncluded": false,
+    "scope": "Current commercial default web-app: existing .NET8 AL2023 Elastic Beanstalk + PostgreSQL16 RDS + default Valkey8.0 cache, actual selected dev/prod Foundation, owner-existing S3 application artifact and HTTPS prerequisites. No replacement of default tier choices."
+  }
+}

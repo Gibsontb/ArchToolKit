@@ -1,3 +1,11 @@
+import{AWS_BACKUP_UPGRADE_FILE,AWS_BACKUP_UPGRADE_GUIDE}from'./aws-backup-upgrade.js';
+import{isNewMariaDbContext}from'./new-mariadb-context.js';
+import{newMariaDbMaxStorage}from'../../../cloud/aws-new-mariadb-defaults.js';
+import{isNewSqlServerContext}from'./new-sqlserver-context.js';
+import{newSqlServerMaxStorage}from'../../../cloud/aws-new-sqlserver-defaults.js';
+import{managedCommercialBlocks}from'../patterns/managed-environment-context.js';
+import{parseGovGreenfieldImage,                       }from'../../../multicloud/plan/aws-gov-greenfield.js';
+import{COMMERCIAL_WINDOWS_PROFILE_FLAG,commercialWindowsProfileEnabled,commercialWindowsProfileFindings}from'../../../cloud/aws-new-windows-profile.js';
 import{awsEbsPatternProcedure}from'../../aws-ebs-pattern-procedures.js';
 /**
  * AWS blueprints for a migration plan: landing zone, identity, connectivity,
@@ -429,6 +437,7 @@ function awsLandingZone()            {
         landingZoneLocal('aws', {
           prefix: q(lz.prefix),
           region: q(lz.region),
+          account_id: account,
           network_ids: byNet((n) => `aws_vpc.${n.id}.id`),
           subnet_ids: hcl(Object.fromEntries(Object.entries(subnetIds).map(([k, v]) => [k, e(v)])), 2),
           security_group_ids: hcl(Object.fromEntries(Object.entries(sgIds).map(([k, v]) => [k, e(v)])), 2),
@@ -713,7 +722,7 @@ const DEFAULT_VMS                                 = [
 /** The instance family, for a dedicated host: r7i of r7i.2xlarge. */
 const familyOfSize = (size        ) => size.split('.')[0] ?? size;
 
-function awsImageData(vms                   )                                                       {
+function awsImageData(vms                   , approved                    )                                                       {
   const blocks             = [];
   const exprFor = new Map                ();
   let n = 0;
@@ -724,7 +733,10 @@ function awsImageData(vms                   )                                   
     if (exprFor.has(key)) continue;
     n += 1;
     const label = `image_${n}`;
-    if (img.kind === 'aws-ssm') {
+    if(approved){
+      blocks.push(dat('aws_ami',label,{owners:[approved.owner]},[blk('filter',{name:'image-id',values:[approved.ami]}),blk('filter',{name:'architecture',values:[approved.architecture]}),blk('filter',{name:'state',values:['available']}),blk('filter',{name:'virtualization-type',values:['hvm']}),blk('filter',{name:'root-device-type',values:['ebs']})], 'Exact owner-reviewed existing GovCloud AMI; not a public catalog default.'));
+      exprFor.set(key,`data.aws_ami.${label}.id`);
+    } else if (img.kind === 'aws-ssm') {
       blocks.push(dat('aws_ssm_parameter', label, { name: img.parameter }, [], vm.imageKey));
       // insecure_value: a public AMI parameter is not a secret, and a sensitive value cannot key a for_each.
       exprFor.set(key, `data.aws_ssm_parameter.${label}.insecure_value`);
@@ -771,13 +783,20 @@ function awsCompute()            {
       }
       if (findings.some(finding => finding.severity === 'error')) return { files: {}                          , findings };
       const vms = parseVms(vmText, 'gp3', findings, valueOf(values, 'plan_id'), true);
+      const commercialWindows=commercialWindowsProfileEnabled(values[COMMERCIAL_WINDOWS_PROFILE_FLAG]);
+      if(commercialWindows){const profileFindings=commercialWindowsProfileFindings(values);if(profileFindings.some(f=>f.severity==='error'))return{files:{}                         ,findings:[...findings,...profileFindings]};}
+      const existingWindowsCertificateTransport=values.__atk_gov_existing_windows_certificate_transport==='true';
+      let approved                             ;try{if(values.__atk_gov_greenfield_linux_image)approved=parseGovGreenfieldImage(JSON.parse(String(values.__atk_gov_greenfield_linux_image)));}catch{return{files:{}                         ,findings:[error('tf.mig.gov-image','Invalid reviewed Gov Linux image binding.')]};}
+      if(approved&&(!vms.length||vms.some(vm=>vm.method!=='rebuild'||vm.os!==approved .os||vm.image?.kind!=='custom'||vm.image.variable!=='gov_approved_linux_ami')))return{files:{}                         ,findings:[error('tf.mig.gov-new-only','Reviewed Gov greenfield image supports only matching new Linux VM rows.')]};
+      if(existingWindowsCertificateTransport&&(!vms.length||vms.some(vm=>vm.method!=='replicate')||findings.some(f=>f.severity==='error')))return{files:{}                         ,findings:[...findings,error('tf.mig.gov-existing-only','The existing Gov Windows certificate transport only supports complete replicated VM rows; no guest bootstrap or rebuilt instance can be generated.',{path:'vms'})]};
       const keyed = vms.some(vm => !!vm.resourceKey);
       const lifecycle = (names                    = [])           => blk('lifecycle', {
         ...(names.length ? { ignore_changes: x(`[${names.join(', ')}]`) } : {}),
         ...(keyed ? { prevent_destroy: true } : {}),
-      });
+      },commercialWindows?[blk('precondition',{condition:x('data.aws_partition.commercial_windows_creation.partition == "aws"'),error_message:'The stock Windows Server 2022 infrastructure profile supports the commercial AWS partition only; no GovCloud/China fallback.'})]:[]);
       const sshVar = ident(valueOf(values, 'ssh_public_key_var', 'ssh_public_key'));
-      const { blocks: imageBlocks, exprFor } = awsImageData(vms);
+      const { blocks: imageBlocks, exprFor } = awsImageData(vms,approved);
+      if(approved)imageBlocks.push(dat('aws_ec2_instance_type','gov_approved_linux',{for_each:x('toset('+hcl([...new Set(vms.map(vm=>vm.size))])+')'),instance_type:x('each.value')}));
       const hostKey = (vm        ) => (vm.licence === 'dedicated-host' && vm.method === 'rebuild' ? `${familyOfSize(vm.size)}-${vm.zone}` : '');
       const hosts = new Map                                               ();
       for (const vm of vms) if (hostKey(vm)) hosts.set(hostKey(vm), { family: familyOfSize(vm.size), zoneIndex: vm.zoneIndex });
@@ -803,7 +822,8 @@ function awsCompute()            {
       const blocks                        = [
         TF(),
         ...consumerPreamble('aws', values),
-        sshKeyVariable(sshVar),
+        ...(approved||commercialWindows?[]:[sshKeyVariable(sshVar)]),
+        ...(commercialWindows?[dat('aws_partition','commercial_windows_creation',{})]:[]),
         cutoverVariable('the EC2 instance id (i-…) it was launched as', 'ResourceKey (immutable workload ID; legacy blank-key grids use Name)'),
         ...imageBlocks,
         {
@@ -814,8 +834,10 @@ function awsCompute()            {
             { name: 'mig_rebuild', value: x('{ for k, v in local.mig_vms : k => v if v.method == "rebuild" }') },
             { name: 'mig_replicated', value: x('{ for k, v in local.mig_vms : k => v if v.method == "replicate" }') },
             { name: 'mig_data_disks', value: x(hcl(disks, 1)) },
+            ...((existingWindowsCertificateTransport||approved||commercialWindows)?[]:[
             { name: 'mig_bootstrap_linux', value: x(cloudInit(`var.${sshVar}`)) },
             { name: 'mig_bootstrap_windows', value: x(winrmBootstrap(`${lz}.mgmt_cidrs`, 'powershell-tags')) },
+            ]),
             { name: 'mig_vm_ids', value: x('merge({ for k, v in aws_instance.vm : k => v.id }, { for k, v in aws_instance.replicated : k => v.id })') },
           ],
         },
@@ -848,7 +870,7 @@ function awsCompute()            {
           subnet_id: x('each.value.subnet'),
           vpc_security_group_ids: x('[each.value.security_group]'),
           iam_instance_profile: x(`${lz}.instance_profile`),
-          user_data: x(`each.value.kind == "windows" ? ${withHost('local.mig_bootstrap_windows', 'substr(each.value.name, 0, 15)')} : ${withHost('local.mig_bootstrap_linux', 'each.value.name')}`),
+          ...((existingWindowsCertificateTransport||approved||commercialWindows)?{}:{user_data: x(`each.value.kind == "windows" ? ${withHost('local.mig_bootstrap_windows', 'substr(each.value.name, 0, 15)')} : ${withHost('local.mig_bootstrap_linux', 'each.value.name')}`)}),
           ...(hosts.size > 0 ? { tenancy: x('each.value.host_key == "" ? null : "host"'), host_id: x('try(aws_ec2_host.mig[each.value.host_key].id, null)') } : {}),
           tags: x('merge(each.value.tags, { Name = each.value.name })'),
         }, [
@@ -856,7 +878,7 @@ function awsCompute()            {
           metadata,
           blk('root_block_device', { volume_type: x('each.value.boot_type'), volume_size: x('each.value.boot_gib'), encrypted: true, kms_key_id: x(`${lz}.kms_key_id`), delete_on_termination: true, tags: x('merge(each.value.tags, { Name = "${each.key}-boot" })') }),
           // A newer image or a changed bootstrap must not replace a running server.
-          lifecycle(['ami', 'user_data']),
+          ...(approved?[{...lifecycle(['ami','user_data']),blocks:[blk('precondition',{condition:x('contains(data.aws_ec2_instance_type.gov_approved_linux[each.value.size].supported_architectures, '+q(approved.architecture)+')'),error_message:'The selected EC2 type must support the reviewed existing AMI architecture.'})]}]:[lifecycle(['ami', 'user_data'])]),
         ]),
         res('aws_ebs_volume', 'data', {
           for_each: x('local.mig_data_disks'),
@@ -1004,7 +1026,7 @@ function awsDatabases()            {
         const common = {
           vpc_security_group_ids: x(`[${lz}.security_group_ids[${q(`${db.network}/db`)}]]`),
           db_subnet_group_name: x(`aws_db_subnet_group.${net}.name`),
-          network_type: x(`${lz}.ipv6[${q(db.network)}] ? "DUAL" : "IPV4"`),
+          network_type: (isNewSqlServerContext(values)||isNewMariaDbContext(values))?'IPV4':x(`${lz}.ipv6[${q(db.network)}] ? "DUAL" : "IPV4"`),
           storage_encrypted: true,
           kms_key_id: x(`${lz}.kms_key_id`),
           manage_master_user_password: true,
@@ -1072,7 +1094,7 @@ function awsDatabases()            {
             engine_version: db.version || undefined,
             instance_class: db.cls || 'db.r7i.large',
             allocated_storage: db.storage,
-            max_allocated_storage: db.storage * 2,
+            max_allocated_storage: isNewSqlServerContext(values)?newSqlServerMaxStorage(db.storage):isNewMariaDbContext(values)?newMariaDbMaxStorage(db.storage):db.storage * 2,
             storage_type: 'gp3',
             username: 'dbadmin',
             license_model: rdsLicence(db, findings),
@@ -1082,7 +1104,7 @@ function awsDatabases()            {
             parameter_group_name: family && param ? x(`aws_db_parameter_group.${db.id}.name`) : undefined,
             option_group_name: optionGroup ? x(`aws_db_option_group.${db.id}.name`) : undefined,
             character_set_name: kind === 'oracle' ? 'AL32UTF8' : undefined,
-            iam_database_authentication_enabled: kind === 'postgres' || kind === 'mysql' || kind === 'mariadb' ? true : undefined,
+            iam_database_authentication_enabled: isNewMariaDbContext(values)?undefined:kind === 'postgres' || kind === 'mysql' || kind === 'mariadb' ? true : undefined,
             enabled_cloudwatch_logs_exports: [...(LOG_EXPORTS[kind] ?? [])],
             publicly_accessible: false,
             auto_minor_version_upgrade: true,
@@ -1097,7 +1119,7 @@ function awsDatabases()            {
           output('master_secrets', `{\n    ${managed.map((d) => `${q(d.name)} = ${d.service === 'aws-aurora' || d.engine.startsWith('aurora') ? `aws_rds_cluster.${d.id}.master_user_secret[0].secret_arn` : `aws_db_instance.${d.id}.master_user_secret[0].secret_arn`}`).join('\n    ')}\n  }`, 'The Secrets Manager secret holding each master password.'),
         );
       }
-      return { files: { 'main.tf': mainTf(blocks, `AWS databases: ${managed.length} managed`) }, findings };
+      return { files: { 'main.tf': mainTf((isNewSqlServerContext(values)||isNewMariaDbContext(values))?managedCommercialBlocks(values,blocks):blocks, `AWS databases: ${managed.length} managed`) }, findings };
     },
   };
 }
@@ -1213,15 +1235,16 @@ function awsBackup()            {
     id: 'aws_mig_backup',
     label: 'Backup (migration)',
     group: MIGRATION_GROUP,
-    description: 'An AWS Backup vault (locked for immutable tiers), a plan with a rule per tier, copies to a DR-region vault, and selections by the atk_backup tag every VM carries.',
+    description: 'An AWS Backup vault (locked for immutable tiers), one plan per tier with its own rule, copies to a DR-region vault, and AND Conditions-filtered assignments by the atk_backup tier tag.',
     inputs: backupInputs(),
     emits: ['aws_backup_vault', 'aws_backup_vault_lock_configuration', 'aws_backup_plan', 'aws_backup_selection', 'aws_iam_role', 'aws_iam_role_policy_attachment'],
-    build: (values                 ) => {
+    build: (values                 )                                 => {
       const findings            = [];
       const lz = lzRef(values);
       const tiers = parseBackupTiers(valueOf(values, 'tiers'), findings);
+      if(new Set(tiers.map(t=>ident(t.tier))).size!==tiers.length)return{files:{},findings:[...findings,error('tf.mig.backup-tier-identity','Backup tier names must have distinct canonical Terraform identifiers; preserve existing labels and resolve colliding tier names before exporting.')]};
       const dr = valueOf(values, 'dr_region');
-      const blocks             = [TF(), ...consumerPreamble('aws', values)];
+      const blocks             = [TF(), ...consumerPreamble('aws', values),dat('aws_partition','backup',{})];
       if (dr) {
         blocks.push({ type: 'provider', labels: ['aws'], comment: 'The DR region, for the copy vault.', attributes: attrs({ alias: 'dr', region: dr }) });
       }
@@ -1236,29 +1259,32 @@ function awsBackup()            {
       }
       if (dr) blocks.push(res('aws_backup_vault', 'dr', { provider: x('aws.dr'), name: x(`length("\${${lz}.prefix}-backup-dr") <= 50 ? "\${${lz}.prefix}-backup-dr" : format("%s-%s", substr("\${${lz}.prefix}-backup-dr", 0, 41), substr(sha256("\${${lz}.prefix}-backup-dr"), 0, 8))`) }));
       blocks.push(
-        res('aws_backup_plan', 'tiers', { name: x(`"\${${lz}.prefix}-tiers"`) }, tiers.map((t) =>
-          blk('rule', { rule_name: t.tier, target_vault_name: x('aws_backup_vault.primary.name'), schedule: awsCron(t.hours), start_window: 60, completion_window: 360 }, [
-            blk('lifecycle', { delete_after: t.retention }),
-            ...(t.copy && dr ? [blk('copy_action', { destination_vault_arn: x('aws_backup_vault.dr.arn') }, [blk('lifecycle', { delete_after: t.retention })])] : []),
-          ]),
-        )),
         res('aws_iam_role', 'backup', {
           name: x(`"\${${lz}.prefix}-backup"`),
           assume_role_policy: x(jsonencode({ Version: '2012-10-17', Statement: [{ Effect: 'Allow', Principal: { Service: 'backup.amazonaws.com' }, Action: 'sts:AssumeRole' }] })),
         }),
-        res('aws_iam_role_policy_attachment', 'backup', { role: x('aws_iam_role.backup.name'), policy_arn: 'arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup' }),
-        res('aws_iam_role_policy_attachment', 'backup_restore', { role: x('aws_iam_role.backup.name'), policy_arn: 'arn:aws:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores' }),
+        res('aws_iam_role_policy_attachment', 'backup', { role: x('aws_iam_role.backup.name'), policy_arn: x('"arn:${data.aws_partition.backup.partition}:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForBackup"') }),
+        res('aws_iam_role_policy_attachment', 'backup_restore', { role: x('aws_iam_role.backup.name'), policy_arn: x('"arn:${data.aws_partition.backup.partition}:iam::aws:policy/service-role/AWSBackupServiceRolePolicyForRestores"') }),
       );
       for (const t of tiers) {
+        const tierId=ident(t.tier),fullName=`\${${lz}.prefix}-backup-${t.tier}`;
+        blocks.push(res('aws_backup_plan',tierId,{name:x(`length("${fullName}") <= 50 ? "${fullName}" : format("%s-%s", substr("${fullName}", 0, 41), substr(sha256("${fullName}"), 0, 8))`)},[
+          blk('rule',{rule_name:t.tier,target_vault_name:x('aws_backup_vault.primary.name'),schedule:awsCron(t.hours),start_window:60,completion_window:360},[
+            blk('lifecycle',{delete_after:t.retention}),
+            ...(t.copy&&dr?[blk('copy_action',{destination_vault_arn:x('aws_backup_vault.dr.arn')},[blk('lifecycle',{delete_after:t.retention})])]:[]),
+          ]),
+        ]));
         blocks.push(
-          res('aws_backup_selection', t.tier.replace(/-/g, '_'), { name: `${t.tier}`, plan_id: x('aws_backup_plan.tiers.id'), iam_role_arn: x('aws_iam_role.backup.arn'), resources: ['*'] }, [
-            blk('selection_tag', { type: 'STRINGEQUALS', key: 'atk_backup', value: t.tier }),
+          res('aws_backup_selection', tierId, { name: `${t.tier}`, plan_id: x('aws_backup_plan.'+tierId+'.id'), iam_role_arn: x('aws_iam_role.backup.arn'), resources: ['*'] }, [
+            blk('condition',{},[blk('string_equals',{key:'aws:ResourceTag/atk_backup',value:t.tier})]),
           ]),
         );
         if (t.copy && !dr) findings.push(info('tf.mig.backup-no-dr', `Tier ${t.tier} asks for a DR copy but no DR region is set.`, { path: 'dr_region' }));
       }
-      blocks.push(output('vault_arn', 'aws_backup_vault.primary.arn'), output('plan_id', 'aws_backup_plan.tiers.id'));
-      return { files: { 'main.tf': mainTf(blocks, `AWS backup: ${tiers.length} tier(s)`) }, findings };
+      blocks.push(output('vault_arn', 'aws_backup_vault.primary.arn'),output('plan_ids','{ '+tiers.map(t=>q(t.tier)+' = aws_backup_plan.'+ident(t.tier)+'.id').join(', ')+' }','Authoritative tier-to-plan IDs: each selected resource receives only its own tier plan.'),output('plan_id',tiers.length===1?'aws_backup_plan.'+ident(tiers[0] .tier)+'.id':'null','Deprecated: only one configured tier returns a plan ID; zero/multiple tiers return null. Use plan_ids[tier], never an aggregate/arbitrary plan.'));
+      findings.push(info('tf.mig.backup-tier-plan-upgrade','Each tier now has its own one-rule plan and AND resource-tag condition. Existing aws_backup_plan.tiers/selection state requires backup-owner review before apply; see AWS-BACKUP-UPGRADE.md.'));
+      if(!tiers.length)findings.push(info('tf.mig.backup-no-tiers','No backup tiers are configured: no plans or assignments are generated and no protection is claimed.')); 
+      return { files: { 'main.tf': mainTf(blocks, `AWS backup: ${tiers.length} tier(s)`),[AWS_BACKUP_UPGRADE_FILE]:AWS_BACKUP_UPGRADE_GUIDE }, findings };
     },
   };
 }
@@ -1335,3 +1361,4 @@ export const MIGRATION_TERRAFORM_AWS                       = [
 
 /** Exposed for the tests: the SSH variable and the landing-zone switch every compute blueprint shares. */
 export const AWS_DEFAULTS = { region: REGION, lzSource };
+

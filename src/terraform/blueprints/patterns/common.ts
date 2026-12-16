@@ -27,6 +27,7 @@
  * and the objects they sit in by name.
  */
 
+import{managedEnvironmentOf,type ManagedEnvironment}from'./managed-environment-context.ts';
 import { info, type Finding } from '../../../core/findings.ts';
 import type { BlueprintInput, BlueprintValues, SelectOption } from '../../../kit/blueprint.ts';
 import { str as valueOf } from '../../../kit/blueprint.ts';
@@ -86,6 +87,7 @@ export interface AppInfo {
   readonly criticality: CriticalityId;
   readonly owner: string;
   readonly costCentre: string;
+  readonly deploymentEnvironment?:ManagedEnvironment;
 }
 
 export function appOf(values: BlueprintValues): AppInfo {
@@ -99,6 +101,7 @@ export function appOf(values: BlueprintValues): AppInfo {
     criticality: (CRITICALITIES as readonly string[]).includes(crit) ? (crit as CriticalityId) : 'tier2',
     owner: valueOf(values, 'owner'),
     costCentre: valueOf(values, 'cost_centre'),
+    ...(managedEnvironmentOf(values)?{deploymentEnvironment:managedEnvironmentOf(values)}:{}),
   };
 }
 
@@ -111,6 +114,7 @@ export function appTagMap(app: AppInfo, platform: PatternPlatform, extra: Readon
   const raw: Record<string, string> = {
     atk_app: app.name,
     atk_component: app.component,
+    ...(app.deploymentEnvironment?{atk_env:app.deploymentEnvironment}:{}),
     atk_criticality: app.criticality,
     atk_owner: app.owner,
     atk_cost_centre: app.costCentre,
@@ -129,7 +133,7 @@ export const tagsExpr = (app: AppInfo, platform: PatternPlatform, extra: Readonl
   hcl(appTagMap(app, platform, extra), depth);
 
 /** `${local.landing_zone.prefix}-<app>` (or var.), for resource names. */
-export const namePrefix = (values: BlueprintValues, app: AppInfo): string => `\${${lzRef(values)}.prefix}-${app.slug}`;
+export const namePrefix = (values: BlueprintValues, app: AppInfo): string => `\${${lzRef(values)}.prefix}-${app.slug}${app.deploymentEnvironment?'-'+app.deploymentEnvironment:''}`;
 
 /** The terraform block and, standalone, the landing-zone variable and provider. */
 export function preamble(cloud: MigCloud, values: BlueprintValues): HclBlock[] {

@@ -1,0 +1,46 @@
+{
+  "status": "PRIMARY_METADATA_CONTRACT_VERIFIED_NO_CLOUD_CALLS",
+  "scope": "Commercial agentless VMware migration and explicitly declared Linux source/target checks. No Hyper-V, agent-based, sovereign-cloud or live migration acceptance.",
+  "discoveredMachine": {
+    "nativeModel": "Az.Migrate IVMwareMachine",
+    "fields": ["Id", "BiosGuid", "InstanceUuid", "VCenterFqdn", "VCenterId", "IsDeleted", "Disk"],
+    "source": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.powershell.cmdlets.migrate.models.ivmwaremachine?view=az-ps-latest",
+    "identityDistinction": "BIOS GUID and instance UUID are distinct fields. Microsoft identifies collected VMware server ID with vm.Config.InstanceUuid. Source UUID columns must retain their meaning; a descriptive display name is insufficient.",
+    "metadataSource": "https://learn.microsoft.com/en-us/azure/migrate/discovered-metadata"
+  },
+  "replicationAssociation": {
+    "field": "ProviderSpecificDetail.VmwareMachineId",
+    "meaning": "VMwareCbtMigrationDetails identifies the exact discovered VMware ARM resource ID.",
+    "source": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.powershell.cmdlets.migrate.models.vmwarecbtmigrationdetails?view=az-ps-latest"
+  },
+  "targetMachine": {
+    "read": "Get-AzVM model view, not a name-only or status-only result",
+    "resourceIdentity": "Id is the ARM resource ID; VmId is the separate VM GUID. A receipt should bind both so a replacement at the same ARM path cannot reuse an old result.",
+    "incarnationSource": "https://learn.microsoft.com/en-us/rest/api/compute/virtual-machines/get?view=rest-compute-2025-11-01",
+    "nativeOutputSource": "https://learn.microsoft.com/en-us/powershell/module/az.compute/get-azvm?view=azps-16.0.0",
+    "fields": ["Id", "VmId", "Name", "ResourceGroupName", "Location", "Tags", "ProvisioningState", "StorageProfile.OsDisk.OsType", "NetworkProfile.NetworkInterfaces[].Id"],
+    "linuxCheck": "Compute OSDisk OsType has Linux/Windows values. VMware discovery source OS type is a separate plain string and must not be assumed to use that enum. Linux alone does not prove Ubuntu release or application suitability."
+  },
+  "network": {
+    "read": "Get-AzNetworkInterface for the exact NIC resource referenced by the bound VM",
+    "fields": ["Id", "IpConfigurations[].PrivateIpAddress", "IpConfigurations[].PrivateIpAddressVersion", "IpConfigurations[].Subnet.Id"],
+    "source": "https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.commands.network.models.psnetworkinterfaceipconfiguration?view=az-ps-latest",
+    "condition": "Bind the actual nonempty private IPv4 and expected subnet; ambiguous or missing matches must not become a validation of the source inventory."
+  },
+  "testMachine": {
+    "name": "The generated target VM name with -test suffix",
+    "resourceGroup": "The target resource group selected when replication is enabled",
+    "source": "https://learn.microsoft.com/en-us/azure/migrate/common-questions-server-migration",
+    "limit": "No provider-specific TargetVmId property was verified in VMwareCbtMigrationDetails. Resolve the actual target model and verify its identity/network instead of inventing such a field."
+  },
+  "disk": {
+    "field": "Discovered Disk[].Uuid; REST disks[].uuid",
+    "source": "https://learn.microsoft.com/en-us/rest/api/migrate/discovery/machines/get-all-machines-in-site?view=rest-migrate-discovery-2020-01-01",
+    "limit": "The documented VMwareDisk schema has no OS/boot discriminator. Exactly one native disk with a valid retained UUID can support a bounded single-disk contract. Multidisk OS selection requires explicit reviewed OS disk identity; first-array-element order is not boot evidence.",
+    "tutorialSource": "https://learn.microsoft.com/en-us/azure/migrate/tutorial-migrate-vmware-powershell"
+  },
+  "confirmedCodeHazardReported": "Invoke-AtkValidate passes validate_address and validate_item, but the generated validate play does not consume those names; ITEM_VARS expects atk_item_id. Explicit target host binding and a nonempty verified target IP are necessary to avoid validating the source.",
+  "productionEdits": false,
+  "azureCalls": 0,
+  "liveMigrationVerified": false
+}

@@ -52,18 +52,18 @@ rem How long a download stays current, and what each check reads.
 set "FRESH=--within 20"
 set "VERSIONS=.work/ansible-versions.txt"
 
-rem --- Node 22.6 or newer is required for everything ------------------------
+rem --- Node 22.13+ with the TypeScript build API is required ----------------
 where node >nul 2>&1
 if errorlevel 1 (
   echo.
-  echo   ERROR: Node.js was not found on PATH. Install 22.6 or newer from https://nodejs.org/
+  echo   ERROR: Node.js was not found on PATH. Install capable Node 22.13+ ^(prefer current LTS^) from https://nodejs.org/
   goto :fail
 )
-node -e "var v=process.versions.node.split('.').map(Number);process.exit((v[0]>22||(v[0]===22&&v[1]>=6))?0:1)"
+node -e "try{var v=process.versions.node.split('.').map(Number);if(v[0]<22||(v[0]===22&&v[1]<13))process.exit(1);var s=require('node:module').stripTypeScriptTypes;if(typeof s==='function'){s('const value: number = 1',{mode:'strip'});}else{process.exit(1)}}catch(e){process.exit(1)}" >nul 2>&1
 if errorlevel 1 (
   for /f %%v in ('node -p "process.versions.node"') do set "FOUND=%%v"
   echo.
-  echo   ERROR: Node !FOUND! is too old. ArchToolKit needs 22.6 or newer.
+  echo   ERROR: Node !FOUND! cannot run this updater. Use capable Node 22.13+ ^(prefer current LTS^) with the TypeScript build API.
   goto :fail
 )
 set "HASGIT=1" & where git >nul 2>&1 || set "HASGIT="

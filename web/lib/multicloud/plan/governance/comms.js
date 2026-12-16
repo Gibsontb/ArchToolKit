@@ -110,6 +110,8 @@ export const COMMS_TEMPLATES                           = Object.freeze([
 const TEMPLATE = new Map(COMMS_TEMPLATES.map((t) => [t.id, t]));
 
                                
+                                                                                                                 
+                                         
                       
                           
                                     
@@ -293,7 +295,8 @@ export function partnerNotice(link              , ctx              , newIps     
 export function commsFiles(ctx              )                         {
   const files                         = {};
   const dir = `governance/comms/wave-${ctx.wave.n}`;
-  for (const t of COMMS_TEMPLATES) {
+  const templates=ctx.sourceFreeDeployment?COMMS_TEMPLATES.filter(t=>t.id!=='t-21-replication'&&t.id!=='decommission-notice'):COMMS_TEMPLATES;
+  for (const t of templates) {
     if (t.id === 'partner-ip-change') continue;
     if (t.id === 'dc-exit-milestone' && ctx.plan.mode !== 'dc-exit') continue;
     const n = renderNotice(t.id, ctx);
@@ -306,7 +309,7 @@ export function commsFiles(ctx              )                         {
     files[`${dir}/${n.id}.txt`] = n.text;
   }
   const crit = waveCriticality(ctx);
-  const schedule = COMMS_TEMPLATES.map((t) => `| ${t.id} | ${t.title} | ${t.when} | ${noticeDue(t.id, ctx.wave, { hypercareDays: ctx.execution?.hypercareDays[crit], keepDays: ctx.execution?.keepDays[crit] }) || '—'} | ${t.audience} |`);
+  const schedule = templates.map((t) => `| ${t.id} | ${t.title} | ${t.when} | ${noticeDue(t.id, ctx.wave, { hypercareDays: ctx.execution?.hypercareDays[crit], keepDays: ctx.execution?.keepDays[crit] }) || '—'} | ${t.audience} |`);
   files[`${dir}/README.md`] = [
     `# Notices for wave ${ctx.wave.n}`, '',
     'Nothing here is sent automatically. Send each notice yourself and record it as sent in the tracker; G1 checks the T−14 and T−2 notices.', '',

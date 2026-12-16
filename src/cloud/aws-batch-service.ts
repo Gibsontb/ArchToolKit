@@ -1,8 +1,12 @@
 import { error, type Finding } from '../core/findings.ts';
 import type { Blueprint } from '../kit/blueprint.ts';
-import { blk, dat, e, jsonencode, output, res, x } from '../terraform/blueprints/migration/common.ts';
+import { Expr, blk, dat, e, jsonencode, output, res, x } from '../terraform/blueprints/migration/common.ts';
 import { awsServiceModule, awsServicePartition, awsServiceRegion } from './aws-service-module.ts';
 import { AWS_FARGATE_SIZES } from './aws-fargate-sizes.ts';
+
+/** Shared proven Fargate container IR, accepting expressions only from trusted profile code. */
+export interface FargateContainerSpec{readonly image:string|Expr;readonly command:readonly string[]|Expr;readonly executionRole:string|Expr;readonly jobRole?:string|Expr;readonly cpu:number;readonly memory:string;readonly publicIP:string;readonly region:string|Expr;readonly logGroup?:string;}
+export function fargateBatchContainerProperties(c:FargateContainerSpec){return x(jsonencode({image:c.image,command:c.command,executionRoleArn:c.executionRole,...(c.jobRole?{jobRoleArn:c.jobRole}:{}),resourceRequirements:[{type:'VCPU',value:String(c.cpu)},{type:'MEMORY',value:c.memory}],runtimePlatform:{operatingSystemFamily:'LINUX',cpuArchitecture:'X86_64'},fargatePlatformConfiguration:{platformVersion:'1.4.0'},networkConfiguration:{assignPublicIp:c.publicIP},logConfiguration:{logDriver:'awslogs',options:{'awslogs-group':e(c.logGroup??'aws_cloudwatch_log_group.jobs.name'),'awslogs-region':c.region,'awslogs-stream-prefix':'job'}}}));}
 
 export const AWS_BATCH_SERVICE = {
   id: 'aws_service_batch_fargate', label: 'Set up a Fargate Batch job and queue',
@@ -66,7 +70,7 @@ export const AWS_BATCH_SERVICE = {
         blk('lifecycle', { create_before_destroy: true }, [blk('precondition', { condition: x('length(distinct([for subnet in data.aws_subnet.selected : subnet.vpc_id])) == 1 && alltrue([for group in data.aws_security_group.selected : contains([for subnet in data.aws_subnet.selected : subnet.vpc_id], group.vpc_id)])'), error_message: 'All job subnets and security groups must belong to one VPC.' }), blk('precondition', { condition: x('alltrue([for account in ' + JSON.stringify(roleAccounts) + ' : account == data.aws_caller_identity.current.account_id])'), error_message: 'Task roles must belong to the deployment account.' })]),
       ]),
       res('aws_batch_job_queue', 'configured', { name: name + '-queue', state: 'ENABLED', priority: 1 }, [blk('compute_environment_order', { order: 1, compute_environment: x('aws_batch_compute_environment.configured.arn') })]),
-      res('aws_batch_job_definition', 'configured', { name: name + '-job', type: 'container', platform_capabilities: ['FARGATE'], container_properties: x(jsonencode({ image, command: [executable, ...args], executionRoleArn: String(values.execution_role ?? '').trim(), ...(values.job_role ? { jobRoleArn: String(values.job_role).trim() } : {}), resourceRequirements: [{ type: 'VCPU', value: String(cpu) }, { type: 'MEMORY', value: memory }], runtimePlatform: { operatingSystemFamily: 'LINUX', cpuArchitecture: 'X86_64' }, fargatePlatformConfiguration: { platformVersion: '1.4.0' }, networkConfiguration: { assignPublicIp: publicIP }, logConfiguration: { logDriver: 'awslogs', options: { 'awslogs-group': e('aws_cloudwatch_log_group.jobs.name'), 'awslogs-region': region, 'awslogs-stream-prefix': 'job' } } })) }, [blk('retry_strategy', { attempts }), blk('timeout', { attempt_duration_seconds: timeout * 60 })]),
+      res('aws_batch_job_definition', 'configured', { name: name + '-job', type: 'container', platform_capabilities: ['FARGATE'], container_properties: fargateBatchContainerProperties({image,command:[executable,...args],executionRole:String(values.execution_role??'').trim(),...(values.job_role?{jobRole:String(values.job_role).trim()}:{}),cpu,memory,publicIP,region}) }, [blk('retry_strategy', { attempts }), blk('timeout', { attempt_duration_seconds: timeout * 60 })]),
       output('job_queue_arn', 'aws_batch_job_queue.configured.arn'), output('job_definition_arn', 'aws_batch_job_definition.configured.arn'),
       output('submit_job_json', jsonencode({ jobName: name + '-run', jobQueue: e('aws_batch_job_queue.configured.arn'), jobDefinition: e('aws_batch_job_definition.configured.arn') })),
     ], `# Fargate Batch compute, queue and job definition

@@ -28,7 +28,7 @@ async function sha(value:string):Promise<string>{return [...new Uint8Array(await
 /** In-memory original assignment only. No Plan, inventory, rate or ledger writes. */
 export function createEstatePhasedTcoContext(source:()=>PhasedTcoSourceInputs,dependencies:Partial<PhasedTcoContextDependencies>={}){
  const deps={...defaults,...dependencies};let original='',scope:'all'|'running'='all',revision=0,assignmentSha256='';
- const receipts=new WeakMap<object,{signature:string;revision:number;context:string}>();
+ const receipts=new WeakMap<object,{signature:string;revision:number;context:string;riPayload:string}>();
  const capture=async()=>{
   if(!original)throw Error('Attach the original reviewed AWS identity assignment first.');
   const version=revision,raw=original,selectedScope=scope,sourceAtStart=serial(source());
@@ -50,8 +50,8 @@ export function createEstatePhasedTcoContext(source:()=>PhasedTcoSourceInputs,de
   if(!currentInventory||currentInventory.savedAt!==stored.savedAt||inventoryAssignmentSnapshot(currentInventory.inventory,selectedScope).signature!==snapshot.signature||buildRdmSnapshot(currentInventory.inventory,rdmCtx).signature!==rdmSnapshot.signature)throw Error('Inventory or shared-storage membership changed during phased reconciliation; review again.');
   const rdmIssues=[...rdm.report.issues,...rdm.report.rows.flatMap(r=>[...r.issues,...(!r.reviewCurrent?[r.id+': current shared-storage disposition review required']:[])])];
   const context:PhasedTcoContext={baseline:sourceInputs.baseline,sourceBuckets:sourceInputs.sourceBuckets,sourceAssumptions:sourceInputs.sourceAssumptions,displayCurrency:{...sourceInputs.displayCurrency,unitsPerUsd:sourceInputs.displayCurrency.unitsPerUsd},pricing:pricing.report,sourceSnapshotSignature:signature,rdmLedgerSignature,retainedRdmIds:rdm.report.rows.filter(r=>r.decision?.disposition==='retain-source').map(r=>r.id),waves:waves.map(w=>({wave:w.n,...(w.start?{start:w.start}:{}),...(w.end?{end:w.end}:{})})),rdmIssues};
-  const captured={context,signature,pricing,rdm,plan,waves,assignmentSha256,scope:selectedScope,inventorySavedAt:stored.savedAt};
-  receipts.set(captured,{signature,revision:version,context:serial(context)});return captured;
+  const captured={context,signature,pricing,rdm,plan,waves,assignmentSha256,scope:selectedScope,inventorySavedAt:stored.savedAt,originalAssignment:raw,assignmentSnapshot:snapshot,wavePricingContext:waveContext};
+  receipts.set(captured,{signature,revision:version,context:serial(context),riPayload:serial([raw,snapshot,waveContext])});return captured;
  };
  return{
   async attachOriginal(raw:string,selectedScope:'all'|'running'){
@@ -65,7 +65,7 @@ export function createEstatePhasedTcoContext(source:()=>PhasedTcoSourceInputs,de
   attached:()=>!!original,
   capture,
   async assertCurrent(value:Awaited<ReturnType<typeof capture>>){
-   const receipt=receipts.get(value);if(!receipt||receipt.revision!==revision||serial(value.context)!==receipt.context)throw Error('Phased evidence or assignment changed; revalidate before export.');
+   const receipt=receipts.get(value);if(!receipt||receipt.revision!==revision||serial(value.context)!==receipt.context||serial([value.originalAssignment,value.assignmentSnapshot,value.wavePricingContext])!==receipt.riPayload)throw Error('Phased evidence or assignment changed; revalidate before export.');
    const fresh=await capture();if(fresh.signature!==receipt.signature)throw Error('Current inventory, plan, waves, RDM ledger or source assumptions changed; phased export withheld.');
   },
  };

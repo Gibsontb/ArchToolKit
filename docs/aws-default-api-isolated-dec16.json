@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-16",
+  "status": "IMPLEMENTED_PENDING_ACTUAL_UI",
+  "workflow": "Current default new AWS API: Lambda + REGIONAL REST API + managed PostgreSQL16/MySQL8.4",
+  "normalInput": ".work/tmp/aws-default-api-audit-hymv7l/actual-public-saved-plan.json",
+  "normalInputMeaning": "Genuine default UI ownership input only; prior Reports truthfully held. No auth approval inferred.",
+  "source": [
+    "src/cloud/aws-new-api-rest-blocks.ts",
+    "src/cloud/aws-new-api-logging-prerequisite.ts",
+    "src/multicloud/plan/aws-default-api.ts",
+    "src/cloud/aws-new-api-profile.ts",
+    "src/multicloud/plan/aws-default-api-environments.ts",
+    "src/multicloud/plan/aws-default-api-procedure.ts"
+  ],
+  "tests": {
+    "focused": 10,
+    "command": "node --test src/multicloud/plan/aws-default-api.test.ts src/cloud/aws-new-api-rest-blocks.test.ts",
+    "sdkModeled": ".work/tmp/new-api-logging-model-3gJcOL/report.json",
+    "providerSourceOnly": ".work/tmp/new-api-source-root-yBMQ50/report.json",
+    "scopedTypecheck": ".work/tmp/api-paired-scoped-typecheck-dec16.log (empty, passing)",
+    "pairedProviderSourceOnly": ".work/tmp/new-api-source-root-LDbQHo/report.json"
+  },
+  "requiredOwnerVariables": [
+    "existing immutable Lambda S3 bucket/key/object version (paired hook pending)",
+    "concrete route path",
+    "HTTP method",
+    "explicit AWS_IAM authorization",
+    "existing same-account approved caller roles",
+    "existing regional API Gateway logging role"
+  ],
+  "regionalAccountOwnership": "Read-only STS/GetAccount preflight; no Account resource in environment states. Separate optional owner-run fresh-account setup guide; no silent overwrite or state adoption.",
+  "finiteScope": [
+    "Commercial AWS only",
+    "Public regional execute-api default hostname",
+    "TLS termination and WAF",
+    "Concrete non-parameterized route",
+    "IAM SigV4 exact-role allow/deny",
+    "Default Python3.12 app.handler ZIP",
+    "No source/guest/image execution"
+  ],
+  "holds": [
+    "No actual normal API code ZIP or portable proof yet",
+    "Private/custom-domain/end-to-end TLS/JWT/NONE/path parameters/wildcards held",
+    "Logging role trust/permissions/log delivery and actual caller authorization remain owner/live validation",
+    "No sample payload or application code fabricated"
+  ],
+  "next": "Coordinated root build then actual supported genuine hymv7l Plan→Reports and portable paired profile proof, changed actual roots cached validation only.",
+  "primary": [
+    "https://docs.aws.amazon.com/apigateway/latest/api/API_CreateRestApi.html",
+    "https://raw.githubusercontent.com/hashicorp/terraform-provider-aws/v6.74.0/website/docs/r/api_gateway_rest_api.html.markdown",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-known-issues.html",
+    "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html"
+  ],
+  "commonIntegration": "Atomic hooks implemented after Event first actual capture; not yet browser-qualified. Existing plain/Event Lambda bytes exactly preserved."
+}

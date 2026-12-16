@@ -23,7 +23,7 @@ import { error, info, warning,              } from '../../core/findings.js';
 import { defaultValues } from '../../kit/blueprint.js';
 import { AWS_DB_INSTANCE_CLASS_GROUPS, AWS_INSTANCE_TYPE_GROUPS, AZURE_VM_SIZE_GROUPS, GCP_MACHINE_TYPE_GROUPS, OCI_SHAPE_GROUPS } from '../../kit/sizes-data.js';
 import { instanceSpec,                   } from '../../kit/instance-specs.js';
-import { appDatabases, appPlanOf, appWorkloads, componentId, defaultAppPlan, ensureVariant, findApp, templateFor, withAppPlan } from '../../multicloud/plan/apps/components.js';
+import { appDatabases, appPlanOf, appWorkloads, componentId, defaultAppPlan, ensureVariant, findApp, regenerateSynthetic, templateFor, withAppPlan } from '../../multicloud/plan/apps/components.js';
 import { chooseAppPlatform, recommendApp, recommendationDecision } from '../../multicloud/plan/apps/recommend.js';
 import { appSlice } from '../../multicloud/plan/apps/slice.js';
 import { addressOf } from '../../multicloud/plan/apps/translate.js';
@@ -210,7 +210,9 @@ export function filterCatalogue(rows                         , f                
 /** Write one catalogue cell the grid lets the user edit (Owner, Kind, Pattern); the app is marked edited. */
 export function setAppField(plan      , appId        , field                                                                                                                                                                                                                                , value        )       {
   const numeric = field === 'users' || field === 'concurrentUsers' || field === 'deadlineMonths';
-  return {
+  const app=plan.apps.find(a=>a.id===appId);
+  if(field==='criticality'&&app?.criticality===value)return plan;
+  const nextPlan      = {
     ...plan,
     apps: plan.apps.map((a) => {
       if (a.id !== appId) return a;
@@ -222,6 +224,16 @@ export function setAppField(plan      , appId        , field                    
       return next                  ;
     }),
   };
+  if(field!=='criticality'||!app||appPlanOf(nextPlan,appId)?.origin!=='new')return nextPlan;
+  const regenerated=regenerateSynthetic(nextPlan,appId).plan;
+  const recoveryMapper=                                                                                                                                (previous             )=>{
+    const byId=new Map            ();for(const row of previous)if(row.app===app.name){const matches=byId.get(row.id)??[];matches.push(row);byId.set(row.id,matches);}
+    return(fresh  )  =>{const matches=byId.get(fresh.id);if(matches?.length!==1||fresh.app!==app.name||matches[0]===fresh)return fresh;
+      const old=matches[0] ,rpo=old.edited?.includes('rpo'),rto=old.edited?.includes('rto');if(!rpo&&!rto)return fresh;
+      return{...fresh,...(rpo?{rpo:old.rpo}:{}),...(rto?{rto:old.rto}:{}),edited:[...new Set([...(fresh.edited??[]),...(rpo?['rpo']:[]),...(rto?['rto']:[])])]};
+    };
+  };
+  return{...regenerated,workloads:regenerated.workloads.map(recoveryMapper(plan.workloads))};
 }
 
 // ---------------------------------------------------------------------------

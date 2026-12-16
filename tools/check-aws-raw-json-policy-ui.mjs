@@ -1,0 +1,35 @@
+import { createRequire } from 'node:module';
+import { readFile, writeFile, mkdtemp } from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { ROOT, WORK_TMP } from './work.mjs';
+import { openZip } from '../src/core/zip.ts';
+const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_CORE||'playwright');
+const out=await mkdtemp(path.join(WORK_TMP,'aws-raw-json-policy-ui-')),web=path.resolve(ROOT,'web');
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH,args:['--disable-crashpad-for-testing']});
+try {
+  const page=await browser.newPage({acceptDownloads:true}),pageErrors=[],externalRequests=[];
+  page.on('pageerror',e=>pageErrors.push(e.message));
+  await page.route('**/*',async route=>{const u=new URL(route.request().url()),file=path.resolve(web,'.'+decodeURIComponent(u.pathname));if(u.hostname!=='archtoolkit.test'||!file.startsWith(web+path.sep)){externalRequests.push(u.origin);return route.abort();}try{return route.fulfill({body:await readFile(file),contentType:{'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css'}[path.extname(file)]??'application/octet-stream'});}catch{return route.fulfill({status:404,body:'Missing local file'});}});
+  await page.goto('https://archtoolkit.test/app/add-service.html?provider=aws&region=us-east-1');
+  await page.getByLabel('Service',{exact:true}).selectOption('aws-identity-and-access-management');
+  await page.getByLabel('Build with',{exact:true}).selectOption('terraform');
+  await page.getByLabel('Service resource',{exact:true}).selectOption('res_aws_iam_policy');
+  await page.getByPlaceholder('Used in comments, tags and the filename',{exact:true}).fill('synthetic-policy-check');
+  const input=page.locator('[data-input="r.policy"]');await input.waitFor();
+  const duplicate='{"Statement":[],"Statement":[{"Sid":"SYNTHETIC_PRIVATE_MARKER","Effect":"Allow"}]}';
+  await input.fill(duplicate);await page.locator('[data-control=generate]').click();
+  const button=page.getByRole('button',{name:'Export deployment package',exact:true});
+  assert.ok(await button.isDisabled());assert.equal(await input.inputValue(),duplicate);
+  assert.match(await page.locator('body').innerText(),/duplicate object keys/i);
+  assert.ok(!(await page.locator('body').innerText()).includes('SYNTHETIC_PRIVATE_MARKER'));
+  const policy='{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":"s3:ListBucket","Resource":"arn:aws:s3:::synthetic-reviewed-bucket"}]}';
+  await input.fill(policy);await page.locator('[data-control=generate]').click();assert.ok(await button.isEnabled());
+  const pending=page.waitForEvent('download');await button.click();const download=await pending,file=path.join(out,'valid-policy.zip');await download.saveAs(file);
+  const bytes=await readFile(file),zip=openZip(new Uint8Array(bytes)),hcl=await zip.text('main.tf');
+  assert.ok(hcl.includes(JSON.stringify(policy)));assert.ok(!hcl.includes('SYNTHETIC_PRIVATE_MARKER'));
+  assert.deepEqual(pageErrors,[]);assert.deepEqual(externalRequests,[]);
+  await writeFile(path.join(out,'report.json'),JSON.stringify({status:'PASS',file,sha256:createHash('sha256').update(bytes).digest('hex'),duplicateHeld:true,inputRetained:true,rejectedDocumentNotEchoed:true,validLiteralSerializationUnchanged:true,pageErrors,externalRequests,awsCalls:0,scope:'One actual raw IAM permissions-policy public form; no IAM deployment or semantic permission approval.'},null,2));
+  console.log(out);
+}catch(error){await writeFile(path.join(out,'failure.json'),JSON.stringify({error:String(error),stack:error.stack},null,2));throw error;}finally{await browser.close();}
