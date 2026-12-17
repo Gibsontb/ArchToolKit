@@ -1,4 +1,5 @@
 import{isSourceFreeInfrastructure}from'../new-service-infrastructure.js';
+import{assertAzureLinuxGuestIdentityAllowed}from'../azure-linux-guest-identity.js';
 import{resolveNewOracleProfile}from'../../../cloud/aws-new-oracle-profile.js';
 import{resolveNewMariaDbProfile}from'../../../cloud/aws-new-mariadb-profile.js';
 import{resolveNewSqlServerProfile}from'../../../cloud/aws-new-sqlserver-profile.js';
@@ -577,7 +578,7 @@ function computeRows(ctx     , rows                          )         {
       w?.env ?? '',
       waveOf(ctx, w),
       (w && ctx.componentOf.get(w.name)) ?? '',
-      ...(ctx.platform === 'aws' ? [t.workload] : []),
+      ...(ctx.platform === 'aws' || ctx.platform === 'azure' ? [t.workload] : []),
     ];
   }));
 }
@@ -1143,6 +1144,7 @@ function drStack(ctx     , backend                              )               
  * values the Terraform page would save for them. Nothing is built here.
  */
 export function planToStacks(plan      , decision              , design              , options                      = {})             {
+  assertAzureLinuxGuestIdentityAllowed(plan,decision,design);
   assertWizardHandoffExportAllowed(plan,design);
   assertNewDefaultTemplateReleaseAllowed(plan);
   const findings            = [];
@@ -1312,12 +1314,12 @@ function cutoverExample(stack               )         {
     .split('\n')
     .map((l) => l.split(' | '))
     .filter((c) => (c[11] ?? '').trim() === 'replicate')
-    .map((c) => ((stack.platform === 'aws' ? c[17] || c[0] : c[0]) ?? '').trim());
+    .map((c) => (((stack.platform === 'aws' || stack.platform === 'azure') ? c[17] || c[0] : c[0]) ?? '').trim());
   return [
-    `# Replicated VMs to adopt after cutover: ${stack.platform === 'aws' ? 'ResourceKey (immutable workload ID; legacy blank-key rows use Name)' : 'Name in the compute grid'} = the launched instance id.`,
+    `# Replicated VMs to adopt after cutover: ${stack.platform === 'aws' || stack.platform === 'azure' ? 'ResourceKey (immutable workload ID; legacy blank-key rows use Name)' : 'Name in the compute grid'} = ${stack.platform === 'azure' ? 'explicitly observed VM, NIC and OS-disk ARM IDs' : 'the launched instance id'}.`,
     '# Copy to cutover.auto.tfvars (or let the cutover orchestrator write cutover.auto.tfvars.json), then terraform apply.',
     'cutover_instance_ids = {',
-    ...(replicated.length > 0 ? replicated.map((n) => `  # "${n}" = ""`) : ['  # none: every VM in this stack is rebuilt']),
+    ...(replicated.length > 0 ? replicated.map((n) => stack.platform === 'azure' ? `  # ${JSON.stringify(n)} = { vm_id = "", nic_id = "", os_disk_id = "" }` : `  # "${n}" = ""`) : ['  # none: every VM in this stack is rebuilt']),
     '}',
     '',
   ].join('\n');

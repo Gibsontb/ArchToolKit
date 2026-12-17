@@ -1,3 +1,4 @@
+import{assertAzureLinuxGuestIdentityAllowed}from'../azure-linux-guest-identity.js';
 import{commercialNewTwoRdsParts}from'../aws-new-two-rds.js';
 import{eventInfrastructureBindingSelected}from'../aws-new-event-infrastructure.js';
 import{commercialNewRdsEfsParts}from'../aws-new-rds-efs.js';
@@ -138,6 +139,7 @@ export function executionKit(
   tracker          ,
   options                      = {},
 )               {
+  assertAzureLinuxGuestIdentityAllowed(plan,decision,design);
   assertDependencyExportAllowed(plan);
   assertNewDefaultTemplateReleaseAllowed(plan);
   assertNewManagedRdsCreationAllowed(plan);

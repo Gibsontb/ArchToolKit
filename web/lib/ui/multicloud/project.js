@@ -1,3 +1,4 @@
+import{azureLinuxGuestIdentityFindings}from'../../multicloud/plan/azure-linux-guest-identity.js';
 import{commercialNewTwoRdsParts,newTwoRdsEnvironments,newTwoRdsEnvironmentStacks}from'../../multicloud/plan/aws-new-two-rds.js';
 import{eventInfrastructureBindingSelected}from'../../multicloud/plan/aws-new-event-infrastructure.js';
 import{isCommercialNewOracle}from'../../multicloud/plan/aws-new-oracle.js';import{newOracleEnvironmentStacks}from'../../multicloud/plan/aws-new-oracle-environments.js';
@@ -157,7 +158,7 @@ export function assembleMigrationProject(input              , options           
   const identityBlockers = validatePlan(plan).filter(f => (f.code === 'plan.sources.duplicate-name' || f.code.startsWith('plan.apps.edge-') || f.code === 'plan.apps.app-reference-case') && f.severity === 'error');
   const wizardFindings = wizardHandoffPolicyFindings(plan,design);
   const wizardBlockers = wizardFindings.filter(f => f.severity === 'error');
-  const executionBlockers = [...newDefaultTemplateReleaseFindings(plan),...identityBlockers,...wizardBlockers,...newWindowsCreationFindings(plan,design),...newManagedRdsCreationFindings(plan)];
+  const executionBlockers = [...azureLinuxGuestIdentityFindings(plan,decision,design).filter(f=>f.severity==='error'),...newDefaultTemplateReleaseFindings(plan),...identityBlockers,...wizardBlockers,...newWindowsCreationFindings(plan,design),...newManagedRdsCreationFindings(plan)];
   const backend = options.backend ?? plan.generate?.backend ?? 'platform';
   const planB       = { ...withDecision, generate: { parts: plan.generate?.parts ?? ['terraform', 'ansible', 'waves', 'bom', 'record'], archive: plan.generate?.archive ?? 'zip', backend } };
   const governance = plan.governance ?? defaultGovernance();

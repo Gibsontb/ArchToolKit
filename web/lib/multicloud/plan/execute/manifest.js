@@ -1,4 +1,5 @@
 import{isCommercialNewLinuxDeployment}from'../aws-new-linux-deployment.js';
+import{assertAzureLinuxGuestIdentityAllowed}from'../azure-linux-guest-identity.js';
 import{isSourceFreeNewWorkload}from'../source-free-vm.js';
 import{ident}from'../../../terraform/blueprints/migration/common.js';
 /**
@@ -18,7 +19,7 @@ import { itemId } from '../options.js';
                                                                                                                                   
                      
                      
-import { planId8, resourceName, itemResourceName,               } from './contract.js';
+import { planId8, resourceName, itemResourceName, azureItemResourceName,               } from './contract.js';
                                               
                                                  
 import { MANIFEST_KIND } from './schema.js';
@@ -42,7 +43,7 @@ import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,                
                                
  
                                  
-                                                                           
+                                                                                 
                                  
                                      
                                                                                     
@@ -78,7 +79,7 @@ import {parseAwsMigrationBoundary,AWS_MIGRATION_BOUNDARY_STATUS,                
                                    
                                                                                                                  
                            
-                                                                                            
+                                                                                                  
                             
                                      
                      
@@ -165,6 +166,7 @@ export function buildManifest(
   resolutions                                     ,
   tracker          ,
 )           {
+  assertAzureLinuxGuestIdentityAllowed(plan,decision,design);
   const waveOf = waveOfItem(waves);
   const exec = plan.execution;
   const domain = plan.requirements.identity.domain?.trim().toLowerCase();
@@ -196,7 +198,7 @@ export function buildManifest(
     ];
     items.push(clean({
       id: w.id, name: w.name, kind: 'workload'         , app: w.app, wave, moveGroup: group ?? w.moveGroup,
-      path: r.path, method: r.method , resource: platform === 'aws' ? itemResourceName(plan.id, w.id) : resourceName(plan.id, wave, w.name),
+      path: r.path, method: r.method , resource: platform === 'aws' ? itemResourceName(plan.id,w.id) : platform === 'azure' ? azureItemResourceName(plan.id,w.id) : resourceName(plan.id,wave,w.name),
       criticality: w.criticality, os: w.os,
       source: (plan.awsMigrationBoundary?.workflow==='GREENFIELD_LINUX_VM'||isSourceFreeNewWorkload(plan,w)) && r.path==='deploy'
         ? {platform:'other',description:'Not applicable: new service, no discovered source'}
@@ -205,7 +207,7 @@ export function buildManifest(
         bmc: ref?.bmc, ips: w.facts?.ipAddresses, powerState: w.facts?.powerState,
       }),
       target: clean({
-        platform, ...(platform === 'aws' ? { terraformKey: w.id } : {}), exec: r.target, region: pd?.region, size: c?.size, vcpu: c?.vcpu, ramGib: c?.ramGib, disks: c?.disks, network: c?.network,
+        platform, ...(platform === 'aws' || platform === 'azure' ? { terraformKey: w.id } : {}), exec: r.target, region: pd?.region, size: c?.size, vcpu: c?.vcpu, ramGib: c?.ramGib, disks: c?.disks, network: c?.network,
         tier: c?.tier, zone: c?.zone, image: c ? imageText(c.image) : undefined,
       }),
       dns: fqdn ? [clean({ fqdn, zone: zone?.zone, provider: zone?.provider, private: zone?.private })] : [],
