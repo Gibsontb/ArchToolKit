@@ -1,9 +1,3 @@
-import{cognitoRawSettings,cognitoDetailsVariable}from'../cloud/aws-cognito-raw-expert.ts';
-import{eventbridgeConnectionSettings,eventbridgeApiDestinationSettings}from'../cloud/aws-eventbridge-expert.ts';
-import{codeStarHostSettings}from'../cloud/aws-codestar-expert.ts';
-import{auroraSnapshotSettings}from'./aws-aurora-expert-contracts.ts';
-import{acmPrivateKeySettings}from'./aws-acm-expert-contracts.ts';
-import{PRIVATECA_RAW_TYPES,privateCaRawSettings}from'../cloud/aws-privateca-raw-expert.ts';
 /**
  * One blueprint per resource, for every resource in the six VMware providers
  * and in the providers the Linux and Windows platforms build with (Active
@@ -40,9 +34,6 @@ import { VMWARE_SCHEMA_DATA } from './vmware-schema-data.ts';
 import { OS_SCHEMA_DATA } from './os-schema-data.ts';
 import { CLOUD_SCHEMA_INDEX } from './cloud-schema-index.ts';
 import { DISCOVERED_RULES } from './resource-rules-data.ts';
-import { rawAwsInputs, rawAwsFindings, rawAwsProcedure } from './aws-raw-contracts.ts';
-import { awsJsonLiteralFindings } from './aws-json-literals.ts';
-import{ebsImportSettings}from'./aws-ebs-expert-contracts.ts';
 
 // ------------------------------------------------------------------ data ---
 
@@ -333,9 +324,9 @@ export const PROVIDER_META: Readonly<Record<SchemaProvider, ProviderMeta>> = {
   null: { product: 'Remote execution (null_resource)', defaults: {}, credentials: [] },
   // The clouds: credentials come from the environment, a profile or a CLI
   // login — the providers' own chains — so none is written into a file.
-  aws: { product: 'Every resource', defaults: { region: 'us-east-1' }, credentials: [] },
+  aws: { product: '', defaults: { region: 'us-east-1' }, credentials: [] },
   azurerm: {
-    product: 'Every resource',
+    product: '',
     defaults: {},
     credentials: [],
     custom: {
@@ -354,19 +345,19 @@ export const PROVIDER_META: Readonly<Record<SchemaProvider, ProviderMeta>> = {
       },
     },
   },
-  google: { product: 'Every resource', defaults: { project: 'my-project-id', region: 'us-central1', zone: 'us-central1-a' }, credentials: [], hide: /_custom_endpoint$/ },
-  oci: { product: 'Every resource', defaults: { region: 'us-ashburn-1', config_file_profile: 'DEFAULT' }, credentials: [] },
+  google: { product: '', defaults: { project: 'my-project-id', region: 'us-central1', zone: 'us-central1-a' }, credentials: [], hide: /_custom_endpoint$/ },
+  oci: { product: '', defaults: { region: 'us-ashburn-1', config_file_profile: 'DEFAULT' }, credentials: [] },
 };
 
 /** The heading a resource sits under in the picker. */
 export function sectionOf(provider: SchemaProvider, type: string): string {
   const meta = PROVIDER_META[provider];
   const documented = documentedSection(provider, type);
-  if (!documented && !meta.sections) return meta.product;
+  if (!documented && !meta.sections) return meta.product || 'Other';
   let section = documented ?? meta.sections?.find(([re]) => re.test(type))?.[1] ?? 'Other';
   if (section === 'Beta') section = 'Beta (subject to change)';
   if (section === 'Deprecated') section = 'Deprecated (Manager API)';
-  return `${meta.product} · ${section}`;
+  return meta.product ? `${meta.product} · ${section}` : section;
 }
 
 // ---------------------------------------------------------------- labels ---
@@ -621,8 +612,6 @@ function indentRaw(text: string, indent: string): string {
 }
 
 export interface Emitted {
-  /** Optional exact resource context for narrowly scoped serialization corrections. */
-  readonly resourceType?: string;
   readonly variables: Map<string, { type: string; sensitive: boolean; description: string }>;
   readonly findings: Finding[];
 }
@@ -630,21 +619,6 @@ export interface Emitted {
 export function newEmitted(): Emitted {
   return { variables: new Map(), findings: [] };
 }
-
-/** API schedule strings resemble function calls but are literal strings in these exact AWS fields. */
-const AWS_API_SCHEDULE_LITERALS:Readonly<Record<string,Readonly<Record<string,RegExp>>>>={
-  aws_dlm_lifecycle_policy:{'policy_details.schedule.create_rule.cron_expression':/^cron\([^\r\n]*\)$/},
-  aws_scheduler_schedule:{schedule_expression:/^(?:cron|rate|at)\([^\r\n]*\)$/},
-  aws_cloudwatch_event_rule:{schedule_expression:/^(?:cron|rate)\([^\r\n]*\)$/},
-  aws_secretsmanager_secret_rotation:{'rotation_rules.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
-  aws_datasync_task:{'schedule.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
-  aws_ssm_association:{schedule_expression:/^(?:cron|rate)\([^\r\n]*\)$/},
-  aws_imagebuilder_image_pipeline:{'schedule.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
-  aws_sagemaker_monitoring_schedule:{'monitoring_schedule_config.schedule_config.schedule_expression':/^cron\([^\r\n]*\)$/},
-  aws_timestreamquery_scheduled_query:{'schedule_configuration.schedule_expression':/^(?:cron|rate)\([^\r\n]*\)$/},
-  aws_appintegrations_data_integration:{'schedule_config.schedule_expression':/^rate\([^\r\n]*\)$/},
-  aws_appflow_flow:{'trigger_config.trigger_properties.scheduled.schedule_expression':/^rate\([^\r\n]*\)$/},
-};
 
 function renderAttr(row: AttrRow, raw: unknown, path: readonly string[], indent: string, out: Emitted): string | null {
   const [name, type, flags, description] = row;
@@ -669,8 +643,6 @@ function renderAttr(row: AttrRow, raw: unknown, path: readonly string[], indent:
     }
   }
   const lhs = `${indent}${name} = `;
-  if(type==='s'&&out.resourceType==='aws_rds_cluster'&&[...path,name].join('.')==='storage_type'&&value==='""')return lhs+'""';
-  if(type==='s'&&out.resourceType&&AWS_API_SCHEDULE_LITERALS[out.resourceType]?.[[...path,name].join('.')]?.test(value))return lhs+quote(value);
   const list = type === 'ls' || type === 'ss' || type === 'ln' || type === 'sn';
   // In a list field, `data.x.y.path` is one element; `var.x` or a function
   // call may well be the whole list, so those are left as they are.
@@ -756,8 +728,7 @@ function renderBlockBody(
       }
       const childVarPath = k === 0 ? [...varPath, name] : [...varPath, `${name}${k + 1}`];
       lines.push(`${indent}${name} {`);
-      const childValues=out.resourceType==='aws_cloudwatch_event_endpoint'&&childPath.join('.')==='event_bus'&&k===1?{...values,'r.event_bus.event_bus_arn':values['r.event_bus_secondary_arn']}:values;
-      lines.push(...renderBlockBody(child, childValues, childPath, `${indent}  `, out, rules, childVarPath));
+      lines.push(...renderBlockBody(child, values, childPath, `${indent}  `, out, rules, childVarPath));
       lines.push(`${indent}}`);
     }
   }
@@ -1020,23 +991,14 @@ function materialize(type: string, schema: ResourceSchema): Materialized {
   const optional = schema.a.length - required;
   const blocks = (schema.b ?? []).length;
   const { source, version } = info(provider);
-  const resourceInputs=rawAwsInputs(type,inputs);
-  const jsonStringPaths = new Set<string>();
-  const collectStringPaths = (block: SchemaBlock, path: readonly string[] = []): void => {
-    for (const row of block.a) if (row[1] === 's') jsonStringPaths.add(`r.${[...path, row[0]].join('.')}`);
-    for (const child of block.b ?? []) collectStringPaths(child[4], [...path, child[0]]);
-  };
-  if (type.startsWith('aws_')) collectStringPaths(schema);
   return {
-    inputs: resourceInputs,
+    inputs,
     description:
       `One ${type} resource, with every argument the ${source} ${version} provider takes: ` +
       `${required} required up top, ${optional} optional${blocks > 0 ? `, and ${blocks} nested block${blocks === 1 ? '' : 's'}` : ''} in the sections below. ` +
       'Any field takes a reference — data.x.y.id, var.x — as well as a value.',
     build: (values: BlueprintValues, name: string) => {
-      const contractFindings = [...awsJsonLiteralFindings(type, values, jsonStringPaths), ...rawAwsFindings(type, values, resourceInputs)];
-      if (contractFindings.length) return { files: {}, findings: contractFindings };
-      const out: Emitted = { variables: new Map(), findings: [],resourceType:type };
+      const out: Emitted = { variables: new Map(), findings: [] };
       const filled: Record<string, BlueprintValues[string]> = { ...values };
       // A "one of these" group with none set: the first becomes a variable, so
       // the file validates and the variable's name says what to supply.
@@ -1063,31 +1025,8 @@ function materialize(type: string, schema: ResourceSchema): Materialized {
         }
       }
       const body = renderBlockBody(schema, filled, [], '  ', out, rules);
-      if(type==='aws_cognito_identity_provider'){
-        const token=cognitoDetailsVariable(filled['r.provider_details']);
-        if(token&&out.variables.has(token))out.variables.set(token,{...out.variables.get(token)!,sensitive:true});
-      }
-      if(type.startsWith('aws_'))for(const input of resourceInputs){
-        if(!input.id.startsWith('r.')||!/sensitive:/.test(input.hint??''))continue;
-        const raw=String(filled[input.id]??'').trim(),reference=/^var\.([A-Za-z_][\w-]*)$/.exec(raw);
-        const token=reference?.[1]??(!raw&&/\brequired\b/.test(input.hint??'')?variableName(input.id.slice(2).split('.')):undefined);
-        if(token&&out.variables.has(token))out.variables.set(token,{...out.variables.get(token)!,sensitive:true});
-      }
-      if (type === 'aws_kinesis_firehose_delivery_stream') {
-        const token = /^var\.([A-Za-z_][\w-]*)$/.exec(String(values['r.splunk_configuration.hec_token'] ?? '').trim());
-        if (token && out.variables.has(token[1]!)) out.variables.set(token[1]!, { ...out.variables.get(token[1]!)!, sensitive: true });
-      }
-      if (type === 'aws_ebs_snapshot_import') {
-        const token = /^var\.([A-Za-z_][\w-]*)$/.exec(String(values['r.disk_container.url'] ?? '').trim());
-        if (token && out.variables.has(token[1]!)) out.variables.set(token[1]!, { ...out.variables.get(token[1]!)!, sensitive: true });
-      }
       const resource = body.length > 0 ? `resource "${type}" "${localName(name)}" {\n${body.join('\n')}\n}` : `resource "${type}" "${localName(name)}" {}`;
-      const procedure = rawAwsProcedure(type);
-      let main = wrapConfiguration(provider, values, [resource], out);
-      if (type === 'aws_fsx_windows_file_system' && String(values['r.self_managed_active_directory.password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
-      if (type === 'aws_rds_cluster' && String(values['r.master_password_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
-      if (type === 'aws_acm_certificate' && String(values['r.private_key_wo'] ?? '').trim()) main = main.replace('required_version = ">= 1.5.0"', 'required_version = ">= 1.11.0"');
-      return { files: { 'main.tf': main, ...(procedure ? { 'RESOURCE-REVIEW.md': procedure } : {}) }, findings: out.findings };
+      return { files: { 'main.tf': wrapConfiguration(provider, values, [resource], out) }, findings: out.findings };
     },
   };
 }
@@ -1119,14 +1058,6 @@ export function resourceBlueprint(type: string, prefix = 'vmw'): Blueprint {
     label: `${human} (${type})`,
     group: sectionOf(provider, type),
     emits: [type],
-    ...(type==='aws_cognito_identity_provider'?{sanitizeSettings:cognitoRawSettings}:{}),
-    ...(type==='aws_ebs_snapshot_import'?{sanitizeSettings:ebsImportSettings}:{}),
-    ...(type==='aws_cloudwatch_event_api_destination'?{sanitizeSettings:eventbridgeApiDestinationSettings}:{}),
-    ...(type==='aws_cloudwatch_event_connection'?{sanitizeSettings:eventbridgeConnectionSettings}:{}),
-    ...(['aws_codestarconnections_host','aws_codeconnections_host'].includes(type)?{sanitizeSettings:codeStarHostSettings}:{}),
-    ...(type==='aws_rds_cluster_snapshot_copy'?{sanitizeSettings:auroraSnapshotSettings}:{}),
-    ...(type==='aws_acm_certificate'?{sanitizeSettings:acmPrivateKeySettings}:{}),
-    ...(PRIVATECA_RAW_TYPES.includes(type)?{sanitizeSettings:(values:BlueprintValues)=>privateCaRawSettings(type,values)}:{}),
     get inputs(): readonly BlueprintInput[] {
       return ready()?.inputs ?? [];
     },
